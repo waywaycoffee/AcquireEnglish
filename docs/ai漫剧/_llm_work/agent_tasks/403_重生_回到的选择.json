@@ -1,0 +1,1099 @@
+{
+  "file": "403_重生_回到的选择.md",
+  "book_id": "lilinji_e5c2d3561a7ca18b",
+  "book_title": "2016初中词汇乱序版",
+  "novel_title": "回到的选择",
+  "genre": "重生",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": true,
+          "mark": "【ours 我们的】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": true,
+          "mark": "【sofa 沙发】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【aloud 大声地】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": true,
+          "mark": "【twice 两次】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": true,
+          "mark": "【museum 博物馆】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": true,
+          "mark": "【habitat 栖息地】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【include 包含】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": true,
+          "mark": "【indoors 在室内】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": true,
+          "mark": "【december 十二月】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": true,
+          "mark": "【hometown 家乡】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": true,
+          "mark": "【november 十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": true,
+          "mark": "【microwave 微波】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": true,
+          "mark": "【restaurant 餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": true,
+          "mark": "【exam 考试】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": true,
+          "mark": "【elephant 象】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "exam",
+      "gloss": "考试",
+      "first_ch": 2
+    },
+    {
+      "word": "ours",
+      "gloss": "我们的",
+      "first_ch": 1
+    },
+    {
+      "word": "sofa",
+      "gloss": "沙发",
+      "first_ch": 1
+    },
+    {
+      "word": "aloud",
+      "gloss": "大声地",
+      "first_ch": 1
+    },
+    {
+      "word": "twice",
+      "gloss": "两次",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "museum",
+      "gloss": "博物馆",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 2
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "habitat",
+      "gloss": "栖息地",
+      "first_ch": 1
+    },
+    {
+      "word": "include",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "indoors",
+      "gloss": "在室内",
+      "first_ch": 1
+    },
+    {
+      "word": "december",
+      "gloss": "十二月",
+      "first_ch": 1
+    },
+    {
+      "word": "elephant",
+      "gloss": "象",
+      "first_ch": 2
+    },
+    {
+      "word": "hometown",
+      "gloss": "家乡",
+      "first_ch": 1
+    },
+    {
+      "word": "november",
+      "gloss": "十一月",
+      "first_ch": 1
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 1
+    },
+    {
+      "word": "microwave",
+      "gloss": "微波",
+      "first_ch": 1
+    },
+    {
+      "word": "restaurant",
+      "gloss": "餐馆",
+      "first_ch": 1
+    }
+  ]
+}

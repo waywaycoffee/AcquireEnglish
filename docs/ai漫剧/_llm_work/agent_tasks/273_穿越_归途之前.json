@@ -1,0 +1,2180 @@
+{
+  "file": "273_穿越_归途之前.md",
+  "book_id": "lilinji_6e78ff422d9768fd",
+  "book_title": "黄皮书六级大纲词汇背诵宝典",
+  "novel_title": "归途之前",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": true,
+          "mark": "【norm 标准】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": true,
+          "mark": "【bible 有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": true,
+          "mark": "【cliff 悬崖】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": true,
+          "mark": "【bishop 主教】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": true,
+          "mark": "【debris 碎片】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": true,
+          "mark": "【denote 表示】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": true,
+          "mark": "【gallon 加仑】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": true,
+          "mark": "【arousal 觉醒】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": true,
+          "mark": "【calcium 钙】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": true,
+          "mark": "【ceiling 天花板】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": true,
+          "mark": "【certify 证明】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": true,
+          "mark": "【dioxide 二氧化物】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": true,
+          "mark": "【immerse 沉浸】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": true,
+          "mark": "【inhibit 抑制】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": true,
+          "mark": "【leaflet 小叶】"
+        },
+        {
+          "word": "mercury",
+          "gloss": "水星",
+          "first": true,
+          "mark": "【mercury 水星】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": true,
+          "mark": "【adjacent 邻近的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": true,
+          "mark": "【astonish 使惊讶】"
+        },
+        {
+          "word": "aversion",
+          "gloss": "厌恶",
+          "first": true,
+          "mark": "【aversion 厌恶】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【brochure 手册】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": true,
+          "mark": "【credible 可靠的】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": true,
+          "mark": "【dynamics 动力学】"
+        },
+        {
+          "word": "grievous",
+          "gloss": "痛苦的",
+          "first": true,
+          "mark": "【grievous 痛苦的】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": true,
+          "mark": "【hitherto 迄今】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": true,
+          "mark": "【hydrogen 氢】"
+        },
+        {
+          "word": "occupant",
+          "gloss": "居住者",
+          "first": true,
+          "mark": "【occupant 居住者】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": true,
+          "mark": "【abundance 充裕】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": true,
+          "mark": "【diagnosis 诊断】"
+        },
+        {
+          "word": "esthetics",
+          "gloss": "美学",
+          "first": true,
+          "mark": "【esthetics 美学】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": true,
+          "mark": "【exemplify 例证】"
+        },
+        {
+          "word": "fictional",
+          "gloss": "虚构的",
+          "first": true,
+          "mark": "【fictional 虚构的】"
+        },
+        {
+          "word": "fragrance",
+          "gloss": "香味",
+          "first": true,
+          "mark": "【fragrance 香味】"
+        },
+        {
+          "word": "intrusion",
+          "gloss": "侵入",
+          "first": true,
+          "mark": "【intrusion 侵入】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": true,
+          "mark": "【competitor 竞争者】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": true,
+          "mark": "【condolence 哀悼】"
+        },
+        {
+          "word": "derailment",
+          "gloss": "出轨",
+          "first": true,
+          "mark": "【derailment 出轨】"
+        },
+        {
+          "word": "enrollment",
+          "gloss": "登记",
+          "first": true,
+          "mark": "【enrollment 登记】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": true,
+          "mark": "【hemisphere 半球】"
+        },
+        {
+          "word": "monopolise",
+          "gloss": "垄断",
+          "first": true,
+          "mark": "【monopolise 垄断】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "anew",
+          "gloss": "重新",
+          "first": true,
+          "mark": "【anew 重新】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": true,
+          "mark": "【outset 开始】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": true,
+          "mark": "【insight 洞察力】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": true,
+          "mark": "【distract 转移】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": true,
+          "mark": "【eliminate 消除】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": true,
+          "mark": "【contestant 竞争者】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "mercury",
+          "gloss": "水星",
+          "first": false,
+          "mark": "mercury【水星】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "aversion",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "aversion【厌恶】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "grievous",
+          "gloss": "痛苦的",
+          "first": false,
+          "mark": "grievous【痛苦的】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "occupant",
+          "gloss": "居住者",
+          "first": false,
+          "mark": "occupant【居住者】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "fictional",
+          "gloss": "虚构的",
+          "first": false,
+          "mark": "fictional【虚构的】"
+        },
+        {
+          "word": "fragrance",
+          "gloss": "香味",
+          "first": false,
+          "mark": "fragrance【香味】"
+        },
+        {
+          "word": "intrusion",
+          "gloss": "侵入",
+          "first": false,
+          "mark": "intrusion【侵入】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "enrollment",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enrollment【登记】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        },
+        {
+          "word": "monopolise",
+          "gloss": "垄断",
+          "first": false,
+          "mark": "monopolise【垄断】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "anew",
+          "gloss": "重新",
+          "first": false,
+          "mark": "anew【重新】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "aversion",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "aversion【厌恶】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "occupant",
+          "gloss": "居住者",
+          "first": false,
+          "mark": "occupant【居住者】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "esthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "esthetics【美学】"
+        },
+        {
+          "word": "fictional",
+          "gloss": "虚构的",
+          "first": false,
+          "mark": "fictional【虚构的】"
+        },
+        {
+          "word": "fragrance",
+          "gloss": "香味",
+          "first": false,
+          "mark": "fragrance【香味】"
+        },
+        {
+          "word": "intrusion",
+          "gloss": "侵入",
+          "first": false,
+          "mark": "intrusion【侵入】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "derailment",
+          "gloss": "出轨",
+          "first": false,
+          "mark": "derailment【出轨】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        },
+        {
+          "word": "monopolise",
+          "gloss": "垄断",
+          "first": false,
+          "mark": "monopolise【垄断】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "anew",
+          "gloss": "重新",
+          "first": false,
+          "mark": "anew【重新】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "mercury",
+          "gloss": "水星",
+          "first": false,
+          "mark": "mercury【水星】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "aversion",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "aversion【厌恶】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "grievous",
+          "gloss": "痛苦的",
+          "first": false,
+          "mark": "grievous【痛苦的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "occupant",
+          "gloss": "居住者",
+          "first": false,
+          "mark": "occupant【居住者】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "esthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "esthetics【美学】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "fragrance",
+          "gloss": "香味",
+          "first": false,
+          "mark": "fragrance【香味】"
+        },
+        {
+          "word": "intrusion",
+          "gloss": "侵入",
+          "first": false,
+          "mark": "intrusion【侵入】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "derailment",
+          "gloss": "出轨",
+          "first": false,
+          "mark": "derailment【出轨】"
+        },
+        {
+          "word": "enrollment",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enrollment【登记】"
+        },
+        {
+          "word": "monopolise",
+          "gloss": "垄断",
+          "first": false,
+          "mark": "monopolise【垄断】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "anew",
+          "gloss": "重新",
+          "first": false,
+          "mark": "anew【重新】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "mercury",
+          "gloss": "水星",
+          "first": false,
+          "mark": "mercury【水星】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "aversion",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "aversion【厌恶】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "grievous",
+          "gloss": "痛苦的",
+          "first": false,
+          "mark": "grievous【痛苦的】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "occupant",
+          "gloss": "居住者",
+          "first": false,
+          "mark": "occupant【居住者】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "esthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "esthetics【美学】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "fictional",
+          "gloss": "虚构的",
+          "first": false,
+          "mark": "fictional【虚构的】"
+        },
+        {
+          "word": "intrusion",
+          "gloss": "侵入",
+          "first": false,
+          "mark": "intrusion【侵入】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "derailment",
+          "gloss": "出轨",
+          "first": false,
+          "mark": "derailment【出轨】"
+        },
+        {
+          "word": "enrollment",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enrollment【登记】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "anew",
+          "gloss": "重新",
+          "first": false,
+          "mark": "anew【重新】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "mercury",
+          "gloss": "水星",
+          "first": false,
+          "mark": "mercury【水星】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "grievous",
+          "gloss": "痛苦的",
+          "first": false,
+          "mark": "grievous【痛苦的】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "esthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "esthetics【美学】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "fictional",
+          "gloss": "虚构的",
+          "first": false,
+          "mark": "fictional【虚构的】"
+        },
+        {
+          "word": "fragrance",
+          "gloss": "香味",
+          "first": false,
+          "mark": "fragrance【香味】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "derailment",
+          "gloss": "出轨",
+          "first": false,
+          "mark": "derailment【出轨】"
+        },
+        {
+          "word": "enrollment",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enrollment【登记】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        },
+        {
+          "word": "monopolise",
+          "gloss": "垄断",
+          "first": false,
+          "mark": "monopolise【垄断】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "anew",
+          "gloss": "重新",
+          "first": false,
+          "mark": "anew【重新】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "mercury",
+          "gloss": "水星",
+          "first": false,
+          "mark": "mercury【水星】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "aversion",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "aversion【厌恶】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "grievous",
+          "gloss": "痛苦的",
+          "first": false,
+          "mark": "grievous【痛苦的】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "occupant",
+          "gloss": "居住者",
+          "first": false,
+          "mark": "occupant【居住者】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "esthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "esthetics【美学】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "fictional",
+          "gloss": "虚构的",
+          "first": false,
+          "mark": "fictional【虚构的】"
+        },
+        {
+          "word": "fragrance",
+          "gloss": "香味",
+          "first": false,
+          "mark": "fragrance【香味】"
+        },
+        {
+          "word": "intrusion",
+          "gloss": "侵入",
+          "first": false,
+          "mark": "intrusion【侵入】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "derailment",
+          "gloss": "出轨",
+          "first": false,
+          "mark": "derailment【出轨】"
+        },
+        {
+          "word": "enrollment",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enrollment【登记】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        },
+        {
+          "word": "monopolise",
+          "gloss": "垄断",
+          "first": false,
+          "mark": "monopolise【垄断】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "anew",
+          "gloss": "重新",
+          "first": false,
+          "mark": "anew【重新】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "mercury",
+          "gloss": "水星",
+          "first": false,
+          "mark": "mercury【水星】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "aversion",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "aversion【厌恶】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "grievous",
+          "gloss": "痛苦的",
+          "first": false,
+          "mark": "grievous【痛苦的】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "occupant",
+          "gloss": "居住者",
+          "first": false,
+          "mark": "occupant【居住者】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "esthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "esthetics【美学】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "fictional",
+          "gloss": "虚构的",
+          "first": false,
+          "mark": "fictional【虚构的】"
+        },
+        {
+          "word": "fragrance",
+          "gloss": "香味",
+          "first": false,
+          "mark": "fragrance【香味】"
+        },
+        {
+          "word": "intrusion",
+          "gloss": "侵入",
+          "first": false,
+          "mark": "intrusion【侵入】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "derailment",
+          "gloss": "出轨",
+          "first": false,
+          "mark": "derailment【出轨】"
+        },
+        {
+          "word": "enrollment",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enrollment【登记】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        },
+        {
+          "word": "monopolise",
+          "gloss": "垄断",
+          "first": false,
+          "mark": "monopolise【垄断】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "anew",
+      "gloss": "重新",
+      "first_ch": 2
+    },
+    {
+      "word": "norm",
+      "gloss": "标准",
+      "first_ch": 1
+    },
+    {
+      "word": "bible",
+      "gloss": "有权威的书",
+      "first_ch": 1
+    },
+    {
+      "word": "cliff",
+      "gloss": "悬崖",
+      "first_ch": 1
+    },
+    {
+      "word": "bishop",
+      "gloss": "主教",
+      "first_ch": 1
+    },
+    {
+      "word": "debris",
+      "gloss": "碎片",
+      "first_ch": 1
+    },
+    {
+      "word": "denote",
+      "gloss": "表示",
+      "first_ch": 1
+    },
+    {
+      "word": "gallon",
+      "gloss": "加仑",
+      "first_ch": 1
+    },
+    {
+      "word": "outset",
+      "gloss": "开始",
+      "first_ch": 2
+    },
+    {
+      "word": "arousal",
+      "gloss": "觉醒",
+      "first_ch": 1
+    },
+    {
+      "word": "calcium",
+      "gloss": "钙",
+      "first_ch": 1
+    },
+    {
+      "word": "ceiling",
+      "gloss": "天花板",
+      "first_ch": 1
+    },
+    {
+      "word": "certify",
+      "gloss": "证明",
+      "first_ch": 1
+    },
+    {
+      "word": "dioxide",
+      "gloss": "二氧化物",
+      "first_ch": 1
+    },
+    {
+      "word": "immerse",
+      "gloss": "沉浸",
+      "first_ch": 1
+    },
+    {
+      "word": "inhibit",
+      "gloss": "抑制",
+      "first_ch": 1
+    },
+    {
+      "word": "insight",
+      "gloss": "洞察力",
+      "first_ch": 2
+    },
+    {
+      "word": "leaflet",
+      "gloss": "小叶",
+      "first_ch": 1
+    },
+    {
+      "word": "mercury",
+      "gloss": "水星",
+      "first_ch": 1
+    },
+    {
+      "word": "adjacent",
+      "gloss": "邻近的",
+      "first_ch": 1
+    },
+    {
+      "word": "astonish",
+      "gloss": "使惊讶",
+      "first_ch": 1
+    },
+    {
+      "word": "aversion",
+      "gloss": "厌恶",
+      "first_ch": 1
+    },
+    {
+      "word": "brochure",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "credible",
+      "gloss": "可靠的",
+      "first_ch": 1
+    },
+    {
+      "word": "distract",
+      "gloss": "转移",
+      "first_ch": 2
+    },
+    {
+      "word": "dynamics",
+      "gloss": "动力学",
+      "first_ch": 1
+    },
+    {
+      "word": "grievous",
+      "gloss": "痛苦的",
+      "first_ch": 1
+    },
+    {
+      "word": "hitherto",
+      "gloss": "迄今",
+      "first_ch": 1
+    },
+    {
+      "word": "hydrogen",
+      "gloss": "氢",
+      "first_ch": 1
+    },
+    {
+      "word": "occupant",
+      "gloss": "居住者",
+      "first_ch": 1
+    },
+    {
+      "word": "abundance",
+      "gloss": "充裕",
+      "first_ch": 1
+    },
+    {
+      "word": "diagnosis",
+      "gloss": "诊断",
+      "first_ch": 1
+    },
+    {
+      "word": "eliminate",
+      "gloss": "消除",
+      "first_ch": 2
+    },
+    {
+      "word": "esthetics",
+      "gloss": "美学",
+      "first_ch": 1
+    },
+    {
+      "word": "exemplify",
+      "gloss": "例证",
+      "first_ch": 1
+    },
+    {
+      "word": "fictional",
+      "gloss": "虚构的",
+      "first_ch": 1
+    },
+    {
+      "word": "fragrance",
+      "gloss": "香味",
+      "first_ch": 1
+    },
+    {
+      "word": "intrusion",
+      "gloss": "侵入",
+      "first_ch": 1
+    },
+    {
+      "word": "competitor",
+      "gloss": "竞争者",
+      "first_ch": 1
+    },
+    {
+      "word": "condolence",
+      "gloss": "哀悼",
+      "first_ch": 1
+    },
+    {
+      "word": "contestant",
+      "gloss": "竞争者",
+      "first_ch": 2
+    },
+    {
+      "word": "derailment",
+      "gloss": "出轨",
+      "first_ch": 1
+    },
+    {
+      "word": "enrollment",
+      "gloss": "登记",
+      "first_ch": 1
+    },
+    {
+      "word": "hemisphere",
+      "gloss": "半球",
+      "first_ch": 1
+    },
+    {
+      "word": "monopolise",
+      "gloss": "垄断",
+      "first_ch": 1
+    }
+  ]
+}

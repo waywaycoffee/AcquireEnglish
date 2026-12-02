@@ -1,0 +1,582 @@
+{
+  "file": "125_末世_荒原之后.md",
+  "book_id": "curriculum_k12",
+  "book_title": "义务教育课标适配",
+  "novel_title": "荒原之后",
+  "genre": "末世",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": true,
+          "mark": "【guys 各位】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": true,
+          "mark": "【love 爱】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": true,
+          "mark": "【talk 谈话】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": true,
+          "mark": "【want 需要的东西】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": true,
+          "mark": "【word 话】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": true,
+          "mark": "【sorry 难过的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": true,
+          "mark": "【still 蒸馏室】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": true,
+          "mark": "【people 人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": true,
+          "mark": "【school 学校】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": true,
+          "mark": "【call 呼叫】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": true,
+          "mark": "【course 课程】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "call",
+      "gloss": "呼叫",
+      "first_ch": 2
+    },
+    {
+      "word": "guys",
+      "gloss": "各位",
+      "first_ch": 1
+    },
+    {
+      "word": "love",
+      "gloss": "爱",
+      "first_ch": 1
+    },
+    {
+      "word": "talk",
+      "gloss": "谈话",
+      "first_ch": 1
+    },
+    {
+      "word": "want",
+      "gloss": "需要的东西",
+      "first_ch": 1
+    },
+    {
+      "word": "word",
+      "gloss": "话",
+      "first_ch": 1
+    },
+    {
+      "word": "sorry",
+      "gloss": "难过的",
+      "first_ch": 1
+    },
+    {
+      "word": "still",
+      "gloss": "蒸馏室",
+      "first_ch": 1
+    },
+    {
+      "word": "course",
+      "gloss": "课程",
+      "first_ch": 2
+    },
+    {
+      "word": "people",
+      "gloss": "人",
+      "first_ch": 1
+    },
+    {
+      "word": "school",
+      "gloss": "学校",
+      "first_ch": 1
+    }
+  ]
+}

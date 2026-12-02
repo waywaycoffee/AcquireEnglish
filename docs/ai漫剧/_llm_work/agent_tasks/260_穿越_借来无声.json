@@ -1,0 +1,1099 @@
+{
+  "file": "260_穿越_借来无声.md",
+  "book_id": "lilinji_6aa7010f6992bc27",
+  "book_title": "初中英语大纲词汇",
+  "novel_title": "借来无声",
+  "genre": "穿越",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": true,
+          "mark": "【deaf 聋的】"
+        },
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": true,
+          "mark": "【feet 脚】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": true,
+          "mark": "【july 七月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": true,
+          "mark": "【india 印度】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": true,
+          "mark": "【maths 数学】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": true,
+          "mark": "【music 音乐】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": true,
+          "mark": "【monday 星期一】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": true,
+          "mark": "【america 美洲】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": true,
+          "mark": "【biscuit 小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": true,
+          "mark": "【england 英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": true,
+          "mark": "【giraffe 长颈鹿】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": true,
+          "mark": "【hospital 医院】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": true,
+          "mark": "【november 十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": true,
+          "mark": "【difficulty 困难】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": true,
+          "mark": "【laboratory 实验室】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": true,
+          "mark": "【asia 亚洲】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": true,
+          "mark": "【cannot 不能】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": true,
+          "mark": "【handbag 手提包】"
+        },
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "asia",
+      "gloss": "亚洲",
+      "first_ch": 2
+    },
+    {
+      "word": "deaf",
+      "gloss": "聋的",
+      "first_ch": 1
+    },
+    {
+      "word": "feet",
+      "gloss": "脚",
+      "first_ch": 1
+    },
+    {
+      "word": "july",
+      "gloss": "七月",
+      "first_ch": 1
+    },
+    {
+      "word": "india",
+      "gloss": "印度",
+      "first_ch": 1
+    },
+    {
+      "word": "maths",
+      "gloss": "数学",
+      "first_ch": 1
+    },
+    {
+      "word": "music",
+      "gloss": "音乐",
+      "first_ch": 1
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "cannot",
+      "gloss": "不能",
+      "first_ch": 2
+    },
+    {
+      "word": "monday",
+      "gloss": "星期一",
+      "first_ch": 1
+    },
+    {
+      "word": "america",
+      "gloss": "美洲",
+      "first_ch": 1
+    },
+    {
+      "word": "biscuit",
+      "gloss": "小点心",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "england",
+      "gloss": "英格兰",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "giraffe",
+      "gloss": "长颈鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "handbag",
+      "gloss": "手提包",
+      "first_ch": 2
+    },
+    {
+      "word": "hospital",
+      "gloss": "医院",
+      "first_ch": 1
+    },
+    {
+      "word": "november",
+      "gloss": "十一月",
+      "first_ch": 1
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 1
+    },
+    {
+      "word": "difficulty",
+      "gloss": "困难",
+      "first_ch": 1
+    },
+    {
+      "word": "laboratory",
+      "gloss": "实验室",
+      "first_ch": 1
+    }
+  ]
+}

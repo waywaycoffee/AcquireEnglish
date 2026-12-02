@@ -1,0 +1,1099 @@
+{
+  "file": "400_穿越_异乡落子.md",
+  "book_id": "lilinji_e5c2d3561a7ca18b",
+  "book_title": "2016初中词汇乱序版",
+  "novel_title": "异乡落子",
+  "genre": "穿越",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": true,
+          "mark": "【crowd 群众】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": true,
+          "mark": "【march 三月】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": true,
+          "mark": "【never 从未】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": true,
+          "mark": "【owner 所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": true,
+          "mark": "【thief 小偷】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": true,
+          "mark": "【monday 星期一】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": true,
+          "mark": "【singer 歌手】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": true,
+          "mark": "【turtle 龟】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": true,
+          "mark": "【wallet 钱包】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": true,
+          "mark": "【haircut 理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": true,
+          "mark": "【handbag 手提包】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": true,
+          "mark": "【yoghurt 酸奶】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": true,
+          "mark": "【internet 因特网】"
+        },
+        {
+          "word": "restroom",
+          "gloss": "厕所",
+          "first": true,
+          "mark": "【restroom 厕所】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": true,
+          "mark": "【strategy 战略】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": true,
+          "mark": "【suitcase 手提箱】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": true,
+          "mark": "【kilometer 公里】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": true,
+          "mark": "【sometimes 有时】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": true,
+          "mark": "【wednesday 星期三】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "math",
+          "gloss": "数学",
+          "first": true,
+          "mark": "【math 数学】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": true,
+          "mark": "【turkey 土耳其】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": true,
+          "mark": "【semester 学期】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "restroom",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "restroom【厕所】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "math",
+          "gloss": "数学",
+          "first": false,
+          "mark": "math【数学】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "restroom",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "restroom【厕所】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "math",
+          "gloss": "数学",
+          "first": false,
+          "mark": "math【数学】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "restroom",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "restroom【厕所】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "math",
+          "gloss": "数学",
+          "first": false,
+          "mark": "math【数学】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "restroom",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "restroom【厕所】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "math",
+          "gloss": "数学",
+          "first": false,
+          "mark": "math【数学】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "restroom",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "restroom【厕所】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "math",
+          "gloss": "数学",
+          "first": false,
+          "mark": "math【数学】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "restroom",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "restroom【厕所】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "math",
+          "gloss": "数学",
+          "first": false,
+          "mark": "math【数学】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "math",
+      "gloss": "数学",
+      "first_ch": 2
+    },
+    {
+      "word": "crowd",
+      "gloss": "群众",
+      "first_ch": 1
+    },
+    {
+      "word": "march",
+      "gloss": "三月",
+      "first_ch": 1
+    },
+    {
+      "word": "never",
+      "gloss": "从未",
+      "first_ch": 1
+    },
+    {
+      "word": "owner",
+      "gloss": "所有者",
+      "first_ch": 1
+    },
+    {
+      "word": "thief",
+      "gloss": "小偷",
+      "first_ch": 1
+    },
+    {
+      "word": "monday",
+      "gloss": "星期一",
+      "first_ch": 1
+    },
+    {
+      "word": "singer",
+      "gloss": "歌手",
+      "first_ch": 1
+    },
+    {
+      "word": "turkey",
+      "gloss": "土耳其",
+      "first_ch": 2
+    },
+    {
+      "word": "turtle",
+      "gloss": "龟",
+      "first_ch": 1
+    },
+    {
+      "word": "wallet",
+      "gloss": "钱包",
+      "first_ch": 1
+    },
+    {
+      "word": "haircut",
+      "gloss": "理发",
+      "first_ch": 1
+    },
+    {
+      "word": "handbag",
+      "gloss": "手提包",
+      "first_ch": 1
+    },
+    {
+      "word": "yoghurt",
+      "gloss": "酸奶",
+      "first_ch": 1
+    },
+    {
+      "word": "internet",
+      "gloss": "因特网",
+      "first_ch": 1
+    },
+    {
+      "word": "restroom",
+      "gloss": "厕所",
+      "first_ch": 1
+    },
+    {
+      "word": "semester",
+      "gloss": "学期",
+      "first_ch": 2
+    },
+    {
+      "word": "strategy",
+      "gloss": "战略",
+      "first_ch": 1
+    },
+    {
+      "word": "suitcase",
+      "gloss": "手提箱",
+      "first_ch": 1
+    },
+    {
+      "word": "kilometer",
+      "gloss": "公里",
+      "first_ch": 1
+    },
+    {
+      "word": "sometimes",
+      "gloss": "有时",
+      "first_ch": 1
+    },
+    {
+      "word": "wednesday",
+      "gloss": "星期三",
+      "first_ch": 1
+    }
+  ]
+}

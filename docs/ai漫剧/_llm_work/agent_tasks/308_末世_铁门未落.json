@@ -1,0 +1,2180 @@
+{
+  "file": "308_末世_铁门未落.md",
+  "book_id": "lilinji_97ac867933839f29",
+  "book_title": "2016雅思词汇胜经",
+  "novel_title": "铁门未落",
+  "genre": "末世",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": true,
+          "mark": "【smog 烟雾】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": true,
+          "mark": "【dusty 落满灰尘的】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": true,
+          "mark": "【fibre 纤维】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": true,
+          "mark": "【theft 盗窃】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": true,
+          "mark": "【denote 表示】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "nought",
+          "gloss": "零",
+          "first": true,
+          "mark": "【nought 零】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": true,
+          "mark": "【remind 提醒】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": true,
+          "mark": "【rhythm 节奏】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": true,
+          "mark": "【rumour 谣言】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": true,
+          "mark": "【suburb 郊区】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": true,
+          "mark": "【tricky 狡猾的】"
+        },
+        {
+          "word": "vapour",
+          "gloss": "蒸气",
+          "first": true,
+          "mark": "【vapour 蒸气】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": true,
+          "mark": "【concept 观念】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": true,
+          "mark": "【deprive 使丧失】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": true,
+          "mark": "【evident 明显的】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": true,
+          "mark": "【immerse 沉浸】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": true,
+          "mark": "【leaflet 小叶】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": true,
+          "mark": "【mansion 大厦】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": true,
+          "mark": "【prolong 延长】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": true,
+          "mark": "【appetite 食欲】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【comprise 包含】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": true,
+          "mark": "【ejection 喷出】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": true,
+          "mark": "【gigantic 巨大的】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": true,
+          "mark": "【holistic 整体的】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": true,
+          "mark": "【majority 多数】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": true,
+          "mark": "【nicotine 尼古丁】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": true,
+          "mark": "【paradise 天堂】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": true,
+          "mark": "【signpost 路标】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": true,
+          "mark": "【cafeteria 自助餐厅】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": true,
+          "mark": "【committee 委员会】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": true,
+          "mark": "【eliminate 消除】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": true,
+          "mark": "【guideline 指导方针】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": true,
+          "mark": "【historian 历史学家】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": true,
+          "mark": "【pollutant 污染物】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": true,
+          "mark": "【recollect 回忆】"
+        },
+        {
+          "word": "rectangle",
+          "gloss": "矩形",
+          "first": true,
+          "mark": "【rectangle 矩形】"
+        },
+        {
+          "word": "plagiarism",
+          "gloss": "剽窃",
+          "first": true,
+          "mark": "【plagiarism 剽窃】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": true,
+          "mark": "【data 数据】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": true,
+          "mark": "【hostel 旅社】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": true,
+          "mark": "【calorie 卡路里】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": true,
+          "mark": "【utilize 利用】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": true,
+          "mark": "【overview 综述】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": true,
+          "mark": "【intrinsic 本质的】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "vapour",
+          "gloss": "蒸气",
+          "first": false,
+          "mark": "vapour【蒸气】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "rectangle",
+          "gloss": "矩形",
+          "first": false,
+          "mark": "rectangle【矩形】"
+        },
+        {
+          "word": "plagiarism",
+          "gloss": "剽窃",
+          "first": false,
+          "mark": "plagiarism【剽窃】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "nought",
+          "gloss": "零",
+          "first": false,
+          "mark": "nought【零】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "vapour",
+          "gloss": "蒸气",
+          "first": false,
+          "mark": "vapour【蒸气】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "rectangle",
+          "gloss": "矩形",
+          "first": false,
+          "mark": "rectangle【矩形】"
+        },
+        {
+          "word": "plagiarism",
+          "gloss": "剽窃",
+          "first": false,
+          "mark": "plagiarism【剽窃】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "nought",
+          "gloss": "零",
+          "first": false,
+          "mark": "nought【零】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "vapour",
+          "gloss": "蒸气",
+          "first": false,
+          "mark": "vapour【蒸气】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "plagiarism",
+          "gloss": "剽窃",
+          "first": false,
+          "mark": "plagiarism【剽窃】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "nought",
+          "gloss": "零",
+          "first": false,
+          "mark": "nought【零】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "vapour",
+          "gloss": "蒸气",
+          "first": false,
+          "mark": "vapour【蒸气】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "rectangle",
+          "gloss": "矩形",
+          "first": false,
+          "mark": "rectangle【矩形】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "nought",
+          "gloss": "零",
+          "first": false,
+          "mark": "nought【零】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "vapour",
+          "gloss": "蒸气",
+          "first": false,
+          "mark": "vapour【蒸气】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "rectangle",
+          "gloss": "矩形",
+          "first": false,
+          "mark": "rectangle【矩形】"
+        },
+        {
+          "word": "plagiarism",
+          "gloss": "剽窃",
+          "first": false,
+          "mark": "plagiarism【剽窃】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "nought",
+          "gloss": "零",
+          "first": false,
+          "mark": "nought【零】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "vapour",
+          "gloss": "蒸气",
+          "first": false,
+          "mark": "vapour【蒸气】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "rectangle",
+          "gloss": "矩形",
+          "first": false,
+          "mark": "rectangle【矩形】"
+        },
+        {
+          "word": "plagiarism",
+          "gloss": "剽窃",
+          "first": false,
+          "mark": "plagiarism【剽窃】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "nought",
+          "gloss": "零",
+          "first": false,
+          "mark": "nought【零】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "immerse",
+          "gloss": "沉浸",
+          "first": false,
+          "mark": "immerse【沉浸】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "rectangle",
+          "gloss": "矩形",
+          "first": false,
+          "mark": "rectangle【矩形】"
+        },
+        {
+          "word": "plagiarism",
+          "gloss": "剽窃",
+          "first": false,
+          "mark": "plagiarism【剽窃】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "data",
+      "gloss": "数据",
+      "first_ch": 2
+    },
+    {
+      "word": "smog",
+      "gloss": "烟雾",
+      "first_ch": 1
+    },
+    {
+      "word": "dusty",
+      "gloss": "落满灰尘的",
+      "first_ch": 1
+    },
+    {
+      "word": "fibre",
+      "gloss": "纤维",
+      "first_ch": 1
+    },
+    {
+      "word": "theft",
+      "gloss": "盗窃",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "denote",
+      "gloss": "表示",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "hostel",
+      "gloss": "旅社",
+      "first_ch": 2
+    },
+    {
+      "word": "nought",
+      "gloss": "零",
+      "first_ch": 1
+    },
+    {
+      "word": "remind",
+      "gloss": "提醒",
+      "first_ch": 1
+    },
+    {
+      "word": "rhythm",
+      "gloss": "节奏",
+      "first_ch": 1
+    },
+    {
+      "word": "rumour",
+      "gloss": "谣言",
+      "first_ch": 1
+    },
+    {
+      "word": "suburb",
+      "gloss": "郊区",
+      "first_ch": 1
+    },
+    {
+      "word": "tricky",
+      "gloss": "狡猾的",
+      "first_ch": 1
+    },
+    {
+      "word": "vapour",
+      "gloss": "蒸气",
+      "first_ch": 1
+    },
+    {
+      "word": "calorie",
+      "gloss": "卡路里",
+      "first_ch": 2
+    },
+    {
+      "word": "concept",
+      "gloss": "观念",
+      "first_ch": 1
+    },
+    {
+      "word": "deprive",
+      "gloss": "使丧失",
+      "first_ch": 1
+    },
+    {
+      "word": "evident",
+      "gloss": "明显的",
+      "first_ch": 1
+    },
+    {
+      "word": "immerse",
+      "gloss": "沉浸",
+      "first_ch": 1
+    },
+    {
+      "word": "leaflet",
+      "gloss": "小叶",
+      "first_ch": 1
+    },
+    {
+      "word": "mansion",
+      "gloss": "大厦",
+      "first_ch": 1
+    },
+    {
+      "word": "prolong",
+      "gloss": "延长",
+      "first_ch": 1
+    },
+    {
+      "word": "utilize",
+      "gloss": "利用",
+      "first_ch": 2
+    },
+    {
+      "word": "appetite",
+      "gloss": "食欲",
+      "first_ch": 1
+    },
+    {
+      "word": "comprise",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "ejection",
+      "gloss": "喷出",
+      "first_ch": 1
+    },
+    {
+      "word": "gigantic",
+      "gloss": "巨大的",
+      "first_ch": 1
+    },
+    {
+      "word": "holistic",
+      "gloss": "整体的",
+      "first_ch": 1
+    },
+    {
+      "word": "majority",
+      "gloss": "多数",
+      "first_ch": 1
+    },
+    {
+      "word": "nicotine",
+      "gloss": "尼古丁",
+      "first_ch": 1
+    },
+    {
+      "word": "overview",
+      "gloss": "综述",
+      "first_ch": 2
+    },
+    {
+      "word": "paradise",
+      "gloss": "天堂",
+      "first_ch": 1
+    },
+    {
+      "word": "signpost",
+      "gloss": "路标",
+      "first_ch": 1
+    },
+    {
+      "word": "cafeteria",
+      "gloss": "自助餐厅",
+      "first_ch": 1
+    },
+    {
+      "word": "committee",
+      "gloss": "委员会",
+      "first_ch": 1
+    },
+    {
+      "word": "eliminate",
+      "gloss": "消除",
+      "first_ch": 1
+    },
+    {
+      "word": "guideline",
+      "gloss": "指导方针",
+      "first_ch": 1
+    },
+    {
+      "word": "historian",
+      "gloss": "历史学家",
+      "first_ch": 1
+    },
+    {
+      "word": "intrinsic",
+      "gloss": "本质的",
+      "first_ch": 2
+    },
+    {
+      "word": "pollutant",
+      "gloss": "污染物",
+      "first_ch": 1
+    },
+    {
+      "word": "recollect",
+      "gloss": "回忆",
+      "first_ch": 1
+    },
+    {
+      "word": "rectangle",
+      "gloss": "矩形",
+      "first_ch": 1
+    },
+    {
+      "word": "plagiarism",
+      "gloss": "剽窃",
+      "first_ch": 1
+    }
+  ]
+}

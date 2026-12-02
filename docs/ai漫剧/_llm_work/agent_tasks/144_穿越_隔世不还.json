@@ -1,0 +1,582 @@
+{
+  "file": "144_穿越_隔世不还.md",
+  "book_id": "junior_high_core",
+  "book_title": "初中核心",
+  "novel_title": "隔世不还",
+  "genre": "穿越",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": true,
+          "mark": "【long 长的】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": true,
+          "mark": "【doing 行为】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": true,
+          "mark": "【heart 心】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": true,
+          "mark": "【never 从不】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": true,
+          "mark": "【night 夜】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": true,
+          "mark": "【three 三】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": true,
+          "mark": "【always 总是】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": true,
+          "mark": "【trying 难受的】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": true,
+          "mark": "【wanted 被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": true,
+          "mark": "【fine 罚款】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": true,
+          "mark": "【killed 被杀死的】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "fine",
+      "gloss": "罚款",
+      "first_ch": 2
+    },
+    {
+      "word": "long",
+      "gloss": "长的",
+      "first_ch": 1
+    },
+    {
+      "word": "doing",
+      "gloss": "行为",
+      "first_ch": 1
+    },
+    {
+      "word": "heart",
+      "gloss": "心",
+      "first_ch": 1
+    },
+    {
+      "word": "never",
+      "gloss": "从不",
+      "first_ch": 1
+    },
+    {
+      "word": "night",
+      "gloss": "夜",
+      "first_ch": 1
+    },
+    {
+      "word": "three",
+      "gloss": "三",
+      "first_ch": 1
+    },
+    {
+      "word": "always",
+      "gloss": "总是",
+      "first_ch": 1
+    },
+    {
+      "word": "killed",
+      "gloss": "被杀死的",
+      "first_ch": 2
+    },
+    {
+      "word": "trying",
+      "gloss": "难受的",
+      "first_ch": 1
+    },
+    {
+      "word": "wanted",
+      "gloss": "被通缉的",
+      "first_ch": 1
+    }
+  ]
+}

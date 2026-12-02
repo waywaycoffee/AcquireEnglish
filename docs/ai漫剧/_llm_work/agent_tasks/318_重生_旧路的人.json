@@ -1,0 +1,2180 @@
+{
+  "file": "318_重生_旧路的人.md",
+  "book_id": "lilinji_a16760be93ce59c8",
+  "book_title": "英语专业四级大纲词汇",
+  "novel_title": "旧路的人",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": true,
+          "mark": "【beer 啤酒】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": true,
+          "mark": "【byte 字节】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": true,
+          "mark": "【chef 厨师】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【aloud 大声地】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": true,
+          "mark": "【arabia 阿拉伯半岛】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": true,
+          "mark": "【brunch 早午餐】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": true,
+          "mark": "【chilly 寒冷的】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": true,
+          "mark": "【alcohol 酒精】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": true,
+          "mark": "【angrily 愤怒地】"
+        },
+        {
+          "word": "baptism",
+          "gloss": "洗礼",
+          "first": true,
+          "mark": "【baptism 洗礼】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": true,
+          "mark": "【biology 生物】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": true,
+          "mark": "【burglar 夜贼】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": true,
+          "mark": "【cannery 罐头工厂】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": true,
+          "mark": "【ceiling 天花板】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": true,
+          "mark": "【colonel 陆军上校】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": true,
+          "mark": "【accustom 使习惯于】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": true,
+          "mark": "【airforce 空军】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【airplane 飞机】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": true,
+          "mark": "【assassin 刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": true,
+          "mark": "【autonomy 自治】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": true,
+          "mark": "【bookcase 书柜】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": true,
+          "mark": "【botanist 植物学家】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": true,
+          "mark": "【calculus 结石】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": true,
+          "mark": "【cemetery 墓地】"
+        },
+        {
+          "word": "clinical",
+          "gloss": "临床的",
+          "first": true,
+          "mark": "【clinical 临床的】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": true,
+          "mark": "【afternoon 午后】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": true,
+          "mark": "【antarctic 南极的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": true,
+          "mark": "【badminton 羽毛球】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": true,
+          "mark": "【basically 主要地】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": true,
+          "mark": "【boyfriend 男朋友】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": true,
+          "mark": "【carefully 小心地】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": true,
+          "mark": "【cigarette 香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": true,
+          "mark": "【communism 共产主义】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": true,
+          "mark": "【absolutely 绝对地】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": true,
+          "mark": "【aristocrat 贵族】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": true,
+          "mark": "【astronomer 天文学家】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": true,
+          "mark": "【bridegroom 新郎】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": true,
+          "mark": "【amid 在其中】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": true,
+          "mark": "【clause 条款】"
+        },
+        {
+          "word": "coconut",
+          "gloss": "椰子",
+          "first": true,
+          "mark": "【coconut 椰子】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": true,
+          "mark": "【bookshop 书店】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": true,
+          "mark": "【arrogance 自大】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": true,
+          "mark": "【additional 附加的】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "baptism",
+          "gloss": "洗礼",
+          "first": false,
+          "mark": "baptism【洗礼】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "clinical",
+          "gloss": "临床的",
+          "first": false,
+          "mark": "clinical【临床的】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "baptism",
+          "gloss": "洗礼",
+          "first": false,
+          "mark": "baptism【洗礼】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "coconut",
+          "gloss": "椰子",
+          "first": false,
+          "mark": "coconut【椰子】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "clinical",
+          "gloss": "临床的",
+          "first": false,
+          "mark": "clinical【临床的】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "coconut",
+          "gloss": "椰子",
+          "first": false,
+          "mark": "coconut【椰子】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "clinical",
+          "gloss": "临床的",
+          "first": false,
+          "mark": "clinical【临床的】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "baptism",
+          "gloss": "洗礼",
+          "first": false,
+          "mark": "baptism【洗礼】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "coconut",
+          "gloss": "椰子",
+          "first": false,
+          "mark": "coconut【椰子】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "baptism",
+          "gloss": "洗礼",
+          "first": false,
+          "mark": "baptism【洗礼】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "coconut",
+          "gloss": "椰子",
+          "first": false,
+          "mark": "coconut【椰子】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "clinical",
+          "gloss": "临床的",
+          "first": false,
+          "mark": "clinical【临床的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "baptism",
+          "gloss": "洗礼",
+          "first": false,
+          "mark": "baptism【洗礼】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "coconut",
+          "gloss": "椰子",
+          "first": false,
+          "mark": "coconut【椰子】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "clinical",
+          "gloss": "临床的",
+          "first": false,
+          "mark": "clinical【临床的】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "baptism",
+          "gloss": "洗礼",
+          "first": false,
+          "mark": "baptism【洗礼】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "coconut",
+          "gloss": "椰子",
+          "first": false,
+          "mark": "coconut【椰子】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "clinical",
+          "gloss": "临床的",
+          "first": false,
+          "mark": "clinical【临床的】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "amid",
+      "gloss": "在其中",
+      "first_ch": 2
+    },
+    {
+      "word": "beer",
+      "gloss": "啤酒",
+      "first_ch": 1
+    },
+    {
+      "word": "byte",
+      "gloss": "字节",
+      "first_ch": 1
+    },
+    {
+      "word": "chef",
+      "gloss": "厨师",
+      "first_ch": 1
+    },
+    {
+      "word": "aloud",
+      "gloss": "大声地",
+      "first_ch": 1
+    },
+    {
+      "word": "arabia",
+      "gloss": "阿拉伯半岛",
+      "first_ch": 1
+    },
+    {
+      "word": "brunch",
+      "gloss": "早午餐",
+      "first_ch": 1
+    },
+    {
+      "word": "chilly",
+      "gloss": "寒冷的",
+      "first_ch": 1
+    },
+    {
+      "word": "clause",
+      "gloss": "条款",
+      "first_ch": 2
+    },
+    {
+      "word": "alcohol",
+      "gloss": "酒精",
+      "first_ch": 1
+    },
+    {
+      "word": "angrily",
+      "gloss": "愤怒地",
+      "first_ch": 1
+    },
+    {
+      "word": "baptism",
+      "gloss": "洗礼",
+      "first_ch": 1
+    },
+    {
+      "word": "biology",
+      "gloss": "生物",
+      "first_ch": 1
+    },
+    {
+      "word": "burglar",
+      "gloss": "夜贼",
+      "first_ch": 1
+    },
+    {
+      "word": "cannery",
+      "gloss": "罐头工厂",
+      "first_ch": 1
+    },
+    {
+      "word": "ceiling",
+      "gloss": "天花板",
+      "first_ch": 1
+    },
+    {
+      "word": "coconut",
+      "gloss": "椰子",
+      "first_ch": 2
+    },
+    {
+      "word": "colonel",
+      "gloss": "陆军上校",
+      "first_ch": 1
+    },
+    {
+      "word": "accustom",
+      "gloss": "使习惯于",
+      "first_ch": 1
+    },
+    {
+      "word": "airforce",
+      "gloss": "空军",
+      "first_ch": 1
+    },
+    {
+      "word": "airplane",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "assassin",
+      "gloss": "刺客",
+      "first_ch": 1
+    },
+    {
+      "word": "autonomy",
+      "gloss": "自治",
+      "first_ch": 1
+    },
+    {
+      "word": "bookcase",
+      "gloss": "书柜",
+      "first_ch": 1
+    },
+    {
+      "word": "bookshop",
+      "gloss": "书店",
+      "first_ch": 2
+    },
+    {
+      "word": "botanist",
+      "gloss": "植物学家",
+      "first_ch": 1
+    },
+    {
+      "word": "calculus",
+      "gloss": "结石",
+      "first_ch": 1
+    },
+    {
+      "word": "cemetery",
+      "gloss": "墓地",
+      "first_ch": 1
+    },
+    {
+      "word": "clinical",
+      "gloss": "临床的",
+      "first_ch": 1
+    },
+    {
+      "word": "afternoon",
+      "gloss": "午后",
+      "first_ch": 1
+    },
+    {
+      "word": "antarctic",
+      "gloss": "南极的",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "arrogance",
+      "gloss": "自大",
+      "first_ch": 2
+    },
+    {
+      "word": "badminton",
+      "gloss": "羽毛球",
+      "first_ch": 1
+    },
+    {
+      "word": "basically",
+      "gloss": "主要地",
+      "first_ch": 1
+    },
+    {
+      "word": "boyfriend",
+      "gloss": "男朋友",
+      "first_ch": 1
+    },
+    {
+      "word": "carefully",
+      "gloss": "小心地",
+      "first_ch": 1
+    },
+    {
+      "word": "cigarette",
+      "gloss": "香烟",
+      "first_ch": 1
+    },
+    {
+      "word": "communism",
+      "gloss": "共产主义",
+      "first_ch": 1
+    },
+    {
+      "word": "absolutely",
+      "gloss": "绝对地",
+      "first_ch": 1
+    },
+    {
+      "word": "additional",
+      "gloss": "附加的",
+      "first_ch": 2
+    },
+    {
+      "word": "aristocrat",
+      "gloss": "贵族",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomer",
+      "gloss": "天文学家",
+      "first_ch": 1
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 1
+    },
+    {
+      "word": "bridegroom",
+      "gloss": "新郎",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,1663 @@
+{
+  "file": "359_修仙_洞天不语.md",
+  "book_id": "lilinji_c2cd4459680ba51c",
+  "book_title": "颠覆高考词汇快速记忆图谱",
+  "novel_title": "洞天不语",
+  "genre": "修仙",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": true,
+          "mark": "【pear 梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": true,
+          "mark": "【rely 依靠】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": true,
+          "mark": "【cigar 雪茄】"
+        },
+        {
+          "word": "miner",
+          "gloss": "矿工",
+          "first": true,
+          "mark": "【miner 矿工】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": true,
+          "mark": "【onion 洋葱】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": true,
+          "mark": "【thief 小偷】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": true,
+          "mark": "【hostel 旅社】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": true,
+          "mark": "【waiter 服务员】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【baggage 行李】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": true,
+          "mark": "【careful 仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": true,
+          "mark": "【ceiling 天花板】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": true,
+          "mark": "【foresee 预见】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮箱",
+          "first": true,
+          "mark": "【postbox 邮箱】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": true,
+          "mark": "【seaweed 海藻】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": true,
+          "mark": "【bookcase 书柜】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": true,
+          "mark": "【bungalow 平房】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": true,
+          "mark": "【duckling 小鸭子】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": true,
+          "mark": "【employer 雇主】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": true,
+          "mark": "【forehead 额】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": true,
+          "mark": "【overcoat 大衣】"
+        },
+        {
+          "word": "playroom",
+          "gloss": "游戏室",
+          "first": true,
+          "mark": "【playroom 游戏室】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": true,
+          "mark": "【softball 垒球】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": true,
+          "mark": "【backwards 倒】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": true,
+          "mark": "【badminton 羽毛球】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": true,
+          "mark": "【cafeteria 自助餐厅】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": true,
+          "mark": "【developed 发达的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": true,
+          "mark": "【political 政治的】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": true,
+          "mark": "【pollution 污染】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": true,
+          "mark": "【discourage 阻止】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": true,
+          "mark": "【kilo 千克】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": true,
+          "mark": "【teapot 茶壶】"
+        },
+        {
+          "word": "bathrobe",
+          "gloss": "浴衣",
+          "first": true,
+          "mark": "【bathrobe 浴衣】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": true,
+          "mark": "【reviewer 评论者】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": true,
+          "mark": "【traveller 旅行者】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "miner",
+          "gloss": "矿工",
+          "first": false,
+          "mark": "miner【矿工】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "postbox【邮箱】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "playroom",
+          "gloss": "游戏室",
+          "first": false,
+          "mark": "playroom【游戏室】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "miner",
+          "gloss": "矿工",
+          "first": false,
+          "mark": "miner【矿工】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "postbox【邮箱】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "bathrobe",
+          "gloss": "浴衣",
+          "first": false,
+          "mark": "bathrobe【浴衣】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "playroom",
+          "gloss": "游戏室",
+          "first": false,
+          "mark": "playroom【游戏室】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "miner",
+          "gloss": "矿工",
+          "first": false,
+          "mark": "miner【矿工】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "postbox【邮箱】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "bathrobe",
+          "gloss": "浴衣",
+          "first": false,
+          "mark": "bathrobe【浴衣】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "playroom",
+          "gloss": "游戏室",
+          "first": false,
+          "mark": "playroom【游戏室】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "postbox【邮箱】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "bathrobe",
+          "gloss": "浴衣",
+          "first": false,
+          "mark": "bathrobe【浴衣】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "playroom",
+          "gloss": "游戏室",
+          "first": false,
+          "mark": "playroom【游戏室】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "miner",
+          "gloss": "矿工",
+          "first": false,
+          "mark": "miner【矿工】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "postbox【邮箱】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "bathrobe",
+          "gloss": "浴衣",
+          "first": false,
+          "mark": "bathrobe【浴衣】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "playroom",
+          "gloss": "游戏室",
+          "first": false,
+          "mark": "playroom【游戏室】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "miner",
+          "gloss": "矿工",
+          "first": false,
+          "mark": "miner【矿工】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "bathrobe",
+          "gloss": "浴衣",
+          "first": false,
+          "mark": "bathrobe【浴衣】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "playroom",
+          "gloss": "游戏室",
+          "first": false,
+          "mark": "playroom【游戏室】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "miner",
+          "gloss": "矿工",
+          "first": false,
+          "mark": "miner【矿工】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "postbox【邮箱】"
+        },
+        {
+          "word": "bathrobe",
+          "gloss": "浴衣",
+          "first": false,
+          "mark": "bathrobe【浴衣】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "kilo",
+      "gloss": "千克",
+      "first_ch": 2
+    },
+    {
+      "word": "pear",
+      "gloss": "梨树",
+      "first_ch": 1
+    },
+    {
+      "word": "rely",
+      "gloss": "依靠",
+      "first_ch": 1
+    },
+    {
+      "word": "cigar",
+      "gloss": "雪茄",
+      "first_ch": 1
+    },
+    {
+      "word": "miner",
+      "gloss": "矿工",
+      "first_ch": 1
+    },
+    {
+      "word": "onion",
+      "gloss": "洋葱",
+      "first_ch": 1
+    },
+    {
+      "word": "thief",
+      "gloss": "小偷",
+      "first_ch": 1
+    },
+    {
+      "word": "hostel",
+      "gloss": "旅社",
+      "first_ch": 1
+    },
+    {
+      "word": "teapot",
+      "gloss": "茶壶",
+      "first_ch": 2
+    },
+    {
+      "word": "waiter",
+      "gloss": "服务员",
+      "first_ch": 1
+    },
+    {
+      "word": "baggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "careful",
+      "gloss": "仔细的",
+      "first_ch": 1
+    },
+    {
+      "word": "ceiling",
+      "gloss": "天花板",
+      "first_ch": 1
+    },
+    {
+      "word": "foresee",
+      "gloss": "预见",
+      "first_ch": 1
+    },
+    {
+      "word": "postbox",
+      "gloss": "邮箱",
+      "first_ch": 1
+    },
+    {
+      "word": "seaweed",
+      "gloss": "海藻",
+      "first_ch": 1
+    },
+    {
+      "word": "bathrobe",
+      "gloss": "浴衣",
+      "first_ch": 2
+    },
+    {
+      "word": "bookcase",
+      "gloss": "书柜",
+      "first_ch": 1
+    },
+    {
+      "word": "bungalow",
+      "gloss": "平房",
+      "first_ch": 1
+    },
+    {
+      "word": "duckling",
+      "gloss": "小鸭子",
+      "first_ch": 1
+    },
+    {
+      "word": "employer",
+      "gloss": "雇主",
+      "first_ch": 1
+    },
+    {
+      "word": "forehead",
+      "gloss": "额",
+      "first_ch": 1
+    },
+    {
+      "word": "overcoat",
+      "gloss": "大衣",
+      "first_ch": 1
+    },
+    {
+      "word": "playroom",
+      "gloss": "游戏室",
+      "first_ch": 1
+    },
+    {
+      "word": "reviewer",
+      "gloss": "评论者",
+      "first_ch": 2
+    },
+    {
+      "word": "softball",
+      "gloss": "垒球",
+      "first_ch": 1
+    },
+    {
+      "word": "backwards",
+      "gloss": "倒",
+      "first_ch": 1
+    },
+    {
+      "word": "badminton",
+      "gloss": "羽毛球",
+      "first_ch": 1
+    },
+    {
+      "word": "cafeteria",
+      "gloss": "自助餐厅",
+      "first_ch": 1
+    },
+    {
+      "word": "developed",
+      "gloss": "发达的",
+      "first_ch": 1
+    },
+    {
+      "word": "political",
+      "gloss": "政治的",
+      "first_ch": 1
+    },
+    {
+      "word": "pollution",
+      "gloss": "污染",
+      "first_ch": 1
+    },
+    {
+      "word": "traveller",
+      "gloss": "旅行者",
+      "first_ch": 2
+    },
+    {
+      "word": "discourage",
+      "gloss": "阻止",
+      "first_ch": 1
+    }
+  ]
+}

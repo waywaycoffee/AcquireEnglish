@@ -1,0 +1,2180 @@
+{
+  "file": "460_都市_霓虹有光.md",
+  "book_id": "word_atlas_b2",
+  "book_title": "情景插画词书 · B2",
+  "novel_title": "霓虹有光",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "moss",
+          "gloss": "苔藓",
+          "first": true,
+          "mark": "【moss 苔藓】"
+        },
+        {
+          "word": "omit",
+          "gloss": "省略",
+          "first": true,
+          "mark": "【omit 省略】"
+        },
+        {
+          "word": "pail",
+          "gloss": "提桶",
+          "first": true,
+          "mark": "【pail 提桶】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": true,
+          "mark": "【ashore 向岸上】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": true,
+          "mark": "【bungee 弹力绳】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": true,
+          "mark": "【coffin 棺材】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": true,
+          "mark": "【forbid 禁止】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": true,
+          "mark": "【marble 大理石】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": true,
+          "mark": "【bouquet 花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": true,
+          "mark": "【bravery 勇敢】"
+        },
+        {
+          "word": "embassy",
+          "gloss": "大使馆",
+          "first": true,
+          "mark": "【embassy 大使馆】"
+        },
+        {
+          "word": "oceania",
+          "gloss": "大洋洲",
+          "first": true,
+          "mark": "【oceania 大洋洲】"
+        },
+        {
+          "word": "ballroom",
+          "gloss": "舞厅",
+          "first": true,
+          "mark": "【ballroom 舞厅】"
+        },
+        {
+          "word": "downside",
+          "gloss": "缺点",
+          "first": true,
+          "mark": "【downside 缺点】"
+        },
+        {
+          "word": "fortress",
+          "gloss": "堡垒",
+          "first": true,
+          "mark": "【fortress 堡垒】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【handbook 手册】"
+        },
+        {
+          "word": "heritage",
+          "gloss": "文化遗产",
+          "first": true,
+          "mark": "【heritage 文化遗产】"
+        },
+        {
+          "word": "hillside",
+          "gloss": "山坡",
+          "first": true,
+          "mark": "【hillside 山坡】"
+        },
+        {
+          "word": "narrator",
+          "gloss": "叙述者",
+          "first": true,
+          "mark": "【narrator 叙述者】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": true,
+          "mark": "【optimism 乐观】"
+        },
+        {
+          "word": "teamwork",
+          "gloss": "团队合作",
+          "first": true,
+          "mark": "【teamwork 团队合作】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": true,
+          "mark": "【telegram 电报】"
+        },
+        {
+          "word": "tracking",
+          "gloss": "追踪",
+          "first": true,
+          "mark": "【tracking 追踪】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminium 铝】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": true,
+          "mark": "【commander 指挥官】"
+        },
+        {
+          "word": "craftsman",
+          "gloss": "工匠",
+          "first": true,
+          "mark": "【craftsman 工匠】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": true,
+          "mark": "【livestock 牲畜】"
+        },
+        {
+          "word": "accounting",
+          "gloss": "会计",
+          "first": true,
+          "mark": "【accounting 会计】"
+        },
+        {
+          "word": "alcoholism",
+          "gloss": "酒精依赖",
+          "first": true,
+          "mark": "【alcoholism 酒精依赖】"
+        },
+        {
+          "word": "fertilizer",
+          "gloss": "肥料",
+          "first": true,
+          "mark": "【fertilizer 肥料】"
+        },
+        {
+          "word": "indication",
+          "gloss": "迹象",
+          "first": true,
+          "mark": "【indication 迹象】"
+        },
+        {
+          "word": "industrial",
+          "gloss": "工业的",
+          "first": true,
+          "mark": "【industrial 工业的】"
+        },
+        {
+          "word": "mass media",
+          "gloss": "大众传媒",
+          "first": true,
+          "mark": "【mass media 大众传媒】"
+        },
+        {
+          "word": "renovation",
+          "gloss": "翻修",
+          "first": true,
+          "mark": "【renovation 翻修】"
+        },
+        {
+          "word": "reputation",
+          "gloss": "名声",
+          "first": true,
+          "mark": "【reputation 名声】"
+        },
+        {
+          "word": "subjective",
+          "gloss": "主观的",
+          "first": true,
+          "mark": "【subjective 主观的】"
+        },
+        {
+          "word": "technician",
+          "gloss": "技术员",
+          "first": true,
+          "mark": "【technician 技术员】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": true,
+          "mark": "【wholesaler 批发商】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "acre",
+          "gloss": "英亩",
+          "first": true,
+          "mark": "【acre 英亩】"
+        },
+        {
+          "word": "drowsy",
+          "gloss": "昏昏欲睡的",
+          "first": true,
+          "mark": "【drowsy 昏昏欲睡的】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": true,
+          "mark": "【diameter 直径】"
+        },
+        {
+          "word": "pamphlet",
+          "gloss": "小册子",
+          "first": true,
+          "mark": "【pamphlet 小册子】"
+        },
+        {
+          "word": "accelerate",
+          "gloss": "加速",
+          "first": true,
+          "mark": "【accelerate 加速】"
+        },
+        {
+          "word": "repeatedly",
+          "gloss": "反复地",
+          "first": true,
+          "mark": "【repeatedly 反复地】"
+        },
+        {
+          "word": "omit",
+          "gloss": "省略",
+          "first": false,
+          "mark": "omit【省略】"
+        },
+        {
+          "word": "pail",
+          "gloss": "提桶",
+          "first": false,
+          "mark": "pail【提桶】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "embassy",
+          "gloss": "大使馆",
+          "first": false,
+          "mark": "embassy【大使馆】"
+        },
+        {
+          "word": "oceania",
+          "gloss": "大洋洲",
+          "first": false,
+          "mark": "oceania【大洋洲】"
+        },
+        {
+          "word": "ballroom",
+          "gloss": "舞厅",
+          "first": false,
+          "mark": "ballroom【舞厅】"
+        },
+        {
+          "word": "fortress",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fortress【堡垒】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "heritage",
+          "gloss": "文化遗产",
+          "first": false,
+          "mark": "heritage【文化遗产】"
+        },
+        {
+          "word": "hillside",
+          "gloss": "山坡",
+          "first": false,
+          "mark": "hillside【山坡】"
+        },
+        {
+          "word": "narrator",
+          "gloss": "叙述者",
+          "first": false,
+          "mark": "narrator【叙述者】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "tracking",
+          "gloss": "追踪",
+          "first": false,
+          "mark": "tracking【追踪】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "craftsman",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "craftsman【工匠】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "alcoholism",
+          "gloss": "酒精依赖",
+          "first": false,
+          "mark": "alcoholism【酒精依赖】"
+        },
+        {
+          "word": "fertilizer",
+          "gloss": "肥料",
+          "first": false,
+          "mark": "fertilizer【肥料】"
+        },
+        {
+          "word": "indication",
+          "gloss": "迹象",
+          "first": false,
+          "mark": "indication【迹象】"
+        },
+        {
+          "word": "industrial",
+          "gloss": "工业的",
+          "first": false,
+          "mark": "industrial【工业的】"
+        },
+        {
+          "word": "mass media",
+          "gloss": "大众传媒",
+          "first": false,
+          "mark": "mass media【大众传媒】"
+        },
+        {
+          "word": "renovation",
+          "gloss": "翻修",
+          "first": false,
+          "mark": "renovation【翻修】"
+        },
+        {
+          "word": "subjective",
+          "gloss": "主观的",
+          "first": false,
+          "mark": "subjective【主观的】"
+        },
+        {
+          "word": "technician",
+          "gloss": "技术员",
+          "first": false,
+          "mark": "technician【技术员】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "acre",
+          "gloss": "英亩",
+          "first": false,
+          "mark": "acre【英亩】"
+        },
+        {
+          "word": "moss",
+          "gloss": "苔藓",
+          "first": false,
+          "mark": "moss【苔藓】"
+        },
+        {
+          "word": "pail",
+          "gloss": "提桶",
+          "first": false,
+          "mark": "pail【提桶】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "drowsy",
+          "gloss": "昏昏欲睡的",
+          "first": false,
+          "mark": "drowsy【昏昏欲睡的】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "embassy",
+          "gloss": "大使馆",
+          "first": false,
+          "mark": "embassy【大使馆】"
+        },
+        {
+          "word": "oceania",
+          "gloss": "大洋洲",
+          "first": false,
+          "mark": "oceania【大洋洲】"
+        },
+        {
+          "word": "ballroom",
+          "gloss": "舞厅",
+          "first": false,
+          "mark": "ballroom【舞厅】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "downside",
+          "gloss": "缺点",
+          "first": false,
+          "mark": "downside【缺点】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "heritage",
+          "gloss": "文化遗产",
+          "first": false,
+          "mark": "heritage【文化遗产】"
+        },
+        {
+          "word": "hillside",
+          "gloss": "山坡",
+          "first": false,
+          "mark": "hillside【山坡】"
+        },
+        {
+          "word": "narrator",
+          "gloss": "叙述者",
+          "first": false,
+          "mark": "narrator【叙述者】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "pamphlet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "pamphlet【小册子】"
+        },
+        {
+          "word": "teamwork",
+          "gloss": "团队合作",
+          "first": false,
+          "mark": "teamwork【团队合作】"
+        },
+        {
+          "word": "tracking",
+          "gloss": "追踪",
+          "first": false,
+          "mark": "tracking【追踪】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "craftsman",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "craftsman【工匠】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "accelerate",
+          "gloss": "加速",
+          "first": false,
+          "mark": "accelerate【加速】"
+        },
+        {
+          "word": "accounting",
+          "gloss": "会计",
+          "first": false,
+          "mark": "accounting【会计】"
+        },
+        {
+          "word": "fertilizer",
+          "gloss": "肥料",
+          "first": false,
+          "mark": "fertilizer【肥料】"
+        },
+        {
+          "word": "indication",
+          "gloss": "迹象",
+          "first": false,
+          "mark": "indication【迹象】"
+        },
+        {
+          "word": "industrial",
+          "gloss": "工业的",
+          "first": false,
+          "mark": "industrial【工业的】"
+        },
+        {
+          "word": "mass media",
+          "gloss": "大众传媒",
+          "first": false,
+          "mark": "mass media【大众传媒】"
+        },
+        {
+          "word": "renovation",
+          "gloss": "翻修",
+          "first": false,
+          "mark": "renovation【翻修】"
+        },
+        {
+          "word": "repeatedly",
+          "gloss": "反复地",
+          "first": false,
+          "mark": "repeatedly【反复地】"
+        },
+        {
+          "word": "reputation",
+          "gloss": "名声",
+          "first": false,
+          "mark": "reputation【名声】"
+        },
+        {
+          "word": "technician",
+          "gloss": "技术员",
+          "first": false,
+          "mark": "technician【技术员】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "acre",
+          "gloss": "英亩",
+          "first": false,
+          "mark": "acre【英亩】"
+        },
+        {
+          "word": "moss",
+          "gloss": "苔藓",
+          "first": false,
+          "mark": "moss【苔藓】"
+        },
+        {
+          "word": "omit",
+          "gloss": "省略",
+          "first": false,
+          "mark": "omit【省略】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "drowsy",
+          "gloss": "昏昏欲睡的",
+          "first": false,
+          "mark": "drowsy【昏昏欲睡的】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "embassy",
+          "gloss": "大使馆",
+          "first": false,
+          "mark": "embassy【大使馆】"
+        },
+        {
+          "word": "oceania",
+          "gloss": "大洋洲",
+          "first": false,
+          "mark": "oceania【大洋洲】"
+        },
+        {
+          "word": "ballroom",
+          "gloss": "舞厅",
+          "first": false,
+          "mark": "ballroom【舞厅】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "downside",
+          "gloss": "缺点",
+          "first": false,
+          "mark": "downside【缺点】"
+        },
+        {
+          "word": "fortress",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fortress【堡垒】"
+        },
+        {
+          "word": "heritage",
+          "gloss": "文化遗产",
+          "first": false,
+          "mark": "heritage【文化遗产】"
+        },
+        {
+          "word": "hillside",
+          "gloss": "山坡",
+          "first": false,
+          "mark": "hillside【山坡】"
+        },
+        {
+          "word": "narrator",
+          "gloss": "叙述者",
+          "first": false,
+          "mark": "narrator【叙述者】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "pamphlet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "pamphlet【小册子】"
+        },
+        {
+          "word": "teamwork",
+          "gloss": "团队合作",
+          "first": false,
+          "mark": "teamwork【团队合作】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "craftsman",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "craftsman【工匠】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "accelerate",
+          "gloss": "加速",
+          "first": false,
+          "mark": "accelerate【加速】"
+        },
+        {
+          "word": "accounting",
+          "gloss": "会计",
+          "first": false,
+          "mark": "accounting【会计】"
+        },
+        {
+          "word": "alcoholism",
+          "gloss": "酒精依赖",
+          "first": false,
+          "mark": "alcoholism【酒精依赖】"
+        },
+        {
+          "word": "indication",
+          "gloss": "迹象",
+          "first": false,
+          "mark": "indication【迹象】"
+        },
+        {
+          "word": "industrial",
+          "gloss": "工业的",
+          "first": false,
+          "mark": "industrial【工业的】"
+        },
+        {
+          "word": "mass media",
+          "gloss": "大众传媒",
+          "first": false,
+          "mark": "mass media【大众传媒】"
+        },
+        {
+          "word": "renovation",
+          "gloss": "翻修",
+          "first": false,
+          "mark": "renovation【翻修】"
+        },
+        {
+          "word": "repeatedly",
+          "gloss": "反复地",
+          "first": false,
+          "mark": "repeatedly【反复地】"
+        },
+        {
+          "word": "reputation",
+          "gloss": "名声",
+          "first": false,
+          "mark": "reputation【名声】"
+        },
+        {
+          "word": "subjective",
+          "gloss": "主观的",
+          "first": false,
+          "mark": "subjective【主观的】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "acre",
+          "gloss": "英亩",
+          "first": false,
+          "mark": "acre【英亩】"
+        },
+        {
+          "word": "moss",
+          "gloss": "苔藓",
+          "first": false,
+          "mark": "moss【苔藓】"
+        },
+        {
+          "word": "omit",
+          "gloss": "省略",
+          "first": false,
+          "mark": "omit【省略】"
+        },
+        {
+          "word": "pail",
+          "gloss": "提桶",
+          "first": false,
+          "mark": "pail【提桶】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "drowsy",
+          "gloss": "昏昏欲睡的",
+          "first": false,
+          "mark": "drowsy【昏昏欲睡的】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "embassy",
+          "gloss": "大使馆",
+          "first": false,
+          "mark": "embassy【大使馆】"
+        },
+        {
+          "word": "oceania",
+          "gloss": "大洋洲",
+          "first": false,
+          "mark": "oceania【大洋洲】"
+        },
+        {
+          "word": "ballroom",
+          "gloss": "舞厅",
+          "first": false,
+          "mark": "ballroom【舞厅】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "downside",
+          "gloss": "缺点",
+          "first": false,
+          "mark": "downside【缺点】"
+        },
+        {
+          "word": "fortress",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fortress【堡垒】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "hillside",
+          "gloss": "山坡",
+          "first": false,
+          "mark": "hillside【山坡】"
+        },
+        {
+          "word": "narrator",
+          "gloss": "叙述者",
+          "first": false,
+          "mark": "narrator【叙述者】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "pamphlet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "pamphlet【小册子】"
+        },
+        {
+          "word": "teamwork",
+          "gloss": "团队合作",
+          "first": false,
+          "mark": "teamwork【团队合作】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "tracking",
+          "gloss": "追踪",
+          "first": false,
+          "mark": "tracking【追踪】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "craftsman",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "craftsman【工匠】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "accelerate",
+          "gloss": "加速",
+          "first": false,
+          "mark": "accelerate【加速】"
+        },
+        {
+          "word": "accounting",
+          "gloss": "会计",
+          "first": false,
+          "mark": "accounting【会计】"
+        },
+        {
+          "word": "alcoholism",
+          "gloss": "酒精依赖",
+          "first": false,
+          "mark": "alcoholism【酒精依赖】"
+        },
+        {
+          "word": "fertilizer",
+          "gloss": "肥料",
+          "first": false,
+          "mark": "fertilizer【肥料】"
+        },
+        {
+          "word": "industrial",
+          "gloss": "工业的",
+          "first": false,
+          "mark": "industrial【工业的】"
+        },
+        {
+          "word": "mass media",
+          "gloss": "大众传媒",
+          "first": false,
+          "mark": "mass media【大众传媒】"
+        },
+        {
+          "word": "renovation",
+          "gloss": "翻修",
+          "first": false,
+          "mark": "renovation【翻修】"
+        },
+        {
+          "word": "repeatedly",
+          "gloss": "反复地",
+          "first": false,
+          "mark": "repeatedly【反复地】"
+        },
+        {
+          "word": "reputation",
+          "gloss": "名声",
+          "first": false,
+          "mark": "reputation【名声】"
+        },
+        {
+          "word": "subjective",
+          "gloss": "主观的",
+          "first": false,
+          "mark": "subjective【主观的】"
+        },
+        {
+          "word": "technician",
+          "gloss": "技术员",
+          "first": false,
+          "mark": "technician【技术员】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "acre",
+          "gloss": "英亩",
+          "first": false,
+          "mark": "acre【英亩】"
+        },
+        {
+          "word": "moss",
+          "gloss": "苔藓",
+          "first": false,
+          "mark": "moss【苔藓】"
+        },
+        {
+          "word": "omit",
+          "gloss": "省略",
+          "first": false,
+          "mark": "omit【省略】"
+        },
+        {
+          "word": "pail",
+          "gloss": "提桶",
+          "first": false,
+          "mark": "pail【提桶】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "drowsy",
+          "gloss": "昏昏欲睡的",
+          "first": false,
+          "mark": "drowsy【昏昏欲睡的】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "oceania",
+          "gloss": "大洋洲",
+          "first": false,
+          "mark": "oceania【大洋洲】"
+        },
+        {
+          "word": "ballroom",
+          "gloss": "舞厅",
+          "first": false,
+          "mark": "ballroom【舞厅】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "downside",
+          "gloss": "缺点",
+          "first": false,
+          "mark": "downside【缺点】"
+        },
+        {
+          "word": "fortress",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fortress【堡垒】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "heritage",
+          "gloss": "文化遗产",
+          "first": false,
+          "mark": "heritage【文化遗产】"
+        },
+        {
+          "word": "narrator",
+          "gloss": "叙述者",
+          "first": false,
+          "mark": "narrator【叙述者】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "pamphlet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "pamphlet【小册子】"
+        },
+        {
+          "word": "teamwork",
+          "gloss": "团队合作",
+          "first": false,
+          "mark": "teamwork【团队合作】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "tracking",
+          "gloss": "追踪",
+          "first": false,
+          "mark": "tracking【追踪】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "craftsman",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "craftsman【工匠】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "accelerate",
+          "gloss": "加速",
+          "first": false,
+          "mark": "accelerate【加速】"
+        },
+        {
+          "word": "accounting",
+          "gloss": "会计",
+          "first": false,
+          "mark": "accounting【会计】"
+        },
+        {
+          "word": "alcoholism",
+          "gloss": "酒精依赖",
+          "first": false,
+          "mark": "alcoholism【酒精依赖】"
+        },
+        {
+          "word": "fertilizer",
+          "gloss": "肥料",
+          "first": false,
+          "mark": "fertilizer【肥料】"
+        },
+        {
+          "word": "indication",
+          "gloss": "迹象",
+          "first": false,
+          "mark": "indication【迹象】"
+        },
+        {
+          "word": "mass media",
+          "gloss": "大众传媒",
+          "first": false,
+          "mark": "mass media【大众传媒】"
+        },
+        {
+          "word": "renovation",
+          "gloss": "翻修",
+          "first": false,
+          "mark": "renovation【翻修】"
+        },
+        {
+          "word": "repeatedly",
+          "gloss": "反复地",
+          "first": false,
+          "mark": "repeatedly【反复地】"
+        },
+        {
+          "word": "reputation",
+          "gloss": "名声",
+          "first": false,
+          "mark": "reputation【名声】"
+        },
+        {
+          "word": "subjective",
+          "gloss": "主观的",
+          "first": false,
+          "mark": "subjective【主观的】"
+        },
+        {
+          "word": "technician",
+          "gloss": "技术员",
+          "first": false,
+          "mark": "technician【技术员】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "acre",
+          "gloss": "英亩",
+          "first": false,
+          "mark": "acre【英亩】"
+        },
+        {
+          "word": "moss",
+          "gloss": "苔藓",
+          "first": false,
+          "mark": "moss【苔藓】"
+        },
+        {
+          "word": "omit",
+          "gloss": "省略",
+          "first": false,
+          "mark": "omit【省略】"
+        },
+        {
+          "word": "pail",
+          "gloss": "提桶",
+          "first": false,
+          "mark": "pail【提桶】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "drowsy",
+          "gloss": "昏昏欲睡的",
+          "first": false,
+          "mark": "drowsy【昏昏欲睡的】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "embassy",
+          "gloss": "大使馆",
+          "first": false,
+          "mark": "embassy【大使馆】"
+        },
+        {
+          "word": "ballroom",
+          "gloss": "舞厅",
+          "first": false,
+          "mark": "ballroom【舞厅】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "downside",
+          "gloss": "缺点",
+          "first": false,
+          "mark": "downside【缺点】"
+        },
+        {
+          "word": "fortress",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fortress【堡垒】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "heritage",
+          "gloss": "文化遗产",
+          "first": false,
+          "mark": "heritage【文化遗产】"
+        },
+        {
+          "word": "hillside",
+          "gloss": "山坡",
+          "first": false,
+          "mark": "hillside【山坡】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "pamphlet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "pamphlet【小册子】"
+        },
+        {
+          "word": "teamwork",
+          "gloss": "团队合作",
+          "first": false,
+          "mark": "teamwork【团队合作】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "tracking",
+          "gloss": "追踪",
+          "first": false,
+          "mark": "tracking【追踪】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "accelerate",
+          "gloss": "加速",
+          "first": false,
+          "mark": "accelerate【加速】"
+        },
+        {
+          "word": "accounting",
+          "gloss": "会计",
+          "first": false,
+          "mark": "accounting【会计】"
+        },
+        {
+          "word": "alcoholism",
+          "gloss": "酒精依赖",
+          "first": false,
+          "mark": "alcoholism【酒精依赖】"
+        },
+        {
+          "word": "fertilizer",
+          "gloss": "肥料",
+          "first": false,
+          "mark": "fertilizer【肥料】"
+        },
+        {
+          "word": "indication",
+          "gloss": "迹象",
+          "first": false,
+          "mark": "indication【迹象】"
+        },
+        {
+          "word": "industrial",
+          "gloss": "工业的",
+          "first": false,
+          "mark": "industrial【工业的】"
+        },
+        {
+          "word": "renovation",
+          "gloss": "翻修",
+          "first": false,
+          "mark": "renovation【翻修】"
+        },
+        {
+          "word": "repeatedly",
+          "gloss": "反复地",
+          "first": false,
+          "mark": "repeatedly【反复地】"
+        },
+        {
+          "word": "reputation",
+          "gloss": "名声",
+          "first": false,
+          "mark": "reputation【名声】"
+        },
+        {
+          "word": "subjective",
+          "gloss": "主观的",
+          "first": false,
+          "mark": "subjective【主观的】"
+        },
+        {
+          "word": "technician",
+          "gloss": "技术员",
+          "first": false,
+          "mark": "technician【技术员】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "acre",
+          "gloss": "英亩",
+          "first": false,
+          "mark": "acre【英亩】"
+        },
+        {
+          "word": "moss",
+          "gloss": "苔藓",
+          "first": false,
+          "mark": "moss【苔藓】"
+        },
+        {
+          "word": "omit",
+          "gloss": "省略",
+          "first": false,
+          "mark": "omit【省略】"
+        },
+        {
+          "word": "pail",
+          "gloss": "提桶",
+          "first": false,
+          "mark": "pail【提桶】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "drowsy",
+          "gloss": "昏昏欲睡的",
+          "first": false,
+          "mark": "drowsy【昏昏欲睡的】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "embassy",
+          "gloss": "大使馆",
+          "first": false,
+          "mark": "embassy【大使馆】"
+        },
+        {
+          "word": "oceania",
+          "gloss": "大洋洲",
+          "first": false,
+          "mark": "oceania【大洋洲】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "downside",
+          "gloss": "缺点",
+          "first": false,
+          "mark": "downside【缺点】"
+        },
+        {
+          "word": "fortress",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fortress【堡垒】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "heritage",
+          "gloss": "文化遗产",
+          "first": false,
+          "mark": "heritage【文化遗产】"
+        },
+        {
+          "word": "hillside",
+          "gloss": "山坡",
+          "first": false,
+          "mark": "hillside【山坡】"
+        },
+        {
+          "word": "narrator",
+          "gloss": "叙述者",
+          "first": false,
+          "mark": "narrator【叙述者】"
+        },
+        {
+          "word": "pamphlet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "pamphlet【小册子】"
+        },
+        {
+          "word": "teamwork",
+          "gloss": "团队合作",
+          "first": false,
+          "mark": "teamwork【团队合作】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "tracking",
+          "gloss": "追踪",
+          "first": false,
+          "mark": "tracking【追踪】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "craftsman",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "craftsman【工匠】"
+        },
+        {
+          "word": "accelerate",
+          "gloss": "加速",
+          "first": false,
+          "mark": "accelerate【加速】"
+        },
+        {
+          "word": "accounting",
+          "gloss": "会计",
+          "first": false,
+          "mark": "accounting【会计】"
+        },
+        {
+          "word": "alcoholism",
+          "gloss": "酒精依赖",
+          "first": false,
+          "mark": "alcoholism【酒精依赖】"
+        },
+        {
+          "word": "fertilizer",
+          "gloss": "肥料",
+          "first": false,
+          "mark": "fertilizer【肥料】"
+        },
+        {
+          "word": "indication",
+          "gloss": "迹象",
+          "first": false,
+          "mark": "indication【迹象】"
+        },
+        {
+          "word": "industrial",
+          "gloss": "工业的",
+          "first": false,
+          "mark": "industrial【工业的】"
+        },
+        {
+          "word": "mass media",
+          "gloss": "大众传媒",
+          "first": false,
+          "mark": "mass media【大众传媒】"
+        },
+        {
+          "word": "repeatedly",
+          "gloss": "反复地",
+          "first": false,
+          "mark": "repeatedly【反复地】"
+        },
+        {
+          "word": "reputation",
+          "gloss": "名声",
+          "first": false,
+          "mark": "reputation【名声】"
+        },
+        {
+          "word": "subjective",
+          "gloss": "主观的",
+          "first": false,
+          "mark": "subjective【主观的】"
+        },
+        {
+          "word": "technician",
+          "gloss": "技术员",
+          "first": false,
+          "mark": "technician【技术员】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "acre",
+      "gloss": "英亩",
+      "first_ch": 2
+    },
+    {
+      "word": "moss",
+      "gloss": "苔藓",
+      "first_ch": 1
+    },
+    {
+      "word": "omit",
+      "gloss": "省略",
+      "first_ch": 1
+    },
+    {
+      "word": "pail",
+      "gloss": "提桶",
+      "first_ch": 1
+    },
+    {
+      "word": "ashore",
+      "gloss": "向岸上",
+      "first_ch": 1
+    },
+    {
+      "word": "bungee",
+      "gloss": "弹力绳",
+      "first_ch": 1
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 1
+    },
+    {
+      "word": "coffin",
+      "gloss": "棺材",
+      "first_ch": 1
+    },
+    {
+      "word": "drowsy",
+      "gloss": "昏昏欲睡的",
+      "first_ch": 2
+    },
+    {
+      "word": "forbid",
+      "gloss": "禁止",
+      "first_ch": 1
+    },
+    {
+      "word": "marble",
+      "gloss": "大理石",
+      "first_ch": 1
+    },
+    {
+      "word": "bouquet",
+      "gloss": "花束",
+      "first_ch": 1
+    },
+    {
+      "word": "bravery",
+      "gloss": "勇敢",
+      "first_ch": 1
+    },
+    {
+      "word": "embassy",
+      "gloss": "大使馆",
+      "first_ch": 1
+    },
+    {
+      "word": "oceania",
+      "gloss": "大洋洲",
+      "first_ch": 1
+    },
+    {
+      "word": "ballroom",
+      "gloss": "舞厅",
+      "first_ch": 1
+    },
+    {
+      "word": "diameter",
+      "gloss": "直径",
+      "first_ch": 2
+    },
+    {
+      "word": "downside",
+      "gloss": "缺点",
+      "first_ch": 1
+    },
+    {
+      "word": "fortress",
+      "gloss": "堡垒",
+      "first_ch": 1
+    },
+    {
+      "word": "handbook",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "heritage",
+      "gloss": "文化遗产",
+      "first_ch": 1
+    },
+    {
+      "word": "hillside",
+      "gloss": "山坡",
+      "first_ch": 1
+    },
+    {
+      "word": "narrator",
+      "gloss": "叙述者",
+      "first_ch": 1
+    },
+    {
+      "word": "optimism",
+      "gloss": "乐观",
+      "first_ch": 1
+    },
+    {
+      "word": "pamphlet",
+      "gloss": "小册子",
+      "first_ch": 2
+    },
+    {
+      "word": "teamwork",
+      "gloss": "团队合作",
+      "first_ch": 1
+    },
+    {
+      "word": "telegram",
+      "gloss": "电报",
+      "first_ch": 1
+    },
+    {
+      "word": "tracking",
+      "gloss": "追踪",
+      "first_ch": 1
+    },
+    {
+      "word": "aluminium",
+      "gloss": "铝",
+      "first_ch": 1
+    },
+    {
+      "word": "commander",
+      "gloss": "指挥官",
+      "first_ch": 1
+    },
+    {
+      "word": "craftsman",
+      "gloss": "工匠",
+      "first_ch": 1
+    },
+    {
+      "word": "livestock",
+      "gloss": "牲畜",
+      "first_ch": 1
+    },
+    {
+      "word": "accelerate",
+      "gloss": "加速",
+      "first_ch": 2
+    },
+    {
+      "word": "accounting",
+      "gloss": "会计",
+      "first_ch": 1
+    },
+    {
+      "word": "alcoholism",
+      "gloss": "酒精依赖",
+      "first_ch": 1
+    },
+    {
+      "word": "fertilizer",
+      "gloss": "肥料",
+      "first_ch": 1
+    },
+    {
+      "word": "indication",
+      "gloss": "迹象",
+      "first_ch": 1
+    },
+    {
+      "word": "industrial",
+      "gloss": "工业的",
+      "first_ch": 1
+    },
+    {
+      "word": "mass media",
+      "gloss": "大众传媒",
+      "first_ch": 1
+    },
+    {
+      "word": "renovation",
+      "gloss": "翻修",
+      "first_ch": 1
+    },
+    {
+      "word": "repeatedly",
+      "gloss": "反复地",
+      "first_ch": 2
+    },
+    {
+      "word": "reputation",
+      "gloss": "名声",
+      "first_ch": 1
+    },
+    {
+      "word": "subjective",
+      "gloss": "主观的",
+      "first_ch": 1
+    },
+    {
+      "word": "technician",
+      "gloss": "技术员",
+      "first_ch": 1
+    },
+    {
+      "word": "wholesaler",
+      "gloss": "批发商",
+      "first_ch": 1
+    }
+  ]
+}

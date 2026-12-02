@@ -1,0 +1,2180 @@
+{
+  "file": "155_重生_十年前的选择.md",
+  "book_id": "lilinji_052cb5d62f1d44c7",
+  "book_title": "托业词汇正序版",
+  "novel_title": "十年前的选择",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": true,
+          "mark": "【conceal 隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": true,
+          "mark": "【confuse 使混乱】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": true,
+          "mark": "【cuisine 烹饪】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": true,
+          "mark": "【evident 明显的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": true,
+          "mark": "【hideous 可怕的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【include 包含】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": true,
+          "mark": "【lawsuit 诉讼】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": true,
+          "mark": "【acquaint 使熟悉】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【aircraft 飞机】"
+        },
+        {
+          "word": "apply to",
+          "gloss": "应用于",
+          "first": true,
+          "mark": "【apply to 应用于】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【brochure 手册】"
+        },
+        {
+          "word": "cling to",
+          "gloss": "依附",
+          "first": true,
+          "mark": "【cling to 依附】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": true,
+          "mark": "【definite 一定的】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": true,
+          "mark": "【dissuade 劝阻】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【focus on 致力于】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": true,
+          "mark": "【fragrant 芳香的】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": true,
+          "mark": "【numerous 许多的】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": true,
+          "mark": "【devastate 毁灭】"
+        },
+        {
+          "word": "dozens of",
+          "gloss": "许多",
+          "first": true,
+          "mark": "【dozens of 许多】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": true,
+          "mark": "【eliminate 消除】"
+        },
+        {
+          "word": "glance at",
+          "gloss": "看一下",
+          "first": true,
+          "mark": "【glance at 看一下】"
+        },
+        {
+          "word": "put up to",
+          "gloss": "使熟悉",
+          "first": true,
+          "mark": "【put up to 使熟悉】"
+        },
+        {
+          "word": "appeal for",
+          "gloss": "要求",
+          "first": true,
+          "mark": "【appeal for 要求】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": true,
+          "mark": "【bankruptcy 破产】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": true,
+          "mark": "【categorize 分类】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": true,
+          "mark": "【pickpocket 扒手】"
+        },
+        {
+          "word": "be for sale",
+          "gloss": "强调被卖的状",
+          "first": true,
+          "mark": "【be for sale 强调被卖的状】"
+        },
+        {
+          "word": "make up for",
+          "gloss": "偿还",
+          "first": true,
+          "mark": "【make up for 偿还】"
+        },
+        {
+          "word": "contract out",
+          "gloss": "签约把工程包",
+          "first": true,
+          "mark": "【contract out 签约把工程包】"
+        },
+        {
+          "word": "interact with",
+          "gloss": "与",
+          "first": true,
+          "mark": "【interact with 与】"
+        },
+        {
+          "word": "permanent job",
+          "gloss": "固定的工作",
+          "first": true,
+          "mark": "【permanent job 固定的工作】"
+        },
+        {
+          "word": "pros and cons",
+          "gloss": "利弊",
+          "first": true,
+          "mark": "【pros and cons 利弊】"
+        },
+        {
+          "word": "be adjacent to",
+          "gloss": "与",
+          "first": true,
+          "mark": "【be adjacent to 与】"
+        },
+        {
+          "word": "make a copy of",
+          "gloss": "复制",
+          "first": true,
+          "mark": "【make a copy of 复制】"
+        },
+        {
+          "word": "pay a visit to",
+          "gloss": "访问",
+          "first": true,
+          "mark": "【pay a visit to 访问】"
+        },
+        {
+          "word": "be reserved for",
+          "gloss": "留作",
+          "first": true,
+          "mark": "【be reserved for 留作】"
+        },
+        {
+          "word": "come into blossom",
+          "gloss": "开花",
+          "first": true,
+          "mark": "【come into blossom 开花】"
+        },
+        {
+          "word": "be consistent with",
+          "gloss": "与",
+          "first": true,
+          "mark": "【be consistent with 与】"
+        },
+        {
+          "word": "bear resemblance to",
+          "gloss": "与",
+          "first": true,
+          "mark": "【bear resemblance to 与】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": true,
+          "mark": "【memo 备忘录】"
+        },
+        {
+          "word": "p o box",
+          "gloss": "邮政信箱",
+          "first": true,
+          "mark": "【p o box 邮政信箱】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": true,
+          "mark": "【employer 雇主】"
+        },
+        {
+          "word": "junk mail",
+          "gloss": "垃圾邮件",
+          "first": true,
+          "mark": "【junk mail 垃圾邮件】"
+        },
+        {
+          "word": "at no charge",
+          "gloss": "免费",
+          "first": true,
+          "mark": "【at no charge 免费】"
+        },
+        {
+          "word": "be out of print",
+          "gloss": "已售完的",
+          "first": true,
+          "mark": "【be out of print 已售完的】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "apply to",
+          "gloss": "应用于",
+          "first": false,
+          "mark": "apply to【应用于】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "cling to",
+          "gloss": "依附",
+          "first": false,
+          "mark": "cling to【依附】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "dozens of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "dozens of【许多】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "glance at",
+          "gloss": "看一下",
+          "first": false,
+          "mark": "glance at【看一下】"
+        },
+        {
+          "word": "appeal for",
+          "gloss": "要求",
+          "first": false,
+          "mark": "appeal for【要求】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "be for sale",
+          "gloss": "强调被卖的状",
+          "first": false,
+          "mark": "be for sale【强调被卖的状】"
+        },
+        {
+          "word": "make up for",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "make up for【偿还】"
+        },
+        {
+          "word": "interact with",
+          "gloss": "与",
+          "first": false,
+          "mark": "interact with【与】"
+        },
+        {
+          "word": "permanent job",
+          "gloss": "固定的工作",
+          "first": false,
+          "mark": "permanent job【固定的工作】"
+        },
+        {
+          "word": "pros and cons",
+          "gloss": "利弊",
+          "first": false,
+          "mark": "pros and cons【利弊】"
+        },
+        {
+          "word": "be adjacent to",
+          "gloss": "与",
+          "first": false,
+          "mark": "be adjacent to【与】"
+        },
+        {
+          "word": "make a copy of",
+          "gloss": "复制",
+          "first": false,
+          "mark": "make a copy of【复制】"
+        },
+        {
+          "word": "pay a visit to",
+          "gloss": "访问",
+          "first": false,
+          "mark": "pay a visit to【访问】"
+        },
+        {
+          "word": "come into blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "come into blossom【开花】"
+        },
+        {
+          "word": "be consistent with",
+          "gloss": "与",
+          "first": false,
+          "mark": "be consistent with【与】"
+        },
+        {
+          "word": "bear resemblance to",
+          "gloss": "与",
+          "first": false,
+          "mark": "bear resemblance to【与】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "p o box",
+          "gloss": "邮政信箱",
+          "first": false,
+          "mark": "p o box【邮政信箱】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "apply to",
+          "gloss": "应用于",
+          "first": false,
+          "mark": "apply to【应用于】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "cling to",
+          "gloss": "依附",
+          "first": false,
+          "mark": "cling to【依附】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "dozens of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "dozens of【许多】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "glance at",
+          "gloss": "看一下",
+          "first": false,
+          "mark": "glance at【看一下】"
+        },
+        {
+          "word": "junk mail",
+          "gloss": "垃圾邮件",
+          "first": false,
+          "mark": "junk mail【垃圾邮件】"
+        },
+        {
+          "word": "put up to",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "put up to【使熟悉】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "be for sale",
+          "gloss": "强调被卖的状",
+          "first": false,
+          "mark": "be for sale【强调被卖的状】"
+        },
+        {
+          "word": "make up for",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "make up for【偿还】"
+        },
+        {
+          "word": "at no charge",
+          "gloss": "免费",
+          "first": false,
+          "mark": "at no charge【免费】"
+        },
+        {
+          "word": "contract out",
+          "gloss": "签约把工程包",
+          "first": false,
+          "mark": "contract out【签约把工程包】"
+        },
+        {
+          "word": "permanent job",
+          "gloss": "固定的工作",
+          "first": false,
+          "mark": "permanent job【固定的工作】"
+        },
+        {
+          "word": "pros and cons",
+          "gloss": "利弊",
+          "first": false,
+          "mark": "pros and cons【利弊】"
+        },
+        {
+          "word": "be adjacent to",
+          "gloss": "与",
+          "first": false,
+          "mark": "be adjacent to【与】"
+        },
+        {
+          "word": "make a copy of",
+          "gloss": "复制",
+          "first": false,
+          "mark": "make a copy of【复制】"
+        },
+        {
+          "word": "pay a visit to",
+          "gloss": "访问",
+          "first": false,
+          "mark": "pay a visit to【访问】"
+        },
+        {
+          "word": "be out of print",
+          "gloss": "已售完的",
+          "first": false,
+          "mark": "be out of print【已售完的】"
+        },
+        {
+          "word": "be reserved for",
+          "gloss": "留作",
+          "first": false,
+          "mark": "be reserved for【留作】"
+        },
+        {
+          "word": "be consistent with",
+          "gloss": "与",
+          "first": false,
+          "mark": "be consistent with【与】"
+        },
+        {
+          "word": "bear resemblance to",
+          "gloss": "与",
+          "first": false,
+          "mark": "bear resemblance to【与】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "p o box",
+          "gloss": "邮政信箱",
+          "first": false,
+          "mark": "p o box【邮政信箱】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "cling to",
+          "gloss": "依附",
+          "first": false,
+          "mark": "cling to【依附】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "dozens of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "dozens of【许多】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "glance at",
+          "gloss": "看一下",
+          "first": false,
+          "mark": "glance at【看一下】"
+        },
+        {
+          "word": "junk mail",
+          "gloss": "垃圾邮件",
+          "first": false,
+          "mark": "junk mail【垃圾邮件】"
+        },
+        {
+          "word": "put up to",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "put up to【使熟悉】"
+        },
+        {
+          "word": "appeal for",
+          "gloss": "要求",
+          "first": false,
+          "mark": "appeal for【要求】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "be for sale",
+          "gloss": "强调被卖的状",
+          "first": false,
+          "mark": "be for sale【强调被卖的状】"
+        },
+        {
+          "word": "make up for",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "make up for【偿还】"
+        },
+        {
+          "word": "at no charge",
+          "gloss": "免费",
+          "first": false,
+          "mark": "at no charge【免费】"
+        },
+        {
+          "word": "contract out",
+          "gloss": "签约把工程包",
+          "first": false,
+          "mark": "contract out【签约把工程包】"
+        },
+        {
+          "word": "interact with",
+          "gloss": "与",
+          "first": false,
+          "mark": "interact with【与】"
+        },
+        {
+          "word": "pros and cons",
+          "gloss": "利弊",
+          "first": false,
+          "mark": "pros and cons【利弊】"
+        },
+        {
+          "word": "be adjacent to",
+          "gloss": "与",
+          "first": false,
+          "mark": "be adjacent to【与】"
+        },
+        {
+          "word": "make a copy of",
+          "gloss": "复制",
+          "first": false,
+          "mark": "make a copy of【复制】"
+        },
+        {
+          "word": "pay a visit to",
+          "gloss": "访问",
+          "first": false,
+          "mark": "pay a visit to【访问】"
+        },
+        {
+          "word": "be out of print",
+          "gloss": "已售完的",
+          "first": false,
+          "mark": "be out of print【已售完的】"
+        },
+        {
+          "word": "be reserved for",
+          "gloss": "留作",
+          "first": false,
+          "mark": "be reserved for【留作】"
+        },
+        {
+          "word": "come into blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "come into blossom【开花】"
+        },
+        {
+          "word": "bear resemblance to",
+          "gloss": "与",
+          "first": false,
+          "mark": "bear resemblance to【与】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "p o box",
+          "gloss": "邮政信箱",
+          "first": false,
+          "mark": "p o box【邮政信箱】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "apply to",
+          "gloss": "应用于",
+          "first": false,
+          "mark": "apply to【应用于】"
+        },
+        {
+          "word": "cling to",
+          "gloss": "依附",
+          "first": false,
+          "mark": "cling to【依附】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "dozens of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "dozens of【许多】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "glance at",
+          "gloss": "看一下",
+          "first": false,
+          "mark": "glance at【看一下】"
+        },
+        {
+          "word": "junk mail",
+          "gloss": "垃圾邮件",
+          "first": false,
+          "mark": "junk mail【垃圾邮件】"
+        },
+        {
+          "word": "put up to",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "put up to【使熟悉】"
+        },
+        {
+          "word": "appeal for",
+          "gloss": "要求",
+          "first": false,
+          "mark": "appeal for【要求】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "be for sale",
+          "gloss": "强调被卖的状",
+          "first": false,
+          "mark": "be for sale【强调被卖的状】"
+        },
+        {
+          "word": "make up for",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "make up for【偿还】"
+        },
+        {
+          "word": "at no charge",
+          "gloss": "免费",
+          "first": false,
+          "mark": "at no charge【免费】"
+        },
+        {
+          "word": "contract out",
+          "gloss": "签约把工程包",
+          "first": false,
+          "mark": "contract out【签约把工程包】"
+        },
+        {
+          "word": "interact with",
+          "gloss": "与",
+          "first": false,
+          "mark": "interact with【与】"
+        },
+        {
+          "word": "permanent job",
+          "gloss": "固定的工作",
+          "first": false,
+          "mark": "permanent job【固定的工作】"
+        },
+        {
+          "word": "be adjacent to",
+          "gloss": "与",
+          "first": false,
+          "mark": "be adjacent to【与】"
+        },
+        {
+          "word": "make a copy of",
+          "gloss": "复制",
+          "first": false,
+          "mark": "make a copy of【复制】"
+        },
+        {
+          "word": "pay a visit to",
+          "gloss": "访问",
+          "first": false,
+          "mark": "pay a visit to【访问】"
+        },
+        {
+          "word": "be out of print",
+          "gloss": "已售完的",
+          "first": false,
+          "mark": "be out of print【已售完的】"
+        },
+        {
+          "word": "be reserved for",
+          "gloss": "留作",
+          "first": false,
+          "mark": "be reserved for【留作】"
+        },
+        {
+          "word": "come into blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "come into blossom【开花】"
+        },
+        {
+          "word": "be consistent with",
+          "gloss": "与",
+          "first": false,
+          "mark": "be consistent with【与】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "p o box",
+          "gloss": "邮政信箱",
+          "first": false,
+          "mark": "p o box【邮政信箱】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "apply to",
+          "gloss": "应用于",
+          "first": false,
+          "mark": "apply to【应用于】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "glance at",
+          "gloss": "看一下",
+          "first": false,
+          "mark": "glance at【看一下】"
+        },
+        {
+          "word": "junk mail",
+          "gloss": "垃圾邮件",
+          "first": false,
+          "mark": "junk mail【垃圾邮件】"
+        },
+        {
+          "word": "put up to",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "put up to【使熟悉】"
+        },
+        {
+          "word": "appeal for",
+          "gloss": "要求",
+          "first": false,
+          "mark": "appeal for【要求】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "be for sale",
+          "gloss": "强调被卖的状",
+          "first": false,
+          "mark": "be for sale【强调被卖的状】"
+        },
+        {
+          "word": "make up for",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "make up for【偿还】"
+        },
+        {
+          "word": "at no charge",
+          "gloss": "免费",
+          "first": false,
+          "mark": "at no charge【免费】"
+        },
+        {
+          "word": "contract out",
+          "gloss": "签约把工程包",
+          "first": false,
+          "mark": "contract out【签约把工程包】"
+        },
+        {
+          "word": "interact with",
+          "gloss": "与",
+          "first": false,
+          "mark": "interact with【与】"
+        },
+        {
+          "word": "permanent job",
+          "gloss": "固定的工作",
+          "first": false,
+          "mark": "permanent job【固定的工作】"
+        },
+        {
+          "word": "pros and cons",
+          "gloss": "利弊",
+          "first": false,
+          "mark": "pros and cons【利弊】"
+        },
+        {
+          "word": "make a copy of",
+          "gloss": "复制",
+          "first": false,
+          "mark": "make a copy of【复制】"
+        },
+        {
+          "word": "pay a visit to",
+          "gloss": "访问",
+          "first": false,
+          "mark": "pay a visit to【访问】"
+        },
+        {
+          "word": "be out of print",
+          "gloss": "已售完的",
+          "first": false,
+          "mark": "be out of print【已售完的】"
+        },
+        {
+          "word": "be reserved for",
+          "gloss": "留作",
+          "first": false,
+          "mark": "be reserved for【留作】"
+        },
+        {
+          "word": "come into blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "come into blossom【开花】"
+        },
+        {
+          "word": "be consistent with",
+          "gloss": "与",
+          "first": false,
+          "mark": "be consistent with【与】"
+        },
+        {
+          "word": "bear resemblance to",
+          "gloss": "与",
+          "first": false,
+          "mark": "bear resemblance to【与】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "p o box",
+          "gloss": "邮政信箱",
+          "first": false,
+          "mark": "p o box【邮政信箱】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "apply to",
+          "gloss": "应用于",
+          "first": false,
+          "mark": "apply to【应用于】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "cling to",
+          "gloss": "依附",
+          "first": false,
+          "mark": "cling to【依附】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "dozens of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "dozens of【许多】"
+        },
+        {
+          "word": "glance at",
+          "gloss": "看一下",
+          "first": false,
+          "mark": "glance at【看一下】"
+        },
+        {
+          "word": "junk mail",
+          "gloss": "垃圾邮件",
+          "first": false,
+          "mark": "junk mail【垃圾邮件】"
+        },
+        {
+          "word": "put up to",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "put up to【使熟悉】"
+        },
+        {
+          "word": "appeal for",
+          "gloss": "要求",
+          "first": false,
+          "mark": "appeal for【要求】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "make up for",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "make up for【偿还】"
+        },
+        {
+          "word": "at no charge",
+          "gloss": "免费",
+          "first": false,
+          "mark": "at no charge【免费】"
+        },
+        {
+          "word": "contract out",
+          "gloss": "签约把工程包",
+          "first": false,
+          "mark": "contract out【签约把工程包】"
+        },
+        {
+          "word": "interact with",
+          "gloss": "与",
+          "first": false,
+          "mark": "interact with【与】"
+        },
+        {
+          "word": "permanent job",
+          "gloss": "固定的工作",
+          "first": false,
+          "mark": "permanent job【固定的工作】"
+        },
+        {
+          "word": "pros and cons",
+          "gloss": "利弊",
+          "first": false,
+          "mark": "pros and cons【利弊】"
+        },
+        {
+          "word": "be adjacent to",
+          "gloss": "与",
+          "first": false,
+          "mark": "be adjacent to【与】"
+        },
+        {
+          "word": "pay a visit to",
+          "gloss": "访问",
+          "first": false,
+          "mark": "pay a visit to【访问】"
+        },
+        {
+          "word": "be out of print",
+          "gloss": "已售完的",
+          "first": false,
+          "mark": "be out of print【已售完的】"
+        },
+        {
+          "word": "be reserved for",
+          "gloss": "留作",
+          "first": false,
+          "mark": "be reserved for【留作】"
+        },
+        {
+          "word": "come into blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "come into blossom【开花】"
+        },
+        {
+          "word": "be consistent with",
+          "gloss": "与",
+          "first": false,
+          "mark": "be consistent with【与】"
+        },
+        {
+          "word": "bear resemblance to",
+          "gloss": "与",
+          "first": false,
+          "mark": "bear resemblance to【与】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "p o box",
+          "gloss": "邮政信箱",
+          "first": false,
+          "mark": "p o box【邮政信箱】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "apply to",
+          "gloss": "应用于",
+          "first": false,
+          "mark": "apply to【应用于】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "cling to",
+          "gloss": "依附",
+          "first": false,
+          "mark": "cling to【依附】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "dozens of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "dozens of【许多】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "junk mail",
+          "gloss": "垃圾邮件",
+          "first": false,
+          "mark": "junk mail【垃圾邮件】"
+        },
+        {
+          "word": "put up to",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "put up to【使熟悉】"
+        },
+        {
+          "word": "appeal for",
+          "gloss": "要求",
+          "first": false,
+          "mark": "appeal for【要求】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "be for sale",
+          "gloss": "强调被卖的状",
+          "first": false,
+          "mark": "be for sale【强调被卖的状】"
+        },
+        {
+          "word": "at no charge",
+          "gloss": "免费",
+          "first": false,
+          "mark": "at no charge【免费】"
+        },
+        {
+          "word": "contract out",
+          "gloss": "签约把工程包",
+          "first": false,
+          "mark": "contract out【签约把工程包】"
+        },
+        {
+          "word": "interact with",
+          "gloss": "与",
+          "first": false,
+          "mark": "interact with【与】"
+        },
+        {
+          "word": "permanent job",
+          "gloss": "固定的工作",
+          "first": false,
+          "mark": "permanent job【固定的工作】"
+        },
+        {
+          "word": "pros and cons",
+          "gloss": "利弊",
+          "first": false,
+          "mark": "pros and cons【利弊】"
+        },
+        {
+          "word": "be adjacent to",
+          "gloss": "与",
+          "first": false,
+          "mark": "be adjacent to【与】"
+        },
+        {
+          "word": "make a copy of",
+          "gloss": "复制",
+          "first": false,
+          "mark": "make a copy of【复制】"
+        },
+        {
+          "word": "be out of print",
+          "gloss": "已售完的",
+          "first": false,
+          "mark": "be out of print【已售完的】"
+        },
+        {
+          "word": "be reserved for",
+          "gloss": "留作",
+          "first": false,
+          "mark": "be reserved for【留作】"
+        },
+        {
+          "word": "come into blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "come into blossom【开花】"
+        },
+        {
+          "word": "be consistent with",
+          "gloss": "与",
+          "first": false,
+          "mark": "be consistent with【与】"
+        },
+        {
+          "word": "bear resemblance to",
+          "gloss": "与",
+          "first": false,
+          "mark": "bear resemblance to【与】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "memo",
+      "gloss": "备忘录",
+      "first_ch": 2
+    },
+    {
+      "word": "conceal",
+      "gloss": "隐藏",
+      "first_ch": 1
+    },
+    {
+      "word": "confuse",
+      "gloss": "使混乱",
+      "first_ch": 1
+    },
+    {
+      "word": "cuisine",
+      "gloss": "烹饪",
+      "first_ch": 1
+    },
+    {
+      "word": "evident",
+      "gloss": "明显的",
+      "first_ch": 1
+    },
+    {
+      "word": "hideous",
+      "gloss": "可怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "include",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "lawsuit",
+      "gloss": "诉讼",
+      "first_ch": 1
+    },
+    {
+      "word": "p o box",
+      "gloss": "邮政信箱",
+      "first_ch": 2
+    },
+    {
+      "word": "acquaint",
+      "gloss": "使熟悉",
+      "first_ch": 1
+    },
+    {
+      "word": "aircraft",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "apply to",
+      "gloss": "应用于",
+      "first_ch": 1
+    },
+    {
+      "word": "brochure",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "cling to",
+      "gloss": "依附",
+      "first_ch": 1
+    },
+    {
+      "word": "definite",
+      "gloss": "一定的",
+      "first_ch": 1
+    },
+    {
+      "word": "dissuade",
+      "gloss": "劝阻",
+      "first_ch": 1
+    },
+    {
+      "word": "employer",
+      "gloss": "雇主",
+      "first_ch": 2
+    },
+    {
+      "word": "focus on",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "fragrant",
+      "gloss": "芳香的",
+      "first_ch": 1
+    },
+    {
+      "word": "numerous",
+      "gloss": "许多的",
+      "first_ch": 1
+    },
+    {
+      "word": "devastate",
+      "gloss": "毁灭",
+      "first_ch": 1
+    },
+    {
+      "word": "dozens of",
+      "gloss": "许多",
+      "first_ch": 1
+    },
+    {
+      "word": "eliminate",
+      "gloss": "消除",
+      "first_ch": 1
+    },
+    {
+      "word": "glance at",
+      "gloss": "看一下",
+      "first_ch": 1
+    },
+    {
+      "word": "junk mail",
+      "gloss": "垃圾邮件",
+      "first_ch": 2
+    },
+    {
+      "word": "put up to",
+      "gloss": "使熟悉",
+      "first_ch": 1
+    },
+    {
+      "word": "appeal for",
+      "gloss": "要求",
+      "first_ch": 1
+    },
+    {
+      "word": "bankruptcy",
+      "gloss": "破产",
+      "first_ch": 1
+    },
+    {
+      "word": "categorize",
+      "gloss": "分类",
+      "first_ch": 1
+    },
+    {
+      "word": "pickpocket",
+      "gloss": "扒手",
+      "first_ch": 1
+    },
+    {
+      "word": "be for sale",
+      "gloss": "强调被卖的状",
+      "first_ch": 1
+    },
+    {
+      "word": "make up for",
+      "gloss": "偿还",
+      "first_ch": 1
+    },
+    {
+      "word": "at no charge",
+      "gloss": "免费",
+      "first_ch": 2
+    },
+    {
+      "word": "contract out",
+      "gloss": "签约把工程包",
+      "first_ch": 1
+    },
+    {
+      "word": "interact with",
+      "gloss": "与",
+      "first_ch": 1
+    },
+    {
+      "word": "permanent job",
+      "gloss": "固定的工作",
+      "first_ch": 1
+    },
+    {
+      "word": "pros and cons",
+      "gloss": "利弊",
+      "first_ch": 1
+    },
+    {
+      "word": "be adjacent to",
+      "gloss": "与",
+      "first_ch": 1
+    },
+    {
+      "word": "make a copy of",
+      "gloss": "复制",
+      "first_ch": 1
+    },
+    {
+      "word": "pay a visit to",
+      "gloss": "访问",
+      "first_ch": 1
+    },
+    {
+      "word": "be out of print",
+      "gloss": "已售完的",
+      "first_ch": 2
+    },
+    {
+      "word": "be reserved for",
+      "gloss": "留作",
+      "first_ch": 1
+    },
+    {
+      "word": "come into blossom",
+      "gloss": "开花",
+      "first_ch": 1
+    },
+    {
+      "word": "be consistent with",
+      "gloss": "与",
+      "first_ch": 1
+    },
+    {
+      "word": "bear resemblance to",
+      "gloss": "与",
+      "first_ch": 1
+    }
+  ]
+}

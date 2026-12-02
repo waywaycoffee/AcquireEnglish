@@ -1,0 +1,2180 @@
+{
+  "file": "306_穿越_归途再书.md",
+  "book_id": "lilinji_97ac867933839f29",
+  "book_title": "2016雅思词汇胜经",
+  "novel_title": "归途再书",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": true,
+          "mark": "【chaos 混沌】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": true,
+          "mark": "【ratio 比率】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": true,
+          "mark": "【salty 咸的】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": true,
+          "mark": "【toxic 有毒的】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": true,
+          "mark": "【abound 富于】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": true,
+          "mark": "【banish 放逐】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": true,
+          "mark": "【clinic 临床】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": true,
+          "mark": "【entice 诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": true,
+          "mark": "【labour 工党】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": true,
+          "mark": "【retain 保持】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": true,
+          "mark": "【slogan 标语】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": true,
+          "mark": "【ailment 小病】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": true,
+          "mark": "【concise 简明的】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": true,
+          "mark": "【enquiry 询问】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": true,
+          "mark": "【garbage 垃圾】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": true,
+          "mark": "【seminar 讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": true,
+          "mark": "【stretch 伸展】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": true,
+          "mark": "【tuition 学费】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": true,
+          "mark": "【accustom 使习惯于】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": true,
+          "mark": "【bacteria 细菌】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": true,
+          "mark": "【friction 摩擦】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": true,
+          "mark": "【humidity 湿度】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": true,
+          "mark": "【numerous 许多的】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": true,
+          "mark": "【resemble 类似】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": true,
+          "mark": "【sensible 可感觉到的东】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": true,
+          "mark": "【abundance 充裕】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": true,
+          "mark": "【cathedral 大教堂】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": true,
+          "mark": "【detergent 清洁剂】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": true,
+          "mark": "【devastate 毁灭】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": true,
+          "mark": "【emphasize 强调】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": true,
+          "mark": "【gratitude 感谢】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": true,
+          "mark": "【discourage 阻止】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": true,
+          "mark": "【likelihood 可能性】"
+        },
+        {
+          "word": "prediction",
+          "gloss": "预报",
+          "first": true,
+          "mark": "【prediction 预报】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": true,
+          "mark": "【subsequent 后来的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": true,
+          "mark": "【temptation 引诱】"
+        },
+        {
+          "word": "transcribe",
+          "gloss": "转录",
+          "first": true,
+          "mark": "【transcribe 转录】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": true,
+          "mark": "【vocational 职业的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": true,
+          "mark": "【norm 标准】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": true,
+          "mark": "【dignity 尊严】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": true,
+          "mark": "【diabetes 糖尿病】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": true,
+          "mark": "【delicious 美味的】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": true,
+          "mark": "【ridiculous 可笑的】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "prediction",
+          "gloss": "预报",
+          "first": false,
+          "mark": "prediction【预报】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        },
+        {
+          "word": "transcribe",
+          "gloss": "转录",
+          "first": false,
+          "mark": "transcribe【转录】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "prediction",
+          "gloss": "预报",
+          "first": false,
+          "mark": "prediction【预报】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        },
+        {
+          "word": "transcribe",
+          "gloss": "转录",
+          "first": false,
+          "mark": "transcribe【转录】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "prediction",
+          "gloss": "预报",
+          "first": false,
+          "mark": "prediction【预报】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "prediction",
+          "gloss": "预报",
+          "first": false,
+          "mark": "prediction【预报】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        },
+        {
+          "word": "transcribe",
+          "gloss": "转录",
+          "first": false,
+          "mark": "transcribe【转录】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "prediction",
+          "gloss": "预报",
+          "first": false,
+          "mark": "prediction【预报】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        },
+        {
+          "word": "transcribe",
+          "gloss": "转录",
+          "first": false,
+          "mark": "transcribe【转录】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "prediction",
+          "gloss": "预报",
+          "first": false,
+          "mark": "prediction【预报】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        },
+        {
+          "word": "transcribe",
+          "gloss": "转录",
+          "first": false,
+          "mark": "transcribe【转录】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "devastate",
+          "gloss": "毁灭",
+          "first": false,
+          "mark": "devastate【毁灭】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        },
+        {
+          "word": "transcribe",
+          "gloss": "转录",
+          "first": false,
+          "mark": "transcribe【转录】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "norm",
+      "gloss": "标准",
+      "first_ch": 2
+    },
+    {
+      "word": "chaos",
+      "gloss": "混沌",
+      "first_ch": 1
+    },
+    {
+      "word": "ratio",
+      "gloss": "比率",
+      "first_ch": 1
+    },
+    {
+      "word": "salty",
+      "gloss": "咸的",
+      "first_ch": 1
+    },
+    {
+      "word": "toxic",
+      "gloss": "有毒的",
+      "first_ch": 1
+    },
+    {
+      "word": "abound",
+      "gloss": "富于",
+      "first_ch": 1
+    },
+    {
+      "word": "banish",
+      "gloss": "放逐",
+      "first_ch": 1
+    },
+    {
+      "word": "clinic",
+      "gloss": "临床",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 2
+    },
+    {
+      "word": "entice",
+      "gloss": "诱使",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 1
+    },
+    {
+      "word": "labour",
+      "gloss": "工党",
+      "first_ch": 1
+    },
+    {
+      "word": "retain",
+      "gloss": "保持",
+      "first_ch": 1
+    },
+    {
+      "word": "slogan",
+      "gloss": "标语",
+      "first_ch": 1
+    },
+    {
+      "word": "ailment",
+      "gloss": "小病",
+      "first_ch": 1
+    },
+    {
+      "word": "concise",
+      "gloss": "简明的",
+      "first_ch": 1
+    },
+    {
+      "word": "dignity",
+      "gloss": "尊严",
+      "first_ch": 2
+    },
+    {
+      "word": "enquiry",
+      "gloss": "询问",
+      "first_ch": 1
+    },
+    {
+      "word": "garbage",
+      "gloss": "垃圾",
+      "first_ch": 1
+    },
+    {
+      "word": "seminar",
+      "gloss": "讨论会",
+      "first_ch": 1
+    },
+    {
+      "word": "stretch",
+      "gloss": "伸展",
+      "first_ch": 1
+    },
+    {
+      "word": "tuition",
+      "gloss": "学费",
+      "first_ch": 1
+    },
+    {
+      "word": "accustom",
+      "gloss": "使习惯于",
+      "first_ch": 1
+    },
+    {
+      "word": "bacteria",
+      "gloss": "细菌",
+      "first_ch": 1
+    },
+    {
+      "word": "diabetes",
+      "gloss": "糖尿病",
+      "first_ch": 2
+    },
+    {
+      "word": "friction",
+      "gloss": "摩擦",
+      "first_ch": 1
+    },
+    {
+      "word": "humidity",
+      "gloss": "湿度",
+      "first_ch": 1
+    },
+    {
+      "word": "numerous",
+      "gloss": "许多的",
+      "first_ch": 1
+    },
+    {
+      "word": "resemble",
+      "gloss": "类似",
+      "first_ch": 1
+    },
+    {
+      "word": "sensible",
+      "gloss": "可感觉到的东",
+      "first_ch": 1
+    },
+    {
+      "word": "abundance",
+      "gloss": "充裕",
+      "first_ch": 1
+    },
+    {
+      "word": "cathedral",
+      "gloss": "大教堂",
+      "first_ch": 1
+    },
+    {
+      "word": "delicious",
+      "gloss": "美味的",
+      "first_ch": 2
+    },
+    {
+      "word": "detergent",
+      "gloss": "清洁剂",
+      "first_ch": 1
+    },
+    {
+      "word": "devastate",
+      "gloss": "毁灭",
+      "first_ch": 1
+    },
+    {
+      "word": "emphasize",
+      "gloss": "强调",
+      "first_ch": 1
+    },
+    {
+      "word": "gratitude",
+      "gloss": "感谢",
+      "first_ch": 1
+    },
+    {
+      "word": "discourage",
+      "gloss": "阻止",
+      "first_ch": 1
+    },
+    {
+      "word": "likelihood",
+      "gloss": "可能性",
+      "first_ch": 1
+    },
+    {
+      "word": "prediction",
+      "gloss": "预报",
+      "first_ch": 1
+    },
+    {
+      "word": "ridiculous",
+      "gloss": "可笑的",
+      "first_ch": 2
+    },
+    {
+      "word": "subsequent",
+      "gloss": "后来的",
+      "first_ch": 1
+    },
+    {
+      "word": "temptation",
+      "gloss": "引诱",
+      "first_ch": 1
+    },
+    {
+      "word": "transcribe",
+      "gloss": "转录",
+      "first_ch": 1
+    },
+    {
+      "word": "vocational",
+      "gloss": "职业的",
+      "first_ch": 1
+    }
+  ]
+}

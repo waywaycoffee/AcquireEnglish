@@ -1,0 +1,1099 @@
+{
+  "file": "259_修仙_丹房有光.md",
+  "book_id": "lilinji_6aa7010f6992bc27",
+  "book_title": "初中英语大纲词汇",
+  "novel_title": "丹房有光",
+  "genre": "修仙",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": true,
+          "mark": "【food 食物】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【aloud 大声地】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": true,
+          "mark": "【juice 汁】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": true,
+          "mark": "【march 三月】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": true,
+          "mark": "【museum 博物馆】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": true,
+          "mark": "【noodle 面条】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": true,
+          "mark": "【germany 德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【include 包含】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": true,
+          "mark": "【elephant 象】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": true,
+          "mark": "【grandson 孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": true,
+          "mark": "【hometown 家乡】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": true,
+          "mark": "【certainly 当然】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": true,
+          "mark": "【dangerous 危险的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": true,
+          "mark": "【expensive 昂贵的】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": true,
+          "mark": "【kilometer 公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": true,
+          "mark": "【dictionary 字典】"
+        },
+        {
+          "word": "mobile phone",
+          "gloss": "手机",
+          "first": true,
+          "mark": "【mobile phone 手机】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": true,
+          "mark": "【army 陆军】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": true,
+          "mark": "【actress 女演员】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": true,
+          "mark": "【classroom 教室】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "mobile phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "mobile phone【手机】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "mobile phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "mobile phone【手机】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "mobile phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "mobile phone【手机】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "mobile phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "mobile phone【手机】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "mobile phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "mobile phone【手机】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "mobile phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "mobile phone【手机】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "army",
+      "gloss": "陆军",
+      "first_ch": 2
+    },
+    {
+      "word": "food",
+      "gloss": "食物",
+      "first_ch": 1
+    },
+    {
+      "word": "aloud",
+      "gloss": "大声地",
+      "first_ch": 1
+    },
+    {
+      "word": "juice",
+      "gloss": "汁",
+      "first_ch": 1
+    },
+    {
+      "word": "march",
+      "gloss": "三月",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "museum",
+      "gloss": "博物馆",
+      "first_ch": 1
+    },
+    {
+      "word": "noodle",
+      "gloss": "面条",
+      "first_ch": 1
+    },
+    {
+      "word": "actress",
+      "gloss": "女演员",
+      "first_ch": 2
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 1
+    },
+    {
+      "word": "germany",
+      "gloss": "德国",
+      "first_ch": 1
+    },
+    {
+      "word": "include",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "elephant",
+      "gloss": "象",
+      "first_ch": 1
+    },
+    {
+      "word": "grandson",
+      "gloss": "孙子",
+      "first_ch": 1
+    },
+    {
+      "word": "hometown",
+      "gloss": "家乡",
+      "first_ch": 1
+    },
+    {
+      "word": "certainly",
+      "gloss": "当然",
+      "first_ch": 1
+    },
+    {
+      "word": "classroom",
+      "gloss": "教室",
+      "first_ch": 2
+    },
+    {
+      "word": "dangerous",
+      "gloss": "危险的",
+      "first_ch": 1
+    },
+    {
+      "word": "expensive",
+      "gloss": "昂贵的",
+      "first_ch": 1
+    },
+    {
+      "word": "kilometer",
+      "gloss": "公里",
+      "first_ch": 1
+    },
+    {
+      "word": "dictionary",
+      "gloss": "字典",
+      "first_ch": 1
+    },
+    {
+      "word": "mobile phone",
+      "gloss": "手机",
+      "first_ch": 1
+    }
+  ]
+}

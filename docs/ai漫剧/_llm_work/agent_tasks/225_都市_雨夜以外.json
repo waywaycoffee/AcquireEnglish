@@ -1,0 +1,1099 @@
+{
+  "file": "225_都市_雨夜以外.md",
+  "book_id": "lilinji_427c2b1d6549cc33",
+  "book_title": "初中词汇乱序版",
+  "novel_title": "雨夜以外",
+  "genre": "都市",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": true,
+          "mark": "【week 周】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": true,
+          "mark": "【maths 数学】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": true,
+          "mark": "【river 河】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": true,
+          "mark": "【tiger 老虎】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": true,
+          "mark": "【adverb 副词】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": true,
+          "mark": "【europe 欧洲】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": true,
+          "mark": "【noodle 面条】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": true,
+          "mark": "【potato 土豆】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": true,
+          "mark": "【window 窗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": true,
+          "mark": "【emotion 情感】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": true,
+          "mark": "【pronoun 代词】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": true,
+          "mark": "【creative 创造性的】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": true,
+          "mark": "【suitable 适当的】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": true,
+          "mark": "【cigarette 香烟】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": true,
+          "mark": "【dangerous 危险的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": true,
+          "mark": "【everybody 每个人】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": true,
+          "mark": "【volleyball 排球】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": true,
+          "mark": "【poem 诗】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "impolite",
+          "gloss": "无礼的",
+          "first": true,
+          "mark": "【impolite 无礼的】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "impolite",
+          "gloss": "无礼的",
+          "first": false,
+          "mark": "impolite【无礼的】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "impolite",
+          "gloss": "无礼的",
+          "first": false,
+          "mark": "impolite【无礼的】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "impolite",
+          "gloss": "无礼的",
+          "first": false,
+          "mark": "impolite【无礼的】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "impolite",
+          "gloss": "无礼的",
+          "first": false,
+          "mark": "impolite【无礼的】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "impolite",
+          "gloss": "无礼的",
+          "first": false,
+          "mark": "impolite【无礼的】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "impolite",
+          "gloss": "无礼的",
+          "first": false,
+          "mark": "impolite【无礼的】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "poem",
+      "gloss": "诗",
+      "first_ch": 2
+    },
+    {
+      "word": "week",
+      "gloss": "周",
+      "first_ch": 1
+    },
+    {
+      "word": "maths",
+      "gloss": "数学",
+      "first_ch": 1
+    },
+    {
+      "word": "river",
+      "gloss": "河",
+      "first_ch": 1
+    },
+    {
+      "word": "tiger",
+      "gloss": "老虎",
+      "first_ch": 1
+    },
+    {
+      "word": "adverb",
+      "gloss": "副词",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "europe",
+      "gloss": "欧洲",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 2
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 1
+    },
+    {
+      "word": "noodle",
+      "gloss": "面条",
+      "first_ch": 1
+    },
+    {
+      "word": "potato",
+      "gloss": "土豆",
+      "first_ch": 1
+    },
+    {
+      "word": "window",
+      "gloss": "窗",
+      "first_ch": 1
+    },
+    {
+      "word": "emotion",
+      "gloss": "情感",
+      "first_ch": 1
+    },
+    {
+      "word": "pronoun",
+      "gloss": "代词",
+      "first_ch": 1
+    },
+    {
+      "word": "creative",
+      "gloss": "创造性的",
+      "first_ch": 1
+    },
+    {
+      "word": "impolite",
+      "gloss": "无礼的",
+      "first_ch": 2
+    },
+    {
+      "word": "suitable",
+      "gloss": "适当的",
+      "first_ch": 1
+    },
+    {
+      "word": "cigarette",
+      "gloss": "香烟",
+      "first_ch": 1
+    },
+    {
+      "word": "dangerous",
+      "gloss": "危险的",
+      "first_ch": 1
+    },
+    {
+      "word": "everybody",
+      "gloss": "每个人",
+      "first_ch": 1
+    },
+    {
+      "word": "volleyball",
+      "gloss": "排球",
+      "first_ch": 1
+    }
+  ]
+}

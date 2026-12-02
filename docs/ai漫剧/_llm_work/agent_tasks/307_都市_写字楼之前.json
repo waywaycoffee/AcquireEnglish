@@ -1,0 +1,2180 @@
+{
+  "file": "307_都市_写字楼之前.md",
+  "book_id": "lilinji_97ac867933839f29",
+  "book_title": "2016雅思词汇胜经",
+  "novel_title": "写字楼之前",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": true,
+          "mark": "【rely 依靠】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": true,
+          "mark": "【tiny 微小的】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": true,
+          "mark": "【equip 装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": true,
+          "mark": "【hence 因此】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": true,
+          "mark": "【naive 天真的】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": true,
+          "mark": "【delete 删除】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": true,
+          "mark": "【detest 厌恶】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "lotion",
+          "gloss": "洗液",
+          "first": true,
+          "mark": "【lotion 洗液】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": true,
+          "mark": "【thesis 论文】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": true,
+          "mark": "【urgent 紧急的】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": true,
+          "mark": "【vigour 活力】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": true,
+          "mark": "【alcohol 酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【baggage 行李】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": true,
+          "mark": "【confine 界限】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": true,
+          "mark": "【deceive 欺骗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": true,
+          "mark": "【emotion 情感】"
+        },
+        {
+          "word": "fallacy",
+          "gloss": "谬论",
+          "first": true,
+          "mark": "【fallacy 谬论】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": true,
+          "mark": "【insight 洞察力】"
+        },
+        {
+          "word": "lenient",
+          "gloss": "宽大的",
+          "first": true,
+          "mark": "【lenient 宽大的】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": true,
+          "mark": "【notably 显著地】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": true,
+          "mark": "【volcano 火山】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": true,
+          "mark": "【adjacent 邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": true,
+          "mark": "【beverage 饮料】"
+        },
+        {
+          "word": "en suite",
+          "gloss": "与卧室配套的",
+          "first": true,
+          "mark": "【en suite 与卧室配套的】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": true,
+          "mark": "【fragrant 芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": true,
+          "mark": "【graceful 优雅的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": true,
+          "mark": "【ignorant 无知的】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": true,
+          "mark": "【workload 工作量】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": true,
+          "mark": "【badminton 羽毛球】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": true,
+          "mark": "【celebrity 名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": true,
+          "mark": "【cognitive 认知的】"
+        },
+        {
+          "word": "fanatical",
+          "gloss": "狂热的",
+          "first": true,
+          "mark": "【fanatical 狂热的】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": true,
+          "mark": "【ferocious 残忍的】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": true,
+          "mark": "【inclusive 包括的】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": true,
+          "mark": "【eventually 最后】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": true,
+          "mark": "【illiteracy 文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": true,
+          "mark": "【inhabitant 居民】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": true,
+          "mark": "【scientific 科学的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": true,
+          "mark": "【gene 基因】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": true,
+          "mark": "【ethnic 种族的】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": true,
+          "mark": "【certify 证明】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": true,
+          "mark": "【symptom 症状】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": true,
+          "mark": "【prohibit 阻止】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": true,
+          "mark": "【longitude 经度】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "lotion",
+          "gloss": "洗液",
+          "first": false,
+          "mark": "lotion【洗液】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "fallacy",
+          "gloss": "谬论",
+          "first": false,
+          "mark": "fallacy【谬论】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "lenient",
+          "gloss": "宽大的",
+          "first": false,
+          "mark": "lenient【宽大的】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "en suite",
+          "gloss": "与卧室配套的",
+          "first": false,
+          "mark": "en suite【与卧室配套的】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "fanatical",
+          "gloss": "狂热的",
+          "first": false,
+          "mark": "fanatical【狂热的】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "fallacy",
+          "gloss": "谬论",
+          "first": false,
+          "mark": "fallacy【谬论】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "lenient",
+          "gloss": "宽大的",
+          "first": false,
+          "mark": "lenient【宽大的】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "en suite",
+          "gloss": "与卧室配套的",
+          "first": false,
+          "mark": "en suite【与卧室配套的】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "fanatical",
+          "gloss": "狂热的",
+          "first": false,
+          "mark": "fanatical【狂热的】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "lotion",
+          "gloss": "洗液",
+          "first": false,
+          "mark": "lotion【洗液】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "fallacy",
+          "gloss": "谬论",
+          "first": false,
+          "mark": "fallacy【谬论】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "lenient",
+          "gloss": "宽大的",
+          "first": false,
+          "mark": "lenient【宽大的】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "en suite",
+          "gloss": "与卧室配套的",
+          "first": false,
+          "mark": "en suite【与卧室配套的】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "fanatical",
+          "gloss": "狂热的",
+          "first": false,
+          "mark": "fanatical【狂热的】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "lotion",
+          "gloss": "洗液",
+          "first": false,
+          "mark": "lotion【洗液】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "lenient",
+          "gloss": "宽大的",
+          "first": false,
+          "mark": "lenient【宽大的】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "fanatical",
+          "gloss": "狂热的",
+          "first": false,
+          "mark": "fanatical【狂热的】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "lotion",
+          "gloss": "洗液",
+          "first": false,
+          "mark": "lotion【洗液】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "fallacy",
+          "gloss": "谬论",
+          "first": false,
+          "mark": "fallacy【谬论】"
+        },
+        {
+          "word": "lenient",
+          "gloss": "宽大的",
+          "first": false,
+          "mark": "lenient【宽大的】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "en suite",
+          "gloss": "与卧室配套的",
+          "first": false,
+          "mark": "en suite【与卧室配套的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "lotion",
+          "gloss": "洗液",
+          "first": false,
+          "mark": "lotion【洗液】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "fallacy",
+          "gloss": "谬论",
+          "first": false,
+          "mark": "fallacy【谬论】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "en suite",
+          "gloss": "与卧室配套的",
+          "first": false,
+          "mark": "en suite【与卧室配套的】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "fanatical",
+          "gloss": "狂热的",
+          "first": false,
+          "mark": "fanatical【狂热的】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "lotion",
+          "gloss": "洗液",
+          "first": false,
+          "mark": "lotion【洗液】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "fallacy",
+          "gloss": "谬论",
+          "first": false,
+          "mark": "fallacy【谬论】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "lenient",
+          "gloss": "宽大的",
+          "first": false,
+          "mark": "lenient【宽大的】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "en suite",
+          "gloss": "与卧室配套的",
+          "first": false,
+          "mark": "en suite【与卧室配套的】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "fanatical",
+          "gloss": "狂热的",
+          "first": false,
+          "mark": "fanatical【狂热的】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "gene",
+      "gloss": "基因",
+      "first_ch": 2
+    },
+    {
+      "word": "rely",
+      "gloss": "依靠",
+      "first_ch": 1
+    },
+    {
+      "word": "tiny",
+      "gloss": "微小的",
+      "first_ch": 1
+    },
+    {
+      "word": "equip",
+      "gloss": "装备",
+      "first_ch": 1
+    },
+    {
+      "word": "hence",
+      "gloss": "因此",
+      "first_ch": 1
+    },
+    {
+      "word": "naive",
+      "gloss": "天真的",
+      "first_ch": 1
+    },
+    {
+      "word": "delete",
+      "gloss": "删除",
+      "first_ch": 1
+    },
+    {
+      "word": "detest",
+      "gloss": "厌恶",
+      "first_ch": 1
+    },
+    {
+      "word": "ethnic",
+      "gloss": "种族的",
+      "first_ch": 2
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "lotion",
+      "gloss": "洗液",
+      "first_ch": 1
+    },
+    {
+      "word": "thesis",
+      "gloss": "论文",
+      "first_ch": 1
+    },
+    {
+      "word": "urgent",
+      "gloss": "紧急的",
+      "first_ch": 1
+    },
+    {
+      "word": "vigour",
+      "gloss": "活力",
+      "first_ch": 1
+    },
+    {
+      "word": "alcohol",
+      "gloss": "酒精",
+      "first_ch": 1
+    },
+    {
+      "word": "baggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "certify",
+      "gloss": "证明",
+      "first_ch": 2
+    },
+    {
+      "word": "confine",
+      "gloss": "界限",
+      "first_ch": 1
+    },
+    {
+      "word": "deceive",
+      "gloss": "欺骗",
+      "first_ch": 1
+    },
+    {
+      "word": "emotion",
+      "gloss": "情感",
+      "first_ch": 1
+    },
+    {
+      "word": "fallacy",
+      "gloss": "谬论",
+      "first_ch": 1
+    },
+    {
+      "word": "insight",
+      "gloss": "洞察力",
+      "first_ch": 1
+    },
+    {
+      "word": "lenient",
+      "gloss": "宽大的",
+      "first_ch": 1
+    },
+    {
+      "word": "notably",
+      "gloss": "显著地",
+      "first_ch": 1
+    },
+    {
+      "word": "symptom",
+      "gloss": "症状",
+      "first_ch": 2
+    },
+    {
+      "word": "volcano",
+      "gloss": "火山",
+      "first_ch": 1
+    },
+    {
+      "word": "adjacent",
+      "gloss": "邻近的",
+      "first_ch": 1
+    },
+    {
+      "word": "beverage",
+      "gloss": "饮料",
+      "first_ch": 1
+    },
+    {
+      "word": "en suite",
+      "gloss": "与卧室配套的",
+      "first_ch": 1
+    },
+    {
+      "word": "fragrant",
+      "gloss": "芳香的",
+      "first_ch": 1
+    },
+    {
+      "word": "graceful",
+      "gloss": "优雅的",
+      "first_ch": 1
+    },
+    {
+      "word": "ignorant",
+      "gloss": "无知的",
+      "first_ch": 1
+    },
+    {
+      "word": "prohibit",
+      "gloss": "阻止",
+      "first_ch": 2
+    },
+    {
+      "word": "workload",
+      "gloss": "工作量",
+      "first_ch": 1
+    },
+    {
+      "word": "badminton",
+      "gloss": "羽毛球",
+      "first_ch": 1
+    },
+    {
+      "word": "celebrity",
+      "gloss": "名人",
+      "first_ch": 1
+    },
+    {
+      "word": "cognitive",
+      "gloss": "认知的",
+      "first_ch": 1
+    },
+    {
+      "word": "fanatical",
+      "gloss": "狂热的",
+      "first_ch": 1
+    },
+    {
+      "word": "ferocious",
+      "gloss": "残忍的",
+      "first_ch": 1
+    },
+    {
+      "word": "inclusive",
+      "gloss": "包括的",
+      "first_ch": 1
+    },
+    {
+      "word": "longitude",
+      "gloss": "经度",
+      "first_ch": 2
+    },
+    {
+      "word": "eventually",
+      "gloss": "最后",
+      "first_ch": 1
+    },
+    {
+      "word": "illiteracy",
+      "gloss": "文盲",
+      "first_ch": 1
+    },
+    {
+      "word": "inhabitant",
+      "gloss": "居民",
+      "first_ch": 1
+    },
+    {
+      "word": "scientific",
+      "gloss": "科学的",
+      "first_ch": 1
+    }
+  ]
+}

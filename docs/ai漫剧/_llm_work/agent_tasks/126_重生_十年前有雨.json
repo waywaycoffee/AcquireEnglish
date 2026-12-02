@@ -1,0 +1,582 @@
+{
+  "file": "126_重生_十年前有雨.md",
+  "book_id": "curriculum_k12",
+  "book_title": "义务教育课标适配",
+  "novel_title": "十年前有雨",
+  "genre": "重生",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": true,
+          "mark": "【help 帮忙】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": true,
+          "mark": "【okay 好】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": true,
+          "mark": "【leave 许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": true,
+          "mark": "【phone 电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": true,
+          "mark": "【thank 谢意】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": true,
+          "mark": "【think 想】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": true,
+          "mark": "【happen 发生】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": true,
+          "mark": "【really 实际上】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": true,
+          "mark": "【fire 火】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": true,
+          "mark": "【please 请】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "fire",
+      "gloss": "火",
+      "first_ch": 2
+    },
+    {
+      "word": "help",
+      "gloss": "帮忙",
+      "first_ch": 1
+    },
+    {
+      "word": "okay",
+      "gloss": "好",
+      "first_ch": 1
+    },
+    {
+      "word": "leave",
+      "gloss": "许可",
+      "first_ch": 1
+    },
+    {
+      "word": "phone",
+      "gloss": "电话",
+      "first_ch": 1
+    },
+    {
+      "word": "thank",
+      "gloss": "谢意",
+      "first_ch": 1
+    },
+    {
+      "word": "think",
+      "gloss": "想",
+      "first_ch": 1
+    },
+    {
+      "word": "happen",
+      "gloss": "发生",
+      "first_ch": 1
+    },
+    {
+      "word": "please",
+      "gloss": "请",
+      "first_ch": 2
+    },
+    {
+      "word": "really",
+      "gloss": "实际上",
+      "first_ch": 1
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 1
+    }
+  ]
+}

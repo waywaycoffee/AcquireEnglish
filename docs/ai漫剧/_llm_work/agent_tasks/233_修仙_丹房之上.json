@@ -1,0 +1,1099 @@
+{
+  "file": "233_修仙_丹房之上.md",
+  "book_id": "lilinji_44c7c1b1326d60f2",
+  "book_title": "5·3中考英语核心词汇",
+  "novel_title": "丹房之上",
+  "genre": "修仙",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": true,
+          "mark": "【deaf 聋的】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": true,
+          "mark": "【canada 加拿大】"
+        },
+        {
+          "word": "golfer",
+          "gloss": "高尔夫球手",
+          "first": true,
+          "mark": "【golfer 高尔夫球手】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": true,
+          "mark": "【actress 女演员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": true,
+          "mark": "【anymore 再也不】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": true,
+          "mark": "【cheaply 便宜地】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": true,
+          "mark": "【dolphin 海豚】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": true,
+          "mark": "【elephant 象】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": true,
+          "mark": "【february 二月】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": true,
+          "mark": "【bookstore 书店】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": true,
+          "mark": "【confident 自信的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": true,
+          "mark": "【foreigner 外地人】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": true,
+          "mark": "【historian 历史学家】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": true,
+          "mark": "【creativity 创造力】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": true,
+          "mark": "【difficulty 困难】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": true,
+          "mark": "【gatekeeper 看门人】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": true,
+          "mark": "【asia 亚洲】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": true,
+          "mark": "【everybody 每个人】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "golfer",
+          "gloss": "高尔夫球手",
+          "first": false,
+          "mark": "golfer【高尔夫球手】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "golfer",
+          "gloss": "高尔夫球手",
+          "first": false,
+          "mark": "golfer【高尔夫球手】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "golfer",
+          "gloss": "高尔夫球手",
+          "first": false,
+          "mark": "golfer【高尔夫球手】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "golfer",
+          "gloss": "高尔夫球手",
+          "first": false,
+          "mark": "golfer【高尔夫球手】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "golfer",
+          "gloss": "高尔夫球手",
+          "first": false,
+          "mark": "golfer【高尔夫球手】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "golfer",
+          "gloss": "高尔夫球手",
+          "first": false,
+          "mark": "golfer【高尔夫球手】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "asia",
+      "gloss": "亚洲",
+      "first_ch": 2
+    },
+    {
+      "word": "deaf",
+      "gloss": "聋的",
+      "first_ch": 1
+    },
+    {
+      "word": "canada",
+      "gloss": "加拿大",
+      "first_ch": 1
+    },
+    {
+      "word": "golfer",
+      "gloss": "高尔夫球手",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "actress",
+      "gloss": "女演员",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 1
+    },
+    {
+      "word": "anymore",
+      "gloss": "再也不",
+      "first_ch": 1
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 2
+    },
+    {
+      "word": "cheaply",
+      "gloss": "便宜地",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "dolphin",
+      "gloss": "海豚",
+      "first_ch": 1
+    },
+    {
+      "word": "elephant",
+      "gloss": "象",
+      "first_ch": 1
+    },
+    {
+      "word": "february",
+      "gloss": "二月",
+      "first_ch": 1
+    },
+    {
+      "word": "bookstore",
+      "gloss": "书店",
+      "first_ch": 1
+    },
+    {
+      "word": "confident",
+      "gloss": "自信的",
+      "first_ch": 1
+    },
+    {
+      "word": "everybody",
+      "gloss": "每个人",
+      "first_ch": 2
+    },
+    {
+      "word": "foreigner",
+      "gloss": "外地人",
+      "first_ch": 1
+    },
+    {
+      "word": "historian",
+      "gloss": "历史学家",
+      "first_ch": 1
+    },
+    {
+      "word": "creativity",
+      "gloss": "创造力",
+      "first_ch": 1
+    },
+    {
+      "word": "difficulty",
+      "gloss": "困难",
+      "first_ch": 1
+    },
+    {
+      "word": "gatekeeper",
+      "gloss": "看门人",
+      "first_ch": 1
+    }
+  ]
+}

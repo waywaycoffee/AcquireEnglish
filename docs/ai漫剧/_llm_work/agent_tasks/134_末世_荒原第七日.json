@@ -1,0 +1,1663 @@
+{
+  "file": "134_末世_荒原第七日.md",
+  "book_id": "gaokao_core",
+  "book_title": "高考核心",
+  "novel_title": "荒原第七日",
+  "genre": "末世",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "calm",
+          "gloss": "平稳",
+          "first": true,
+          "mark": "【calm 平稳】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": true,
+          "mark": "【luck 运气】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": true,
+          "mark": "【pain 痛苦】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": true,
+          "mark": "【pass 经过】"
+        },
+        {
+          "word": "pull",
+          "gloss": "拉",
+          "first": true,
+          "mark": "【pull 拉】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": true,
+          "mark": "【ride 骑马】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": true,
+          "mark": "【seat 座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": true,
+          "mark": "【sell 卖】"
+        },
+        {
+          "word": "song",
+          "gloss": "歌",
+          "first": true,
+          "mark": "【song 歌】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": true,
+          "mark": "【wear 穿着】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【allow 允许】"
+        },
+        {
+          "word": "clean",
+          "gloss": "干净的",
+          "first": true,
+          "mark": "【clean 干净的】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": true,
+          "mark": "【court 法院】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": true,
+          "mark": "【dance 跳舞】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": true,
+          "mark": "【lucky 幸运的】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": true,
+          "mark": "【piece 块】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": true,
+          "mark": "【radio 无线电】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": true,
+          "mark": "【sense 感应】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": true,
+          "mark": "【charge 指控】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": true,
+          "mark": "【ground 土地】"
+        },
+        {
+          "word": "longer",
+          "gloss": "比较久",
+          "first": true,
+          "mark": "【longer 比较久】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": true,
+          "mark": "【pardon 原谅】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": true,
+          "mark": "【report 报告】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": true,
+          "mark": "【street 街道】"
+        },
+        {
+          "word": "english",
+          "gloss": "英语",
+          "first": true,
+          "mark": "【english 英语】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": true,
+          "mark": "【history 历史】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": true,
+          "mark": "【sitting 入席】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": true,
+          "mark": "【hospital 医院】"
+        },
+        {
+          "word": "yesterday",
+          "gloss": "昨天",
+          "first": true,
+          "mark": "【yesterday 昨天】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": true,
+          "mark": "【blue 蓝色】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": true,
+          "mark": "【seem 象是】"
+        },
+        {
+          "word": "jesus",
+          "gloss": "耶稣",
+          "first": true,
+          "mark": "【jesus 耶稣】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": true,
+          "mark": "【master 主人】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": true,
+          "mark": "【screaming 发出尖叫声的】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "pull",
+          "gloss": "拉",
+          "first": false,
+          "mark": "pull【拉】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "song",
+          "gloss": "歌",
+          "first": false,
+          "mark": "song【歌】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "clean",
+          "gloss": "干净的",
+          "first": false,
+          "mark": "clean【干净的】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "longer",
+          "gloss": "比较久",
+          "first": false,
+          "mark": "longer【比较久】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "english",
+          "gloss": "英语",
+          "first": false,
+          "mark": "english【英语】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "calm",
+          "gloss": "平稳",
+          "first": false,
+          "mark": "calm【平稳】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "pull",
+          "gloss": "拉",
+          "first": false,
+          "mark": "pull【拉】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "clean",
+          "gloss": "干净的",
+          "first": false,
+          "mark": "clean【干净的】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "jesus",
+          "gloss": "耶稣",
+          "first": false,
+          "mark": "jesus【耶稣】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "longer",
+          "gloss": "比较久",
+          "first": false,
+          "mark": "longer【比较久】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "english",
+          "gloss": "英语",
+          "first": false,
+          "mark": "english【英语】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "yesterday",
+          "gloss": "昨天",
+          "first": false,
+          "mark": "yesterday【昨天】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "calm",
+          "gloss": "平稳",
+          "first": false,
+          "mark": "calm【平稳】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "pull",
+          "gloss": "拉",
+          "first": false,
+          "mark": "pull【拉】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "song",
+          "gloss": "歌",
+          "first": false,
+          "mark": "song【歌】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "clean",
+          "gloss": "干净的",
+          "first": false,
+          "mark": "clean【干净的】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "jesus",
+          "gloss": "耶稣",
+          "first": false,
+          "mark": "jesus【耶稣】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "longer",
+          "gloss": "比较久",
+          "first": false,
+          "mark": "longer【比较久】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "english",
+          "gloss": "英语",
+          "first": false,
+          "mark": "english【英语】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "yesterday",
+          "gloss": "昨天",
+          "first": false,
+          "mark": "yesterday【昨天】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "calm",
+          "gloss": "平稳",
+          "first": false,
+          "mark": "calm【平稳】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "pull",
+          "gloss": "拉",
+          "first": false,
+          "mark": "pull【拉】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "song",
+          "gloss": "歌",
+          "first": false,
+          "mark": "song【歌】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "clean",
+          "gloss": "干净的",
+          "first": false,
+          "mark": "clean【干净的】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "jesus",
+          "gloss": "耶稣",
+          "first": false,
+          "mark": "jesus【耶稣】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "longer",
+          "gloss": "比较久",
+          "first": false,
+          "mark": "longer【比较久】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "yesterday",
+          "gloss": "昨天",
+          "first": false,
+          "mark": "yesterday【昨天】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "calm",
+          "gloss": "平稳",
+          "first": false,
+          "mark": "calm【平稳】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "song",
+          "gloss": "歌",
+          "first": false,
+          "mark": "song【歌】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "jesus",
+          "gloss": "耶稣",
+          "first": false,
+          "mark": "jesus【耶稣】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "longer",
+          "gloss": "比较久",
+          "first": false,
+          "mark": "longer【比较久】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "english",
+          "gloss": "英语",
+          "first": false,
+          "mark": "english【英语】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "yesterday",
+          "gloss": "昨天",
+          "first": false,
+          "mark": "yesterday【昨天】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "calm",
+          "gloss": "平稳",
+          "first": false,
+          "mark": "calm【平稳】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "pull",
+          "gloss": "拉",
+          "first": false,
+          "mark": "pull【拉】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "song",
+          "gloss": "歌",
+          "first": false,
+          "mark": "song【歌】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "clean",
+          "gloss": "干净的",
+          "first": false,
+          "mark": "clean【干净的】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "jesus",
+          "gloss": "耶稣",
+          "first": false,
+          "mark": "jesus【耶稣】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "longer",
+          "gloss": "比较久",
+          "first": false,
+          "mark": "longer【比较久】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "english",
+          "gloss": "英语",
+          "first": false,
+          "mark": "english【英语】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "yesterday",
+          "gloss": "昨天",
+          "first": false,
+          "mark": "yesterday【昨天】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "calm",
+          "gloss": "平稳",
+          "first": false,
+          "mark": "calm【平稳】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "pull",
+          "gloss": "拉",
+          "first": false,
+          "mark": "pull【拉】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "song",
+          "gloss": "歌",
+          "first": false,
+          "mark": "song【歌】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "clean",
+          "gloss": "干净的",
+          "first": false,
+          "mark": "clean【干净的】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "jesus",
+          "gloss": "耶稣",
+          "first": false,
+          "mark": "jesus【耶稣】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "english",
+          "gloss": "英语",
+          "first": false,
+          "mark": "english【英语】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "yesterday",
+          "gloss": "昨天",
+          "first": false,
+          "mark": "yesterday【昨天】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "blue",
+      "gloss": "蓝色",
+      "first_ch": 2
+    },
+    {
+      "word": "calm",
+      "gloss": "平稳",
+      "first_ch": 1
+    },
+    {
+      "word": "luck",
+      "gloss": "运气",
+      "first_ch": 1
+    },
+    {
+      "word": "pain",
+      "gloss": "痛苦",
+      "first_ch": 1
+    },
+    {
+      "word": "pass",
+      "gloss": "经过",
+      "first_ch": 1
+    },
+    {
+      "word": "pull",
+      "gloss": "拉",
+      "first_ch": 1
+    },
+    {
+      "word": "ride",
+      "gloss": "骑马",
+      "first_ch": 1
+    },
+    {
+      "word": "seat",
+      "gloss": "座",
+      "first_ch": 1
+    },
+    {
+      "word": "seem",
+      "gloss": "象是",
+      "first_ch": 2
+    },
+    {
+      "word": "sell",
+      "gloss": "卖",
+      "first_ch": 1
+    },
+    {
+      "word": "song",
+      "gloss": "歌",
+      "first_ch": 1
+    },
+    {
+      "word": "wear",
+      "gloss": "穿着",
+      "first_ch": 1
+    },
+    {
+      "word": "allow",
+      "gloss": "允许",
+      "first_ch": 1
+    },
+    {
+      "word": "clean",
+      "gloss": "干净的",
+      "first_ch": 1
+    },
+    {
+      "word": "court",
+      "gloss": "法院",
+      "first_ch": 1
+    },
+    {
+      "word": "dance",
+      "gloss": "跳舞",
+      "first_ch": 1
+    },
+    {
+      "word": "jesus",
+      "gloss": "耶稣",
+      "first_ch": 2
+    },
+    {
+      "word": "lucky",
+      "gloss": "幸运的",
+      "first_ch": 1
+    },
+    {
+      "word": "piece",
+      "gloss": "块",
+      "first_ch": 1
+    },
+    {
+      "word": "radio",
+      "gloss": "无线电",
+      "first_ch": 1
+    },
+    {
+      "word": "sense",
+      "gloss": "感应",
+      "first_ch": 1
+    },
+    {
+      "word": "charge",
+      "gloss": "指控",
+      "first_ch": 1
+    },
+    {
+      "word": "ground",
+      "gloss": "土地",
+      "first_ch": 1
+    },
+    {
+      "word": "longer",
+      "gloss": "比较久",
+      "first_ch": 1
+    },
+    {
+      "word": "master",
+      "gloss": "主人",
+      "first_ch": 2
+    },
+    {
+      "word": "pardon",
+      "gloss": "原谅",
+      "first_ch": 1
+    },
+    {
+      "word": "report",
+      "gloss": "报告",
+      "first_ch": 1
+    },
+    {
+      "word": "street",
+      "gloss": "街道",
+      "first_ch": 1
+    },
+    {
+      "word": "english",
+      "gloss": "英语",
+      "first_ch": 1
+    },
+    {
+      "word": "history",
+      "gloss": "历史",
+      "first_ch": 1
+    },
+    {
+      "word": "sitting",
+      "gloss": "入席",
+      "first_ch": 1
+    },
+    {
+      "word": "hospital",
+      "gloss": "医院",
+      "first_ch": 1
+    },
+    {
+      "word": "screaming",
+      "gloss": "发出尖叫声的",
+      "first_ch": 2
+    },
+    {
+      "word": "yesterday",
+      "gloss": "昨天",
+      "first_ch": 1
+    }
+  ]
+}

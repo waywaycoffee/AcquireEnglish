@@ -1,0 +1,582 @@
+{
+  "file": "124_都市_地铁之后.md",
+  "book_id": "curriculum_k12",
+  "book_title": "义务教育课标适配",
+  "novel_title": "地铁之后",
+  "genre": "都市",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": true,
+          "mark": "【kill 杀】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": true,
+          "mark": "【show 显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": true,
+          "mark": "【take 拿】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": true,
+          "mark": "【yeah 是】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": true,
+          "mark": "【doing 行为】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": true,
+          "mark": "【money 金钱】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": true,
+          "mark": "【three 三】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": true,
+          "mark": "【change 变化】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": true,
+          "mark": "【wanted 被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": true,
+          "mark": "【dead 死的】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": true,
+          "mark": "【world 世界】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "dead",
+      "gloss": "死的",
+      "first_ch": 2
+    },
+    {
+      "word": "kill",
+      "gloss": "杀",
+      "first_ch": 1
+    },
+    {
+      "word": "show",
+      "gloss": "显示",
+      "first_ch": 1
+    },
+    {
+      "word": "take",
+      "gloss": "拿",
+      "first_ch": 1
+    },
+    {
+      "word": "yeah",
+      "gloss": "是",
+      "first_ch": 1
+    },
+    {
+      "word": "doing",
+      "gloss": "行为",
+      "first_ch": 1
+    },
+    {
+      "word": "money",
+      "gloss": "金钱",
+      "first_ch": 1
+    },
+    {
+      "word": "three",
+      "gloss": "三",
+      "first_ch": 1
+    },
+    {
+      "word": "world",
+      "gloss": "世界",
+      "first_ch": 2
+    },
+    {
+      "word": "change",
+      "gloss": "变化",
+      "first_ch": 1
+    },
+    {
+      "word": "wanted",
+      "gloss": "被通缉的",
+      "first_ch": 1
+    }
+  ]
+}

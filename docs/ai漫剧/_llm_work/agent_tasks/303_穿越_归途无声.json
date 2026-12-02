@@ -1,0 +1,1663 @@
+{
+  "file": "303_穿越_归途无声.md",
+  "book_id": "lilinji_95736942c66c4d44",
+  "book_title": "高考考纲词汇(2021版)",
+  "novel_title": "归途无声",
+  "genre": "穿越",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "lift",
+          "gloss": "电梯",
+          "first": true,
+          "mark": "【lift 电梯】"
+        },
+        {
+          "word": "oval",
+          "gloss": "椭圆",
+          "first": true,
+          "mark": "【oval 椭圆】"
+        },
+        {
+          "word": "soil",
+          "gloss": "土壤",
+          "first": true,
+          "mark": "【soil 土壤】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": true,
+          "mark": "【wish 希望】"
+        },
+        {
+          "word": "cough",
+          "gloss": "咳嗽",
+          "first": true,
+          "mark": "【cough 咳嗽】"
+        },
+        {
+          "word": "learn",
+          "gloss": "学习",
+          "first": true,
+          "mark": "【learn 学习】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "大概",
+          "first": true,
+          "mark": "【maybe 大概】"
+        },
+        {
+          "word": "panel",
+          "gloss": "嵌板",
+          "first": true,
+          "mark": "【panel 嵌板】"
+        },
+        {
+          "word": "react",
+          "gloss": "做出反应",
+          "first": true,
+          "mark": "【react 做出反应】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": true,
+          "mark": "【short 短的】"
+        },
+        {
+          "word": "swell",
+          "gloss": "膨胀",
+          "first": true,
+          "mark": "【swell 膨胀】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": true,
+          "mark": "【urban 城市的】"
+        },
+        {
+          "word": "comedy",
+          "gloss": "喜剧",
+          "first": true,
+          "mark": "【comedy 喜剧】"
+        },
+        {
+          "word": "desert",
+          "gloss": "沙漠",
+          "first": true,
+          "mark": "【desert 沙漠】"
+        },
+        {
+          "word": "island",
+          "gloss": "岛屿",
+          "first": true,
+          "mark": "【island 岛屿】"
+        },
+        {
+          "word": "mobile",
+          "gloss": "可动的",
+          "first": true,
+          "mark": "【mobile 可动的】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": true,
+          "mark": "【petrol 汽油】"
+        },
+        {
+          "word": "reason",
+          "gloss": "原因",
+          "first": true,
+          "mark": "【reason 原因】"
+        },
+        {
+          "word": "shadow",
+          "gloss": "影子",
+          "first": true,
+          "mark": "【shadow 影子】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": true,
+          "mark": "【between 在】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "感觉",
+          "first": true,
+          "mark": "【feeling 感觉】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": true,
+          "mark": "【oneself 自己】"
+        },
+        {
+          "word": "popcorn",
+          "gloss": "爆米花",
+          "first": true,
+          "mark": "【popcorn 爆米花】"
+        },
+        {
+          "word": "reflect",
+          "gloss": "反映",
+          "first": true,
+          "mark": "【reflect 反映】"
+        },
+        {
+          "word": "survive",
+          "gloss": "活下来",
+          "first": true,
+          "mark": "【survive 活下来】"
+        },
+        {
+          "word": "tolerate",
+          "gloss": "容忍",
+          "first": true,
+          "mark": "【tolerate 容忍】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": true,
+          "mark": "【microwave 微波】"
+        },
+        {
+          "word": "outspoken",
+          "gloss": "直言的",
+          "first": true,
+          "mark": "【outspoken 直言的】"
+        },
+        {
+          "word": "southeast",
+          "gloss": "东南",
+          "first": true,
+          "mark": "【southeast 东南】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "left",
+          "gloss": "左",
+          "first": true,
+          "mark": "【left 左】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": true,
+          "mark": "【mouth 嘴】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": true,
+          "mark": "【forbid 禁止】"
+        },
+        {
+          "word": "medical",
+          "gloss": "医学的",
+          "first": true,
+          "mark": "【medical 医学的】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": true,
+          "mark": "【scientist 科学家】"
+        },
+        {
+          "word": "oval",
+          "gloss": "椭圆",
+          "first": false,
+          "mark": "oval【椭圆】"
+        },
+        {
+          "word": "soil",
+          "gloss": "土壤",
+          "first": false,
+          "mark": "soil【土壤】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "cough",
+          "gloss": "咳嗽",
+          "first": false,
+          "mark": "cough【咳嗽】"
+        },
+        {
+          "word": "learn",
+          "gloss": "学习",
+          "first": false,
+          "mark": "learn【学习】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "大概",
+          "first": false,
+          "mark": "maybe【大概】"
+        },
+        {
+          "word": "react",
+          "gloss": "做出反应",
+          "first": false,
+          "mark": "react【做出反应】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "swell",
+          "gloss": "膨胀",
+          "first": false,
+          "mark": "swell【膨胀】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "comedy",
+          "gloss": "喜剧",
+          "first": false,
+          "mark": "comedy【喜剧】"
+        },
+        {
+          "word": "desert",
+          "gloss": "沙漠",
+          "first": false,
+          "mark": "desert【沙漠】"
+        },
+        {
+          "word": "mobile",
+          "gloss": "可动的",
+          "first": false,
+          "mark": "mobile【可动的】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "reason",
+          "gloss": "原因",
+          "first": false,
+          "mark": "reason【原因】"
+        },
+        {
+          "word": "shadow",
+          "gloss": "影子",
+          "first": false,
+          "mark": "shadow【影子】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feeling【感觉】"
+        },
+        {
+          "word": "popcorn",
+          "gloss": "爆米花",
+          "first": false,
+          "mark": "popcorn【爆米花】"
+        },
+        {
+          "word": "reflect",
+          "gloss": "反映",
+          "first": false,
+          "mark": "reflect【反映】"
+        },
+        {
+          "word": "survive",
+          "gloss": "活下来",
+          "first": false,
+          "mark": "survive【活下来】"
+        },
+        {
+          "word": "tolerate",
+          "gloss": "容忍",
+          "first": false,
+          "mark": "tolerate【容忍】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "outspoken",
+          "gloss": "直言的",
+          "first": false,
+          "mark": "outspoken【直言的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "left",
+          "gloss": "左",
+          "first": false,
+          "mark": "left【左】"
+        },
+        {
+          "word": "lift",
+          "gloss": "电梯",
+          "first": false,
+          "mark": "lift【电梯】"
+        },
+        {
+          "word": "soil",
+          "gloss": "土壤",
+          "first": false,
+          "mark": "soil【土壤】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "cough",
+          "gloss": "咳嗽",
+          "first": false,
+          "mark": "cough【咳嗽】"
+        },
+        {
+          "word": "learn",
+          "gloss": "学习",
+          "first": false,
+          "mark": "learn【学习】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "大概",
+          "first": false,
+          "mark": "maybe【大概】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "panel",
+          "gloss": "嵌板",
+          "first": false,
+          "mark": "panel【嵌板】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "swell",
+          "gloss": "膨胀",
+          "first": false,
+          "mark": "swell【膨胀】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "comedy",
+          "gloss": "喜剧",
+          "first": false,
+          "mark": "comedy【喜剧】"
+        },
+        {
+          "word": "desert",
+          "gloss": "沙漠",
+          "first": false,
+          "mark": "desert【沙漠】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "island",
+          "gloss": "岛屿",
+          "first": false,
+          "mark": "island【岛屿】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "reason",
+          "gloss": "原因",
+          "first": false,
+          "mark": "reason【原因】"
+        },
+        {
+          "word": "shadow",
+          "gloss": "影子",
+          "first": false,
+          "mark": "shadow【影子】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feeling【感觉】"
+        },
+        {
+          "word": "medical",
+          "gloss": "医学的",
+          "first": false,
+          "mark": "medical【医学的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "reflect",
+          "gloss": "反映",
+          "first": false,
+          "mark": "reflect【反映】"
+        },
+        {
+          "word": "survive",
+          "gloss": "活下来",
+          "first": false,
+          "mark": "survive【活下来】"
+        },
+        {
+          "word": "tolerate",
+          "gloss": "容忍",
+          "first": false,
+          "mark": "tolerate【容忍】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "outspoken",
+          "gloss": "直言的",
+          "first": false,
+          "mark": "outspoken【直言的】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "southeast",
+          "gloss": "东南",
+          "first": false,
+          "mark": "southeast【东南】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "left",
+          "gloss": "左",
+          "first": false,
+          "mark": "left【左】"
+        },
+        {
+          "word": "lift",
+          "gloss": "电梯",
+          "first": false,
+          "mark": "lift【电梯】"
+        },
+        {
+          "word": "oval",
+          "gloss": "椭圆",
+          "first": false,
+          "mark": "oval【椭圆】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "cough",
+          "gloss": "咳嗽",
+          "first": false,
+          "mark": "cough【咳嗽】"
+        },
+        {
+          "word": "learn",
+          "gloss": "学习",
+          "first": false,
+          "mark": "learn【学习】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "大概",
+          "first": false,
+          "mark": "maybe【大概】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "panel",
+          "gloss": "嵌板",
+          "first": false,
+          "mark": "panel【嵌板】"
+        },
+        {
+          "word": "react",
+          "gloss": "做出反应",
+          "first": false,
+          "mark": "react【做出反应】"
+        },
+        {
+          "word": "swell",
+          "gloss": "膨胀",
+          "first": false,
+          "mark": "swell【膨胀】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "comedy",
+          "gloss": "喜剧",
+          "first": false,
+          "mark": "comedy【喜剧】"
+        },
+        {
+          "word": "desert",
+          "gloss": "沙漠",
+          "first": false,
+          "mark": "desert【沙漠】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "island",
+          "gloss": "岛屿",
+          "first": false,
+          "mark": "island【岛屿】"
+        },
+        {
+          "word": "mobile",
+          "gloss": "可动的",
+          "first": false,
+          "mark": "mobile【可动的】"
+        },
+        {
+          "word": "reason",
+          "gloss": "原因",
+          "first": false,
+          "mark": "reason【原因】"
+        },
+        {
+          "word": "shadow",
+          "gloss": "影子",
+          "first": false,
+          "mark": "shadow【影子】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feeling【感觉】"
+        },
+        {
+          "word": "medical",
+          "gloss": "医学的",
+          "first": false,
+          "mark": "medical【医学的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "popcorn",
+          "gloss": "爆米花",
+          "first": false,
+          "mark": "popcorn【爆米花】"
+        },
+        {
+          "word": "survive",
+          "gloss": "活下来",
+          "first": false,
+          "mark": "survive【活下来】"
+        },
+        {
+          "word": "tolerate",
+          "gloss": "容忍",
+          "first": false,
+          "mark": "tolerate【容忍】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "outspoken",
+          "gloss": "直言的",
+          "first": false,
+          "mark": "outspoken【直言的】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "southeast",
+          "gloss": "东南",
+          "first": false,
+          "mark": "southeast【东南】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "left",
+          "gloss": "左",
+          "first": false,
+          "mark": "left【左】"
+        },
+        {
+          "word": "lift",
+          "gloss": "电梯",
+          "first": false,
+          "mark": "lift【电梯】"
+        },
+        {
+          "word": "oval",
+          "gloss": "椭圆",
+          "first": false,
+          "mark": "oval【椭圆】"
+        },
+        {
+          "word": "soil",
+          "gloss": "土壤",
+          "first": false,
+          "mark": "soil【土壤】"
+        },
+        {
+          "word": "cough",
+          "gloss": "咳嗽",
+          "first": false,
+          "mark": "cough【咳嗽】"
+        },
+        {
+          "word": "learn",
+          "gloss": "学习",
+          "first": false,
+          "mark": "learn【学习】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "大概",
+          "first": false,
+          "mark": "maybe【大概】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "panel",
+          "gloss": "嵌板",
+          "first": false,
+          "mark": "panel【嵌板】"
+        },
+        {
+          "word": "react",
+          "gloss": "做出反应",
+          "first": false,
+          "mark": "react【做出反应】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "comedy",
+          "gloss": "喜剧",
+          "first": false,
+          "mark": "comedy【喜剧】"
+        },
+        {
+          "word": "desert",
+          "gloss": "沙漠",
+          "first": false,
+          "mark": "desert【沙漠】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "island",
+          "gloss": "岛屿",
+          "first": false,
+          "mark": "island【岛屿】"
+        },
+        {
+          "word": "mobile",
+          "gloss": "可动的",
+          "first": false,
+          "mark": "mobile【可动的】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "shadow",
+          "gloss": "影子",
+          "first": false,
+          "mark": "shadow【影子】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feeling【感觉】"
+        },
+        {
+          "word": "medical",
+          "gloss": "医学的",
+          "first": false,
+          "mark": "medical【医学的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "popcorn",
+          "gloss": "爆米花",
+          "first": false,
+          "mark": "popcorn【爆米花】"
+        },
+        {
+          "word": "reflect",
+          "gloss": "反映",
+          "first": false,
+          "mark": "reflect【反映】"
+        },
+        {
+          "word": "tolerate",
+          "gloss": "容忍",
+          "first": false,
+          "mark": "tolerate【容忍】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "outspoken",
+          "gloss": "直言的",
+          "first": false,
+          "mark": "outspoken【直言的】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "southeast",
+          "gloss": "东南",
+          "first": false,
+          "mark": "southeast【东南】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "left",
+          "gloss": "左",
+          "first": false,
+          "mark": "left【左】"
+        },
+        {
+          "word": "lift",
+          "gloss": "电梯",
+          "first": false,
+          "mark": "lift【电梯】"
+        },
+        {
+          "word": "oval",
+          "gloss": "椭圆",
+          "first": false,
+          "mark": "oval【椭圆】"
+        },
+        {
+          "word": "soil",
+          "gloss": "土壤",
+          "first": false,
+          "mark": "soil【土壤】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "learn",
+          "gloss": "学习",
+          "first": false,
+          "mark": "learn【学习】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "大概",
+          "first": false,
+          "mark": "maybe【大概】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "panel",
+          "gloss": "嵌板",
+          "first": false,
+          "mark": "panel【嵌板】"
+        },
+        {
+          "word": "react",
+          "gloss": "做出反应",
+          "first": false,
+          "mark": "react【做出反应】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "swell",
+          "gloss": "膨胀",
+          "first": false,
+          "mark": "swell【膨胀】"
+        },
+        {
+          "word": "comedy",
+          "gloss": "喜剧",
+          "first": false,
+          "mark": "comedy【喜剧】"
+        },
+        {
+          "word": "desert",
+          "gloss": "沙漠",
+          "first": false,
+          "mark": "desert【沙漠】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "island",
+          "gloss": "岛屿",
+          "first": false,
+          "mark": "island【岛屿】"
+        },
+        {
+          "word": "mobile",
+          "gloss": "可动的",
+          "first": false,
+          "mark": "mobile【可动的】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "reason",
+          "gloss": "原因",
+          "first": false,
+          "mark": "reason【原因】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feeling【感觉】"
+        },
+        {
+          "word": "medical",
+          "gloss": "医学的",
+          "first": false,
+          "mark": "medical【医学的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "popcorn",
+          "gloss": "爆米花",
+          "first": false,
+          "mark": "popcorn【爆米花】"
+        },
+        {
+          "word": "reflect",
+          "gloss": "反映",
+          "first": false,
+          "mark": "reflect【反映】"
+        },
+        {
+          "word": "survive",
+          "gloss": "活下来",
+          "first": false,
+          "mark": "survive【活下来】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "outspoken",
+          "gloss": "直言的",
+          "first": false,
+          "mark": "outspoken【直言的】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "southeast",
+          "gloss": "东南",
+          "first": false,
+          "mark": "southeast【东南】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "left",
+          "gloss": "左",
+          "first": false,
+          "mark": "left【左】"
+        },
+        {
+          "word": "lift",
+          "gloss": "电梯",
+          "first": false,
+          "mark": "lift【电梯】"
+        },
+        {
+          "word": "oval",
+          "gloss": "椭圆",
+          "first": false,
+          "mark": "oval【椭圆】"
+        },
+        {
+          "word": "soil",
+          "gloss": "土壤",
+          "first": false,
+          "mark": "soil【土壤】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "cough",
+          "gloss": "咳嗽",
+          "first": false,
+          "mark": "cough【咳嗽】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "大概",
+          "first": false,
+          "mark": "maybe【大概】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "panel",
+          "gloss": "嵌板",
+          "first": false,
+          "mark": "panel【嵌板】"
+        },
+        {
+          "word": "react",
+          "gloss": "做出反应",
+          "first": false,
+          "mark": "react【做出反应】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "swell",
+          "gloss": "膨胀",
+          "first": false,
+          "mark": "swell【膨胀】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "desert",
+          "gloss": "沙漠",
+          "first": false,
+          "mark": "desert【沙漠】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "island",
+          "gloss": "岛屿",
+          "first": false,
+          "mark": "island【岛屿】"
+        },
+        {
+          "word": "mobile",
+          "gloss": "可动的",
+          "first": false,
+          "mark": "mobile【可动的】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "reason",
+          "gloss": "原因",
+          "first": false,
+          "mark": "reason【原因】"
+        },
+        {
+          "word": "shadow",
+          "gloss": "影子",
+          "first": false,
+          "mark": "shadow【影子】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feeling【感觉】"
+        },
+        {
+          "word": "medical",
+          "gloss": "医学的",
+          "first": false,
+          "mark": "medical【医学的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "popcorn",
+          "gloss": "爆米花",
+          "first": false,
+          "mark": "popcorn【爆米花】"
+        },
+        {
+          "word": "reflect",
+          "gloss": "反映",
+          "first": false,
+          "mark": "reflect【反映】"
+        },
+        {
+          "word": "survive",
+          "gloss": "活下来",
+          "first": false,
+          "mark": "survive【活下来】"
+        },
+        {
+          "word": "tolerate",
+          "gloss": "容忍",
+          "first": false,
+          "mark": "tolerate【容忍】"
+        },
+        {
+          "word": "outspoken",
+          "gloss": "直言的",
+          "first": false,
+          "mark": "outspoken【直言的】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "southeast",
+          "gloss": "东南",
+          "first": false,
+          "mark": "southeast【东南】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "left",
+          "gloss": "左",
+          "first": false,
+          "mark": "left【左】"
+        },
+        {
+          "word": "lift",
+          "gloss": "电梯",
+          "first": false,
+          "mark": "lift【电梯】"
+        },
+        {
+          "word": "oval",
+          "gloss": "椭圆",
+          "first": false,
+          "mark": "oval【椭圆】"
+        },
+        {
+          "word": "soil",
+          "gloss": "土壤",
+          "first": false,
+          "mark": "soil【土壤】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "cough",
+          "gloss": "咳嗽",
+          "first": false,
+          "mark": "cough【咳嗽】"
+        },
+        {
+          "word": "learn",
+          "gloss": "学习",
+          "first": false,
+          "mark": "learn【学习】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "panel",
+          "gloss": "嵌板",
+          "first": false,
+          "mark": "panel【嵌板】"
+        },
+        {
+          "word": "react",
+          "gloss": "做出反应",
+          "first": false,
+          "mark": "react【做出反应】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "swell",
+          "gloss": "膨胀",
+          "first": false,
+          "mark": "swell【膨胀】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "comedy",
+          "gloss": "喜剧",
+          "first": false,
+          "mark": "comedy【喜剧】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "island",
+          "gloss": "岛屿",
+          "first": false,
+          "mark": "island【岛屿】"
+        },
+        {
+          "word": "mobile",
+          "gloss": "可动的",
+          "first": false,
+          "mark": "mobile【可动的】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "reason",
+          "gloss": "原因",
+          "first": false,
+          "mark": "reason【原因】"
+        },
+        {
+          "word": "shadow",
+          "gloss": "影子",
+          "first": false,
+          "mark": "shadow【影子】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "medical",
+          "gloss": "医学的",
+          "first": false,
+          "mark": "medical【医学的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "popcorn",
+          "gloss": "爆米花",
+          "first": false,
+          "mark": "popcorn【爆米花】"
+        },
+        {
+          "word": "reflect",
+          "gloss": "反映",
+          "first": false,
+          "mark": "reflect【反映】"
+        },
+        {
+          "word": "survive",
+          "gloss": "活下来",
+          "first": false,
+          "mark": "survive【活下来】"
+        },
+        {
+          "word": "tolerate",
+          "gloss": "容忍",
+          "first": false,
+          "mark": "tolerate【容忍】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "southeast",
+          "gloss": "东南",
+          "first": false,
+          "mark": "southeast【东南】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "left",
+      "gloss": "左",
+      "first_ch": 2
+    },
+    {
+      "word": "lift",
+      "gloss": "电梯",
+      "first_ch": 1
+    },
+    {
+      "word": "oval",
+      "gloss": "椭圆",
+      "first_ch": 1
+    },
+    {
+      "word": "soil",
+      "gloss": "土壤",
+      "first_ch": 1
+    },
+    {
+      "word": "wish",
+      "gloss": "希望",
+      "first_ch": 1
+    },
+    {
+      "word": "cough",
+      "gloss": "咳嗽",
+      "first_ch": 1
+    },
+    {
+      "word": "learn",
+      "gloss": "学习",
+      "first_ch": 1
+    },
+    {
+      "word": "maybe",
+      "gloss": "大概",
+      "first_ch": 1
+    },
+    {
+      "word": "mouth",
+      "gloss": "嘴",
+      "first_ch": 2
+    },
+    {
+      "word": "panel",
+      "gloss": "嵌板",
+      "first_ch": 1
+    },
+    {
+      "word": "react",
+      "gloss": "做出反应",
+      "first_ch": 1
+    },
+    {
+      "word": "short",
+      "gloss": "短的",
+      "first_ch": 1
+    },
+    {
+      "word": "swell",
+      "gloss": "膨胀",
+      "first_ch": 1
+    },
+    {
+      "word": "urban",
+      "gloss": "城市的",
+      "first_ch": 1
+    },
+    {
+      "word": "comedy",
+      "gloss": "喜剧",
+      "first_ch": 1
+    },
+    {
+      "word": "desert",
+      "gloss": "沙漠",
+      "first_ch": 1
+    },
+    {
+      "word": "forbid",
+      "gloss": "禁止",
+      "first_ch": 2
+    },
+    {
+      "word": "island",
+      "gloss": "岛屿",
+      "first_ch": 1
+    },
+    {
+      "word": "mobile",
+      "gloss": "可动的",
+      "first_ch": 1
+    },
+    {
+      "word": "petrol",
+      "gloss": "汽油",
+      "first_ch": 1
+    },
+    {
+      "word": "reason",
+      "gloss": "原因",
+      "first_ch": 1
+    },
+    {
+      "word": "shadow",
+      "gloss": "影子",
+      "first_ch": 1
+    },
+    {
+      "word": "between",
+      "gloss": "在",
+      "first_ch": 1
+    },
+    {
+      "word": "feeling",
+      "gloss": "感觉",
+      "first_ch": 1
+    },
+    {
+      "word": "medical",
+      "gloss": "医学的",
+      "first_ch": 2
+    },
+    {
+      "word": "oneself",
+      "gloss": "自己",
+      "first_ch": 1
+    },
+    {
+      "word": "popcorn",
+      "gloss": "爆米花",
+      "first_ch": 1
+    },
+    {
+      "word": "reflect",
+      "gloss": "反映",
+      "first_ch": 1
+    },
+    {
+      "word": "survive",
+      "gloss": "活下来",
+      "first_ch": 1
+    },
+    {
+      "word": "tolerate",
+      "gloss": "容忍",
+      "first_ch": 1
+    },
+    {
+      "word": "microwave",
+      "gloss": "微波",
+      "first_ch": 1
+    },
+    {
+      "word": "outspoken",
+      "gloss": "直言的",
+      "first_ch": 1
+    },
+    {
+      "word": "scientist",
+      "gloss": "科学家",
+      "first_ch": 2
+    },
+    {
+      "word": "southeast",
+      "gloss": "东南",
+      "first_ch": 1
+    }
+  ]
+}

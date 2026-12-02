@@ -1,0 +1,582 @@
+{
+  "file": "146_末世_荒原不熄.md",
+  "book_id": "junior_high_core",
+  "book_title": "初中核心",
+  "novel_title": "荒原不熄",
+  "genre": "末世",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": true,
+          "mark": "【dead 死的】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": true,
+          "mark": "【give 弹性】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": true,
+          "mark": "【kill 杀】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": true,
+          "mark": "【lost 失去的】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": true,
+          "mark": "【mean 低劣的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": true,
+          "mark": "【stay 停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": true,
+          "mark": "【stop 停止】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": true,
+          "mark": "【world 世界】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": true,
+          "mark": "【city 城市】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": true,
+          "mark": "【sure 确信】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "city",
+      "gloss": "城市",
+      "first_ch": 2
+    },
+    {
+      "word": "dead",
+      "gloss": "死的",
+      "first_ch": 1
+    },
+    {
+      "word": "give",
+      "gloss": "弹性",
+      "first_ch": 1
+    },
+    {
+      "word": "kill",
+      "gloss": "杀",
+      "first_ch": 1
+    },
+    {
+      "word": "lost",
+      "gloss": "失去的",
+      "first_ch": 1
+    },
+    {
+      "word": "mean",
+      "gloss": "低劣的",
+      "first_ch": 1
+    },
+    {
+      "word": "stay",
+      "gloss": "停留",
+      "first_ch": 1
+    },
+    {
+      "word": "stop",
+      "gloss": "停止",
+      "first_ch": 1
+    },
+    {
+      "word": "sure",
+      "gloss": "确信",
+      "first_ch": 2
+    },
+    {
+      "word": "world",
+      "gloss": "世界",
+      "first_ch": 1
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 1
+    }
+  ]
+}

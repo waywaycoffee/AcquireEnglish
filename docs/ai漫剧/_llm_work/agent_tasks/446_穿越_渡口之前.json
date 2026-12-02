@@ -1,0 +1,1663 @@
+{
+  "file": "446_穿越_渡口之前.md",
+  "book_id": "pet_core",
+  "book_title": "剑桥 PET 适配",
+  "novel_title": "渡口之前",
+  "genre": "穿越",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": true,
+          "mark": "【fine 罚款】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": true,
+          "mark": "【fire 火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": true,
+          "mark": "【food 食物】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【hurt 伤害】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": true,
+          "mark": "【line 列】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": true,
+          "mark": "【make 制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": true,
+          "mark": "【mean 低劣的】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": true,
+          "mark": "【poor 贫穷的】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": true,
+          "mark": "【sign 符号】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": true,
+          "mark": "【stay 停留】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": true,
+          "mark": "【take 拿】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": true,
+          "mark": "【team 队】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": true,
+          "mark": "【town 城镇】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": true,
+          "mark": "【work 工作】"
+        },
+        {
+          "word": "first",
+          "gloss": "首先",
+          "first": true,
+          "mark": "【first 首先】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": true,
+          "mark": "【haven 港】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": true,
+          "mark": "【hello 喂】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": true,
+          "mark": "【lunch 午餐】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": true,
+          "mark": "【maybe 也许】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": true,
+          "mark": "【never 从不】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": true,
+          "mark": "【still 蒸馏室】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": true,
+          "mark": "【around 包围】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": true,
+          "mark": "【doctor 医生】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": true,
+          "mark": "【excuse 原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": true,
+          "mark": "【friend 朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": true,
+          "mark": "【people 人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": true,
+          "mark": "【school 学校】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": true,
+          "mark": "【trying 难受的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": true,
+          "mark": "【working 工作】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": true,
+          "mark": "【deal 交易】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": true,
+          "mark": "【miss 失误】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": true,
+          "mark": "【alive 活着的】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": true,
+          "mark": "【thank 谢意】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": true,
+          "mark": "【fucking 该死的】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "first",
+          "gloss": "首先",
+          "first": false,
+          "mark": "first【首先】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "first",
+          "gloss": "首先",
+          "first": false,
+          "mark": "first【首先】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "first",
+          "gloss": "首先",
+          "first": false,
+          "mark": "first【首先】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "first",
+          "gloss": "首先",
+          "first": false,
+          "mark": "first【首先】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "first",
+          "gloss": "首先",
+          "first": false,
+          "mark": "first【首先】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "first",
+          "gloss": "首先",
+          "first": false,
+          "mark": "first【首先】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "deal",
+      "gloss": "交易",
+      "first_ch": 2
+    },
+    {
+      "word": "fine",
+      "gloss": "罚款",
+      "first_ch": 1
+    },
+    {
+      "word": "fire",
+      "gloss": "火",
+      "first_ch": 1
+    },
+    {
+      "word": "food",
+      "gloss": "食物",
+      "first_ch": 1
+    },
+    {
+      "word": "hurt",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "line",
+      "gloss": "列",
+      "first_ch": 1
+    },
+    {
+      "word": "make",
+      "gloss": "制造",
+      "first_ch": 1
+    },
+    {
+      "word": "mean",
+      "gloss": "低劣的",
+      "first_ch": 1
+    },
+    {
+      "word": "miss",
+      "gloss": "失误",
+      "first_ch": 2
+    },
+    {
+      "word": "poor",
+      "gloss": "贫穷的",
+      "first_ch": 1
+    },
+    {
+      "word": "sign",
+      "gloss": "符号",
+      "first_ch": 1
+    },
+    {
+      "word": "stay",
+      "gloss": "停留",
+      "first_ch": 1
+    },
+    {
+      "word": "take",
+      "gloss": "拿",
+      "first_ch": 1
+    },
+    {
+      "word": "team",
+      "gloss": "队",
+      "first_ch": 1
+    },
+    {
+      "word": "town",
+      "gloss": "城镇",
+      "first_ch": 1
+    },
+    {
+      "word": "work",
+      "gloss": "工作",
+      "first_ch": 1
+    },
+    {
+      "word": "alive",
+      "gloss": "活着的",
+      "first_ch": 2
+    },
+    {
+      "word": "first",
+      "gloss": "首先",
+      "first_ch": 1
+    },
+    {
+      "word": "haven",
+      "gloss": "港",
+      "first_ch": 1
+    },
+    {
+      "word": "hello",
+      "gloss": "喂",
+      "first_ch": 1
+    },
+    {
+      "word": "lunch",
+      "gloss": "午餐",
+      "first_ch": 1
+    },
+    {
+      "word": "maybe",
+      "gloss": "也许",
+      "first_ch": 1
+    },
+    {
+      "word": "never",
+      "gloss": "从不",
+      "first_ch": 1
+    },
+    {
+      "word": "still",
+      "gloss": "蒸馏室",
+      "first_ch": 1
+    },
+    {
+      "word": "thank",
+      "gloss": "谢意",
+      "first_ch": 2
+    },
+    {
+      "word": "around",
+      "gloss": "包围",
+      "first_ch": 1
+    },
+    {
+      "word": "doctor",
+      "gloss": "医生",
+      "first_ch": 1
+    },
+    {
+      "word": "excuse",
+      "gloss": "原谅",
+      "first_ch": 1
+    },
+    {
+      "word": "friend",
+      "gloss": "朋友",
+      "first_ch": 1
+    },
+    {
+      "word": "people",
+      "gloss": "人",
+      "first_ch": 1
+    },
+    {
+      "word": "school",
+      "gloss": "学校",
+      "first_ch": 1
+    },
+    {
+      "word": "trying",
+      "gloss": "难受的",
+      "first_ch": 1
+    },
+    {
+      "word": "fucking",
+      "gloss": "该死的",
+      "first_ch": 2
+    },
+    {
+      "word": "working",
+      "gloss": "工作",
+      "first_ch": 1
+    }
+  ]
+}

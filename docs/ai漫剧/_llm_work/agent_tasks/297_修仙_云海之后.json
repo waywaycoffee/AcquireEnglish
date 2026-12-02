@@ -1,0 +1,2180 @@
+{
+  "file": "297_修仙_云海之后.md",
+  "book_id": "lilinji_8f5bbc12e12b1093",
+  "book_title": "医学英语词汇",
+  "novel_title": "云海之后",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": true,
+          "mark": "【aorta 主动脉】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": true,
+          "mark": "【argon 氩】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": true,
+          "mark": "【acetyl 乙酰】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": true,
+          "mark": "【adnexa 附件】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": true,
+          "mark": "【almond 扁桃仁】"
+        },
+        {
+          "word": "amidase",
+          "gloss": "酰胺酶",
+          "first": true,
+          "mark": "【amidase 酰胺酶】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": true,
+          "mark": "【ammonia 氨】"
+        },
+        {
+          "word": "anthrax",
+          "gloss": "炭疽",
+          "first": true,
+          "mark": "【anthrax 炭疽】"
+        },
+        {
+          "word": "aphonia",
+          "gloss": "失声",
+          "first": true,
+          "mark": "【aphonia 失声】"
+        },
+        {
+          "word": "aqueous",
+          "gloss": "水的",
+          "first": true,
+          "mark": "【aqueous 水的】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": true,
+          "mark": "【accurate 精确的】"
+        },
+        {
+          "word": "aciduria",
+          "gloss": "酸尿",
+          "first": true,
+          "mark": "【aciduria 酸尿】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": true,
+          "mark": "【acquaint 使熟悉】"
+        },
+        {
+          "word": "acrosome",
+          "gloss": "顶体",
+          "first": true,
+          "mark": "【acrosome 顶体】"
+        },
+        {
+          "word": "adductor",
+          "gloss": "内收肌",
+          "first": true,
+          "mark": "【adductor 内收肌】"
+        },
+        {
+          "word": "adiposis",
+          "gloss": "肥胖病",
+          "first": true,
+          "mark": "【adiposis 肥胖病】"
+        },
+        {
+          "word": "adynamic",
+          "gloss": "无力的",
+          "first": true,
+          "mark": "【adynamic 无力的】"
+        },
+        {
+          "word": "afferent",
+          "gloss": "传入的",
+          "first": true,
+          "mark": "【afferent 传入的】"
+        },
+        {
+          "word": "aldolase",
+          "gloss": "醛缩酶",
+          "first": true,
+          "mark": "【aldolase 醛缩酶】"
+        },
+        {
+          "word": "antimony",
+          "gloss": "锑",
+          "first": true,
+          "mark": "【antimony 锑】"
+        },
+        {
+          "word": "arctinal",
+          "gloss": "牛蒡子醛",
+          "first": true,
+          "mark": "【arctinal 牛蒡子醛】"
+        },
+        {
+          "word": "acalculia",
+          "gloss": "计算力缺失",
+          "first": true,
+          "mark": "【acalculia 计算力缺失】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": true,
+          "mark": "【afterward 以后】"
+        },
+        {
+          "word": "akathisia",
+          "gloss": "静坐不能",
+          "first": true,
+          "mark": "【akathisia 静坐不能】"
+        },
+        {
+          "word": "algorithm",
+          "gloss": "算法",
+          "first": true,
+          "mark": "【algorithm 算法】"
+        },
+        {
+          "word": "alkalotic",
+          "gloss": "碱中毒的",
+          "first": true,
+          "mark": "【alkalotic 碱中毒的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": true,
+          "mark": "【alleviate 减轻】"
+        },
+        {
+          "word": "amniotomy",
+          "gloss": "羊膜穿刺术",
+          "first": true,
+          "mark": "【amniotomy 羊膜穿刺术】"
+        },
+        {
+          "word": "anhydrase",
+          "gloss": "脱水酶",
+          "first": true,
+          "mark": "【anhydrase 脱水酶】"
+        },
+        {
+          "word": "abacterial",
+          "gloss": "非细菌性的",
+          "first": true,
+          "mark": "【abacterial 非细菌性的】"
+        },
+        {
+          "word": "adenopathy",
+          "gloss": "腺病",
+          "first": true,
+          "mark": "【adenopathy 腺病】"
+        },
+        {
+          "word": "agglutinin",
+          "gloss": "凝集素",
+          "first": true,
+          "mark": "【agglutinin 凝集素】"
+        },
+        {
+          "word": "ambulation",
+          "gloss": "移动",
+          "first": true,
+          "mark": "【ambulation 移动】"
+        },
+        {
+          "word": "amygdalase",
+          "gloss": "苦杏仁苷酶",
+          "first": true,
+          "mark": "【amygdalase 苦杏仁苷酶】"
+        },
+        {
+          "word": "anastomose",
+          "gloss": "吻合",
+          "first": true,
+          "mark": "【anastomose 吻合】"
+        },
+        {
+          "word": "anoxygenic",
+          "gloss": "无氧的",
+          "first": true,
+          "mark": "【anoxygenic 无氧的】"
+        },
+        {
+          "word": "antrectomy",
+          "gloss": "窦切除术",
+          "first": true,
+          "mark": "【antrectomy 窦切除术】"
+        },
+        {
+          "word": "apoprotein",
+          "gloss": "脱辅基蛋白",
+          "first": true,
+          "mark": "【apoprotein 脱辅基蛋白】"
+        },
+        {
+          "word": "angina pectoris",
+          "gloss": "心绞痛",
+          "first": true,
+          "mark": "【angina pectoris 心绞痛】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "alum",
+          "gloss": "矾",
+          "first": true,
+          "mark": "【alum 矾】"
+        },
+        {
+          "word": "anergia",
+          "gloss": "无变应性",
+          "first": true,
+          "mark": "【anergia 无变应性】"
+        },
+        {
+          "word": "acupoint",
+          "gloss": "穴道",
+          "first": true,
+          "mark": "【acupoint 穴道】"
+        },
+        {
+          "word": "abruption",
+          "gloss": "分裂",
+          "first": true,
+          "mark": "【abruption 分裂】"
+        },
+        {
+          "word": "analgesia",
+          "gloss": "痛觉缺失",
+          "first": true,
+          "mark": "【analgesia 痛觉缺失】"
+        },
+        {
+          "word": "ankylosing",
+          "gloss": "胶住",
+          "first": true,
+          "mark": "【ankylosing 胶住】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amidase",
+          "gloss": "酰胺酶",
+          "first": false,
+          "mark": "amidase【酰胺酶】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "aphonia",
+          "gloss": "失声",
+          "first": false,
+          "mark": "aphonia【失声】"
+        },
+        {
+          "word": "aqueous",
+          "gloss": "水的",
+          "first": false,
+          "mark": "aqueous【水的】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "aciduria",
+          "gloss": "酸尿",
+          "first": false,
+          "mark": "aciduria【酸尿】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "acrosome",
+          "gloss": "顶体",
+          "first": false,
+          "mark": "acrosome【顶体】"
+        },
+        {
+          "word": "adiposis",
+          "gloss": "肥胖病",
+          "first": false,
+          "mark": "adiposis【肥胖病】"
+        },
+        {
+          "word": "adynamic",
+          "gloss": "无力的",
+          "first": false,
+          "mark": "adynamic【无力的】"
+        },
+        {
+          "word": "afferent",
+          "gloss": "传入的",
+          "first": false,
+          "mark": "afferent【传入的】"
+        },
+        {
+          "word": "aldolase",
+          "gloss": "醛缩酶",
+          "first": false,
+          "mark": "aldolase【醛缩酶】"
+        },
+        {
+          "word": "antimony",
+          "gloss": "锑",
+          "first": false,
+          "mark": "antimony【锑】"
+        },
+        {
+          "word": "arctinal",
+          "gloss": "牛蒡子醛",
+          "first": false,
+          "mark": "arctinal【牛蒡子醛】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "akathisia",
+          "gloss": "静坐不能",
+          "first": false,
+          "mark": "akathisia【静坐不能】"
+        },
+        {
+          "word": "algorithm",
+          "gloss": "算法",
+          "first": false,
+          "mark": "algorithm【算法】"
+        },
+        {
+          "word": "alkalotic",
+          "gloss": "碱中毒的",
+          "first": false,
+          "mark": "alkalotic【碱中毒的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "amniotomy",
+          "gloss": "羊膜穿刺术",
+          "first": false,
+          "mark": "amniotomy【羊膜穿刺术】"
+        },
+        {
+          "word": "abacterial",
+          "gloss": "非细菌性的",
+          "first": false,
+          "mark": "abacterial【非细菌性的】"
+        },
+        {
+          "word": "adenopathy",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenopathy【腺病】"
+        },
+        {
+          "word": "agglutinin",
+          "gloss": "凝集素",
+          "first": false,
+          "mark": "agglutinin【凝集素】"
+        },
+        {
+          "word": "ambulation",
+          "gloss": "移动",
+          "first": false,
+          "mark": "ambulation【移动】"
+        },
+        {
+          "word": "amygdalase",
+          "gloss": "苦杏仁苷酶",
+          "first": false,
+          "mark": "amygdalase【苦杏仁苷酶】"
+        },
+        {
+          "word": "anastomose",
+          "gloss": "吻合",
+          "first": false,
+          "mark": "anastomose【吻合】"
+        },
+        {
+          "word": "antrectomy",
+          "gloss": "窦切除术",
+          "first": false,
+          "mark": "antrectomy【窦切除术】"
+        },
+        {
+          "word": "apoprotein",
+          "gloss": "脱辅基蛋白",
+          "first": false,
+          "mark": "apoprotein【脱辅基蛋白】"
+        },
+        {
+          "word": "angina pectoris",
+          "gloss": "心绞痛",
+          "first": false,
+          "mark": "angina pectoris【心绞痛】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "alum",
+          "gloss": "矾",
+          "first": false,
+          "mark": "alum【矾】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amidase",
+          "gloss": "酰胺酶",
+          "first": false,
+          "mark": "amidase【酰胺酶】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "anergia",
+          "gloss": "无变应性",
+          "first": false,
+          "mark": "anergia【无变应性】"
+        },
+        {
+          "word": "anthrax",
+          "gloss": "炭疽",
+          "first": false,
+          "mark": "anthrax【炭疽】"
+        },
+        {
+          "word": "aqueous",
+          "gloss": "水的",
+          "first": false,
+          "mark": "aqueous【水的】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "aciduria",
+          "gloss": "酸尿",
+          "first": false,
+          "mark": "aciduria【酸尿】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "acrosome",
+          "gloss": "顶体",
+          "first": false,
+          "mark": "acrosome【顶体】"
+        },
+        {
+          "word": "acupoint",
+          "gloss": "穴道",
+          "first": false,
+          "mark": "acupoint【穴道】"
+        },
+        {
+          "word": "adductor",
+          "gloss": "内收肌",
+          "first": false,
+          "mark": "adductor【内收肌】"
+        },
+        {
+          "word": "adynamic",
+          "gloss": "无力的",
+          "first": false,
+          "mark": "adynamic【无力的】"
+        },
+        {
+          "word": "afferent",
+          "gloss": "传入的",
+          "first": false,
+          "mark": "afferent【传入的】"
+        },
+        {
+          "word": "aldolase",
+          "gloss": "醛缩酶",
+          "first": false,
+          "mark": "aldolase【醛缩酶】"
+        },
+        {
+          "word": "antimony",
+          "gloss": "锑",
+          "first": false,
+          "mark": "antimony【锑】"
+        },
+        {
+          "word": "arctinal",
+          "gloss": "牛蒡子醛",
+          "first": false,
+          "mark": "arctinal【牛蒡子醛】"
+        },
+        {
+          "word": "abruption",
+          "gloss": "分裂",
+          "first": false,
+          "mark": "abruption【分裂】"
+        },
+        {
+          "word": "acalculia",
+          "gloss": "计算力缺失",
+          "first": false,
+          "mark": "acalculia【计算力缺失】"
+        },
+        {
+          "word": "akathisia",
+          "gloss": "静坐不能",
+          "first": false,
+          "mark": "akathisia【静坐不能】"
+        },
+        {
+          "word": "algorithm",
+          "gloss": "算法",
+          "first": false,
+          "mark": "algorithm【算法】"
+        },
+        {
+          "word": "alkalotic",
+          "gloss": "碱中毒的",
+          "first": false,
+          "mark": "alkalotic【碱中毒的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "amniotomy",
+          "gloss": "羊膜穿刺术",
+          "first": false,
+          "mark": "amniotomy【羊膜穿刺术】"
+        },
+        {
+          "word": "analgesia",
+          "gloss": "痛觉缺失",
+          "first": false,
+          "mark": "analgesia【痛觉缺失】"
+        },
+        {
+          "word": "anhydrase",
+          "gloss": "脱水酶",
+          "first": false,
+          "mark": "anhydrase【脱水酶】"
+        },
+        {
+          "word": "adenopathy",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenopathy【腺病】"
+        },
+        {
+          "word": "agglutinin",
+          "gloss": "凝集素",
+          "first": false,
+          "mark": "agglutinin【凝集素】"
+        },
+        {
+          "word": "ambulation",
+          "gloss": "移动",
+          "first": false,
+          "mark": "ambulation【移动】"
+        },
+        {
+          "word": "amygdalase",
+          "gloss": "苦杏仁苷酶",
+          "first": false,
+          "mark": "amygdalase【苦杏仁苷酶】"
+        },
+        {
+          "word": "anastomose",
+          "gloss": "吻合",
+          "first": false,
+          "mark": "anastomose【吻合】"
+        },
+        {
+          "word": "ankylosing",
+          "gloss": "胶住",
+          "first": false,
+          "mark": "ankylosing【胶住】"
+        },
+        {
+          "word": "anoxygenic",
+          "gloss": "无氧的",
+          "first": false,
+          "mark": "anoxygenic【无氧的】"
+        },
+        {
+          "word": "apoprotein",
+          "gloss": "脱辅基蛋白",
+          "first": false,
+          "mark": "apoprotein【脱辅基蛋白】"
+        },
+        {
+          "word": "angina pectoris",
+          "gloss": "心绞痛",
+          "first": false,
+          "mark": "angina pectoris【心绞痛】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "alum",
+          "gloss": "矾",
+          "first": false,
+          "mark": "alum【矾】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amidase",
+          "gloss": "酰胺酶",
+          "first": false,
+          "mark": "amidase【酰胺酶】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "anergia",
+          "gloss": "无变应性",
+          "first": false,
+          "mark": "anergia【无变应性】"
+        },
+        {
+          "word": "anthrax",
+          "gloss": "炭疽",
+          "first": false,
+          "mark": "anthrax【炭疽】"
+        },
+        {
+          "word": "aphonia",
+          "gloss": "失声",
+          "first": false,
+          "mark": "aphonia【失声】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "aciduria",
+          "gloss": "酸尿",
+          "first": false,
+          "mark": "aciduria【酸尿】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "acrosome",
+          "gloss": "顶体",
+          "first": false,
+          "mark": "acrosome【顶体】"
+        },
+        {
+          "word": "acupoint",
+          "gloss": "穴道",
+          "first": false,
+          "mark": "acupoint【穴道】"
+        },
+        {
+          "word": "adductor",
+          "gloss": "内收肌",
+          "first": false,
+          "mark": "adductor【内收肌】"
+        },
+        {
+          "word": "adiposis",
+          "gloss": "肥胖病",
+          "first": false,
+          "mark": "adiposis【肥胖病】"
+        },
+        {
+          "word": "afferent",
+          "gloss": "传入的",
+          "first": false,
+          "mark": "afferent【传入的】"
+        },
+        {
+          "word": "aldolase",
+          "gloss": "醛缩酶",
+          "first": false,
+          "mark": "aldolase【醛缩酶】"
+        },
+        {
+          "word": "antimony",
+          "gloss": "锑",
+          "first": false,
+          "mark": "antimony【锑】"
+        },
+        {
+          "word": "arctinal",
+          "gloss": "牛蒡子醛",
+          "first": false,
+          "mark": "arctinal【牛蒡子醛】"
+        },
+        {
+          "word": "abruption",
+          "gloss": "分裂",
+          "first": false,
+          "mark": "abruption【分裂】"
+        },
+        {
+          "word": "acalculia",
+          "gloss": "计算力缺失",
+          "first": false,
+          "mark": "acalculia【计算力缺失】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "algorithm",
+          "gloss": "算法",
+          "first": false,
+          "mark": "algorithm【算法】"
+        },
+        {
+          "word": "alkalotic",
+          "gloss": "碱中毒的",
+          "first": false,
+          "mark": "alkalotic【碱中毒的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "amniotomy",
+          "gloss": "羊膜穿刺术",
+          "first": false,
+          "mark": "amniotomy【羊膜穿刺术】"
+        },
+        {
+          "word": "analgesia",
+          "gloss": "痛觉缺失",
+          "first": false,
+          "mark": "analgesia【痛觉缺失】"
+        },
+        {
+          "word": "anhydrase",
+          "gloss": "脱水酶",
+          "first": false,
+          "mark": "anhydrase【脱水酶】"
+        },
+        {
+          "word": "abacterial",
+          "gloss": "非细菌性的",
+          "first": false,
+          "mark": "abacterial【非细菌性的】"
+        },
+        {
+          "word": "agglutinin",
+          "gloss": "凝集素",
+          "first": false,
+          "mark": "agglutinin【凝集素】"
+        },
+        {
+          "word": "ambulation",
+          "gloss": "移动",
+          "first": false,
+          "mark": "ambulation【移动】"
+        },
+        {
+          "word": "amygdalase",
+          "gloss": "苦杏仁苷酶",
+          "first": false,
+          "mark": "amygdalase【苦杏仁苷酶】"
+        },
+        {
+          "word": "anastomose",
+          "gloss": "吻合",
+          "first": false,
+          "mark": "anastomose【吻合】"
+        },
+        {
+          "word": "ankylosing",
+          "gloss": "胶住",
+          "first": false,
+          "mark": "ankylosing【胶住】"
+        },
+        {
+          "word": "anoxygenic",
+          "gloss": "无氧的",
+          "first": false,
+          "mark": "anoxygenic【无氧的】"
+        },
+        {
+          "word": "antrectomy",
+          "gloss": "窦切除术",
+          "first": false,
+          "mark": "antrectomy【窦切除术】"
+        },
+        {
+          "word": "angina pectoris",
+          "gloss": "心绞痛",
+          "first": false,
+          "mark": "angina pectoris【心绞痛】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "alum",
+          "gloss": "矾",
+          "first": false,
+          "mark": "alum【矾】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amidase",
+          "gloss": "酰胺酶",
+          "first": false,
+          "mark": "amidase【酰胺酶】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "anergia",
+          "gloss": "无变应性",
+          "first": false,
+          "mark": "anergia【无变应性】"
+        },
+        {
+          "word": "anthrax",
+          "gloss": "炭疽",
+          "first": false,
+          "mark": "anthrax【炭疽】"
+        },
+        {
+          "word": "aphonia",
+          "gloss": "失声",
+          "first": false,
+          "mark": "aphonia【失声】"
+        },
+        {
+          "word": "aqueous",
+          "gloss": "水的",
+          "first": false,
+          "mark": "aqueous【水的】"
+        },
+        {
+          "word": "aciduria",
+          "gloss": "酸尿",
+          "first": false,
+          "mark": "aciduria【酸尿】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "acrosome",
+          "gloss": "顶体",
+          "first": false,
+          "mark": "acrosome【顶体】"
+        },
+        {
+          "word": "acupoint",
+          "gloss": "穴道",
+          "first": false,
+          "mark": "acupoint【穴道】"
+        },
+        {
+          "word": "adductor",
+          "gloss": "内收肌",
+          "first": false,
+          "mark": "adductor【内收肌】"
+        },
+        {
+          "word": "adiposis",
+          "gloss": "肥胖病",
+          "first": false,
+          "mark": "adiposis【肥胖病】"
+        },
+        {
+          "word": "adynamic",
+          "gloss": "无力的",
+          "first": false,
+          "mark": "adynamic【无力的】"
+        },
+        {
+          "word": "aldolase",
+          "gloss": "醛缩酶",
+          "first": false,
+          "mark": "aldolase【醛缩酶】"
+        },
+        {
+          "word": "antimony",
+          "gloss": "锑",
+          "first": false,
+          "mark": "antimony【锑】"
+        },
+        {
+          "word": "arctinal",
+          "gloss": "牛蒡子醛",
+          "first": false,
+          "mark": "arctinal【牛蒡子醛】"
+        },
+        {
+          "word": "abruption",
+          "gloss": "分裂",
+          "first": false,
+          "mark": "abruption【分裂】"
+        },
+        {
+          "word": "acalculia",
+          "gloss": "计算力缺失",
+          "first": false,
+          "mark": "acalculia【计算力缺失】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "akathisia",
+          "gloss": "静坐不能",
+          "first": false,
+          "mark": "akathisia【静坐不能】"
+        },
+        {
+          "word": "alkalotic",
+          "gloss": "碱中毒的",
+          "first": false,
+          "mark": "alkalotic【碱中毒的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "amniotomy",
+          "gloss": "羊膜穿刺术",
+          "first": false,
+          "mark": "amniotomy【羊膜穿刺术】"
+        },
+        {
+          "word": "analgesia",
+          "gloss": "痛觉缺失",
+          "first": false,
+          "mark": "analgesia【痛觉缺失】"
+        },
+        {
+          "word": "anhydrase",
+          "gloss": "脱水酶",
+          "first": false,
+          "mark": "anhydrase【脱水酶】"
+        },
+        {
+          "word": "abacterial",
+          "gloss": "非细菌性的",
+          "first": false,
+          "mark": "abacterial【非细菌性的】"
+        },
+        {
+          "word": "adenopathy",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenopathy【腺病】"
+        },
+        {
+          "word": "ambulation",
+          "gloss": "移动",
+          "first": false,
+          "mark": "ambulation【移动】"
+        },
+        {
+          "word": "amygdalase",
+          "gloss": "苦杏仁苷酶",
+          "first": false,
+          "mark": "amygdalase【苦杏仁苷酶】"
+        },
+        {
+          "word": "anastomose",
+          "gloss": "吻合",
+          "first": false,
+          "mark": "anastomose【吻合】"
+        },
+        {
+          "word": "ankylosing",
+          "gloss": "胶住",
+          "first": false,
+          "mark": "ankylosing【胶住】"
+        },
+        {
+          "word": "anoxygenic",
+          "gloss": "无氧的",
+          "first": false,
+          "mark": "anoxygenic【无氧的】"
+        },
+        {
+          "word": "antrectomy",
+          "gloss": "窦切除术",
+          "first": false,
+          "mark": "antrectomy【窦切除术】"
+        },
+        {
+          "word": "apoprotein",
+          "gloss": "脱辅基蛋白",
+          "first": false,
+          "mark": "apoprotein【脱辅基蛋白】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "alum",
+          "gloss": "矾",
+          "first": false,
+          "mark": "alum【矾】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "amidase",
+          "gloss": "酰胺酶",
+          "first": false,
+          "mark": "amidase【酰胺酶】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "anergia",
+          "gloss": "无变应性",
+          "first": false,
+          "mark": "anergia【无变应性】"
+        },
+        {
+          "word": "anthrax",
+          "gloss": "炭疽",
+          "first": false,
+          "mark": "anthrax【炭疽】"
+        },
+        {
+          "word": "aphonia",
+          "gloss": "失声",
+          "first": false,
+          "mark": "aphonia【失声】"
+        },
+        {
+          "word": "aqueous",
+          "gloss": "水的",
+          "first": false,
+          "mark": "aqueous【水的】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "acrosome",
+          "gloss": "顶体",
+          "first": false,
+          "mark": "acrosome【顶体】"
+        },
+        {
+          "word": "acupoint",
+          "gloss": "穴道",
+          "first": false,
+          "mark": "acupoint【穴道】"
+        },
+        {
+          "word": "adductor",
+          "gloss": "内收肌",
+          "first": false,
+          "mark": "adductor【内收肌】"
+        },
+        {
+          "word": "adiposis",
+          "gloss": "肥胖病",
+          "first": false,
+          "mark": "adiposis【肥胖病】"
+        },
+        {
+          "word": "adynamic",
+          "gloss": "无力的",
+          "first": false,
+          "mark": "adynamic【无力的】"
+        },
+        {
+          "word": "afferent",
+          "gloss": "传入的",
+          "first": false,
+          "mark": "afferent【传入的】"
+        },
+        {
+          "word": "antimony",
+          "gloss": "锑",
+          "first": false,
+          "mark": "antimony【锑】"
+        },
+        {
+          "word": "arctinal",
+          "gloss": "牛蒡子醛",
+          "first": false,
+          "mark": "arctinal【牛蒡子醛】"
+        },
+        {
+          "word": "abruption",
+          "gloss": "分裂",
+          "first": false,
+          "mark": "abruption【分裂】"
+        },
+        {
+          "word": "acalculia",
+          "gloss": "计算力缺失",
+          "first": false,
+          "mark": "acalculia【计算力缺失】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "akathisia",
+          "gloss": "静坐不能",
+          "first": false,
+          "mark": "akathisia【静坐不能】"
+        },
+        {
+          "word": "algorithm",
+          "gloss": "算法",
+          "first": false,
+          "mark": "algorithm【算法】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "amniotomy",
+          "gloss": "羊膜穿刺术",
+          "first": false,
+          "mark": "amniotomy【羊膜穿刺术】"
+        },
+        {
+          "word": "analgesia",
+          "gloss": "痛觉缺失",
+          "first": false,
+          "mark": "analgesia【痛觉缺失】"
+        },
+        {
+          "word": "anhydrase",
+          "gloss": "脱水酶",
+          "first": false,
+          "mark": "anhydrase【脱水酶】"
+        },
+        {
+          "word": "abacterial",
+          "gloss": "非细菌性的",
+          "first": false,
+          "mark": "abacterial【非细菌性的】"
+        },
+        {
+          "word": "adenopathy",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenopathy【腺病】"
+        },
+        {
+          "word": "agglutinin",
+          "gloss": "凝集素",
+          "first": false,
+          "mark": "agglutinin【凝集素】"
+        },
+        {
+          "word": "amygdalase",
+          "gloss": "苦杏仁苷酶",
+          "first": false,
+          "mark": "amygdalase【苦杏仁苷酶】"
+        },
+        {
+          "word": "anastomose",
+          "gloss": "吻合",
+          "first": false,
+          "mark": "anastomose【吻合】"
+        },
+        {
+          "word": "ankylosing",
+          "gloss": "胶住",
+          "first": false,
+          "mark": "ankylosing【胶住】"
+        },
+        {
+          "word": "anoxygenic",
+          "gloss": "无氧的",
+          "first": false,
+          "mark": "anoxygenic【无氧的】"
+        },
+        {
+          "word": "antrectomy",
+          "gloss": "窦切除术",
+          "first": false,
+          "mark": "antrectomy【窦切除术】"
+        },
+        {
+          "word": "apoprotein",
+          "gloss": "脱辅基蛋白",
+          "first": false,
+          "mark": "apoprotein【脱辅基蛋白】"
+        },
+        {
+          "word": "angina pectoris",
+          "gloss": "心绞痛",
+          "first": false,
+          "mark": "angina pectoris【心绞痛】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "alum",
+          "gloss": "矾",
+          "first": false,
+          "mark": "alum【矾】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "anergia",
+          "gloss": "无变应性",
+          "first": false,
+          "mark": "anergia【无变应性】"
+        },
+        {
+          "word": "anthrax",
+          "gloss": "炭疽",
+          "first": false,
+          "mark": "anthrax【炭疽】"
+        },
+        {
+          "word": "aphonia",
+          "gloss": "失声",
+          "first": false,
+          "mark": "aphonia【失声】"
+        },
+        {
+          "word": "aqueous",
+          "gloss": "水的",
+          "first": false,
+          "mark": "aqueous【水的】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "aciduria",
+          "gloss": "酸尿",
+          "first": false,
+          "mark": "aciduria【酸尿】"
+        },
+        {
+          "word": "acrosome",
+          "gloss": "顶体",
+          "first": false,
+          "mark": "acrosome【顶体】"
+        },
+        {
+          "word": "acupoint",
+          "gloss": "穴道",
+          "first": false,
+          "mark": "acupoint【穴道】"
+        },
+        {
+          "word": "adductor",
+          "gloss": "内收肌",
+          "first": false,
+          "mark": "adductor【内收肌】"
+        },
+        {
+          "word": "adiposis",
+          "gloss": "肥胖病",
+          "first": false,
+          "mark": "adiposis【肥胖病】"
+        },
+        {
+          "word": "adynamic",
+          "gloss": "无力的",
+          "first": false,
+          "mark": "adynamic【无力的】"
+        },
+        {
+          "word": "afferent",
+          "gloss": "传入的",
+          "first": false,
+          "mark": "afferent【传入的】"
+        },
+        {
+          "word": "aldolase",
+          "gloss": "醛缩酶",
+          "first": false,
+          "mark": "aldolase【醛缩酶】"
+        },
+        {
+          "word": "arctinal",
+          "gloss": "牛蒡子醛",
+          "first": false,
+          "mark": "arctinal【牛蒡子醛】"
+        },
+        {
+          "word": "abruption",
+          "gloss": "分裂",
+          "first": false,
+          "mark": "abruption【分裂】"
+        },
+        {
+          "word": "acalculia",
+          "gloss": "计算力缺失",
+          "first": false,
+          "mark": "acalculia【计算力缺失】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "akathisia",
+          "gloss": "静坐不能",
+          "first": false,
+          "mark": "akathisia【静坐不能】"
+        },
+        {
+          "word": "algorithm",
+          "gloss": "算法",
+          "first": false,
+          "mark": "algorithm【算法】"
+        },
+        {
+          "word": "alkalotic",
+          "gloss": "碱中毒的",
+          "first": false,
+          "mark": "alkalotic【碱中毒的】"
+        },
+        {
+          "word": "amniotomy",
+          "gloss": "羊膜穿刺术",
+          "first": false,
+          "mark": "amniotomy【羊膜穿刺术】"
+        },
+        {
+          "word": "analgesia",
+          "gloss": "痛觉缺失",
+          "first": false,
+          "mark": "analgesia【痛觉缺失】"
+        },
+        {
+          "word": "anhydrase",
+          "gloss": "脱水酶",
+          "first": false,
+          "mark": "anhydrase【脱水酶】"
+        },
+        {
+          "word": "abacterial",
+          "gloss": "非细菌性的",
+          "first": false,
+          "mark": "abacterial【非细菌性的】"
+        },
+        {
+          "word": "adenopathy",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenopathy【腺病】"
+        },
+        {
+          "word": "agglutinin",
+          "gloss": "凝集素",
+          "first": false,
+          "mark": "agglutinin【凝集素】"
+        },
+        {
+          "word": "ambulation",
+          "gloss": "移动",
+          "first": false,
+          "mark": "ambulation【移动】"
+        },
+        {
+          "word": "anastomose",
+          "gloss": "吻合",
+          "first": false,
+          "mark": "anastomose【吻合】"
+        },
+        {
+          "word": "ankylosing",
+          "gloss": "胶住",
+          "first": false,
+          "mark": "ankylosing【胶住】"
+        },
+        {
+          "word": "anoxygenic",
+          "gloss": "无氧的",
+          "first": false,
+          "mark": "anoxygenic【无氧的】"
+        },
+        {
+          "word": "antrectomy",
+          "gloss": "窦切除术",
+          "first": false,
+          "mark": "antrectomy【窦切除术】"
+        },
+        {
+          "word": "apoprotein",
+          "gloss": "脱辅基蛋白",
+          "first": false,
+          "mark": "apoprotein【脱辅基蛋白】"
+        },
+        {
+          "word": "angina pectoris",
+          "gloss": "心绞痛",
+          "first": false,
+          "mark": "angina pectoris【心绞痛】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "alum",
+          "gloss": "矾",
+          "first": false,
+          "mark": "alum【矾】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amidase",
+          "gloss": "酰胺酶",
+          "first": false,
+          "mark": "amidase【酰胺酶】"
+        },
+        {
+          "word": "anergia",
+          "gloss": "无变应性",
+          "first": false,
+          "mark": "anergia【无变应性】"
+        },
+        {
+          "word": "anthrax",
+          "gloss": "炭疽",
+          "first": false,
+          "mark": "anthrax【炭疽】"
+        },
+        {
+          "word": "aphonia",
+          "gloss": "失声",
+          "first": false,
+          "mark": "aphonia【失声】"
+        },
+        {
+          "word": "aqueous",
+          "gloss": "水的",
+          "first": false,
+          "mark": "aqueous【水的】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "aciduria",
+          "gloss": "酸尿",
+          "first": false,
+          "mark": "aciduria【酸尿】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "acupoint",
+          "gloss": "穴道",
+          "first": false,
+          "mark": "acupoint【穴道】"
+        },
+        {
+          "word": "adductor",
+          "gloss": "内收肌",
+          "first": false,
+          "mark": "adductor【内收肌】"
+        },
+        {
+          "word": "adiposis",
+          "gloss": "肥胖病",
+          "first": false,
+          "mark": "adiposis【肥胖病】"
+        },
+        {
+          "word": "adynamic",
+          "gloss": "无力的",
+          "first": false,
+          "mark": "adynamic【无力的】"
+        },
+        {
+          "word": "afferent",
+          "gloss": "传入的",
+          "first": false,
+          "mark": "afferent【传入的】"
+        },
+        {
+          "word": "aldolase",
+          "gloss": "醛缩酶",
+          "first": false,
+          "mark": "aldolase【醛缩酶】"
+        },
+        {
+          "word": "antimony",
+          "gloss": "锑",
+          "first": false,
+          "mark": "antimony【锑】"
+        },
+        {
+          "word": "abruption",
+          "gloss": "分裂",
+          "first": false,
+          "mark": "abruption【分裂】"
+        },
+        {
+          "word": "acalculia",
+          "gloss": "计算力缺失",
+          "first": false,
+          "mark": "acalculia【计算力缺失】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "akathisia",
+          "gloss": "静坐不能",
+          "first": false,
+          "mark": "akathisia【静坐不能】"
+        },
+        {
+          "word": "algorithm",
+          "gloss": "算法",
+          "first": false,
+          "mark": "algorithm【算法】"
+        },
+        {
+          "word": "alkalotic",
+          "gloss": "碱中毒的",
+          "first": false,
+          "mark": "alkalotic【碱中毒的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "analgesia",
+          "gloss": "痛觉缺失",
+          "first": false,
+          "mark": "analgesia【痛觉缺失】"
+        },
+        {
+          "word": "anhydrase",
+          "gloss": "脱水酶",
+          "first": false,
+          "mark": "anhydrase【脱水酶】"
+        },
+        {
+          "word": "abacterial",
+          "gloss": "非细菌性的",
+          "first": false,
+          "mark": "abacterial【非细菌性的】"
+        },
+        {
+          "word": "adenopathy",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenopathy【腺病】"
+        },
+        {
+          "word": "agglutinin",
+          "gloss": "凝集素",
+          "first": false,
+          "mark": "agglutinin【凝集素】"
+        },
+        {
+          "word": "ambulation",
+          "gloss": "移动",
+          "first": false,
+          "mark": "ambulation【移动】"
+        },
+        {
+          "word": "amygdalase",
+          "gloss": "苦杏仁苷酶",
+          "first": false,
+          "mark": "amygdalase【苦杏仁苷酶】"
+        },
+        {
+          "word": "ankylosing",
+          "gloss": "胶住",
+          "first": false,
+          "mark": "ankylosing【胶住】"
+        },
+        {
+          "word": "anoxygenic",
+          "gloss": "无氧的",
+          "first": false,
+          "mark": "anoxygenic【无氧的】"
+        },
+        {
+          "word": "antrectomy",
+          "gloss": "窦切除术",
+          "first": false,
+          "mark": "antrectomy【窦切除术】"
+        },
+        {
+          "word": "apoprotein",
+          "gloss": "脱辅基蛋白",
+          "first": false,
+          "mark": "apoprotein【脱辅基蛋白】"
+        },
+        {
+          "word": "angina pectoris",
+          "gloss": "心绞痛",
+          "first": false,
+          "mark": "angina pectoris【心绞痛】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "alum",
+      "gloss": "矾",
+      "first_ch": 2
+    },
+    {
+      "word": "aorta",
+      "gloss": "主动脉",
+      "first_ch": 1
+    },
+    {
+      "word": "argon",
+      "gloss": "氩",
+      "first_ch": 1
+    },
+    {
+      "word": "acetyl",
+      "gloss": "乙酰",
+      "first_ch": 1
+    },
+    {
+      "word": "adnexa",
+      "gloss": "附件",
+      "first_ch": 1
+    },
+    {
+      "word": "almond",
+      "gloss": "扁桃仁",
+      "first_ch": 1
+    },
+    {
+      "word": "amidase",
+      "gloss": "酰胺酶",
+      "first_ch": 1
+    },
+    {
+      "word": "ammonia",
+      "gloss": "氨",
+      "first_ch": 1
+    },
+    {
+      "word": "anergia",
+      "gloss": "无变应性",
+      "first_ch": 2
+    },
+    {
+      "word": "anthrax",
+      "gloss": "炭疽",
+      "first_ch": 1
+    },
+    {
+      "word": "aphonia",
+      "gloss": "失声",
+      "first_ch": 1
+    },
+    {
+      "word": "aqueous",
+      "gloss": "水的",
+      "first_ch": 1
+    },
+    {
+      "word": "accurate",
+      "gloss": "精确的",
+      "first_ch": 1
+    },
+    {
+      "word": "aciduria",
+      "gloss": "酸尿",
+      "first_ch": 1
+    },
+    {
+      "word": "acquaint",
+      "gloss": "使熟悉",
+      "first_ch": 1
+    },
+    {
+      "word": "acrosome",
+      "gloss": "顶体",
+      "first_ch": 1
+    },
+    {
+      "word": "acupoint",
+      "gloss": "穴道",
+      "first_ch": 2
+    },
+    {
+      "word": "adductor",
+      "gloss": "内收肌",
+      "first_ch": 1
+    },
+    {
+      "word": "adiposis",
+      "gloss": "肥胖病",
+      "first_ch": 1
+    },
+    {
+      "word": "adynamic",
+      "gloss": "无力的",
+      "first_ch": 1
+    },
+    {
+      "word": "afferent",
+      "gloss": "传入的",
+      "first_ch": 1
+    },
+    {
+      "word": "aldolase",
+      "gloss": "醛缩酶",
+      "first_ch": 1
+    },
+    {
+      "word": "antimony",
+      "gloss": "锑",
+      "first_ch": 1
+    },
+    {
+      "word": "arctinal",
+      "gloss": "牛蒡子醛",
+      "first_ch": 1
+    },
+    {
+      "word": "abruption",
+      "gloss": "分裂",
+      "first_ch": 2
+    },
+    {
+      "word": "acalculia",
+      "gloss": "计算力缺失",
+      "first_ch": 1
+    },
+    {
+      "word": "afterward",
+      "gloss": "以后",
+      "first_ch": 1
+    },
+    {
+      "word": "akathisia",
+      "gloss": "静坐不能",
+      "first_ch": 1
+    },
+    {
+      "word": "algorithm",
+      "gloss": "算法",
+      "first_ch": 1
+    },
+    {
+      "word": "alkalotic",
+      "gloss": "碱中毒的",
+      "first_ch": 1
+    },
+    {
+      "word": "alleviate",
+      "gloss": "减轻",
+      "first_ch": 1
+    },
+    {
+      "word": "amniotomy",
+      "gloss": "羊膜穿刺术",
+      "first_ch": 1
+    },
+    {
+      "word": "analgesia",
+      "gloss": "痛觉缺失",
+      "first_ch": 2
+    },
+    {
+      "word": "anhydrase",
+      "gloss": "脱水酶",
+      "first_ch": 1
+    },
+    {
+      "word": "abacterial",
+      "gloss": "非细菌性的",
+      "first_ch": 1
+    },
+    {
+      "word": "adenopathy",
+      "gloss": "腺病",
+      "first_ch": 1
+    },
+    {
+      "word": "agglutinin",
+      "gloss": "凝集素",
+      "first_ch": 1
+    },
+    {
+      "word": "ambulation",
+      "gloss": "移动",
+      "first_ch": 1
+    },
+    {
+      "word": "amygdalase",
+      "gloss": "苦杏仁苷酶",
+      "first_ch": 1
+    },
+    {
+      "word": "anastomose",
+      "gloss": "吻合",
+      "first_ch": 1
+    },
+    {
+      "word": "ankylosing",
+      "gloss": "胶住",
+      "first_ch": 2
+    },
+    {
+      "word": "anoxygenic",
+      "gloss": "无氧的",
+      "first_ch": 1
+    },
+    {
+      "word": "antrectomy",
+      "gloss": "窦切除术",
+      "first_ch": 1
+    },
+    {
+      "word": "apoprotein",
+      "gloss": "脱辅基蛋白",
+      "first_ch": 1
+    },
+    {
+      "word": "angina pectoris",
+      "gloss": "心绞痛",
+      "first_ch": 1
+    }
+  ]
+}

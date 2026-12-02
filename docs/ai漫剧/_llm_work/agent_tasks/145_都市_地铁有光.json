@@ -1,0 +1,582 @@
+{
+  "file": "145_都市_地铁有光.md",
+  "book_id": "junior_high_core",
+  "book_title": "初中核心",
+  "novel_title": "地铁有光",
+  "genre": "都市",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": true,
+          "mark": "【guys 各位】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": true,
+          "mark": "【talk 谈话】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": true,
+          "mark": "【word 话】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": true,
+          "mark": "【work 工作】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": true,
+          "mark": "【found 建立】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": true,
+          "mark": "【course 课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": true,
+          "mark": "【people 人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": true,
+          "mark": "【school 学校】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": true,
+          "mark": "【business 生意】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": true,
+          "mark": "【call 呼叫】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": true,
+          "mark": "【police 警察】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "call",
+      "gloss": "呼叫",
+      "first_ch": 2
+    },
+    {
+      "word": "guys",
+      "gloss": "各位",
+      "first_ch": 1
+    },
+    {
+      "word": "talk",
+      "gloss": "谈话",
+      "first_ch": 1
+    },
+    {
+      "word": "word",
+      "gloss": "话",
+      "first_ch": 1
+    },
+    {
+      "word": "work",
+      "gloss": "工作",
+      "first_ch": 1
+    },
+    {
+      "word": "found",
+      "gloss": "建立",
+      "first_ch": 1
+    },
+    {
+      "word": "course",
+      "gloss": "课程",
+      "first_ch": 1
+    },
+    {
+      "word": "people",
+      "gloss": "人",
+      "first_ch": 1
+    },
+    {
+      "word": "police",
+      "gloss": "警察",
+      "first_ch": 2
+    },
+    {
+      "word": "school",
+      "gloss": "学校",
+      "first_ch": 1
+    },
+    {
+      "word": "business",
+      "gloss": "生意",
+      "first_ch": 1
+    }
+  ]
+}

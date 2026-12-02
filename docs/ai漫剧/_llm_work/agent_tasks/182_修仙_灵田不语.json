@@ -1,0 +1,1099 @@
+{
+  "file": "182_修仙_灵田不语.md",
+  "book_id": "lilinji_1c9967098e1a2bd2",
+  "book_title": "初中考点精练英语词汇（中考）",
+  "novel_title": "灵田不语",
+  "genre": "修仙",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": true,
+          "mark": "【born 出世】"
+        },
+        {
+          "word": "flew",
+          "gloss": "飞",
+          "first": true,
+          "mark": "【flew 飞】"
+        },
+        {
+          "word": "gave",
+          "gloss": "给予",
+          "first": true,
+          "mark": "【gave 给予】"
+        },
+        {
+          "word": "hung",
+          "gloss": "悬挂",
+          "first": true,
+          "mark": "【hung 悬挂】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": true,
+          "mark": "【july 七月】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【aloud 大声地】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": true,
+          "mark": "【hobby 嗜好】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": true,
+          "mark": "【canada 加拿大】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": true,
+          "mark": "【ceiling 天花板】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": true,
+          "mark": "【courage 勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": true,
+          "mark": "【england 英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": true,
+          "mark": "【grandma 奶奶】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": true,
+          "mark": "【december 十二月】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": true,
+          "mark": "【internet 因特网】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": true,
+          "mark": "【basketball 篮球】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": true,
+          "mark": "【chopsticks 筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": true,
+          "mark": "【discussion 讨论】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": true,
+          "mark": "【army 陆军】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": true,
+          "mark": "【however 无论以何种方】"
+        },
+        {
+          "word": "flew",
+          "gloss": "飞",
+          "first": false,
+          "mark": "flew【飞】"
+        },
+        {
+          "word": "gave",
+          "gloss": "给予",
+          "first": false,
+          "mark": "gave【给予】"
+        },
+        {
+          "word": "hung",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hung【悬挂】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "gave",
+          "gloss": "给予",
+          "first": false,
+          "mark": "gave【给予】"
+        },
+        {
+          "word": "hung",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hung【悬挂】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "flew",
+          "gloss": "飞",
+          "first": false,
+          "mark": "flew【飞】"
+        },
+        {
+          "word": "hung",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hung【悬挂】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "flew",
+          "gloss": "飞",
+          "first": false,
+          "mark": "flew【飞】"
+        },
+        {
+          "word": "gave",
+          "gloss": "给予",
+          "first": false,
+          "mark": "gave【给予】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "flew",
+          "gloss": "飞",
+          "first": false,
+          "mark": "flew【飞】"
+        },
+        {
+          "word": "gave",
+          "gloss": "给予",
+          "first": false,
+          "mark": "gave【给予】"
+        },
+        {
+          "word": "hung",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hung【悬挂】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "flew",
+          "gloss": "飞",
+          "first": false,
+          "mark": "flew【飞】"
+        },
+        {
+          "word": "gave",
+          "gloss": "给予",
+          "first": false,
+          "mark": "gave【给予】"
+        },
+        {
+          "word": "hung",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hung【悬挂】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "flew",
+          "gloss": "飞",
+          "first": false,
+          "mark": "flew【飞】"
+        },
+        {
+          "word": "gave",
+          "gloss": "给予",
+          "first": false,
+          "mark": "gave【给予】"
+        },
+        {
+          "word": "hung",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hung【悬挂】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "army",
+      "gloss": "陆军",
+      "first_ch": 2
+    },
+    {
+      "word": "born",
+      "gloss": "出世",
+      "first_ch": 1
+    },
+    {
+      "word": "flew",
+      "gloss": "飞",
+      "first_ch": 1
+    },
+    {
+      "word": "gave",
+      "gloss": "给予",
+      "first_ch": 1
+    },
+    {
+      "word": "hung",
+      "gloss": "悬挂",
+      "first_ch": 1
+    },
+    {
+      "word": "july",
+      "gloss": "七月",
+      "first_ch": 1
+    },
+    {
+      "word": "aloud",
+      "gloss": "大声地",
+      "first_ch": 1
+    },
+    {
+      "word": "hobby",
+      "gloss": "嗜好",
+      "first_ch": 1
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 2
+    },
+    {
+      "word": "canada",
+      "gloss": "加拿大",
+      "first_ch": 1
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "ceiling",
+      "gloss": "天花板",
+      "first_ch": 1
+    },
+    {
+      "word": "courage",
+      "gloss": "勇气",
+      "first_ch": 1
+    },
+    {
+      "word": "england",
+      "gloss": "英格兰",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "grandma",
+      "gloss": "奶奶",
+      "first_ch": 1
+    },
+    {
+      "word": "however",
+      "gloss": "无论以何种方",
+      "first_ch": 2
+    },
+    {
+      "word": "december",
+      "gloss": "十二月",
+      "first_ch": 1
+    },
+    {
+      "word": "internet",
+      "gloss": "因特网",
+      "first_ch": 1
+    },
+    {
+      "word": "basketball",
+      "gloss": "篮球",
+      "first_ch": 1
+    },
+    {
+      "word": "chopsticks",
+      "gloss": "筷子",
+      "first_ch": 1
+    },
+    {
+      "word": "discussion",
+      "gloss": "讨论",
+      "first_ch": 1
+    }
+  ]
+}

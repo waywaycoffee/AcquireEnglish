@@ -1,0 +1,2744 @@
+{
+  "file": "467_重生_第二次那一年.md",
+  "book_id": "word_atlas_c1",
+  "book_title": "情景插画词书 · C1",
+  "novel_title": "第二次那一年",
+  "genre": "重生",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "roam",
+          "gloss": "漫游",
+          "first": true,
+          "mark": "【roam 漫游】"
+        },
+        {
+          "word": "stow",
+          "gloss": "妥善存放",
+          "first": true,
+          "mark": "【stow 妥善存放】"
+        },
+        {
+          "word": "flora",
+          "gloss": "某地区的植物",
+          "first": true,
+          "mark": "【flora 某地区的植物】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": true,
+          "mark": "【grove 小树林】"
+        },
+        {
+          "word": "infer",
+          "gloss": "推断",
+          "first": true,
+          "mark": "【infer 推断】"
+        },
+        {
+          "word": "merge",
+          "gloss": "合并",
+          "first": true,
+          "mark": "【merge 合并】"
+        },
+        {
+          "word": "midst",
+          "gloss": "中间",
+          "first": true,
+          "mark": "【midst 中间】"
+        },
+        {
+          "word": "oxide",
+          "gloss": "氧化物",
+          "first": true,
+          "mark": "【oxide 氧化物】"
+        },
+        {
+          "word": "wordy",
+          "gloss": "冗长的",
+          "first": true,
+          "mark": "【wordy 冗长的】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": true,
+          "mark": "【cavern 大洞穴】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": true,
+          "mark": "【chisel 凿子】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": true,
+          "mark": "【concur 同意】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": true,
+          "mark": "【disuse 闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": true,
+          "mark": "【drench 使湿透】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": true,
+          "mark": "【finite 有限的】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": true,
+          "mark": "【piston 活塞】"
+        },
+        {
+          "word": "refute",
+          "gloss": "驳倒",
+          "first": true,
+          "mark": "【refute 驳倒】"
+        },
+        {
+          "word": "sturdy",
+          "gloss": "结实的",
+          "first": true,
+          "mark": "【sturdy 结实的】"
+        },
+        {
+          "word": "arduous",
+          "gloss": "艰巨的",
+          "first": true,
+          "mark": "【arduous 艰巨的】"
+        },
+        {
+          "word": "enforce",
+          "gloss": "执行",
+          "first": true,
+          "mark": "【enforce 执行】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": true,
+          "mark": "【entrust 委托】"
+        },
+        {
+          "word": "microbe",
+          "gloss": "微生物",
+          "first": true,
+          "mark": "【microbe 微生物】"
+        },
+        {
+          "word": "nostril",
+          "gloss": "鼻孔",
+          "first": true,
+          "mark": "【nostril 鼻孔】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "小农",
+          "first": true,
+          "mark": "【peasant 小农】"
+        },
+        {
+          "word": "quicken",
+          "gloss": "加快",
+          "first": true,
+          "mark": "【quicken 加快】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": true,
+          "mark": "【treason 叛国罪】"
+        },
+        {
+          "word": "asterisk",
+          "gloss": "星号",
+          "first": true,
+          "mark": "【asterisk 星号】"
+        },
+        {
+          "word": "calamity",
+          "gloss": "灾难",
+          "first": true,
+          "mark": "【calamity 灾难】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": true,
+          "mark": "【envision 想象】"
+        },
+        {
+          "word": "foretell",
+          "gloss": "预言",
+          "first": true,
+          "mark": "【foretell 预言】"
+        },
+        {
+          "word": "mutation",
+          "gloss": "基因突变",
+          "first": true,
+          "mark": "【mutation 基因突变】"
+        },
+        {
+          "word": "perspire",
+          "gloss": "出汗",
+          "first": true,
+          "mark": "【perspire 出汗】"
+        },
+        {
+          "word": "physique",
+          "gloss": "体格",
+          "first": true,
+          "mark": "【physique 体格】"
+        },
+        {
+          "word": "tentacle",
+          "gloss": "触手",
+          "first": true,
+          "mark": "【tentacle 触手】"
+        },
+        {
+          "word": "amendment",
+          "gloss": "修订",
+          "first": true,
+          "mark": "【amendment 修订】"
+        },
+        {
+          "word": "carnivore",
+          "gloss": "食肉动物",
+          "first": true,
+          "mark": "【carnivore 食肉动物】"
+        },
+        {
+          "word": "conqueror",
+          "gloss": "征服者",
+          "first": true,
+          "mark": "【conqueror 征服者】"
+        },
+        {
+          "word": "financier",
+          "gloss": "金融家",
+          "first": true,
+          "mark": "【financier 金融家】"
+        },
+        {
+          "word": "glassware",
+          "gloss": "玻璃器皿",
+          "first": true,
+          "mark": "【glassware 玻璃器皿】"
+        },
+        {
+          "word": "limestone",
+          "gloss": "石灰岩",
+          "first": true,
+          "mark": "【limestone 石灰岩】"
+        },
+        {
+          "word": "proximity",
+          "gloss": "邻近",
+          "first": true,
+          "mark": "【proximity 邻近】"
+        },
+        {
+          "word": "schooling",
+          "gloss": "学校教育",
+          "first": true,
+          "mark": "【schooling 学校教育】"
+        },
+        {
+          "word": "spherical",
+          "gloss": "球形的",
+          "first": true,
+          "mark": "【spherical 球形的】"
+        },
+        {
+          "word": "subdivide",
+          "gloss": "再分",
+          "first": true,
+          "mark": "【subdivide 再分】"
+        },
+        {
+          "word": "supersede",
+          "gloss": "取代",
+          "first": true,
+          "mark": "【supersede 取代】"
+        },
+        {
+          "word": "symposium",
+          "gloss": "专题研讨会",
+          "first": true,
+          "mark": "【symposium 专题研讨会】"
+        },
+        {
+          "word": "humanities",
+          "gloss": "人文学科",
+          "first": true,
+          "mark": "【humanities 人文学科】"
+        },
+        {
+          "word": "locomotive",
+          "gloss": "机车",
+          "first": true,
+          "mark": "【locomotive 机车】"
+        },
+        {
+          "word": "plagiarize",
+          "gloss": "抄袭",
+          "first": true,
+          "mark": "【plagiarize 抄袭】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重唱",
+          "first": true,
+          "mark": "【duet 二重唱】"
+        },
+        {
+          "word": "onset",
+          "gloss": "开始",
+          "first": true,
+          "mark": "【onset 开始】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": true,
+          "mark": "【elicit 引出】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": true,
+          "mark": "【hectare 公顷】"
+        },
+        {
+          "word": "construe",
+          "gloss": "理解",
+          "first": true,
+          "mark": "【construe 理解】"
+        },
+        {
+          "word": "authorize",
+          "gloss": "授权",
+          "first": true,
+          "mark": "【authorize 授权】"
+        },
+        {
+          "word": "skyrocket",
+          "gloss": "猛涨",
+          "first": true,
+          "mark": "【skyrocket 猛涨】"
+        },
+        {
+          "word": "resolutely",
+          "gloss": "坚决地",
+          "first": true,
+          "mark": "【resolutely 坚决地】"
+        },
+        {
+          "word": "stow",
+          "gloss": "妥善存放",
+          "first": false,
+          "mark": "stow【妥善存放】"
+        },
+        {
+          "word": "flora",
+          "gloss": "某地区的植物",
+          "first": false,
+          "mark": "flora【某地区的植物】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "infer",
+          "gloss": "推断",
+          "first": false,
+          "mark": "infer【推断】"
+        },
+        {
+          "word": "merge",
+          "gloss": "合并",
+          "first": false,
+          "mark": "merge【合并】"
+        },
+        {
+          "word": "midst",
+          "gloss": "中间",
+          "first": false,
+          "mark": "midst【中间】"
+        },
+        {
+          "word": "wordy",
+          "gloss": "冗长的",
+          "first": false,
+          "mark": "wordy【冗长的】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "refute",
+          "gloss": "驳倒",
+          "first": false,
+          "mark": "refute【驳倒】"
+        },
+        {
+          "word": "sturdy",
+          "gloss": "结实的",
+          "first": false,
+          "mark": "sturdy【结实的】"
+        },
+        {
+          "word": "arduous",
+          "gloss": "艰巨的",
+          "first": false,
+          "mark": "arduous【艰巨的】"
+        },
+        {
+          "word": "enforce",
+          "gloss": "执行",
+          "first": false,
+          "mark": "enforce【执行】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "nostril",
+          "gloss": "鼻孔",
+          "first": false,
+          "mark": "nostril【鼻孔】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "小农",
+          "first": false,
+          "mark": "peasant【小农】"
+        },
+        {
+          "word": "quicken",
+          "gloss": "加快",
+          "first": false,
+          "mark": "quicken【加快】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "asterisk",
+          "gloss": "星号",
+          "first": false,
+          "mark": "asterisk【星号】"
+        },
+        {
+          "word": "calamity",
+          "gloss": "灾难",
+          "first": false,
+          "mark": "calamity【灾难】"
+        },
+        {
+          "word": "foretell",
+          "gloss": "预言",
+          "first": false,
+          "mark": "foretell【预言】"
+        },
+        {
+          "word": "mutation",
+          "gloss": "基因突变",
+          "first": false,
+          "mark": "mutation【基因突变】"
+        },
+        {
+          "word": "perspire",
+          "gloss": "出汗",
+          "first": false,
+          "mark": "perspire【出汗】"
+        },
+        {
+          "word": "physique",
+          "gloss": "体格",
+          "first": false,
+          "mark": "physique【体格】"
+        },
+        {
+          "word": "tentacle",
+          "gloss": "触手",
+          "first": false,
+          "mark": "tentacle【触手】"
+        },
+        {
+          "word": "amendment",
+          "gloss": "修订",
+          "first": false,
+          "mark": "amendment【修订】"
+        },
+        {
+          "word": "conqueror",
+          "gloss": "征服者",
+          "first": false,
+          "mark": "conqueror【征服者】"
+        },
+        {
+          "word": "financier",
+          "gloss": "金融家",
+          "first": false,
+          "mark": "financier【金融家】"
+        },
+        {
+          "word": "glassware",
+          "gloss": "玻璃器皿",
+          "first": false,
+          "mark": "glassware【玻璃器皿】"
+        },
+        {
+          "word": "limestone",
+          "gloss": "石灰岩",
+          "first": false,
+          "mark": "limestone【石灰岩】"
+        },
+        {
+          "word": "proximity",
+          "gloss": "邻近",
+          "first": false,
+          "mark": "proximity【邻近】"
+        },
+        {
+          "word": "schooling",
+          "gloss": "学校教育",
+          "first": false,
+          "mark": "schooling【学校教育】"
+        },
+        {
+          "word": "subdivide",
+          "gloss": "再分",
+          "first": false,
+          "mark": "subdivide【再分】"
+        },
+        {
+          "word": "supersede",
+          "gloss": "取代",
+          "first": false,
+          "mark": "supersede【取代】"
+        },
+        {
+          "word": "symposium",
+          "gloss": "专题研讨会",
+          "first": false,
+          "mark": "symposium【专题研讨会】"
+        },
+        {
+          "word": "humanities",
+          "gloss": "人文学科",
+          "first": false,
+          "mark": "humanities【人文学科】"
+        },
+        {
+          "word": "locomotive",
+          "gloss": "机车",
+          "first": false,
+          "mark": "locomotive【机车】"
+        },
+        {
+          "word": "plagiarize",
+          "gloss": "抄袭",
+          "first": false,
+          "mark": "plagiarize【抄袭】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重唱",
+          "first": false,
+          "mark": "duet【二重唱】"
+        },
+        {
+          "word": "roam",
+          "gloss": "漫游",
+          "first": false,
+          "mark": "roam【漫游】"
+        },
+        {
+          "word": "flora",
+          "gloss": "某地区的植物",
+          "first": false,
+          "mark": "flora【某地区的植物】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "infer",
+          "gloss": "推断",
+          "first": false,
+          "mark": "infer【推断】"
+        },
+        {
+          "word": "merge",
+          "gloss": "合并",
+          "first": false,
+          "mark": "merge【合并】"
+        },
+        {
+          "word": "midst",
+          "gloss": "中间",
+          "first": false,
+          "mark": "midst【中间】"
+        },
+        {
+          "word": "onset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "onset【开始】"
+        },
+        {
+          "word": "oxide",
+          "gloss": "氧化物",
+          "first": false,
+          "mark": "oxide【氧化物】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "refute",
+          "gloss": "驳倒",
+          "first": false,
+          "mark": "refute【驳倒】"
+        },
+        {
+          "word": "sturdy",
+          "gloss": "结实的",
+          "first": false,
+          "mark": "sturdy【结实的】"
+        },
+        {
+          "word": "arduous",
+          "gloss": "艰巨的",
+          "first": false,
+          "mark": "arduous【艰巨的】"
+        },
+        {
+          "word": "enforce",
+          "gloss": "执行",
+          "first": false,
+          "mark": "enforce【执行】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "microbe",
+          "gloss": "微生物",
+          "first": false,
+          "mark": "microbe【微生物】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "小农",
+          "first": false,
+          "mark": "peasant【小农】"
+        },
+        {
+          "word": "quicken",
+          "gloss": "加快",
+          "first": false,
+          "mark": "quicken【加快】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "asterisk",
+          "gloss": "星号",
+          "first": false,
+          "mark": "asterisk【星号】"
+        },
+        {
+          "word": "calamity",
+          "gloss": "灾难",
+          "first": false,
+          "mark": "calamity【灾难】"
+        },
+        {
+          "word": "construe",
+          "gloss": "理解",
+          "first": false,
+          "mark": "construe【理解】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "mutation",
+          "gloss": "基因突变",
+          "first": false,
+          "mark": "mutation【基因突变】"
+        },
+        {
+          "word": "perspire",
+          "gloss": "出汗",
+          "first": false,
+          "mark": "perspire【出汗】"
+        },
+        {
+          "word": "physique",
+          "gloss": "体格",
+          "first": false,
+          "mark": "physique【体格】"
+        },
+        {
+          "word": "tentacle",
+          "gloss": "触手",
+          "first": false,
+          "mark": "tentacle【触手】"
+        },
+        {
+          "word": "amendment",
+          "gloss": "修订",
+          "first": false,
+          "mark": "amendment【修订】"
+        },
+        {
+          "word": "authorize",
+          "gloss": "授权",
+          "first": false,
+          "mark": "authorize【授权】"
+        },
+        {
+          "word": "carnivore",
+          "gloss": "食肉动物",
+          "first": false,
+          "mark": "carnivore【食肉动物】"
+        },
+        {
+          "word": "financier",
+          "gloss": "金融家",
+          "first": false,
+          "mark": "financier【金融家】"
+        },
+        {
+          "word": "glassware",
+          "gloss": "玻璃器皿",
+          "first": false,
+          "mark": "glassware【玻璃器皿】"
+        },
+        {
+          "word": "limestone",
+          "gloss": "石灰岩",
+          "first": false,
+          "mark": "limestone【石灰岩】"
+        },
+        {
+          "word": "proximity",
+          "gloss": "邻近",
+          "first": false,
+          "mark": "proximity【邻近】"
+        },
+        {
+          "word": "schooling",
+          "gloss": "学校教育",
+          "first": false,
+          "mark": "schooling【学校教育】"
+        },
+        {
+          "word": "skyrocket",
+          "gloss": "猛涨",
+          "first": false,
+          "mark": "skyrocket【猛涨】"
+        },
+        {
+          "word": "spherical",
+          "gloss": "球形的",
+          "first": false,
+          "mark": "spherical【球形的】"
+        },
+        {
+          "word": "supersede",
+          "gloss": "取代",
+          "first": false,
+          "mark": "supersede【取代】"
+        },
+        {
+          "word": "symposium",
+          "gloss": "专题研讨会",
+          "first": false,
+          "mark": "symposium【专题研讨会】"
+        },
+        {
+          "word": "humanities",
+          "gloss": "人文学科",
+          "first": false,
+          "mark": "humanities【人文学科】"
+        },
+        {
+          "word": "locomotive",
+          "gloss": "机车",
+          "first": false,
+          "mark": "locomotive【机车】"
+        },
+        {
+          "word": "plagiarize",
+          "gloss": "抄袭",
+          "first": false,
+          "mark": "plagiarize【抄袭】"
+        },
+        {
+          "word": "resolutely",
+          "gloss": "坚决地",
+          "first": false,
+          "mark": "resolutely【坚决地】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重唱",
+          "first": false,
+          "mark": "duet【二重唱】"
+        },
+        {
+          "word": "roam",
+          "gloss": "漫游",
+          "first": false,
+          "mark": "roam【漫游】"
+        },
+        {
+          "word": "stow",
+          "gloss": "妥善存放",
+          "first": false,
+          "mark": "stow【妥善存放】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "infer",
+          "gloss": "推断",
+          "first": false,
+          "mark": "infer【推断】"
+        },
+        {
+          "word": "merge",
+          "gloss": "合并",
+          "first": false,
+          "mark": "merge【合并】"
+        },
+        {
+          "word": "midst",
+          "gloss": "中间",
+          "first": false,
+          "mark": "midst【中间】"
+        },
+        {
+          "word": "onset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "onset【开始】"
+        },
+        {
+          "word": "oxide",
+          "gloss": "氧化物",
+          "first": false,
+          "mark": "oxide【氧化物】"
+        },
+        {
+          "word": "wordy",
+          "gloss": "冗长的",
+          "first": false,
+          "mark": "wordy【冗长的】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "sturdy",
+          "gloss": "结实的",
+          "first": false,
+          "mark": "sturdy【结实的】"
+        },
+        {
+          "word": "arduous",
+          "gloss": "艰巨的",
+          "first": false,
+          "mark": "arduous【艰巨的】"
+        },
+        {
+          "word": "enforce",
+          "gloss": "执行",
+          "first": false,
+          "mark": "enforce【执行】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "microbe",
+          "gloss": "微生物",
+          "first": false,
+          "mark": "microbe【微生物】"
+        },
+        {
+          "word": "nostril",
+          "gloss": "鼻孔",
+          "first": false,
+          "mark": "nostril【鼻孔】"
+        },
+        {
+          "word": "quicken",
+          "gloss": "加快",
+          "first": false,
+          "mark": "quicken【加快】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "asterisk",
+          "gloss": "星号",
+          "first": false,
+          "mark": "asterisk【星号】"
+        },
+        {
+          "word": "calamity",
+          "gloss": "灾难",
+          "first": false,
+          "mark": "calamity【灾难】"
+        },
+        {
+          "word": "construe",
+          "gloss": "理解",
+          "first": false,
+          "mark": "construe【理解】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "foretell",
+          "gloss": "预言",
+          "first": false,
+          "mark": "foretell【预言】"
+        },
+        {
+          "word": "perspire",
+          "gloss": "出汗",
+          "first": false,
+          "mark": "perspire【出汗】"
+        },
+        {
+          "word": "physique",
+          "gloss": "体格",
+          "first": false,
+          "mark": "physique【体格】"
+        },
+        {
+          "word": "tentacle",
+          "gloss": "触手",
+          "first": false,
+          "mark": "tentacle【触手】"
+        },
+        {
+          "word": "amendment",
+          "gloss": "修订",
+          "first": false,
+          "mark": "amendment【修订】"
+        },
+        {
+          "word": "authorize",
+          "gloss": "授权",
+          "first": false,
+          "mark": "authorize【授权】"
+        },
+        {
+          "word": "carnivore",
+          "gloss": "食肉动物",
+          "first": false,
+          "mark": "carnivore【食肉动物】"
+        },
+        {
+          "word": "conqueror",
+          "gloss": "征服者",
+          "first": false,
+          "mark": "conqueror【征服者】"
+        },
+        {
+          "word": "glassware",
+          "gloss": "玻璃器皿",
+          "first": false,
+          "mark": "glassware【玻璃器皿】"
+        },
+        {
+          "word": "limestone",
+          "gloss": "石灰岩",
+          "first": false,
+          "mark": "limestone【石灰岩】"
+        },
+        {
+          "word": "proximity",
+          "gloss": "邻近",
+          "first": false,
+          "mark": "proximity【邻近】"
+        },
+        {
+          "word": "schooling",
+          "gloss": "学校教育",
+          "first": false,
+          "mark": "schooling【学校教育】"
+        },
+        {
+          "word": "skyrocket",
+          "gloss": "猛涨",
+          "first": false,
+          "mark": "skyrocket【猛涨】"
+        },
+        {
+          "word": "spherical",
+          "gloss": "球形的",
+          "first": false,
+          "mark": "spherical【球形的】"
+        },
+        {
+          "word": "subdivide",
+          "gloss": "再分",
+          "first": false,
+          "mark": "subdivide【再分】"
+        },
+        {
+          "word": "symposium",
+          "gloss": "专题研讨会",
+          "first": false,
+          "mark": "symposium【专题研讨会】"
+        },
+        {
+          "word": "humanities",
+          "gloss": "人文学科",
+          "first": false,
+          "mark": "humanities【人文学科】"
+        },
+        {
+          "word": "locomotive",
+          "gloss": "机车",
+          "first": false,
+          "mark": "locomotive【机车】"
+        },
+        {
+          "word": "plagiarize",
+          "gloss": "抄袭",
+          "first": false,
+          "mark": "plagiarize【抄袭】"
+        },
+        {
+          "word": "resolutely",
+          "gloss": "坚决地",
+          "first": false,
+          "mark": "resolutely【坚决地】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重唱",
+          "first": false,
+          "mark": "duet【二重唱】"
+        },
+        {
+          "word": "roam",
+          "gloss": "漫游",
+          "first": false,
+          "mark": "roam【漫游】"
+        },
+        {
+          "word": "stow",
+          "gloss": "妥善存放",
+          "first": false,
+          "mark": "stow【妥善存放】"
+        },
+        {
+          "word": "flora",
+          "gloss": "某地区的植物",
+          "first": false,
+          "mark": "flora【某地区的植物】"
+        },
+        {
+          "word": "infer",
+          "gloss": "推断",
+          "first": false,
+          "mark": "infer【推断】"
+        },
+        {
+          "word": "merge",
+          "gloss": "合并",
+          "first": false,
+          "mark": "merge【合并】"
+        },
+        {
+          "word": "midst",
+          "gloss": "中间",
+          "first": false,
+          "mark": "midst【中间】"
+        },
+        {
+          "word": "onset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "onset【开始】"
+        },
+        {
+          "word": "oxide",
+          "gloss": "氧化物",
+          "first": false,
+          "mark": "oxide【氧化物】"
+        },
+        {
+          "word": "wordy",
+          "gloss": "冗长的",
+          "first": false,
+          "mark": "wordy【冗长的】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "refute",
+          "gloss": "驳倒",
+          "first": false,
+          "mark": "refute【驳倒】"
+        },
+        {
+          "word": "arduous",
+          "gloss": "艰巨的",
+          "first": false,
+          "mark": "arduous【艰巨的】"
+        },
+        {
+          "word": "enforce",
+          "gloss": "执行",
+          "first": false,
+          "mark": "enforce【执行】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "microbe",
+          "gloss": "微生物",
+          "first": false,
+          "mark": "microbe【微生物】"
+        },
+        {
+          "word": "nostril",
+          "gloss": "鼻孔",
+          "first": false,
+          "mark": "nostril【鼻孔】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "小农",
+          "first": false,
+          "mark": "peasant【小农】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "asterisk",
+          "gloss": "星号",
+          "first": false,
+          "mark": "asterisk【星号】"
+        },
+        {
+          "word": "calamity",
+          "gloss": "灾难",
+          "first": false,
+          "mark": "calamity【灾难】"
+        },
+        {
+          "word": "construe",
+          "gloss": "理解",
+          "first": false,
+          "mark": "construe【理解】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "foretell",
+          "gloss": "预言",
+          "first": false,
+          "mark": "foretell【预言】"
+        },
+        {
+          "word": "mutation",
+          "gloss": "基因突变",
+          "first": false,
+          "mark": "mutation【基因突变】"
+        },
+        {
+          "word": "physique",
+          "gloss": "体格",
+          "first": false,
+          "mark": "physique【体格】"
+        },
+        {
+          "word": "tentacle",
+          "gloss": "触手",
+          "first": false,
+          "mark": "tentacle【触手】"
+        },
+        {
+          "word": "amendment",
+          "gloss": "修订",
+          "first": false,
+          "mark": "amendment【修订】"
+        },
+        {
+          "word": "authorize",
+          "gloss": "授权",
+          "first": false,
+          "mark": "authorize【授权】"
+        },
+        {
+          "word": "carnivore",
+          "gloss": "食肉动物",
+          "first": false,
+          "mark": "carnivore【食肉动物】"
+        },
+        {
+          "word": "conqueror",
+          "gloss": "征服者",
+          "first": false,
+          "mark": "conqueror【征服者】"
+        },
+        {
+          "word": "financier",
+          "gloss": "金融家",
+          "first": false,
+          "mark": "financier【金融家】"
+        },
+        {
+          "word": "limestone",
+          "gloss": "石灰岩",
+          "first": false,
+          "mark": "limestone【石灰岩】"
+        },
+        {
+          "word": "proximity",
+          "gloss": "邻近",
+          "first": false,
+          "mark": "proximity【邻近】"
+        },
+        {
+          "word": "schooling",
+          "gloss": "学校教育",
+          "first": false,
+          "mark": "schooling【学校教育】"
+        },
+        {
+          "word": "skyrocket",
+          "gloss": "猛涨",
+          "first": false,
+          "mark": "skyrocket【猛涨】"
+        },
+        {
+          "word": "spherical",
+          "gloss": "球形的",
+          "first": false,
+          "mark": "spherical【球形的】"
+        },
+        {
+          "word": "subdivide",
+          "gloss": "再分",
+          "first": false,
+          "mark": "subdivide【再分】"
+        },
+        {
+          "word": "supersede",
+          "gloss": "取代",
+          "first": false,
+          "mark": "supersede【取代】"
+        },
+        {
+          "word": "humanities",
+          "gloss": "人文学科",
+          "first": false,
+          "mark": "humanities【人文学科】"
+        },
+        {
+          "word": "locomotive",
+          "gloss": "机车",
+          "first": false,
+          "mark": "locomotive【机车】"
+        },
+        {
+          "word": "plagiarize",
+          "gloss": "抄袭",
+          "first": false,
+          "mark": "plagiarize【抄袭】"
+        },
+        {
+          "word": "resolutely",
+          "gloss": "坚决地",
+          "first": false,
+          "mark": "resolutely【坚决地】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重唱",
+          "first": false,
+          "mark": "duet【二重唱】"
+        },
+        {
+          "word": "roam",
+          "gloss": "漫游",
+          "first": false,
+          "mark": "roam【漫游】"
+        },
+        {
+          "word": "stow",
+          "gloss": "妥善存放",
+          "first": false,
+          "mark": "stow【妥善存放】"
+        },
+        {
+          "word": "flora",
+          "gloss": "某地区的植物",
+          "first": false,
+          "mark": "flora【某地区的植物】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "merge",
+          "gloss": "合并",
+          "first": false,
+          "mark": "merge【合并】"
+        },
+        {
+          "word": "midst",
+          "gloss": "中间",
+          "first": false,
+          "mark": "midst【中间】"
+        },
+        {
+          "word": "onset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "onset【开始】"
+        },
+        {
+          "word": "oxide",
+          "gloss": "氧化物",
+          "first": false,
+          "mark": "oxide【氧化物】"
+        },
+        {
+          "word": "wordy",
+          "gloss": "冗长的",
+          "first": false,
+          "mark": "wordy【冗长的】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "refute",
+          "gloss": "驳倒",
+          "first": false,
+          "mark": "refute【驳倒】"
+        },
+        {
+          "word": "sturdy",
+          "gloss": "结实的",
+          "first": false,
+          "mark": "sturdy【结实的】"
+        },
+        {
+          "word": "enforce",
+          "gloss": "执行",
+          "first": false,
+          "mark": "enforce【执行】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "microbe",
+          "gloss": "微生物",
+          "first": false,
+          "mark": "microbe【微生物】"
+        },
+        {
+          "word": "nostril",
+          "gloss": "鼻孔",
+          "first": false,
+          "mark": "nostril【鼻孔】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "小农",
+          "first": false,
+          "mark": "peasant【小农】"
+        },
+        {
+          "word": "quicken",
+          "gloss": "加快",
+          "first": false,
+          "mark": "quicken【加快】"
+        },
+        {
+          "word": "asterisk",
+          "gloss": "星号",
+          "first": false,
+          "mark": "asterisk【星号】"
+        },
+        {
+          "word": "calamity",
+          "gloss": "灾难",
+          "first": false,
+          "mark": "calamity【灾难】"
+        },
+        {
+          "word": "construe",
+          "gloss": "理解",
+          "first": false,
+          "mark": "construe【理解】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "foretell",
+          "gloss": "预言",
+          "first": false,
+          "mark": "foretell【预言】"
+        },
+        {
+          "word": "mutation",
+          "gloss": "基因突变",
+          "first": false,
+          "mark": "mutation【基因突变】"
+        },
+        {
+          "word": "perspire",
+          "gloss": "出汗",
+          "first": false,
+          "mark": "perspire【出汗】"
+        },
+        {
+          "word": "tentacle",
+          "gloss": "触手",
+          "first": false,
+          "mark": "tentacle【触手】"
+        },
+        {
+          "word": "amendment",
+          "gloss": "修订",
+          "first": false,
+          "mark": "amendment【修订】"
+        },
+        {
+          "word": "authorize",
+          "gloss": "授权",
+          "first": false,
+          "mark": "authorize【授权】"
+        },
+        {
+          "word": "carnivore",
+          "gloss": "食肉动物",
+          "first": false,
+          "mark": "carnivore【食肉动物】"
+        },
+        {
+          "word": "conqueror",
+          "gloss": "征服者",
+          "first": false,
+          "mark": "conqueror【征服者】"
+        },
+        {
+          "word": "financier",
+          "gloss": "金融家",
+          "first": false,
+          "mark": "financier【金融家】"
+        },
+        {
+          "word": "glassware",
+          "gloss": "玻璃器皿",
+          "first": false,
+          "mark": "glassware【玻璃器皿】"
+        },
+        {
+          "word": "proximity",
+          "gloss": "邻近",
+          "first": false,
+          "mark": "proximity【邻近】"
+        },
+        {
+          "word": "schooling",
+          "gloss": "学校教育",
+          "first": false,
+          "mark": "schooling【学校教育】"
+        },
+        {
+          "word": "skyrocket",
+          "gloss": "猛涨",
+          "first": false,
+          "mark": "skyrocket【猛涨】"
+        },
+        {
+          "word": "spherical",
+          "gloss": "球形的",
+          "first": false,
+          "mark": "spherical【球形的】"
+        },
+        {
+          "word": "subdivide",
+          "gloss": "再分",
+          "first": false,
+          "mark": "subdivide【再分】"
+        },
+        {
+          "word": "supersede",
+          "gloss": "取代",
+          "first": false,
+          "mark": "supersede【取代】"
+        },
+        {
+          "word": "symposium",
+          "gloss": "专题研讨会",
+          "first": false,
+          "mark": "symposium【专题研讨会】"
+        },
+        {
+          "word": "locomotive",
+          "gloss": "机车",
+          "first": false,
+          "mark": "locomotive【机车】"
+        },
+        {
+          "word": "plagiarize",
+          "gloss": "抄袭",
+          "first": false,
+          "mark": "plagiarize【抄袭】"
+        },
+        {
+          "word": "resolutely",
+          "gloss": "坚决地",
+          "first": false,
+          "mark": "resolutely【坚决地】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重唱",
+          "first": false,
+          "mark": "duet【二重唱】"
+        },
+        {
+          "word": "roam",
+          "gloss": "漫游",
+          "first": false,
+          "mark": "roam【漫游】"
+        },
+        {
+          "word": "stow",
+          "gloss": "妥善存放",
+          "first": false,
+          "mark": "stow【妥善存放】"
+        },
+        {
+          "word": "flora",
+          "gloss": "某地区的植物",
+          "first": false,
+          "mark": "flora【某地区的植物】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "infer",
+          "gloss": "推断",
+          "first": false,
+          "mark": "infer【推断】"
+        },
+        {
+          "word": "midst",
+          "gloss": "中间",
+          "first": false,
+          "mark": "midst【中间】"
+        },
+        {
+          "word": "onset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "onset【开始】"
+        },
+        {
+          "word": "oxide",
+          "gloss": "氧化物",
+          "first": false,
+          "mark": "oxide【氧化物】"
+        },
+        {
+          "word": "wordy",
+          "gloss": "冗长的",
+          "first": false,
+          "mark": "wordy【冗长的】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "refute",
+          "gloss": "驳倒",
+          "first": false,
+          "mark": "refute【驳倒】"
+        },
+        {
+          "word": "sturdy",
+          "gloss": "结实的",
+          "first": false,
+          "mark": "sturdy【结实的】"
+        },
+        {
+          "word": "arduous",
+          "gloss": "艰巨的",
+          "first": false,
+          "mark": "arduous【艰巨的】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "microbe",
+          "gloss": "微生物",
+          "first": false,
+          "mark": "microbe【微生物】"
+        },
+        {
+          "word": "nostril",
+          "gloss": "鼻孔",
+          "first": false,
+          "mark": "nostril【鼻孔】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "小农",
+          "first": false,
+          "mark": "peasant【小农】"
+        },
+        {
+          "word": "quicken",
+          "gloss": "加快",
+          "first": false,
+          "mark": "quicken【加快】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "calamity",
+          "gloss": "灾难",
+          "first": false,
+          "mark": "calamity【灾难】"
+        },
+        {
+          "word": "construe",
+          "gloss": "理解",
+          "first": false,
+          "mark": "construe【理解】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "foretell",
+          "gloss": "预言",
+          "first": false,
+          "mark": "foretell【预言】"
+        },
+        {
+          "word": "mutation",
+          "gloss": "基因突变",
+          "first": false,
+          "mark": "mutation【基因突变】"
+        },
+        {
+          "word": "perspire",
+          "gloss": "出汗",
+          "first": false,
+          "mark": "perspire【出汗】"
+        },
+        {
+          "word": "physique",
+          "gloss": "体格",
+          "first": false,
+          "mark": "physique【体格】"
+        },
+        {
+          "word": "amendment",
+          "gloss": "修订",
+          "first": false,
+          "mark": "amendment【修订】"
+        },
+        {
+          "word": "authorize",
+          "gloss": "授权",
+          "first": false,
+          "mark": "authorize【授权】"
+        },
+        {
+          "word": "carnivore",
+          "gloss": "食肉动物",
+          "first": false,
+          "mark": "carnivore【食肉动物】"
+        },
+        {
+          "word": "conqueror",
+          "gloss": "征服者",
+          "first": false,
+          "mark": "conqueror【征服者】"
+        },
+        {
+          "word": "financier",
+          "gloss": "金融家",
+          "first": false,
+          "mark": "financier【金融家】"
+        },
+        {
+          "word": "glassware",
+          "gloss": "玻璃器皿",
+          "first": false,
+          "mark": "glassware【玻璃器皿】"
+        },
+        {
+          "word": "limestone",
+          "gloss": "石灰岩",
+          "first": false,
+          "mark": "limestone【石灰岩】"
+        },
+        {
+          "word": "schooling",
+          "gloss": "学校教育",
+          "first": false,
+          "mark": "schooling【学校教育】"
+        },
+        {
+          "word": "skyrocket",
+          "gloss": "猛涨",
+          "first": false,
+          "mark": "skyrocket【猛涨】"
+        },
+        {
+          "word": "spherical",
+          "gloss": "球形的",
+          "first": false,
+          "mark": "spherical【球形的】"
+        },
+        {
+          "word": "subdivide",
+          "gloss": "再分",
+          "first": false,
+          "mark": "subdivide【再分】"
+        },
+        {
+          "word": "supersede",
+          "gloss": "取代",
+          "first": false,
+          "mark": "supersede【取代】"
+        },
+        {
+          "word": "symposium",
+          "gloss": "专题研讨会",
+          "first": false,
+          "mark": "symposium【专题研讨会】"
+        },
+        {
+          "word": "humanities",
+          "gloss": "人文学科",
+          "first": false,
+          "mark": "humanities【人文学科】"
+        },
+        {
+          "word": "plagiarize",
+          "gloss": "抄袭",
+          "first": false,
+          "mark": "plagiarize【抄袭】"
+        },
+        {
+          "word": "resolutely",
+          "gloss": "坚决地",
+          "first": false,
+          "mark": "resolutely【坚决地】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重唱",
+          "first": false,
+          "mark": "duet【二重唱】"
+        },
+        {
+          "word": "roam",
+          "gloss": "漫游",
+          "first": false,
+          "mark": "roam【漫游】"
+        },
+        {
+          "word": "stow",
+          "gloss": "妥善存放",
+          "first": false,
+          "mark": "stow【妥善存放】"
+        },
+        {
+          "word": "flora",
+          "gloss": "某地区的植物",
+          "first": false,
+          "mark": "flora【某地区的植物】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "infer",
+          "gloss": "推断",
+          "first": false,
+          "mark": "infer【推断】"
+        },
+        {
+          "word": "merge",
+          "gloss": "合并",
+          "first": false,
+          "mark": "merge【合并】"
+        },
+        {
+          "word": "onset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "onset【开始】"
+        },
+        {
+          "word": "oxide",
+          "gloss": "氧化物",
+          "first": false,
+          "mark": "oxide【氧化物】"
+        },
+        {
+          "word": "wordy",
+          "gloss": "冗长的",
+          "first": false,
+          "mark": "wordy【冗长的】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "refute",
+          "gloss": "驳倒",
+          "first": false,
+          "mark": "refute【驳倒】"
+        },
+        {
+          "word": "sturdy",
+          "gloss": "结实的",
+          "first": false,
+          "mark": "sturdy【结实的】"
+        },
+        {
+          "word": "arduous",
+          "gloss": "艰巨的",
+          "first": false,
+          "mark": "arduous【艰巨的】"
+        },
+        {
+          "word": "enforce",
+          "gloss": "执行",
+          "first": false,
+          "mark": "enforce【执行】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "microbe",
+          "gloss": "微生物",
+          "first": false,
+          "mark": "microbe【微生物】"
+        },
+        {
+          "word": "nostril",
+          "gloss": "鼻孔",
+          "first": false,
+          "mark": "nostril【鼻孔】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "小农",
+          "first": false,
+          "mark": "peasant【小农】"
+        },
+        {
+          "word": "quicken",
+          "gloss": "加快",
+          "first": false,
+          "mark": "quicken【加快】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "asterisk",
+          "gloss": "星号",
+          "first": false,
+          "mark": "asterisk【星号】"
+        },
+        {
+          "word": "construe",
+          "gloss": "理解",
+          "first": false,
+          "mark": "construe【理解】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "foretell",
+          "gloss": "预言",
+          "first": false,
+          "mark": "foretell【预言】"
+        },
+        {
+          "word": "mutation",
+          "gloss": "基因突变",
+          "first": false,
+          "mark": "mutation【基因突变】"
+        },
+        {
+          "word": "perspire",
+          "gloss": "出汗",
+          "first": false,
+          "mark": "perspire【出汗】"
+        },
+        {
+          "word": "physique",
+          "gloss": "体格",
+          "first": false,
+          "mark": "physique【体格】"
+        },
+        {
+          "word": "tentacle",
+          "gloss": "触手",
+          "first": false,
+          "mark": "tentacle【触手】"
+        },
+        {
+          "word": "authorize",
+          "gloss": "授权",
+          "first": false,
+          "mark": "authorize【授权】"
+        },
+        {
+          "word": "carnivore",
+          "gloss": "食肉动物",
+          "first": false,
+          "mark": "carnivore【食肉动物】"
+        },
+        {
+          "word": "conqueror",
+          "gloss": "征服者",
+          "first": false,
+          "mark": "conqueror【征服者】"
+        },
+        {
+          "word": "financier",
+          "gloss": "金融家",
+          "first": false,
+          "mark": "financier【金融家】"
+        },
+        {
+          "word": "glassware",
+          "gloss": "玻璃器皿",
+          "first": false,
+          "mark": "glassware【玻璃器皿】"
+        },
+        {
+          "word": "limestone",
+          "gloss": "石灰岩",
+          "first": false,
+          "mark": "limestone【石灰岩】"
+        },
+        {
+          "word": "proximity",
+          "gloss": "邻近",
+          "first": false,
+          "mark": "proximity【邻近】"
+        },
+        {
+          "word": "skyrocket",
+          "gloss": "猛涨",
+          "first": false,
+          "mark": "skyrocket【猛涨】"
+        },
+        {
+          "word": "spherical",
+          "gloss": "球形的",
+          "first": false,
+          "mark": "spherical【球形的】"
+        },
+        {
+          "word": "subdivide",
+          "gloss": "再分",
+          "first": false,
+          "mark": "subdivide【再分】"
+        },
+        {
+          "word": "supersede",
+          "gloss": "取代",
+          "first": false,
+          "mark": "supersede【取代】"
+        },
+        {
+          "word": "symposium",
+          "gloss": "专题研讨会",
+          "first": false,
+          "mark": "symposium【专题研讨会】"
+        },
+        {
+          "word": "humanities",
+          "gloss": "人文学科",
+          "first": false,
+          "mark": "humanities【人文学科】"
+        },
+        {
+          "word": "locomotive",
+          "gloss": "机车",
+          "first": false,
+          "mark": "locomotive【机车】"
+        },
+        {
+          "word": "resolutely",
+          "gloss": "坚决地",
+          "first": false,
+          "mark": "resolutely【坚决地】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "duet",
+      "gloss": "二重唱",
+      "first_ch": 2
+    },
+    {
+      "word": "roam",
+      "gloss": "漫游",
+      "first_ch": 1
+    },
+    {
+      "word": "stow",
+      "gloss": "妥善存放",
+      "first_ch": 1
+    },
+    {
+      "word": "flora",
+      "gloss": "某地区的植物",
+      "first_ch": 1
+    },
+    {
+      "word": "grove",
+      "gloss": "小树林",
+      "first_ch": 1
+    },
+    {
+      "word": "infer",
+      "gloss": "推断",
+      "first_ch": 1
+    },
+    {
+      "word": "merge",
+      "gloss": "合并",
+      "first_ch": 1
+    },
+    {
+      "word": "midst",
+      "gloss": "中间",
+      "first_ch": 1
+    },
+    {
+      "word": "onset",
+      "gloss": "开始",
+      "first_ch": 2
+    },
+    {
+      "word": "oxide",
+      "gloss": "氧化物",
+      "first_ch": 1
+    },
+    {
+      "word": "wordy",
+      "gloss": "冗长的",
+      "first_ch": 1
+    },
+    {
+      "word": "cavern",
+      "gloss": "大洞穴",
+      "first_ch": 1
+    },
+    {
+      "word": "chisel",
+      "gloss": "凿子",
+      "first_ch": 1
+    },
+    {
+      "word": "concur",
+      "gloss": "同意",
+      "first_ch": 1
+    },
+    {
+      "word": "disuse",
+      "gloss": "闲置",
+      "first_ch": 1
+    },
+    {
+      "word": "drench",
+      "gloss": "使湿透",
+      "first_ch": 1
+    },
+    {
+      "word": "elicit",
+      "gloss": "引出",
+      "first_ch": 2
+    },
+    {
+      "word": "finite",
+      "gloss": "有限的",
+      "first_ch": 1
+    },
+    {
+      "word": "piston",
+      "gloss": "活塞",
+      "first_ch": 1
+    },
+    {
+      "word": "refute",
+      "gloss": "驳倒",
+      "first_ch": 1
+    },
+    {
+      "word": "sturdy",
+      "gloss": "结实的",
+      "first_ch": 1
+    },
+    {
+      "word": "arduous",
+      "gloss": "艰巨的",
+      "first_ch": 1
+    },
+    {
+      "word": "enforce",
+      "gloss": "执行",
+      "first_ch": 1
+    },
+    {
+      "word": "entrust",
+      "gloss": "委托",
+      "first_ch": 1
+    },
+    {
+      "word": "hectare",
+      "gloss": "公顷",
+      "first_ch": 2
+    },
+    {
+      "word": "microbe",
+      "gloss": "微生物",
+      "first_ch": 1
+    },
+    {
+      "word": "nostril",
+      "gloss": "鼻孔",
+      "first_ch": 1
+    },
+    {
+      "word": "peasant",
+      "gloss": "小农",
+      "first_ch": 1
+    },
+    {
+      "word": "quicken",
+      "gloss": "加快",
+      "first_ch": 1
+    },
+    {
+      "word": "treason",
+      "gloss": "叛国罪",
+      "first_ch": 1
+    },
+    {
+      "word": "asterisk",
+      "gloss": "星号",
+      "first_ch": 1
+    },
+    {
+      "word": "calamity",
+      "gloss": "灾难",
+      "first_ch": 1
+    },
+    {
+      "word": "construe",
+      "gloss": "理解",
+      "first_ch": 2
+    },
+    {
+      "word": "envision",
+      "gloss": "想象",
+      "first_ch": 1
+    },
+    {
+      "word": "foretell",
+      "gloss": "预言",
+      "first_ch": 1
+    },
+    {
+      "word": "mutation",
+      "gloss": "基因突变",
+      "first_ch": 1
+    },
+    {
+      "word": "perspire",
+      "gloss": "出汗",
+      "first_ch": 1
+    },
+    {
+      "word": "physique",
+      "gloss": "体格",
+      "first_ch": 1
+    },
+    {
+      "word": "tentacle",
+      "gloss": "触手",
+      "first_ch": 1
+    },
+    {
+      "word": "amendment",
+      "gloss": "修订",
+      "first_ch": 1
+    },
+    {
+      "word": "authorize",
+      "gloss": "授权",
+      "first_ch": 2
+    },
+    {
+      "word": "carnivore",
+      "gloss": "食肉动物",
+      "first_ch": 1
+    },
+    {
+      "word": "conqueror",
+      "gloss": "征服者",
+      "first_ch": 1
+    },
+    {
+      "word": "financier",
+      "gloss": "金融家",
+      "first_ch": 1
+    },
+    {
+      "word": "glassware",
+      "gloss": "玻璃器皿",
+      "first_ch": 1
+    },
+    {
+      "word": "limestone",
+      "gloss": "石灰岩",
+      "first_ch": 1
+    },
+    {
+      "word": "proximity",
+      "gloss": "邻近",
+      "first_ch": 1
+    },
+    {
+      "word": "schooling",
+      "gloss": "学校教育",
+      "first_ch": 1
+    },
+    {
+      "word": "skyrocket",
+      "gloss": "猛涨",
+      "first_ch": 2
+    },
+    {
+      "word": "spherical",
+      "gloss": "球形的",
+      "first_ch": 1
+    },
+    {
+      "word": "subdivide",
+      "gloss": "再分",
+      "first_ch": 1
+    },
+    {
+      "word": "supersede",
+      "gloss": "取代",
+      "first_ch": 1
+    },
+    {
+      "word": "symposium",
+      "gloss": "专题研讨会",
+      "first_ch": 1
+    },
+    {
+      "word": "humanities",
+      "gloss": "人文学科",
+      "first_ch": 1
+    },
+    {
+      "word": "locomotive",
+      "gloss": "机车",
+      "first_ch": 1
+    },
+    {
+      "word": "plagiarize",
+      "gloss": "抄袭",
+      "first_ch": 1
+    },
+    {
+      "word": "resolutely",
+      "gloss": "坚决地",
+      "first_ch": 2
+    }
+  ]
+}

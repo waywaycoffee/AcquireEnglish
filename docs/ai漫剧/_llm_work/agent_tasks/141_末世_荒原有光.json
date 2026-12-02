@@ -1,0 +1,1663 @@
+{
+  "file": "141_末世_荒原有光.md",
+  "book_id": "highfreq_3000",
+  "book_title": "常用 3000 词",
+  "novel_title": "荒原有光",
+  "genre": "末世",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": true,
+          "mark": "【come 过来】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": true,
+          "mark": "【full 全部】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": true,
+          "mark": "【give 弹性】"
+        },
+        {
+          "word": "like",
+          "gloss": "相似的",
+          "first": true,
+          "mark": "【like 相似的】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": true,
+          "mark": "【miss 失误】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": true,
+          "mark": "【need 需要】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": true,
+          "mark": "【okay 好】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": true,
+          "mark": "【stop 停止】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": true,
+          "mark": "【talk 谈话】"
+        },
+        {
+          "word": "time",
+          "gloss": "时间",
+          "first": true,
+          "mark": "【time 时间】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": true,
+          "mark": "【walk 走】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": true,
+          "mark": "【death 死亡】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": true,
+          "mark": "【drink 饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": true,
+          "mark": "【drive 驾车】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": true,
+          "mark": "【leave 许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": true,
+          "mark": "【phone 电话】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": true,
+          "mark": "【piece 块】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": true,
+          "mark": "【start 惊起】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": true,
+          "mark": "【still 蒸馏室】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": true,
+          "mark": "【three 三】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": true,
+          "mark": "【world 世界】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": true,
+          "mark": "【change 变化】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": true,
+          "mark": "【killed 被杀死的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": true,
+          "mark": "【office 办公室】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": true,
+          "mark": "【report 报告】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": true,
+          "mark": "【saying 叙述】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": true,
+          "mark": "【serious 严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": true,
+          "mark": "【talking 说话的】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": true,
+          "mark": "【business 生意】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": true,
+          "mark": "【book 书】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": true,
+          "mark": "【read 读】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": true,
+          "mark": "【going 去】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": true,
+          "mark": "【always 总是】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": true,
+          "mark": "【welcome 欢迎】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "like",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "like【相似的】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "time",
+          "gloss": "时间",
+          "first": false,
+          "mark": "time【时间】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "like",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "like【相似的】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "time",
+          "gloss": "时间",
+          "first": false,
+          "mark": "time【时间】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "like",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "like【相似的】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "time",
+          "gloss": "时间",
+          "first": false,
+          "mark": "time【时间】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "like",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "like【相似的】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "time",
+          "gloss": "时间",
+          "first": false,
+          "mark": "time【时间】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "like",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "like【相似的】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "okay",
+          "gloss": "好",
+          "first": false,
+          "mark": "okay【好】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "time",
+          "gloss": "时间",
+          "first": false,
+          "mark": "time【时间】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "like",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "like【相似的】"
+        },
+        {
+          "word": "miss",
+          "gloss": "失误",
+          "first": false,
+          "mark": "miss【失误】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "time",
+          "gloss": "时间",
+          "first": false,
+          "mark": "time【时间】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "book",
+      "gloss": "书",
+      "first_ch": 2
+    },
+    {
+      "word": "come",
+      "gloss": "过来",
+      "first_ch": 1
+    },
+    {
+      "word": "full",
+      "gloss": "全部",
+      "first_ch": 1
+    },
+    {
+      "word": "give",
+      "gloss": "弹性",
+      "first_ch": 1
+    },
+    {
+      "word": "like",
+      "gloss": "相似的",
+      "first_ch": 1
+    },
+    {
+      "word": "miss",
+      "gloss": "失误",
+      "first_ch": 1
+    },
+    {
+      "word": "need",
+      "gloss": "需要",
+      "first_ch": 1
+    },
+    {
+      "word": "okay",
+      "gloss": "好",
+      "first_ch": 1
+    },
+    {
+      "word": "read",
+      "gloss": "读",
+      "first_ch": 2
+    },
+    {
+      "word": "stop",
+      "gloss": "停止",
+      "first_ch": 1
+    },
+    {
+      "word": "talk",
+      "gloss": "谈话",
+      "first_ch": 1
+    },
+    {
+      "word": "time",
+      "gloss": "时间",
+      "first_ch": 1
+    },
+    {
+      "word": "walk",
+      "gloss": "走",
+      "first_ch": 1
+    },
+    {
+      "word": "death",
+      "gloss": "死亡",
+      "first_ch": 1
+    },
+    {
+      "word": "drink",
+      "gloss": "饮料",
+      "first_ch": 1
+    },
+    {
+      "word": "drive",
+      "gloss": "驾车",
+      "first_ch": 1
+    },
+    {
+      "word": "going",
+      "gloss": "去",
+      "first_ch": 2
+    },
+    {
+      "word": "leave",
+      "gloss": "许可",
+      "first_ch": 1
+    },
+    {
+      "word": "phone",
+      "gloss": "电话",
+      "first_ch": 1
+    },
+    {
+      "word": "piece",
+      "gloss": "块",
+      "first_ch": 1
+    },
+    {
+      "word": "start",
+      "gloss": "惊起",
+      "first_ch": 1
+    },
+    {
+      "word": "still",
+      "gloss": "蒸馏室",
+      "first_ch": 1
+    },
+    {
+      "word": "three",
+      "gloss": "三",
+      "first_ch": 1
+    },
+    {
+      "word": "world",
+      "gloss": "世界",
+      "first_ch": 1
+    },
+    {
+      "word": "always",
+      "gloss": "总是",
+      "first_ch": 2
+    },
+    {
+      "word": "change",
+      "gloss": "变化",
+      "first_ch": 1
+    },
+    {
+      "word": "killed",
+      "gloss": "被杀死的",
+      "first_ch": 1
+    },
+    {
+      "word": "office",
+      "gloss": "办公室",
+      "first_ch": 1
+    },
+    {
+      "word": "report",
+      "gloss": "报告",
+      "first_ch": 1
+    },
+    {
+      "word": "saying",
+      "gloss": "叙述",
+      "first_ch": 1
+    },
+    {
+      "word": "serious",
+      "gloss": "严肃的",
+      "first_ch": 1
+    },
+    {
+      "word": "talking",
+      "gloss": "说话的",
+      "first_ch": 1
+    },
+    {
+      "word": "welcome",
+      "gloss": "欢迎",
+      "first_ch": 2
+    },
+    {
+      "word": "business",
+      "gloss": "生意",
+      "first_ch": 1
+    }
+  ]
+}

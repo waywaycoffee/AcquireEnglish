@@ -1,0 +1,2180 @@
+{
+  "file": "164_重生_十年前重启.md",
+  "book_id": "lilinji_0637cae09701bcfa",
+  "book_title": "郭崇兴考研精读版",
+  "novel_title": "十年前重启",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": true,
+          "mark": "【data 数据】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": true,
+          "mark": "【memo 备忘录】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": true,
+          "mark": "【pear 梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": true,
+          "mark": "【rely 依靠】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": true,
+          "mark": "【week 周】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【aloud 大声地】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": true,
+          "mark": "【never 从未】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": true,
+          "mark": "【cosmic 宇宙的】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": true,
+          "mark": "【dialog 对话】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": true,
+          "mark": "【itself 它自己】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": true,
+          "mark": "【recent 最近的】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": true,
+          "mark": "【thesis 论文】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": true,
+          "mark": "【comrade 同志】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": true,
+          "mark": "【manager 经理】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": true,
+          "mark": "【opinion 意见】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": true,
+          "mark": "【skilful 灵巧的】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": true,
+          "mark": "【tonight 今晚】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【aircraft 飞机】"
+        },
+        {
+          "word": "forwards",
+          "gloss": "向前",
+          "first": true,
+          "mark": "【forwards 向前】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": true,
+          "mark": "【laughter 笑】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": true,
+          "mark": "【mountain 山】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": true,
+          "mark": "【software 软件】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": true,
+          "mark": "【suitable 适当的】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": true,
+          "mark": "【classmate 同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": true,
+          "mark": "【dangerous 危险的】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": true,
+          "mark": "【exception 例外】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": true,
+          "mark": "【housework 家务事】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": true,
+          "mark": "【political 政治的】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": true,
+          "mark": "【presently 目前】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": true,
+          "mark": "【therefore 因此】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": true,
+          "mark": "【discourage 阻止】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": true,
+          "mark": "【laboratory 实验室】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": true,
+          "mark": "【likelihood 可能性】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": true,
+          "mark": "【restaurant 餐馆】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": true,
+          "mark": "【sufficient 足够的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": true,
+          "mark": "【army 陆军】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": true,
+          "mark": "【piano 钢琴】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": true,
+          "mark": "【writer 作家】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": true,
+          "mark": "【elephant 象】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": true,
+          "mark": "【eliminate 消除】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": true,
+          "mark": "【henceforth 今后】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "forwards",
+          "gloss": "向前",
+          "first": false,
+          "mark": "forwards【向前】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "forwards",
+          "gloss": "向前",
+          "first": false,
+          "mark": "forwards【向前】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "forwards",
+          "gloss": "向前",
+          "first": false,
+          "mark": "forwards【向前】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "forwards",
+          "gloss": "向前",
+          "first": false,
+          "mark": "forwards【向前】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "forwards",
+          "gloss": "向前",
+          "first": false,
+          "mark": "forwards【向前】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "forwards",
+          "gloss": "向前",
+          "first": false,
+          "mark": "forwards【向前】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "army",
+      "gloss": "陆军",
+      "first_ch": 2
+    },
+    {
+      "word": "data",
+      "gloss": "数据",
+      "first_ch": 1
+    },
+    {
+      "word": "memo",
+      "gloss": "备忘录",
+      "first_ch": 1
+    },
+    {
+      "word": "pear",
+      "gloss": "梨树",
+      "first_ch": 1
+    },
+    {
+      "word": "rely",
+      "gloss": "依靠",
+      "first_ch": 1
+    },
+    {
+      "word": "week",
+      "gloss": "周",
+      "first_ch": 1
+    },
+    {
+      "word": "aloud",
+      "gloss": "大声地",
+      "first_ch": 1
+    },
+    {
+      "word": "never",
+      "gloss": "从未",
+      "first_ch": 1
+    },
+    {
+      "word": "piano",
+      "gloss": "钢琴",
+      "first_ch": 2
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "cosmic",
+      "gloss": "宇宙的",
+      "first_ch": 1
+    },
+    {
+      "word": "dialog",
+      "gloss": "对话",
+      "first_ch": 1
+    },
+    {
+      "word": "itself",
+      "gloss": "它自己",
+      "first_ch": 1
+    },
+    {
+      "word": "recent",
+      "gloss": "最近的",
+      "first_ch": 1
+    },
+    {
+      "word": "thesis",
+      "gloss": "论文",
+      "first_ch": 1
+    },
+    {
+      "word": "writer",
+      "gloss": "作家",
+      "first_ch": 2
+    },
+    {
+      "word": "comrade",
+      "gloss": "同志",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "manager",
+      "gloss": "经理",
+      "first_ch": 1
+    },
+    {
+      "word": "opinion",
+      "gloss": "意见",
+      "first_ch": 1
+    },
+    {
+      "word": "skilful",
+      "gloss": "灵巧的",
+      "first_ch": 1
+    },
+    {
+      "word": "tonight",
+      "gloss": "今晚",
+      "first_ch": 1
+    },
+    {
+      "word": "aircraft",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "elephant",
+      "gloss": "象",
+      "first_ch": 2
+    },
+    {
+      "word": "forwards",
+      "gloss": "向前",
+      "first_ch": 1
+    },
+    {
+      "word": "laughter",
+      "gloss": "笑",
+      "first_ch": 1
+    },
+    {
+      "word": "mountain",
+      "gloss": "山",
+      "first_ch": 1
+    },
+    {
+      "word": "software",
+      "gloss": "软件",
+      "first_ch": 1
+    },
+    {
+      "word": "suitable",
+      "gloss": "适当的",
+      "first_ch": 1
+    },
+    {
+      "word": "classmate",
+      "gloss": "同班同学",
+      "first_ch": 1
+    },
+    {
+      "word": "dangerous",
+      "gloss": "危险的",
+      "first_ch": 1
+    },
+    {
+      "word": "eliminate",
+      "gloss": "消除",
+      "first_ch": 2
+    },
+    {
+      "word": "exception",
+      "gloss": "例外",
+      "first_ch": 1
+    },
+    {
+      "word": "housework",
+      "gloss": "家务事",
+      "first_ch": 1
+    },
+    {
+      "word": "political",
+      "gloss": "政治的",
+      "first_ch": 1
+    },
+    {
+      "word": "presently",
+      "gloss": "目前",
+      "first_ch": 1
+    },
+    {
+      "word": "therefore",
+      "gloss": "因此",
+      "first_ch": 1
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 1
+    },
+    {
+      "word": "discourage",
+      "gloss": "阻止",
+      "first_ch": 1
+    },
+    {
+      "word": "henceforth",
+      "gloss": "今后",
+      "first_ch": 2
+    },
+    {
+      "word": "laboratory",
+      "gloss": "实验室",
+      "first_ch": 1
+    },
+    {
+      "word": "likelihood",
+      "gloss": "可能性",
+      "first_ch": 1
+    },
+    {
+      "word": "restaurant",
+      "gloss": "餐馆",
+      "first_ch": 1
+    },
+    {
+      "word": "sufficient",
+      "gloss": "足够的",
+      "first_ch": 1
+    }
+  ]
+}

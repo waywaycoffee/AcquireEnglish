@@ -1,0 +1,1099 @@
+{
+  "file": "230_都市_雨夜有光.md",
+  "book_id": "lilinji_42d1041afbe4a5ae",
+  "book_title": "20天背完中考核心词汇",
+  "novel_title": "雨夜有光",
+  "genre": "都市",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": true,
+          "mark": "【pear 梨树】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": true,
+          "mark": "【poem 诗】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": true,
+          "mark": "【tear 流泪】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": true,
+          "mark": "【penny 分】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": true,
+          "mark": "【salad 色拉】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": true,
+          "mark": "【potato 土豆】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": true,
+          "mark": "【fragile 脆的】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": true,
+          "mark": "【grammar 语法】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": true,
+          "mark": "【manager 经理】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": true,
+          "mark": "【painter 画家】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": true,
+          "mark": "【pumpkin 南瓜】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": true,
+          "mark": "【tractor 拖拉机】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": true,
+          "mark": "【postcard 明信片】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": true,
+          "mark": "【chopstick 筷子】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": true,
+          "mark": "【geography 地理】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": true,
+          "mark": "【scientist 科学家】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": true,
+          "mark": "【gatekeeper 看门人】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": true,
+          "mark": "【restaurant 餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": true,
+          "mark": "【cafe 咖啡馆】"
+        },
+        {
+          "word": "stairs",
+          "gloss": "楼梯",
+          "first": true,
+          "mark": "【stairs 楼梯】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": true,
+          "mark": "【province 省】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "stairs",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "stairs【楼梯】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "stairs",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "stairs【楼梯】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "stairs",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "stairs【楼梯】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "stairs",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "stairs【楼梯】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "stairs",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "stairs【楼梯】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "stairs",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "stairs【楼梯】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "gatekeeper",
+          "gloss": "看门人",
+          "first": false,
+          "mark": "gatekeeper【看门人】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cafe",
+      "gloss": "咖啡馆",
+      "first_ch": 2
+    },
+    {
+      "word": "pear",
+      "gloss": "梨树",
+      "first_ch": 1
+    },
+    {
+      "word": "poem",
+      "gloss": "诗",
+      "first_ch": 1
+    },
+    {
+      "word": "tear",
+      "gloss": "流泪",
+      "first_ch": 1
+    },
+    {
+      "word": "penny",
+      "gloss": "分",
+      "first_ch": 1
+    },
+    {
+      "word": "salad",
+      "gloss": "色拉",
+      "first_ch": 1
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "potato",
+      "gloss": "土豆",
+      "first_ch": 1
+    },
+    {
+      "word": "stairs",
+      "gloss": "楼梯",
+      "first_ch": 2
+    },
+    {
+      "word": "fragile",
+      "gloss": "脆的",
+      "first_ch": 1
+    },
+    {
+      "word": "grammar",
+      "gloss": "语法",
+      "first_ch": 1
+    },
+    {
+      "word": "manager",
+      "gloss": "经理",
+      "first_ch": 1
+    },
+    {
+      "word": "painter",
+      "gloss": "画家",
+      "first_ch": 1
+    },
+    {
+      "word": "pumpkin",
+      "gloss": "南瓜",
+      "first_ch": 1
+    },
+    {
+      "word": "tractor",
+      "gloss": "拖拉机",
+      "first_ch": 1
+    },
+    {
+      "word": "postcard",
+      "gloss": "明信片",
+      "first_ch": 1
+    },
+    {
+      "word": "province",
+      "gloss": "省",
+      "first_ch": 2
+    },
+    {
+      "word": "chopstick",
+      "gloss": "筷子",
+      "first_ch": 1
+    },
+    {
+      "word": "geography",
+      "gloss": "地理",
+      "first_ch": 1
+    },
+    {
+      "word": "scientist",
+      "gloss": "科学家",
+      "first_ch": 1
+    },
+    {
+      "word": "gatekeeper",
+      "gloss": "看门人",
+      "first_ch": 1
+    },
+    {
+      "word": "restaurant",
+      "gloss": "餐馆",
+      "first_ch": 1
+    }
+  ]
+}

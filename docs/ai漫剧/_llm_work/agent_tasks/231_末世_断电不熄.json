@@ -1,0 +1,1099 @@
+{
+  "file": "231_末世_断电不熄.md",
+  "book_id": "lilinji_42d1041afbe4a5ae",
+  "book_title": "20天背完中考核心词汇",
+  "novel_title": "断电不熄",
+  "genre": "末世",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": true,
+          "mark": "【smog 烟雾】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": true,
+          "mark": "【tiny 微小的】"
+        },
+        {
+          "word": "tofu",
+          "gloss": "豆腐",
+          "first": true,
+          "mark": "【tofu 豆腐】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": true,
+          "mark": "【hobby 嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": true,
+          "mark": "【hotdog 卖弄】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": true,
+          "mark": "【recent 最近的】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": true,
+          "mark": "【wallet 钱包】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": true,
+          "mark": "【widely 广泛地】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": true,
+          "mark": "【biology 生物】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": true,
+          "mark": "【postman 邮递员】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": true,
+          "mark": "【worried 担心的】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": true,
+          "mark": "【bookmark 书签】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": true,
+          "mark": "【download 下载】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": true,
+          "mark": "【thankful 感谢的】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": true,
+          "mark": "【spaceship 宇宙飞船】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": true,
+          "mark": "【workplace 工作场所】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": true,
+          "mark": "【dictionary 字典】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": true,
+          "mark": "【coke 可口可乐】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": true,
+          "mark": "【seldom 很少】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": true,
+          "mark": "【bookshop 书店】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "tofu",
+          "gloss": "豆腐",
+          "first": false,
+          "mark": "tofu【豆腐】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "tofu",
+          "gloss": "豆腐",
+          "first": false,
+          "mark": "tofu【豆腐】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "tofu",
+          "gloss": "豆腐",
+          "first": false,
+          "mark": "tofu【豆腐】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "tofu",
+          "gloss": "豆腐",
+          "first": false,
+          "mark": "tofu【豆腐】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "tofu",
+          "gloss": "豆腐",
+          "first": false,
+          "mark": "tofu【豆腐】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "tofu",
+          "gloss": "豆腐",
+          "first": false,
+          "mark": "tofu【豆腐】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "coke",
+      "gloss": "可口可乐",
+      "first_ch": 2
+    },
+    {
+      "word": "smog",
+      "gloss": "烟雾",
+      "first_ch": 1
+    },
+    {
+      "word": "tiny",
+      "gloss": "微小的",
+      "first_ch": 1
+    },
+    {
+      "word": "tofu",
+      "gloss": "豆腐",
+      "first_ch": 1
+    },
+    {
+      "word": "hobby",
+      "gloss": "嗜好",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "hotdog",
+      "gloss": "卖弄",
+      "first_ch": 1
+    },
+    {
+      "word": "recent",
+      "gloss": "最近的",
+      "first_ch": 1
+    },
+    {
+      "word": "seldom",
+      "gloss": "很少",
+      "first_ch": 2
+    },
+    {
+      "word": "wallet",
+      "gloss": "钱包",
+      "first_ch": 1
+    },
+    {
+      "word": "widely",
+      "gloss": "广泛地",
+      "first_ch": 1
+    },
+    {
+      "word": "biology",
+      "gloss": "生物",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "postman",
+      "gloss": "邮递员",
+      "first_ch": 1
+    },
+    {
+      "word": "worried",
+      "gloss": "担心的",
+      "first_ch": 1
+    },
+    {
+      "word": "bookmark",
+      "gloss": "书签",
+      "first_ch": 1
+    },
+    {
+      "word": "bookshop",
+      "gloss": "书店",
+      "first_ch": 2
+    },
+    {
+      "word": "download",
+      "gloss": "下载",
+      "first_ch": 1
+    },
+    {
+      "word": "thankful",
+      "gloss": "感谢的",
+      "first_ch": 1
+    },
+    {
+      "word": "spaceship",
+      "gloss": "宇宙飞船",
+      "first_ch": 1
+    },
+    {
+      "word": "workplace",
+      "gloss": "工作场所",
+      "first_ch": 1
+    },
+    {
+      "word": "dictionary",
+      "gloss": "字典",
+      "first_ch": 1
+    }
+  ]
+}

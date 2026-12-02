@@ -1,0 +1,2744 @@
+{
+  "file": "466_末世_水源未落.md",
+  "book_id": "word_atlas_c1",
+  "book_title": "情景插画词书 · C1",
+  "novel_title": "水源未落",
+  "genre": "末世",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": true,
+          "mark": "【feat 壮举】"
+        },
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": true,
+          "mark": "【gaol 监狱】"
+        },
+        {
+          "word": "oath",
+          "gloss": "誓言",
+          "first": true,
+          "mark": "【oath 誓言】"
+        },
+        {
+          "word": "shun",
+          "gloss": "刻意避开",
+          "first": true,
+          "mark": "【shun 刻意避开】"
+        },
+        {
+          "word": "toad",
+          "gloss": "蟾蜍",
+          "first": true,
+          "mark": "【toad 蟾蜍】"
+        },
+        {
+          "word": "alloy",
+          "gloss": "合金",
+          "first": true,
+          "mark": "【alloy 合金】"
+        },
+        {
+          "word": "droop",
+          "gloss": "下垂",
+          "first": true,
+          "mark": "【droop 下垂】"
+        },
+        {
+          "word": "evoke",
+          "gloss": "唤起",
+          "first": true,
+          "mark": "【evoke 唤起】"
+        },
+        {
+          "word": "miser",
+          "gloss": "吝啬鬼",
+          "first": true,
+          "mark": "【miser 吝啬鬼】"
+        },
+        {
+          "word": "quota",
+          "gloss": "配额",
+          "first": true,
+          "mark": "【quota 配额】"
+        },
+        {
+          "word": "yearn",
+          "gloss": "渴望",
+          "first": true,
+          "mark": "【yearn 渴望】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": true,
+          "mark": "【clench 握紧】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": true,
+          "mark": "【cosmos 宇宙】"
+        },
+        {
+          "word": "deceit",
+          "gloss": "欺骗",
+          "first": true,
+          "mark": "【deceit 欺骗】"
+        },
+        {
+          "word": "impede",
+          "gloss": "阻碍",
+          "first": true,
+          "mark": "【impede 阻碍】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": true,
+          "mark": "【offset 抵消】"
+        },
+        {
+          "word": "pester",
+          "gloss": "纠缠",
+          "first": true,
+          "mark": "【pester 纠缠】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": true,
+          "mark": "【potion 魔法药水】"
+        },
+        {
+          "word": "solely",
+          "gloss": "仅仅",
+          "first": true,
+          "mark": "【solely 仅仅】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": true,
+          "mark": "【thrift 节俭】"
+        },
+        {
+          "word": "estuary",
+          "gloss": "河口",
+          "first": true,
+          "mark": "【estuary 河口】"
+        },
+        {
+          "word": "magnate",
+          "gloss": "商业巨头",
+          "first": true,
+          "mark": "【magnate 商业巨头】"
+        },
+        {
+          "word": "ovation",
+          "gloss": "热烈鼓掌",
+          "first": true,
+          "mark": "【ovation 热烈鼓掌】"
+        },
+        {
+          "word": "oxidize",
+          "gloss": "使氧化",
+          "first": true,
+          "mark": "【oxidize 使氧化】"
+        },
+        {
+          "word": "perplex",
+          "gloss": "使困惑",
+          "first": true,
+          "mark": "【perplex 使困惑】"
+        },
+        {
+          "word": "pertain",
+          "gloss": "有关",
+          "first": true,
+          "mark": "【pertain 有关】"
+        },
+        {
+          "word": "prophet",
+          "gloss": "先知",
+          "first": true,
+          "mark": "【prophet 先知】"
+        },
+        {
+          "word": "rejoice",
+          "gloss": "欣喜",
+          "first": true,
+          "mark": "【rejoice 欣喜】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使了解",
+          "first": true,
+          "mark": "【acquaint 使了解】"
+        },
+        {
+          "word": "amputate",
+          "gloss": "截肢",
+          "first": true,
+          "mark": "【amputate 截肢】"
+        },
+        {
+          "word": "aptitude",
+          "gloss": "天资",
+          "first": true,
+          "mark": "【aptitude 天资】"
+        },
+        {
+          "word": "converse",
+          "gloss": "交谈",
+          "first": true,
+          "mark": "【converse 交谈】"
+        },
+        {
+          "word": "deadlock",
+          "gloss": "僵局",
+          "first": true,
+          "mark": "【deadlock 僵局】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": true,
+          "mark": "【dwelling 住所】"
+        },
+        {
+          "word": "inherent",
+          "gloss": "固有的",
+          "first": true,
+          "mark": "【inherent 固有的】"
+        },
+        {
+          "word": "serenity",
+          "gloss": "宁静",
+          "first": true,
+          "mark": "【serenity 宁静】"
+        },
+        {
+          "word": "vicinity",
+          "gloss": "附近",
+          "first": true,
+          "mark": "【vicinity 附近】"
+        },
+        {
+          "word": "gunpowder",
+          "gloss": "火药",
+          "first": true,
+          "mark": "【gunpowder 火药】"
+        },
+        {
+          "word": "stationer",
+          "gloss": "文具商",
+          "first": true,
+          "mark": "【stationer 文具商】"
+        },
+        {
+          "word": "antiquated",
+          "gloss": "陈旧过时的",
+          "first": true,
+          "mark": "【antiquated 陈旧过时的】"
+        },
+        {
+          "word": "conversant",
+          "gloss": "熟悉的",
+          "first": true,
+          "mark": "【conversant 熟悉的】"
+        },
+        {
+          "word": "gramophone",
+          "gloss": "留声机",
+          "first": true,
+          "mark": "【gramophone 留声机】"
+        },
+        {
+          "word": "permissive",
+          "gloss": "放任的",
+          "first": true,
+          "mark": "【permissive 放任的】"
+        },
+        {
+          "word": "plantation",
+          "gloss": "种植园",
+          "first": true,
+          "mark": "【plantation 种植园】"
+        },
+        {
+          "word": "proficient",
+          "gloss": "熟练的",
+          "first": true,
+          "mark": "【proficient 熟练的】"
+        },
+        {
+          "word": "propulsion",
+          "gloss": "推进",
+          "first": true,
+          "mark": "【propulsion 推进】"
+        },
+        {
+          "word": "recitation",
+          "gloss": "朗诵",
+          "first": true,
+          "mark": "【recitation 朗诵】"
+        },
+        {
+          "word": "reluctance",
+          "gloss": "不情愿",
+          "first": true,
+          "mark": "【reluctance 不情愿】"
+        },
+        {
+          "word": "thereafter",
+          "gloss": "此后",
+          "first": true,
+          "mark": "【thereafter 此后】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "aero",
+          "gloss": "航空的",
+          "first": true,
+          "mark": "【aero 航空的】"
+        },
+        {
+          "word": "epoch",
+          "gloss": "时代",
+          "first": true,
+          "mark": "【epoch 时代】"
+        },
+        {
+          "word": "fungus",
+          "gloss": "真菌",
+          "first": true,
+          "mark": "【fungus 真菌】"
+        },
+        {
+          "word": "fervent",
+          "gloss": "热忱的",
+          "first": true,
+          "mark": "【fervent 热忱的】"
+        },
+        {
+          "word": "scalpel",
+          "gloss": "手术刀",
+          "first": true,
+          "mark": "【scalpel 手术刀】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": true,
+          "mark": "【nautical 航海的】"
+        },
+        {
+          "word": "jeopardise",
+          "gloss": "危及",
+          "first": true,
+          "mark": "【jeopardise 危及】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": true,
+          "mark": "【transistor 晶体管】"
+        },
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "oath",
+          "gloss": "誓言",
+          "first": false,
+          "mark": "oath【誓言】"
+        },
+        {
+          "word": "shun",
+          "gloss": "刻意避开",
+          "first": false,
+          "mark": "shun【刻意避开】"
+        },
+        {
+          "word": "toad",
+          "gloss": "蟾蜍",
+          "first": false,
+          "mark": "toad【蟾蜍】"
+        },
+        {
+          "word": "alloy",
+          "gloss": "合金",
+          "first": false,
+          "mark": "alloy【合金】"
+        },
+        {
+          "word": "droop",
+          "gloss": "下垂",
+          "first": false,
+          "mark": "droop【下垂】"
+        },
+        {
+          "word": "miser",
+          "gloss": "吝啬鬼",
+          "first": false,
+          "mark": "miser【吝啬鬼】"
+        },
+        {
+          "word": "quota",
+          "gloss": "配额",
+          "first": false,
+          "mark": "quota【配额】"
+        },
+        {
+          "word": "yearn",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "yearn【渴望】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "deceit",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceit【欺骗】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "pester",
+          "gloss": "纠缠",
+          "first": false,
+          "mark": "pester【纠缠】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "solely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "solely【仅仅】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "estuary",
+          "gloss": "河口",
+          "first": false,
+          "mark": "estuary【河口】"
+        },
+        {
+          "word": "ovation",
+          "gloss": "热烈鼓掌",
+          "first": false,
+          "mark": "ovation【热烈鼓掌】"
+        },
+        {
+          "word": "oxidize",
+          "gloss": "使氧化",
+          "first": false,
+          "mark": "oxidize【使氧化】"
+        },
+        {
+          "word": "perplex",
+          "gloss": "使困惑",
+          "first": false,
+          "mark": "perplex【使困惑】"
+        },
+        {
+          "word": "pertain",
+          "gloss": "有关",
+          "first": false,
+          "mark": "pertain【有关】"
+        },
+        {
+          "word": "prophet",
+          "gloss": "先知",
+          "first": false,
+          "mark": "prophet【先知】"
+        },
+        {
+          "word": "rejoice",
+          "gloss": "欣喜",
+          "first": false,
+          "mark": "rejoice【欣喜】"
+        },
+        {
+          "word": "amputate",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputate【截肢】"
+        },
+        {
+          "word": "aptitude",
+          "gloss": "天资",
+          "first": false,
+          "mark": "aptitude【天资】"
+        },
+        {
+          "word": "converse",
+          "gloss": "交谈",
+          "first": false,
+          "mark": "converse【交谈】"
+        },
+        {
+          "word": "deadlock",
+          "gloss": "僵局",
+          "first": false,
+          "mark": "deadlock【僵局】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "inherent",
+          "gloss": "固有的",
+          "first": false,
+          "mark": "inherent【固有的】"
+        },
+        {
+          "word": "vicinity",
+          "gloss": "附近",
+          "first": false,
+          "mark": "vicinity【附近】"
+        },
+        {
+          "word": "gunpowder",
+          "gloss": "火药",
+          "first": false,
+          "mark": "gunpowder【火药】"
+        },
+        {
+          "word": "stationer",
+          "gloss": "文具商",
+          "first": false,
+          "mark": "stationer【文具商】"
+        },
+        {
+          "word": "antiquated",
+          "gloss": "陈旧过时的",
+          "first": false,
+          "mark": "antiquated【陈旧过时的】"
+        },
+        {
+          "word": "conversant",
+          "gloss": "熟悉的",
+          "first": false,
+          "mark": "conversant【熟悉的】"
+        },
+        {
+          "word": "gramophone",
+          "gloss": "留声机",
+          "first": false,
+          "mark": "gramophone【留声机】"
+        },
+        {
+          "word": "plantation",
+          "gloss": "种植园",
+          "first": false,
+          "mark": "plantation【种植园】"
+        },
+        {
+          "word": "proficient",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "proficient【熟练的】"
+        },
+        {
+          "word": "propulsion",
+          "gloss": "推进",
+          "first": false,
+          "mark": "propulsion【推进】"
+        },
+        {
+          "word": "recitation",
+          "gloss": "朗诵",
+          "first": false,
+          "mark": "recitation【朗诵】"
+        },
+        {
+          "word": "reluctance",
+          "gloss": "不情愿",
+          "first": false,
+          "mark": "reluctance【不情愿】"
+        },
+        {
+          "word": "thereafter",
+          "gloss": "此后",
+          "first": false,
+          "mark": "thereafter【此后】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "aero",
+          "gloss": "航空的",
+          "first": false,
+          "mark": "aero【航空的】"
+        },
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "oath",
+          "gloss": "誓言",
+          "first": false,
+          "mark": "oath【誓言】"
+        },
+        {
+          "word": "shun",
+          "gloss": "刻意避开",
+          "first": false,
+          "mark": "shun【刻意避开】"
+        },
+        {
+          "word": "toad",
+          "gloss": "蟾蜍",
+          "first": false,
+          "mark": "toad【蟾蜍】"
+        },
+        {
+          "word": "alloy",
+          "gloss": "合金",
+          "first": false,
+          "mark": "alloy【合金】"
+        },
+        {
+          "word": "droop",
+          "gloss": "下垂",
+          "first": false,
+          "mark": "droop【下垂】"
+        },
+        {
+          "word": "epoch",
+          "gloss": "时代",
+          "first": false,
+          "mark": "epoch【时代】"
+        },
+        {
+          "word": "evoke",
+          "gloss": "唤起",
+          "first": false,
+          "mark": "evoke【唤起】"
+        },
+        {
+          "word": "quota",
+          "gloss": "配额",
+          "first": false,
+          "mark": "quota【配额】"
+        },
+        {
+          "word": "yearn",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "yearn【渴望】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "deceit",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceit【欺骗】"
+        },
+        {
+          "word": "fungus",
+          "gloss": "真菌",
+          "first": false,
+          "mark": "fungus【真菌】"
+        },
+        {
+          "word": "impede",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "impede【阻碍】"
+        },
+        {
+          "word": "pester",
+          "gloss": "纠缠",
+          "first": false,
+          "mark": "pester【纠缠】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "solely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "solely【仅仅】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "estuary",
+          "gloss": "河口",
+          "first": false,
+          "mark": "estuary【河口】"
+        },
+        {
+          "word": "fervent",
+          "gloss": "热忱的",
+          "first": false,
+          "mark": "fervent【热忱的】"
+        },
+        {
+          "word": "magnate",
+          "gloss": "商业巨头",
+          "first": false,
+          "mark": "magnate【商业巨头】"
+        },
+        {
+          "word": "oxidize",
+          "gloss": "使氧化",
+          "first": false,
+          "mark": "oxidize【使氧化】"
+        },
+        {
+          "word": "perplex",
+          "gloss": "使困惑",
+          "first": false,
+          "mark": "perplex【使困惑】"
+        },
+        {
+          "word": "pertain",
+          "gloss": "有关",
+          "first": false,
+          "mark": "pertain【有关】"
+        },
+        {
+          "word": "prophet",
+          "gloss": "先知",
+          "first": false,
+          "mark": "prophet【先知】"
+        },
+        {
+          "word": "rejoice",
+          "gloss": "欣喜",
+          "first": false,
+          "mark": "rejoice【欣喜】"
+        },
+        {
+          "word": "scalpel",
+          "gloss": "手术刀",
+          "first": false,
+          "mark": "scalpel【手术刀】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使了解",
+          "first": false,
+          "mark": "acquaint【使了解】"
+        },
+        {
+          "word": "aptitude",
+          "gloss": "天资",
+          "first": false,
+          "mark": "aptitude【天资】"
+        },
+        {
+          "word": "converse",
+          "gloss": "交谈",
+          "first": false,
+          "mark": "converse【交谈】"
+        },
+        {
+          "word": "deadlock",
+          "gloss": "僵局",
+          "first": false,
+          "mark": "deadlock【僵局】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "inherent",
+          "gloss": "固有的",
+          "first": false,
+          "mark": "inherent【固有的】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "serenity",
+          "gloss": "宁静",
+          "first": false,
+          "mark": "serenity【宁静】"
+        },
+        {
+          "word": "gunpowder",
+          "gloss": "火药",
+          "first": false,
+          "mark": "gunpowder【火药】"
+        },
+        {
+          "word": "stationer",
+          "gloss": "文具商",
+          "first": false,
+          "mark": "stationer【文具商】"
+        },
+        {
+          "word": "antiquated",
+          "gloss": "陈旧过时的",
+          "first": false,
+          "mark": "antiquated【陈旧过时的】"
+        },
+        {
+          "word": "conversant",
+          "gloss": "熟悉的",
+          "first": false,
+          "mark": "conversant【熟悉的】"
+        },
+        {
+          "word": "gramophone",
+          "gloss": "留声机",
+          "first": false,
+          "mark": "gramophone【留声机】"
+        },
+        {
+          "word": "jeopardise",
+          "gloss": "危及",
+          "first": false,
+          "mark": "jeopardise【危及】"
+        },
+        {
+          "word": "permissive",
+          "gloss": "放任的",
+          "first": false,
+          "mark": "permissive【放任的】"
+        },
+        {
+          "word": "proficient",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "proficient【熟练的】"
+        },
+        {
+          "word": "propulsion",
+          "gloss": "推进",
+          "first": false,
+          "mark": "propulsion【推进】"
+        },
+        {
+          "word": "recitation",
+          "gloss": "朗诵",
+          "first": false,
+          "mark": "recitation【朗诵】"
+        },
+        {
+          "word": "reluctance",
+          "gloss": "不情愿",
+          "first": false,
+          "mark": "reluctance【不情愿】"
+        },
+        {
+          "word": "thereafter",
+          "gloss": "此后",
+          "first": false,
+          "mark": "thereafter【此后】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "aero",
+          "gloss": "航空的",
+          "first": false,
+          "mark": "aero【航空的】"
+        },
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "shun",
+          "gloss": "刻意避开",
+          "first": false,
+          "mark": "shun【刻意避开】"
+        },
+        {
+          "word": "toad",
+          "gloss": "蟾蜍",
+          "first": false,
+          "mark": "toad【蟾蜍】"
+        },
+        {
+          "word": "alloy",
+          "gloss": "合金",
+          "first": false,
+          "mark": "alloy【合金】"
+        },
+        {
+          "word": "droop",
+          "gloss": "下垂",
+          "first": false,
+          "mark": "droop【下垂】"
+        },
+        {
+          "word": "epoch",
+          "gloss": "时代",
+          "first": false,
+          "mark": "epoch【时代】"
+        },
+        {
+          "word": "evoke",
+          "gloss": "唤起",
+          "first": false,
+          "mark": "evoke【唤起】"
+        },
+        {
+          "word": "miser",
+          "gloss": "吝啬鬼",
+          "first": false,
+          "mark": "miser【吝啬鬼】"
+        },
+        {
+          "word": "yearn",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "yearn【渴望】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "deceit",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceit【欺骗】"
+        },
+        {
+          "word": "fungus",
+          "gloss": "真菌",
+          "first": false,
+          "mark": "fungus【真菌】"
+        },
+        {
+          "word": "impede",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "impede【阻碍】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "solely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "solely【仅仅】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "estuary",
+          "gloss": "河口",
+          "first": false,
+          "mark": "estuary【河口】"
+        },
+        {
+          "word": "fervent",
+          "gloss": "热忱的",
+          "first": false,
+          "mark": "fervent【热忱的】"
+        },
+        {
+          "word": "magnate",
+          "gloss": "商业巨头",
+          "first": false,
+          "mark": "magnate【商业巨头】"
+        },
+        {
+          "word": "ovation",
+          "gloss": "热烈鼓掌",
+          "first": false,
+          "mark": "ovation【热烈鼓掌】"
+        },
+        {
+          "word": "perplex",
+          "gloss": "使困惑",
+          "first": false,
+          "mark": "perplex【使困惑】"
+        },
+        {
+          "word": "pertain",
+          "gloss": "有关",
+          "first": false,
+          "mark": "pertain【有关】"
+        },
+        {
+          "word": "prophet",
+          "gloss": "先知",
+          "first": false,
+          "mark": "prophet【先知】"
+        },
+        {
+          "word": "rejoice",
+          "gloss": "欣喜",
+          "first": false,
+          "mark": "rejoice【欣喜】"
+        },
+        {
+          "word": "scalpel",
+          "gloss": "手术刀",
+          "first": false,
+          "mark": "scalpel【手术刀】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使了解",
+          "first": false,
+          "mark": "acquaint【使了解】"
+        },
+        {
+          "word": "amputate",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputate【截肢】"
+        },
+        {
+          "word": "converse",
+          "gloss": "交谈",
+          "first": false,
+          "mark": "converse【交谈】"
+        },
+        {
+          "word": "deadlock",
+          "gloss": "僵局",
+          "first": false,
+          "mark": "deadlock【僵局】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "inherent",
+          "gloss": "固有的",
+          "first": false,
+          "mark": "inherent【固有的】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "serenity",
+          "gloss": "宁静",
+          "first": false,
+          "mark": "serenity【宁静】"
+        },
+        {
+          "word": "vicinity",
+          "gloss": "附近",
+          "first": false,
+          "mark": "vicinity【附近】"
+        },
+        {
+          "word": "stationer",
+          "gloss": "文具商",
+          "first": false,
+          "mark": "stationer【文具商】"
+        },
+        {
+          "word": "antiquated",
+          "gloss": "陈旧过时的",
+          "first": false,
+          "mark": "antiquated【陈旧过时的】"
+        },
+        {
+          "word": "conversant",
+          "gloss": "熟悉的",
+          "first": false,
+          "mark": "conversant【熟悉的】"
+        },
+        {
+          "word": "gramophone",
+          "gloss": "留声机",
+          "first": false,
+          "mark": "gramophone【留声机】"
+        },
+        {
+          "word": "jeopardise",
+          "gloss": "危及",
+          "first": false,
+          "mark": "jeopardise【危及】"
+        },
+        {
+          "word": "permissive",
+          "gloss": "放任的",
+          "first": false,
+          "mark": "permissive【放任的】"
+        },
+        {
+          "word": "plantation",
+          "gloss": "种植园",
+          "first": false,
+          "mark": "plantation【种植园】"
+        },
+        {
+          "word": "propulsion",
+          "gloss": "推进",
+          "first": false,
+          "mark": "propulsion【推进】"
+        },
+        {
+          "word": "recitation",
+          "gloss": "朗诵",
+          "first": false,
+          "mark": "recitation【朗诵】"
+        },
+        {
+          "word": "reluctance",
+          "gloss": "不情愿",
+          "first": false,
+          "mark": "reluctance【不情愿】"
+        },
+        {
+          "word": "thereafter",
+          "gloss": "此后",
+          "first": false,
+          "mark": "thereafter【此后】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "aero",
+          "gloss": "航空的",
+          "first": false,
+          "mark": "aero【航空的】"
+        },
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "oath",
+          "gloss": "誓言",
+          "first": false,
+          "mark": "oath【誓言】"
+        },
+        {
+          "word": "toad",
+          "gloss": "蟾蜍",
+          "first": false,
+          "mark": "toad【蟾蜍】"
+        },
+        {
+          "word": "alloy",
+          "gloss": "合金",
+          "first": false,
+          "mark": "alloy【合金】"
+        },
+        {
+          "word": "droop",
+          "gloss": "下垂",
+          "first": false,
+          "mark": "droop【下垂】"
+        },
+        {
+          "word": "epoch",
+          "gloss": "时代",
+          "first": false,
+          "mark": "epoch【时代】"
+        },
+        {
+          "word": "evoke",
+          "gloss": "唤起",
+          "first": false,
+          "mark": "evoke【唤起】"
+        },
+        {
+          "word": "miser",
+          "gloss": "吝啬鬼",
+          "first": false,
+          "mark": "miser【吝啬鬼】"
+        },
+        {
+          "word": "quota",
+          "gloss": "配额",
+          "first": false,
+          "mark": "quota【配额】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "deceit",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceit【欺骗】"
+        },
+        {
+          "word": "fungus",
+          "gloss": "真菌",
+          "first": false,
+          "mark": "fungus【真菌】"
+        },
+        {
+          "word": "impede",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "impede【阻碍】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "pester",
+          "gloss": "纠缠",
+          "first": false,
+          "mark": "pester【纠缠】"
+        },
+        {
+          "word": "solely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "solely【仅仅】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "estuary",
+          "gloss": "河口",
+          "first": false,
+          "mark": "estuary【河口】"
+        },
+        {
+          "word": "fervent",
+          "gloss": "热忱的",
+          "first": false,
+          "mark": "fervent【热忱的】"
+        },
+        {
+          "word": "magnate",
+          "gloss": "商业巨头",
+          "first": false,
+          "mark": "magnate【商业巨头】"
+        },
+        {
+          "word": "ovation",
+          "gloss": "热烈鼓掌",
+          "first": false,
+          "mark": "ovation【热烈鼓掌】"
+        },
+        {
+          "word": "oxidize",
+          "gloss": "使氧化",
+          "first": false,
+          "mark": "oxidize【使氧化】"
+        },
+        {
+          "word": "pertain",
+          "gloss": "有关",
+          "first": false,
+          "mark": "pertain【有关】"
+        },
+        {
+          "word": "prophet",
+          "gloss": "先知",
+          "first": false,
+          "mark": "prophet【先知】"
+        },
+        {
+          "word": "rejoice",
+          "gloss": "欣喜",
+          "first": false,
+          "mark": "rejoice【欣喜】"
+        },
+        {
+          "word": "scalpel",
+          "gloss": "手术刀",
+          "first": false,
+          "mark": "scalpel【手术刀】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使了解",
+          "first": false,
+          "mark": "acquaint【使了解】"
+        },
+        {
+          "word": "amputate",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputate【截肢】"
+        },
+        {
+          "word": "aptitude",
+          "gloss": "天资",
+          "first": false,
+          "mark": "aptitude【天资】"
+        },
+        {
+          "word": "deadlock",
+          "gloss": "僵局",
+          "first": false,
+          "mark": "deadlock【僵局】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "inherent",
+          "gloss": "固有的",
+          "first": false,
+          "mark": "inherent【固有的】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "serenity",
+          "gloss": "宁静",
+          "first": false,
+          "mark": "serenity【宁静】"
+        },
+        {
+          "word": "vicinity",
+          "gloss": "附近",
+          "first": false,
+          "mark": "vicinity【附近】"
+        },
+        {
+          "word": "gunpowder",
+          "gloss": "火药",
+          "first": false,
+          "mark": "gunpowder【火药】"
+        },
+        {
+          "word": "antiquated",
+          "gloss": "陈旧过时的",
+          "first": false,
+          "mark": "antiquated【陈旧过时的】"
+        },
+        {
+          "word": "conversant",
+          "gloss": "熟悉的",
+          "first": false,
+          "mark": "conversant【熟悉的】"
+        },
+        {
+          "word": "gramophone",
+          "gloss": "留声机",
+          "first": false,
+          "mark": "gramophone【留声机】"
+        },
+        {
+          "word": "jeopardise",
+          "gloss": "危及",
+          "first": false,
+          "mark": "jeopardise【危及】"
+        },
+        {
+          "word": "permissive",
+          "gloss": "放任的",
+          "first": false,
+          "mark": "permissive【放任的】"
+        },
+        {
+          "word": "plantation",
+          "gloss": "种植园",
+          "first": false,
+          "mark": "plantation【种植园】"
+        },
+        {
+          "word": "proficient",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "proficient【熟练的】"
+        },
+        {
+          "word": "recitation",
+          "gloss": "朗诵",
+          "first": false,
+          "mark": "recitation【朗诵】"
+        },
+        {
+          "word": "reluctance",
+          "gloss": "不情愿",
+          "first": false,
+          "mark": "reluctance【不情愿】"
+        },
+        {
+          "word": "thereafter",
+          "gloss": "此后",
+          "first": false,
+          "mark": "thereafter【此后】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "aero",
+          "gloss": "航空的",
+          "first": false,
+          "mark": "aero【航空的】"
+        },
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "oath",
+          "gloss": "誓言",
+          "first": false,
+          "mark": "oath【誓言】"
+        },
+        {
+          "word": "shun",
+          "gloss": "刻意避开",
+          "first": false,
+          "mark": "shun【刻意避开】"
+        },
+        {
+          "word": "alloy",
+          "gloss": "合金",
+          "first": false,
+          "mark": "alloy【合金】"
+        },
+        {
+          "word": "droop",
+          "gloss": "下垂",
+          "first": false,
+          "mark": "droop【下垂】"
+        },
+        {
+          "word": "epoch",
+          "gloss": "时代",
+          "first": false,
+          "mark": "epoch【时代】"
+        },
+        {
+          "word": "evoke",
+          "gloss": "唤起",
+          "first": false,
+          "mark": "evoke【唤起】"
+        },
+        {
+          "word": "miser",
+          "gloss": "吝啬鬼",
+          "first": false,
+          "mark": "miser【吝啬鬼】"
+        },
+        {
+          "word": "quota",
+          "gloss": "配额",
+          "first": false,
+          "mark": "quota【配额】"
+        },
+        {
+          "word": "yearn",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "yearn【渴望】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "deceit",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceit【欺骗】"
+        },
+        {
+          "word": "fungus",
+          "gloss": "真菌",
+          "first": false,
+          "mark": "fungus【真菌】"
+        },
+        {
+          "word": "impede",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "impede【阻碍】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "pester",
+          "gloss": "纠缠",
+          "first": false,
+          "mark": "pester【纠缠】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "estuary",
+          "gloss": "河口",
+          "first": false,
+          "mark": "estuary【河口】"
+        },
+        {
+          "word": "fervent",
+          "gloss": "热忱的",
+          "first": false,
+          "mark": "fervent【热忱的】"
+        },
+        {
+          "word": "magnate",
+          "gloss": "商业巨头",
+          "first": false,
+          "mark": "magnate【商业巨头】"
+        },
+        {
+          "word": "ovation",
+          "gloss": "热烈鼓掌",
+          "first": false,
+          "mark": "ovation【热烈鼓掌】"
+        },
+        {
+          "word": "oxidize",
+          "gloss": "使氧化",
+          "first": false,
+          "mark": "oxidize【使氧化】"
+        },
+        {
+          "word": "perplex",
+          "gloss": "使困惑",
+          "first": false,
+          "mark": "perplex【使困惑】"
+        },
+        {
+          "word": "prophet",
+          "gloss": "先知",
+          "first": false,
+          "mark": "prophet【先知】"
+        },
+        {
+          "word": "rejoice",
+          "gloss": "欣喜",
+          "first": false,
+          "mark": "rejoice【欣喜】"
+        },
+        {
+          "word": "scalpel",
+          "gloss": "手术刀",
+          "first": false,
+          "mark": "scalpel【手术刀】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使了解",
+          "first": false,
+          "mark": "acquaint【使了解】"
+        },
+        {
+          "word": "amputate",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputate【截肢】"
+        },
+        {
+          "word": "aptitude",
+          "gloss": "天资",
+          "first": false,
+          "mark": "aptitude【天资】"
+        },
+        {
+          "word": "converse",
+          "gloss": "交谈",
+          "first": false,
+          "mark": "converse【交谈】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "inherent",
+          "gloss": "固有的",
+          "first": false,
+          "mark": "inherent【固有的】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "serenity",
+          "gloss": "宁静",
+          "first": false,
+          "mark": "serenity【宁静】"
+        },
+        {
+          "word": "vicinity",
+          "gloss": "附近",
+          "first": false,
+          "mark": "vicinity【附近】"
+        },
+        {
+          "word": "gunpowder",
+          "gloss": "火药",
+          "first": false,
+          "mark": "gunpowder【火药】"
+        },
+        {
+          "word": "stationer",
+          "gloss": "文具商",
+          "first": false,
+          "mark": "stationer【文具商】"
+        },
+        {
+          "word": "conversant",
+          "gloss": "熟悉的",
+          "first": false,
+          "mark": "conversant【熟悉的】"
+        },
+        {
+          "word": "gramophone",
+          "gloss": "留声机",
+          "first": false,
+          "mark": "gramophone【留声机】"
+        },
+        {
+          "word": "jeopardise",
+          "gloss": "危及",
+          "first": false,
+          "mark": "jeopardise【危及】"
+        },
+        {
+          "word": "permissive",
+          "gloss": "放任的",
+          "first": false,
+          "mark": "permissive【放任的】"
+        },
+        {
+          "word": "plantation",
+          "gloss": "种植园",
+          "first": false,
+          "mark": "plantation【种植园】"
+        },
+        {
+          "word": "proficient",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "proficient【熟练的】"
+        },
+        {
+          "word": "propulsion",
+          "gloss": "推进",
+          "first": false,
+          "mark": "propulsion【推进】"
+        },
+        {
+          "word": "reluctance",
+          "gloss": "不情愿",
+          "first": false,
+          "mark": "reluctance【不情愿】"
+        },
+        {
+          "word": "thereafter",
+          "gloss": "此后",
+          "first": false,
+          "mark": "thereafter【此后】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "aero",
+          "gloss": "航空的",
+          "first": false,
+          "mark": "aero【航空的】"
+        },
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "oath",
+          "gloss": "誓言",
+          "first": false,
+          "mark": "oath【誓言】"
+        },
+        {
+          "word": "shun",
+          "gloss": "刻意避开",
+          "first": false,
+          "mark": "shun【刻意避开】"
+        },
+        {
+          "word": "toad",
+          "gloss": "蟾蜍",
+          "first": false,
+          "mark": "toad【蟾蜍】"
+        },
+        {
+          "word": "droop",
+          "gloss": "下垂",
+          "first": false,
+          "mark": "droop【下垂】"
+        },
+        {
+          "word": "epoch",
+          "gloss": "时代",
+          "first": false,
+          "mark": "epoch【时代】"
+        },
+        {
+          "word": "evoke",
+          "gloss": "唤起",
+          "first": false,
+          "mark": "evoke【唤起】"
+        },
+        {
+          "word": "miser",
+          "gloss": "吝啬鬼",
+          "first": false,
+          "mark": "miser【吝啬鬼】"
+        },
+        {
+          "word": "quota",
+          "gloss": "配额",
+          "first": false,
+          "mark": "quota【配额】"
+        },
+        {
+          "word": "yearn",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "yearn【渴望】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "deceit",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceit【欺骗】"
+        },
+        {
+          "word": "fungus",
+          "gloss": "真菌",
+          "first": false,
+          "mark": "fungus【真菌】"
+        },
+        {
+          "word": "impede",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "impede【阻碍】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "pester",
+          "gloss": "纠缠",
+          "first": false,
+          "mark": "pester【纠缠】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "solely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "solely【仅仅】"
+        },
+        {
+          "word": "estuary",
+          "gloss": "河口",
+          "first": false,
+          "mark": "estuary【河口】"
+        },
+        {
+          "word": "fervent",
+          "gloss": "热忱的",
+          "first": false,
+          "mark": "fervent【热忱的】"
+        },
+        {
+          "word": "magnate",
+          "gloss": "商业巨头",
+          "first": false,
+          "mark": "magnate【商业巨头】"
+        },
+        {
+          "word": "ovation",
+          "gloss": "热烈鼓掌",
+          "first": false,
+          "mark": "ovation【热烈鼓掌】"
+        },
+        {
+          "word": "oxidize",
+          "gloss": "使氧化",
+          "first": false,
+          "mark": "oxidize【使氧化】"
+        },
+        {
+          "word": "perplex",
+          "gloss": "使困惑",
+          "first": false,
+          "mark": "perplex【使困惑】"
+        },
+        {
+          "word": "pertain",
+          "gloss": "有关",
+          "first": false,
+          "mark": "pertain【有关】"
+        },
+        {
+          "word": "rejoice",
+          "gloss": "欣喜",
+          "first": false,
+          "mark": "rejoice【欣喜】"
+        },
+        {
+          "word": "scalpel",
+          "gloss": "手术刀",
+          "first": false,
+          "mark": "scalpel【手术刀】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使了解",
+          "first": false,
+          "mark": "acquaint【使了解】"
+        },
+        {
+          "word": "amputate",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputate【截肢】"
+        },
+        {
+          "word": "aptitude",
+          "gloss": "天资",
+          "first": false,
+          "mark": "aptitude【天资】"
+        },
+        {
+          "word": "converse",
+          "gloss": "交谈",
+          "first": false,
+          "mark": "converse【交谈】"
+        },
+        {
+          "word": "deadlock",
+          "gloss": "僵局",
+          "first": false,
+          "mark": "deadlock【僵局】"
+        },
+        {
+          "word": "inherent",
+          "gloss": "固有的",
+          "first": false,
+          "mark": "inherent【固有的】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "serenity",
+          "gloss": "宁静",
+          "first": false,
+          "mark": "serenity【宁静】"
+        },
+        {
+          "word": "vicinity",
+          "gloss": "附近",
+          "first": false,
+          "mark": "vicinity【附近】"
+        },
+        {
+          "word": "gunpowder",
+          "gloss": "火药",
+          "first": false,
+          "mark": "gunpowder【火药】"
+        },
+        {
+          "word": "stationer",
+          "gloss": "文具商",
+          "first": false,
+          "mark": "stationer【文具商】"
+        },
+        {
+          "word": "antiquated",
+          "gloss": "陈旧过时的",
+          "first": false,
+          "mark": "antiquated【陈旧过时的】"
+        },
+        {
+          "word": "gramophone",
+          "gloss": "留声机",
+          "first": false,
+          "mark": "gramophone【留声机】"
+        },
+        {
+          "word": "jeopardise",
+          "gloss": "危及",
+          "first": false,
+          "mark": "jeopardise【危及】"
+        },
+        {
+          "word": "permissive",
+          "gloss": "放任的",
+          "first": false,
+          "mark": "permissive【放任的】"
+        },
+        {
+          "word": "plantation",
+          "gloss": "种植园",
+          "first": false,
+          "mark": "plantation【种植园】"
+        },
+        {
+          "word": "proficient",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "proficient【熟练的】"
+        },
+        {
+          "word": "propulsion",
+          "gloss": "推进",
+          "first": false,
+          "mark": "propulsion【推进】"
+        },
+        {
+          "word": "recitation",
+          "gloss": "朗诵",
+          "first": false,
+          "mark": "recitation【朗诵】"
+        },
+        {
+          "word": "thereafter",
+          "gloss": "此后",
+          "first": false,
+          "mark": "thereafter【此后】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "aero",
+          "gloss": "航空的",
+          "first": false,
+          "mark": "aero【航空的】"
+        },
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "oath",
+          "gloss": "誓言",
+          "first": false,
+          "mark": "oath【誓言】"
+        },
+        {
+          "word": "shun",
+          "gloss": "刻意避开",
+          "first": false,
+          "mark": "shun【刻意避开】"
+        },
+        {
+          "word": "toad",
+          "gloss": "蟾蜍",
+          "first": false,
+          "mark": "toad【蟾蜍】"
+        },
+        {
+          "word": "alloy",
+          "gloss": "合金",
+          "first": false,
+          "mark": "alloy【合金】"
+        },
+        {
+          "word": "epoch",
+          "gloss": "时代",
+          "first": false,
+          "mark": "epoch【时代】"
+        },
+        {
+          "word": "evoke",
+          "gloss": "唤起",
+          "first": false,
+          "mark": "evoke【唤起】"
+        },
+        {
+          "word": "miser",
+          "gloss": "吝啬鬼",
+          "first": false,
+          "mark": "miser【吝啬鬼】"
+        },
+        {
+          "word": "quota",
+          "gloss": "配额",
+          "first": false,
+          "mark": "quota【配额】"
+        },
+        {
+          "word": "yearn",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "yearn【渴望】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "fungus",
+          "gloss": "真菌",
+          "first": false,
+          "mark": "fungus【真菌】"
+        },
+        {
+          "word": "impede",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "impede【阻碍】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "pester",
+          "gloss": "纠缠",
+          "first": false,
+          "mark": "pester【纠缠】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "solely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "solely【仅仅】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "fervent",
+          "gloss": "热忱的",
+          "first": false,
+          "mark": "fervent【热忱的】"
+        },
+        {
+          "word": "magnate",
+          "gloss": "商业巨头",
+          "first": false,
+          "mark": "magnate【商业巨头】"
+        },
+        {
+          "word": "ovation",
+          "gloss": "热烈鼓掌",
+          "first": false,
+          "mark": "ovation【热烈鼓掌】"
+        },
+        {
+          "word": "oxidize",
+          "gloss": "使氧化",
+          "first": false,
+          "mark": "oxidize【使氧化】"
+        },
+        {
+          "word": "perplex",
+          "gloss": "使困惑",
+          "first": false,
+          "mark": "perplex【使困惑】"
+        },
+        {
+          "word": "pertain",
+          "gloss": "有关",
+          "first": false,
+          "mark": "pertain【有关】"
+        },
+        {
+          "word": "prophet",
+          "gloss": "先知",
+          "first": false,
+          "mark": "prophet【先知】"
+        },
+        {
+          "word": "scalpel",
+          "gloss": "手术刀",
+          "first": false,
+          "mark": "scalpel【手术刀】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使了解",
+          "first": false,
+          "mark": "acquaint【使了解】"
+        },
+        {
+          "word": "amputate",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputate【截肢】"
+        },
+        {
+          "word": "aptitude",
+          "gloss": "天资",
+          "first": false,
+          "mark": "aptitude【天资】"
+        },
+        {
+          "word": "converse",
+          "gloss": "交谈",
+          "first": false,
+          "mark": "converse【交谈】"
+        },
+        {
+          "word": "deadlock",
+          "gloss": "僵局",
+          "first": false,
+          "mark": "deadlock【僵局】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "serenity",
+          "gloss": "宁静",
+          "first": false,
+          "mark": "serenity【宁静】"
+        },
+        {
+          "word": "vicinity",
+          "gloss": "附近",
+          "first": false,
+          "mark": "vicinity【附近】"
+        },
+        {
+          "word": "gunpowder",
+          "gloss": "火药",
+          "first": false,
+          "mark": "gunpowder【火药】"
+        },
+        {
+          "word": "stationer",
+          "gloss": "文具商",
+          "first": false,
+          "mark": "stationer【文具商】"
+        },
+        {
+          "word": "antiquated",
+          "gloss": "陈旧过时的",
+          "first": false,
+          "mark": "antiquated【陈旧过时的】"
+        },
+        {
+          "word": "conversant",
+          "gloss": "熟悉的",
+          "first": false,
+          "mark": "conversant【熟悉的】"
+        },
+        {
+          "word": "jeopardise",
+          "gloss": "危及",
+          "first": false,
+          "mark": "jeopardise【危及】"
+        },
+        {
+          "word": "permissive",
+          "gloss": "放任的",
+          "first": false,
+          "mark": "permissive【放任的】"
+        },
+        {
+          "word": "plantation",
+          "gloss": "种植园",
+          "first": false,
+          "mark": "plantation【种植园】"
+        },
+        {
+          "word": "proficient",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "proficient【熟练的】"
+        },
+        {
+          "word": "propulsion",
+          "gloss": "推进",
+          "first": false,
+          "mark": "propulsion【推进】"
+        },
+        {
+          "word": "recitation",
+          "gloss": "朗诵",
+          "first": false,
+          "mark": "recitation【朗诵】"
+        },
+        {
+          "word": "reluctance",
+          "gloss": "不情愿",
+          "first": false,
+          "mark": "reluctance【不情愿】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "aero",
+      "gloss": "航空的",
+      "first_ch": 2
+    },
+    {
+      "word": "feat",
+      "gloss": "壮举",
+      "first_ch": 1
+    },
+    {
+      "word": "gaol",
+      "gloss": "监狱",
+      "first_ch": 1
+    },
+    {
+      "word": "oath",
+      "gloss": "誓言",
+      "first_ch": 1
+    },
+    {
+      "word": "shun",
+      "gloss": "刻意避开",
+      "first_ch": 1
+    },
+    {
+      "word": "toad",
+      "gloss": "蟾蜍",
+      "first_ch": 1
+    },
+    {
+      "word": "alloy",
+      "gloss": "合金",
+      "first_ch": 1
+    },
+    {
+      "word": "droop",
+      "gloss": "下垂",
+      "first_ch": 1
+    },
+    {
+      "word": "epoch",
+      "gloss": "时代",
+      "first_ch": 2
+    },
+    {
+      "word": "evoke",
+      "gloss": "唤起",
+      "first_ch": 1
+    },
+    {
+      "word": "miser",
+      "gloss": "吝啬鬼",
+      "first_ch": 1
+    },
+    {
+      "word": "quota",
+      "gloss": "配额",
+      "first_ch": 1
+    },
+    {
+      "word": "yearn",
+      "gloss": "渴望",
+      "first_ch": 1
+    },
+    {
+      "word": "clench",
+      "gloss": "握紧",
+      "first_ch": 1
+    },
+    {
+      "word": "cosmos",
+      "gloss": "宇宙",
+      "first_ch": 1
+    },
+    {
+      "word": "deceit",
+      "gloss": "欺骗",
+      "first_ch": 1
+    },
+    {
+      "word": "fungus",
+      "gloss": "真菌",
+      "first_ch": 2
+    },
+    {
+      "word": "impede",
+      "gloss": "阻碍",
+      "first_ch": 1
+    },
+    {
+      "word": "offset",
+      "gloss": "抵消",
+      "first_ch": 1
+    },
+    {
+      "word": "pester",
+      "gloss": "纠缠",
+      "first_ch": 1
+    },
+    {
+      "word": "potion",
+      "gloss": "魔法药水",
+      "first_ch": 1
+    },
+    {
+      "word": "solely",
+      "gloss": "仅仅",
+      "first_ch": 1
+    },
+    {
+      "word": "thrift",
+      "gloss": "节俭",
+      "first_ch": 1
+    },
+    {
+      "word": "estuary",
+      "gloss": "河口",
+      "first_ch": 1
+    },
+    {
+      "word": "fervent",
+      "gloss": "热忱的",
+      "first_ch": 2
+    },
+    {
+      "word": "magnate",
+      "gloss": "商业巨头",
+      "first_ch": 1
+    },
+    {
+      "word": "ovation",
+      "gloss": "热烈鼓掌",
+      "first_ch": 1
+    },
+    {
+      "word": "oxidize",
+      "gloss": "使氧化",
+      "first_ch": 1
+    },
+    {
+      "word": "perplex",
+      "gloss": "使困惑",
+      "first_ch": 1
+    },
+    {
+      "word": "pertain",
+      "gloss": "有关",
+      "first_ch": 1
+    },
+    {
+      "word": "prophet",
+      "gloss": "先知",
+      "first_ch": 1
+    },
+    {
+      "word": "rejoice",
+      "gloss": "欣喜",
+      "first_ch": 1
+    },
+    {
+      "word": "scalpel",
+      "gloss": "手术刀",
+      "first_ch": 2
+    },
+    {
+      "word": "acquaint",
+      "gloss": "使了解",
+      "first_ch": 1
+    },
+    {
+      "word": "amputate",
+      "gloss": "截肢",
+      "first_ch": 1
+    },
+    {
+      "word": "aptitude",
+      "gloss": "天资",
+      "first_ch": 1
+    },
+    {
+      "word": "converse",
+      "gloss": "交谈",
+      "first_ch": 1
+    },
+    {
+      "word": "deadlock",
+      "gloss": "僵局",
+      "first_ch": 1
+    },
+    {
+      "word": "dwelling",
+      "gloss": "住所",
+      "first_ch": 1
+    },
+    {
+      "word": "inherent",
+      "gloss": "固有的",
+      "first_ch": 1
+    },
+    {
+      "word": "nautical",
+      "gloss": "航海的",
+      "first_ch": 2
+    },
+    {
+      "word": "serenity",
+      "gloss": "宁静",
+      "first_ch": 1
+    },
+    {
+      "word": "vicinity",
+      "gloss": "附近",
+      "first_ch": 1
+    },
+    {
+      "word": "gunpowder",
+      "gloss": "火药",
+      "first_ch": 1
+    },
+    {
+      "word": "stationer",
+      "gloss": "文具商",
+      "first_ch": 1
+    },
+    {
+      "word": "antiquated",
+      "gloss": "陈旧过时的",
+      "first_ch": 1
+    },
+    {
+      "word": "conversant",
+      "gloss": "熟悉的",
+      "first_ch": 1
+    },
+    {
+      "word": "gramophone",
+      "gloss": "留声机",
+      "first_ch": 1
+    },
+    {
+      "word": "jeopardise",
+      "gloss": "危及",
+      "first_ch": 2
+    },
+    {
+      "word": "permissive",
+      "gloss": "放任的",
+      "first_ch": 1
+    },
+    {
+      "word": "plantation",
+      "gloss": "种植园",
+      "first_ch": 1
+    },
+    {
+      "word": "proficient",
+      "gloss": "熟练的",
+      "first_ch": 1
+    },
+    {
+      "word": "propulsion",
+      "gloss": "推进",
+      "first_ch": 1
+    },
+    {
+      "word": "recitation",
+      "gloss": "朗诵",
+      "first_ch": 1
+    },
+    {
+      "word": "reluctance",
+      "gloss": "不情愿",
+      "first_ch": 1
+    },
+    {
+      "word": "thereafter",
+      "gloss": "此后",
+      "first_ch": 1
+    },
+    {
+      "word": "transistor",
+      "gloss": "晶体管",
+      "first_ch": 2
+    }
+  ]
+}

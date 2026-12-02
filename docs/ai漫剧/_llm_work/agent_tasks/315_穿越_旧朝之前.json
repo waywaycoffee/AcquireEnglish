@@ -1,0 +1,2180 @@
+{
+  "file": "315_穿越_旧朝之前.md",
+  "book_id": "lilinji_a16760be93ce59c8",
+  "book_title": "英语专业四级大纲词汇",
+  "novel_title": "旧朝之前",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": true,
+          "mark": "【ankle 踝关节】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": true,
+          "mark": "【atlas 地图集】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": true,
+          "mark": "【bough 大树枝】"
+        },
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": true,
+          "mark": "【brink 边缘】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": true,
+          "mark": "【comet 彗星】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": true,
+          "mark": "【ampere 安培】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": true,
+          "mark": "【bakery 面包店】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": true,
+          "mark": "【brandy 白兰地酒】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": true,
+          "mark": "【bushel 蒲式耳】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": true,
+          "mark": "【celery 芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": true,
+          "mark": "【acronym 首字母缩略词】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": true,
+          "mark": "【ashtray 烟灰缸】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": true,
+          "mark": "【coastal 沿海的】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": true,
+          "mark": "【airliner 班机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminum 铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": true,
+          "mark": "【appetite 食欲】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": true,
+          "mark": "【armament 武器】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": true,
+          "mark": "【beverage 饮料】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": true,
+          "mark": "【bookmark 书签】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": true,
+          "mark": "【buddhism 佛教】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": true,
+          "mark": "【classify 分类】"
+        },
+        {
+          "word": "aborigine",
+          "gloss": "土著",
+          "first": true,
+          "mark": "【aborigine 土著】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": true,
+          "mark": "【adulthood 成年】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": true,
+          "mark": "【anxiously 不安地】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": true,
+          "mark": "【architect 建筑师】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": true,
+          "mark": "【backwards 倒】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": true,
+          "mark": "【birthrate 出生率】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": true,
+          "mark": "【bookstore 书店】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": true,
+          "mark": "【cafeteria 自助餐厅】"
+        },
+        {
+          "word": "clergyman",
+          "gloss": "牧师",
+          "first": true,
+          "mark": "【clergyman 牧师】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": true,
+          "mark": "【accordance 一致】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": true,
+          "mark": "【affordable 负担得起的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": true,
+          "mark": "【basketball 篮球】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": true,
+          "mark": "【capitalism 资本主义】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimeter 厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": true,
+          "mark": "【chopsticks 筷子】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": true,
+          "mark": "【coke 可口可乐】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": true,
+          "mark": "【barley 大麦】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": true,
+          "mark": "【algebra 代数学】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": true,
+          "mark": "【blockade 阻塞】"
+        },
+        {
+          "word": "assuredly",
+          "gloss": "确实地",
+          "first": true,
+          "mark": "【assuredly 确实地】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": true,
+          "mark": "【afterwards 后来】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "aborigine",
+          "gloss": "土著",
+          "first": false,
+          "mark": "aborigine【土著】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "clergyman",
+          "gloss": "牧师",
+          "first": false,
+          "mark": "clergyman【牧师】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "aborigine",
+          "gloss": "土著",
+          "first": false,
+          "mark": "aborigine【土著】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "assuredly",
+          "gloss": "确实地",
+          "first": false,
+          "mark": "assuredly【确实地】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "clergyman",
+          "gloss": "牧师",
+          "first": false,
+          "mark": "clergyman【牧师】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "aborigine",
+          "gloss": "土著",
+          "first": false,
+          "mark": "aborigine【土著】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "assuredly",
+          "gloss": "确实地",
+          "first": false,
+          "mark": "assuredly【确实地】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "clergyman",
+          "gloss": "牧师",
+          "first": false,
+          "mark": "clergyman【牧师】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "assuredly",
+          "gloss": "确实地",
+          "first": false,
+          "mark": "assuredly【确实地】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "clergyman",
+          "gloss": "牧师",
+          "first": false,
+          "mark": "clergyman【牧师】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "aborigine",
+          "gloss": "土著",
+          "first": false,
+          "mark": "aborigine【土著】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "assuredly",
+          "gloss": "确实地",
+          "first": false,
+          "mark": "assuredly【确实地】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "aborigine",
+          "gloss": "土著",
+          "first": false,
+          "mark": "aborigine【土著】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "assuredly",
+          "gloss": "确实地",
+          "first": false,
+          "mark": "assuredly【确实地】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "clergyman",
+          "gloss": "牧师",
+          "first": false,
+          "mark": "clergyman【牧师】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "aborigine",
+          "gloss": "土著",
+          "first": false,
+          "mark": "aborigine【土著】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "assuredly",
+          "gloss": "确实地",
+          "first": false,
+          "mark": "assuredly【确实地】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "clergyman",
+          "gloss": "牧师",
+          "first": false,
+          "mark": "clergyman【牧师】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "coke",
+      "gloss": "可口可乐",
+      "first_ch": 2
+    },
+    {
+      "word": "ankle",
+      "gloss": "踝关节",
+      "first_ch": 1
+    },
+    {
+      "word": "atlas",
+      "gloss": "地图集",
+      "first_ch": 1
+    },
+    {
+      "word": "bough",
+      "gloss": "大树枝",
+      "first_ch": 1
+    },
+    {
+      "word": "brink",
+      "gloss": "边缘",
+      "first_ch": 1
+    },
+    {
+      "word": "comet",
+      "gloss": "彗星",
+      "first_ch": 1
+    },
+    {
+      "word": "ampere",
+      "gloss": "安培",
+      "first_ch": 1
+    },
+    {
+      "word": "bakery",
+      "gloss": "面包店",
+      "first_ch": 1
+    },
+    {
+      "word": "barley",
+      "gloss": "大麦",
+      "first_ch": 2
+    },
+    {
+      "word": "brandy",
+      "gloss": "白兰地酒",
+      "first_ch": 1
+    },
+    {
+      "word": "bushel",
+      "gloss": "蒲式耳",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "celery",
+      "gloss": "芹菜",
+      "first_ch": 1
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "acronym",
+      "gloss": "首字母缩略词",
+      "first_ch": 1
+    },
+    {
+      "word": "algebra",
+      "gloss": "代数学",
+      "first_ch": 2
+    },
+    {
+      "word": "ashtray",
+      "gloss": "烟灰缸",
+      "first_ch": 1
+    },
+    {
+      "word": "coastal",
+      "gloss": "沿海的",
+      "first_ch": 1
+    },
+    {
+      "word": "airliner",
+      "gloss": "班机",
+      "first_ch": 1
+    },
+    {
+      "word": "aluminum",
+      "gloss": "铝",
+      "first_ch": 1
+    },
+    {
+      "word": "appetite",
+      "gloss": "食欲",
+      "first_ch": 1
+    },
+    {
+      "word": "armament",
+      "gloss": "武器",
+      "first_ch": 1
+    },
+    {
+      "word": "beverage",
+      "gloss": "饮料",
+      "first_ch": 1
+    },
+    {
+      "word": "blockade",
+      "gloss": "阻塞",
+      "first_ch": 2
+    },
+    {
+      "word": "bookmark",
+      "gloss": "书签",
+      "first_ch": 1
+    },
+    {
+      "word": "buddhism",
+      "gloss": "佛教",
+      "first_ch": 1
+    },
+    {
+      "word": "classify",
+      "gloss": "分类",
+      "first_ch": 1
+    },
+    {
+      "word": "aborigine",
+      "gloss": "土著",
+      "first_ch": 1
+    },
+    {
+      "word": "adulthood",
+      "gloss": "成年",
+      "first_ch": 1
+    },
+    {
+      "word": "anxiously",
+      "gloss": "不安地",
+      "first_ch": 1
+    },
+    {
+      "word": "architect",
+      "gloss": "建筑师",
+      "first_ch": 1
+    },
+    {
+      "word": "assuredly",
+      "gloss": "确实地",
+      "first_ch": 2
+    },
+    {
+      "word": "backwards",
+      "gloss": "倒",
+      "first_ch": 1
+    },
+    {
+      "word": "birthrate",
+      "gloss": "出生率",
+      "first_ch": 1
+    },
+    {
+      "word": "bookstore",
+      "gloss": "书店",
+      "first_ch": 1
+    },
+    {
+      "word": "cafeteria",
+      "gloss": "自助餐厅",
+      "first_ch": 1
+    },
+    {
+      "word": "clergyman",
+      "gloss": "牧师",
+      "first_ch": 1
+    },
+    {
+      "word": "accordance",
+      "gloss": "一致",
+      "first_ch": 1
+    },
+    {
+      "word": "affordable",
+      "gloss": "负担得起的",
+      "first_ch": 1
+    },
+    {
+      "word": "afterwards",
+      "gloss": "后来",
+      "first_ch": 2
+    },
+    {
+      "word": "basketball",
+      "gloss": "篮球",
+      "first_ch": 1
+    },
+    {
+      "word": "capitalism",
+      "gloss": "资本主义",
+      "first_ch": 1
+    },
+    {
+      "word": "centimeter",
+      "gloss": "厘米",
+      "first_ch": 1
+    },
+    {
+      "word": "chopsticks",
+      "gloss": "筷子",
+      "first_ch": 1
+    }
+  ]
+}

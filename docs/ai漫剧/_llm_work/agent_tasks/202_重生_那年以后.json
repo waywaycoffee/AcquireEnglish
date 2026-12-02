@@ -1,0 +1,1663 @@
+{
+  "file": "202_重生_那年以后.md",
+  "book_id": "lilinji_2f0fde856bf1aa99",
+  "book_title": "PET核心词 巧记速练",
+  "novel_title": "那年以后",
+  "genre": "重生",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": true,
+          "mark": "【deer 鹿】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": true,
+          "mark": "【cliff 悬崖】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": true,
+          "mark": "【camper 露营者】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": true,
+          "mark": "【europe 欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": true,
+          "mark": "【farmer 农夫】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": true,
+          "mark": "【builder 建筑者】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": true,
+          "mark": "【butcher 屠夫】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": true,
+          "mark": "【dolphin 海豚】"
+        },
+        {
+          "word": "earache",
+          "gloss": "耳朵痛",
+          "first": true,
+          "mark": "【earache 耳朵痛】"
+        },
+        {
+          "word": "achiever",
+          "gloss": "获得成功的人",
+          "first": true,
+          "mark": "【achiever 获得成功的人】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": true,
+          "mark": "【blockade 阻塞】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": true,
+          "mark": "【employee 雇员】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【aeroplane 飞机】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": true,
+          "mark": "【announcer 广播员】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": true,
+          "mark": "【apologise 道歉】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": true,
+          "mark": "【bookstore 书店】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": true,
+          "mark": "【boyfriend 男朋友】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": true,
+          "mark": "【certainly 当然】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": true,
+          "mark": "【committee 委员会】"
+        },
+        {
+          "word": "curiously",
+          "gloss": "好奇地",
+          "first": true,
+          "mark": "【curiously 好奇地】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": true,
+          "mark": "【developed 发达的】"
+        },
+        {
+          "word": "babysitter",
+          "gloss": "临时照顾幼儿",
+          "first": true,
+          "mark": "【babysitter 临时照顾幼儿】"
+        },
+        {
+          "word": "balloonist",
+          "gloss": "气球驾驶者",
+          "first": true,
+          "mark": "【balloonist 气球驾驶者】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": true,
+          "mark": "【correction 改正】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": true,
+          "mark": "【creativity 创造力】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": true,
+          "mark": "【flashlight 手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": true,
+          "mark": "【asia 亚洲】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": true,
+          "mark": "【customer 顾客】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": true,
+          "mark": "【disappoint 使失望】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "earache",
+          "gloss": "耳朵痛",
+          "first": false,
+          "mark": "earache【耳朵痛】"
+        },
+        {
+          "word": "achiever",
+          "gloss": "获得成功的人",
+          "first": false,
+          "mark": "achiever【获得成功的人】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "curiously",
+          "gloss": "好奇地",
+          "first": false,
+          "mark": "curiously【好奇地】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "babysitter",
+          "gloss": "临时照顾幼儿",
+          "first": false,
+          "mark": "babysitter【临时照顾幼儿】"
+        },
+        {
+          "word": "balloonist",
+          "gloss": "气球驾驶者",
+          "first": false,
+          "mark": "balloonist【气球驾驶者】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "earache",
+          "gloss": "耳朵痛",
+          "first": false,
+          "mark": "earache【耳朵痛】"
+        },
+        {
+          "word": "achiever",
+          "gloss": "获得成功的人",
+          "first": false,
+          "mark": "achiever【获得成功的人】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "babysitter",
+          "gloss": "临时照顾幼儿",
+          "first": false,
+          "mark": "babysitter【临时照顾幼儿】"
+        },
+        {
+          "word": "balloonist",
+          "gloss": "气球驾驶者",
+          "first": false,
+          "mark": "balloonist【气球驾驶者】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "earache",
+          "gloss": "耳朵痛",
+          "first": false,
+          "mark": "earache【耳朵痛】"
+        },
+        {
+          "word": "achiever",
+          "gloss": "获得成功的人",
+          "first": false,
+          "mark": "achiever【获得成功的人】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "curiously",
+          "gloss": "好奇地",
+          "first": false,
+          "mark": "curiously【好奇地】"
+        },
+        {
+          "word": "babysitter",
+          "gloss": "临时照顾幼儿",
+          "first": false,
+          "mark": "babysitter【临时照顾幼儿】"
+        },
+        {
+          "word": "balloonist",
+          "gloss": "气球驾驶者",
+          "first": false,
+          "mark": "balloonist【气球驾驶者】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "earache",
+          "gloss": "耳朵痛",
+          "first": false,
+          "mark": "earache【耳朵痛】"
+        },
+        {
+          "word": "achiever",
+          "gloss": "获得成功的人",
+          "first": false,
+          "mark": "achiever【获得成功的人】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "curiously",
+          "gloss": "好奇地",
+          "first": false,
+          "mark": "curiously【好奇地】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "balloonist",
+          "gloss": "气球驾驶者",
+          "first": false,
+          "mark": "balloonist【气球驾驶者】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "achiever",
+          "gloss": "获得成功的人",
+          "first": false,
+          "mark": "achiever【获得成功的人】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "curiously",
+          "gloss": "好奇地",
+          "first": false,
+          "mark": "curiously【好奇地】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "babysitter",
+          "gloss": "临时照顾幼儿",
+          "first": false,
+          "mark": "babysitter【临时照顾幼儿】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "earache",
+          "gloss": "耳朵痛",
+          "first": false,
+          "mark": "earache【耳朵痛】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "curiously",
+          "gloss": "好奇地",
+          "first": false,
+          "mark": "curiously【好奇地】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "babysitter",
+          "gloss": "临时照顾幼儿",
+          "first": false,
+          "mark": "babysitter【临时照顾幼儿】"
+        },
+        {
+          "word": "balloonist",
+          "gloss": "气球驾驶者",
+          "first": false,
+          "mark": "balloonist【气球驾驶者】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "earache",
+          "gloss": "耳朵痛",
+          "first": false,
+          "mark": "earache【耳朵痛】"
+        },
+        {
+          "word": "achiever",
+          "gloss": "获得成功的人",
+          "first": false,
+          "mark": "achiever【获得成功的人】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "bookstore",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookstore【书店】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "curiously",
+          "gloss": "好奇地",
+          "first": false,
+          "mark": "curiously【好奇地】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "babysitter",
+          "gloss": "临时照顾幼儿",
+          "first": false,
+          "mark": "babysitter【临时照顾幼儿】"
+        },
+        {
+          "word": "balloonist",
+          "gloss": "气球驾驶者",
+          "first": false,
+          "mark": "balloonist【气球驾驶者】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "asia",
+      "gloss": "亚洲",
+      "first_ch": 2
+    },
+    {
+      "word": "deer",
+      "gloss": "鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "cliff",
+      "gloss": "悬崖",
+      "first_ch": 1
+    },
+    {
+      "word": "camper",
+      "gloss": "露营者",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "europe",
+      "gloss": "欧洲",
+      "first_ch": 1
+    },
+    {
+      "word": "farmer",
+      "gloss": "农夫",
+      "first_ch": 1
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 2
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 1
+    },
+    {
+      "word": "builder",
+      "gloss": "建筑者",
+      "first_ch": 1
+    },
+    {
+      "word": "butcher",
+      "gloss": "屠夫",
+      "first_ch": 1
+    },
+    {
+      "word": "dolphin",
+      "gloss": "海豚",
+      "first_ch": 1
+    },
+    {
+      "word": "earache",
+      "gloss": "耳朵痛",
+      "first_ch": 1
+    },
+    {
+      "word": "achiever",
+      "gloss": "获得成功的人",
+      "first_ch": 1
+    },
+    {
+      "word": "blockade",
+      "gloss": "阻塞",
+      "first_ch": 1
+    },
+    {
+      "word": "customer",
+      "gloss": "顾客",
+      "first_ch": 2
+    },
+    {
+      "word": "employee",
+      "gloss": "雇员",
+      "first_ch": 1
+    },
+    {
+      "word": "aeroplane",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "announcer",
+      "gloss": "广播员",
+      "first_ch": 1
+    },
+    {
+      "word": "apologise",
+      "gloss": "道歉",
+      "first_ch": 1
+    },
+    {
+      "word": "bookstore",
+      "gloss": "书店",
+      "first_ch": 1
+    },
+    {
+      "word": "boyfriend",
+      "gloss": "男朋友",
+      "first_ch": 1
+    },
+    {
+      "word": "certainly",
+      "gloss": "当然",
+      "first_ch": 1
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 2
+    },
+    {
+      "word": "committee",
+      "gloss": "委员会",
+      "first_ch": 1
+    },
+    {
+      "word": "curiously",
+      "gloss": "好奇地",
+      "first_ch": 1
+    },
+    {
+      "word": "developed",
+      "gloss": "发达的",
+      "first_ch": 1
+    },
+    {
+      "word": "babysitter",
+      "gloss": "临时照顾幼儿",
+      "first_ch": 1
+    },
+    {
+      "word": "balloonist",
+      "gloss": "气球驾驶者",
+      "first_ch": 1
+    },
+    {
+      "word": "correction",
+      "gloss": "改正",
+      "first_ch": 1
+    },
+    {
+      "word": "creativity",
+      "gloss": "创造力",
+      "first_ch": 1
+    },
+    {
+      "word": "disappoint",
+      "gloss": "使失望",
+      "first_ch": 2
+    },
+    {
+      "word": "flashlight",
+      "gloss": "手电筒",
+      "first_ch": 1
+    }
+  ]
+}

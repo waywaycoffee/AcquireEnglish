@@ -1,0 +1,2180 @@
+{
+  "file": "314_修仙_云海不语.md",
+  "book_id": "lilinji_a16760be93ce59c8",
+  "book_title": "英语专业四级大纲词汇",
+  "novel_title": "云海不语",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": true,
+          "mark": "【axle 车轴】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【bury 埋葬】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": true,
+          "mark": "【cargo 货物】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": true,
+          "mark": "【basics 基础】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": true,
+          "mark": "【buddha 佛陀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": true,
+          "mark": "【coffin 棺材】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": true,
+          "mark": "【ammonia 氨】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": true,
+          "mark": "【antonym 反义词】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【baggage 行李】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": true,
+          "mark": "【booklet 小册子】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": true,
+          "mark": "【chimney 烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": true,
+          "mark": "【acquaint 使熟悉】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": true,
+          "mark": "【adjacent 邻近的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": true,
+          "mark": "【arrogant 自大的】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": true,
+          "mark": "【bracelet 手镯】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": true,
+          "mark": "【abolition 废除】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": true,
+          "mark": "【afterward 以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminium 铝】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": true,
+          "mark": "【astronomy 天文学】"
+        },
+        {
+          "word": "barbarous",
+          "gloss": "野蛮的",
+          "first": true,
+          "mark": "【barbarous 野蛮的】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": true,
+          "mark": "【bookstall 书报摊】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": true,
+          "mark": "【briefcase 公文包】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": true,
+          "mark": "【celebrity 名人】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": true,
+          "mark": "【clearance 清除】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": true,
+          "mark": "【columnist 专栏作家】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": true,
+          "mark": "【aesthetics 美学】"
+        },
+        {
+          "word": "airhostess",
+          "gloss": "空中小姐",
+          "first": true,
+          "mark": "【airhostess 空中小姐】"
+        },
+        {
+          "word": "apologetic",
+          "gloss": "道歉的",
+          "first": true,
+          "mark": "【apologetic 道歉的】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": true,
+          "mark": "【archbishop 大主教】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": true,
+          "mark": "【arithmetic 算术】"
+        },
+        {
+          "word": "birthplace",
+          "gloss": "出生地",
+          "first": true,
+          "mark": "【birthplace 出生地】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": true,
+          "mark": "【blacksmith 铁匠】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": true,
+          "mark": "【bottleneck 瓶颈】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimetre 厘米】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": true,
+          "mark": "【alga 水藻】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": true,
+          "mark": "【cactus 仙人掌】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": true,
+          "mark": "【calorie 卡路里】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": true,
+          "mark": "【abundance 充裕】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": true,
+          "mark": "【assessment 评定】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "barbarous",
+          "gloss": "野蛮的",
+          "first": false,
+          "mark": "barbarous【野蛮的】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "airhostess",
+          "gloss": "空中小姐",
+          "first": false,
+          "mark": "airhostess【空中小姐】"
+        },
+        {
+          "word": "apologetic",
+          "gloss": "道歉的",
+          "first": false,
+          "mark": "apologetic【道歉的】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "barbarous",
+          "gloss": "野蛮的",
+          "first": false,
+          "mark": "barbarous【野蛮的】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "airhostess",
+          "gloss": "空中小姐",
+          "first": false,
+          "mark": "airhostess【空中小姐】"
+        },
+        {
+          "word": "apologetic",
+          "gloss": "道歉的",
+          "first": false,
+          "mark": "apologetic【道歉的】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "birthplace",
+          "gloss": "出生地",
+          "first": false,
+          "mark": "birthplace【出生地】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "barbarous",
+          "gloss": "野蛮的",
+          "first": false,
+          "mark": "barbarous【野蛮的】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "airhostess",
+          "gloss": "空中小姐",
+          "first": false,
+          "mark": "airhostess【空中小姐】"
+        },
+        {
+          "word": "apologetic",
+          "gloss": "道歉的",
+          "first": false,
+          "mark": "apologetic【道歉的】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "birthplace",
+          "gloss": "出生地",
+          "first": false,
+          "mark": "birthplace【出生地】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "apologetic",
+          "gloss": "道歉的",
+          "first": false,
+          "mark": "apologetic【道歉的】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "birthplace",
+          "gloss": "出生地",
+          "first": false,
+          "mark": "birthplace【出生地】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "barbarous",
+          "gloss": "野蛮的",
+          "first": false,
+          "mark": "barbarous【野蛮的】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "airhostess",
+          "gloss": "空中小姐",
+          "first": false,
+          "mark": "airhostess【空中小姐】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "birthplace",
+          "gloss": "出生地",
+          "first": false,
+          "mark": "birthplace【出生地】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "barbarous",
+          "gloss": "野蛮的",
+          "first": false,
+          "mark": "barbarous【野蛮的】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "airhostess",
+          "gloss": "空中小姐",
+          "first": false,
+          "mark": "airhostess【空中小姐】"
+        },
+        {
+          "word": "apologetic",
+          "gloss": "道歉的",
+          "first": false,
+          "mark": "apologetic【道歉的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "birthplace",
+          "gloss": "出生地",
+          "first": false,
+          "mark": "birthplace【出生地】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "barbarous",
+          "gloss": "野蛮的",
+          "first": false,
+          "mark": "barbarous【野蛮的】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "airhostess",
+          "gloss": "空中小姐",
+          "first": false,
+          "mark": "airhostess【空中小姐】"
+        },
+        {
+          "word": "apologetic",
+          "gloss": "道歉的",
+          "first": false,
+          "mark": "apologetic【道歉的】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "birthplace",
+          "gloss": "出生地",
+          "first": false,
+          "mark": "birthplace【出生地】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "alga",
+      "gloss": "水藻",
+      "first_ch": 2
+    },
+    {
+      "word": "axle",
+      "gloss": "车轴",
+      "first_ch": 1
+    },
+    {
+      "word": "bury",
+      "gloss": "埋葬",
+      "first_ch": 1
+    },
+    {
+      "word": "cargo",
+      "gloss": "货物",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "basics",
+      "gloss": "基础",
+      "first_ch": 1
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "buddha",
+      "gloss": "佛陀",
+      "first_ch": 1
+    },
+    {
+      "word": "cactus",
+      "gloss": "仙人掌",
+      "first_ch": 2
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "coffin",
+      "gloss": "棺材",
+      "first_ch": 1
+    },
+    {
+      "word": "ammonia",
+      "gloss": "氨",
+      "first_ch": 1
+    },
+    {
+      "word": "antonym",
+      "gloss": "反义词",
+      "first_ch": 1
+    },
+    {
+      "word": "baggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "booklet",
+      "gloss": "小册子",
+      "first_ch": 1
+    },
+    {
+      "word": "calorie",
+      "gloss": "卡路里",
+      "first_ch": 2
+    },
+    {
+      "word": "chimney",
+      "gloss": "烟囱",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "acquaint",
+      "gloss": "使熟悉",
+      "first_ch": 1
+    },
+    {
+      "word": "adjacent",
+      "gloss": "邻近的",
+      "first_ch": 1
+    },
+    {
+      "word": "arrogant",
+      "gloss": "自大的",
+      "first_ch": 1
+    },
+    {
+      "word": "bracelet",
+      "gloss": "手镯",
+      "first_ch": 1
+    },
+    {
+      "word": "abolition",
+      "gloss": "废除",
+      "first_ch": 1
+    },
+    {
+      "word": "abundance",
+      "gloss": "充裕",
+      "first_ch": 2
+    },
+    {
+      "word": "afterward",
+      "gloss": "以后",
+      "first_ch": 1
+    },
+    {
+      "word": "aluminium",
+      "gloss": "铝",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomy",
+      "gloss": "天文学",
+      "first_ch": 1
+    },
+    {
+      "word": "barbarous",
+      "gloss": "野蛮的",
+      "first_ch": 1
+    },
+    {
+      "word": "bookstall",
+      "gloss": "书报摊",
+      "first_ch": 1
+    },
+    {
+      "word": "briefcase",
+      "gloss": "公文包",
+      "first_ch": 1
+    },
+    {
+      "word": "celebrity",
+      "gloss": "名人",
+      "first_ch": 1
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 2
+    },
+    {
+      "word": "clearance",
+      "gloss": "清除",
+      "first_ch": 1
+    },
+    {
+      "word": "columnist",
+      "gloss": "专栏作家",
+      "first_ch": 1
+    },
+    {
+      "word": "aesthetics",
+      "gloss": "美学",
+      "first_ch": 1
+    },
+    {
+      "word": "airhostess",
+      "gloss": "空中小姐",
+      "first_ch": 1
+    },
+    {
+      "word": "apologetic",
+      "gloss": "道歉的",
+      "first_ch": 1
+    },
+    {
+      "word": "archbishop",
+      "gloss": "大主教",
+      "first_ch": 1
+    },
+    {
+      "word": "arithmetic",
+      "gloss": "算术",
+      "first_ch": 1
+    },
+    {
+      "word": "assessment",
+      "gloss": "评定",
+      "first_ch": 2
+    },
+    {
+      "word": "birthplace",
+      "gloss": "出生地",
+      "first_ch": 1
+    },
+    {
+      "word": "blacksmith",
+      "gloss": "铁匠",
+      "first_ch": 1
+    },
+    {
+      "word": "bottleneck",
+      "gloss": "瓶颈",
+      "first_ch": 1
+    },
+    {
+      "word": "centimetre",
+      "gloss": "厘米",
+      "first_ch": 1
+    }
+  ]
+}

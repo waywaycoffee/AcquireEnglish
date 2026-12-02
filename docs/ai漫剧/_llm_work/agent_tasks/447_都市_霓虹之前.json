@@ -1,0 +1,1663 @@
+{
+  "file": "447_都市_霓虹之前.md",
+  "book_id": "pet_core",
+  "book_title": "剑桥 PET 适配",
+  "novel_title": "霓虹之前",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": true,
+          "mark": "【care 小心】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": true,
+          "mark": "【dead 死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": true,
+          "mark": "【down 向下的】"
+        },
+        {
+          "word": "find",
+          "gloss": "发现",
+          "first": true,
+          "mark": "【find 发现】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": true,
+          "mark": "【full 全部】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": true,
+          "mark": "【guys 各位】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": true,
+          "mark": "【hand 手】"
+        },
+        {
+          "word": "left",
+          "gloss": "左边的",
+          "first": true,
+          "mark": "【left 左边的】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": true,
+          "mark": "【long 长的】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": true,
+          "mark": "【stop 停止】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": true,
+          "mark": "【tell 告诉】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": true,
+          "mark": "【walk 走】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": true,
+          "mark": "【drink 饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": true,
+          "mark": "【drive 驾车】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": true,
+          "mark": "【piece 块】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": true,
+          "mark": "【sorry 难过的】"
+        },
+        {
+          "word": "thing",
+          "gloss": "事物",
+          "first": true,
+          "mark": "【thing 事物】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": true,
+          "mark": "【three 三】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": true,
+          "mark": "【woman 女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": true,
+          "mark": "【write 书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": true,
+          "mark": "【answer 答案】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": true,
+          "mark": "【change 变化】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": true,
+          "mark": "【course 课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": true,
+          "mark": "【happen 发生】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": true,
+          "mark": "【office 办公室】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": true,
+          "mark": "【please 请】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": true,
+          "mark": "【saying 叙述】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": true,
+          "mark": "【thanks 感谢】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": true,
+          "mark": "【business 生意】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": true,
+          "mark": "【body 身体】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": true,
+          "mark": "【jack 插座】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": true,
+          "mark": "【light 光】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": true,
+          "mark": "【asking 请求】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "find",
+          "gloss": "发现",
+          "first": false,
+          "mark": "find【发现】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "thing",
+          "gloss": "事物",
+          "first": false,
+          "mark": "thing【事物】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "find",
+          "gloss": "发现",
+          "first": false,
+          "mark": "find【发现】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "left",
+          "gloss": "左边的",
+          "first": false,
+          "mark": "left【左边的】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "thing",
+          "gloss": "事物",
+          "first": false,
+          "mark": "thing【事物】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "find",
+          "gloss": "发现",
+          "first": false,
+          "mark": "find【发现】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "left",
+          "gloss": "左边的",
+          "first": false,
+          "mark": "left【左边的】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "left",
+          "gloss": "左边的",
+          "first": false,
+          "mark": "left【左边的】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "thing",
+          "gloss": "事物",
+          "first": false,
+          "mark": "thing【事物】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "find",
+          "gloss": "发现",
+          "first": false,
+          "mark": "find【发现】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "left",
+          "gloss": "左边的",
+          "first": false,
+          "mark": "left【左边的】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "thing",
+          "gloss": "事物",
+          "first": false,
+          "mark": "thing【事物】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "find",
+          "gloss": "发现",
+          "first": false,
+          "mark": "find【发现】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "left",
+          "gloss": "左边的",
+          "first": false,
+          "mark": "left【左边的】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "thing",
+          "gloss": "事物",
+          "first": false,
+          "mark": "thing【事物】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "find",
+          "gloss": "发现",
+          "first": false,
+          "mark": "find【发现】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "left",
+          "gloss": "左边的",
+          "first": false,
+          "mark": "left【左边的】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "thing",
+          "gloss": "事物",
+          "first": false,
+          "mark": "thing【事物】"
+        },
+        {
+          "word": "three",
+          "gloss": "三",
+          "first": false,
+          "mark": "three【三】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "saying",
+          "gloss": "叙述",
+          "first": false,
+          "mark": "saying【叙述】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "business",
+          "gloss": "生意",
+          "first": false,
+          "mark": "business【生意】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "body",
+      "gloss": "身体",
+      "first_ch": 2
+    },
+    {
+      "word": "care",
+      "gloss": "小心",
+      "first_ch": 1
+    },
+    {
+      "word": "dead",
+      "gloss": "死的",
+      "first_ch": 1
+    },
+    {
+      "word": "down",
+      "gloss": "向下的",
+      "first_ch": 1
+    },
+    {
+      "word": "find",
+      "gloss": "发现",
+      "first_ch": 1
+    },
+    {
+      "word": "full",
+      "gloss": "全部",
+      "first_ch": 1
+    },
+    {
+      "word": "guys",
+      "gloss": "各位",
+      "first_ch": 1
+    },
+    {
+      "word": "hand",
+      "gloss": "手",
+      "first_ch": 1
+    },
+    {
+      "word": "jack",
+      "gloss": "插座",
+      "first_ch": 2
+    },
+    {
+      "word": "left",
+      "gloss": "左边的",
+      "first_ch": 1
+    },
+    {
+      "word": "long",
+      "gloss": "长的",
+      "first_ch": 1
+    },
+    {
+      "word": "stop",
+      "gloss": "停止",
+      "first_ch": 1
+    },
+    {
+      "word": "tell",
+      "gloss": "告诉",
+      "first_ch": 1
+    },
+    {
+      "word": "walk",
+      "gloss": "走",
+      "first_ch": 1
+    },
+    {
+      "word": "drink",
+      "gloss": "饮料",
+      "first_ch": 1
+    },
+    {
+      "word": "drive",
+      "gloss": "驾车",
+      "first_ch": 1
+    },
+    {
+      "word": "light",
+      "gloss": "光",
+      "first_ch": 2
+    },
+    {
+      "word": "piece",
+      "gloss": "块",
+      "first_ch": 1
+    },
+    {
+      "word": "sorry",
+      "gloss": "难过的",
+      "first_ch": 1
+    },
+    {
+      "word": "thing",
+      "gloss": "事物",
+      "first_ch": 1
+    },
+    {
+      "word": "three",
+      "gloss": "三",
+      "first_ch": 1
+    },
+    {
+      "word": "woman",
+      "gloss": "女人",
+      "first_ch": 1
+    },
+    {
+      "word": "write",
+      "gloss": "书写",
+      "first_ch": 1
+    },
+    {
+      "word": "answer",
+      "gloss": "答案",
+      "first_ch": 1
+    },
+    {
+      "word": "asking",
+      "gloss": "请求",
+      "first_ch": 2
+    },
+    {
+      "word": "change",
+      "gloss": "变化",
+      "first_ch": 1
+    },
+    {
+      "word": "course",
+      "gloss": "课程",
+      "first_ch": 1
+    },
+    {
+      "word": "happen",
+      "gloss": "发生",
+      "first_ch": 1
+    },
+    {
+      "word": "office",
+      "gloss": "办公室",
+      "first_ch": 1
+    },
+    {
+      "word": "please",
+      "gloss": "请",
+      "first_ch": 1
+    },
+    {
+      "word": "saying",
+      "gloss": "叙述",
+      "first_ch": 1
+    },
+    {
+      "word": "thanks",
+      "gloss": "感谢",
+      "first_ch": 1
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 2
+    },
+    {
+      "word": "business",
+      "gloss": "生意",
+      "first_ch": 1
+    }
+  ]
+}

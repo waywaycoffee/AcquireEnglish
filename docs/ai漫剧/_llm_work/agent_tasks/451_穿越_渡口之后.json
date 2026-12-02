@@ -1,0 +1,1663 @@
+{
+  "file": "451_穿越_渡口之后.md",
+  "book_id": "senior_high_core",
+  "book_title": "高中核心",
+  "novel_title": "渡口之后",
+  "genre": "穿越",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": true,
+          "mark": "【fire 火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": true,
+          "mark": "【food 食物】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": true,
+          "mark": "【high 高度】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": true,
+          "mark": "【line 列】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": true,
+          "mark": "【sign 符号】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": true,
+          "mark": "【wine 葡萄酒】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": true,
+          "mark": "【wish 希望】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【allow 允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": true,
+          "mark": "【along 平行地】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": true,
+          "mark": "【blood 血】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": true,
+          "mark": "【check 检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": true,
+          "mark": "【class 班级】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": true,
+          "mark": "【funny 好笑的】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": true,
+          "mark": "【lunch 午餐】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": true,
+          "mark": "【anyway 无论如何】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": true,
+          "mark": "【asking 请求】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": true,
+          "mark": "【making 制造】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": true,
+          "mark": "【office 办公室】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": true,
+          "mark": "【stupid 愚蠢的】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": true,
+          "mark": "【system 系统】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": true,
+          "mark": "【against 反对】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": true,
+          "mark": "【company 公司】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": true,
+          "mark": "【finally 最后】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": true,
+          "mark": "【married 已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": true,
+          "mark": "【million 百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": true,
+          "mark": "【outside 外面】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": true,
+          "mark": "【running 赛跑】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": true,
+          "mark": "【somebody 了不起的人】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": true,
+          "mark": "【somewhere 到某处】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": true,
+          "mark": "【blue 蓝色】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": true,
+          "mark": "【alive 活着的】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": true,
+          "mark": "【yours 你的】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": true,
+          "mark": "【alright 没问题的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": true,
+          "mark": "【supposed 想象上的】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "blue",
+      "gloss": "蓝色",
+      "first_ch": 2
+    },
+    {
+      "word": "fire",
+      "gloss": "火",
+      "first_ch": 1
+    },
+    {
+      "word": "food",
+      "gloss": "食物",
+      "first_ch": 1
+    },
+    {
+      "word": "high",
+      "gloss": "高度",
+      "first_ch": 1
+    },
+    {
+      "word": "line",
+      "gloss": "列",
+      "first_ch": 1
+    },
+    {
+      "word": "sign",
+      "gloss": "符号",
+      "first_ch": 1
+    },
+    {
+      "word": "wine",
+      "gloss": "葡萄酒",
+      "first_ch": 1
+    },
+    {
+      "word": "wish",
+      "gloss": "希望",
+      "first_ch": 1
+    },
+    {
+      "word": "alive",
+      "gloss": "活着的",
+      "first_ch": 2
+    },
+    {
+      "word": "allow",
+      "gloss": "允许",
+      "first_ch": 1
+    },
+    {
+      "word": "along",
+      "gloss": "平行地",
+      "first_ch": 1
+    },
+    {
+      "word": "blood",
+      "gloss": "血",
+      "first_ch": 1
+    },
+    {
+      "word": "check",
+      "gloss": "检查",
+      "first_ch": 1
+    },
+    {
+      "word": "class",
+      "gloss": "班级",
+      "first_ch": 1
+    },
+    {
+      "word": "funny",
+      "gloss": "好笑的",
+      "first_ch": 1
+    },
+    {
+      "word": "lunch",
+      "gloss": "午餐",
+      "first_ch": 1
+    },
+    {
+      "word": "yours",
+      "gloss": "你的",
+      "first_ch": 2
+    },
+    {
+      "word": "anyway",
+      "gloss": "无论如何",
+      "first_ch": 1
+    },
+    {
+      "word": "asking",
+      "gloss": "请求",
+      "first_ch": 1
+    },
+    {
+      "word": "making",
+      "gloss": "制造",
+      "first_ch": 1
+    },
+    {
+      "word": "office",
+      "gloss": "办公室",
+      "first_ch": 1
+    },
+    {
+      "word": "stupid",
+      "gloss": "愚蠢的",
+      "first_ch": 1
+    },
+    {
+      "word": "system",
+      "gloss": "系统",
+      "first_ch": 1
+    },
+    {
+      "word": "against",
+      "gloss": "反对",
+      "first_ch": 1
+    },
+    {
+      "word": "alright",
+      "gloss": "没问题的",
+      "first_ch": 2
+    },
+    {
+      "word": "company",
+      "gloss": "公司",
+      "first_ch": 1
+    },
+    {
+      "word": "finally",
+      "gloss": "最后",
+      "first_ch": 1
+    },
+    {
+      "word": "married",
+      "gloss": "已婚的",
+      "first_ch": 1
+    },
+    {
+      "word": "million",
+      "gloss": "百万",
+      "first_ch": 1
+    },
+    {
+      "word": "outside",
+      "gloss": "外面",
+      "first_ch": 1
+    },
+    {
+      "word": "running",
+      "gloss": "赛跑",
+      "first_ch": 1
+    },
+    {
+      "word": "somebody",
+      "gloss": "了不起的人",
+      "first_ch": 1
+    },
+    {
+      "word": "supposed",
+      "gloss": "想象上的",
+      "first_ch": 2
+    },
+    {
+      "word": "somewhere",
+      "gloss": "到某处",
+      "first_ch": 1
+    }
+  ]
+}

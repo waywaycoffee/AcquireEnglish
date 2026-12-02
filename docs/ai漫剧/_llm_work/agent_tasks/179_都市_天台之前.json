@@ -1,0 +1,2180 @@
+{
+  "file": "179_都市_天台之前.md",
+  "book_id": "lilinji_190655d4fb16db9f",
+  "book_title": "BEC词汇乱序版",
+  "novel_title": "天台之前",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": true,
+          "mark": "【memo 备忘录】"
+        },
+        {
+          "word": "quay",
+          "gloss": "码头",
+          "first": true,
+          "mark": "【quay 码头】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": true,
+          "mark": "【cargo 货物】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": true,
+          "mark": "【depth 深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": true,
+          "mark": "【dusty 落满灰尘的】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": true,
+          "mark": "【labour 工党】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": true,
+          "mark": "【morale 士气】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": true,
+          "mark": "【weapon 武器】"
+        },
+        {
+          "word": "actuals",
+          "gloss": "实际货物",
+          "first": true,
+          "mark": "【actuals 实际货物】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": true,
+          "mark": "【airmail 航空邮件】"
+        },
+        {
+          "word": "autarky",
+          "gloss": "自给自足",
+          "first": true,
+          "mark": "【autarky 自给自足】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": true,
+          "mark": "【bizarre 奇异的】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": true,
+          "mark": "【burglar 夜贼】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": true,
+          "mark": "【ceiling 天花板】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": true,
+          "mark": "【deficit 赤字】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": true,
+          "mark": "【emotion 情感】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": true,
+          "mark": "【seminar 讨论会】"
+        },
+        {
+          "word": "takings",
+          "gloss": "收入",
+          "first": true,
+          "mark": "【takings 收入】"
+        },
+        {
+          "word": "amortize",
+          "gloss": "摊销",
+          "first": true,
+          "mark": "【amortize 摊销】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": true,
+          "mark": "【autonomy 自治】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": true,
+          "mark": "【employee 雇员】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【handbook 手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": true,
+          "mark": "【internet 因特网】"
+        },
+        {
+          "word": "provider",
+          "gloss": "供应者",
+          "first": true,
+          "mark": "【provider 供应者】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": true,
+          "mark": "【suitcase 手提箱】"
+        },
+        {
+          "word": "ungeared",
+          "gloss": "无齿轮啮合的",
+          "first": true,
+          "mark": "【ungeared 无齿轮啮合的】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": true,
+          "mark": "【chopstick 筷子】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": true,
+          "mark": "【exception 例外】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": true,
+          "mark": "【inspector 检查员】"
+        },
+        {
+          "word": "overtrade",
+          "gloss": "贸易过度",
+          "first": true,
+          "mark": "【overtrade 贸易过度】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": true,
+          "mark": "【petroleum 石油】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": true,
+          "mark": "【workplace 工作场所】"
+        },
+        {
+          "word": "worksheet",
+          "gloss": "活页练习题",
+          "first": true,
+          "mark": "【worksheet 活页练习题】"
+        },
+        {
+          "word": "chequebook",
+          "gloss": "支票本",
+          "first": true,
+          "mark": "【chequebook 支票本】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": true,
+          "mark": "【difficulty 困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": true,
+          "mark": "【disappoint 使失望】"
+        },
+        {
+          "word": "encryption",
+          "gloss": "加密",
+          "first": true,
+          "mark": "【encryption 加密】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": true,
+          "mark": "【prosperous 繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": true,
+          "mark": "【byte 字节】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": true,
+          "mark": "【seldom 很少】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": true,
+          "mark": "【courage 勇气】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【brochure 手册】"
+        },
+        {
+          "word": "deflation",
+          "gloss": "通货紧缩",
+          "first": true,
+          "mark": "【deflation 通货紧缩】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": true,
+          "mark": "【correction 改正】"
+        },
+        {
+          "word": "quay",
+          "gloss": "码头",
+          "first": false,
+          "mark": "quay【码头】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "actuals",
+          "gloss": "实际货物",
+          "first": false,
+          "mark": "actuals【实际货物】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "autarky",
+          "gloss": "自给自足",
+          "first": false,
+          "mark": "autarky【自给自足】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "takings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "takings【收入】"
+        },
+        {
+          "word": "amortize",
+          "gloss": "摊销",
+          "first": false,
+          "mark": "amortize【摊销】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "provider",
+          "gloss": "供应者",
+          "first": false,
+          "mark": "provider【供应者】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "ungeared",
+          "gloss": "无齿轮啮合的",
+          "first": false,
+          "mark": "ungeared【无齿轮啮合的】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "overtrade",
+          "gloss": "贸易过度",
+          "first": false,
+          "mark": "overtrade【贸易过度】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "worksheet",
+          "gloss": "活页练习题",
+          "first": false,
+          "mark": "worksheet【活页练习题】"
+        },
+        {
+          "word": "chequebook",
+          "gloss": "支票本",
+          "first": false,
+          "mark": "chequebook【支票本】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "encryption",
+          "gloss": "加密",
+          "first": false,
+          "mark": "encryption【加密】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "autarky",
+          "gloss": "自给自足",
+          "first": false,
+          "mark": "autarky【自给自足】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "takings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "takings【收入】"
+        },
+        {
+          "word": "amortize",
+          "gloss": "摊销",
+          "first": false,
+          "mark": "amortize【摊销】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "provider",
+          "gloss": "供应者",
+          "first": false,
+          "mark": "provider【供应者】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "ungeared",
+          "gloss": "无齿轮啮合的",
+          "first": false,
+          "mark": "ungeared【无齿轮啮合的】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "deflation",
+          "gloss": "通货紧缩",
+          "first": false,
+          "mark": "deflation【通货紧缩】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "overtrade",
+          "gloss": "贸易过度",
+          "first": false,
+          "mark": "overtrade【贸易过度】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "worksheet",
+          "gloss": "活页练习题",
+          "first": false,
+          "mark": "worksheet【活页练习题】"
+        },
+        {
+          "word": "chequebook",
+          "gloss": "支票本",
+          "first": false,
+          "mark": "chequebook【支票本】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "encryption",
+          "gloss": "加密",
+          "first": false,
+          "mark": "encryption【加密】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "quay",
+          "gloss": "码头",
+          "first": false,
+          "mark": "quay【码头】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "actuals",
+          "gloss": "实际货物",
+          "first": false,
+          "mark": "actuals【实际货物】"
+        },
+        {
+          "word": "autarky",
+          "gloss": "自给自足",
+          "first": false,
+          "mark": "autarky【自给自足】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "takings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "takings【收入】"
+        },
+        {
+          "word": "amortize",
+          "gloss": "摊销",
+          "first": false,
+          "mark": "amortize【摊销】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "provider",
+          "gloss": "供应者",
+          "first": false,
+          "mark": "provider【供应者】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "ungeared",
+          "gloss": "无齿轮啮合的",
+          "first": false,
+          "mark": "ungeared【无齿轮啮合的】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "deflation",
+          "gloss": "通货紧缩",
+          "first": false,
+          "mark": "deflation【通货紧缩】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "worksheet",
+          "gloss": "活页练习题",
+          "first": false,
+          "mark": "worksheet【活页练习题】"
+        },
+        {
+          "word": "chequebook",
+          "gloss": "支票本",
+          "first": false,
+          "mark": "chequebook【支票本】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "quay",
+          "gloss": "码头",
+          "first": false,
+          "mark": "quay【码头】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "actuals",
+          "gloss": "实际货物",
+          "first": false,
+          "mark": "actuals【实际货物】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "takings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "takings【收入】"
+        },
+        {
+          "word": "amortize",
+          "gloss": "摊销",
+          "first": false,
+          "mark": "amortize【摊销】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "ungeared",
+          "gloss": "无齿轮啮合的",
+          "first": false,
+          "mark": "ungeared【无齿轮啮合的】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "deflation",
+          "gloss": "通货紧缩",
+          "first": false,
+          "mark": "deflation【通货紧缩】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "overtrade",
+          "gloss": "贸易过度",
+          "first": false,
+          "mark": "overtrade【贸易过度】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "worksheet",
+          "gloss": "活页练习题",
+          "first": false,
+          "mark": "worksheet【活页练习题】"
+        },
+        {
+          "word": "chequebook",
+          "gloss": "支票本",
+          "first": false,
+          "mark": "chequebook【支票本】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "encryption",
+          "gloss": "加密",
+          "first": false,
+          "mark": "encryption【加密】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "quay",
+          "gloss": "码头",
+          "first": false,
+          "mark": "quay【码头】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "actuals",
+          "gloss": "实际货物",
+          "first": false,
+          "mark": "actuals【实际货物】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "autarky",
+          "gloss": "自给自足",
+          "first": false,
+          "mark": "autarky【自给自足】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "amortize",
+          "gloss": "摊销",
+          "first": false,
+          "mark": "amortize【摊销】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "provider",
+          "gloss": "供应者",
+          "first": false,
+          "mark": "provider【供应者】"
+        },
+        {
+          "word": "ungeared",
+          "gloss": "无齿轮啮合的",
+          "first": false,
+          "mark": "ungeared【无齿轮啮合的】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "deflation",
+          "gloss": "通货紧缩",
+          "first": false,
+          "mark": "deflation【通货紧缩】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "overtrade",
+          "gloss": "贸易过度",
+          "first": false,
+          "mark": "overtrade【贸易过度】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "worksheet",
+          "gloss": "活页练习题",
+          "first": false,
+          "mark": "worksheet【活页练习题】"
+        },
+        {
+          "word": "chequebook",
+          "gloss": "支票本",
+          "first": false,
+          "mark": "chequebook【支票本】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "encryption",
+          "gloss": "加密",
+          "first": false,
+          "mark": "encryption【加密】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "quay",
+          "gloss": "码头",
+          "first": false,
+          "mark": "quay【码头】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "actuals",
+          "gloss": "实际货物",
+          "first": false,
+          "mark": "actuals【实际货物】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "autarky",
+          "gloss": "自给自足",
+          "first": false,
+          "mark": "autarky【自给自足】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "takings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "takings【收入】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "provider",
+          "gloss": "供应者",
+          "first": false,
+          "mark": "provider【供应者】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "deflation",
+          "gloss": "通货紧缩",
+          "first": false,
+          "mark": "deflation【通货紧缩】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "overtrade",
+          "gloss": "贸易过度",
+          "first": false,
+          "mark": "overtrade【贸易过度】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "chequebook",
+          "gloss": "支票本",
+          "first": false,
+          "mark": "chequebook【支票本】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "encryption",
+          "gloss": "加密",
+          "first": false,
+          "mark": "encryption【加密】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "memo",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memo【备忘录】"
+        },
+        {
+          "word": "quay",
+          "gloss": "码头",
+          "first": false,
+          "mark": "quay【码头】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "actuals",
+          "gloss": "实际货物",
+          "first": false,
+          "mark": "actuals【实际货物】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "autarky",
+          "gloss": "自给自足",
+          "first": false,
+          "mark": "autarky【自给自足】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "takings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "takings【收入】"
+        },
+        {
+          "word": "amortize",
+          "gloss": "摊销",
+          "first": false,
+          "mark": "amortize【摊销】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "provider",
+          "gloss": "供应者",
+          "first": false,
+          "mark": "provider【供应者】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "ungeared",
+          "gloss": "无齿轮啮合的",
+          "first": false,
+          "mark": "ungeared【无齿轮啮合的】"
+        },
+        {
+          "word": "deflation",
+          "gloss": "通货紧缩",
+          "first": false,
+          "mark": "deflation【通货紧缩】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "overtrade",
+          "gloss": "贸易过度",
+          "first": false,
+          "mark": "overtrade【贸易过度】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "worksheet",
+          "gloss": "活页练习题",
+          "first": false,
+          "mark": "worksheet【活页练习题】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "encryption",
+          "gloss": "加密",
+          "first": false,
+          "mark": "encryption【加密】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "byte",
+      "gloss": "字节",
+      "first_ch": 2
+    },
+    {
+      "word": "memo",
+      "gloss": "备忘录",
+      "first_ch": 1
+    },
+    {
+      "word": "quay",
+      "gloss": "码头",
+      "first_ch": 1
+    },
+    {
+      "word": "cargo",
+      "gloss": "货物",
+      "first_ch": 1
+    },
+    {
+      "word": "depth",
+      "gloss": "深度",
+      "first_ch": 1
+    },
+    {
+      "word": "dusty",
+      "gloss": "落满灰尘的",
+      "first_ch": 1
+    },
+    {
+      "word": "labour",
+      "gloss": "工党",
+      "first_ch": 1
+    },
+    {
+      "word": "morale",
+      "gloss": "士气",
+      "first_ch": 1
+    },
+    {
+      "word": "seldom",
+      "gloss": "很少",
+      "first_ch": 2
+    },
+    {
+      "word": "weapon",
+      "gloss": "武器",
+      "first_ch": 1
+    },
+    {
+      "word": "actuals",
+      "gloss": "实际货物",
+      "first_ch": 1
+    },
+    {
+      "word": "airmail",
+      "gloss": "航空邮件",
+      "first_ch": 1
+    },
+    {
+      "word": "autarky",
+      "gloss": "自给自足",
+      "first_ch": 1
+    },
+    {
+      "word": "bizarre",
+      "gloss": "奇异的",
+      "first_ch": 1
+    },
+    {
+      "word": "burglar",
+      "gloss": "夜贼",
+      "first_ch": 1
+    },
+    {
+      "word": "ceiling",
+      "gloss": "天花板",
+      "first_ch": 1
+    },
+    {
+      "word": "courage",
+      "gloss": "勇气",
+      "first_ch": 2
+    },
+    {
+      "word": "deficit",
+      "gloss": "赤字",
+      "first_ch": 1
+    },
+    {
+      "word": "emotion",
+      "gloss": "情感",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "seminar",
+      "gloss": "讨论会",
+      "first_ch": 1
+    },
+    {
+      "word": "takings",
+      "gloss": "收入",
+      "first_ch": 1
+    },
+    {
+      "word": "amortize",
+      "gloss": "摊销",
+      "first_ch": 1
+    },
+    {
+      "word": "autonomy",
+      "gloss": "自治",
+      "first_ch": 1
+    },
+    {
+      "word": "brochure",
+      "gloss": "手册",
+      "first_ch": 2
+    },
+    {
+      "word": "employee",
+      "gloss": "雇员",
+      "first_ch": 1
+    },
+    {
+      "word": "handbook",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "internet",
+      "gloss": "因特网",
+      "first_ch": 1
+    },
+    {
+      "word": "provider",
+      "gloss": "供应者",
+      "first_ch": 1
+    },
+    {
+      "word": "suitcase",
+      "gloss": "手提箱",
+      "first_ch": 1
+    },
+    {
+      "word": "ungeared",
+      "gloss": "无齿轮啮合的",
+      "first_ch": 1
+    },
+    {
+      "word": "chopstick",
+      "gloss": "筷子",
+      "first_ch": 1
+    },
+    {
+      "word": "deflation",
+      "gloss": "通货紧缩",
+      "first_ch": 2
+    },
+    {
+      "word": "exception",
+      "gloss": "例外",
+      "first_ch": 1
+    },
+    {
+      "word": "inspector",
+      "gloss": "检查员",
+      "first_ch": 1
+    },
+    {
+      "word": "overtrade",
+      "gloss": "贸易过度",
+      "first_ch": 1
+    },
+    {
+      "word": "petroleum",
+      "gloss": "石油",
+      "first_ch": 1
+    },
+    {
+      "word": "workplace",
+      "gloss": "工作场所",
+      "first_ch": 1
+    },
+    {
+      "word": "worksheet",
+      "gloss": "活页练习题",
+      "first_ch": 1
+    },
+    {
+      "word": "chequebook",
+      "gloss": "支票本",
+      "first_ch": 1
+    },
+    {
+      "word": "correction",
+      "gloss": "改正",
+      "first_ch": 2
+    },
+    {
+      "word": "difficulty",
+      "gloss": "困难",
+      "first_ch": 1
+    },
+    {
+      "word": "disappoint",
+      "gloss": "使失望",
+      "first_ch": 1
+    },
+    {
+      "word": "encryption",
+      "gloss": "加密",
+      "first_ch": 1
+    },
+    {
+      "word": "prosperous",
+      "gloss": "繁荣的",
+      "first_ch": 1
+    }
+  ]
+}

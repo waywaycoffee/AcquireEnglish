@@ -1,0 +1,2180 @@
+{
+  "file": "373_末世_灰烬无声.md",
+  "book_id": "lilinji_d1945cdd2b446471",
+  "book_title": "猴哥托福词频蓝宝书",
+  "novel_title": "灰烬无声",
+  "genre": "末世",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": true,
+          "mark": "【odor 气味】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": true,
+          "mark": "【grove 小树林】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": true,
+          "mark": "【ejecta 喷出物】"
+        },
+        {
+          "word": "icebox",
+          "gloss": "冰箱",
+          "first": true,
+          "mark": "【icebox 冰箱】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": true,
+          "mark": "【mammal 哺乳动物】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": true,
+          "mark": "【rhythm 节奏】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": true,
+          "mark": "【builder 建筑者】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": true,
+          "mark": "【dynasty 王朝】"
+        },
+        {
+          "word": "stencil",
+          "gloss": "漏字板",
+          "first": true,
+          "mark": "【stencil 漏字板】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": true,
+          "mark": "【utilize 利用】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": true,
+          "mark": "【alluvial 冲积的】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": true,
+          "mark": "【communal 公共的】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": true,
+          "mark": "【corridor 走廊】"
+        },
+        {
+          "word": "cultural",
+          "gloss": "文化的",
+          "first": true,
+          "mark": "【cultural 文化的】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": true,
+          "mark": "【electron 电子】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": true,
+          "mark": "【forehead 额】"
+        },
+        {
+          "word": "megalith",
+          "gloss": "巨石",
+          "first": true,
+          "mark": "【megalith 巨石】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": true,
+          "mark": "【numerous 许多的】"
+        },
+        {
+          "word": "periodic",
+          "gloss": "周期的",
+          "first": true,
+          "mark": "【periodic 周期的】"
+        },
+        {
+          "word": "porosity",
+          "gloss": "有孔性",
+          "first": true,
+          "mark": "【porosity 有孔性】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": true,
+          "mark": "【resemble 类似】"
+        },
+        {
+          "word": "seafloor",
+          "gloss": "海底",
+          "first": true,
+          "mark": "【seafloor 海底】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": true,
+          "mark": "【celebrity 名人】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": true,
+          "mark": "【cognitive 认知的】"
+        },
+        {
+          "word": "currently",
+          "gloss": "当前",
+          "first": true,
+          "mark": "【currently 当前】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": true,
+          "mark": "【fireplace 壁炉】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": true,
+          "mark": "【inability 无能力】"
+        },
+        {
+          "word": "meteorite",
+          "gloss": "陨星",
+          "first": true,
+          "mark": "【meteorite 陨星】"
+        },
+        {
+          "word": "obviously",
+          "gloss": "明显地",
+          "first": true,
+          "mark": "【obviously 明显地】"
+        },
+        {
+          "word": "pheromone",
+          "gloss": "信息素",
+          "first": true,
+          "mark": "【pheromone 信息素】"
+        },
+        {
+          "word": "similarly",
+          "gloss": "同样地",
+          "first": true,
+          "mark": "【similarly 同样地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": true,
+          "mark": "【accurately 精确地】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": true,
+          "mark": "【behavioral 行为的】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": true,
+          "mark": "【disappoint 使失望】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": true,
+          "mark": "【laboratory 实验室】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": true,
+          "mark": "【microscope 显微镜】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": true,
+          "mark": "【similarity 类似】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": true,
+          "mark": "【gene 基因】"
+        },
+        {
+          "word": "clement",
+          "gloss": "温和的",
+          "first": true,
+          "mark": "【clement 温和的】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": true,
+          "mark": "【diameter 直径】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": true,
+          "mark": "【sculptor 雕刻家】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": true,
+          "mark": "【gradually 逐步地】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": true,
+          "mark": "【constantly 不断地】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "icebox",
+          "gloss": "冰箱",
+          "first": false,
+          "mark": "icebox【冰箱】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "stencil",
+          "gloss": "漏字板",
+          "first": false,
+          "mark": "stencil【漏字板】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "cultural",
+          "gloss": "文化的",
+          "first": false,
+          "mark": "cultural【文化的】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "megalith",
+          "gloss": "巨石",
+          "first": false,
+          "mark": "megalith【巨石】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "periodic",
+          "gloss": "周期的",
+          "first": false,
+          "mark": "periodic【周期的】"
+        },
+        {
+          "word": "porosity",
+          "gloss": "有孔性",
+          "first": false,
+          "mark": "porosity【有孔性】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "currently",
+          "gloss": "当前",
+          "first": false,
+          "mark": "currently【当前】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "meteorite",
+          "gloss": "陨星",
+          "first": false,
+          "mark": "meteorite【陨星】"
+        },
+        {
+          "word": "obviously",
+          "gloss": "明显地",
+          "first": false,
+          "mark": "obviously【明显地】"
+        },
+        {
+          "word": "pheromone",
+          "gloss": "信息素",
+          "first": false,
+          "mark": "pheromone【信息素】"
+        },
+        {
+          "word": "similarly",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "similarly【同样地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "icebox",
+          "gloss": "冰箱",
+          "first": false,
+          "mark": "icebox【冰箱】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "clement",
+          "gloss": "温和的",
+          "first": false,
+          "mark": "clement【温和的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "cultural",
+          "gloss": "文化的",
+          "first": false,
+          "mark": "cultural【文化的】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "megalith",
+          "gloss": "巨石",
+          "first": false,
+          "mark": "megalith【巨石】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "periodic",
+          "gloss": "周期的",
+          "first": false,
+          "mark": "periodic【周期的】"
+        },
+        {
+          "word": "porosity",
+          "gloss": "有孔性",
+          "first": false,
+          "mark": "porosity【有孔性】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "seafloor",
+          "gloss": "海底",
+          "first": false,
+          "mark": "seafloor【海底】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "currently",
+          "gloss": "当前",
+          "first": false,
+          "mark": "currently【当前】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "obviously",
+          "gloss": "明显地",
+          "first": false,
+          "mark": "obviously【明显地】"
+        },
+        {
+          "word": "pheromone",
+          "gloss": "信息素",
+          "first": false,
+          "mark": "pheromone【信息素】"
+        },
+        {
+          "word": "similarly",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "similarly【同样地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "icebox",
+          "gloss": "冰箱",
+          "first": false,
+          "mark": "icebox【冰箱】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "clement",
+          "gloss": "温和的",
+          "first": false,
+          "mark": "clement【温和的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "stencil",
+          "gloss": "漏字板",
+          "first": false,
+          "mark": "stencil【漏字板】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "cultural",
+          "gloss": "文化的",
+          "first": false,
+          "mark": "cultural【文化的】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "periodic",
+          "gloss": "周期的",
+          "first": false,
+          "mark": "periodic【周期的】"
+        },
+        {
+          "word": "porosity",
+          "gloss": "有孔性",
+          "first": false,
+          "mark": "porosity【有孔性】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "seafloor",
+          "gloss": "海底",
+          "first": false,
+          "mark": "seafloor【海底】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "currently",
+          "gloss": "当前",
+          "first": false,
+          "mark": "currently【当前】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "meteorite",
+          "gloss": "陨星",
+          "first": false,
+          "mark": "meteorite【陨星】"
+        },
+        {
+          "word": "pheromone",
+          "gloss": "信息素",
+          "first": false,
+          "mark": "pheromone【信息素】"
+        },
+        {
+          "word": "similarly",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "similarly【同样地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "clement",
+          "gloss": "温和的",
+          "first": false,
+          "mark": "clement【温和的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "stencil",
+          "gloss": "漏字板",
+          "first": false,
+          "mark": "stencil【漏字板】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "cultural",
+          "gloss": "文化的",
+          "first": false,
+          "mark": "cultural【文化的】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "megalith",
+          "gloss": "巨石",
+          "first": false,
+          "mark": "megalith【巨石】"
+        },
+        {
+          "word": "periodic",
+          "gloss": "周期的",
+          "first": false,
+          "mark": "periodic【周期的】"
+        },
+        {
+          "word": "porosity",
+          "gloss": "有孔性",
+          "first": false,
+          "mark": "porosity【有孔性】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "seafloor",
+          "gloss": "海底",
+          "first": false,
+          "mark": "seafloor【海底】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "currently",
+          "gloss": "当前",
+          "first": false,
+          "mark": "currently【当前】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "meteorite",
+          "gloss": "陨星",
+          "first": false,
+          "mark": "meteorite【陨星】"
+        },
+        {
+          "word": "obviously",
+          "gloss": "明显地",
+          "first": false,
+          "mark": "obviously【明显地】"
+        },
+        {
+          "word": "similarly",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "similarly【同样地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "icebox",
+          "gloss": "冰箱",
+          "first": false,
+          "mark": "icebox【冰箱】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "clement",
+          "gloss": "温和的",
+          "first": false,
+          "mark": "clement【温和的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "stencil",
+          "gloss": "漏字板",
+          "first": false,
+          "mark": "stencil【漏字板】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "cultural",
+          "gloss": "文化的",
+          "first": false,
+          "mark": "cultural【文化的】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "megalith",
+          "gloss": "巨石",
+          "first": false,
+          "mark": "megalith【巨石】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "porosity",
+          "gloss": "有孔性",
+          "first": false,
+          "mark": "porosity【有孔性】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "seafloor",
+          "gloss": "海底",
+          "first": false,
+          "mark": "seafloor【海底】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "currently",
+          "gloss": "当前",
+          "first": false,
+          "mark": "currently【当前】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "meteorite",
+          "gloss": "陨星",
+          "first": false,
+          "mark": "meteorite【陨星】"
+        },
+        {
+          "word": "obviously",
+          "gloss": "明显地",
+          "first": false,
+          "mark": "obviously【明显地】"
+        },
+        {
+          "word": "pheromone",
+          "gloss": "信息素",
+          "first": false,
+          "mark": "pheromone【信息素】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "icebox",
+          "gloss": "冰箱",
+          "first": false,
+          "mark": "icebox【冰箱】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "clement",
+          "gloss": "温和的",
+          "first": false,
+          "mark": "clement【温和的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "stencil",
+          "gloss": "漏字板",
+          "first": false,
+          "mark": "stencil【漏字板】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "cultural",
+          "gloss": "文化的",
+          "first": false,
+          "mark": "cultural【文化的】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "megalith",
+          "gloss": "巨石",
+          "first": false,
+          "mark": "megalith【巨石】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "periodic",
+          "gloss": "周期的",
+          "first": false,
+          "mark": "periodic【周期的】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "seafloor",
+          "gloss": "海底",
+          "first": false,
+          "mark": "seafloor【海底】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "meteorite",
+          "gloss": "陨星",
+          "first": false,
+          "mark": "meteorite【陨星】"
+        },
+        {
+          "word": "obviously",
+          "gloss": "明显地",
+          "first": false,
+          "mark": "obviously【明显地】"
+        },
+        {
+          "word": "pheromone",
+          "gloss": "信息素",
+          "first": false,
+          "mark": "pheromone【信息素】"
+        },
+        {
+          "word": "similarly",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "similarly【同样地】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "icebox",
+          "gloss": "冰箱",
+          "first": false,
+          "mark": "icebox【冰箱】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "clement",
+          "gloss": "温和的",
+          "first": false,
+          "mark": "clement【温和的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "stencil",
+          "gloss": "漏字板",
+          "first": false,
+          "mark": "stencil【漏字板】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "megalith",
+          "gloss": "巨石",
+          "first": false,
+          "mark": "megalith【巨石】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "periodic",
+          "gloss": "周期的",
+          "first": false,
+          "mark": "periodic【周期的】"
+        },
+        {
+          "word": "porosity",
+          "gloss": "有孔性",
+          "first": false,
+          "mark": "porosity【有孔性】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "seafloor",
+          "gloss": "海底",
+          "first": false,
+          "mark": "seafloor【海底】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "currently",
+          "gloss": "当前",
+          "first": false,
+          "mark": "currently【当前】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "meteorite",
+          "gloss": "陨星",
+          "first": false,
+          "mark": "meteorite【陨星】"
+        },
+        {
+          "word": "obviously",
+          "gloss": "明显地",
+          "first": false,
+          "mark": "obviously【明显地】"
+        },
+        {
+          "word": "pheromone",
+          "gloss": "信息素",
+          "first": false,
+          "mark": "pheromone【信息素】"
+        },
+        {
+          "word": "similarly",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "similarly【同样地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "gene",
+      "gloss": "基因",
+      "first_ch": 2
+    },
+    {
+      "word": "odor",
+      "gloss": "气味",
+      "first_ch": 1
+    },
+    {
+      "word": "grove",
+      "gloss": "小树林",
+      "first_ch": 1
+    },
+    {
+      "word": "ejecta",
+      "gloss": "喷出物",
+      "first_ch": 1
+    },
+    {
+      "word": "icebox",
+      "gloss": "冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "mammal",
+      "gloss": "哺乳动物",
+      "first_ch": 1
+    },
+    {
+      "word": "rhythm",
+      "gloss": "节奏",
+      "first_ch": 1
+    },
+    {
+      "word": "builder",
+      "gloss": "建筑者",
+      "first_ch": 1
+    },
+    {
+      "word": "clement",
+      "gloss": "温和的",
+      "first_ch": 2
+    },
+    {
+      "word": "dynasty",
+      "gloss": "王朝",
+      "first_ch": 1
+    },
+    {
+      "word": "stencil",
+      "gloss": "漏字板",
+      "first_ch": 1
+    },
+    {
+      "word": "utilize",
+      "gloss": "利用",
+      "first_ch": 1
+    },
+    {
+      "word": "alluvial",
+      "gloss": "冲积的",
+      "first_ch": 1
+    },
+    {
+      "word": "communal",
+      "gloss": "公共的",
+      "first_ch": 1
+    },
+    {
+      "word": "corridor",
+      "gloss": "走廊",
+      "first_ch": 1
+    },
+    {
+      "word": "cultural",
+      "gloss": "文化的",
+      "first_ch": 1
+    },
+    {
+      "word": "diameter",
+      "gloss": "直径",
+      "first_ch": 2
+    },
+    {
+      "word": "electron",
+      "gloss": "电子",
+      "first_ch": 1
+    },
+    {
+      "word": "forehead",
+      "gloss": "额",
+      "first_ch": 1
+    },
+    {
+      "word": "megalith",
+      "gloss": "巨石",
+      "first_ch": 1
+    },
+    {
+      "word": "numerous",
+      "gloss": "许多的",
+      "first_ch": 1
+    },
+    {
+      "word": "periodic",
+      "gloss": "周期的",
+      "first_ch": 1
+    },
+    {
+      "word": "porosity",
+      "gloss": "有孔性",
+      "first_ch": 1
+    },
+    {
+      "word": "resemble",
+      "gloss": "类似",
+      "first_ch": 1
+    },
+    {
+      "word": "sculptor",
+      "gloss": "雕刻家",
+      "first_ch": 2
+    },
+    {
+      "word": "seafloor",
+      "gloss": "海底",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "celebrity",
+      "gloss": "名人",
+      "first_ch": 1
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 1
+    },
+    {
+      "word": "cognitive",
+      "gloss": "认知的",
+      "first_ch": 1
+    },
+    {
+      "word": "currently",
+      "gloss": "当前",
+      "first_ch": 1
+    },
+    {
+      "word": "fireplace",
+      "gloss": "壁炉",
+      "first_ch": 1
+    },
+    {
+      "word": "gradually",
+      "gloss": "逐步地",
+      "first_ch": 2
+    },
+    {
+      "word": "inability",
+      "gloss": "无能力",
+      "first_ch": 1
+    },
+    {
+      "word": "meteorite",
+      "gloss": "陨星",
+      "first_ch": 1
+    },
+    {
+      "word": "obviously",
+      "gloss": "明显地",
+      "first_ch": 1
+    },
+    {
+      "word": "pheromone",
+      "gloss": "信息素",
+      "first_ch": 1
+    },
+    {
+      "word": "similarly",
+      "gloss": "同样地",
+      "first_ch": 1
+    },
+    {
+      "word": "accurately",
+      "gloss": "精确地",
+      "first_ch": 1
+    },
+    {
+      "word": "behavioral",
+      "gloss": "行为的",
+      "first_ch": 1
+    },
+    {
+      "word": "constantly",
+      "gloss": "不断地",
+      "first_ch": 2
+    },
+    {
+      "word": "disappoint",
+      "gloss": "使失望",
+      "first_ch": 1
+    },
+    {
+      "word": "laboratory",
+      "gloss": "实验室",
+      "first_ch": 1
+    },
+    {
+      "word": "microscope",
+      "gloss": "显微镜",
+      "first_ch": 1
+    },
+    {
+      "word": "similarity",
+      "gloss": "类似",
+      "first_ch": 1
+    }
+  ]
+}

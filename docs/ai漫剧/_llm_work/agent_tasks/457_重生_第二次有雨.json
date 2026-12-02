@@ -1,0 +1,2180 @@
+{
+  "file": "457_重生_第二次有雨.md",
+  "book_id": "word_atlas",
+  "book_title": "爱快情景插画词书",
+  "novel_title": "第二次有雨",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "coin",
+          "gloss": "硬币",
+          "first": true,
+          "mark": "【coin 硬币】"
+        },
+        {
+          "word": "hill",
+          "gloss": "小山",
+          "first": true,
+          "mark": "【hill 小山】"
+        },
+        {
+          "word": "rome",
+          "gloss": "罗马",
+          "first": true,
+          "mark": "【rome 罗马】"
+        },
+        {
+          "word": "seem",
+          "gloss": "似乎",
+          "first": true,
+          "mark": "【seem 似乎】"
+        },
+        {
+          "word": "zero",
+          "gloss": "零",
+          "first": true,
+          "mark": "【zero 零】"
+        },
+        {
+          "word": "china",
+          "gloss": "中国",
+          "first": true,
+          "mark": "【china 中国】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "酒店",
+          "first": true,
+          "mark": "【hotel 酒店】"
+        },
+        {
+          "word": "metal",
+          "gloss": "金属",
+          "first": true,
+          "mark": "【metal 金属】"
+        },
+        {
+          "word": "metro",
+          "gloss": "地铁",
+          "first": true,
+          "mark": "【metro 地铁】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": true,
+          "mark": "【movie 电影】"
+        },
+        {
+          "word": "ocean",
+          "gloss": "海洋",
+          "first": true,
+          "mark": "【ocean 海洋】"
+        },
+        {
+          "word": "teach",
+          "gloss": "教",
+          "first": true,
+          "mark": "【teach 教】"
+        },
+        {
+          "word": "tooth",
+          "gloss": "牙齿",
+          "first": true,
+          "mark": "【tooth 牙齿】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": true,
+          "mark": "【boring 无聊的】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": true,
+          "mark": "【guitar 吉他】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": true,
+          "mark": "【poster 海报】"
+        },
+        {
+          "word": "seller",
+          "gloss": "卖方",
+          "first": true,
+          "mark": "【seller 卖方】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": true,
+          "mark": "【sunday 星期日】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球运动",
+          "first": true,
+          "mark": "【tennis 网球运动】"
+        },
+        {
+          "word": "bedroom",
+          "gloss": "卧室",
+          "first": true,
+          "mark": "【bedroom 卧室】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": true,
+          "mark": "【booklet 小册子】"
+        },
+        {
+          "word": "factory",
+          "gloss": "工厂",
+          "first": true,
+          "mark": "【factory 工厂】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": true,
+          "mark": "【husband 丈夫】"
+        },
+        {
+          "word": "illegal",
+          "gloss": "非法的",
+          "first": true,
+          "mark": "【illegal 非法的】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": true,
+          "mark": "【manager 经理】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮筒",
+          "first": true,
+          "mark": "【postbox 邮筒】"
+        },
+        {
+          "word": "sadness",
+          "gloss": "悲伤",
+          "first": true,
+          "mark": "【sadness 悲伤】"
+        },
+        {
+          "word": "similar",
+          "gloss": "相似的",
+          "first": true,
+          "mark": "【similar 相似的】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": true,
+          "mark": "【worried 担心的】"
+        },
+        {
+          "word": "daughter",
+          "gloss": "女儿",
+          "first": true,
+          "mark": "【daughter 女儿】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": true,
+          "mark": "【elephant 象】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": true,
+          "mark": "【hospital 医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": true,
+          "mark": "【internet 互联网】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": true,
+          "mark": "【musician 音乐家】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": true,
+          "mark": "【telegram 电报】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球运动",
+          "first": true,
+          "mark": "【badminton 羽毛球运动】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": true,
+          "mark": "【pollution 污染】"
+        },
+        {
+          "word": "technology",
+          "gloss": "技术",
+          "first": true,
+          "mark": "【technology 技术】"
+        },
+        {
+          "word": "toothbrush",
+          "gloss": "牙刷",
+          "first": true,
+          "mark": "【toothbrush 牙刷】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": true,
+          "mark": "【city 城市】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": true,
+          "mark": "【lunch 午餐】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": true,
+          "mark": "【forbid 禁止】"
+        },
+        {
+          "word": "century",
+          "gloss": "世纪",
+          "first": true,
+          "mark": "【century 世纪】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": true,
+          "mark": "【teacher 教师】"
+        },
+        {
+          "word": "astronaut",
+          "gloss": "宇航员",
+          "first": true,
+          "mark": "【astronaut 宇航员】"
+        },
+        {
+          "word": "hill",
+          "gloss": "小山",
+          "first": false,
+          "mark": "hill【小山】"
+        },
+        {
+          "word": "rome",
+          "gloss": "罗马",
+          "first": false,
+          "mark": "rome【罗马】"
+        },
+        {
+          "word": "seem",
+          "gloss": "似乎",
+          "first": false,
+          "mark": "seem【似乎】"
+        },
+        {
+          "word": "zero",
+          "gloss": "零",
+          "first": false,
+          "mark": "zero【零】"
+        },
+        {
+          "word": "china",
+          "gloss": "中国",
+          "first": false,
+          "mark": "china【中国】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "酒店",
+          "first": false,
+          "mark": "hotel【酒店】"
+        },
+        {
+          "word": "metro",
+          "gloss": "地铁",
+          "first": false,
+          "mark": "metro【地铁】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "ocean",
+          "gloss": "海洋",
+          "first": false,
+          "mark": "ocean【海洋】"
+        },
+        {
+          "word": "teach",
+          "gloss": "教",
+          "first": false,
+          "mark": "teach【教】"
+        },
+        {
+          "word": "tooth",
+          "gloss": "牙齿",
+          "first": false,
+          "mark": "tooth【牙齿】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "seller",
+          "gloss": "卖方",
+          "first": false,
+          "mark": "seller【卖方】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球运动",
+          "first": false,
+          "mark": "tennis【网球运动】"
+        },
+        {
+          "word": "bedroom",
+          "gloss": "卧室",
+          "first": false,
+          "mark": "bedroom【卧室】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "illegal",
+          "gloss": "非法的",
+          "first": false,
+          "mark": "illegal【非法的】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮筒",
+          "first": false,
+          "mark": "postbox【邮筒】"
+        },
+        {
+          "word": "sadness",
+          "gloss": "悲伤",
+          "first": false,
+          "mark": "sadness【悲伤】"
+        },
+        {
+          "word": "similar",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "similar【相似的】"
+        },
+        {
+          "word": "daughter",
+          "gloss": "女儿",
+          "first": false,
+          "mark": "daughter【女儿】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "technology",
+          "gloss": "技术",
+          "first": false,
+          "mark": "technology【技术】"
+        },
+        {
+          "word": "toothbrush",
+          "gloss": "牙刷",
+          "first": false,
+          "mark": "toothbrush【牙刷】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "coin",
+          "gloss": "硬币",
+          "first": false,
+          "mark": "coin【硬币】"
+        },
+        {
+          "word": "rome",
+          "gloss": "罗马",
+          "first": false,
+          "mark": "rome【罗马】"
+        },
+        {
+          "word": "seem",
+          "gloss": "似乎",
+          "first": false,
+          "mark": "seem【似乎】"
+        },
+        {
+          "word": "zero",
+          "gloss": "零",
+          "first": false,
+          "mark": "zero【零】"
+        },
+        {
+          "word": "china",
+          "gloss": "中国",
+          "first": false,
+          "mark": "china【中国】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "酒店",
+          "first": false,
+          "mark": "hotel【酒店】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "metal",
+          "gloss": "金属",
+          "first": false,
+          "mark": "metal【金属】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "ocean",
+          "gloss": "海洋",
+          "first": false,
+          "mark": "ocean【海洋】"
+        },
+        {
+          "word": "teach",
+          "gloss": "教",
+          "first": false,
+          "mark": "teach【教】"
+        },
+        {
+          "word": "tooth",
+          "gloss": "牙齿",
+          "first": false,
+          "mark": "tooth【牙齿】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "seller",
+          "gloss": "卖方",
+          "first": false,
+          "mark": "seller【卖方】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球运动",
+          "first": false,
+          "mark": "tennis【网球运动】"
+        },
+        {
+          "word": "bedroom",
+          "gloss": "卧室",
+          "first": false,
+          "mark": "bedroom【卧室】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "century",
+          "gloss": "世纪",
+          "first": false,
+          "mark": "century【世纪】"
+        },
+        {
+          "word": "factory",
+          "gloss": "工厂",
+          "first": false,
+          "mark": "factory【工厂】"
+        },
+        {
+          "word": "illegal",
+          "gloss": "非法的",
+          "first": false,
+          "mark": "illegal【非法的】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮筒",
+          "first": false,
+          "mark": "postbox【邮筒】"
+        },
+        {
+          "word": "sadness",
+          "gloss": "悲伤",
+          "first": false,
+          "mark": "sadness【悲伤】"
+        },
+        {
+          "word": "similar",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "similar【相似的】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "astronaut",
+          "gloss": "宇航员",
+          "first": false,
+          "mark": "astronaut【宇航员】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球运动",
+          "first": false,
+          "mark": "badminton【羽毛球运动】"
+        },
+        {
+          "word": "technology",
+          "gloss": "技术",
+          "first": false,
+          "mark": "technology【技术】"
+        },
+        {
+          "word": "toothbrush",
+          "gloss": "牙刷",
+          "first": false,
+          "mark": "toothbrush【牙刷】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "coin",
+          "gloss": "硬币",
+          "first": false,
+          "mark": "coin【硬币】"
+        },
+        {
+          "word": "hill",
+          "gloss": "小山",
+          "first": false,
+          "mark": "hill【小山】"
+        },
+        {
+          "word": "seem",
+          "gloss": "似乎",
+          "first": false,
+          "mark": "seem【似乎】"
+        },
+        {
+          "word": "zero",
+          "gloss": "零",
+          "first": false,
+          "mark": "zero【零】"
+        },
+        {
+          "word": "china",
+          "gloss": "中国",
+          "first": false,
+          "mark": "china【中国】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "酒店",
+          "first": false,
+          "mark": "hotel【酒店】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "metal",
+          "gloss": "金属",
+          "first": false,
+          "mark": "metal【金属】"
+        },
+        {
+          "word": "metro",
+          "gloss": "地铁",
+          "first": false,
+          "mark": "metro【地铁】"
+        },
+        {
+          "word": "ocean",
+          "gloss": "海洋",
+          "first": false,
+          "mark": "ocean【海洋】"
+        },
+        {
+          "word": "teach",
+          "gloss": "教",
+          "first": false,
+          "mark": "teach【教】"
+        },
+        {
+          "word": "tooth",
+          "gloss": "牙齿",
+          "first": false,
+          "mark": "tooth【牙齿】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球运动",
+          "first": false,
+          "mark": "tennis【网球运动】"
+        },
+        {
+          "word": "bedroom",
+          "gloss": "卧室",
+          "first": false,
+          "mark": "bedroom【卧室】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "century",
+          "gloss": "世纪",
+          "first": false,
+          "mark": "century【世纪】"
+        },
+        {
+          "word": "factory",
+          "gloss": "工厂",
+          "first": false,
+          "mark": "factory【工厂】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮筒",
+          "first": false,
+          "mark": "postbox【邮筒】"
+        },
+        {
+          "word": "sadness",
+          "gloss": "悲伤",
+          "first": false,
+          "mark": "sadness【悲伤】"
+        },
+        {
+          "word": "similar",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "similar【相似的】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "daughter",
+          "gloss": "女儿",
+          "first": false,
+          "mark": "daughter【女儿】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "astronaut",
+          "gloss": "宇航员",
+          "first": false,
+          "mark": "astronaut【宇航员】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球运动",
+          "first": false,
+          "mark": "badminton【羽毛球运动】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "toothbrush",
+          "gloss": "牙刷",
+          "first": false,
+          "mark": "toothbrush【牙刷】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "coin",
+          "gloss": "硬币",
+          "first": false,
+          "mark": "coin【硬币】"
+        },
+        {
+          "word": "hill",
+          "gloss": "小山",
+          "first": false,
+          "mark": "hill【小山】"
+        },
+        {
+          "word": "rome",
+          "gloss": "罗马",
+          "first": false,
+          "mark": "rome【罗马】"
+        },
+        {
+          "word": "zero",
+          "gloss": "零",
+          "first": false,
+          "mark": "zero【零】"
+        },
+        {
+          "word": "china",
+          "gloss": "中国",
+          "first": false,
+          "mark": "china【中国】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "酒店",
+          "first": false,
+          "mark": "hotel【酒店】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "metal",
+          "gloss": "金属",
+          "first": false,
+          "mark": "metal【金属】"
+        },
+        {
+          "word": "metro",
+          "gloss": "地铁",
+          "first": false,
+          "mark": "metro【地铁】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "teach",
+          "gloss": "教",
+          "first": false,
+          "mark": "teach【教】"
+        },
+        {
+          "word": "tooth",
+          "gloss": "牙齿",
+          "first": false,
+          "mark": "tooth【牙齿】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "seller",
+          "gloss": "卖方",
+          "first": false,
+          "mark": "seller【卖方】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球运动",
+          "first": false,
+          "mark": "tennis【网球运动】"
+        },
+        {
+          "word": "bedroom",
+          "gloss": "卧室",
+          "first": false,
+          "mark": "bedroom【卧室】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "century",
+          "gloss": "世纪",
+          "first": false,
+          "mark": "century【世纪】"
+        },
+        {
+          "word": "factory",
+          "gloss": "工厂",
+          "first": false,
+          "mark": "factory【工厂】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "illegal",
+          "gloss": "非法的",
+          "first": false,
+          "mark": "illegal【非法的】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮筒",
+          "first": false,
+          "mark": "postbox【邮筒】"
+        },
+        {
+          "word": "sadness",
+          "gloss": "悲伤",
+          "first": false,
+          "mark": "sadness【悲伤】"
+        },
+        {
+          "word": "similar",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "similar【相似的】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "daughter",
+          "gloss": "女儿",
+          "first": false,
+          "mark": "daughter【女儿】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "astronaut",
+          "gloss": "宇航员",
+          "first": false,
+          "mark": "astronaut【宇航员】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球运动",
+          "first": false,
+          "mark": "badminton【羽毛球运动】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "technology",
+          "gloss": "技术",
+          "first": false,
+          "mark": "technology【技术】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "coin",
+          "gloss": "硬币",
+          "first": false,
+          "mark": "coin【硬币】"
+        },
+        {
+          "word": "hill",
+          "gloss": "小山",
+          "first": false,
+          "mark": "hill【小山】"
+        },
+        {
+          "word": "rome",
+          "gloss": "罗马",
+          "first": false,
+          "mark": "rome【罗马】"
+        },
+        {
+          "word": "seem",
+          "gloss": "似乎",
+          "first": false,
+          "mark": "seem【似乎】"
+        },
+        {
+          "word": "china",
+          "gloss": "中国",
+          "first": false,
+          "mark": "china【中国】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "酒店",
+          "first": false,
+          "mark": "hotel【酒店】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "metal",
+          "gloss": "金属",
+          "first": false,
+          "mark": "metal【金属】"
+        },
+        {
+          "word": "metro",
+          "gloss": "地铁",
+          "first": false,
+          "mark": "metro【地铁】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "ocean",
+          "gloss": "海洋",
+          "first": false,
+          "mark": "ocean【海洋】"
+        },
+        {
+          "word": "tooth",
+          "gloss": "牙齿",
+          "first": false,
+          "mark": "tooth【牙齿】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "seller",
+          "gloss": "卖方",
+          "first": false,
+          "mark": "seller【卖方】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "bedroom",
+          "gloss": "卧室",
+          "first": false,
+          "mark": "bedroom【卧室】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "century",
+          "gloss": "世纪",
+          "first": false,
+          "mark": "century【世纪】"
+        },
+        {
+          "word": "factory",
+          "gloss": "工厂",
+          "first": false,
+          "mark": "factory【工厂】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "illegal",
+          "gloss": "非法的",
+          "first": false,
+          "mark": "illegal【非法的】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "sadness",
+          "gloss": "悲伤",
+          "first": false,
+          "mark": "sadness【悲伤】"
+        },
+        {
+          "word": "similar",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "similar【相似的】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "daughter",
+          "gloss": "女儿",
+          "first": false,
+          "mark": "daughter【女儿】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "astronaut",
+          "gloss": "宇航员",
+          "first": false,
+          "mark": "astronaut【宇航员】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球运动",
+          "first": false,
+          "mark": "badminton【羽毛球运动】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "technology",
+          "gloss": "技术",
+          "first": false,
+          "mark": "technology【技术】"
+        },
+        {
+          "word": "toothbrush",
+          "gloss": "牙刷",
+          "first": false,
+          "mark": "toothbrush【牙刷】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "coin",
+          "gloss": "硬币",
+          "first": false,
+          "mark": "coin【硬币】"
+        },
+        {
+          "word": "hill",
+          "gloss": "小山",
+          "first": false,
+          "mark": "hill【小山】"
+        },
+        {
+          "word": "rome",
+          "gloss": "罗马",
+          "first": false,
+          "mark": "rome【罗马】"
+        },
+        {
+          "word": "seem",
+          "gloss": "似乎",
+          "first": false,
+          "mark": "seem【似乎】"
+        },
+        {
+          "word": "zero",
+          "gloss": "零",
+          "first": false,
+          "mark": "zero【零】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "酒店",
+          "first": false,
+          "mark": "hotel【酒店】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "metal",
+          "gloss": "金属",
+          "first": false,
+          "mark": "metal【金属】"
+        },
+        {
+          "word": "metro",
+          "gloss": "地铁",
+          "first": false,
+          "mark": "metro【地铁】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "ocean",
+          "gloss": "海洋",
+          "first": false,
+          "mark": "ocean【海洋】"
+        },
+        {
+          "word": "teach",
+          "gloss": "教",
+          "first": false,
+          "mark": "teach【教】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "seller",
+          "gloss": "卖方",
+          "first": false,
+          "mark": "seller【卖方】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球运动",
+          "first": false,
+          "mark": "tennis【网球运动】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "century",
+          "gloss": "世纪",
+          "first": false,
+          "mark": "century【世纪】"
+        },
+        {
+          "word": "factory",
+          "gloss": "工厂",
+          "first": false,
+          "mark": "factory【工厂】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "illegal",
+          "gloss": "非法的",
+          "first": false,
+          "mark": "illegal【非法的】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮筒",
+          "first": false,
+          "mark": "postbox【邮筒】"
+        },
+        {
+          "word": "similar",
+          "gloss": "相似的",
+          "first": false,
+          "mark": "similar【相似的】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "daughter",
+          "gloss": "女儿",
+          "first": false,
+          "mark": "daughter【女儿】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "telegram",
+          "gloss": "电报",
+          "first": false,
+          "mark": "telegram【电报】"
+        },
+        {
+          "word": "astronaut",
+          "gloss": "宇航员",
+          "first": false,
+          "mark": "astronaut【宇航员】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球运动",
+          "first": false,
+          "mark": "badminton【羽毛球运动】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "technology",
+          "gloss": "技术",
+          "first": false,
+          "mark": "technology【技术】"
+        },
+        {
+          "word": "toothbrush",
+          "gloss": "牙刷",
+          "first": false,
+          "mark": "toothbrush【牙刷】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "coin",
+          "gloss": "硬币",
+          "first": false,
+          "mark": "coin【硬币】"
+        },
+        {
+          "word": "hill",
+          "gloss": "小山",
+          "first": false,
+          "mark": "hill【小山】"
+        },
+        {
+          "word": "rome",
+          "gloss": "罗马",
+          "first": false,
+          "mark": "rome【罗马】"
+        },
+        {
+          "word": "seem",
+          "gloss": "似乎",
+          "first": false,
+          "mark": "seem【似乎】"
+        },
+        {
+          "word": "zero",
+          "gloss": "零",
+          "first": false,
+          "mark": "zero【零】"
+        },
+        {
+          "word": "china",
+          "gloss": "中国",
+          "first": false,
+          "mark": "china【中国】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "metal",
+          "gloss": "金属",
+          "first": false,
+          "mark": "metal【金属】"
+        },
+        {
+          "word": "metro",
+          "gloss": "地铁",
+          "first": false,
+          "mark": "metro【地铁】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "ocean",
+          "gloss": "海洋",
+          "first": false,
+          "mark": "ocean【海洋】"
+        },
+        {
+          "word": "teach",
+          "gloss": "教",
+          "first": false,
+          "mark": "teach【教】"
+        },
+        {
+          "word": "tooth",
+          "gloss": "牙齿",
+          "first": false,
+          "mark": "tooth【牙齿】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "seller",
+          "gloss": "卖方",
+          "first": false,
+          "mark": "seller【卖方】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球运动",
+          "first": false,
+          "mark": "tennis【网球运动】"
+        },
+        {
+          "word": "bedroom",
+          "gloss": "卧室",
+          "first": false,
+          "mark": "bedroom【卧室】"
+        },
+        {
+          "word": "century",
+          "gloss": "世纪",
+          "first": false,
+          "mark": "century【世纪】"
+        },
+        {
+          "word": "factory",
+          "gloss": "工厂",
+          "first": false,
+          "mark": "factory【工厂】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "illegal",
+          "gloss": "非法的",
+          "first": false,
+          "mark": "illegal【非法的】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "postbox",
+          "gloss": "邮筒",
+          "first": false,
+          "mark": "postbox【邮筒】"
+        },
+        {
+          "word": "sadness",
+          "gloss": "悲伤",
+          "first": false,
+          "mark": "sadness【悲伤】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "daughter",
+          "gloss": "女儿",
+          "first": false,
+          "mark": "daughter【女儿】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "astronaut",
+          "gloss": "宇航员",
+          "first": false,
+          "mark": "astronaut【宇航员】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球运动",
+          "first": false,
+          "mark": "badminton【羽毛球运动】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "technology",
+          "gloss": "技术",
+          "first": false,
+          "mark": "technology【技术】"
+        },
+        {
+          "word": "toothbrush",
+          "gloss": "牙刷",
+          "first": false,
+          "mark": "toothbrush【牙刷】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "city",
+      "gloss": "城市",
+      "first_ch": 2
+    },
+    {
+      "word": "coin",
+      "gloss": "硬币",
+      "first_ch": 1
+    },
+    {
+      "word": "hill",
+      "gloss": "小山",
+      "first_ch": 1
+    },
+    {
+      "word": "rome",
+      "gloss": "罗马",
+      "first_ch": 1
+    },
+    {
+      "word": "seem",
+      "gloss": "似乎",
+      "first_ch": 1
+    },
+    {
+      "word": "zero",
+      "gloss": "零",
+      "first_ch": 1
+    },
+    {
+      "word": "china",
+      "gloss": "中国",
+      "first_ch": 1
+    },
+    {
+      "word": "hotel",
+      "gloss": "酒店",
+      "first_ch": 1
+    },
+    {
+      "word": "lunch",
+      "gloss": "午餐",
+      "first_ch": 2
+    },
+    {
+      "word": "metal",
+      "gloss": "金属",
+      "first_ch": 1
+    },
+    {
+      "word": "metro",
+      "gloss": "地铁",
+      "first_ch": 1
+    },
+    {
+      "word": "movie",
+      "gloss": "电影",
+      "first_ch": 1
+    },
+    {
+      "word": "ocean",
+      "gloss": "海洋",
+      "first_ch": 1
+    },
+    {
+      "word": "teach",
+      "gloss": "教",
+      "first_ch": 1
+    },
+    {
+      "word": "tooth",
+      "gloss": "牙齿",
+      "first_ch": 1
+    },
+    {
+      "word": "boring",
+      "gloss": "无聊的",
+      "first_ch": 1
+    },
+    {
+      "word": "forbid",
+      "gloss": "禁止",
+      "first_ch": 2
+    },
+    {
+      "word": "guitar",
+      "gloss": "吉他",
+      "first_ch": 1
+    },
+    {
+      "word": "poster",
+      "gloss": "海报",
+      "first_ch": 1
+    },
+    {
+      "word": "seller",
+      "gloss": "卖方",
+      "first_ch": 1
+    },
+    {
+      "word": "sunday",
+      "gloss": "星期日",
+      "first_ch": 1
+    },
+    {
+      "word": "tennis",
+      "gloss": "网球运动",
+      "first_ch": 1
+    },
+    {
+      "word": "bedroom",
+      "gloss": "卧室",
+      "first_ch": 1
+    },
+    {
+      "word": "booklet",
+      "gloss": "小册子",
+      "first_ch": 1
+    },
+    {
+      "word": "century",
+      "gloss": "世纪",
+      "first_ch": 2
+    },
+    {
+      "word": "factory",
+      "gloss": "工厂",
+      "first_ch": 1
+    },
+    {
+      "word": "husband",
+      "gloss": "丈夫",
+      "first_ch": 1
+    },
+    {
+      "word": "illegal",
+      "gloss": "非法的",
+      "first_ch": 1
+    },
+    {
+      "word": "manager",
+      "gloss": "经理",
+      "first_ch": 1
+    },
+    {
+      "word": "postbox",
+      "gloss": "邮筒",
+      "first_ch": 1
+    },
+    {
+      "word": "sadness",
+      "gloss": "悲伤",
+      "first_ch": 1
+    },
+    {
+      "word": "similar",
+      "gloss": "相似的",
+      "first_ch": 1
+    },
+    {
+      "word": "teacher",
+      "gloss": "教师",
+      "first_ch": 2
+    },
+    {
+      "word": "worried",
+      "gloss": "担心的",
+      "first_ch": 1
+    },
+    {
+      "word": "daughter",
+      "gloss": "女儿",
+      "first_ch": 1
+    },
+    {
+      "word": "elephant",
+      "gloss": "象",
+      "first_ch": 1
+    },
+    {
+      "word": "hospital",
+      "gloss": "医院",
+      "first_ch": 1
+    },
+    {
+      "word": "internet",
+      "gloss": "互联网",
+      "first_ch": 1
+    },
+    {
+      "word": "musician",
+      "gloss": "音乐家",
+      "first_ch": 1
+    },
+    {
+      "word": "telegram",
+      "gloss": "电报",
+      "first_ch": 1
+    },
+    {
+      "word": "astronaut",
+      "gloss": "宇航员",
+      "first_ch": 2
+    },
+    {
+      "word": "badminton",
+      "gloss": "羽毛球运动",
+      "first_ch": 1
+    },
+    {
+      "word": "pollution",
+      "gloss": "污染",
+      "first_ch": 1
+    },
+    {
+      "word": "technology",
+      "gloss": "技术",
+      "first_ch": 1
+    },
+    {
+      "word": "toothbrush",
+      "gloss": "牙刷",
+      "first_ch": 1
+    }
+  ]
+}

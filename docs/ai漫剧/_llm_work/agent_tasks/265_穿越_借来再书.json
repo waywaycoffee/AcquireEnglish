@@ -1,0 +1,1663 @@
+{
+  "file": "265_穿越_借来再书.md",
+  "book_id": "lilinji_6aba3d3774a6d425",
+  "book_title": "及时雨高考英语词汇手册",
+  "novel_title": "借来再书",
+  "genre": "穿越",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": true,
+          "mark": "【data 数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": true,
+          "mark": "【deer 鹿】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": true,
+          "mark": "【ankle 踝关节】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": true,
+          "mark": "【bible 有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": true,
+          "mark": "【cliff 悬崖】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": true,
+          "mark": "【depth 深度】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": true,
+          "mark": "【actress 女演员】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": true,
+          "mark": "【butcher 屠夫】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": true,
+          "mark": "【concept 观念】"
+        },
+        {
+          "word": "disobey",
+          "gloss": "违反",
+          "first": true,
+          "mark": "【disobey 违反】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": true,
+          "mark": "【edition 版本】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【aircraft 飞机】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": true,
+          "mark": "【basement 地下室】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": true,
+          "mark": "【botanist 植物学家】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": true,
+          "mark": "【creative 创造性的】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": true,
+          "mark": "【cupboard 碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": true,
+          "mark": "【cigarette 香烟】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": true,
+          "mark": "【colleague 同事】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": true,
+          "mark": "【drugstore 药房】"
+        },
+        {
+          "word": "eagerness",
+          "gloss": "渴望",
+          "first": true,
+          "mark": "【eagerness 渴望】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": true,
+          "mark": "【eliminate 消除】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": true,
+          "mark": "【emphasize 强调】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": true,
+          "mark": "【blacksmith 铁匠】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimeter 厘米】"
+        },
+        {
+          "word": "childbirth",
+          "gloss": "分娩",
+          "first": true,
+          "mark": "【childbirth 分娩】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": true,
+          "mark": "【disappoint 使失望】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": true,
+          "mark": "【army 陆军】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": true,
+          "mark": "【bacteria 细菌】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": true,
+          "mark": "【container 集装箱】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": true,
+          "mark": "【dictionary 字典】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "disobey",
+          "gloss": "违反",
+          "first": false,
+          "mark": "disobey【违反】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "eagerness",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "eagerness【渴望】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "childbirth",
+          "gloss": "分娩",
+          "first": false,
+          "mark": "childbirth【分娩】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "disobey",
+          "gloss": "违反",
+          "first": false,
+          "mark": "disobey【违反】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "childbirth",
+          "gloss": "分娩",
+          "first": false,
+          "mark": "childbirth【分娩】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "disobey",
+          "gloss": "违反",
+          "first": false,
+          "mark": "disobey【违反】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "eagerness",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "eagerness【渴望】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "childbirth",
+          "gloss": "分娩",
+          "first": false,
+          "mark": "childbirth【分娩】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "disobey",
+          "gloss": "违反",
+          "first": false,
+          "mark": "disobey【违反】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "eagerness",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "eagerness【渴望】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "childbirth",
+          "gloss": "分娩",
+          "first": false,
+          "mark": "childbirth【分娩】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "eagerness",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "eagerness【渴望】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "childbirth",
+          "gloss": "分娩",
+          "first": false,
+          "mark": "childbirth【分娩】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "disobey",
+          "gloss": "违反",
+          "first": false,
+          "mark": "disobey【违反】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "eagerness",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "eagerness【渴望】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "childbirth",
+          "gloss": "分娩",
+          "first": false,
+          "mark": "childbirth【分娩】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "disobey",
+          "gloss": "违反",
+          "first": false,
+          "mark": "disobey【违反】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "eagerness",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "eagerness【渴望】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "army",
+      "gloss": "陆军",
+      "first_ch": 2
+    },
+    {
+      "word": "data",
+      "gloss": "数据",
+      "first_ch": 1
+    },
+    {
+      "word": "deer",
+      "gloss": "鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "ankle",
+      "gloss": "踝关节",
+      "first_ch": 1
+    },
+    {
+      "word": "bible",
+      "gloss": "有权威的书",
+      "first_ch": 1
+    },
+    {
+      "word": "cliff",
+      "gloss": "悬崖",
+      "first_ch": 1
+    },
+    {
+      "word": "depth",
+      "gloss": "深度",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 2
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "actress",
+      "gloss": "女演员",
+      "first_ch": 1
+    },
+    {
+      "word": "butcher",
+      "gloss": "屠夫",
+      "first_ch": 1
+    },
+    {
+      "word": "concept",
+      "gloss": "观念",
+      "first_ch": 1
+    },
+    {
+      "word": "disobey",
+      "gloss": "违反",
+      "first_ch": 1
+    },
+    {
+      "word": "edition",
+      "gloss": "版本",
+      "first_ch": 1
+    },
+    {
+      "word": "aircraft",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "bacteria",
+      "gloss": "细菌",
+      "first_ch": 2
+    },
+    {
+      "word": "basement",
+      "gloss": "地下室",
+      "first_ch": 1
+    },
+    {
+      "word": "botanist",
+      "gloss": "植物学家",
+      "first_ch": 1
+    },
+    {
+      "word": "creative",
+      "gloss": "创造性的",
+      "first_ch": 1
+    },
+    {
+      "word": "cupboard",
+      "gloss": "碗柜",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "cigarette",
+      "gloss": "香烟",
+      "first_ch": 1
+    },
+    {
+      "word": "colleague",
+      "gloss": "同事",
+      "first_ch": 1
+    },
+    {
+      "word": "container",
+      "gloss": "集装箱",
+      "first_ch": 2
+    },
+    {
+      "word": "drugstore",
+      "gloss": "药房",
+      "first_ch": 1
+    },
+    {
+      "word": "eagerness",
+      "gloss": "渴望",
+      "first_ch": 1
+    },
+    {
+      "word": "eliminate",
+      "gloss": "消除",
+      "first_ch": 1
+    },
+    {
+      "word": "emphasize",
+      "gloss": "强调",
+      "first_ch": 1
+    },
+    {
+      "word": "blacksmith",
+      "gloss": "铁匠",
+      "first_ch": 1
+    },
+    {
+      "word": "centimeter",
+      "gloss": "厘米",
+      "first_ch": 1
+    },
+    {
+      "word": "childbirth",
+      "gloss": "分娩",
+      "first_ch": 1
+    },
+    {
+      "word": "dictionary",
+      "gloss": "字典",
+      "first_ch": 2
+    },
+    {
+      "word": "disappoint",
+      "gloss": "使失望",
+      "first_ch": 1
+    }
+  ]
+}

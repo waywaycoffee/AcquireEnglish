@@ -1,0 +1,2180 @@
+{
+  "file": "365_末世_灰烬以北.md",
+  "book_id": "lilinji_c81ba8de52eeada6",
+  "book_title": "FCE核心词 巧记速练",
+  "novel_title": "灰烬以北",
+  "genre": "末世",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": true,
+          "mark": "【week 周】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": true,
+          "mark": "【arena 舞台】"
+        },
+        {
+          "word": "italy",
+          "gloss": "意大利",
+          "first": true,
+          "mark": "【italy 意大利】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": true,
+          "mark": "【twice 两次】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": true,
+          "mark": "【canada 加拿大】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": true,
+          "mark": "【enmesh 使绊住】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": true,
+          "mark": "【phrase 短语】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": true,
+          "mark": "【recent 最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": true,
+          "mark": "【remind 提醒】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": true,
+          "mark": "【urgent 紧急的】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": true,
+          "mark": "【austria 奥地利】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": true,
+          "mark": "【courage 勇气】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": true,
+          "mark": "【foolish 愚蠢的】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": true,
+          "mark": "【fragile 脆的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": true,
+          "mark": "【germany 德国】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": true,
+          "mark": "【however 无论以何种方】"
+        },
+        {
+          "word": "rundown",
+          "gloss": "裁减",
+          "first": true,
+          "mark": "【rundown 裁减】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": true,
+          "mark": "【stretch 伸展】"
+        },
+        {
+          "word": "suffuse",
+          "gloss": "充满",
+          "first": true,
+          "mark": "【suffuse 充满】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": true,
+          "mark": "【communal 公共的】"
+        },
+        {
+          "word": "discreet",
+          "gloss": "谨慎的",
+          "first": true,
+          "mark": "【discreet 谨慎的】"
+        },
+        {
+          "word": "drone on",
+          "gloss": "不断地咕哝",
+          "first": true,
+          "mark": "【drone on 不断地咕哝】"
+        },
+        {
+          "word": "jot down",
+          "gloss": "草草记下",
+          "first": true,
+          "mark": "【jot down 草草记下】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": true,
+          "mark": "【numerous 许多的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": true,
+          "mark": "【password 密码】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": true,
+          "mark": "【province 省】"
+        },
+        {
+          "word": "argentina",
+          "gloss": "阿根廷",
+          "first": true,
+          "mark": "【argentina 阿根廷】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": true,
+          "mark": "【celebrity 名人】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": true,
+          "mark": "【expensive 昂贵的】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": true,
+          "mark": "【neighbour 邻居】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": true,
+          "mark": "【outskirts 市郊】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": true,
+          "mark": "【reservoir 水库】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": true,
+          "mark": "【therefore 因此】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": true,
+          "mark": "【ridiculous 可笑的】"
+        },
+        {
+          "word": "get down to",
+          "gloss": "认真对待",
+          "first": true,
+          "mark": "【get down to 认真对待】"
+        },
+        {
+          "word": "maternity leave",
+          "gloss": "产假",
+          "first": true,
+          "mark": "【maternity leave 产假】"
+        },
+        {
+          "word": "be on one's feet",
+          "gloss": "站",
+          "first": true,
+          "mark": "【be on one's feet 站】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": true,
+          "mark": "【born 出世】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": true,
+          "mark": "【despise 轻视】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【aircraft 飞机】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": true,
+          "mark": "【software 软件】"
+        },
+        {
+          "word": "loneliness",
+          "gloss": "寂寞",
+          "first": true,
+          "mark": "【loneliness 寂寞】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "italy",
+          "gloss": "意大利",
+          "first": false,
+          "mark": "italy【意大利】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "rundown",
+          "gloss": "裁减",
+          "first": false,
+          "mark": "rundown【裁减】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "suffuse",
+          "gloss": "充满",
+          "first": false,
+          "mark": "suffuse【充满】"
+        },
+        {
+          "word": "discreet",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "discreet【谨慎的】"
+        },
+        {
+          "word": "drone on",
+          "gloss": "不断地咕哝",
+          "first": false,
+          "mark": "drone on【不断地咕哝】"
+        },
+        {
+          "word": "jot down",
+          "gloss": "草草记下",
+          "first": false,
+          "mark": "jot down【草草记下】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "get down to",
+          "gloss": "认真对待",
+          "first": false,
+          "mark": "get down to【认真对待】"
+        },
+        {
+          "word": "maternity leave",
+          "gloss": "产假",
+          "first": false,
+          "mark": "maternity leave【产假】"
+        },
+        {
+          "word": "be on one's feet",
+          "gloss": "站",
+          "first": false,
+          "mark": "be on one's feet【站】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "italy",
+          "gloss": "意大利",
+          "first": false,
+          "mark": "italy【意大利】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "rundown",
+          "gloss": "裁减",
+          "first": false,
+          "mark": "rundown【裁减】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "suffuse",
+          "gloss": "充满",
+          "first": false,
+          "mark": "suffuse【充满】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "drone on",
+          "gloss": "不断地咕哝",
+          "first": false,
+          "mark": "drone on【不断地咕哝】"
+        },
+        {
+          "word": "jot down",
+          "gloss": "草草记下",
+          "first": false,
+          "mark": "jot down【草草记下】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "argentina",
+          "gloss": "阿根廷",
+          "first": false,
+          "mark": "argentina【阿根廷】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "loneliness",
+          "gloss": "寂寞",
+          "first": false,
+          "mark": "loneliness【寂寞】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "maternity leave",
+          "gloss": "产假",
+          "first": false,
+          "mark": "maternity leave【产假】"
+        },
+        {
+          "word": "be on one's feet",
+          "gloss": "站",
+          "first": false,
+          "mark": "be on one's feet【站】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "rundown",
+          "gloss": "裁减",
+          "first": false,
+          "mark": "rundown【裁减】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "suffuse",
+          "gloss": "充满",
+          "first": false,
+          "mark": "suffuse【充满】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "discreet",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "discreet【谨慎的】"
+        },
+        {
+          "word": "jot down",
+          "gloss": "草草记下",
+          "first": false,
+          "mark": "jot down【草草记下】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "argentina",
+          "gloss": "阿根廷",
+          "first": false,
+          "mark": "argentina【阿根廷】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "loneliness",
+          "gloss": "寂寞",
+          "first": false,
+          "mark": "loneliness【寂寞】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "get down to",
+          "gloss": "认真对待",
+          "first": false,
+          "mark": "get down to【认真对待】"
+        },
+        {
+          "word": "be on one's feet",
+          "gloss": "站",
+          "first": false,
+          "mark": "be on one's feet【站】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "italy",
+          "gloss": "意大利",
+          "first": false,
+          "mark": "italy【意大利】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "rundown",
+          "gloss": "裁减",
+          "first": false,
+          "mark": "rundown【裁减】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "suffuse",
+          "gloss": "充满",
+          "first": false,
+          "mark": "suffuse【充满】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "discreet",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "discreet【谨慎的】"
+        },
+        {
+          "word": "drone on",
+          "gloss": "不断地咕哝",
+          "first": false,
+          "mark": "drone on【不断地咕哝】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "argentina",
+          "gloss": "阿根廷",
+          "first": false,
+          "mark": "argentina【阿根廷】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "loneliness",
+          "gloss": "寂寞",
+          "first": false,
+          "mark": "loneliness【寂寞】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "get down to",
+          "gloss": "认真对待",
+          "first": false,
+          "mark": "get down to【认真对待】"
+        },
+        {
+          "word": "maternity leave",
+          "gloss": "产假",
+          "first": false,
+          "mark": "maternity leave【产假】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "italy",
+          "gloss": "意大利",
+          "first": false,
+          "mark": "italy【意大利】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "suffuse",
+          "gloss": "充满",
+          "first": false,
+          "mark": "suffuse【充满】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "discreet",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "discreet【谨慎的】"
+        },
+        {
+          "word": "drone on",
+          "gloss": "不断地咕哝",
+          "first": false,
+          "mark": "drone on【不断地咕哝】"
+        },
+        {
+          "word": "jot down",
+          "gloss": "草草记下",
+          "first": false,
+          "mark": "jot down【草草记下】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "argentina",
+          "gloss": "阿根廷",
+          "first": false,
+          "mark": "argentina【阿根廷】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "loneliness",
+          "gloss": "寂寞",
+          "first": false,
+          "mark": "loneliness【寂寞】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "get down to",
+          "gloss": "认真对待",
+          "first": false,
+          "mark": "get down to【认真对待】"
+        },
+        {
+          "word": "maternity leave",
+          "gloss": "产假",
+          "first": false,
+          "mark": "maternity leave【产假】"
+        },
+        {
+          "word": "be on one's feet",
+          "gloss": "站",
+          "first": false,
+          "mark": "be on one's feet【站】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "italy",
+          "gloss": "意大利",
+          "first": false,
+          "mark": "italy【意大利】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "rundown",
+          "gloss": "裁减",
+          "first": false,
+          "mark": "rundown【裁减】"
+        },
+        {
+          "word": "suffuse",
+          "gloss": "充满",
+          "first": false,
+          "mark": "suffuse【充满】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "discreet",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "discreet【谨慎的】"
+        },
+        {
+          "word": "drone on",
+          "gloss": "不断地咕哝",
+          "first": false,
+          "mark": "drone on【不断地咕哝】"
+        },
+        {
+          "word": "jot down",
+          "gloss": "草草记下",
+          "first": false,
+          "mark": "jot down【草草记下】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "argentina",
+          "gloss": "阿根廷",
+          "first": false,
+          "mark": "argentina【阿根廷】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "loneliness",
+          "gloss": "寂寞",
+          "first": false,
+          "mark": "loneliness【寂寞】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "get down to",
+          "gloss": "认真对待",
+          "first": false,
+          "mark": "get down to【认真对待】"
+        },
+        {
+          "word": "maternity leave",
+          "gloss": "产假",
+          "first": false,
+          "mark": "maternity leave【产假】"
+        },
+        {
+          "word": "be on one's feet",
+          "gloss": "站",
+          "first": false,
+          "mark": "be on one's feet【站】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "italy",
+          "gloss": "意大利",
+          "first": false,
+          "mark": "italy【意大利】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "rundown",
+          "gloss": "裁减",
+          "first": false,
+          "mark": "rundown【裁减】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "communal",
+          "gloss": "公共的",
+          "first": false,
+          "mark": "communal【公共的】"
+        },
+        {
+          "word": "discreet",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "discreet【谨慎的】"
+        },
+        {
+          "word": "drone on",
+          "gloss": "不断地咕哝",
+          "first": false,
+          "mark": "drone on【不断地咕哝】"
+        },
+        {
+          "word": "jot down",
+          "gloss": "草草记下",
+          "first": false,
+          "mark": "jot down【草草记下】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "argentina",
+          "gloss": "阿根廷",
+          "first": false,
+          "mark": "argentina【阿根廷】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "loneliness",
+          "gloss": "寂寞",
+          "first": false,
+          "mark": "loneliness【寂寞】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        },
+        {
+          "word": "get down to",
+          "gloss": "认真对待",
+          "first": false,
+          "mark": "get down to【认真对待】"
+        },
+        {
+          "word": "maternity leave",
+          "gloss": "产假",
+          "first": false,
+          "mark": "maternity leave【产假】"
+        },
+        {
+          "word": "be on one's feet",
+          "gloss": "站",
+          "first": false,
+          "mark": "be on one's feet【站】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "born",
+      "gloss": "出世",
+      "first_ch": 2
+    },
+    {
+      "word": "week",
+      "gloss": "周",
+      "first_ch": 1
+    },
+    {
+      "word": "arena",
+      "gloss": "舞台",
+      "first_ch": 1
+    },
+    {
+      "word": "italy",
+      "gloss": "意大利",
+      "first_ch": 1
+    },
+    {
+      "word": "twice",
+      "gloss": "两次",
+      "first_ch": 1
+    },
+    {
+      "word": "canada",
+      "gloss": "加拿大",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "enmesh",
+      "gloss": "使绊住",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 2
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 1
+    },
+    {
+      "word": "phrase",
+      "gloss": "短语",
+      "first_ch": 1
+    },
+    {
+      "word": "recent",
+      "gloss": "最近的",
+      "first_ch": 1
+    },
+    {
+      "word": "remind",
+      "gloss": "提醒",
+      "first_ch": 1
+    },
+    {
+      "word": "urgent",
+      "gloss": "紧急的",
+      "first_ch": 1
+    },
+    {
+      "word": "austria",
+      "gloss": "奥地利",
+      "first_ch": 1
+    },
+    {
+      "word": "courage",
+      "gloss": "勇气",
+      "first_ch": 1
+    },
+    {
+      "word": "despise",
+      "gloss": "轻视",
+      "first_ch": 2
+    },
+    {
+      "word": "foolish",
+      "gloss": "愚蠢的",
+      "first_ch": 1
+    },
+    {
+      "word": "fragile",
+      "gloss": "脆的",
+      "first_ch": 1
+    },
+    {
+      "word": "germany",
+      "gloss": "德国",
+      "first_ch": 1
+    },
+    {
+      "word": "however",
+      "gloss": "无论以何种方",
+      "first_ch": 1
+    },
+    {
+      "word": "rundown",
+      "gloss": "裁减",
+      "first_ch": 1
+    },
+    {
+      "word": "stretch",
+      "gloss": "伸展",
+      "first_ch": 1
+    },
+    {
+      "word": "suffuse",
+      "gloss": "充满",
+      "first_ch": 1
+    },
+    {
+      "word": "aircraft",
+      "gloss": "飞机",
+      "first_ch": 2
+    },
+    {
+      "word": "communal",
+      "gloss": "公共的",
+      "first_ch": 1
+    },
+    {
+      "word": "discreet",
+      "gloss": "谨慎的",
+      "first_ch": 1
+    },
+    {
+      "word": "drone on",
+      "gloss": "不断地咕哝",
+      "first_ch": 1
+    },
+    {
+      "word": "jot down",
+      "gloss": "草草记下",
+      "first_ch": 1
+    },
+    {
+      "word": "numerous",
+      "gloss": "许多的",
+      "first_ch": 1
+    },
+    {
+      "word": "password",
+      "gloss": "密码",
+      "first_ch": 1
+    },
+    {
+      "word": "province",
+      "gloss": "省",
+      "first_ch": 1
+    },
+    {
+      "word": "software",
+      "gloss": "软件",
+      "first_ch": 2
+    },
+    {
+      "word": "argentina",
+      "gloss": "阿根廷",
+      "first_ch": 1
+    },
+    {
+      "word": "celebrity",
+      "gloss": "名人",
+      "first_ch": 1
+    },
+    {
+      "word": "expensive",
+      "gloss": "昂贵的",
+      "first_ch": 1
+    },
+    {
+      "word": "neighbour",
+      "gloss": "邻居",
+      "first_ch": 1
+    },
+    {
+      "word": "outskirts",
+      "gloss": "市郊",
+      "first_ch": 1
+    },
+    {
+      "word": "reservoir",
+      "gloss": "水库",
+      "first_ch": 1
+    },
+    {
+      "word": "therefore",
+      "gloss": "因此",
+      "first_ch": 1
+    },
+    {
+      "word": "loneliness",
+      "gloss": "寂寞",
+      "first_ch": 2
+    },
+    {
+      "word": "ridiculous",
+      "gloss": "可笑的",
+      "first_ch": 1
+    },
+    {
+      "word": "get down to",
+      "gloss": "认真对待",
+      "first_ch": 1
+    },
+    {
+      "word": "maternity leave",
+      "gloss": "产假",
+      "first_ch": 1
+    },
+    {
+      "word": "be on one's feet",
+      "gloss": "站",
+      "first_ch": 1
+    }
+  ]
+}

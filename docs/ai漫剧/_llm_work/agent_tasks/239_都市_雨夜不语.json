@@ -1,0 +1,1099 @@
+{
+  "file": "239_都市_雨夜不语.md",
+  "book_id": "lilinji_542e503fbf577ba0",
+  "book_title": "KET核心词 巧记速练",
+  "novel_title": "雨夜不语",
+  "genre": "都市",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": true,
+          "mark": "【hockey 曲棍球】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": true,
+          "mark": "【anymore 再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": true,
+          "mark": "【biology 生物】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": true,
+          "mark": "【england 英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "iceland",
+          "gloss": "冰岛",
+          "first": true,
+          "mark": "【iceland 冰岛】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": true,
+          "mark": "【actually 实际上】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": true,
+          "mark": "【bookshop 书店】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": true,
+          "mark": "【cupboard 碗柜】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": true,
+          "mark": "【download 下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": true,
+          "mark": "【internet 因特网】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": true,
+          "mark": "【badminton 羽毛球】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": true,
+          "mark": "【delicious 美味的】"
+        },
+        {
+          "word": "hairdryer",
+          "gloss": "吹风机",
+          "first": true,
+          "mark": "【hairdryer 吹风机】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": true,
+          "mark": "【kilometre 公里】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": true,
+          "mark": "【afterwards 后来】"
+        },
+        {
+          "word": "cell phone",
+          "gloss": "手机",
+          "first": true,
+          "mark": "【cell phone 手机】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "grandad",
+          "gloss": "爷爷",
+          "first": true,
+          "mark": "【grandad 爷爷】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": true,
+          "mark": "【chopstick 筷子】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "hairdryer",
+          "gloss": "吹风机",
+          "first": false,
+          "mark": "hairdryer【吹风机】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "cell phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "cell phone【手机】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "grandad",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandad【爷爷】"
+        },
+        {
+          "word": "iceland",
+          "gloss": "冰岛",
+          "first": false,
+          "mark": "iceland【冰岛】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "cell phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "cell phone【手机】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "grandad",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandad【爷爷】"
+        },
+        {
+          "word": "iceland",
+          "gloss": "冰岛",
+          "first": false,
+          "mark": "iceland【冰岛】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "hairdryer",
+          "gloss": "吹风机",
+          "first": false,
+          "mark": "hairdryer【吹风机】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "cell phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "cell phone【手机】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "grandad",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandad【爷爷】"
+        },
+        {
+          "word": "iceland",
+          "gloss": "冰岛",
+          "first": false,
+          "mark": "iceland【冰岛】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "hairdryer",
+          "gloss": "吹风机",
+          "first": false,
+          "mark": "hairdryer【吹风机】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "cell phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "cell phone【手机】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "grandad",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandad【爷爷】"
+        },
+        {
+          "word": "iceland",
+          "gloss": "冰岛",
+          "first": false,
+          "mark": "iceland【冰岛】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "hairdryer",
+          "gloss": "吹风机",
+          "first": false,
+          "mark": "hairdryer【吹风机】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "grandad",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandad【爷爷】"
+        },
+        {
+          "word": "iceland",
+          "gloss": "冰岛",
+          "first": false,
+          "mark": "iceland【冰岛】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "hairdryer",
+          "gloss": "吹风机",
+          "first": false,
+          "mark": "hairdryer【吹风机】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "cell phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "cell phone【手机】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "grandad",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandad【爷爷】"
+        },
+        {
+          "word": "iceland",
+          "gloss": "冰岛",
+          "first": false,
+          "mark": "iceland【冰岛】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "hairdryer",
+          "gloss": "吹风机",
+          "first": false,
+          "mark": "hairdryer【吹风机】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "cell phone",
+          "gloss": "手机",
+          "first": false,
+          "mark": "cell phone【手机】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 2
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "hockey",
+      "gloss": "曲棍球",
+      "first_ch": 1
+    },
+    {
+      "word": "anymore",
+      "gloss": "再也不",
+      "first_ch": 1
+    },
+    {
+      "word": "biology",
+      "gloss": "生物",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "england",
+      "gloss": "英格兰",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "grandad",
+      "gloss": "爷爷",
+      "first_ch": 2
+    },
+    {
+      "word": "iceland",
+      "gloss": "冰岛",
+      "first_ch": 1
+    },
+    {
+      "word": "actually",
+      "gloss": "实际上",
+      "first_ch": 1
+    },
+    {
+      "word": "bookshop",
+      "gloss": "书店",
+      "first_ch": 1
+    },
+    {
+      "word": "cupboard",
+      "gloss": "碗柜",
+      "first_ch": 1
+    },
+    {
+      "word": "download",
+      "gloss": "下载",
+      "first_ch": 1
+    },
+    {
+      "word": "internet",
+      "gloss": "因特网",
+      "first_ch": 1
+    },
+    {
+      "word": "badminton",
+      "gloss": "羽毛球",
+      "first_ch": 1
+    },
+    {
+      "word": "chopstick",
+      "gloss": "筷子",
+      "first_ch": 2
+    },
+    {
+      "word": "delicious",
+      "gloss": "美味的",
+      "first_ch": 1
+    },
+    {
+      "word": "hairdryer",
+      "gloss": "吹风机",
+      "first_ch": 1
+    },
+    {
+      "word": "kilometre",
+      "gloss": "公里",
+      "first_ch": 1
+    },
+    {
+      "word": "afterwards",
+      "gloss": "后来",
+      "first_ch": 1
+    },
+    {
+      "word": "cell phone",
+      "gloss": "手机",
+      "first_ch": 1
+    }
+  ]
+}

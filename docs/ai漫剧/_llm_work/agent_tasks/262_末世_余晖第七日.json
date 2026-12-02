@@ -1,0 +1,1099 @@
+{
+  "file": "262_末世_余晖第七日.md",
+  "book_id": "lilinji_6aa7010f6992bc27",
+  "book_title": "初中英语大纲词汇",
+  "novel_title": "余晖第七日",
+  "genre": "末世",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": true,
+          "mark": "【menu 菜单】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": true,
+          "mark": "【lucky 幸运的】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": true,
+          "mark": "【often 常常】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": true,
+          "mark": "【itself 它自己】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": true,
+          "mark": "【courage 勇气】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": true,
+          "mark": "【grandpa 爷爷】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": true,
+          "mark": "【herself 她自己】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": true,
+          "mark": "【however 无论以何种方】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": true,
+          "mark": "【anything 任何事】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": true,
+          "mark": "【baseball 棒球】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": true,
+          "mark": "【february 二月】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": true,
+          "mark": "【mountain 山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": true,
+          "mark": "【delicious 美味的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": true,
+          "mark": "【everybody 每个人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": true,
+          "mark": "【neighbour 邻居】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": true,
+          "mark": "【chopsticks 筷子】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": true,
+          "mark": "【born 出世】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": true,
+          "mark": "【careful 仔细的】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": true,
+          "mark": "【kilogram 公斤】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "born",
+      "gloss": "出世",
+      "first_ch": 2
+    },
+    {
+      "word": "menu",
+      "gloss": "菜单",
+      "first_ch": 1
+    },
+    {
+      "word": "lucky",
+      "gloss": "幸运的",
+      "first_ch": 1
+    },
+    {
+      "word": "often",
+      "gloss": "常常",
+      "first_ch": 1
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "itself",
+      "gloss": "它自己",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 1
+    },
+    {
+      "word": "careful",
+      "gloss": "仔细的",
+      "first_ch": 2
+    },
+    {
+      "word": "courage",
+      "gloss": "勇气",
+      "first_ch": 1
+    },
+    {
+      "word": "grandpa",
+      "gloss": "爷爷",
+      "first_ch": 1
+    },
+    {
+      "word": "herself",
+      "gloss": "她自己",
+      "first_ch": 1
+    },
+    {
+      "word": "however",
+      "gloss": "无论以何种方",
+      "first_ch": 1
+    },
+    {
+      "word": "anything",
+      "gloss": "任何事",
+      "first_ch": 1
+    },
+    {
+      "word": "baseball",
+      "gloss": "棒球",
+      "first_ch": 1
+    },
+    {
+      "word": "february",
+      "gloss": "二月",
+      "first_ch": 1
+    },
+    {
+      "word": "kilogram",
+      "gloss": "公斤",
+      "first_ch": 2
+    },
+    {
+      "word": "mountain",
+      "gloss": "山",
+      "first_ch": 1
+    },
+    {
+      "word": "delicious",
+      "gloss": "美味的",
+      "first_ch": 1
+    },
+    {
+      "word": "everybody",
+      "gloss": "每个人",
+      "first_ch": 1
+    },
+    {
+      "word": "neighbour",
+      "gloss": "邻居",
+      "first_ch": 1
+    },
+    {
+      "word": "chopsticks",
+      "gloss": "筷子",
+      "first_ch": 1
+    }
+  ]
+}

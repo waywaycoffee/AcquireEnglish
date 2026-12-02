@@ -1,0 +1,2744 @@
+{
+  "file": "355_穿越_旧朝落子.md",
+  "book_id": "lilinji_bbd5e897c52b6f51",
+  "book_title": "专四词汇词以类记",
+  "novel_title": "旧朝落子",
+  "genre": "穿越",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": true,
+          "mark": "【herb 香草】"
+        },
+        {
+          "word": "pail",
+          "gloss": "桶",
+          "first": true,
+          "mark": "【pail 桶】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": true,
+          "mark": "【lucky 幸运的】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": true,
+          "mark": "【waist 腰】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": true,
+          "mark": "【brandy 白兰地酒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": true,
+          "mark": "【devour 吞食】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": true,
+          "mark": "【retina 视网膜】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": true,
+          "mark": "【shorts 短裤】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": true,
+          "mark": "【suburb 郊区】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": true,
+          "mark": "【wallet 钱包】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": true,
+          "mark": "【aspirin 阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【baggage 行李】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": true,
+          "mark": "【despise 轻视】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": true,
+          "mark": "【enquiry 询问】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": true,
+          "mark": "【fragile 脆的】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【luggage 行李】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": true,
+          "mark": "【symptom 症状】"
+        },
+        {
+          "word": "therapy",
+          "gloss": "治疗",
+          "first": true,
+          "mark": "【therapy 治疗】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": true,
+          "mark": "【airfield 飞机场】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": true,
+          "mark": "【appetite 食欲】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【brochure 手册】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": true,
+          "mark": "【cucumber 黄瓜】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": true,
+          "mark": "【cupboard 碗柜】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": true,
+          "mark": "【graceful 优雅的】"
+        },
+        {
+          "word": "medalist",
+          "gloss": "奖牌获得者",
+          "first": true,
+          "mark": "【medalist 奖牌获得者】"
+        },
+        {
+          "word": "ruthless",
+          "gloss": "无情的",
+          "first": true,
+          "mark": "【ruthless 无情的】"
+        },
+        {
+          "word": "spiteful",
+          "gloss": "怀恨的",
+          "first": true,
+          "mark": "【spiteful 怀恨的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": true,
+          "mark": "【addictive 使人上瘾的】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": true,
+          "mark": "【coastline 海岸线】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": true,
+          "mark": "【diversity 多样性】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": true,
+          "mark": "【drugstore 药房】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": true,
+          "mark": "【ferocious 残忍的】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": true,
+          "mark": "【hostility 敌意】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": true,
+          "mark": "【inclusive 包括的】"
+        },
+        {
+          "word": "pessimist",
+          "gloss": "悲观主义者",
+          "first": true,
+          "mark": "【pessimist 悲观主义者】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": true,
+          "mark": "【recollect 回忆】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": true,
+          "mark": "【spectator 观众】"
+        },
+        {
+          "word": "steadfast",
+          "gloss": "坚定的",
+          "first": true,
+          "mark": "【steadfast 坚定的】"
+        },
+        {
+          "word": "undoubted",
+          "gloss": "无疑的",
+          "first": true,
+          "mark": "【undoubted 无疑的】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": true,
+          "mark": "【categorize 分类】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": true,
+          "mark": "【condolence 哀悼】"
+        },
+        {
+          "word": "fingernail",
+          "gloss": "手指甲",
+          "first": true,
+          "mark": "【fingernail 手指甲】"
+        },
+        {
+          "word": "flattering",
+          "gloss": "奉承的",
+          "first": true,
+          "mark": "【flattering 奉承的】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": true,
+          "mark": "【hypothesis 假设】"
+        },
+        {
+          "word": "impatience",
+          "gloss": "急躁",
+          "first": true,
+          "mark": "【impatience 急躁】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": true,
+          "mark": "【inhabitant 居民】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": true,
+          "mark": "【pickpocket 扒手】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": true,
+          "mark": "【respective 分别的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": true,
+          "mark": "【deaf 聋的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": true,
+          "mark": "【dreary 沉闷的】"
+        },
+        {
+          "word": "dustpan",
+          "gloss": "簸箕",
+          "first": true,
+          "mark": "【dustpan 簸箕】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": true,
+          "mark": "【backyard 后院】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": true,
+          "mark": "【thankful 感谢的】"
+        },
+        {
+          "word": "limitedly",
+          "gloss": "有限地",
+          "first": true,
+          "mark": "【limitedly 有限地】"
+        },
+        {
+          "word": "dispassion",
+          "gloss": "冷静",
+          "first": true,
+          "mark": "【dispassion 冷静】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": true,
+          "mark": "【ridiculous 可笑的】"
+        },
+        {
+          "word": "pail",
+          "gloss": "桶",
+          "first": false,
+          "mark": "pail【桶】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "therapy",
+          "gloss": "治疗",
+          "first": false,
+          "mark": "therapy【治疗】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "medalist",
+          "gloss": "奖牌获得者",
+          "first": false,
+          "mark": "medalist【奖牌获得者】"
+        },
+        {
+          "word": "ruthless",
+          "gloss": "无情的",
+          "first": false,
+          "mark": "ruthless【无情的】"
+        },
+        {
+          "word": "spiteful",
+          "gloss": "怀恨的",
+          "first": false,
+          "mark": "spiteful【怀恨的】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "steadfast",
+          "gloss": "坚定的",
+          "first": false,
+          "mark": "steadfast【坚定的】"
+        },
+        {
+          "word": "undoubted",
+          "gloss": "无疑的",
+          "first": false,
+          "mark": "undoubted【无疑的】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "flattering",
+          "gloss": "奉承的",
+          "first": false,
+          "mark": "flattering【奉承的】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "impatience",
+          "gloss": "急躁",
+          "first": false,
+          "mark": "impatience【急躁】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "dustpan",
+          "gloss": "簸箕",
+          "first": false,
+          "mark": "dustpan【簸箕】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "therapy",
+          "gloss": "治疗",
+          "first": false,
+          "mark": "therapy【治疗】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "medalist",
+          "gloss": "奖牌获得者",
+          "first": false,
+          "mark": "medalist【奖牌获得者】"
+        },
+        {
+          "word": "ruthless",
+          "gloss": "无情的",
+          "first": false,
+          "mark": "ruthless【无情的】"
+        },
+        {
+          "word": "spiteful",
+          "gloss": "怀恨的",
+          "first": false,
+          "mark": "spiteful【怀恨的】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "limitedly",
+          "gloss": "有限地",
+          "first": false,
+          "mark": "limitedly【有限地】"
+        },
+        {
+          "word": "pessimist",
+          "gloss": "悲观主义者",
+          "first": false,
+          "mark": "pessimist【悲观主义者】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "steadfast",
+          "gloss": "坚定的",
+          "first": false,
+          "mark": "steadfast【坚定的】"
+        },
+        {
+          "word": "undoubted",
+          "gloss": "无疑的",
+          "first": false,
+          "mark": "undoubted【无疑的】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "dispassion",
+          "gloss": "冷静",
+          "first": false,
+          "mark": "dispassion【冷静】"
+        },
+        {
+          "word": "fingernail",
+          "gloss": "手指甲",
+          "first": false,
+          "mark": "fingernail【手指甲】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "impatience",
+          "gloss": "急躁",
+          "first": false,
+          "mark": "impatience【急躁】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "pail",
+          "gloss": "桶",
+          "first": false,
+          "mark": "pail【桶】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "dustpan",
+          "gloss": "簸箕",
+          "first": false,
+          "mark": "dustpan【簸箕】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "therapy",
+          "gloss": "治疗",
+          "first": false,
+          "mark": "therapy【治疗】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "medalist",
+          "gloss": "奖牌获得者",
+          "first": false,
+          "mark": "medalist【奖牌获得者】"
+        },
+        {
+          "word": "ruthless",
+          "gloss": "无情的",
+          "first": false,
+          "mark": "ruthless【无情的】"
+        },
+        {
+          "word": "spiteful",
+          "gloss": "怀恨的",
+          "first": false,
+          "mark": "spiteful【怀恨的】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "limitedly",
+          "gloss": "有限地",
+          "first": false,
+          "mark": "limitedly【有限地】"
+        },
+        {
+          "word": "pessimist",
+          "gloss": "悲观主义者",
+          "first": false,
+          "mark": "pessimist【悲观主义者】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "steadfast",
+          "gloss": "坚定的",
+          "first": false,
+          "mark": "steadfast【坚定的】"
+        },
+        {
+          "word": "undoubted",
+          "gloss": "无疑的",
+          "first": false,
+          "mark": "undoubted【无疑的】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "dispassion",
+          "gloss": "冷静",
+          "first": false,
+          "mark": "dispassion【冷静】"
+        },
+        {
+          "word": "fingernail",
+          "gloss": "手指甲",
+          "first": false,
+          "mark": "fingernail【手指甲】"
+        },
+        {
+          "word": "flattering",
+          "gloss": "奉承的",
+          "first": false,
+          "mark": "flattering【奉承的】"
+        },
+        {
+          "word": "impatience",
+          "gloss": "急躁",
+          "first": false,
+          "mark": "impatience【急躁】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "pail",
+          "gloss": "桶",
+          "first": false,
+          "mark": "pail【桶】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "dustpan",
+          "gloss": "簸箕",
+          "first": false,
+          "mark": "dustpan【簸箕】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "therapy",
+          "gloss": "治疗",
+          "first": false,
+          "mark": "therapy【治疗】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "medalist",
+          "gloss": "奖牌获得者",
+          "first": false,
+          "mark": "medalist【奖牌获得者】"
+        },
+        {
+          "word": "ruthless",
+          "gloss": "无情的",
+          "first": false,
+          "mark": "ruthless【无情的】"
+        },
+        {
+          "word": "spiteful",
+          "gloss": "怀恨的",
+          "first": false,
+          "mark": "spiteful【怀恨的】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "limitedly",
+          "gloss": "有限地",
+          "first": false,
+          "mark": "limitedly【有限地】"
+        },
+        {
+          "word": "pessimist",
+          "gloss": "悲观主义者",
+          "first": false,
+          "mark": "pessimist【悲观主义者】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "undoubted",
+          "gloss": "无疑的",
+          "first": false,
+          "mark": "undoubted【无疑的】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "dispassion",
+          "gloss": "冷静",
+          "first": false,
+          "mark": "dispassion【冷静】"
+        },
+        {
+          "word": "fingernail",
+          "gloss": "手指甲",
+          "first": false,
+          "mark": "fingernail【手指甲】"
+        },
+        {
+          "word": "flattering",
+          "gloss": "奉承的",
+          "first": false,
+          "mark": "flattering【奉承的】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "pail",
+          "gloss": "桶",
+          "first": false,
+          "mark": "pail【桶】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "dustpan",
+          "gloss": "簸箕",
+          "first": false,
+          "mark": "dustpan【簸箕】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "ruthless",
+          "gloss": "无情的",
+          "first": false,
+          "mark": "ruthless【无情的】"
+        },
+        {
+          "word": "spiteful",
+          "gloss": "怀恨的",
+          "first": false,
+          "mark": "spiteful【怀恨的】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "limitedly",
+          "gloss": "有限地",
+          "first": false,
+          "mark": "limitedly【有限地】"
+        },
+        {
+          "word": "pessimist",
+          "gloss": "悲观主义者",
+          "first": false,
+          "mark": "pessimist【悲观主义者】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "steadfast",
+          "gloss": "坚定的",
+          "first": false,
+          "mark": "steadfast【坚定的】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "dispassion",
+          "gloss": "冷静",
+          "first": false,
+          "mark": "dispassion【冷静】"
+        },
+        {
+          "word": "fingernail",
+          "gloss": "手指甲",
+          "first": false,
+          "mark": "fingernail【手指甲】"
+        },
+        {
+          "word": "flattering",
+          "gloss": "奉承的",
+          "first": false,
+          "mark": "flattering【奉承的】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "impatience",
+          "gloss": "急躁",
+          "first": false,
+          "mark": "impatience【急躁】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "pail",
+          "gloss": "桶",
+          "first": false,
+          "mark": "pail【桶】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "dustpan",
+          "gloss": "簸箕",
+          "first": false,
+          "mark": "dustpan【簸箕】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "therapy",
+          "gloss": "治疗",
+          "first": false,
+          "mark": "therapy【治疗】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "medalist",
+          "gloss": "奖牌获得者",
+          "first": false,
+          "mark": "medalist【奖牌获得者】"
+        },
+        {
+          "word": "spiteful",
+          "gloss": "怀恨的",
+          "first": false,
+          "mark": "spiteful【怀恨的】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "limitedly",
+          "gloss": "有限地",
+          "first": false,
+          "mark": "limitedly【有限地】"
+        },
+        {
+          "word": "pessimist",
+          "gloss": "悲观主义者",
+          "first": false,
+          "mark": "pessimist【悲观主义者】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "steadfast",
+          "gloss": "坚定的",
+          "first": false,
+          "mark": "steadfast【坚定的】"
+        },
+        {
+          "word": "undoubted",
+          "gloss": "无疑的",
+          "first": false,
+          "mark": "undoubted【无疑的】"
+        },
+        {
+          "word": "condolence",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "condolence【哀悼】"
+        },
+        {
+          "word": "dispassion",
+          "gloss": "冷静",
+          "first": false,
+          "mark": "dispassion【冷静】"
+        },
+        {
+          "word": "fingernail",
+          "gloss": "手指甲",
+          "first": false,
+          "mark": "fingernail【手指甲】"
+        },
+        {
+          "word": "flattering",
+          "gloss": "奉承的",
+          "first": false,
+          "mark": "flattering【奉承的】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "impatience",
+          "gloss": "急躁",
+          "first": false,
+          "mark": "impatience【急躁】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "pail",
+          "gloss": "桶",
+          "first": false,
+          "mark": "pail【桶】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "dustpan",
+          "gloss": "簸箕",
+          "first": false,
+          "mark": "dustpan【簸箕】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "therapy",
+          "gloss": "治疗",
+          "first": false,
+          "mark": "therapy【治疗】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "medalist",
+          "gloss": "奖牌获得者",
+          "first": false,
+          "mark": "medalist【奖牌获得者】"
+        },
+        {
+          "word": "ruthless",
+          "gloss": "无情的",
+          "first": false,
+          "mark": "ruthless【无情的】"
+        },
+        {
+          "word": "thankful",
+          "gloss": "感谢的",
+          "first": false,
+          "mark": "thankful【感谢的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "ferocious",
+          "gloss": "残忍的",
+          "first": false,
+          "mark": "ferocious【残忍的】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "limitedly",
+          "gloss": "有限地",
+          "first": false,
+          "mark": "limitedly【有限地】"
+        },
+        {
+          "word": "pessimist",
+          "gloss": "悲观主义者",
+          "first": false,
+          "mark": "pessimist【悲观主义者】"
+        },
+        {
+          "word": "recollect",
+          "gloss": "回忆",
+          "first": false,
+          "mark": "recollect【回忆】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "steadfast",
+          "gloss": "坚定的",
+          "first": false,
+          "mark": "steadfast【坚定的】"
+        },
+        {
+          "word": "undoubted",
+          "gloss": "无疑的",
+          "first": false,
+          "mark": "undoubted【无疑的】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "dispassion",
+          "gloss": "冷静",
+          "first": false,
+          "mark": "dispassion【冷静】"
+        },
+        {
+          "word": "fingernail",
+          "gloss": "手指甲",
+          "first": false,
+          "mark": "fingernail【手指甲】"
+        },
+        {
+          "word": "flattering",
+          "gloss": "奉承的",
+          "first": false,
+          "mark": "flattering【奉承的】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "impatience",
+          "gloss": "急躁",
+          "first": false,
+          "mark": "impatience【急躁】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "deaf",
+      "gloss": "聋的",
+      "first_ch": 2
+    },
+    {
+      "word": "herb",
+      "gloss": "香草",
+      "first_ch": 1
+    },
+    {
+      "word": "pail",
+      "gloss": "桶",
+      "first_ch": 1
+    },
+    {
+      "word": "lucky",
+      "gloss": "幸运的",
+      "first_ch": 1
+    },
+    {
+      "word": "waist",
+      "gloss": "腰",
+      "first_ch": 1
+    },
+    {
+      "word": "brandy",
+      "gloss": "白兰地酒",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "devour",
+      "gloss": "吞食",
+      "first_ch": 1
+    },
+    {
+      "word": "dreary",
+      "gloss": "沉闷的",
+      "first_ch": 2
+    },
+    {
+      "word": "retina",
+      "gloss": "视网膜",
+      "first_ch": 1
+    },
+    {
+      "word": "shorts",
+      "gloss": "短裤",
+      "first_ch": 1
+    },
+    {
+      "word": "suburb",
+      "gloss": "郊区",
+      "first_ch": 1
+    },
+    {
+      "word": "wallet",
+      "gloss": "钱包",
+      "first_ch": 1
+    },
+    {
+      "word": "aspirin",
+      "gloss": "阿司匹林",
+      "first_ch": 1
+    },
+    {
+      "word": "baggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "despise",
+      "gloss": "轻视",
+      "first_ch": 1
+    },
+    {
+      "word": "dustpan",
+      "gloss": "簸箕",
+      "first_ch": 2
+    },
+    {
+      "word": "enquiry",
+      "gloss": "询问",
+      "first_ch": 1
+    },
+    {
+      "word": "fragile",
+      "gloss": "脆的",
+      "first_ch": 1
+    },
+    {
+      "word": "luggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "symptom",
+      "gloss": "症状",
+      "first_ch": 1
+    },
+    {
+      "word": "therapy",
+      "gloss": "治疗",
+      "first_ch": 1
+    },
+    {
+      "word": "airfield",
+      "gloss": "飞机场",
+      "first_ch": 1
+    },
+    {
+      "word": "appetite",
+      "gloss": "食欲",
+      "first_ch": 1
+    },
+    {
+      "word": "backyard",
+      "gloss": "后院",
+      "first_ch": 2
+    },
+    {
+      "word": "brochure",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "cucumber",
+      "gloss": "黄瓜",
+      "first_ch": 1
+    },
+    {
+      "word": "cupboard",
+      "gloss": "碗柜",
+      "first_ch": 1
+    },
+    {
+      "word": "graceful",
+      "gloss": "优雅的",
+      "first_ch": 1
+    },
+    {
+      "word": "medalist",
+      "gloss": "奖牌获得者",
+      "first_ch": 1
+    },
+    {
+      "word": "ruthless",
+      "gloss": "无情的",
+      "first_ch": 1
+    },
+    {
+      "word": "spiteful",
+      "gloss": "怀恨的",
+      "first_ch": 1
+    },
+    {
+      "word": "thankful",
+      "gloss": "感谢的",
+      "first_ch": 2
+    },
+    {
+      "word": "addictive",
+      "gloss": "使人上瘾的",
+      "first_ch": 1
+    },
+    {
+      "word": "coastline",
+      "gloss": "海岸线",
+      "first_ch": 1
+    },
+    {
+      "word": "diversity",
+      "gloss": "多样性",
+      "first_ch": 1
+    },
+    {
+      "word": "drugstore",
+      "gloss": "药房",
+      "first_ch": 1
+    },
+    {
+      "word": "ferocious",
+      "gloss": "残忍的",
+      "first_ch": 1
+    },
+    {
+      "word": "hostility",
+      "gloss": "敌意",
+      "first_ch": 1
+    },
+    {
+      "word": "inclusive",
+      "gloss": "包括的",
+      "first_ch": 1
+    },
+    {
+      "word": "limitedly",
+      "gloss": "有限地",
+      "first_ch": 2
+    },
+    {
+      "word": "pessimist",
+      "gloss": "悲观主义者",
+      "first_ch": 1
+    },
+    {
+      "word": "recollect",
+      "gloss": "回忆",
+      "first_ch": 1
+    },
+    {
+      "word": "spectator",
+      "gloss": "观众",
+      "first_ch": 1
+    },
+    {
+      "word": "steadfast",
+      "gloss": "坚定的",
+      "first_ch": 1
+    },
+    {
+      "word": "undoubted",
+      "gloss": "无疑的",
+      "first_ch": 1
+    },
+    {
+      "word": "categorize",
+      "gloss": "分类",
+      "first_ch": 1
+    },
+    {
+      "word": "condolence",
+      "gloss": "哀悼",
+      "first_ch": 1
+    },
+    {
+      "word": "dispassion",
+      "gloss": "冷静",
+      "first_ch": 2
+    },
+    {
+      "word": "fingernail",
+      "gloss": "手指甲",
+      "first_ch": 1
+    },
+    {
+      "word": "flattering",
+      "gloss": "奉承的",
+      "first_ch": 1
+    },
+    {
+      "word": "hypothesis",
+      "gloss": "假设",
+      "first_ch": 1
+    },
+    {
+      "word": "impatience",
+      "gloss": "急躁",
+      "first_ch": 1
+    },
+    {
+      "word": "inhabitant",
+      "gloss": "居民",
+      "first_ch": 1
+    },
+    {
+      "word": "pickpocket",
+      "gloss": "扒手",
+      "first_ch": 1
+    },
+    {
+      "word": "respective",
+      "gloss": "分别的",
+      "first_ch": 1
+    },
+    {
+      "word": "ridiculous",
+      "gloss": "可笑的",
+      "first_ch": 2
+    }
+  ]
+}

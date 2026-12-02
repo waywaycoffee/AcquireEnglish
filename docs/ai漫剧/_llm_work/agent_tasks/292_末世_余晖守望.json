@@ -1,0 +1,1663 @@
+{
+  "file": "292_末世_余晖守望.md",
+  "book_id": "lilinji_81bced45090a189d",
+  "book_title": "PASS图解速记高中词汇乱序版",
+  "novel_title": "余晖守望",
+  "genre": "末世",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": true,
+          "mark": "【chef 厨师】"
+        },
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": true,
+          "mark": "【coke 可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": true,
+          "mark": "【deaf 聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": true,
+          "mark": "【herb 香草】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": true,
+          "mark": "【lung 肺】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": true,
+          "mark": "【cigar 雪茄】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": true,
+          "mark": "【crowd 群众】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": true,
+          "mark": "【ripen 使成熟】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": true,
+          "mark": "【theft 盗窃】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": true,
+          "mark": "【ending 结局】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【injure 伤害】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": true,
+          "mark": "【urgent 紧急的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": true,
+          "mark": "【brewery 啤酒厂】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": true,
+          "mark": "【dynasty 王朝】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": true,
+          "mark": "【however 无论以何种方】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": true,
+          "mark": "【kingdom 王国】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【luggage 行李】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": true,
+          "mark": "【postman 邮递员】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": true,
+          "mark": "【realise 实现】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": true,
+          "mark": "【symptom 症状】"
+        },
+        {
+          "word": "oilfield",
+          "gloss": "油田",
+          "first": true,
+          "mark": "【oilfield 油田】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": true,
+          "mark": "【province 省】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": true,
+          "mark": "【religion 宗教】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": true,
+          "mark": "【suitable 适当的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": true,
+          "mark": "【cafeteria 自助餐厅】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": true,
+          "mark": "【gymnasium 体育馆】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": true,
+          "mark": "【pollution 污染】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": true,
+          "mark": "【discussion 讨论】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": true,
+          "mark": "【atom 原子】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": true,
+          "mark": "【fibre 纤维】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": true,
+          "mark": "【careful 仔细的】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": true,
+          "mark": "【website 网站】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": true,
+          "mark": "【afterwards 后来】"
+        },
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "oilfield",
+          "gloss": "油田",
+          "first": false,
+          "mark": "oilfield【油田】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "oilfield",
+          "gloss": "油田",
+          "first": false,
+          "mark": "oilfield【油田】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "oilfield",
+          "gloss": "油田",
+          "first": false,
+          "mark": "oilfield【油田】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "oilfield",
+          "gloss": "油田",
+          "first": false,
+          "mark": "oilfield【油田】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "oilfield",
+          "gloss": "油田",
+          "first": false,
+          "mark": "oilfield【油田】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "oilfield",
+          "gloss": "油田",
+          "first": false,
+          "mark": "oilfield【油田】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "suitable",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "suitable【适当的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "atom",
+      "gloss": "原子",
+      "first_ch": 2
+    },
+    {
+      "word": "chef",
+      "gloss": "厨师",
+      "first_ch": 1
+    },
+    {
+      "word": "coke",
+      "gloss": "可口可乐",
+      "first_ch": 1
+    },
+    {
+      "word": "deaf",
+      "gloss": "聋的",
+      "first_ch": 1
+    },
+    {
+      "word": "herb",
+      "gloss": "香草",
+      "first_ch": 1
+    },
+    {
+      "word": "lung",
+      "gloss": "肺",
+      "first_ch": 1
+    },
+    {
+      "word": "cigar",
+      "gloss": "雪茄",
+      "first_ch": 1
+    },
+    {
+      "word": "crowd",
+      "gloss": "群众",
+      "first_ch": 1
+    },
+    {
+      "word": "fibre",
+      "gloss": "纤维",
+      "first_ch": 2
+    },
+    {
+      "word": "ripen",
+      "gloss": "使成熟",
+      "first_ch": 1
+    },
+    {
+      "word": "theft",
+      "gloss": "盗窃",
+      "first_ch": 1
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "ending",
+      "gloss": "结局",
+      "first_ch": 1
+    },
+    {
+      "word": "injure",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "urgent",
+      "gloss": "紧急的",
+      "first_ch": 1
+    },
+    {
+      "word": "brewery",
+      "gloss": "啤酒厂",
+      "first_ch": 1
+    },
+    {
+      "word": "careful",
+      "gloss": "仔细的",
+      "first_ch": 2
+    },
+    {
+      "word": "dynasty",
+      "gloss": "王朝",
+      "first_ch": 1
+    },
+    {
+      "word": "however",
+      "gloss": "无论以何种方",
+      "first_ch": 1
+    },
+    {
+      "word": "kingdom",
+      "gloss": "王国",
+      "first_ch": 1
+    },
+    {
+      "word": "luggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "postman",
+      "gloss": "邮递员",
+      "first_ch": 1
+    },
+    {
+      "word": "realise",
+      "gloss": "实现",
+      "first_ch": 1
+    },
+    {
+      "word": "symptom",
+      "gloss": "症状",
+      "first_ch": 1
+    },
+    {
+      "word": "website",
+      "gloss": "网站",
+      "first_ch": 2
+    },
+    {
+      "word": "oilfield",
+      "gloss": "油田",
+      "first_ch": 1
+    },
+    {
+      "word": "province",
+      "gloss": "省",
+      "first_ch": 1
+    },
+    {
+      "word": "religion",
+      "gloss": "宗教",
+      "first_ch": 1
+    },
+    {
+      "word": "suitable",
+      "gloss": "适当的",
+      "first_ch": 1
+    },
+    {
+      "word": "cafeteria",
+      "gloss": "自助餐厅",
+      "first_ch": 1
+    },
+    {
+      "word": "gymnasium",
+      "gloss": "体育馆",
+      "first_ch": 1
+    },
+    {
+      "word": "pollution",
+      "gloss": "污染",
+      "first_ch": 1
+    },
+    {
+      "word": "afterwards",
+      "gloss": "后来",
+      "first_ch": 2
+    },
+    {
+      "word": "discussion",
+      "gloss": "讨论",
+      "first_ch": 1
+    }
+  ]
+}

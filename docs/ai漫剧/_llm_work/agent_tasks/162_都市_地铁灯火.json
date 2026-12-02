@@ -1,0 +1,2180 @@
+{
+  "file": "162_都市_地铁灯火.md",
+  "book_id": "lilinji_0637cae09701bcfa",
+  "book_title": "郭崇兴考研精读版",
+  "novel_title": "地铁灯火",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": true,
+          "mark": "【exam 考试】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": true,
+          "mark": "【poem 诗】"
+        },
+        {
+          "word": "soda",
+          "gloss": "苏打",
+          "first": true,
+          "mark": "【soda 苏打】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": true,
+          "mark": "【tiny 微小的】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": true,
+          "mark": "【amaze 使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": true,
+          "mark": "【ankle 踝关节】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": true,
+          "mark": "【crowd 群众】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": true,
+          "mark": "【money 钱】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": true,
+          "mark": "【often 常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": true,
+          "mark": "【owner 所有者】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": true,
+          "mark": "【photo 照片】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": true,
+          "mark": "【quite 很】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": true,
+          "mark": "【width 宽度】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": true,
+          "mark": "【phrase 短语】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": true,
+          "mark": "【remind 提醒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": true,
+          "mark": "【street 街道】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": true,
+          "mark": "【tennis 网球】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": true,
+          "mark": "【waiter 服务员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": true,
+          "mark": "【butcher 屠夫】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": true,
+          "mark": "【deprive 使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": true,
+          "mark": "【enquiry 询问】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": true,
+          "mark": "【foolish 愚蠢的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【include 包含】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": true,
+          "mark": "【postman 邮递员】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": true,
+          "mark": "【creative 创造性的】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": true,
+          "mark": "【cucumber 黄瓜】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": true,
+          "mark": "【kilogram 公斤】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": true,
+          "mark": "【lavatory 厕所】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": true,
+          "mark": "【musician 音乐家】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": true,
+          "mark": "【yourself 你自己】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": true,
+          "mark": "【afterward 以后】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": true,
+          "mark": "【confident 自信的】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": true,
+          "mark": "【historian 历史学家】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": true,
+          "mark": "【scientist 科学家】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": true,
+          "mark": "【headmaster 校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【permission 允许】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": true,
+          "mark": "【beer 啤酒】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": true,
+          "mark": "【maths 数学】"
+        },
+        {
+          "word": "madame",
+          "gloss": "夫人",
+          "first": true,
+          "mark": "【madame 夫人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": true,
+          "mark": "【employee 雇员】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": true,
+          "mark": "【delicious 美味的】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "soda",
+          "gloss": "苏打",
+          "first": false,
+          "mark": "soda【苏打】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "soda",
+          "gloss": "苏打",
+          "first": false,
+          "mark": "soda【苏打】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "madame",
+          "gloss": "夫人",
+          "first": false,
+          "mark": "madame【夫人】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "madame",
+          "gloss": "夫人",
+          "first": false,
+          "mark": "madame【夫人】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "soda",
+          "gloss": "苏打",
+          "first": false,
+          "mark": "soda【苏打】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "madame",
+          "gloss": "夫人",
+          "first": false,
+          "mark": "madame【夫人】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "soda",
+          "gloss": "苏打",
+          "first": false,
+          "mark": "soda【苏打】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "madame",
+          "gloss": "夫人",
+          "first": false,
+          "mark": "madame【夫人】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "soda",
+          "gloss": "苏打",
+          "first": false,
+          "mark": "soda【苏打】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "madame",
+          "gloss": "夫人",
+          "first": false,
+          "mark": "madame【夫人】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "soda",
+          "gloss": "苏打",
+          "first": false,
+          "mark": "soda【苏打】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "madame",
+          "gloss": "夫人",
+          "first": false,
+          "mark": "madame【夫人】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "beer",
+      "gloss": "啤酒",
+      "first_ch": 2
+    },
+    {
+      "word": "exam",
+      "gloss": "考试",
+      "first_ch": 1
+    },
+    {
+      "word": "poem",
+      "gloss": "诗",
+      "first_ch": 1
+    },
+    {
+      "word": "soda",
+      "gloss": "苏打",
+      "first_ch": 1
+    },
+    {
+      "word": "tiny",
+      "gloss": "微小的",
+      "first_ch": 1
+    },
+    {
+      "word": "amaze",
+      "gloss": "使吃惊",
+      "first_ch": 1
+    },
+    {
+      "word": "ankle",
+      "gloss": "踝关节",
+      "first_ch": 1
+    },
+    {
+      "word": "crowd",
+      "gloss": "群众",
+      "first_ch": 1
+    },
+    {
+      "word": "maths",
+      "gloss": "数学",
+      "first_ch": 2
+    },
+    {
+      "word": "money",
+      "gloss": "钱",
+      "first_ch": 1
+    },
+    {
+      "word": "often",
+      "gloss": "常常",
+      "first_ch": 1
+    },
+    {
+      "word": "owner",
+      "gloss": "所有者",
+      "first_ch": 1
+    },
+    {
+      "word": "photo",
+      "gloss": "照片",
+      "first_ch": 1
+    },
+    {
+      "word": "quite",
+      "gloss": "很",
+      "first_ch": 1
+    },
+    {
+      "word": "width",
+      "gloss": "宽度",
+      "first_ch": 1
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "madame",
+      "gloss": "夫人",
+      "first_ch": 2
+    },
+    {
+      "word": "phrase",
+      "gloss": "短语",
+      "first_ch": 1
+    },
+    {
+      "word": "remind",
+      "gloss": "提醒",
+      "first_ch": 1
+    },
+    {
+      "word": "street",
+      "gloss": "街道",
+      "first_ch": 1
+    },
+    {
+      "word": "tennis",
+      "gloss": "网球",
+      "first_ch": 1
+    },
+    {
+      "word": "waiter",
+      "gloss": "服务员",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 1
+    },
+    {
+      "word": "butcher",
+      "gloss": "屠夫",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 2
+    },
+    {
+      "word": "deprive",
+      "gloss": "使丧失",
+      "first_ch": 1
+    },
+    {
+      "word": "enquiry",
+      "gloss": "询问",
+      "first_ch": 1
+    },
+    {
+      "word": "foolish",
+      "gloss": "愚蠢的",
+      "first_ch": 1
+    },
+    {
+      "word": "include",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "postman",
+      "gloss": "邮递员",
+      "first_ch": 1
+    },
+    {
+      "word": "creative",
+      "gloss": "创造性的",
+      "first_ch": 1
+    },
+    {
+      "word": "cucumber",
+      "gloss": "黄瓜",
+      "first_ch": 1
+    },
+    {
+      "word": "employee",
+      "gloss": "雇员",
+      "first_ch": 2
+    },
+    {
+      "word": "kilogram",
+      "gloss": "公斤",
+      "first_ch": 1
+    },
+    {
+      "word": "lavatory",
+      "gloss": "厕所",
+      "first_ch": 1
+    },
+    {
+      "word": "musician",
+      "gloss": "音乐家",
+      "first_ch": 1
+    },
+    {
+      "word": "yourself",
+      "gloss": "你自己",
+      "first_ch": 1
+    },
+    {
+      "word": "afterward",
+      "gloss": "以后",
+      "first_ch": 1
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 1
+    },
+    {
+      "word": "confident",
+      "gloss": "自信的",
+      "first_ch": 1
+    },
+    {
+      "word": "delicious",
+      "gloss": "美味的",
+      "first_ch": 2
+    },
+    {
+      "word": "historian",
+      "gloss": "历史学家",
+      "first_ch": 1
+    },
+    {
+      "word": "scientist",
+      "gloss": "科学家",
+      "first_ch": 1
+    },
+    {
+      "word": "headmaster",
+      "gloss": "校长",
+      "first_ch": 1
+    },
+    {
+      "word": "permission",
+      "gloss": "允许",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,1663 @@
+{
+  "file": "278_穿越_归途之后.md",
+  "book_id": "lilinji_7146829faf66a1d8",
+  "book_title": "24天突破高考大纲词汇3500 含词汇扩充",
+  "novel_title": "归途之后",
+  "genre": "穿越",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": true,
+          "mark": "【ankle 踝关节】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": true,
+          "mark": "【bishop 主教】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": true,
+          "mark": "【actress 女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": true,
+          "mark": "【airmail 航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": true,
+          "mark": "【algebra 代数学】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": true,
+          "mark": "【beehive 蜂窝】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": true,
+          "mark": "【cyclist 骑自行车的人】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": true,
+          "mark": "【accurate 精确的】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": true,
+          "mark": "【bookshop 书店】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": true,
+          "mark": "【bungalow 平房】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": true,
+          "mark": "【classify 分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": true,
+          "mark": "【creative 创造性的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": true,
+          "mark": "【bacterium 细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": true,
+          "mark": "【ballpoint 圆珠笔】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": true,
+          "mark": "【cafeteria 自助餐厅】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": true,
+          "mark": "【cigarette 香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": true,
+          "mark": "【communism 共产主义】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": true,
+          "mark": "【confident 自信的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": true,
+          "mark": "【delicious 美味的】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": true,
+          "mark": "【drugstore 药房】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": true,
+          "mark": "【afterwards 后来】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": true,
+          "mark": "【arithmetic 算术】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": true,
+          "mark": "【astronomer 天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": true,
+          "mark": "【bridegroom 新郎】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": true,
+          "mark": "【chairwoman 女主席】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": true,
+          "mark": "【disappoint 使失望】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": true,
+          "mark": "【deaf 聋的】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": true,
+          "mark": "【bathtub 浴缸】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": true,
+          "mark": "【cupboard 碗柜】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": true,
+          "mark": "【container 集装箱】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": true,
+          "mark": "【difficulty 困难】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "deaf",
+      "gloss": "聋的",
+      "first_ch": 2
+    },
+    {
+      "word": "ankle",
+      "gloss": "踝关节",
+      "first_ch": 1
+    },
+    {
+      "word": "bishop",
+      "gloss": "主教",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "actress",
+      "gloss": "女演员",
+      "first_ch": 1
+    },
+    {
+      "word": "airmail",
+      "gloss": "航空邮件",
+      "first_ch": 1
+    },
+    {
+      "word": "algebra",
+      "gloss": "代数学",
+      "first_ch": 1
+    },
+    {
+      "word": "bathtub",
+      "gloss": "浴缸",
+      "first_ch": 2
+    },
+    {
+      "word": "beehive",
+      "gloss": "蜂窝",
+      "first_ch": 1
+    },
+    {
+      "word": "cyclist",
+      "gloss": "骑自行车的人",
+      "first_ch": 1
+    },
+    {
+      "word": "accurate",
+      "gloss": "精确的",
+      "first_ch": 1
+    },
+    {
+      "word": "bookshop",
+      "gloss": "书店",
+      "first_ch": 1
+    },
+    {
+      "word": "bungalow",
+      "gloss": "平房",
+      "first_ch": 1
+    },
+    {
+      "word": "classify",
+      "gloss": "分类",
+      "first_ch": 1
+    },
+    {
+      "word": "creative",
+      "gloss": "创造性的",
+      "first_ch": 1
+    },
+    {
+      "word": "cupboard",
+      "gloss": "碗柜",
+      "first_ch": 2
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "bacterium",
+      "gloss": "细菌",
+      "first_ch": 1
+    },
+    {
+      "word": "ballpoint",
+      "gloss": "圆珠笔",
+      "first_ch": 1
+    },
+    {
+      "word": "cafeteria",
+      "gloss": "自助餐厅",
+      "first_ch": 1
+    },
+    {
+      "word": "cigarette",
+      "gloss": "香烟",
+      "first_ch": 1
+    },
+    {
+      "word": "communism",
+      "gloss": "共产主义",
+      "first_ch": 1
+    },
+    {
+      "word": "confident",
+      "gloss": "自信的",
+      "first_ch": 1
+    },
+    {
+      "word": "container",
+      "gloss": "集装箱",
+      "first_ch": 2
+    },
+    {
+      "word": "delicious",
+      "gloss": "美味的",
+      "first_ch": 1
+    },
+    {
+      "word": "drugstore",
+      "gloss": "药房",
+      "first_ch": 1
+    },
+    {
+      "word": "afterwards",
+      "gloss": "后来",
+      "first_ch": 1
+    },
+    {
+      "word": "arithmetic",
+      "gloss": "算术",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomer",
+      "gloss": "天文学家",
+      "first_ch": 1
+    },
+    {
+      "word": "bridegroom",
+      "gloss": "新郎",
+      "first_ch": 1
+    },
+    {
+      "word": "chairwoman",
+      "gloss": "女主席",
+      "first_ch": 1
+    },
+    {
+      "word": "difficulty",
+      "gloss": "困难",
+      "first_ch": 2
+    },
+    {
+      "word": "disappoint",
+      "gloss": "使失望",
+      "first_ch": 1
+    }
+  ]
+}

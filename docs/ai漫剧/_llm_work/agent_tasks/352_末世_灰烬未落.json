@@ -1,0 +1,1099 @@
+{
+  "file": "352_末世_灰烬未落.md",
+  "book_id": "lilinji_bb04e5b50860c68c",
+  "book_title": "初中英语词汇乱序便携版",
+  "novel_title": "灰烬未落",
+  "genre": "末世",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": true,
+          "mark": "【hobby 嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": true,
+          "mark": "【friday 星期五】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": true,
+          "mark": "【london 伦敦】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": true,
+          "mark": "【phrase 短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": true,
+          "mark": "【planet 行星】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": true,
+          "mark": "【soccer 英式足球】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": true,
+          "mark": "【sunday 星期日】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": true,
+          "mark": "【america 美洲】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": true,
+          "mark": "【anymore 再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": true,
+          "mark": "【biology 生物】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": true,
+          "mark": "【grammar 语法】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": true,
+          "mark": "【hospital 医院】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": true,
+          "mark": "【thursday 星期四】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": true,
+          "mark": "【expensive 昂贵的】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": true,
+          "mark": "【september 九月】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": true,
+          "mark": "【laboratory 实验室】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【permission 允许】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": true,
+          "mark": "【asia 亚洲】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": true,
+          "mark": "【recent 最近的】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": true,
+          "mark": "【saturday 星期六】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "laboratory",
+          "gloss": "实验室",
+          "first": false,
+          "mark": "laboratory【实验室】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "asia",
+      "gloss": "亚洲",
+      "first_ch": 2
+    },
+    {
+      "word": "hobby",
+      "gloss": "嗜好",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "friday",
+      "gloss": "星期五",
+      "first_ch": 1
+    },
+    {
+      "word": "london",
+      "gloss": "伦敦",
+      "first_ch": 1
+    },
+    {
+      "word": "phrase",
+      "gloss": "短语",
+      "first_ch": 1
+    },
+    {
+      "word": "planet",
+      "gloss": "行星",
+      "first_ch": 1
+    },
+    {
+      "word": "recent",
+      "gloss": "最近的",
+      "first_ch": 2
+    },
+    {
+      "word": "soccer",
+      "gloss": "英式足球",
+      "first_ch": 1
+    },
+    {
+      "word": "sunday",
+      "gloss": "星期日",
+      "first_ch": 1
+    },
+    {
+      "word": "america",
+      "gloss": "美洲",
+      "first_ch": 1
+    },
+    {
+      "word": "anymore",
+      "gloss": "再也不",
+      "first_ch": 1
+    },
+    {
+      "word": "biology",
+      "gloss": "生物",
+      "first_ch": 1
+    },
+    {
+      "word": "grammar",
+      "gloss": "语法",
+      "first_ch": 1
+    },
+    {
+      "word": "hospital",
+      "gloss": "医院",
+      "first_ch": 1
+    },
+    {
+      "word": "saturday",
+      "gloss": "星期六",
+      "first_ch": 2
+    },
+    {
+      "word": "thursday",
+      "gloss": "星期四",
+      "first_ch": 1
+    },
+    {
+      "word": "expensive",
+      "gloss": "昂贵的",
+      "first_ch": 1
+    },
+    {
+      "word": "september",
+      "gloss": "九月",
+      "first_ch": 1
+    },
+    {
+      "word": "laboratory",
+      "gloss": "实验室",
+      "first_ch": 1
+    },
+    {
+      "word": "permission",
+      "gloss": "允许",
+      "first_ch": 1
+    }
+  ]
+}

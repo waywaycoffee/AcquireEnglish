@@ -1,0 +1,4342 @@
+{
+  "file": "413_穿越_灯下那年.md",
+  "book_id": "lilinji_f0625c53a7930122",
+  "book_title": "2019考博词汇周计划",
+  "novel_title": "灯下那年",
+  "genre": "穿越",
+  "level": "C2",
+  "cap": 80,
+  "target_words": 91,
+  "actual_words": 91,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": true,
+          "mark": "【beer 啤酒】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": true,
+          "mark": "【born 出世】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": true,
+          "mark": "【deaf 聋的】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": true,
+          "mark": "【euro 欧元】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": true,
+          "mark": "【meat 肉】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": true,
+          "mark": "【zinc 锌】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": true,
+          "mark": "【crowd 群众】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": true,
+          "mark": "【dusty 落满灰尘的】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": true,
+          "mark": "【lucky 幸运的】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": true,
+          "mark": "【music 音乐】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": true,
+          "mark": "【often 常常】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": true,
+          "mark": "【piano 钢琴】"
+        },
+        {
+          "word": "roach",
+          "gloss": "蟑螂",
+          "first": true,
+          "mark": "【roach 蟑螂】"
+        },
+        {
+          "word": "thorn",
+          "gloss": "刺",
+          "first": true,
+          "mark": "【thorn 刺】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": true,
+          "mark": "【brunch 早午餐】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": true,
+          "mark": "【condom 避孕套】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": true,
+          "mark": "【ending 结局】"
+        },
+        {
+          "word": "mister",
+          "gloss": "先生",
+          "first": true,
+          "mark": "【mister 先生】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": true,
+          "mark": "【morale 士气】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": true,
+          "mark": "【noodle 面条】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": true,
+          "mark": "【turkey 土耳其】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": true,
+          "mark": "【waiter 服务员】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": true,
+          "mark": "【actress 女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": true,
+          "mark": "【aspirin 阿司匹林】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": true,
+          "mark": "【calorie 卡路里】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": true,
+          "mark": "【edition 版本】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": true,
+          "mark": "【iceberg 冰山】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": true,
+          "mark": "【insight 洞察力】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": true,
+          "mark": "【mankind 人类】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": true,
+          "mark": "【painter 画家】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": true,
+          "mark": "【postman 邮递员】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": true,
+          "mark": "【pumpkin 南瓜】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": true,
+          "mark": "【student 学生】"
+        },
+        {
+          "word": "wayside",
+          "gloss": "路旁",
+          "first": true,
+          "mark": "【wayside 路旁】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": true,
+          "mark": "【arrogant 自大的】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": true,
+          "mark": "【classify 分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": true,
+          "mark": "【creative 创造性的】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": true,
+          "mark": "【download 下载】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": true,
+          "mark": "【electron 电子】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": true,
+          "mark": "【february 二月】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": true,
+          "mark": "【humidity 湿度】"
+        },
+        {
+          "word": "kilowatt",
+          "gloss": "千瓦",
+          "first": true,
+          "mark": "【kilowatt 千瓦】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": true,
+          "mark": "【laughter 笑】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": true,
+          "mark": "【majority 多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": true,
+          "mark": "【moreover 而且】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": true,
+          "mark": "【numerous 许多的】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": true,
+          "mark": "【passerby 行人】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": true,
+          "mark": "【semester 学期】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": true,
+          "mark": "【signpost 路标】"
+        },
+        {
+          "word": "telecoms",
+          "gloss": "电信",
+          "first": true,
+          "mark": "【telecoms 电信】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": true,
+          "mark": "【workmate 同事】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "bloodshed",
+          "gloss": "流血",
+          "first": true,
+          "mark": "【bloodshed 流血】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": true,
+          "mark": "【cafeteria 自助餐厅】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": true,
+          "mark": "【classmate 同班同学】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": true,
+          "mark": "【colleague 同事】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": true,
+          "mark": "【dangerous 危险的】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": true,
+          "mark": "【exception 例外】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": true,
+          "mark": "【foreigner 外地人】"
+        },
+        {
+          "word": "guitarist",
+          "gloss": "吉他弹奏者",
+          "first": true,
+          "mark": "【guitarist 吉他弹奏者】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": true,
+          "mark": "【housework 家务事】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": true,
+          "mark": "【patriotic 爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": true,
+          "mark": "【pesticide 杀虫剂】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": true,
+          "mark": "【planetary 行星的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": true,
+          "mark": "【political 政治的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": true,
+          "mark": "【sandstorm 沙暴】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": true,
+          "mark": "【scientist 科学家】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": true,
+          "mark": "【sorrowful 悲伤的】"
+        },
+        {
+          "word": "staircase",
+          "gloss": "楼梯",
+          "first": true,
+          "mark": "【staircase 楼梯】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": true,
+          "mark": "【therefore 因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": true,
+          "mark": "【afterwards 后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": true,
+          "mark": "【disappoint 使失望】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": true,
+          "mark": "【likelihood 可能性】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": true,
+          "mark": "【prosperity 繁荣】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": true,
+          "mark": "【transistor 晶体管】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": true,
+          "mark": "【whatsoever 无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": true,
+          "mark": "【atom 原子】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": true,
+          "mark": "【depth 深度】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": true,
+          "mark": "【tomato 番茄】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": true,
+          "mark": "【giraffe 长颈鹿】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": true,
+          "mark": "【useless 无用的】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【handbook 手册】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": true,
+          "mark": "【reporter 记者】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": true,
+          "mark": "【cathedral 大教堂】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": true,
+          "mark": "【historian 历史学家】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": true,
+          "mark": "【socialism 社会主义】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": true,
+          "mark": "【sunglasses 太阳镜】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "roach",
+          "gloss": "蟑螂",
+          "first": false,
+          "mark": "roach【蟑螂】"
+        },
+        {
+          "word": "thorn",
+          "gloss": "刺",
+          "first": false,
+          "mark": "thorn【刺】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "mister",
+          "gloss": "先生",
+          "first": false,
+          "mark": "mister【先生】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kilowatt",
+          "gloss": "千瓦",
+          "first": false,
+          "mark": "kilowatt【千瓦】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "telecoms",
+          "gloss": "电信",
+          "first": false,
+          "mark": "telecoms【电信】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "bloodshed",
+          "gloss": "流血",
+          "first": false,
+          "mark": "bloodshed【流血】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "guitarist",
+          "gloss": "吉他弹奏者",
+          "first": false,
+          "mark": "guitarist【吉他弹奏者】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "staircase",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "staircase【楼梯】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "roach",
+          "gloss": "蟑螂",
+          "first": false,
+          "mark": "roach【蟑螂】"
+        },
+        {
+          "word": "thorn",
+          "gloss": "刺",
+          "first": false,
+          "mark": "thorn【刺】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "mister",
+          "gloss": "先生",
+          "first": false,
+          "mark": "mister【先生】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "wayside",
+          "gloss": "路旁",
+          "first": false,
+          "mark": "wayside【路旁】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "telecoms",
+          "gloss": "电信",
+          "first": false,
+          "mark": "telecoms【电信】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "bloodshed",
+          "gloss": "流血",
+          "first": false,
+          "mark": "bloodshed【流血】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "guitarist",
+          "gloss": "吉他弹奏者",
+          "first": false,
+          "mark": "guitarist【吉他弹奏者】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "roach",
+          "gloss": "蟑螂",
+          "first": false,
+          "mark": "roach【蟑螂】"
+        },
+        {
+          "word": "thorn",
+          "gloss": "刺",
+          "first": false,
+          "mark": "thorn【刺】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "mister",
+          "gloss": "先生",
+          "first": false,
+          "mark": "mister【先生】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "wayside",
+          "gloss": "路旁",
+          "first": false,
+          "mark": "wayside【路旁】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "kilowatt",
+          "gloss": "千瓦",
+          "first": false,
+          "mark": "kilowatt【千瓦】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "bloodshed",
+          "gloss": "流血",
+          "first": false,
+          "mark": "bloodshed【流血】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "guitarist",
+          "gloss": "吉他弹奏者",
+          "first": false,
+          "mark": "guitarist【吉他弹奏者】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "staircase",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "staircase【楼梯】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "roach",
+          "gloss": "蟑螂",
+          "first": false,
+          "mark": "roach【蟑螂】"
+        },
+        {
+          "word": "thorn",
+          "gloss": "刺",
+          "first": false,
+          "mark": "thorn【刺】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "mister",
+          "gloss": "先生",
+          "first": false,
+          "mark": "mister【先生】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "wayside",
+          "gloss": "路旁",
+          "first": false,
+          "mark": "wayside【路旁】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "kilowatt",
+          "gloss": "千瓦",
+          "first": false,
+          "mark": "kilowatt【千瓦】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "telecoms",
+          "gloss": "电信",
+          "first": false,
+          "mark": "telecoms【电信】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "bloodshed",
+          "gloss": "流血",
+          "first": false,
+          "mark": "bloodshed【流血】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "guitarist",
+          "gloss": "吉他弹奏者",
+          "first": false,
+          "mark": "guitarist【吉他弹奏者】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "staircase",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "staircase【楼梯】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "roach",
+          "gloss": "蟑螂",
+          "first": false,
+          "mark": "roach【蟑螂】"
+        },
+        {
+          "word": "thorn",
+          "gloss": "刺",
+          "first": false,
+          "mark": "thorn【刺】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "wayside",
+          "gloss": "路旁",
+          "first": false,
+          "mark": "wayside【路旁】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "kilowatt",
+          "gloss": "千瓦",
+          "first": false,
+          "mark": "kilowatt【千瓦】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "telecoms",
+          "gloss": "电信",
+          "first": false,
+          "mark": "telecoms【电信】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "bloodshed",
+          "gloss": "流血",
+          "first": false,
+          "mark": "bloodshed【流血】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "guitarist",
+          "gloss": "吉他弹奏者",
+          "first": false,
+          "mark": "guitarist【吉他弹奏者】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "staircase",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "staircase【楼梯】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "thorn",
+          "gloss": "刺",
+          "first": false,
+          "mark": "thorn【刺】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "mister",
+          "gloss": "先生",
+          "first": false,
+          "mark": "mister【先生】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "wayside",
+          "gloss": "路旁",
+          "first": false,
+          "mark": "wayside【路旁】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "kilowatt",
+          "gloss": "千瓦",
+          "first": false,
+          "mark": "kilowatt【千瓦】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "telecoms",
+          "gloss": "电信",
+          "first": false,
+          "mark": "telecoms【电信】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "guitarist",
+          "gloss": "吉他弹奏者",
+          "first": false,
+          "mark": "guitarist【吉他弹奏者】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "staircase",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "staircase【楼梯】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "roach",
+          "gloss": "蟑螂",
+          "first": false,
+          "mark": "roach【蟑螂】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "mister",
+          "gloss": "先生",
+          "first": false,
+          "mark": "mister【先生】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "insight",
+          "gloss": "洞察力",
+          "first": false,
+          "mark": "insight【洞察力】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "pumpkin",
+          "gloss": "南瓜",
+          "first": false,
+          "mark": "pumpkin【南瓜】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "wayside",
+          "gloss": "路旁",
+          "first": false,
+          "mark": "wayside【路旁】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "humidity",
+          "gloss": "湿度",
+          "first": false,
+          "mark": "humidity【湿度】"
+        },
+        {
+          "word": "kilowatt",
+          "gloss": "千瓦",
+          "first": false,
+          "mark": "kilowatt【千瓦】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "numerous",
+          "gloss": "许多的",
+          "first": false,
+          "mark": "numerous【许多的】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "signpost",
+          "gloss": "路标",
+          "first": false,
+          "mark": "signpost【路标】"
+        },
+        {
+          "word": "telecoms",
+          "gloss": "电信",
+          "first": false,
+          "mark": "telecoms【电信】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "bloodshed",
+          "gloss": "流血",
+          "first": false,
+          "mark": "bloodshed【流血】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "staircase",
+          "gloss": "楼梯",
+          "first": false,
+          "mark": "staircase【楼梯】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "likelihood",
+          "gloss": "可能性",
+          "first": false,
+          "mark": "likelihood【可能性】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        },
+        {
+          "word": "transistor",
+          "gloss": "晶体管",
+          "first": false,
+          "mark": "transistor【晶体管】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "atom",
+      "gloss": "原子",
+      "first_ch": 2
+    },
+    {
+      "word": "beer",
+      "gloss": "啤酒",
+      "first_ch": 1
+    },
+    {
+      "word": "born",
+      "gloss": "出世",
+      "first_ch": 1
+    },
+    {
+      "word": "deaf",
+      "gloss": "聋的",
+      "first_ch": 1
+    },
+    {
+      "word": "euro",
+      "gloss": "欧元",
+      "first_ch": 1
+    },
+    {
+      "word": "meat",
+      "gloss": "肉",
+      "first_ch": 1
+    },
+    {
+      "word": "zinc",
+      "gloss": "锌",
+      "first_ch": 1
+    },
+    {
+      "word": "crowd",
+      "gloss": "群众",
+      "first_ch": 1
+    },
+    {
+      "word": "depth",
+      "gloss": "深度",
+      "first_ch": 2
+    },
+    {
+      "word": "dusty",
+      "gloss": "落满灰尘的",
+      "first_ch": 1
+    },
+    {
+      "word": "lucky",
+      "gloss": "幸运的",
+      "first_ch": 1
+    },
+    {
+      "word": "music",
+      "gloss": "音乐",
+      "first_ch": 1
+    },
+    {
+      "word": "often",
+      "gloss": "常常",
+      "first_ch": 1
+    },
+    {
+      "word": "piano",
+      "gloss": "钢琴",
+      "first_ch": 1
+    },
+    {
+      "word": "roach",
+      "gloss": "蟑螂",
+      "first_ch": 1
+    },
+    {
+      "word": "thorn",
+      "gloss": "刺",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 2
+    },
+    {
+      "word": "brunch",
+      "gloss": "早午餐",
+      "first_ch": 1
+    },
+    {
+      "word": "condom",
+      "gloss": "避孕套",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "ending",
+      "gloss": "结局",
+      "first_ch": 1
+    },
+    {
+      "word": "mister",
+      "gloss": "先生",
+      "first_ch": 1
+    },
+    {
+      "word": "morale",
+      "gloss": "士气",
+      "first_ch": 1
+    },
+    {
+      "word": "noodle",
+      "gloss": "面条",
+      "first_ch": 1
+    },
+    {
+      "word": "tomato",
+      "gloss": "番茄",
+      "first_ch": 2
+    },
+    {
+      "word": "turkey",
+      "gloss": "土耳其",
+      "first_ch": 1
+    },
+    {
+      "word": "waiter",
+      "gloss": "服务员",
+      "first_ch": 1
+    },
+    {
+      "word": "actress",
+      "gloss": "女演员",
+      "first_ch": 1
+    },
+    {
+      "word": "aspirin",
+      "gloss": "阿司匹林",
+      "first_ch": 1
+    },
+    {
+      "word": "calorie",
+      "gloss": "卡路里",
+      "first_ch": 1
+    },
+    {
+      "word": "edition",
+      "gloss": "版本",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "giraffe",
+      "gloss": "长颈鹿",
+      "first_ch": 2
+    },
+    {
+      "word": "iceberg",
+      "gloss": "冰山",
+      "first_ch": 1
+    },
+    {
+      "word": "insight",
+      "gloss": "洞察力",
+      "first_ch": 1
+    },
+    {
+      "word": "mankind",
+      "gloss": "人类",
+      "first_ch": 1
+    },
+    {
+      "word": "painter",
+      "gloss": "画家",
+      "first_ch": 1
+    },
+    {
+      "word": "postman",
+      "gloss": "邮递员",
+      "first_ch": 1
+    },
+    {
+      "word": "pumpkin",
+      "gloss": "南瓜",
+      "first_ch": 1
+    },
+    {
+      "word": "student",
+      "gloss": "学生",
+      "first_ch": 1
+    },
+    {
+      "word": "useless",
+      "gloss": "无用的",
+      "first_ch": 2
+    },
+    {
+      "word": "wayside",
+      "gloss": "路旁",
+      "first_ch": 1
+    },
+    {
+      "word": "arrogant",
+      "gloss": "自大的",
+      "first_ch": 1
+    },
+    {
+      "word": "classify",
+      "gloss": "分类",
+      "first_ch": 1
+    },
+    {
+      "word": "creative",
+      "gloss": "创造性的",
+      "first_ch": 1
+    },
+    {
+      "word": "download",
+      "gloss": "下载",
+      "first_ch": 1
+    },
+    {
+      "word": "electron",
+      "gloss": "电子",
+      "first_ch": 1
+    },
+    {
+      "word": "february",
+      "gloss": "二月",
+      "first_ch": 1
+    },
+    {
+      "word": "handbook",
+      "gloss": "手册",
+      "first_ch": 2
+    },
+    {
+      "word": "humidity",
+      "gloss": "湿度",
+      "first_ch": 1
+    },
+    {
+      "word": "kilowatt",
+      "gloss": "千瓦",
+      "first_ch": 1
+    },
+    {
+      "word": "laughter",
+      "gloss": "笑",
+      "first_ch": 1
+    },
+    {
+      "word": "majority",
+      "gloss": "多数",
+      "first_ch": 1
+    },
+    {
+      "word": "moreover",
+      "gloss": "而且",
+      "first_ch": 1
+    },
+    {
+      "word": "numerous",
+      "gloss": "许多的",
+      "first_ch": 1
+    },
+    {
+      "word": "passerby",
+      "gloss": "行人",
+      "first_ch": 1
+    },
+    {
+      "word": "reporter",
+      "gloss": "记者",
+      "first_ch": 2
+    },
+    {
+      "word": "semester",
+      "gloss": "学期",
+      "first_ch": 1
+    },
+    {
+      "word": "signpost",
+      "gloss": "路标",
+      "first_ch": 1
+    },
+    {
+      "word": "telecoms",
+      "gloss": "电信",
+      "first_ch": 1
+    },
+    {
+      "word": "workmate",
+      "gloss": "同事",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "bloodshed",
+      "gloss": "流血",
+      "first_ch": 1
+    },
+    {
+      "word": "cafeteria",
+      "gloss": "自助餐厅",
+      "first_ch": 1
+    },
+    {
+      "word": "cathedral",
+      "gloss": "大教堂",
+      "first_ch": 2
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 1
+    },
+    {
+      "word": "classmate",
+      "gloss": "同班同学",
+      "first_ch": 1
+    },
+    {
+      "word": "colleague",
+      "gloss": "同事",
+      "first_ch": 1
+    },
+    {
+      "word": "dangerous",
+      "gloss": "危险的",
+      "first_ch": 1
+    },
+    {
+      "word": "exception",
+      "gloss": "例外",
+      "first_ch": 1
+    },
+    {
+      "word": "foreigner",
+      "gloss": "外地人",
+      "first_ch": 1
+    },
+    {
+      "word": "guitarist",
+      "gloss": "吉他弹奏者",
+      "first_ch": 1
+    },
+    {
+      "word": "historian",
+      "gloss": "历史学家",
+      "first_ch": 2
+    },
+    {
+      "word": "housework",
+      "gloss": "家务事",
+      "first_ch": 1
+    },
+    {
+      "word": "patriotic",
+      "gloss": "爱国的",
+      "first_ch": 1
+    },
+    {
+      "word": "pesticide",
+      "gloss": "杀虫剂",
+      "first_ch": 1
+    },
+    {
+      "word": "planetary",
+      "gloss": "行星的",
+      "first_ch": 1
+    },
+    {
+      "word": "political",
+      "gloss": "政治的",
+      "first_ch": 1
+    },
+    {
+      "word": "sandstorm",
+      "gloss": "沙暴",
+      "first_ch": 1
+    },
+    {
+      "word": "scientist",
+      "gloss": "科学家",
+      "first_ch": 1
+    },
+    {
+      "word": "socialism",
+      "gloss": "社会主义",
+      "first_ch": 2
+    },
+    {
+      "word": "sorrowful",
+      "gloss": "悲伤的",
+      "first_ch": 1
+    },
+    {
+      "word": "staircase",
+      "gloss": "楼梯",
+      "first_ch": 1
+    },
+    {
+      "word": "therefore",
+      "gloss": "因此",
+      "first_ch": 1
+    },
+    {
+      "word": "afterwards",
+      "gloss": "后来",
+      "first_ch": 1
+    },
+    {
+      "word": "disappoint",
+      "gloss": "使失望",
+      "first_ch": 1
+    },
+    {
+      "word": "likelihood",
+      "gloss": "可能性",
+      "first_ch": 1
+    },
+    {
+      "word": "prosperity",
+      "gloss": "繁荣",
+      "first_ch": 1
+    },
+    {
+      "word": "sunglasses",
+      "gloss": "太阳镜",
+      "first_ch": 2
+    },
+    {
+      "word": "transistor",
+      "gloss": "晶体管",
+      "first_ch": 1
+    },
+    {
+      "word": "whatsoever",
+      "gloss": "无论什么",
+      "first_ch": 1
+    }
+  ]
+}

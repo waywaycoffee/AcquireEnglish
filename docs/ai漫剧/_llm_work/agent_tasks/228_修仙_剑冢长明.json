@@ -1,0 +1,1099 @@
+{
+  "file": "228_修仙_剑冢长明.md",
+  "book_id": "lilinji_42d1041afbe4a5ae",
+  "book_title": "20天背完中考核心词汇",
+  "novel_title": "剑冢长明",
+  "genre": "修仙",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": true,
+          "mark": "【jeans 牛仔裤】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": true,
+          "mark": "【maths 数学】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": true,
+          "mark": "【often 常常】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": true,
+          "mark": "【rainy 下雨的】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【loudly 大声地】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": true,
+          "mark": "【picnic 野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": true,
+          "mark": "【planet 行星】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": true,
+          "mark": "【courage 勇气】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": true,
+          "mark": "【daytime 日间】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": true,
+          "mark": "【illness 病】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【include 包含】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": true,
+          "mark": "【baseball 棒球】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": true,
+          "mark": "【cupboard 碗柜】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": true,
+          "mark": "【raincoat 雨衣】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": true,
+          "mark": "【kilometre 公里】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": true,
+          "mark": "【neighbour 邻居】"
+        },
+        {
+          "word": "toothache",
+          "gloss": "牙痛",
+          "first": true,
+          "mark": "【toothache 牙痛】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": true,
+          "mark": "【strawberry 草莓】"
+        },
+        {
+          "word": "toothpaste",
+          "gloss": "牙膏",
+          "first": true,
+          "mark": "【toothpaste 牙膏】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": true,
+          "mark": "【rely 依靠】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": true,
+          "mark": "【robber 强盗】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": true,
+          "mark": "【confident 自信的】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "toothache",
+          "gloss": "牙痛",
+          "first": false,
+          "mark": "toothache【牙痛】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "toothpaste",
+          "gloss": "牙膏",
+          "first": false,
+          "mark": "toothpaste【牙膏】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "toothache",
+          "gloss": "牙痛",
+          "first": false,
+          "mark": "toothache【牙痛】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "toothpaste",
+          "gloss": "牙膏",
+          "first": false,
+          "mark": "toothpaste【牙膏】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "toothpaste",
+          "gloss": "牙膏",
+          "first": false,
+          "mark": "toothpaste【牙膏】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "toothache",
+          "gloss": "牙痛",
+          "first": false,
+          "mark": "toothache【牙痛】"
+        },
+        {
+          "word": "toothpaste",
+          "gloss": "牙膏",
+          "first": false,
+          "mark": "toothpaste【牙膏】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "toothache",
+          "gloss": "牙痛",
+          "first": false,
+          "mark": "toothache【牙痛】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "toothache",
+          "gloss": "牙痛",
+          "first": false,
+          "mark": "toothache【牙痛】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "toothpaste",
+          "gloss": "牙膏",
+          "first": false,
+          "mark": "toothpaste【牙膏】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "maths",
+          "gloss": "数学",
+          "first": false,
+          "mark": "maths【数学】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "toothache",
+          "gloss": "牙痛",
+          "first": false,
+          "mark": "toothache【牙痛】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "toothpaste",
+          "gloss": "牙膏",
+          "first": false,
+          "mark": "toothpaste【牙膏】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "rely",
+      "gloss": "依靠",
+      "first_ch": 2
+    },
+    {
+      "word": "jeans",
+      "gloss": "牛仔裤",
+      "first_ch": 1
+    },
+    {
+      "word": "maths",
+      "gloss": "数学",
+      "first_ch": 1
+    },
+    {
+      "word": "often",
+      "gloss": "常常",
+      "first_ch": 1
+    },
+    {
+      "word": "rainy",
+      "gloss": "下雨的",
+      "first_ch": 1
+    },
+    {
+      "word": "loudly",
+      "gloss": "大声地",
+      "first_ch": 1
+    },
+    {
+      "word": "picnic",
+      "gloss": "野餐",
+      "first_ch": 1
+    },
+    {
+      "word": "planet",
+      "gloss": "行星",
+      "first_ch": 1
+    },
+    {
+      "word": "robber",
+      "gloss": "强盗",
+      "first_ch": 2
+    },
+    {
+      "word": "courage",
+      "gloss": "勇气",
+      "first_ch": 1
+    },
+    {
+      "word": "daytime",
+      "gloss": "日间",
+      "first_ch": 1
+    },
+    {
+      "word": "illness",
+      "gloss": "病",
+      "first_ch": 1
+    },
+    {
+      "word": "include",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "baseball",
+      "gloss": "棒球",
+      "first_ch": 1
+    },
+    {
+      "word": "cupboard",
+      "gloss": "碗柜",
+      "first_ch": 1
+    },
+    {
+      "word": "raincoat",
+      "gloss": "雨衣",
+      "first_ch": 1
+    },
+    {
+      "word": "confident",
+      "gloss": "自信的",
+      "first_ch": 2
+    },
+    {
+      "word": "kilometre",
+      "gloss": "公里",
+      "first_ch": 1
+    },
+    {
+      "word": "neighbour",
+      "gloss": "邻居",
+      "first_ch": 1
+    },
+    {
+      "word": "toothache",
+      "gloss": "牙痛",
+      "first_ch": 1
+    },
+    {
+      "word": "strawberry",
+      "gloss": "草莓",
+      "first_ch": 1
+    },
+    {
+      "word": "toothpaste",
+      "gloss": "牙膏",
+      "first_ch": 1
+    }
+  ]
+}

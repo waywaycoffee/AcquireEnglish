@@ -1,0 +1,1663 @@
+{
+  "file": "332_修仙_洞天之外.md",
+  "book_id": "lilinji_b8b8c3badcb13ce3",
+  "book_title": "高考英语词汇大纲",
+  "novel_title": "洞天之外",
+  "genre": "修仙",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": true,
+          "mark": "【beer 啤酒】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": true,
+          "mark": "【data 数据】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": true,
+          "mark": "【ankle 踝关节】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": true,
+          "mark": "【chaos 混沌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": true,
+          "mark": "【delete 删除】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": true,
+          "mark": "【airmail 航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": true,
+          "mark": "【algebra 代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【baggage 行李】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": true,
+          "mark": "【biology 生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": true,
+          "mark": "【butcher 屠夫】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": true,
+          "mark": "【confuse 使混乱】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": true,
+          "mark": "【accuracy 精确度】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminum 铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": true,
+          "mark": "【appetite 食欲】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": true,
+          "mark": "【buddhism 佛教】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": true,
+          "mark": "【children 孩子们】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": true,
+          "mark": "【customer 顾客】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": true,
+          "mark": "【afternoon 午后】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": true,
+          "mark": "【committee 委员会】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": true,
+          "mark": "【detective 侦探】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": true,
+          "mark": "【astronomer 天文学家】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": true,
+          "mark": "【basketball 篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": true,
+          "mark": "【bridegroom 新郎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimeter 厘米】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": true,
+          "mark": "【difficulty 困难】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": true,
+          "mark": "【army 陆军】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": true,
+          "mark": "【clinic 临床】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": true,
+          "mark": "【cuisine 烹饪】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": true,
+          "mark": "【backwards 倒】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": true,
+          "mark": "【correction 改正】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "army",
+      "gloss": "陆军",
+      "first_ch": 2
+    },
+    {
+      "word": "beer",
+      "gloss": "啤酒",
+      "first_ch": 1
+    },
+    {
+      "word": "data",
+      "gloss": "数据",
+      "first_ch": 1
+    },
+    {
+      "word": "ankle",
+      "gloss": "踝关节",
+      "first_ch": 1
+    },
+    {
+      "word": "chaos",
+      "gloss": "混沌",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "clinic",
+      "gloss": "临床",
+      "first_ch": 2
+    },
+    {
+      "word": "delete",
+      "gloss": "删除",
+      "first_ch": 1
+    },
+    {
+      "word": "airmail",
+      "gloss": "航空邮件",
+      "first_ch": 1
+    },
+    {
+      "word": "algebra",
+      "gloss": "代数学",
+      "first_ch": 1
+    },
+    {
+      "word": "baggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "biology",
+      "gloss": "生物",
+      "first_ch": 1
+    },
+    {
+      "word": "butcher",
+      "gloss": "屠夫",
+      "first_ch": 1
+    },
+    {
+      "word": "confuse",
+      "gloss": "使混乱",
+      "first_ch": 1
+    },
+    {
+      "word": "cuisine",
+      "gloss": "烹饪",
+      "first_ch": 2
+    },
+    {
+      "word": "accuracy",
+      "gloss": "精确度",
+      "first_ch": 1
+    },
+    {
+      "word": "aluminum",
+      "gloss": "铝",
+      "first_ch": 1
+    },
+    {
+      "word": "appetite",
+      "gloss": "食欲",
+      "first_ch": 1
+    },
+    {
+      "word": "buddhism",
+      "gloss": "佛教",
+      "first_ch": 1
+    },
+    {
+      "word": "children",
+      "gloss": "孩子们",
+      "first_ch": 1
+    },
+    {
+      "word": "customer",
+      "gloss": "顾客",
+      "first_ch": 1
+    },
+    {
+      "word": "afternoon",
+      "gloss": "午后",
+      "first_ch": 1
+    },
+    {
+      "word": "backwards",
+      "gloss": "倒",
+      "first_ch": 2
+    },
+    {
+      "word": "committee",
+      "gloss": "委员会",
+      "first_ch": 1
+    },
+    {
+      "word": "detective",
+      "gloss": "侦探",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomer",
+      "gloss": "天文学家",
+      "first_ch": 1
+    },
+    {
+      "word": "basketball",
+      "gloss": "篮球",
+      "first_ch": 1
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 1
+    },
+    {
+      "word": "bridegroom",
+      "gloss": "新郎",
+      "first_ch": 1
+    },
+    {
+      "word": "centimeter",
+      "gloss": "厘米",
+      "first_ch": 1
+    },
+    {
+      "word": "correction",
+      "gloss": "改正",
+      "first_ch": 2
+    },
+    {
+      "word": "difficulty",
+      "gloss": "困难",
+      "first_ch": 1
+    }
+  ]
+}

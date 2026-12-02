@@ -1,0 +1,1099 @@
+{
+  "file": "336_修仙_洞天初开.md",
+  "book_id": "lilinji_b92ed4b3c879e529",
+  "book_title": "初中词汇正序版",
+  "novel_title": "洞天初开",
+  "genre": "修仙",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": true,
+          "mark": "【cola 可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": true,
+          "mark": "【july 七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": true,
+          "mark": "【meat 肉】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": true,
+          "mark": "【crowd 群众】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": true,
+          "mark": "【adverb 副词】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": true,
+          "mark": "【europe 欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": true,
+          "mark": "【farmer 农夫】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": true,
+          "mark": "【london 伦敦】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": true,
+          "mark": "【noodle 面条】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": true,
+          "mark": "【handbag 手提包】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【include 包含】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": true,
+          "mark": "【anything 任何事】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": true,
+          "mark": "【internet 因特网】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": true,
+          "mark": "【mountain 山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": true,
+          "mark": "【delicious 美味的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": true,
+          "mark": "【basketball 篮球】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": true,
+          "mark": "【girlfriend 女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": true,
+          "mark": "【born 出世】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": true,
+          "mark": "【easily 容易地】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": true,
+          "mark": "【hospital 医院】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "noodle",
+          "gloss": "面条",
+          "first": false,
+          "mark": "noodle【面条】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "mountain",
+          "gloss": "山",
+          "first": false,
+          "mark": "mountain【山】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "born",
+      "gloss": "出世",
+      "first_ch": 2
+    },
+    {
+      "word": "cola",
+      "gloss": "可乐",
+      "first_ch": 1
+    },
+    {
+      "word": "july",
+      "gloss": "七月",
+      "first_ch": 1
+    },
+    {
+      "word": "meat",
+      "gloss": "肉",
+      "first_ch": 1
+    },
+    {
+      "word": "crowd",
+      "gloss": "群众",
+      "first_ch": 1
+    },
+    {
+      "word": "adverb",
+      "gloss": "副词",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "easily",
+      "gloss": "容易地",
+      "first_ch": 2
+    },
+    {
+      "word": "europe",
+      "gloss": "欧洲",
+      "first_ch": 1
+    },
+    {
+      "word": "farmer",
+      "gloss": "农夫",
+      "first_ch": 1
+    },
+    {
+      "word": "london",
+      "gloss": "伦敦",
+      "first_ch": 1
+    },
+    {
+      "word": "noodle",
+      "gloss": "面条",
+      "first_ch": 1
+    },
+    {
+      "word": "handbag",
+      "gloss": "手提包",
+      "first_ch": 1
+    },
+    {
+      "word": "include",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "anything",
+      "gloss": "任何事",
+      "first_ch": 1
+    },
+    {
+      "word": "hospital",
+      "gloss": "医院",
+      "first_ch": 2
+    },
+    {
+      "word": "internet",
+      "gloss": "因特网",
+      "first_ch": 1
+    },
+    {
+      "word": "mountain",
+      "gloss": "山",
+      "first_ch": 1
+    },
+    {
+      "word": "delicious",
+      "gloss": "美味的",
+      "first_ch": 1
+    },
+    {
+      "word": "basketball",
+      "gloss": "篮球",
+      "first_ch": 1
+    },
+    {
+      "word": "girlfriend",
+      "gloss": "女朋友",
+      "first_ch": 1
+    }
+  ]
+}

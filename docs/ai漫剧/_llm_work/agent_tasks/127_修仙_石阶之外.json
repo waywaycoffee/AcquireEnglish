@@ -1,0 +1,2180 @@
+{
+  "file": "127_修仙_石阶之外.md",
+  "book_id": "fce_core",
+  "book_title": "剑桥 FCE 适配",
+  "novel_title": "石阶之外",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": true,
+          "mark": "【cool 凉爽】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": true,
+          "mark": "【fire 火】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": true,
+          "mark": "【full 全部】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": true,
+          "mark": "【john 盥洗室】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": true,
+          "mark": "【king 国王】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": true,
+          "mark": "【lord 统治者】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": true,
+          "mark": "【mine 矿】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": true,
+          "mark": "【pass 经过】"
+        },
+        {
+          "word": "shut",
+          "gloss": "关闭",
+          "first": true,
+          "mark": "【shut 关闭】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": true,
+          "mark": "【sign 符号】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": true,
+          "mark": "【town 城镇】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": true,
+          "mark": "【week 星期】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": true,
+          "mark": "【whoa 惊叹声】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": true,
+          "mark": "【word 话】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": true,
+          "mark": "【blood 血】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": true,
+          "mark": "【fight 打架】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": true,
+          "mark": "【heart 心】"
+        },
+        {
+          "word": "later",
+          "gloss": "以后",
+          "first": true,
+          "mark": "【later 以后】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": true,
+          "mark": "【point 点】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": true,
+          "mark": "【trial 审判】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": true,
+          "mark": "【anyway 无论如何】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": true,
+          "mark": "【change 变化】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": true,
+          "mark": "【coffee 咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": true,
+          "mark": "【figure 数字】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": true,
+          "mark": "【ground 土地】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": true,
+          "mark": "【hungry 饥饿的】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": true,
+          "mark": "【making 制造】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": true,
+          "mark": "【master 主人】"
+        },
+        {
+          "word": "second",
+          "gloss": "秒",
+          "first": true,
+          "mark": "【second 秒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": true,
+          "mark": "【street 街道】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": true,
+          "mark": "【system 系统】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【allowed 允许】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": true,
+          "mark": "【feeling 摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": true,
+          "mark": "【history 历史】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": true,
+          "mark": "【kitchen 厨房】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": true,
+          "mark": "【children 孩子】"
+        },
+        {
+          "word": "probably",
+          "gloss": "大概",
+          "first": true,
+          "mark": "【probably 大概】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": true,
+          "mark": "【somebody 了不起的人】"
+        },
+        {
+          "word": "whatever",
+          "gloss": "无论什么",
+          "first": true,
+          "mark": "【whatever 无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": true,
+          "mark": "【blue 蓝色】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": true,
+          "mark": "【part 部分】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": true,
+          "mark": "【alive 活着的】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": true,
+          "mark": "【chance 机会】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": true,
+          "mark": "【reason 理由】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": true,
+          "mark": "【welcome 欢迎】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "shut",
+          "gloss": "关闭",
+          "first": false,
+          "mark": "shut【关闭】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "later",
+          "gloss": "以后",
+          "first": false,
+          "mark": "later【以后】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "probably",
+          "gloss": "大概",
+          "first": false,
+          "mark": "probably【大概】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "whatever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "later",
+          "gloss": "以后",
+          "first": false,
+          "mark": "later【以后】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "second",
+          "gloss": "秒",
+          "first": false,
+          "mark": "second【秒】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "whatever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "shut",
+          "gloss": "关闭",
+          "first": false,
+          "mark": "shut【关闭】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "later",
+          "gloss": "以后",
+          "first": false,
+          "mark": "later【以后】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "second",
+          "gloss": "秒",
+          "first": false,
+          "mark": "second【秒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "probably",
+          "gloss": "大概",
+          "first": false,
+          "mark": "probably【大概】"
+        },
+        {
+          "word": "whatever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "shut",
+          "gloss": "关闭",
+          "first": false,
+          "mark": "shut【关闭】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "second",
+          "gloss": "秒",
+          "first": false,
+          "mark": "second【秒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "probably",
+          "gloss": "大概",
+          "first": false,
+          "mark": "probably【大概】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "shut",
+          "gloss": "关闭",
+          "first": false,
+          "mark": "shut【关闭】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "later",
+          "gloss": "以后",
+          "first": false,
+          "mark": "later【以后】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "second",
+          "gloss": "秒",
+          "first": false,
+          "mark": "second【秒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "probably",
+          "gloss": "大概",
+          "first": false,
+          "mark": "probably【大概】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "whatever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "shut",
+          "gloss": "关闭",
+          "first": false,
+          "mark": "shut【关闭】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "later",
+          "gloss": "以后",
+          "first": false,
+          "mark": "later【以后】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "second",
+          "gloss": "秒",
+          "first": false,
+          "mark": "second【秒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "probably",
+          "gloss": "大概",
+          "first": false,
+          "mark": "probably【大概】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "whatever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "shut",
+          "gloss": "关闭",
+          "first": false,
+          "mark": "shut【关闭】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "later",
+          "gloss": "以后",
+          "first": false,
+          "mark": "later【以后】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "making",
+          "gloss": "制造",
+          "first": false,
+          "mark": "making【制造】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "second",
+          "gloss": "秒",
+          "first": false,
+          "mark": "second【秒】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "probably",
+          "gloss": "大概",
+          "first": false,
+          "mark": "probably【大概】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "whatever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatever【无论什么】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "blue",
+      "gloss": "蓝色",
+      "first_ch": 2
+    },
+    {
+      "word": "cool",
+      "gloss": "凉爽",
+      "first_ch": 1
+    },
+    {
+      "word": "fire",
+      "gloss": "火",
+      "first_ch": 1
+    },
+    {
+      "word": "full",
+      "gloss": "全部",
+      "first_ch": 1
+    },
+    {
+      "word": "john",
+      "gloss": "盥洗室",
+      "first_ch": 1
+    },
+    {
+      "word": "king",
+      "gloss": "国王",
+      "first_ch": 1
+    },
+    {
+      "word": "lord",
+      "gloss": "统治者",
+      "first_ch": 1
+    },
+    {
+      "word": "mine",
+      "gloss": "矿",
+      "first_ch": 1
+    },
+    {
+      "word": "part",
+      "gloss": "部分",
+      "first_ch": 2
+    },
+    {
+      "word": "pass",
+      "gloss": "经过",
+      "first_ch": 1
+    },
+    {
+      "word": "shut",
+      "gloss": "关闭",
+      "first_ch": 1
+    },
+    {
+      "word": "sign",
+      "gloss": "符号",
+      "first_ch": 1
+    },
+    {
+      "word": "town",
+      "gloss": "城镇",
+      "first_ch": 1
+    },
+    {
+      "word": "week",
+      "gloss": "星期",
+      "first_ch": 1
+    },
+    {
+      "word": "whoa",
+      "gloss": "惊叹声",
+      "first_ch": 1
+    },
+    {
+      "word": "word",
+      "gloss": "话",
+      "first_ch": 1
+    },
+    {
+      "word": "alive",
+      "gloss": "活着的",
+      "first_ch": 2
+    },
+    {
+      "word": "blood",
+      "gloss": "血",
+      "first_ch": 1
+    },
+    {
+      "word": "fight",
+      "gloss": "打架",
+      "first_ch": 1
+    },
+    {
+      "word": "heart",
+      "gloss": "心",
+      "first_ch": 1
+    },
+    {
+      "word": "later",
+      "gloss": "以后",
+      "first_ch": 1
+    },
+    {
+      "word": "point",
+      "gloss": "点",
+      "first_ch": 1
+    },
+    {
+      "word": "trial",
+      "gloss": "审判",
+      "first_ch": 1
+    },
+    {
+      "word": "anyway",
+      "gloss": "无论如何",
+      "first_ch": 1
+    },
+    {
+      "word": "chance",
+      "gloss": "机会",
+      "first_ch": 2
+    },
+    {
+      "word": "change",
+      "gloss": "变化",
+      "first_ch": 1
+    },
+    {
+      "word": "coffee",
+      "gloss": "咖啡",
+      "first_ch": 1
+    },
+    {
+      "word": "figure",
+      "gloss": "数字",
+      "first_ch": 1
+    },
+    {
+      "word": "ground",
+      "gloss": "土地",
+      "first_ch": 1
+    },
+    {
+      "word": "hungry",
+      "gloss": "饥饿的",
+      "first_ch": 1
+    },
+    {
+      "word": "making",
+      "gloss": "制造",
+      "first_ch": 1
+    },
+    {
+      "word": "master",
+      "gloss": "主人",
+      "first_ch": 1
+    },
+    {
+      "word": "reason",
+      "gloss": "理由",
+      "first_ch": 2
+    },
+    {
+      "word": "second",
+      "gloss": "秒",
+      "first_ch": 1
+    },
+    {
+      "word": "street",
+      "gloss": "街道",
+      "first_ch": 1
+    },
+    {
+      "word": "system",
+      "gloss": "系统",
+      "first_ch": 1
+    },
+    {
+      "word": "allowed",
+      "gloss": "允许",
+      "first_ch": 1
+    },
+    {
+      "word": "feeling",
+      "gloss": "摸",
+      "first_ch": 1
+    },
+    {
+      "word": "history",
+      "gloss": "历史",
+      "first_ch": 1
+    },
+    {
+      "word": "kitchen",
+      "gloss": "厨房",
+      "first_ch": 1
+    },
+    {
+      "word": "welcome",
+      "gloss": "欢迎",
+      "first_ch": 2
+    },
+    {
+      "word": "children",
+      "gloss": "孩子",
+      "first_ch": 1
+    },
+    {
+      "word": "probably",
+      "gloss": "大概",
+      "first_ch": 1
+    },
+    {
+      "word": "somebody",
+      "gloss": "了不起的人",
+      "first_ch": 1
+    },
+    {
+      "word": "whatever",
+      "gloss": "无论什么",
+      "first_ch": 1
+    }
+  ]
+}

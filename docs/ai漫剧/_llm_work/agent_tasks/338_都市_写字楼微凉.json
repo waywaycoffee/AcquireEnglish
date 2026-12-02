@@ -1,0 +1,1099 @@
+{
+  "file": "338_都市_写字楼微凉.md",
+  "book_id": "lilinji_b92ed4b3c879e529",
+  "book_title": "初中词汇正序版",
+  "novel_title": "写字楼微凉",
+  "genre": "都市",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": true,
+          "mark": "【exam 考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": true,
+          "mark": "【food 食物】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": true,
+          "mark": "【kilo 千克】"
+        },
+        {
+          "word": "mars",
+          "gloss": "战神",
+          "first": true,
+          "mark": "【mars 战神】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": true,
+          "mark": "【hobby 嗜好】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": true,
+          "mark": "【music 音乐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": true,
+          "mark": "【america 美洲】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": true,
+          "mark": "【biology 生物】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": true,
+          "mark": "【however 无论以何种方】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": true,
+          "mark": "【indoors 在室内】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": true,
+          "mark": "【january 一月】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": true,
+          "mark": "【october 十月】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": true,
+          "mark": "【afternoon 午后】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": true,
+          "mark": "【dangerous 危险的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": true,
+          "mark": "【microwave 微波】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": true,
+          "mark": "【chopsticks 筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": true,
+          "mark": "【discussion 讨论】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": true,
+          "mark": "【asia 亚洲】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": true,
+          "mark": "【cookie 饼干】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": true,
+          "mark": "【elephant 象】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "mars",
+          "gloss": "战神",
+          "first": false,
+          "mark": "mars【战神】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "mars",
+          "gloss": "战神",
+          "first": false,
+          "mark": "mars【战神】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "mars",
+          "gloss": "战神",
+          "first": false,
+          "mark": "mars【战神】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "mars",
+          "gloss": "战神",
+          "first": false,
+          "mark": "mars【战神】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "mars",
+          "gloss": "战神",
+          "first": false,
+          "mark": "mars【战神】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "mars",
+          "gloss": "战神",
+          "first": false,
+          "mark": "mars【战神】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "indoors",
+          "gloss": "在室内",
+          "first": false,
+          "mark": "indoors【在室内】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "asia",
+      "gloss": "亚洲",
+      "first_ch": 2
+    },
+    {
+      "word": "exam",
+      "gloss": "考试",
+      "first_ch": 1
+    },
+    {
+      "word": "food",
+      "gloss": "食物",
+      "first_ch": 1
+    },
+    {
+      "word": "kilo",
+      "gloss": "千克",
+      "first_ch": 1
+    },
+    {
+      "word": "mars",
+      "gloss": "战神",
+      "first_ch": 1
+    },
+    {
+      "word": "hobby",
+      "gloss": "嗜好",
+      "first_ch": 1
+    },
+    {
+      "word": "music",
+      "gloss": "音乐",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "cookie",
+      "gloss": "饼干",
+      "first_ch": 2
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "america",
+      "gloss": "美洲",
+      "first_ch": 1
+    },
+    {
+      "word": "biology",
+      "gloss": "生物",
+      "first_ch": 1
+    },
+    {
+      "word": "however",
+      "gloss": "无论以何种方",
+      "first_ch": 1
+    },
+    {
+      "word": "indoors",
+      "gloss": "在室内",
+      "first_ch": 1
+    },
+    {
+      "word": "january",
+      "gloss": "一月",
+      "first_ch": 1
+    },
+    {
+      "word": "october",
+      "gloss": "十月",
+      "first_ch": 1
+    },
+    {
+      "word": "elephant",
+      "gloss": "象",
+      "first_ch": 2
+    },
+    {
+      "word": "afternoon",
+      "gloss": "午后",
+      "first_ch": 1
+    },
+    {
+      "word": "dangerous",
+      "gloss": "危险的",
+      "first_ch": 1
+    },
+    {
+      "word": "microwave",
+      "gloss": "微波",
+      "first_ch": 1
+    },
+    {
+      "word": "chopsticks",
+      "gloss": "筷子",
+      "first_ch": 1
+    },
+    {
+      "word": "discussion",
+      "gloss": "讨论",
+      "first_ch": 1
+    }
+  ]
+}

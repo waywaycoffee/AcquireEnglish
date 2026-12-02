@@ -1,0 +1,2180 @@
+{
+  "file": "364_都市_末班未眠.md",
+  "book_id": "lilinji_c81ba8de52eeada6",
+  "book_title": "FCE核心词 巧记速练",
+  "novel_title": "末班未眠",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": true,
+          "mark": "【role 角色】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": true,
+          "mark": "【india 印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": true,
+          "mark": "【march 三月】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": true,
+          "mark": "【theft 盗窃】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": true,
+          "mark": "【europe 欧洲】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": true,
+          "mark": "【indoor 室内的】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": true,
+          "mark": "【outset 开始】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": true,
+          "mark": "【rhythm 节奏】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": true,
+          "mark": "【seldom 很少】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": true,
+          "mark": "【tricky 狡猾的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": true,
+          "mark": "【america 美洲】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": true,
+          "mark": "【bizarre 奇异的】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": true,
+          "mark": "【confuse 使混乱】"
+        },
+        {
+          "word": "none of",
+          "gloss": "没有一个",
+          "first": true,
+          "mark": "【none of 没有一个】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": true,
+          "mark": "【violent 暴力的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": true,
+          "mark": "【actually 实际上】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": true,
+          "mark": "【appetite 食欲】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": true,
+          "mark": "【download 下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": true,
+          "mark": "【internet 因特网】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": true,
+          "mark": "【likewise 同样地】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": true,
+          "mark": "【resemble 类似】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": true,
+          "mark": "【strategy 战略】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": true,
+          "mark": "【australia 澳大利亚】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": true,
+          "mark": "【captivity 囚禁】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": true,
+          "mark": "【cognitive 认知的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": true,
+          "mark": "【ecosystem 生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": true,
+          "mark": "【emphasize 强调】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": true,
+          "mark": "【gradually 逐步地】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": true,
+          "mark": "【housework 家务事】"
+        },
+        {
+          "word": "paperless",
+          "gloss": "无纸传输信息",
+          "first": true,
+          "mark": "【paperless 无纸传输信息】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": true,
+          "mark": "【pollution 污染】"
+        },
+        {
+          "word": "remaining",
+          "gloss": "剩下的",
+          "first": true,
+          "mark": "【remaining 剩下的】"
+        },
+        {
+          "word": "unwrapped",
+          "gloss": "解缠的",
+          "first": true,
+          "mark": "【unwrapped 解缠的】"
+        },
+        {
+          "word": "astonished",
+          "gloss": "吃惊的",
+          "first": true,
+          "mark": "【astonished 吃惊的】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": true,
+          "mark": "【disappoint 使失望】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【permission 允许】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": true,
+          "mark": "【sufficient 足够的】"
+        },
+        {
+          "word": "get away from",
+          "gloss": "逃脱",
+          "first": true,
+          "mark": "【get away from 逃脱】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": true,
+          "mark": "【fate 命运】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": true,
+          "mark": "【museum 博物馆】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": true,
+          "mark": "【evident 明显的】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": true,
+          "mark": "【reappear 再出现】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": true,
+          "mark": "【fortnight 两星期】"
+        },
+        {
+          "word": "california",
+          "gloss": "加利福尼亚",
+          "first": true,
+          "mark": "【california 加利福尼亚】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "paperless",
+          "gloss": "无纸传输信息",
+          "first": false,
+          "mark": "paperless【无纸传输信息】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "remaining",
+          "gloss": "剩下的",
+          "first": false,
+          "mark": "remaining【剩下的】"
+        },
+        {
+          "word": "unwrapped",
+          "gloss": "解缠的",
+          "first": false,
+          "mark": "unwrapped【解缠的】"
+        },
+        {
+          "word": "astonished",
+          "gloss": "吃惊的",
+          "first": false,
+          "mark": "astonished【吃惊的】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "get away from",
+          "gloss": "逃脱",
+          "first": false,
+          "mark": "get away from【逃脱】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "none of",
+          "gloss": "没有一个",
+          "first": false,
+          "mark": "none of【没有一个】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "paperless",
+          "gloss": "无纸传输信息",
+          "first": false,
+          "mark": "paperless【无纸传输信息】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "remaining",
+          "gloss": "剩下的",
+          "first": false,
+          "mark": "remaining【剩下的】"
+        },
+        {
+          "word": "unwrapped",
+          "gloss": "解缠的",
+          "first": false,
+          "mark": "unwrapped【解缠的】"
+        },
+        {
+          "word": "astonished",
+          "gloss": "吃惊的",
+          "first": false,
+          "mark": "astonished【吃惊的】"
+        },
+        {
+          "word": "california",
+          "gloss": "加利福尼亚",
+          "first": false,
+          "mark": "california【加利福尼亚】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "get away from",
+          "gloss": "逃脱",
+          "first": false,
+          "mark": "get away from【逃脱】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "none of",
+          "gloss": "没有一个",
+          "first": false,
+          "mark": "none of【没有一个】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "remaining",
+          "gloss": "剩下的",
+          "first": false,
+          "mark": "remaining【剩下的】"
+        },
+        {
+          "word": "unwrapped",
+          "gloss": "解缠的",
+          "first": false,
+          "mark": "unwrapped【解缠的】"
+        },
+        {
+          "word": "astonished",
+          "gloss": "吃惊的",
+          "first": false,
+          "mark": "astonished【吃惊的】"
+        },
+        {
+          "word": "california",
+          "gloss": "加利福尼亚",
+          "first": false,
+          "mark": "california【加利福尼亚】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "get away from",
+          "gloss": "逃脱",
+          "first": false,
+          "mark": "get away from【逃脱】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "none of",
+          "gloss": "没有一个",
+          "first": false,
+          "mark": "none of【没有一个】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "paperless",
+          "gloss": "无纸传输信息",
+          "first": false,
+          "mark": "paperless【无纸传输信息】"
+        },
+        {
+          "word": "remaining",
+          "gloss": "剩下的",
+          "first": false,
+          "mark": "remaining【剩下的】"
+        },
+        {
+          "word": "unwrapped",
+          "gloss": "解缠的",
+          "first": false,
+          "mark": "unwrapped【解缠的】"
+        },
+        {
+          "word": "astonished",
+          "gloss": "吃惊的",
+          "first": false,
+          "mark": "astonished【吃惊的】"
+        },
+        {
+          "word": "california",
+          "gloss": "加利福尼亚",
+          "first": false,
+          "mark": "california【加利福尼亚】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "none of",
+          "gloss": "没有一个",
+          "first": false,
+          "mark": "none of【没有一个】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "paperless",
+          "gloss": "无纸传输信息",
+          "first": false,
+          "mark": "paperless【无纸传输信息】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "unwrapped",
+          "gloss": "解缠的",
+          "first": false,
+          "mark": "unwrapped【解缠的】"
+        },
+        {
+          "word": "astonished",
+          "gloss": "吃惊的",
+          "first": false,
+          "mark": "astonished【吃惊的】"
+        },
+        {
+          "word": "california",
+          "gloss": "加利福尼亚",
+          "first": false,
+          "mark": "california【加利福尼亚】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "get away from",
+          "gloss": "逃脱",
+          "first": false,
+          "mark": "get away from【逃脱】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "none of",
+          "gloss": "没有一个",
+          "first": false,
+          "mark": "none of【没有一个】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "paperless",
+          "gloss": "无纸传输信息",
+          "first": false,
+          "mark": "paperless【无纸传输信息】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "remaining",
+          "gloss": "剩下的",
+          "first": false,
+          "mark": "remaining【剩下的】"
+        },
+        {
+          "word": "astonished",
+          "gloss": "吃惊的",
+          "first": false,
+          "mark": "astonished【吃惊的】"
+        },
+        {
+          "word": "california",
+          "gloss": "加利福尼亚",
+          "first": false,
+          "mark": "california【加利福尼亚】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "get away from",
+          "gloss": "逃脱",
+          "first": false,
+          "mark": "get away from【逃脱】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "none of",
+          "gloss": "没有一个",
+          "first": false,
+          "mark": "none of【没有一个】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "paperless",
+          "gloss": "无纸传输信息",
+          "first": false,
+          "mark": "paperless【无纸传输信息】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "remaining",
+          "gloss": "剩下的",
+          "first": false,
+          "mark": "remaining【剩下的】"
+        },
+        {
+          "word": "unwrapped",
+          "gloss": "解缠的",
+          "first": false,
+          "mark": "unwrapped【解缠的】"
+        },
+        {
+          "word": "california",
+          "gloss": "加利福尼亚",
+          "first": false,
+          "mark": "california【加利福尼亚】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "get away from",
+          "gloss": "逃脱",
+          "first": false,
+          "mark": "get away from【逃脱】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "fate",
+      "gloss": "命运",
+      "first_ch": 2
+    },
+    {
+      "word": "role",
+      "gloss": "角色",
+      "first_ch": 1
+    },
+    {
+      "word": "india",
+      "gloss": "印度",
+      "first_ch": 1
+    },
+    {
+      "word": "march",
+      "gloss": "三月",
+      "first_ch": 1
+    },
+    {
+      "word": "theft",
+      "gloss": "盗窃",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "europe",
+      "gloss": "欧洲",
+      "first_ch": 1
+    },
+    {
+      "word": "indoor",
+      "gloss": "室内的",
+      "first_ch": 1
+    },
+    {
+      "word": "museum",
+      "gloss": "博物馆",
+      "first_ch": 2
+    },
+    {
+      "word": "outset",
+      "gloss": "开始",
+      "first_ch": 1
+    },
+    {
+      "word": "rhythm",
+      "gloss": "节奏",
+      "first_ch": 1
+    },
+    {
+      "word": "seldom",
+      "gloss": "很少",
+      "first_ch": 1
+    },
+    {
+      "word": "tricky",
+      "gloss": "狡猾的",
+      "first_ch": 1
+    },
+    {
+      "word": "america",
+      "gloss": "美洲",
+      "first_ch": 1
+    },
+    {
+      "word": "bizarre",
+      "gloss": "奇异的",
+      "first_ch": 1
+    },
+    {
+      "word": "confuse",
+      "gloss": "使混乱",
+      "first_ch": 1
+    },
+    {
+      "word": "evident",
+      "gloss": "明显的",
+      "first_ch": 2
+    },
+    {
+      "word": "none of",
+      "gloss": "没有一个",
+      "first_ch": 1
+    },
+    {
+      "word": "violent",
+      "gloss": "暴力的",
+      "first_ch": 1
+    },
+    {
+      "word": "actually",
+      "gloss": "实际上",
+      "first_ch": 1
+    },
+    {
+      "word": "appetite",
+      "gloss": "食欲",
+      "first_ch": 1
+    },
+    {
+      "word": "download",
+      "gloss": "下载",
+      "first_ch": 1
+    },
+    {
+      "word": "internet",
+      "gloss": "因特网",
+      "first_ch": 1
+    },
+    {
+      "word": "likewise",
+      "gloss": "同样地",
+      "first_ch": 1
+    },
+    {
+      "word": "reappear",
+      "gloss": "再出现",
+      "first_ch": 2
+    },
+    {
+      "word": "resemble",
+      "gloss": "类似",
+      "first_ch": 1
+    },
+    {
+      "word": "strategy",
+      "gloss": "战略",
+      "first_ch": 1
+    },
+    {
+      "word": "australia",
+      "gloss": "澳大利亚",
+      "first_ch": 1
+    },
+    {
+      "word": "captivity",
+      "gloss": "囚禁",
+      "first_ch": 1
+    },
+    {
+      "word": "cognitive",
+      "gloss": "认知的",
+      "first_ch": 1
+    },
+    {
+      "word": "ecosystem",
+      "gloss": "生态系统",
+      "first_ch": 1
+    },
+    {
+      "word": "emphasize",
+      "gloss": "强调",
+      "first_ch": 1
+    },
+    {
+      "word": "fortnight",
+      "gloss": "两星期",
+      "first_ch": 2
+    },
+    {
+      "word": "gradually",
+      "gloss": "逐步地",
+      "first_ch": 1
+    },
+    {
+      "word": "housework",
+      "gloss": "家务事",
+      "first_ch": 1
+    },
+    {
+      "word": "paperless",
+      "gloss": "无纸传输信息",
+      "first_ch": 1
+    },
+    {
+      "word": "pollution",
+      "gloss": "污染",
+      "first_ch": 1
+    },
+    {
+      "word": "remaining",
+      "gloss": "剩下的",
+      "first_ch": 1
+    },
+    {
+      "word": "unwrapped",
+      "gloss": "解缠的",
+      "first_ch": 1
+    },
+    {
+      "word": "astonished",
+      "gloss": "吃惊的",
+      "first_ch": 1
+    },
+    {
+      "word": "california",
+      "gloss": "加利福尼亚",
+      "first_ch": 2
+    },
+    {
+      "word": "disappoint",
+      "gloss": "使失望",
+      "first_ch": 1
+    },
+    {
+      "word": "permission",
+      "gloss": "允许",
+      "first_ch": 1
+    },
+    {
+      "word": "sufficient",
+      "gloss": "足够的",
+      "first_ch": 1
+    },
+    {
+      "word": "get away from",
+      "gloss": "逃脱",
+      "first_ch": 1
+    }
+  ]
+}

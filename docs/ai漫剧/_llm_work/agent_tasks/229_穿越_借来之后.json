@@ -1,0 +1,1099 @@
+{
+  "file": "229_穿越_借来之后.md",
+  "book_id": "lilinji_42d1041afbe4a5ae",
+  "book_title": "20天背完中考核心词汇",
+  "novel_title": "借来之后",
+  "genre": "穿越",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": true,
+          "mark": "【juice 汁】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": true,
+          "mark": "【never 从未】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": true,
+          "mark": "【onion 洋葱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": true,
+          "mark": "【panda 熊猫】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": true,
+          "mark": "【thief 小偷】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": true,
+          "mark": "【ceiling 天花板】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": true,
+          "mark": "【drought 干旱】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": true,
+          "mark": "【giraffe 长颈鹿】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【brochure 手册】"
+        },
+        {
+          "word": "necklace",
+          "gloss": "项链",
+          "first": true,
+          "mark": "【necklace 项链】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": true,
+          "mark": "【stocking 长袜】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": true,
+          "mark": "【textbook 教科书】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": true,
+          "mark": "【delicious 美味的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": true,
+          "mark": "【expensive 昂贵的】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": true,
+          "mark": "【fireplace 壁炉】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": true,
+          "mark": "【earthquake 地震】"
+        },
+        {
+          "word": "kilogramme",
+          "gloss": "公斤",
+          "first": true,
+          "mark": "【kilogramme 公斤】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": true,
+          "mark": "【deer 鹿】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": true,
+          "mark": "【cookie 饼干】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": true,
+          "mark": "【dangerous 危险的】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "necklace",
+          "gloss": "项链",
+          "first": false,
+          "mark": "necklace【项链】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "kilogramme",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogramme【公斤】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "necklace",
+          "gloss": "项链",
+          "first": false,
+          "mark": "necklace【项链】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "kilogramme",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogramme【公斤】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "necklace",
+          "gloss": "项链",
+          "first": false,
+          "mark": "necklace【项链】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "kilogramme",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogramme【公斤】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "necklace",
+          "gloss": "项链",
+          "first": false,
+          "mark": "necklace【项链】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "kilogramme",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogramme【公斤】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "necklace",
+          "gloss": "项链",
+          "first": false,
+          "mark": "necklace【项链】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "kilogramme",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogramme【公斤】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "never",
+          "gloss": "从未",
+          "first": false,
+          "mark": "never【从未】"
+        },
+        {
+          "word": "onion",
+          "gloss": "洋葱",
+          "first": false,
+          "mark": "onion【洋葱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "necklace",
+          "gloss": "项链",
+          "first": false,
+          "mark": "necklace【项链】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "fireplace",
+          "gloss": "壁炉",
+          "first": false,
+          "mark": "fireplace【壁炉】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "kilogramme",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogramme【公斤】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "deer",
+      "gloss": "鹿",
+      "first_ch": 2
+    },
+    {
+      "word": "juice",
+      "gloss": "汁",
+      "first_ch": 1
+    },
+    {
+      "word": "never",
+      "gloss": "从未",
+      "first_ch": 1
+    },
+    {
+      "word": "onion",
+      "gloss": "洋葱",
+      "first_ch": 1
+    },
+    {
+      "word": "panda",
+      "gloss": "熊猫",
+      "first_ch": 1
+    },
+    {
+      "word": "thief",
+      "gloss": "小偷",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "cookie",
+      "gloss": "饼干",
+      "first_ch": 2
+    },
+    {
+      "word": "ceiling",
+      "gloss": "天花板",
+      "first_ch": 1
+    },
+    {
+      "word": "drought",
+      "gloss": "干旱",
+      "first_ch": 1
+    },
+    {
+      "word": "giraffe",
+      "gloss": "长颈鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "brochure",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "necklace",
+      "gloss": "项链",
+      "first_ch": 1
+    },
+    {
+      "word": "stocking",
+      "gloss": "长袜",
+      "first_ch": 1
+    },
+    {
+      "word": "textbook",
+      "gloss": "教科书",
+      "first_ch": 1
+    },
+    {
+      "word": "dangerous",
+      "gloss": "危险的",
+      "first_ch": 2
+    },
+    {
+      "word": "delicious",
+      "gloss": "美味的",
+      "first_ch": 1
+    },
+    {
+      "word": "expensive",
+      "gloss": "昂贵的",
+      "first_ch": 1
+    },
+    {
+      "word": "fireplace",
+      "gloss": "壁炉",
+      "first_ch": 1
+    },
+    {
+      "word": "earthquake",
+      "gloss": "地震",
+      "first_ch": 1
+    },
+    {
+      "word": "kilogramme",
+      "gloss": "公斤",
+      "first_ch": 1
+    }
+  ]
+}

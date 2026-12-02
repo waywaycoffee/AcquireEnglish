@@ -1,0 +1,2180 @@
+{
+  "file": "130_重生_十年前未晚.md",
+  "book_id": "fce_core",
+  "book_title": "剑桥 FCE 适配",
+  "novel_title": "十年前未晚",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": true,
+          "mark": "【book 书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": true,
+          "mark": "【boss 老板】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": true,
+          "mark": "【busy 忙碌的】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": true,
+          "mark": "【deal 交易】"
+        },
+        {
+          "word": "easy",
+          "gloss": "容易的",
+          "first": true,
+          "mark": "【easy 容易的】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": true,
+          "mark": "【fish 鱼】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": true,
+          "mark": "【hand 手】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": true,
+          "mark": "【news 新闻】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": true,
+          "mark": "【poor 贫穷的】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": true,
+          "mark": "【read 读】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": true,
+          "mark": "【rock 岩石】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": true,
+          "mark": "【seat 座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": true,
+          "mark": "【sell 卖】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": true,
+          "mark": "【shot 发射】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": true,
+          "mark": "【test 测试】"
+        },
+        {
+          "word": "year",
+          "gloss": "年",
+          "first": true,
+          "mark": "【year 年】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【allow 允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": true,
+          "mark": "【along 平行地】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": true,
+          "mark": "【drink 饮料】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": true,
+          "mark": "【earth 地球】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": true,
+          "mark": "【force 力量】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": true,
+          "mark": "【music 音乐】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": true,
+          "mark": "【party 宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": true,
+          "mark": "【piece 块】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": true,
+          "mark": "【sleep 睡眠】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": true,
+          "mark": "【stand 站立】"
+        },
+        {
+          "word": "stuff",
+          "gloss": "原料",
+          "first": true,
+          "mark": "【stuff 原料】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": true,
+          "mark": "【white 白色】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": true,
+          "mark": "【pardon 原谅】"
+        },
+        {
+          "word": "taking",
+          "gloss": "取得",
+          "first": true,
+          "mark": "【taking 取得】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": true,
+          "mark": "【himself 他自己】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": true,
+          "mark": "【husband 丈夫】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": true,
+          "mark": "【picture 图画】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": true,
+          "mark": "【telling 有效的】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": true,
+          "mark": "【waiting 等候】"
+        },
+        {
+          "word": "thinking",
+          "gloss": "思考",
+          "first": true,
+          "mark": "【thinking 思考】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": true,
+          "mark": "【president 总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": true,
+          "mark": "【sometimes 有时】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": true,
+          "mark": "【somewhere 到某处】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": true,
+          "mark": "【body 身体】"
+        },
+        {
+          "word": "late",
+          "gloss": "迟的",
+          "first": true,
+          "mark": "【late 迟的】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": true,
+          "mark": "【side 旁边】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": true,
+          "mark": "【honey 蜂蜜】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": true,
+          "mark": "【asking 请求】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": true,
+          "mark": "【question 问题】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "easy",
+          "gloss": "容易的",
+          "first": false,
+          "mark": "easy【容易的】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "year",
+          "gloss": "年",
+          "first": false,
+          "mark": "year【年】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "stuff",
+          "gloss": "原料",
+          "first": false,
+          "mark": "stuff【原料】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "taking",
+          "gloss": "取得",
+          "first": false,
+          "mark": "taking【取得】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "easy",
+          "gloss": "容易的",
+          "first": false,
+          "mark": "easy【容易的】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "late",
+          "gloss": "迟的",
+          "first": false,
+          "mark": "late【迟的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "stuff",
+          "gloss": "原料",
+          "first": false,
+          "mark": "stuff【原料】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "thinking",
+          "gloss": "思考",
+          "first": false,
+          "mark": "thinking【思考】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "easy",
+          "gloss": "容易的",
+          "first": false,
+          "mark": "easy【容易的】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "late",
+          "gloss": "迟的",
+          "first": false,
+          "mark": "late【迟的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "year",
+          "gloss": "年",
+          "first": false,
+          "mark": "year【年】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "stuff",
+          "gloss": "原料",
+          "first": false,
+          "mark": "stuff【原料】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "taking",
+          "gloss": "取得",
+          "first": false,
+          "mark": "taking【取得】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "thinking",
+          "gloss": "思考",
+          "first": false,
+          "mark": "thinking【思考】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "easy",
+          "gloss": "容易的",
+          "first": false,
+          "mark": "easy【容易的】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "late",
+          "gloss": "迟的",
+          "first": false,
+          "mark": "late【迟的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "year",
+          "gloss": "年",
+          "first": false,
+          "mark": "year【年】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "stuff",
+          "gloss": "原料",
+          "first": false,
+          "mark": "stuff【原料】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "taking",
+          "gloss": "取得",
+          "first": false,
+          "mark": "taking【取得】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "thinking",
+          "gloss": "思考",
+          "first": false,
+          "mark": "thinking【思考】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "late",
+          "gloss": "迟的",
+          "first": false,
+          "mark": "late【迟的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "year",
+          "gloss": "年",
+          "first": false,
+          "mark": "year【年】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "stuff",
+          "gloss": "原料",
+          "first": false,
+          "mark": "stuff【原料】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "taking",
+          "gloss": "取得",
+          "first": false,
+          "mark": "taking【取得】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "thinking",
+          "gloss": "思考",
+          "first": false,
+          "mark": "thinking【思考】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "easy",
+          "gloss": "容易的",
+          "first": false,
+          "mark": "easy【容易的】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "late",
+          "gloss": "迟的",
+          "first": false,
+          "mark": "late【迟的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "year",
+          "gloss": "年",
+          "first": false,
+          "mark": "year【年】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "taking",
+          "gloss": "取得",
+          "first": false,
+          "mark": "taking【取得】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "thinking",
+          "gloss": "思考",
+          "first": false,
+          "mark": "thinking【思考】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "easy",
+          "gloss": "容易的",
+          "first": false,
+          "mark": "easy【容易的】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "late",
+          "gloss": "迟的",
+          "first": false,
+          "mark": "late【迟的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "year",
+          "gloss": "年",
+          "first": false,
+          "mark": "year【年】"
+        },
+        {
+          "word": "allow",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allow【允许】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "stuff",
+          "gloss": "原料",
+          "first": false,
+          "mark": "stuff【原料】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "pardon【原谅】"
+        },
+        {
+          "word": "taking",
+          "gloss": "取得",
+          "first": false,
+          "mark": "taking【取得】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "thinking",
+          "gloss": "思考",
+          "first": false,
+          "mark": "thinking【思考】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "body",
+      "gloss": "身体",
+      "first_ch": 2
+    },
+    {
+      "word": "book",
+      "gloss": "书",
+      "first_ch": 1
+    },
+    {
+      "word": "boss",
+      "gloss": "老板",
+      "first_ch": 1
+    },
+    {
+      "word": "busy",
+      "gloss": "忙碌的",
+      "first_ch": 1
+    },
+    {
+      "word": "deal",
+      "gloss": "交易",
+      "first_ch": 1
+    },
+    {
+      "word": "easy",
+      "gloss": "容易的",
+      "first_ch": 1
+    },
+    {
+      "word": "fish",
+      "gloss": "鱼",
+      "first_ch": 1
+    },
+    {
+      "word": "hand",
+      "gloss": "手",
+      "first_ch": 1
+    },
+    {
+      "word": "late",
+      "gloss": "迟的",
+      "first_ch": 2
+    },
+    {
+      "word": "news",
+      "gloss": "新闻",
+      "first_ch": 1
+    },
+    {
+      "word": "poor",
+      "gloss": "贫穷的",
+      "first_ch": 1
+    },
+    {
+      "word": "read",
+      "gloss": "读",
+      "first_ch": 1
+    },
+    {
+      "word": "rock",
+      "gloss": "岩石",
+      "first_ch": 1
+    },
+    {
+      "word": "seat",
+      "gloss": "座",
+      "first_ch": 1
+    },
+    {
+      "word": "sell",
+      "gloss": "卖",
+      "first_ch": 1
+    },
+    {
+      "word": "shot",
+      "gloss": "发射",
+      "first_ch": 1
+    },
+    {
+      "word": "side",
+      "gloss": "旁边",
+      "first_ch": 2
+    },
+    {
+      "word": "test",
+      "gloss": "测试",
+      "first_ch": 1
+    },
+    {
+      "word": "year",
+      "gloss": "年",
+      "first_ch": 1
+    },
+    {
+      "word": "allow",
+      "gloss": "允许",
+      "first_ch": 1
+    },
+    {
+      "word": "along",
+      "gloss": "平行地",
+      "first_ch": 1
+    },
+    {
+      "word": "drink",
+      "gloss": "饮料",
+      "first_ch": 1
+    },
+    {
+      "word": "earth",
+      "gloss": "地球",
+      "first_ch": 1
+    },
+    {
+      "word": "force",
+      "gloss": "力量",
+      "first_ch": 1
+    },
+    {
+      "word": "honey",
+      "gloss": "蜂蜜",
+      "first_ch": 2
+    },
+    {
+      "word": "music",
+      "gloss": "音乐",
+      "first_ch": 1
+    },
+    {
+      "word": "party",
+      "gloss": "宴会",
+      "first_ch": 1
+    },
+    {
+      "word": "piece",
+      "gloss": "块",
+      "first_ch": 1
+    },
+    {
+      "word": "sleep",
+      "gloss": "睡眠",
+      "first_ch": 1
+    },
+    {
+      "word": "stand",
+      "gloss": "站立",
+      "first_ch": 1
+    },
+    {
+      "word": "stuff",
+      "gloss": "原料",
+      "first_ch": 1
+    },
+    {
+      "word": "white",
+      "gloss": "白色",
+      "first_ch": 1
+    },
+    {
+      "word": "asking",
+      "gloss": "请求",
+      "first_ch": 2
+    },
+    {
+      "word": "pardon",
+      "gloss": "原谅",
+      "first_ch": 1
+    },
+    {
+      "word": "taking",
+      "gloss": "取得",
+      "first_ch": 1
+    },
+    {
+      "word": "himself",
+      "gloss": "他自己",
+      "first_ch": 1
+    },
+    {
+      "word": "husband",
+      "gloss": "丈夫",
+      "first_ch": 1
+    },
+    {
+      "word": "picture",
+      "gloss": "图画",
+      "first_ch": 1
+    },
+    {
+      "word": "telling",
+      "gloss": "有效的",
+      "first_ch": 1
+    },
+    {
+      "word": "waiting",
+      "gloss": "等候",
+      "first_ch": 1
+    },
+    {
+      "word": "question",
+      "gloss": "问题",
+      "first_ch": 2
+    },
+    {
+      "word": "thinking",
+      "gloss": "思考",
+      "first_ch": 1
+    },
+    {
+      "word": "president",
+      "gloss": "总统",
+      "first_ch": 1
+    },
+    {
+      "word": "sometimes",
+      "gloss": "有时",
+      "first_ch": 1
+    },
+    {
+      "word": "somewhere",
+      "gloss": "到某处",
+      "first_ch": 1
+    }
+  ]
+}

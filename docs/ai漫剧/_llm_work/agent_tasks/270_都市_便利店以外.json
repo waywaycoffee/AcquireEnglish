@@ -1,0 +1,1663 @@
+{
+  "file": "270_都市_便利店以外.md",
+  "book_id": "lilinji_6cd5b57c0c199b34",
+  "book_title": "100个句子记完3500个高考单词",
+  "novel_title": "便利店以外",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": true,
+          "mark": "【pear 梨树】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": true,
+          "mark": "【smog 烟雾】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": true,
+          "mark": "【jeans 牛仔裤】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": true,
+          "mark": "【money 钱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": true,
+          "mark": "【panda 熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": true,
+          "mark": "【photo 照片】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": true,
+          "mark": "【clinic 临床】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": true,
+          "mark": "【seldom 很少】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": true,
+          "mark": "【suburb 郊区】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": true,
+          "mark": "【turkey 土耳其】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": true,
+          "mark": "【alcohol 酒精】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": true,
+          "mark": "【giraffe 长颈鹿】"
+        },
+        {
+          "word": "typhoon",
+          "gloss": "台风",
+          "first": true,
+          "mark": "【typhoon 台风】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": true,
+          "mark": "【astonish 使惊讶】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": true,
+          "mark": "【creative 创造性的】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": true,
+          "mark": "【friction 摩擦】"
+        },
+        {
+          "word": "lemonade",
+          "gloss": "柠檬水",
+          "first": true,
+          "mark": "【lemonade 柠檬水】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": true,
+          "mark": "【trousers 裤子】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": true,
+          "mark": "【classmate 同班同学】"
+        },
+        {
+          "word": "happiness",
+          "gloss": "幸福",
+          "first": true,
+          "mark": "【happiness 幸福】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": true,
+          "mark": "【physician 医师】"
+        },
+        {
+          "word": "half price",
+          "gloss": "半价",
+          "first": true,
+          "mark": "【half price 半价】"
+        },
+        {
+          "word": "guest house",
+          "gloss": "小旅馆",
+          "first": true,
+          "mark": "【guest house 小旅馆】"
+        },
+        {
+          "word": "short story",
+          "gloss": "短篇小说",
+          "first": true,
+          "mark": "【short story 短篇小说】"
+        },
+        {
+          "word": "home theater",
+          "gloss": "家庭影院",
+          "first": true,
+          "mark": "【home theater 家庭影院】"
+        },
+        {
+          "word": "space flight",
+          "gloss": "太空航行",
+          "first": true,
+          "mark": "【space flight 太空航行】"
+        },
+        {
+          "word": "table tennis",
+          "gloss": "乒乓球运动",
+          "first": true,
+          "mark": "【table tennis 乒乓球运动】"
+        },
+        {
+          "word": "water sports",
+          "gloss": "水上运动",
+          "first": true,
+          "mark": "【water sports 水上运动】"
+        },
+        {
+          "word": "detective story",
+          "gloss": "侦探小说",
+          "first": true,
+          "mark": "【detective story 侦探小说】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【bury 埋葬】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": true,
+          "mark": "【helper 助手】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": true,
+          "mark": "【baseball 棒球】"
+        },
+        {
+          "word": "black hole",
+          "gloss": "黑洞",
+          "first": true,
+          "mark": "【black hole 黑洞】"
+        },
+        {
+          "word": "remote control",
+          "gloss": "遥控",
+          "first": true,
+          "mark": "【remote control 遥控】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "typhoon",
+          "gloss": "台风",
+          "first": false,
+          "mark": "typhoon【台风】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "lemonade",
+          "gloss": "柠檬水",
+          "first": false,
+          "mark": "lemonade【柠檬水】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "happiness",
+          "gloss": "幸福",
+          "first": false,
+          "mark": "happiness【幸福】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "guest house",
+          "gloss": "小旅馆",
+          "first": false,
+          "mark": "guest house【小旅馆】"
+        },
+        {
+          "word": "short story",
+          "gloss": "短篇小说",
+          "first": false,
+          "mark": "short story【短篇小说】"
+        },
+        {
+          "word": "home theater",
+          "gloss": "家庭影院",
+          "first": false,
+          "mark": "home theater【家庭影院】"
+        },
+        {
+          "word": "space flight",
+          "gloss": "太空航行",
+          "first": false,
+          "mark": "space flight【太空航行】"
+        },
+        {
+          "word": "table tennis",
+          "gloss": "乒乓球运动",
+          "first": false,
+          "mark": "table tennis【乒乓球运动】"
+        },
+        {
+          "word": "water sports",
+          "gloss": "水上运动",
+          "first": false,
+          "mark": "water sports【水上运动】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "typhoon",
+          "gloss": "台风",
+          "first": false,
+          "mark": "typhoon【台风】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "lemonade",
+          "gloss": "柠檬水",
+          "first": false,
+          "mark": "lemonade【柠檬水】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "happiness",
+          "gloss": "幸福",
+          "first": false,
+          "mark": "happiness【幸福】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "black hole",
+          "gloss": "黑洞",
+          "first": false,
+          "mark": "black hole【黑洞】"
+        },
+        {
+          "word": "half price",
+          "gloss": "半价",
+          "first": false,
+          "mark": "half price【半价】"
+        },
+        {
+          "word": "short story",
+          "gloss": "短篇小说",
+          "first": false,
+          "mark": "short story【短篇小说】"
+        },
+        {
+          "word": "home theater",
+          "gloss": "家庭影院",
+          "first": false,
+          "mark": "home theater【家庭影院】"
+        },
+        {
+          "word": "space flight",
+          "gloss": "太空航行",
+          "first": false,
+          "mark": "space flight【太空航行】"
+        },
+        {
+          "word": "table tennis",
+          "gloss": "乒乓球运动",
+          "first": false,
+          "mark": "table tennis【乒乓球运动】"
+        },
+        {
+          "word": "water sports",
+          "gloss": "水上运动",
+          "first": false,
+          "mark": "water sports【水上运动】"
+        },
+        {
+          "word": "remote control",
+          "gloss": "遥控",
+          "first": false,
+          "mark": "remote control【遥控】"
+        },
+        {
+          "word": "detective story",
+          "gloss": "侦探小说",
+          "first": false,
+          "mark": "detective story【侦探小说】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "typhoon",
+          "gloss": "台风",
+          "first": false,
+          "mark": "typhoon【台风】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "happiness",
+          "gloss": "幸福",
+          "first": false,
+          "mark": "happiness【幸福】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "black hole",
+          "gloss": "黑洞",
+          "first": false,
+          "mark": "black hole【黑洞】"
+        },
+        {
+          "word": "half price",
+          "gloss": "半价",
+          "first": false,
+          "mark": "half price【半价】"
+        },
+        {
+          "word": "guest house",
+          "gloss": "小旅馆",
+          "first": false,
+          "mark": "guest house【小旅馆】"
+        },
+        {
+          "word": "home theater",
+          "gloss": "家庭影院",
+          "first": false,
+          "mark": "home theater【家庭影院】"
+        },
+        {
+          "word": "space flight",
+          "gloss": "太空航行",
+          "first": false,
+          "mark": "space flight【太空航行】"
+        },
+        {
+          "word": "table tennis",
+          "gloss": "乒乓球运动",
+          "first": false,
+          "mark": "table tennis【乒乓球运动】"
+        },
+        {
+          "word": "water sports",
+          "gloss": "水上运动",
+          "first": false,
+          "mark": "water sports【水上运动】"
+        },
+        {
+          "word": "remote control",
+          "gloss": "遥控",
+          "first": false,
+          "mark": "remote control【遥控】"
+        },
+        {
+          "word": "detective story",
+          "gloss": "侦探小说",
+          "first": false,
+          "mark": "detective story【侦探小说】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "typhoon",
+          "gloss": "台风",
+          "first": false,
+          "mark": "typhoon【台风】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "lemonade",
+          "gloss": "柠檬水",
+          "first": false,
+          "mark": "lemonade【柠檬水】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "happiness",
+          "gloss": "幸福",
+          "first": false,
+          "mark": "happiness【幸福】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "black hole",
+          "gloss": "黑洞",
+          "first": false,
+          "mark": "black hole【黑洞】"
+        },
+        {
+          "word": "half price",
+          "gloss": "半价",
+          "first": false,
+          "mark": "half price【半价】"
+        },
+        {
+          "word": "guest house",
+          "gloss": "小旅馆",
+          "first": false,
+          "mark": "guest house【小旅馆】"
+        },
+        {
+          "word": "short story",
+          "gloss": "短篇小说",
+          "first": false,
+          "mark": "short story【短篇小说】"
+        },
+        {
+          "word": "space flight",
+          "gloss": "太空航行",
+          "first": false,
+          "mark": "space flight【太空航行】"
+        },
+        {
+          "word": "table tennis",
+          "gloss": "乒乓球运动",
+          "first": false,
+          "mark": "table tennis【乒乓球运动】"
+        },
+        {
+          "word": "water sports",
+          "gloss": "水上运动",
+          "first": false,
+          "mark": "water sports【水上运动】"
+        },
+        {
+          "word": "remote control",
+          "gloss": "遥控",
+          "first": false,
+          "mark": "remote control【遥控】"
+        },
+        {
+          "word": "detective story",
+          "gloss": "侦探小说",
+          "first": false,
+          "mark": "detective story【侦探小说】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "typhoon",
+          "gloss": "台风",
+          "first": false,
+          "mark": "typhoon【台风】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "lemonade",
+          "gloss": "柠檬水",
+          "first": false,
+          "mark": "lemonade【柠檬水】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "happiness",
+          "gloss": "幸福",
+          "first": false,
+          "mark": "happiness【幸福】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "black hole",
+          "gloss": "黑洞",
+          "first": false,
+          "mark": "black hole【黑洞】"
+        },
+        {
+          "word": "half price",
+          "gloss": "半价",
+          "first": false,
+          "mark": "half price【半价】"
+        },
+        {
+          "word": "guest house",
+          "gloss": "小旅馆",
+          "first": false,
+          "mark": "guest house【小旅馆】"
+        },
+        {
+          "word": "short story",
+          "gloss": "短篇小说",
+          "first": false,
+          "mark": "short story【短篇小说】"
+        },
+        {
+          "word": "home theater",
+          "gloss": "家庭影院",
+          "first": false,
+          "mark": "home theater【家庭影院】"
+        },
+        {
+          "word": "table tennis",
+          "gloss": "乒乓球运动",
+          "first": false,
+          "mark": "table tennis【乒乓球运动】"
+        },
+        {
+          "word": "water sports",
+          "gloss": "水上运动",
+          "first": false,
+          "mark": "water sports【水上运动】"
+        },
+        {
+          "word": "remote control",
+          "gloss": "遥控",
+          "first": false,
+          "mark": "remote control【遥控】"
+        },
+        {
+          "word": "detective story",
+          "gloss": "侦探小说",
+          "first": false,
+          "mark": "detective story【侦探小说】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "lemonade",
+          "gloss": "柠檬水",
+          "first": false,
+          "mark": "lemonade【柠檬水】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "black hole",
+          "gloss": "黑洞",
+          "first": false,
+          "mark": "black hole【黑洞】"
+        },
+        {
+          "word": "half price",
+          "gloss": "半价",
+          "first": false,
+          "mark": "half price【半价】"
+        },
+        {
+          "word": "guest house",
+          "gloss": "小旅馆",
+          "first": false,
+          "mark": "guest house【小旅馆】"
+        },
+        {
+          "word": "short story",
+          "gloss": "短篇小说",
+          "first": false,
+          "mark": "short story【短篇小说】"
+        },
+        {
+          "word": "home theater",
+          "gloss": "家庭影院",
+          "first": false,
+          "mark": "home theater【家庭影院】"
+        },
+        {
+          "word": "space flight",
+          "gloss": "太空航行",
+          "first": false,
+          "mark": "space flight【太空航行】"
+        },
+        {
+          "word": "water sports",
+          "gloss": "水上运动",
+          "first": false,
+          "mark": "water sports【水上运动】"
+        },
+        {
+          "word": "remote control",
+          "gloss": "遥控",
+          "first": false,
+          "mark": "remote control【遥控】"
+        },
+        {
+          "word": "detective story",
+          "gloss": "侦探小说",
+          "first": false,
+          "mark": "detective story【侦探小说】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "typhoon",
+          "gloss": "台风",
+          "first": false,
+          "mark": "typhoon【台风】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "lemonade",
+          "gloss": "柠檬水",
+          "first": false,
+          "mark": "lemonade【柠檬水】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "happiness",
+          "gloss": "幸福",
+          "first": false,
+          "mark": "happiness【幸福】"
+        },
+        {
+          "word": "black hole",
+          "gloss": "黑洞",
+          "first": false,
+          "mark": "black hole【黑洞】"
+        },
+        {
+          "word": "half price",
+          "gloss": "半价",
+          "first": false,
+          "mark": "half price【半价】"
+        },
+        {
+          "word": "guest house",
+          "gloss": "小旅馆",
+          "first": false,
+          "mark": "guest house【小旅馆】"
+        },
+        {
+          "word": "short story",
+          "gloss": "短篇小说",
+          "first": false,
+          "mark": "short story【短篇小说】"
+        },
+        {
+          "word": "home theater",
+          "gloss": "家庭影院",
+          "first": false,
+          "mark": "home theater【家庭影院】"
+        },
+        {
+          "word": "space flight",
+          "gloss": "太空航行",
+          "first": false,
+          "mark": "space flight【太空航行】"
+        },
+        {
+          "word": "table tennis",
+          "gloss": "乒乓球运动",
+          "first": false,
+          "mark": "table tennis【乒乓球运动】"
+        },
+        {
+          "word": "remote control",
+          "gloss": "遥控",
+          "first": false,
+          "mark": "remote control【遥控】"
+        },
+        {
+          "word": "detective story",
+          "gloss": "侦探小说",
+          "first": false,
+          "mark": "detective story【侦探小说】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "bury",
+      "gloss": "埋葬",
+      "first_ch": 2
+    },
+    {
+      "word": "pear",
+      "gloss": "梨树",
+      "first_ch": 1
+    },
+    {
+      "word": "smog",
+      "gloss": "烟雾",
+      "first_ch": 1
+    },
+    {
+      "word": "jeans",
+      "gloss": "牛仔裤",
+      "first_ch": 1
+    },
+    {
+      "word": "money",
+      "gloss": "钱",
+      "first_ch": 1
+    },
+    {
+      "word": "panda",
+      "gloss": "熊猫",
+      "first_ch": 1
+    },
+    {
+      "word": "photo",
+      "gloss": "照片",
+      "first_ch": 1
+    },
+    {
+      "word": "clinic",
+      "gloss": "临床",
+      "first_ch": 1
+    },
+    {
+      "word": "helper",
+      "gloss": "助手",
+      "first_ch": 2
+    },
+    {
+      "word": "seldom",
+      "gloss": "很少",
+      "first_ch": 1
+    },
+    {
+      "word": "suburb",
+      "gloss": "郊区",
+      "first_ch": 1
+    },
+    {
+      "word": "turkey",
+      "gloss": "土耳其",
+      "first_ch": 1
+    },
+    {
+      "word": "alcohol",
+      "gloss": "酒精",
+      "first_ch": 1
+    },
+    {
+      "word": "giraffe",
+      "gloss": "长颈鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "typhoon",
+      "gloss": "台风",
+      "first_ch": 1
+    },
+    {
+      "word": "astonish",
+      "gloss": "使惊讶",
+      "first_ch": 1
+    },
+    {
+      "word": "baseball",
+      "gloss": "棒球",
+      "first_ch": 2
+    },
+    {
+      "word": "creative",
+      "gloss": "创造性的",
+      "first_ch": 1
+    },
+    {
+      "word": "friction",
+      "gloss": "摩擦",
+      "first_ch": 1
+    },
+    {
+      "word": "lemonade",
+      "gloss": "柠檬水",
+      "first_ch": 1
+    },
+    {
+      "word": "trousers",
+      "gloss": "裤子",
+      "first_ch": 1
+    },
+    {
+      "word": "classmate",
+      "gloss": "同班同学",
+      "first_ch": 1
+    },
+    {
+      "word": "happiness",
+      "gloss": "幸福",
+      "first_ch": 1
+    },
+    {
+      "word": "physician",
+      "gloss": "医师",
+      "first_ch": 1
+    },
+    {
+      "word": "black hole",
+      "gloss": "黑洞",
+      "first_ch": 2
+    },
+    {
+      "word": "half price",
+      "gloss": "半价",
+      "first_ch": 1
+    },
+    {
+      "word": "guest house",
+      "gloss": "小旅馆",
+      "first_ch": 1
+    },
+    {
+      "word": "short story",
+      "gloss": "短篇小说",
+      "first_ch": 1
+    },
+    {
+      "word": "home theater",
+      "gloss": "家庭影院",
+      "first_ch": 1
+    },
+    {
+      "word": "space flight",
+      "gloss": "太空航行",
+      "first_ch": 1
+    },
+    {
+      "word": "table tennis",
+      "gloss": "乒乓球运动",
+      "first_ch": 1
+    },
+    {
+      "word": "water sports",
+      "gloss": "水上运动",
+      "first_ch": 1
+    },
+    {
+      "word": "remote control",
+      "gloss": "遥控",
+      "first_ch": 2
+    },
+    {
+      "word": "detective story",
+      "gloss": "侦探小说",
+      "first_ch": 1
+    }
+  ]
+}

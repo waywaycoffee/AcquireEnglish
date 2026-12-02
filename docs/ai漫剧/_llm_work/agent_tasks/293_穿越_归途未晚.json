@@ -1,0 +1,4342 @@
+{
+  "file": "293_穿越_归途未晚.md",
+  "book_id": "lilinji_877a2eec40188153",
+  "book_title": "GRE词汇 词以类记",
+  "novel_title": "归途未晚",
+  "genre": "穿越",
+  "level": "C2",
+  "cap": 80,
+  "target_words": 91,
+  "actual_words": 91,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "dune",
+          "gloss": "沙丘",
+          "first": true,
+          "mark": "【dune 沙丘】"
+        },
+        {
+          "word": "mesa",
+          "gloss": "台地",
+          "first": true,
+          "mark": "【mesa 台地】"
+        },
+        {
+          "word": "sect",
+          "gloss": "宗派",
+          "first": true,
+          "mark": "【sect 宗派】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": true,
+          "mark": "【aorta 主动脉】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": true,
+          "mark": "【cello 大提琴】"
+        },
+        {
+          "word": "knoll",
+          "gloss": "小山",
+          "first": true,
+          "mark": "【knoll 小山】"
+        },
+        {
+          "word": "lumen",
+          "gloss": "流明",
+          "first": true,
+          "mark": "【lumen 流明】"
+        },
+        {
+          "word": "paean",
+          "gloss": "赞美歌",
+          "first": true,
+          "mark": "【paean 赞美歌】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": true,
+          "mark": "【piano 钢琴】"
+        },
+        {
+          "word": "scion",
+          "gloss": "接穗",
+          "first": true,
+          "mark": "【scion 接穗】"
+        },
+        {
+          "word": "swine",
+          "gloss": "猪",
+          "first": true,
+          "mark": "【swine 猪】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": true,
+          "mark": "【apiary 蜂房】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": true,
+          "mark": "【cosmic 宇宙的】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": true,
+          "mark": "【enzyme 酶】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": true,
+          "mark": "【fresco 壁画】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": true,
+          "mark": "【mammal 哺乳动物】"
+        },
+        {
+          "word": "minion",
+          "gloss": "小黄人",
+          "first": true,
+          "mark": "【minion 小黄人】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": true,
+          "mark": "【mutton 羊肉】"
+        },
+        {
+          "word": "pariah",
+          "gloss": "贱民",
+          "first": true,
+          "mark": "【pariah 贱民】"
+        },
+        {
+          "word": "rookie",
+          "gloss": "新手",
+          "first": true,
+          "mark": "【rookie 新手】"
+        },
+        {
+          "word": "torrid",
+          "gloss": "晒热的",
+          "first": true,
+          "mark": "【torrid 晒热的】"
+        },
+        {
+          "word": "walrus",
+          "gloss": "海象",
+          "first": true,
+          "mark": "【walrus 海象】"
+        },
+        {
+          "word": "atheism",
+          "gloss": "不信神",
+          "first": true,
+          "mark": "【atheism 不信神】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": true,
+          "mark": "【bouquet 花束】"
+        },
+        {
+          "word": "genesis",
+          "gloss": "发生",
+          "first": true,
+          "mark": "【genesis 发生】"
+        },
+        {
+          "word": "gorilla",
+          "gloss": "大猩猩",
+          "first": true,
+          "mark": "【gorilla 大猩猩】"
+        },
+        {
+          "word": "incisor",
+          "gloss": "切牙",
+          "first": true,
+          "mark": "【incisor 切牙】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": true,
+          "mark": "【matador 斗牛士】"
+        },
+        {
+          "word": "menthol",
+          "gloss": "薄荷醇",
+          "first": true,
+          "mark": "【menthol 薄荷醇】"
+        },
+        {
+          "word": "oatmeal",
+          "gloss": "燕麦粥",
+          "first": true,
+          "mark": "【oatmeal 燕麦粥】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": true,
+          "mark": "【prairie 大草原】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": true,
+          "mark": "【seaweed 海藻】"
+        },
+        {
+          "word": "unguent",
+          "gloss": "药膏",
+          "first": true,
+          "mark": "【unguent 药膏】"
+        },
+        {
+          "word": "wastrel",
+          "gloss": "废品",
+          "first": true,
+          "mark": "【wastrel 废品】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": true,
+          "mark": "【diameter 直径】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": true,
+          "mark": "【dictator 独裁者】"
+        },
+        {
+          "word": "drudgery",
+          "gloss": "苦工",
+          "first": true,
+          "mark": "【drudgery 苦工】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": true,
+          "mark": "【duckling 小鸭子】"
+        },
+        {
+          "word": "empyrean",
+          "gloss": "最高天",
+          "first": true,
+          "mark": "【empyrean 最高天】"
+        },
+        {
+          "word": "foreword",
+          "gloss": "序",
+          "first": true,
+          "mark": "【foreword 序】"
+        },
+        {
+          "word": "gardenia",
+          "gloss": "栀子花",
+          "first": true,
+          "mark": "【gardenia 栀子花】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": true,
+          "mark": "【insomnia 失眠症】"
+        },
+        {
+          "word": "libretto",
+          "gloss": "剧本",
+          "first": true,
+          "mark": "【libretto 剧本】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": true,
+          "mark": "【nicotine 尼古丁】"
+        },
+        {
+          "word": "pancreas",
+          "gloss": "胰腺",
+          "first": true,
+          "mark": "【pancreas 胰腺】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": true,
+          "mark": "【parasite 寄生虫】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminium 铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": true,
+          "mark": "【antarctic 南极的】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": true,
+          "mark": "【arthritis 关节炎】"
+        },
+        {
+          "word": "auricular",
+          "gloss": "耳的",
+          "first": true,
+          "mark": "【auricular 耳的】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": true,
+          "mark": "【bacterium 细菌】"
+        },
+        {
+          "word": "bellicose",
+          "gloss": "好战的",
+          "first": true,
+          "mark": "【bellicose 好战的】"
+        },
+        {
+          "word": "coruscate",
+          "gloss": "焕发",
+          "first": true,
+          "mark": "【coruscate 焕发】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": true,
+          "mark": "【detergent 清洁剂】"
+        },
+        {
+          "word": "esophagus",
+          "gloss": "食管",
+          "first": true,
+          "mark": "【esophagus 食管】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": true,
+          "mark": "【frequency 频率】"
+        },
+        {
+          "word": "gastritis",
+          "gloss": "胃炎",
+          "first": true,
+          "mark": "【gastritis 胃炎】"
+        },
+        {
+          "word": "heretical",
+          "gloss": "异端的",
+          "first": true,
+          "mark": "【heretical 异端的】"
+        },
+        {
+          "word": "histology",
+          "gloss": "组织学",
+          "first": true,
+          "mark": "【histology 组织学】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": true,
+          "mark": "【hurricane 飓风】"
+        },
+        {
+          "word": "oligarchy",
+          "gloss": "寡头政治",
+          "first": true,
+          "mark": "【oligarchy 寡头政治】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": true,
+          "mark": "【outskirts 市郊】"
+        },
+        {
+          "word": "pyromania",
+          "gloss": "放火狂",
+          "first": true,
+          "mark": "【pyromania 放火狂】"
+        },
+        {
+          "word": "simpleton",
+          "gloss": "傻子",
+          "first": true,
+          "mark": "【simpleton 傻子】"
+        },
+        {
+          "word": "xerophyte",
+          "gloss": "旱生植物",
+          "first": true,
+          "mark": "【xerophyte 旱生植物】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": true,
+          "mark": "【aristocrat 贵族】"
+        },
+        {
+          "word": "bricklayer",
+          "gloss": "砖匠",
+          "first": true,
+          "mark": "【bricklayer 砖匠】"
+        },
+        {
+          "word": "coloration",
+          "gloss": "着色",
+          "first": true,
+          "mark": "【coloration 着色】"
+        },
+        {
+          "word": "convalesce",
+          "gloss": "渐愈",
+          "first": true,
+          "mark": "【convalesce 渐愈】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": true,
+          "mark": "【litigation 诉讼】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": true,
+          "mark": "【microscope 显微镜】"
+        },
+        {
+          "word": "pediatrics",
+          "gloss": "小儿科",
+          "first": true,
+          "mark": "【pediatrics 小儿科】"
+        },
+        {
+          "word": "quadrangle",
+          "gloss": "四边形",
+          "first": true,
+          "mark": "【quadrangle 四边形】"
+        },
+        {
+          "word": "recidivism",
+          "gloss": "再犯",
+          "first": true,
+          "mark": "【recidivism 再犯】"
+        },
+        {
+          "word": "sanatorium",
+          "gloss": "疗养院",
+          "first": true,
+          "mark": "【sanatorium 疗养院】"
+        },
+        {
+          "word": "spoonerism",
+          "gloss": "首音误置",
+          "first": true,
+          "mark": "【spoonerism 首音误置】"
+        },
+        {
+          "word": "taxonomist",
+          "gloss": "分类学者",
+          "first": true,
+          "mark": "【taxonomist 分类学者】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": true,
+          "mark": "【veterinary 兽医】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重奏",
+          "first": true,
+          "mark": "【duet 二重奏】"
+        },
+        {
+          "word": "padre",
+          "gloss": "神父",
+          "first": true,
+          "mark": "【padre 神父】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": true,
+          "mark": "【eaglet 小鹰】"
+        },
+        {
+          "word": "tirade",
+          "gloss": "激烈的长篇演",
+          "first": true,
+          "mark": "【tirade 激烈的长篇演】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": true,
+          "mark": "【isotope 同位素】"
+        },
+        {
+          "word": "allegory",
+          "gloss": "寓言",
+          "first": true,
+          "mark": "【allegory 寓言】"
+        },
+        {
+          "word": "impostor",
+          "gloss": "骗子",
+          "first": true,
+          "mark": "【impostor 骗子】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": true,
+          "mark": "【architect 建筑师】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": true,
+          "mark": "【exonerate 使免罪】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": true,
+          "mark": "【pesticide 杀虫剂】"
+        },
+        {
+          "word": "demography",
+          "gloss": "人口统计学",
+          "first": true,
+          "mark": "【demography 人口统计学】"
+        },
+        {
+          "word": "supplicant",
+          "gloss": "恳求者",
+          "first": true,
+          "mark": "【supplicant 恳求者】"
+        },
+        {
+          "word": "mesa",
+          "gloss": "台地",
+          "first": false,
+          "mark": "mesa【台地】"
+        },
+        {
+          "word": "sect",
+          "gloss": "宗派",
+          "first": false,
+          "mark": "sect【宗派】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "knoll",
+          "gloss": "小山",
+          "first": false,
+          "mark": "knoll【小山】"
+        },
+        {
+          "word": "lumen",
+          "gloss": "流明",
+          "first": false,
+          "mark": "lumen【流明】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "scion",
+          "gloss": "接穗",
+          "first": false,
+          "mark": "scion【接穗】"
+        },
+        {
+          "word": "swine",
+          "gloss": "猪",
+          "first": false,
+          "mark": "swine【猪】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "minion",
+          "gloss": "小黄人",
+          "first": false,
+          "mark": "minion【小黄人】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "pariah",
+          "gloss": "贱民",
+          "first": false,
+          "mark": "pariah【贱民】"
+        },
+        {
+          "word": "rookie",
+          "gloss": "新手",
+          "first": false,
+          "mark": "rookie【新手】"
+        },
+        {
+          "word": "walrus",
+          "gloss": "海象",
+          "first": false,
+          "mark": "walrus【海象】"
+        },
+        {
+          "word": "atheism",
+          "gloss": "不信神",
+          "first": false,
+          "mark": "atheism【不信神】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "genesis",
+          "gloss": "发生",
+          "first": false,
+          "mark": "genesis【发生】"
+        },
+        {
+          "word": "gorilla",
+          "gloss": "大猩猩",
+          "first": false,
+          "mark": "gorilla【大猩猩】"
+        },
+        {
+          "word": "incisor",
+          "gloss": "切牙",
+          "first": false,
+          "mark": "incisor【切牙】"
+        },
+        {
+          "word": "menthol",
+          "gloss": "薄荷醇",
+          "first": false,
+          "mark": "menthol【薄荷醇】"
+        },
+        {
+          "word": "oatmeal",
+          "gloss": "燕麦粥",
+          "first": false,
+          "mark": "oatmeal【燕麦粥】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "unguent",
+          "gloss": "药膏",
+          "first": false,
+          "mark": "unguent【药膏】"
+        },
+        {
+          "word": "wastrel",
+          "gloss": "废品",
+          "first": false,
+          "mark": "wastrel【废品】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "drudgery",
+          "gloss": "苦工",
+          "first": false,
+          "mark": "drudgery【苦工】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "empyrean",
+          "gloss": "最高天",
+          "first": false,
+          "mark": "empyrean【最高天】"
+        },
+        {
+          "word": "foreword",
+          "gloss": "序",
+          "first": false,
+          "mark": "foreword【序】"
+        },
+        {
+          "word": "gardenia",
+          "gloss": "栀子花",
+          "first": false,
+          "mark": "gardenia【栀子花】"
+        },
+        {
+          "word": "libretto",
+          "gloss": "剧本",
+          "first": false,
+          "mark": "libretto【剧本】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "pancreas",
+          "gloss": "胰腺",
+          "first": false,
+          "mark": "pancreas【胰腺】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "auricular",
+          "gloss": "耳的",
+          "first": false,
+          "mark": "auricular【耳的】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "bellicose",
+          "gloss": "好战的",
+          "first": false,
+          "mark": "bellicose【好战的】"
+        },
+        {
+          "word": "coruscate",
+          "gloss": "焕发",
+          "first": false,
+          "mark": "coruscate【焕发】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "esophagus",
+          "gloss": "食管",
+          "first": false,
+          "mark": "esophagus【食管】"
+        },
+        {
+          "word": "gastritis",
+          "gloss": "胃炎",
+          "first": false,
+          "mark": "gastritis【胃炎】"
+        },
+        {
+          "word": "heretical",
+          "gloss": "异端的",
+          "first": false,
+          "mark": "heretical【异端的】"
+        },
+        {
+          "word": "histology",
+          "gloss": "组织学",
+          "first": false,
+          "mark": "histology【组织学】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "oligarchy",
+          "gloss": "寡头政治",
+          "first": false,
+          "mark": "oligarchy【寡头政治】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "simpleton",
+          "gloss": "傻子",
+          "first": false,
+          "mark": "simpleton【傻子】"
+        },
+        {
+          "word": "xerophyte",
+          "gloss": "旱生植物",
+          "first": false,
+          "mark": "xerophyte【旱生植物】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "bricklayer",
+          "gloss": "砖匠",
+          "first": false,
+          "mark": "bricklayer【砖匠】"
+        },
+        {
+          "word": "coloration",
+          "gloss": "着色",
+          "first": false,
+          "mark": "coloration【着色】"
+        },
+        {
+          "word": "convalesce",
+          "gloss": "渐愈",
+          "first": false,
+          "mark": "convalesce【渐愈】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "pediatrics",
+          "gloss": "小儿科",
+          "first": false,
+          "mark": "pediatrics【小儿科】"
+        },
+        {
+          "word": "quadrangle",
+          "gloss": "四边形",
+          "first": false,
+          "mark": "quadrangle【四边形】"
+        },
+        {
+          "word": "recidivism",
+          "gloss": "再犯",
+          "first": false,
+          "mark": "recidivism【再犯】"
+        },
+        {
+          "word": "sanatorium",
+          "gloss": "疗养院",
+          "first": false,
+          "mark": "sanatorium【疗养院】"
+        },
+        {
+          "word": "spoonerism",
+          "gloss": "首音误置",
+          "first": false,
+          "mark": "spoonerism【首音误置】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重奏",
+          "first": false,
+          "mark": "duet【二重奏】"
+        },
+        {
+          "word": "dune",
+          "gloss": "沙丘",
+          "first": false,
+          "mark": "dune【沙丘】"
+        },
+        {
+          "word": "sect",
+          "gloss": "宗派",
+          "first": false,
+          "mark": "sect【宗派】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "knoll",
+          "gloss": "小山",
+          "first": false,
+          "mark": "knoll【小山】"
+        },
+        {
+          "word": "lumen",
+          "gloss": "流明",
+          "first": false,
+          "mark": "lumen【流明】"
+        },
+        {
+          "word": "padre",
+          "gloss": "神父",
+          "first": false,
+          "mark": "padre【神父】"
+        },
+        {
+          "word": "paean",
+          "gloss": "赞美歌",
+          "first": false,
+          "mark": "paean【赞美歌】"
+        },
+        {
+          "word": "scion",
+          "gloss": "接穗",
+          "first": false,
+          "mark": "scion【接穗】"
+        },
+        {
+          "word": "swine",
+          "gloss": "猪",
+          "first": false,
+          "mark": "swine【猪】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "minion",
+          "gloss": "小黄人",
+          "first": false,
+          "mark": "minion【小黄人】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "pariah",
+          "gloss": "贱民",
+          "first": false,
+          "mark": "pariah【贱民】"
+        },
+        {
+          "word": "rookie",
+          "gloss": "新手",
+          "first": false,
+          "mark": "rookie【新手】"
+        },
+        {
+          "word": "tirade",
+          "gloss": "激烈的长篇演",
+          "first": false,
+          "mark": "tirade【激烈的长篇演】"
+        },
+        {
+          "word": "torrid",
+          "gloss": "晒热的",
+          "first": false,
+          "mark": "torrid【晒热的】"
+        },
+        {
+          "word": "atheism",
+          "gloss": "不信神",
+          "first": false,
+          "mark": "atheism【不信神】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "genesis",
+          "gloss": "发生",
+          "first": false,
+          "mark": "genesis【发生】"
+        },
+        {
+          "word": "gorilla",
+          "gloss": "大猩猩",
+          "first": false,
+          "mark": "gorilla【大猩猩】"
+        },
+        {
+          "word": "incisor",
+          "gloss": "切牙",
+          "first": false,
+          "mark": "incisor【切牙】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        },
+        {
+          "word": "oatmeal",
+          "gloss": "燕麦粥",
+          "first": false,
+          "mark": "oatmeal【燕麦粥】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "unguent",
+          "gloss": "药膏",
+          "first": false,
+          "mark": "unguent【药膏】"
+        },
+        {
+          "word": "wastrel",
+          "gloss": "废品",
+          "first": false,
+          "mark": "wastrel【废品】"
+        },
+        {
+          "word": "allegory",
+          "gloss": "寓言",
+          "first": false,
+          "mark": "allegory【寓言】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "drudgery",
+          "gloss": "苦工",
+          "first": false,
+          "mark": "drudgery【苦工】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "empyrean",
+          "gloss": "最高天",
+          "first": false,
+          "mark": "empyrean【最高天】"
+        },
+        {
+          "word": "foreword",
+          "gloss": "序",
+          "first": false,
+          "mark": "foreword【序】"
+        },
+        {
+          "word": "gardenia",
+          "gloss": "栀子花",
+          "first": false,
+          "mark": "gardenia【栀子花】"
+        },
+        {
+          "word": "impostor",
+          "gloss": "骗子",
+          "first": false,
+          "mark": "impostor【骗子】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "pancreas",
+          "gloss": "胰腺",
+          "first": false,
+          "mark": "pancreas【胰腺】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "bellicose",
+          "gloss": "好战的",
+          "first": false,
+          "mark": "bellicose【好战的】"
+        },
+        {
+          "word": "coruscate",
+          "gloss": "焕发",
+          "first": false,
+          "mark": "coruscate【焕发】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "esophagus",
+          "gloss": "食管",
+          "first": false,
+          "mark": "esophagus【食管】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "heretical",
+          "gloss": "异端的",
+          "first": false,
+          "mark": "heretical【异端的】"
+        },
+        {
+          "word": "histology",
+          "gloss": "组织学",
+          "first": false,
+          "mark": "histology【组织学】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "oligarchy",
+          "gloss": "寡头政治",
+          "first": false,
+          "mark": "oligarchy【寡头政治】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "pyromania",
+          "gloss": "放火狂",
+          "first": false,
+          "mark": "pyromania【放火狂】"
+        },
+        {
+          "word": "xerophyte",
+          "gloss": "旱生植物",
+          "first": false,
+          "mark": "xerophyte【旱生植物】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "bricklayer",
+          "gloss": "砖匠",
+          "first": false,
+          "mark": "bricklayer【砖匠】"
+        },
+        {
+          "word": "coloration",
+          "gloss": "着色",
+          "first": false,
+          "mark": "coloration【着色】"
+        },
+        {
+          "word": "convalesce",
+          "gloss": "渐愈",
+          "first": false,
+          "mark": "convalesce【渐愈】"
+        },
+        {
+          "word": "demography",
+          "gloss": "人口统计学",
+          "first": false,
+          "mark": "demography【人口统计学】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "pediatrics",
+          "gloss": "小儿科",
+          "first": false,
+          "mark": "pediatrics【小儿科】"
+        },
+        {
+          "word": "quadrangle",
+          "gloss": "四边形",
+          "first": false,
+          "mark": "quadrangle【四边形】"
+        },
+        {
+          "word": "recidivism",
+          "gloss": "再犯",
+          "first": false,
+          "mark": "recidivism【再犯】"
+        },
+        {
+          "word": "sanatorium",
+          "gloss": "疗养院",
+          "first": false,
+          "mark": "sanatorium【疗养院】"
+        },
+        {
+          "word": "spoonerism",
+          "gloss": "首音误置",
+          "first": false,
+          "mark": "spoonerism【首音误置】"
+        },
+        {
+          "word": "supplicant",
+          "gloss": "恳求者",
+          "first": false,
+          "mark": "supplicant【恳求者】"
+        },
+        {
+          "word": "taxonomist",
+          "gloss": "分类学者",
+          "first": false,
+          "mark": "taxonomist【分类学者】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重奏",
+          "first": false,
+          "mark": "duet【二重奏】"
+        },
+        {
+          "word": "dune",
+          "gloss": "沙丘",
+          "first": false,
+          "mark": "dune【沙丘】"
+        },
+        {
+          "word": "mesa",
+          "gloss": "台地",
+          "first": false,
+          "mark": "mesa【台地】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "knoll",
+          "gloss": "小山",
+          "first": false,
+          "mark": "knoll【小山】"
+        },
+        {
+          "word": "lumen",
+          "gloss": "流明",
+          "first": false,
+          "mark": "lumen【流明】"
+        },
+        {
+          "word": "padre",
+          "gloss": "神父",
+          "first": false,
+          "mark": "padre【神父】"
+        },
+        {
+          "word": "paean",
+          "gloss": "赞美歌",
+          "first": false,
+          "mark": "paean【赞美歌】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "swine",
+          "gloss": "猪",
+          "first": false,
+          "mark": "swine【猪】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "minion",
+          "gloss": "小黄人",
+          "first": false,
+          "mark": "minion【小黄人】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "pariah",
+          "gloss": "贱民",
+          "first": false,
+          "mark": "pariah【贱民】"
+        },
+        {
+          "word": "rookie",
+          "gloss": "新手",
+          "first": false,
+          "mark": "rookie【新手】"
+        },
+        {
+          "word": "tirade",
+          "gloss": "激烈的长篇演",
+          "first": false,
+          "mark": "tirade【激烈的长篇演】"
+        },
+        {
+          "word": "torrid",
+          "gloss": "晒热的",
+          "first": false,
+          "mark": "torrid【晒热的】"
+        },
+        {
+          "word": "walrus",
+          "gloss": "海象",
+          "first": false,
+          "mark": "walrus【海象】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "genesis",
+          "gloss": "发生",
+          "first": false,
+          "mark": "genesis【发生】"
+        },
+        {
+          "word": "gorilla",
+          "gloss": "大猩猩",
+          "first": false,
+          "mark": "gorilla【大猩猩】"
+        },
+        {
+          "word": "incisor",
+          "gloss": "切牙",
+          "first": false,
+          "mark": "incisor【切牙】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        },
+        {
+          "word": "menthol",
+          "gloss": "薄荷醇",
+          "first": false,
+          "mark": "menthol【薄荷醇】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "unguent",
+          "gloss": "药膏",
+          "first": false,
+          "mark": "unguent【药膏】"
+        },
+        {
+          "word": "wastrel",
+          "gloss": "废品",
+          "first": false,
+          "mark": "wastrel【废品】"
+        },
+        {
+          "word": "allegory",
+          "gloss": "寓言",
+          "first": false,
+          "mark": "allegory【寓言】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "empyrean",
+          "gloss": "最高天",
+          "first": false,
+          "mark": "empyrean【最高天】"
+        },
+        {
+          "word": "foreword",
+          "gloss": "序",
+          "first": false,
+          "mark": "foreword【序】"
+        },
+        {
+          "word": "gardenia",
+          "gloss": "栀子花",
+          "first": false,
+          "mark": "gardenia【栀子花】"
+        },
+        {
+          "word": "impostor",
+          "gloss": "骗子",
+          "first": false,
+          "mark": "impostor【骗子】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "libretto",
+          "gloss": "剧本",
+          "first": false,
+          "mark": "libretto【剧本】"
+        },
+        {
+          "word": "pancreas",
+          "gloss": "胰腺",
+          "first": false,
+          "mark": "pancreas【胰腺】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "auricular",
+          "gloss": "耳的",
+          "first": false,
+          "mark": "auricular【耳的】"
+        },
+        {
+          "word": "bellicose",
+          "gloss": "好战的",
+          "first": false,
+          "mark": "bellicose【好战的】"
+        },
+        {
+          "word": "coruscate",
+          "gloss": "焕发",
+          "first": false,
+          "mark": "coruscate【焕发】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "esophagus",
+          "gloss": "食管",
+          "first": false,
+          "mark": "esophagus【食管】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "gastritis",
+          "gloss": "胃炎",
+          "first": false,
+          "mark": "gastritis【胃炎】"
+        },
+        {
+          "word": "histology",
+          "gloss": "组织学",
+          "first": false,
+          "mark": "histology【组织学】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "oligarchy",
+          "gloss": "寡头政治",
+          "first": false,
+          "mark": "oligarchy【寡头政治】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "pyromania",
+          "gloss": "放火狂",
+          "first": false,
+          "mark": "pyromania【放火狂】"
+        },
+        {
+          "word": "simpleton",
+          "gloss": "傻子",
+          "first": false,
+          "mark": "simpleton【傻子】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "bricklayer",
+          "gloss": "砖匠",
+          "first": false,
+          "mark": "bricklayer【砖匠】"
+        },
+        {
+          "word": "coloration",
+          "gloss": "着色",
+          "first": false,
+          "mark": "coloration【着色】"
+        },
+        {
+          "word": "convalesce",
+          "gloss": "渐愈",
+          "first": false,
+          "mark": "convalesce【渐愈】"
+        },
+        {
+          "word": "demography",
+          "gloss": "人口统计学",
+          "first": false,
+          "mark": "demography【人口统计学】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "quadrangle",
+          "gloss": "四边形",
+          "first": false,
+          "mark": "quadrangle【四边形】"
+        },
+        {
+          "word": "recidivism",
+          "gloss": "再犯",
+          "first": false,
+          "mark": "recidivism【再犯】"
+        },
+        {
+          "word": "sanatorium",
+          "gloss": "疗养院",
+          "first": false,
+          "mark": "sanatorium【疗养院】"
+        },
+        {
+          "word": "spoonerism",
+          "gloss": "首音误置",
+          "first": false,
+          "mark": "spoonerism【首音误置】"
+        },
+        {
+          "word": "supplicant",
+          "gloss": "恳求者",
+          "first": false,
+          "mark": "supplicant【恳求者】"
+        },
+        {
+          "word": "taxonomist",
+          "gloss": "分类学者",
+          "first": false,
+          "mark": "taxonomist【分类学者】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重奏",
+          "first": false,
+          "mark": "duet【二重奏】"
+        },
+        {
+          "word": "dune",
+          "gloss": "沙丘",
+          "first": false,
+          "mark": "dune【沙丘】"
+        },
+        {
+          "word": "mesa",
+          "gloss": "台地",
+          "first": false,
+          "mark": "mesa【台地】"
+        },
+        {
+          "word": "sect",
+          "gloss": "宗派",
+          "first": false,
+          "mark": "sect【宗派】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "knoll",
+          "gloss": "小山",
+          "first": false,
+          "mark": "knoll【小山】"
+        },
+        {
+          "word": "lumen",
+          "gloss": "流明",
+          "first": false,
+          "mark": "lumen【流明】"
+        },
+        {
+          "word": "padre",
+          "gloss": "神父",
+          "first": false,
+          "mark": "padre【神父】"
+        },
+        {
+          "word": "paean",
+          "gloss": "赞美歌",
+          "first": false,
+          "mark": "paean【赞美歌】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "scion",
+          "gloss": "接穗",
+          "first": false,
+          "mark": "scion【接穗】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "pariah",
+          "gloss": "贱民",
+          "first": false,
+          "mark": "pariah【贱民】"
+        },
+        {
+          "word": "rookie",
+          "gloss": "新手",
+          "first": false,
+          "mark": "rookie【新手】"
+        },
+        {
+          "word": "tirade",
+          "gloss": "激烈的长篇演",
+          "first": false,
+          "mark": "tirade【激烈的长篇演】"
+        },
+        {
+          "word": "torrid",
+          "gloss": "晒热的",
+          "first": false,
+          "mark": "torrid【晒热的】"
+        },
+        {
+          "word": "walrus",
+          "gloss": "海象",
+          "first": false,
+          "mark": "walrus【海象】"
+        },
+        {
+          "word": "atheism",
+          "gloss": "不信神",
+          "first": false,
+          "mark": "atheism【不信神】"
+        },
+        {
+          "word": "genesis",
+          "gloss": "发生",
+          "first": false,
+          "mark": "genesis【发生】"
+        },
+        {
+          "word": "gorilla",
+          "gloss": "大猩猩",
+          "first": false,
+          "mark": "gorilla【大猩猩】"
+        },
+        {
+          "word": "incisor",
+          "gloss": "切牙",
+          "first": false,
+          "mark": "incisor【切牙】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        },
+        {
+          "word": "menthol",
+          "gloss": "薄荷醇",
+          "first": false,
+          "mark": "menthol【薄荷醇】"
+        },
+        {
+          "word": "oatmeal",
+          "gloss": "燕麦粥",
+          "first": false,
+          "mark": "oatmeal【燕麦粥】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "unguent",
+          "gloss": "药膏",
+          "first": false,
+          "mark": "unguent【药膏】"
+        },
+        {
+          "word": "wastrel",
+          "gloss": "废品",
+          "first": false,
+          "mark": "wastrel【废品】"
+        },
+        {
+          "word": "allegory",
+          "gloss": "寓言",
+          "first": false,
+          "mark": "allegory【寓言】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "drudgery",
+          "gloss": "苦工",
+          "first": false,
+          "mark": "drudgery【苦工】"
+        },
+        {
+          "word": "empyrean",
+          "gloss": "最高天",
+          "first": false,
+          "mark": "empyrean【最高天】"
+        },
+        {
+          "word": "foreword",
+          "gloss": "序",
+          "first": false,
+          "mark": "foreword【序】"
+        },
+        {
+          "word": "gardenia",
+          "gloss": "栀子花",
+          "first": false,
+          "mark": "gardenia【栀子花】"
+        },
+        {
+          "word": "impostor",
+          "gloss": "骗子",
+          "first": false,
+          "mark": "impostor【骗子】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "libretto",
+          "gloss": "剧本",
+          "first": false,
+          "mark": "libretto【剧本】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "auricular",
+          "gloss": "耳的",
+          "first": false,
+          "mark": "auricular【耳的】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "coruscate",
+          "gloss": "焕发",
+          "first": false,
+          "mark": "coruscate【焕发】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "esophagus",
+          "gloss": "食管",
+          "first": false,
+          "mark": "esophagus【食管】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "gastritis",
+          "gloss": "胃炎",
+          "first": false,
+          "mark": "gastritis【胃炎】"
+        },
+        {
+          "word": "heretical",
+          "gloss": "异端的",
+          "first": false,
+          "mark": "heretical【异端的】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "oligarchy",
+          "gloss": "寡头政治",
+          "first": false,
+          "mark": "oligarchy【寡头政治】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "pyromania",
+          "gloss": "放火狂",
+          "first": false,
+          "mark": "pyromania【放火狂】"
+        },
+        {
+          "word": "simpleton",
+          "gloss": "傻子",
+          "first": false,
+          "mark": "simpleton【傻子】"
+        },
+        {
+          "word": "xerophyte",
+          "gloss": "旱生植物",
+          "first": false,
+          "mark": "xerophyte【旱生植物】"
+        },
+        {
+          "word": "bricklayer",
+          "gloss": "砖匠",
+          "first": false,
+          "mark": "bricklayer【砖匠】"
+        },
+        {
+          "word": "coloration",
+          "gloss": "着色",
+          "first": false,
+          "mark": "coloration【着色】"
+        },
+        {
+          "word": "convalesce",
+          "gloss": "渐愈",
+          "first": false,
+          "mark": "convalesce【渐愈】"
+        },
+        {
+          "word": "demography",
+          "gloss": "人口统计学",
+          "first": false,
+          "mark": "demography【人口统计学】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "pediatrics",
+          "gloss": "小儿科",
+          "first": false,
+          "mark": "pediatrics【小儿科】"
+        },
+        {
+          "word": "recidivism",
+          "gloss": "再犯",
+          "first": false,
+          "mark": "recidivism【再犯】"
+        },
+        {
+          "word": "sanatorium",
+          "gloss": "疗养院",
+          "first": false,
+          "mark": "sanatorium【疗养院】"
+        },
+        {
+          "word": "spoonerism",
+          "gloss": "首音误置",
+          "first": false,
+          "mark": "spoonerism【首音误置】"
+        },
+        {
+          "word": "supplicant",
+          "gloss": "恳求者",
+          "first": false,
+          "mark": "supplicant【恳求者】"
+        },
+        {
+          "word": "taxonomist",
+          "gloss": "分类学者",
+          "first": false,
+          "mark": "taxonomist【分类学者】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重奏",
+          "first": false,
+          "mark": "duet【二重奏】"
+        },
+        {
+          "word": "dune",
+          "gloss": "沙丘",
+          "first": false,
+          "mark": "dune【沙丘】"
+        },
+        {
+          "word": "mesa",
+          "gloss": "台地",
+          "first": false,
+          "mark": "mesa【台地】"
+        },
+        {
+          "word": "sect",
+          "gloss": "宗派",
+          "first": false,
+          "mark": "sect【宗派】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "knoll",
+          "gloss": "小山",
+          "first": false,
+          "mark": "knoll【小山】"
+        },
+        {
+          "word": "lumen",
+          "gloss": "流明",
+          "first": false,
+          "mark": "lumen【流明】"
+        },
+        {
+          "word": "padre",
+          "gloss": "神父",
+          "first": false,
+          "mark": "padre【神父】"
+        },
+        {
+          "word": "paean",
+          "gloss": "赞美歌",
+          "first": false,
+          "mark": "paean【赞美歌】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "scion",
+          "gloss": "接穗",
+          "first": false,
+          "mark": "scion【接穗】"
+        },
+        {
+          "word": "swine",
+          "gloss": "猪",
+          "first": false,
+          "mark": "swine【猪】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "minion",
+          "gloss": "小黄人",
+          "first": false,
+          "mark": "minion【小黄人】"
+        },
+        {
+          "word": "pariah",
+          "gloss": "贱民",
+          "first": false,
+          "mark": "pariah【贱民】"
+        },
+        {
+          "word": "rookie",
+          "gloss": "新手",
+          "first": false,
+          "mark": "rookie【新手】"
+        },
+        {
+          "word": "tirade",
+          "gloss": "激烈的长篇演",
+          "first": false,
+          "mark": "tirade【激烈的长篇演】"
+        },
+        {
+          "word": "torrid",
+          "gloss": "晒热的",
+          "first": false,
+          "mark": "torrid【晒热的】"
+        },
+        {
+          "word": "walrus",
+          "gloss": "海象",
+          "first": false,
+          "mark": "walrus【海象】"
+        },
+        {
+          "word": "atheism",
+          "gloss": "不信神",
+          "first": false,
+          "mark": "atheism【不信神】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "gorilla",
+          "gloss": "大猩猩",
+          "first": false,
+          "mark": "gorilla【大猩猩】"
+        },
+        {
+          "word": "incisor",
+          "gloss": "切牙",
+          "first": false,
+          "mark": "incisor【切牙】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        },
+        {
+          "word": "menthol",
+          "gloss": "薄荷醇",
+          "first": false,
+          "mark": "menthol【薄荷醇】"
+        },
+        {
+          "word": "oatmeal",
+          "gloss": "燕麦粥",
+          "first": false,
+          "mark": "oatmeal【燕麦粥】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "unguent",
+          "gloss": "药膏",
+          "first": false,
+          "mark": "unguent【药膏】"
+        },
+        {
+          "word": "wastrel",
+          "gloss": "废品",
+          "first": false,
+          "mark": "wastrel【废品】"
+        },
+        {
+          "word": "allegory",
+          "gloss": "寓言",
+          "first": false,
+          "mark": "allegory【寓言】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "drudgery",
+          "gloss": "苦工",
+          "first": false,
+          "mark": "drudgery【苦工】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "foreword",
+          "gloss": "序",
+          "first": false,
+          "mark": "foreword【序】"
+        },
+        {
+          "word": "gardenia",
+          "gloss": "栀子花",
+          "first": false,
+          "mark": "gardenia【栀子花】"
+        },
+        {
+          "word": "impostor",
+          "gloss": "骗子",
+          "first": false,
+          "mark": "impostor【骗子】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "libretto",
+          "gloss": "剧本",
+          "first": false,
+          "mark": "libretto【剧本】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "pancreas",
+          "gloss": "胰腺",
+          "first": false,
+          "mark": "pancreas【胰腺】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "auricular",
+          "gloss": "耳的",
+          "first": false,
+          "mark": "auricular【耳的】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "bellicose",
+          "gloss": "好战的",
+          "first": false,
+          "mark": "bellicose【好战的】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "esophagus",
+          "gloss": "食管",
+          "first": false,
+          "mark": "esophagus【食管】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "gastritis",
+          "gloss": "胃炎",
+          "first": false,
+          "mark": "gastritis【胃炎】"
+        },
+        {
+          "word": "heretical",
+          "gloss": "异端的",
+          "first": false,
+          "mark": "heretical【异端的】"
+        },
+        {
+          "word": "histology",
+          "gloss": "组织学",
+          "first": false,
+          "mark": "histology【组织学】"
+        },
+        {
+          "word": "oligarchy",
+          "gloss": "寡头政治",
+          "first": false,
+          "mark": "oligarchy【寡头政治】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "pyromania",
+          "gloss": "放火狂",
+          "first": false,
+          "mark": "pyromania【放火狂】"
+        },
+        {
+          "word": "simpleton",
+          "gloss": "傻子",
+          "first": false,
+          "mark": "simpleton【傻子】"
+        },
+        {
+          "word": "xerophyte",
+          "gloss": "旱生植物",
+          "first": false,
+          "mark": "xerophyte【旱生植物】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "coloration",
+          "gloss": "着色",
+          "first": false,
+          "mark": "coloration【着色】"
+        },
+        {
+          "word": "convalesce",
+          "gloss": "渐愈",
+          "first": false,
+          "mark": "convalesce【渐愈】"
+        },
+        {
+          "word": "demography",
+          "gloss": "人口统计学",
+          "first": false,
+          "mark": "demography【人口统计学】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "pediatrics",
+          "gloss": "小儿科",
+          "first": false,
+          "mark": "pediatrics【小儿科】"
+        },
+        {
+          "word": "quadrangle",
+          "gloss": "四边形",
+          "first": false,
+          "mark": "quadrangle【四边形】"
+        },
+        {
+          "word": "sanatorium",
+          "gloss": "疗养院",
+          "first": false,
+          "mark": "sanatorium【疗养院】"
+        },
+        {
+          "word": "spoonerism",
+          "gloss": "首音误置",
+          "first": false,
+          "mark": "spoonerism【首音误置】"
+        },
+        {
+          "word": "supplicant",
+          "gloss": "恳求者",
+          "first": false,
+          "mark": "supplicant【恳求者】"
+        },
+        {
+          "word": "taxonomist",
+          "gloss": "分类学者",
+          "first": false,
+          "mark": "taxonomist【分类学者】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重奏",
+          "first": false,
+          "mark": "duet【二重奏】"
+        },
+        {
+          "word": "dune",
+          "gloss": "沙丘",
+          "first": false,
+          "mark": "dune【沙丘】"
+        },
+        {
+          "word": "mesa",
+          "gloss": "台地",
+          "first": false,
+          "mark": "mesa【台地】"
+        },
+        {
+          "word": "sect",
+          "gloss": "宗派",
+          "first": false,
+          "mark": "sect【宗派】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "lumen",
+          "gloss": "流明",
+          "first": false,
+          "mark": "lumen【流明】"
+        },
+        {
+          "word": "padre",
+          "gloss": "神父",
+          "first": false,
+          "mark": "padre【神父】"
+        },
+        {
+          "word": "paean",
+          "gloss": "赞美歌",
+          "first": false,
+          "mark": "paean【赞美歌】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "scion",
+          "gloss": "接穗",
+          "first": false,
+          "mark": "scion【接穗】"
+        },
+        {
+          "word": "swine",
+          "gloss": "猪",
+          "first": false,
+          "mark": "swine【猪】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "minion",
+          "gloss": "小黄人",
+          "first": false,
+          "mark": "minion【小黄人】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "rookie",
+          "gloss": "新手",
+          "first": false,
+          "mark": "rookie【新手】"
+        },
+        {
+          "word": "tirade",
+          "gloss": "激烈的长篇演",
+          "first": false,
+          "mark": "tirade【激烈的长篇演】"
+        },
+        {
+          "word": "torrid",
+          "gloss": "晒热的",
+          "first": false,
+          "mark": "torrid【晒热的】"
+        },
+        {
+          "word": "walrus",
+          "gloss": "海象",
+          "first": false,
+          "mark": "walrus【海象】"
+        },
+        {
+          "word": "atheism",
+          "gloss": "不信神",
+          "first": false,
+          "mark": "atheism【不信神】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "genesis",
+          "gloss": "发生",
+          "first": false,
+          "mark": "genesis【发生】"
+        },
+        {
+          "word": "incisor",
+          "gloss": "切牙",
+          "first": false,
+          "mark": "incisor【切牙】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        },
+        {
+          "word": "menthol",
+          "gloss": "薄荷醇",
+          "first": false,
+          "mark": "menthol【薄荷醇】"
+        },
+        {
+          "word": "oatmeal",
+          "gloss": "燕麦粥",
+          "first": false,
+          "mark": "oatmeal【燕麦粥】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "wastrel",
+          "gloss": "废品",
+          "first": false,
+          "mark": "wastrel【废品】"
+        },
+        {
+          "word": "allegory",
+          "gloss": "寓言",
+          "first": false,
+          "mark": "allegory【寓言】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "drudgery",
+          "gloss": "苦工",
+          "first": false,
+          "mark": "drudgery【苦工】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "empyrean",
+          "gloss": "最高天",
+          "first": false,
+          "mark": "empyrean【最高天】"
+        },
+        {
+          "word": "gardenia",
+          "gloss": "栀子花",
+          "first": false,
+          "mark": "gardenia【栀子花】"
+        },
+        {
+          "word": "impostor",
+          "gloss": "骗子",
+          "first": false,
+          "mark": "impostor【骗子】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "libretto",
+          "gloss": "剧本",
+          "first": false,
+          "mark": "libretto【剧本】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "pancreas",
+          "gloss": "胰腺",
+          "first": false,
+          "mark": "pancreas【胰腺】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "auricular",
+          "gloss": "耳的",
+          "first": false,
+          "mark": "auricular【耳的】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "bellicose",
+          "gloss": "好战的",
+          "first": false,
+          "mark": "bellicose【好战的】"
+        },
+        {
+          "word": "coruscate",
+          "gloss": "焕发",
+          "first": false,
+          "mark": "coruscate【焕发】"
+        },
+        {
+          "word": "esophagus",
+          "gloss": "食管",
+          "first": false,
+          "mark": "esophagus【食管】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "gastritis",
+          "gloss": "胃炎",
+          "first": false,
+          "mark": "gastritis【胃炎】"
+        },
+        {
+          "word": "heretical",
+          "gloss": "异端的",
+          "first": false,
+          "mark": "heretical【异端的】"
+        },
+        {
+          "word": "histology",
+          "gloss": "组织学",
+          "first": false,
+          "mark": "histology【组织学】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "pyromania",
+          "gloss": "放火狂",
+          "first": false,
+          "mark": "pyromania【放火狂】"
+        },
+        {
+          "word": "simpleton",
+          "gloss": "傻子",
+          "first": false,
+          "mark": "simpleton【傻子】"
+        },
+        {
+          "word": "xerophyte",
+          "gloss": "旱生植物",
+          "first": false,
+          "mark": "xerophyte【旱生植物】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "bricklayer",
+          "gloss": "砖匠",
+          "first": false,
+          "mark": "bricklayer【砖匠】"
+        },
+        {
+          "word": "convalesce",
+          "gloss": "渐愈",
+          "first": false,
+          "mark": "convalesce【渐愈】"
+        },
+        {
+          "word": "demography",
+          "gloss": "人口统计学",
+          "first": false,
+          "mark": "demography【人口统计学】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "pediatrics",
+          "gloss": "小儿科",
+          "first": false,
+          "mark": "pediatrics【小儿科】"
+        },
+        {
+          "word": "quadrangle",
+          "gloss": "四边形",
+          "first": false,
+          "mark": "quadrangle【四边形】"
+        },
+        {
+          "word": "recidivism",
+          "gloss": "再犯",
+          "first": false,
+          "mark": "recidivism【再犯】"
+        },
+        {
+          "word": "spoonerism",
+          "gloss": "首音误置",
+          "first": false,
+          "mark": "spoonerism【首音误置】"
+        },
+        {
+          "word": "supplicant",
+          "gloss": "恳求者",
+          "first": false,
+          "mark": "supplicant【恳求者】"
+        },
+        {
+          "word": "taxonomist",
+          "gloss": "分类学者",
+          "first": false,
+          "mark": "taxonomist【分类学者】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "duet",
+          "gloss": "二重奏",
+          "first": false,
+          "mark": "duet【二重奏】"
+        },
+        {
+          "word": "dune",
+          "gloss": "沙丘",
+          "first": false,
+          "mark": "dune【沙丘】"
+        },
+        {
+          "word": "mesa",
+          "gloss": "台地",
+          "first": false,
+          "mark": "mesa【台地】"
+        },
+        {
+          "word": "sect",
+          "gloss": "宗派",
+          "first": false,
+          "mark": "sect【宗派】"
+        },
+        {
+          "word": "aorta",
+          "gloss": "主动脉",
+          "first": false,
+          "mark": "aorta【主动脉】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "knoll",
+          "gloss": "小山",
+          "first": false,
+          "mark": "knoll【小山】"
+        },
+        {
+          "word": "padre",
+          "gloss": "神父",
+          "first": false,
+          "mark": "padre【神父】"
+        },
+        {
+          "word": "paean",
+          "gloss": "赞美歌",
+          "first": false,
+          "mark": "paean【赞美歌】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "scion",
+          "gloss": "接穗",
+          "first": false,
+          "mark": "scion【接穗】"
+        },
+        {
+          "word": "swine",
+          "gloss": "猪",
+          "first": false,
+          "mark": "swine【猪】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "minion",
+          "gloss": "小黄人",
+          "first": false,
+          "mark": "minion【小黄人】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "pariah",
+          "gloss": "贱民",
+          "first": false,
+          "mark": "pariah【贱民】"
+        },
+        {
+          "word": "tirade",
+          "gloss": "激烈的长篇演",
+          "first": false,
+          "mark": "tirade【激烈的长篇演】"
+        },
+        {
+          "word": "torrid",
+          "gloss": "晒热的",
+          "first": false,
+          "mark": "torrid【晒热的】"
+        },
+        {
+          "word": "walrus",
+          "gloss": "海象",
+          "first": false,
+          "mark": "walrus【海象】"
+        },
+        {
+          "word": "atheism",
+          "gloss": "不信神",
+          "first": false,
+          "mark": "atheism【不信神】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "genesis",
+          "gloss": "发生",
+          "first": false,
+          "mark": "genesis【发生】"
+        },
+        {
+          "word": "gorilla",
+          "gloss": "大猩猩",
+          "first": false,
+          "mark": "gorilla【大猩猩】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        },
+        {
+          "word": "menthol",
+          "gloss": "薄荷醇",
+          "first": false,
+          "mark": "menthol【薄荷醇】"
+        },
+        {
+          "word": "oatmeal",
+          "gloss": "燕麦粥",
+          "first": false,
+          "mark": "oatmeal【燕麦粥】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "unguent",
+          "gloss": "药膏",
+          "first": false,
+          "mark": "unguent【药膏】"
+        },
+        {
+          "word": "allegory",
+          "gloss": "寓言",
+          "first": false,
+          "mark": "allegory【寓言】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "drudgery",
+          "gloss": "苦工",
+          "first": false,
+          "mark": "drudgery【苦工】"
+        },
+        {
+          "word": "duckling",
+          "gloss": "小鸭子",
+          "first": false,
+          "mark": "duckling【小鸭子】"
+        },
+        {
+          "word": "empyrean",
+          "gloss": "最高天",
+          "first": false,
+          "mark": "empyrean【最高天】"
+        },
+        {
+          "word": "foreword",
+          "gloss": "序",
+          "first": false,
+          "mark": "foreword【序】"
+        },
+        {
+          "word": "impostor",
+          "gloss": "骗子",
+          "first": false,
+          "mark": "impostor【骗子】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "libretto",
+          "gloss": "剧本",
+          "first": false,
+          "mark": "libretto【剧本】"
+        },
+        {
+          "word": "nicotine",
+          "gloss": "尼古丁",
+          "first": false,
+          "mark": "nicotine【尼古丁】"
+        },
+        {
+          "word": "pancreas",
+          "gloss": "胰腺",
+          "first": false,
+          "mark": "pancreas【胰腺】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "auricular",
+          "gloss": "耳的",
+          "first": false,
+          "mark": "auricular【耳的】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "bellicose",
+          "gloss": "好战的",
+          "first": false,
+          "mark": "bellicose【好战的】"
+        },
+        {
+          "word": "coruscate",
+          "gloss": "焕发",
+          "first": false,
+          "mark": "coruscate【焕发】"
+        },
+        {
+          "word": "detergent",
+          "gloss": "清洁剂",
+          "first": false,
+          "mark": "detergent【清洁剂】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "gastritis",
+          "gloss": "胃炎",
+          "first": false,
+          "mark": "gastritis【胃炎】"
+        },
+        {
+          "word": "heretical",
+          "gloss": "异端的",
+          "first": false,
+          "mark": "heretical【异端的】"
+        },
+        {
+          "word": "histology",
+          "gloss": "组织学",
+          "first": false,
+          "mark": "histology【组织学】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "oligarchy",
+          "gloss": "寡头政治",
+          "first": false,
+          "mark": "oligarchy【寡头政治】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "pyromania",
+          "gloss": "放火狂",
+          "first": false,
+          "mark": "pyromania【放火狂】"
+        },
+        {
+          "word": "simpleton",
+          "gloss": "傻子",
+          "first": false,
+          "mark": "simpleton【傻子】"
+        },
+        {
+          "word": "xerophyte",
+          "gloss": "旱生植物",
+          "first": false,
+          "mark": "xerophyte【旱生植物】"
+        },
+        {
+          "word": "aristocrat",
+          "gloss": "贵族",
+          "first": false,
+          "mark": "aristocrat【贵族】"
+        },
+        {
+          "word": "bricklayer",
+          "gloss": "砖匠",
+          "first": false,
+          "mark": "bricklayer【砖匠】"
+        },
+        {
+          "word": "coloration",
+          "gloss": "着色",
+          "first": false,
+          "mark": "coloration【着色】"
+        },
+        {
+          "word": "demography",
+          "gloss": "人口统计学",
+          "first": false,
+          "mark": "demography【人口统计学】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "pediatrics",
+          "gloss": "小儿科",
+          "first": false,
+          "mark": "pediatrics【小儿科】"
+        },
+        {
+          "word": "quadrangle",
+          "gloss": "四边形",
+          "first": false,
+          "mark": "quadrangle【四边形】"
+        },
+        {
+          "word": "recidivism",
+          "gloss": "再犯",
+          "first": false,
+          "mark": "recidivism【再犯】"
+        },
+        {
+          "word": "sanatorium",
+          "gloss": "疗养院",
+          "first": false,
+          "mark": "sanatorium【疗养院】"
+        },
+        {
+          "word": "supplicant",
+          "gloss": "恳求者",
+          "first": false,
+          "mark": "supplicant【恳求者】"
+        },
+        {
+          "word": "taxonomist",
+          "gloss": "分类学者",
+          "first": false,
+          "mark": "taxonomist【分类学者】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "duet",
+      "gloss": "二重奏",
+      "first_ch": 2
+    },
+    {
+      "word": "dune",
+      "gloss": "沙丘",
+      "first_ch": 1
+    },
+    {
+      "word": "mesa",
+      "gloss": "台地",
+      "first_ch": 1
+    },
+    {
+      "word": "sect",
+      "gloss": "宗派",
+      "first_ch": 1
+    },
+    {
+      "word": "aorta",
+      "gloss": "主动脉",
+      "first_ch": 1
+    },
+    {
+      "word": "cello",
+      "gloss": "大提琴",
+      "first_ch": 1
+    },
+    {
+      "word": "knoll",
+      "gloss": "小山",
+      "first_ch": 1
+    },
+    {
+      "word": "lumen",
+      "gloss": "流明",
+      "first_ch": 1
+    },
+    {
+      "word": "padre",
+      "gloss": "神父",
+      "first_ch": 2
+    },
+    {
+      "word": "paean",
+      "gloss": "赞美歌",
+      "first_ch": 1
+    },
+    {
+      "word": "piano",
+      "gloss": "钢琴",
+      "first_ch": 1
+    },
+    {
+      "word": "scion",
+      "gloss": "接穗",
+      "first_ch": 1
+    },
+    {
+      "word": "swine",
+      "gloss": "猪",
+      "first_ch": 1
+    },
+    {
+      "word": "apiary",
+      "gloss": "蜂房",
+      "first_ch": 1
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 1
+    },
+    {
+      "word": "cosmic",
+      "gloss": "宇宙的",
+      "first_ch": 1
+    },
+    {
+      "word": "eaglet",
+      "gloss": "小鹰",
+      "first_ch": 2
+    },
+    {
+      "word": "enzyme",
+      "gloss": "酶",
+      "first_ch": 1
+    },
+    {
+      "word": "fresco",
+      "gloss": "壁画",
+      "first_ch": 1
+    },
+    {
+      "word": "mammal",
+      "gloss": "哺乳动物",
+      "first_ch": 1
+    },
+    {
+      "word": "minion",
+      "gloss": "小黄人",
+      "first_ch": 1
+    },
+    {
+      "word": "mutton",
+      "gloss": "羊肉",
+      "first_ch": 1
+    },
+    {
+      "word": "pariah",
+      "gloss": "贱民",
+      "first_ch": 1
+    },
+    {
+      "word": "rookie",
+      "gloss": "新手",
+      "first_ch": 1
+    },
+    {
+      "word": "tirade",
+      "gloss": "激烈的长篇演",
+      "first_ch": 2
+    },
+    {
+      "word": "torrid",
+      "gloss": "晒热的",
+      "first_ch": 1
+    },
+    {
+      "word": "walrus",
+      "gloss": "海象",
+      "first_ch": 1
+    },
+    {
+      "word": "atheism",
+      "gloss": "不信神",
+      "first_ch": 1
+    },
+    {
+      "word": "bouquet",
+      "gloss": "花束",
+      "first_ch": 1
+    },
+    {
+      "word": "genesis",
+      "gloss": "发生",
+      "first_ch": 1
+    },
+    {
+      "word": "gorilla",
+      "gloss": "大猩猩",
+      "first_ch": 1
+    },
+    {
+      "word": "incisor",
+      "gloss": "切牙",
+      "first_ch": 1
+    },
+    {
+      "word": "isotope",
+      "gloss": "同位素",
+      "first_ch": 2
+    },
+    {
+      "word": "matador",
+      "gloss": "斗牛士",
+      "first_ch": 1
+    },
+    {
+      "word": "menthol",
+      "gloss": "薄荷醇",
+      "first_ch": 1
+    },
+    {
+      "word": "oatmeal",
+      "gloss": "燕麦粥",
+      "first_ch": 1
+    },
+    {
+      "word": "prairie",
+      "gloss": "大草原",
+      "first_ch": 1
+    },
+    {
+      "word": "seaweed",
+      "gloss": "海藻",
+      "first_ch": 1
+    },
+    {
+      "word": "unguent",
+      "gloss": "药膏",
+      "first_ch": 1
+    },
+    {
+      "word": "wastrel",
+      "gloss": "废品",
+      "first_ch": 1
+    },
+    {
+      "word": "allegory",
+      "gloss": "寓言",
+      "first_ch": 2
+    },
+    {
+      "word": "diameter",
+      "gloss": "直径",
+      "first_ch": 1
+    },
+    {
+      "word": "dictator",
+      "gloss": "独裁者",
+      "first_ch": 1
+    },
+    {
+      "word": "drudgery",
+      "gloss": "苦工",
+      "first_ch": 1
+    },
+    {
+      "word": "duckling",
+      "gloss": "小鸭子",
+      "first_ch": 1
+    },
+    {
+      "word": "empyrean",
+      "gloss": "最高天",
+      "first_ch": 1
+    },
+    {
+      "word": "foreword",
+      "gloss": "序",
+      "first_ch": 1
+    },
+    {
+      "word": "gardenia",
+      "gloss": "栀子花",
+      "first_ch": 1
+    },
+    {
+      "word": "impostor",
+      "gloss": "骗子",
+      "first_ch": 2
+    },
+    {
+      "word": "insomnia",
+      "gloss": "失眠症",
+      "first_ch": 1
+    },
+    {
+      "word": "libretto",
+      "gloss": "剧本",
+      "first_ch": 1
+    },
+    {
+      "word": "nicotine",
+      "gloss": "尼古丁",
+      "first_ch": 1
+    },
+    {
+      "word": "pancreas",
+      "gloss": "胰腺",
+      "first_ch": 1
+    },
+    {
+      "word": "parasite",
+      "gloss": "寄生虫",
+      "first_ch": 1
+    },
+    {
+      "word": "aluminium",
+      "gloss": "铝",
+      "first_ch": 1
+    },
+    {
+      "word": "antarctic",
+      "gloss": "南极的",
+      "first_ch": 1
+    },
+    {
+      "word": "architect",
+      "gloss": "建筑师",
+      "first_ch": 2
+    },
+    {
+      "word": "arthritis",
+      "gloss": "关节炎",
+      "first_ch": 1
+    },
+    {
+      "word": "auricular",
+      "gloss": "耳的",
+      "first_ch": 1
+    },
+    {
+      "word": "bacterium",
+      "gloss": "细菌",
+      "first_ch": 1
+    },
+    {
+      "word": "bellicose",
+      "gloss": "好战的",
+      "first_ch": 1
+    },
+    {
+      "word": "coruscate",
+      "gloss": "焕发",
+      "first_ch": 1
+    },
+    {
+      "word": "detergent",
+      "gloss": "清洁剂",
+      "first_ch": 1
+    },
+    {
+      "word": "esophagus",
+      "gloss": "食管",
+      "first_ch": 1
+    },
+    {
+      "word": "exonerate",
+      "gloss": "使免罪",
+      "first_ch": 2
+    },
+    {
+      "word": "frequency",
+      "gloss": "频率",
+      "first_ch": 1
+    },
+    {
+      "word": "gastritis",
+      "gloss": "胃炎",
+      "first_ch": 1
+    },
+    {
+      "word": "heretical",
+      "gloss": "异端的",
+      "first_ch": 1
+    },
+    {
+      "word": "histology",
+      "gloss": "组织学",
+      "first_ch": 1
+    },
+    {
+      "word": "hurricane",
+      "gloss": "飓风",
+      "first_ch": 1
+    },
+    {
+      "word": "oligarchy",
+      "gloss": "寡头政治",
+      "first_ch": 1
+    },
+    {
+      "word": "outskirts",
+      "gloss": "市郊",
+      "first_ch": 1
+    },
+    {
+      "word": "pesticide",
+      "gloss": "杀虫剂",
+      "first_ch": 2
+    },
+    {
+      "word": "pyromania",
+      "gloss": "放火狂",
+      "first_ch": 1
+    },
+    {
+      "word": "simpleton",
+      "gloss": "傻子",
+      "first_ch": 1
+    },
+    {
+      "word": "xerophyte",
+      "gloss": "旱生植物",
+      "first_ch": 1
+    },
+    {
+      "word": "aristocrat",
+      "gloss": "贵族",
+      "first_ch": 1
+    },
+    {
+      "word": "bricklayer",
+      "gloss": "砖匠",
+      "first_ch": 1
+    },
+    {
+      "word": "coloration",
+      "gloss": "着色",
+      "first_ch": 1
+    },
+    {
+      "word": "convalesce",
+      "gloss": "渐愈",
+      "first_ch": 1
+    },
+    {
+      "word": "demography",
+      "gloss": "人口统计学",
+      "first_ch": 2
+    },
+    {
+      "word": "litigation",
+      "gloss": "诉讼",
+      "first_ch": 1
+    },
+    {
+      "word": "microscope",
+      "gloss": "显微镜",
+      "first_ch": 1
+    },
+    {
+      "word": "pediatrics",
+      "gloss": "小儿科",
+      "first_ch": 1
+    },
+    {
+      "word": "quadrangle",
+      "gloss": "四边形",
+      "first_ch": 1
+    },
+    {
+      "word": "recidivism",
+      "gloss": "再犯",
+      "first_ch": 1
+    },
+    {
+      "word": "sanatorium",
+      "gloss": "疗养院",
+      "first_ch": 1
+    },
+    {
+      "word": "spoonerism",
+      "gloss": "首音误置",
+      "first_ch": 1
+    },
+    {
+      "word": "supplicant",
+      "gloss": "恳求者",
+      "first_ch": 2
+    },
+    {
+      "word": "taxonomist",
+      "gloss": "分类学者",
+      "first_ch": 1
+    },
+    {
+      "word": "veterinary",
+      "gloss": "兽医",
+      "first_ch": 1
+    }
+  ]
+}

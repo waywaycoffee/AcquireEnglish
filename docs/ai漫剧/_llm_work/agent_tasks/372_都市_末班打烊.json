@@ -1,0 +1,2180 @@
+{
+  "file": "372_都市_末班打烊.md",
+  "book_id": "lilinji_d1945cdd2b446471",
+  "book_title": "猴哥托福词频蓝宝书",
+  "novel_title": "末班打烊",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "algae",
+          "gloss": "藻类",
+          "first": true,
+          "mark": "【algae 藻类】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": true,
+          "mark": "【amaze 使吃惊】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": true,
+          "mark": "【equip 装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": true,
+          "mark": "【hence 因此】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": true,
+          "mark": "【larva 幼体】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": true,
+          "mark": "【ratio 比率】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": true,
+          "mark": "【enzyme 酶】"
+        },
+        {
+          "word": "herder",
+          "gloss": "牧人",
+          "first": true,
+          "mark": "【herder 牧人】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": true,
+          "mark": "【quartz 石英】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": true,
+          "mark": "【artisan 工匠】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": true,
+          "mark": "【coastal 沿海的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": true,
+          "mark": "【concept 观念】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": true,
+          "mark": "【confine 界限】"
+        },
+        {
+          "word": "engrave",
+          "gloss": "雕刻",
+          "first": true,
+          "mark": "【engrave 雕刻】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": true,
+          "mark": "【fragile 脆的】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": true,
+          "mark": "【glacier 冰河】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": true,
+          "mark": "【laborer 劳动者】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": true,
+          "mark": "【notably 显著地】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": true,
+          "mark": "【adjacent 邻近的】"
+        },
+        {
+          "word": "dynastic",
+          "gloss": "王朝的",
+          "first": true,
+          "mark": "【dynastic 王朝的】"
+        },
+        {
+          "word": "investor",
+          "gloss": "投资者",
+          "first": true,
+          "mark": "【investor 投资者】"
+        },
+        {
+          "word": "seawater",
+          "gloss": "海水",
+          "first": true,
+          "mark": "【seawater 海水】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": true,
+          "mark": "【carefully 小心地】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": true,
+          "mark": "【diversity 多样性】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": true,
+          "mark": "【eliminate 消除】"
+        },
+        {
+          "word": "fertilize",
+          "gloss": "使受精",
+          "first": true,
+          "mark": "【fertilize 使受精】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": true,
+          "mark": "【historian 历史学家】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": true,
+          "mark": "【livestock 牲畜】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": true,
+          "mark": "【pollutant 污染物】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": true,
+          "mark": "【predation 捕食】"
+        },
+        {
+          "word": "stoneware",
+          "gloss": "瓷器",
+          "first": true,
+          "mark": "【stoneware 瓷器】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": true,
+          "mark": "【chimpanzee 黑猩猩】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": true,
+          "mark": "【difficulty 困难】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": true,
+          "mark": "【eventually 最后】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": true,
+          "mark": "【navigation 航行】"
+        },
+        {
+          "word": "negatively",
+          "gloss": "消极地",
+          "first": true,
+          "mark": "【negatively 消极地】"
+        },
+        {
+          "word": "speciation",
+          "gloss": "物种形成",
+          "first": true,
+          "mark": "【speciation 物种形成】"
+        },
+        {
+          "word": "structural",
+          "gloss": "结构的",
+          "first": true,
+          "mark": "【structural 结构的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": true,
+          "mark": "【norm 标准】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": true,
+          "mark": "【debris 碎片】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": true,
+          "mark": "【density 密度】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": true,
+          "mark": "【hydrogen 氢】"
+        },
+        {
+          "word": "inclusion",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【inclusion 包含】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": true,
+          "mark": "【inhabitant 居民】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "herder",
+          "gloss": "牧人",
+          "first": false,
+          "mark": "herder【牧人】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "dynastic",
+          "gloss": "王朝的",
+          "first": false,
+          "mark": "dynastic【王朝的】"
+        },
+        {
+          "word": "seawater",
+          "gloss": "海水",
+          "first": false,
+          "mark": "seawater【海水】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "fertilize",
+          "gloss": "使受精",
+          "first": false,
+          "mark": "fertilize【使受精】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "stoneware",
+          "gloss": "瓷器",
+          "first": false,
+          "mark": "stoneware【瓷器】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "negatively",
+          "gloss": "消极地",
+          "first": false,
+          "mark": "negatively【消极地】"
+        },
+        {
+          "word": "speciation",
+          "gloss": "物种形成",
+          "first": false,
+          "mark": "speciation【物种形成】"
+        },
+        {
+          "word": "structural",
+          "gloss": "结构的",
+          "first": false,
+          "mark": "structural【结构的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "algae",
+          "gloss": "藻类",
+          "first": false,
+          "mark": "algae【藻类】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "engrave",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "engrave【雕刻】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "dynastic",
+          "gloss": "王朝的",
+          "first": false,
+          "mark": "dynastic【王朝的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "investor",
+          "gloss": "投资者",
+          "first": false,
+          "mark": "investor【投资者】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "fertilize",
+          "gloss": "使受精",
+          "first": false,
+          "mark": "fertilize【使受精】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "inclusion",
+          "gloss": "包含",
+          "first": false,
+          "mark": "inclusion【包含】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "stoneware",
+          "gloss": "瓷器",
+          "first": false,
+          "mark": "stoneware【瓷器】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "speciation",
+          "gloss": "物种形成",
+          "first": false,
+          "mark": "speciation【物种形成】"
+        },
+        {
+          "word": "structural",
+          "gloss": "结构的",
+          "first": false,
+          "mark": "structural【结构的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "algae",
+          "gloss": "藻类",
+          "first": false,
+          "mark": "algae【藻类】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "herder",
+          "gloss": "牧人",
+          "first": false,
+          "mark": "herder【牧人】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "engrave",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "engrave【雕刻】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "dynastic",
+          "gloss": "王朝的",
+          "first": false,
+          "mark": "dynastic【王朝的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "investor",
+          "gloss": "投资者",
+          "first": false,
+          "mark": "investor【投资者】"
+        },
+        {
+          "word": "seawater",
+          "gloss": "海水",
+          "first": false,
+          "mark": "seawater【海水】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "fertilize",
+          "gloss": "使受精",
+          "first": false,
+          "mark": "fertilize【使受精】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "inclusion",
+          "gloss": "包含",
+          "first": false,
+          "mark": "inclusion【包含】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "stoneware",
+          "gloss": "瓷器",
+          "first": false,
+          "mark": "stoneware【瓷器】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "negatively",
+          "gloss": "消极地",
+          "first": false,
+          "mark": "negatively【消极地】"
+        },
+        {
+          "word": "structural",
+          "gloss": "结构的",
+          "first": false,
+          "mark": "structural【结构的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "algae",
+          "gloss": "藻类",
+          "first": false,
+          "mark": "algae【藻类】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "herder",
+          "gloss": "牧人",
+          "first": false,
+          "mark": "herder【牧人】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "engrave",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "engrave【雕刻】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "dynastic",
+          "gloss": "王朝的",
+          "first": false,
+          "mark": "dynastic【王朝的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "investor",
+          "gloss": "投资者",
+          "first": false,
+          "mark": "investor【投资者】"
+        },
+        {
+          "word": "seawater",
+          "gloss": "海水",
+          "first": false,
+          "mark": "seawater【海水】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "fertilize",
+          "gloss": "使受精",
+          "first": false,
+          "mark": "fertilize【使受精】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "inclusion",
+          "gloss": "包含",
+          "first": false,
+          "mark": "inclusion【包含】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "negatively",
+          "gloss": "消极地",
+          "first": false,
+          "mark": "negatively【消极地】"
+        },
+        {
+          "word": "speciation",
+          "gloss": "物种形成",
+          "first": false,
+          "mark": "speciation【物种形成】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "algae",
+          "gloss": "藻类",
+          "first": false,
+          "mark": "algae【藻类】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "herder",
+          "gloss": "牧人",
+          "first": false,
+          "mark": "herder【牧人】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "engrave",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "engrave【雕刻】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "dynastic",
+          "gloss": "王朝的",
+          "first": false,
+          "mark": "dynastic【王朝的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "investor",
+          "gloss": "投资者",
+          "first": false,
+          "mark": "investor【投资者】"
+        },
+        {
+          "word": "seawater",
+          "gloss": "海水",
+          "first": false,
+          "mark": "seawater【海水】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "fertilize",
+          "gloss": "使受精",
+          "first": false,
+          "mark": "fertilize【使受精】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "inclusion",
+          "gloss": "包含",
+          "first": false,
+          "mark": "inclusion【包含】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "stoneware",
+          "gloss": "瓷器",
+          "first": false,
+          "mark": "stoneware【瓷器】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "negatively",
+          "gloss": "消极地",
+          "first": false,
+          "mark": "negatively【消极地】"
+        },
+        {
+          "word": "speciation",
+          "gloss": "物种形成",
+          "first": false,
+          "mark": "speciation【物种形成】"
+        },
+        {
+          "word": "structural",
+          "gloss": "结构的",
+          "first": false,
+          "mark": "structural【结构的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "algae",
+          "gloss": "藻类",
+          "first": false,
+          "mark": "algae【藻类】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "herder",
+          "gloss": "牧人",
+          "first": false,
+          "mark": "herder【牧人】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "engrave",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "engrave【雕刻】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "dynastic",
+          "gloss": "王朝的",
+          "first": false,
+          "mark": "dynastic【王朝的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "investor",
+          "gloss": "投资者",
+          "first": false,
+          "mark": "investor【投资者】"
+        },
+        {
+          "word": "seawater",
+          "gloss": "海水",
+          "first": false,
+          "mark": "seawater【海水】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "historian",
+          "gloss": "历史学家",
+          "first": false,
+          "mark": "historian【历史学家】"
+        },
+        {
+          "word": "inclusion",
+          "gloss": "包含",
+          "first": false,
+          "mark": "inclusion【包含】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "stoneware",
+          "gloss": "瓷器",
+          "first": false,
+          "mark": "stoneware【瓷器】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "negatively",
+          "gloss": "消极地",
+          "first": false,
+          "mark": "negatively【消极地】"
+        },
+        {
+          "word": "speciation",
+          "gloss": "物种形成",
+          "first": false,
+          "mark": "speciation【物种形成】"
+        },
+        {
+          "word": "structural",
+          "gloss": "结构的",
+          "first": false,
+          "mark": "structural【结构的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "algae",
+          "gloss": "藻类",
+          "first": false,
+          "mark": "algae【藻类】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "herder",
+          "gloss": "牧人",
+          "first": false,
+          "mark": "herder【牧人】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "engrave",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "engrave【雕刻】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "notably",
+          "gloss": "显著地",
+          "first": false,
+          "mark": "notably【显著地】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "investor",
+          "gloss": "投资者",
+          "first": false,
+          "mark": "investor【投资者】"
+        },
+        {
+          "word": "seawater",
+          "gloss": "海水",
+          "first": false,
+          "mark": "seawater【海水】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "fertilize",
+          "gloss": "使受精",
+          "first": false,
+          "mark": "fertilize【使受精】"
+        },
+        {
+          "word": "inclusion",
+          "gloss": "包含",
+          "first": false,
+          "mark": "inclusion【包含】"
+        },
+        {
+          "word": "livestock",
+          "gloss": "牲畜",
+          "first": false,
+          "mark": "livestock【牲畜】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "stoneware",
+          "gloss": "瓷器",
+          "first": false,
+          "mark": "stoneware【瓷器】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "negatively",
+          "gloss": "消极地",
+          "first": false,
+          "mark": "negatively【消极地】"
+        },
+        {
+          "word": "speciation",
+          "gloss": "物种形成",
+          "first": false,
+          "mark": "speciation【物种形成】"
+        },
+        {
+          "word": "structural",
+          "gloss": "结构的",
+          "first": false,
+          "mark": "structural【结构的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "norm",
+      "gloss": "标准",
+      "first_ch": 2
+    },
+    {
+      "word": "algae",
+      "gloss": "藻类",
+      "first_ch": 1
+    },
+    {
+      "word": "amaze",
+      "gloss": "使吃惊",
+      "first_ch": 1
+    },
+    {
+      "word": "equip",
+      "gloss": "装备",
+      "first_ch": 1
+    },
+    {
+      "word": "hence",
+      "gloss": "因此",
+      "first_ch": 1
+    },
+    {
+      "word": "larva",
+      "gloss": "幼体",
+      "first_ch": 1
+    },
+    {
+      "word": "ratio",
+      "gloss": "比率",
+      "first_ch": 1
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 1
+    },
+    {
+      "word": "debris",
+      "gloss": "碎片",
+      "first_ch": 2
+    },
+    {
+      "word": "enzyme",
+      "gloss": "酶",
+      "first_ch": 1
+    },
+    {
+      "word": "herder",
+      "gloss": "牧人",
+      "first_ch": 1
+    },
+    {
+      "word": "quartz",
+      "gloss": "石英",
+      "first_ch": 1
+    },
+    {
+      "word": "artisan",
+      "gloss": "工匠",
+      "first_ch": 1
+    },
+    {
+      "word": "coastal",
+      "gloss": "沿海的",
+      "first_ch": 1
+    },
+    {
+      "word": "concept",
+      "gloss": "观念",
+      "first_ch": 1
+    },
+    {
+      "word": "confine",
+      "gloss": "界限",
+      "first_ch": 1
+    },
+    {
+      "word": "density",
+      "gloss": "密度",
+      "first_ch": 2
+    },
+    {
+      "word": "engrave",
+      "gloss": "雕刻",
+      "first_ch": 1
+    },
+    {
+      "word": "fragile",
+      "gloss": "脆的",
+      "first_ch": 1
+    },
+    {
+      "word": "glacier",
+      "gloss": "冰河",
+      "first_ch": 1
+    },
+    {
+      "word": "laborer",
+      "gloss": "劳动者",
+      "first_ch": 1
+    },
+    {
+      "word": "notably",
+      "gloss": "显著地",
+      "first_ch": 1
+    },
+    {
+      "word": "adjacent",
+      "gloss": "邻近的",
+      "first_ch": 1
+    },
+    {
+      "word": "dynastic",
+      "gloss": "王朝的",
+      "first_ch": 1
+    },
+    {
+      "word": "hydrogen",
+      "gloss": "氢",
+      "first_ch": 2
+    },
+    {
+      "word": "investor",
+      "gloss": "投资者",
+      "first_ch": 1
+    },
+    {
+      "word": "seawater",
+      "gloss": "海水",
+      "first_ch": 1
+    },
+    {
+      "word": "carefully",
+      "gloss": "小心地",
+      "first_ch": 1
+    },
+    {
+      "word": "diversity",
+      "gloss": "多样性",
+      "first_ch": 1
+    },
+    {
+      "word": "eliminate",
+      "gloss": "消除",
+      "first_ch": 1
+    },
+    {
+      "word": "fertilize",
+      "gloss": "使受精",
+      "first_ch": 1
+    },
+    {
+      "word": "historian",
+      "gloss": "历史学家",
+      "first_ch": 1
+    },
+    {
+      "word": "inclusion",
+      "gloss": "包含",
+      "first_ch": 2
+    },
+    {
+      "word": "livestock",
+      "gloss": "牲畜",
+      "first_ch": 1
+    },
+    {
+      "word": "pollutant",
+      "gloss": "污染物",
+      "first_ch": 1
+    },
+    {
+      "word": "predation",
+      "gloss": "捕食",
+      "first_ch": 1
+    },
+    {
+      "word": "stoneware",
+      "gloss": "瓷器",
+      "first_ch": 1
+    },
+    {
+      "word": "chimpanzee",
+      "gloss": "黑猩猩",
+      "first_ch": 1
+    },
+    {
+      "word": "difficulty",
+      "gloss": "困难",
+      "first_ch": 1
+    },
+    {
+      "word": "eventually",
+      "gloss": "最后",
+      "first_ch": 1
+    },
+    {
+      "word": "inhabitant",
+      "gloss": "居民",
+      "first_ch": 2
+    },
+    {
+      "word": "navigation",
+      "gloss": "航行",
+      "first_ch": 1
+    },
+    {
+      "word": "negatively",
+      "gloss": "消极地",
+      "first_ch": 1
+    },
+    {
+      "word": "speciation",
+      "gloss": "物种形成",
+      "first_ch": 1
+    },
+    {
+      "word": "structural",
+      "gloss": "结构的",
+      "first_ch": 1
+    }
+  ]
+}

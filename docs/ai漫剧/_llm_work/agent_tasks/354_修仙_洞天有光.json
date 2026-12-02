@@ -1,0 +1,2744 @@
+{
+  "file": "354_修仙_洞天有光.md",
+  "book_id": "lilinji_bbd5e897c52b6f51",
+  "book_title": "专四词汇词以类记",
+  "novel_title": "洞天有光",
+  "genre": "修仙",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": true,
+          "mark": "【atlas 地图集】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": true,
+          "mark": "【cigar 雪茄】"
+        },
+        {
+          "word": "gloom",
+          "gloss": "昏暗",
+          "first": true,
+          "mark": "【gloom 昏暗】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": true,
+          "mark": "【armpit 腋窝】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": true,
+          "mark": "【dosage 剂量】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": true,
+          "mark": "【liking 嗜好】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": true,
+          "mark": "【sprain 扭伤】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": true,
+          "mark": "【calorie 卡路里】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": true,
+          "mark": "【coastal 沿海的】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": true,
+          "mark": "【concise 简明的】"
+        },
+        {
+          "word": "dustman",
+          "gloss": "清洁工人",
+          "first": true,
+          "mark": "【dustman 清洁工人】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": true,
+          "mark": "【factual 事实的】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": true,
+          "mark": "【gambler 赌徒】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": true,
+          "mark": "【haircut 理发】"
+        },
+        {
+          "word": "seasick",
+          "gloss": "晕船的",
+          "first": true,
+          "mark": "【seasick 晕船的】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": true,
+          "mark": "【surgeon 外科医生】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": true,
+          "mark": "【utilize 利用】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": true,
+          "mark": "【accustom 使习惯于】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": true,
+          "mark": "【bracelet 手镯】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": true,
+          "mark": "【credible 可靠的】"
+        },
+        {
+          "word": "divorced",
+          "gloss": "离婚的",
+          "first": true,
+          "mark": "【divorced 离婚的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": true,
+          "mark": "【ignorant 无知的】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": true,
+          "mark": "【optimism 乐观】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": true,
+          "mark": "【pavement 人行道】"
+        },
+        {
+          "word": "resolute",
+          "gloss": "坚决的",
+          "first": true,
+          "mark": "【resolute 坚决的】"
+        },
+        {
+          "word": "sewerage",
+          "gloss": "下水道系统",
+          "first": true,
+          "mark": "【sewerage 下水道系统】"
+        },
+        {
+          "word": "snobbish",
+          "gloss": "势利的",
+          "first": true,
+          "mark": "【snobbish 势利的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "真实的",
+          "first": true,
+          "mark": "【truthful 真实的】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": true,
+          "mark": "【anxiously 不安地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": true,
+          "mark": "【celebrity 名人】"
+        },
+        {
+          "word": "connexion",
+          "gloss": "连接",
+          "first": true,
+          "mark": "【connexion 连接】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": true,
+          "mark": "【crocodile 鳄鱼】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": true,
+          "mark": "【digestion 消化】"
+        },
+        {
+          "word": "heartbeat",
+          "gloss": "心跳",
+          "first": true,
+          "mark": "【heartbeat 心跳】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": true,
+          "mark": "【outskirts 市郊】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": true,
+          "mark": "【physician 医师】"
+        },
+        {
+          "word": "sincerity",
+          "gloss": "真实",
+          "first": true,
+          "mark": "【sincerity 真实】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": true,
+          "mark": "【affordable 负担得起的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": true,
+          "mark": "【arithmetic 算术】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": true,
+          "mark": "【discourage 阻止】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": true,
+          "mark": "【dissimilar 不同的】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": true,
+          "mark": "【illiteracy 文盲】"
+        },
+        {
+          "word": "mercifully",
+          "gloss": "仁慈地",
+          "first": true,
+          "mark": "【mercifully 仁慈地】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": true,
+          "mark": "【navigation 航行】"
+        },
+        {
+          "word": "propaganda",
+          "gloss": "宣传",
+          "first": true,
+          "mark": "【propaganda 宣传】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": true,
+          "mark": "【repetitive 重复的】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": true,
+          "mark": "【similarity 类似】"
+        },
+        {
+          "word": "thoroughly",
+          "gloss": "彻底地",
+          "first": true,
+          "mark": "【thoroughly 彻底地】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": true,
+          "mark": "【veterinary 兽医】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "vase",
+          "gloss": "瓶",
+          "first": true,
+          "mark": "【vase 瓶】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": true,
+          "mark": "【thesis 论文】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": true,
+          "mark": "【honesty 诚实】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": true,
+          "mark": "【gigantic 巨大的】"
+        },
+        {
+          "word": "youthful",
+          "gloss": "年轻的",
+          "first": true,
+          "mark": "【youthful 年轻的】"
+        },
+        {
+          "word": "partially",
+          "gloss": "部分地",
+          "first": true,
+          "mark": "【partially 部分地】"
+        },
+        {
+          "word": "lighthouse",
+          "gloss": "灯塔",
+          "first": true,
+          "mark": "【lighthouse 灯塔】"
+        },
+        {
+          "word": "windscreen",
+          "gloss": "汽车挡风玻璃",
+          "first": true,
+          "mark": "【windscreen 汽车挡风玻璃】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "gloom",
+          "gloss": "昏暗",
+          "first": false,
+          "mark": "gloom【昏暗】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dustman",
+          "gloss": "清洁工人",
+          "first": false,
+          "mark": "dustman【清洁工人】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "divorced",
+          "gloss": "离婚的",
+          "first": false,
+          "mark": "divorced【离婚的】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "resolute",
+          "gloss": "坚决的",
+          "first": false,
+          "mark": "resolute【坚决的】"
+        },
+        {
+          "word": "sewerage",
+          "gloss": "下水道系统",
+          "first": false,
+          "mark": "sewerage【下水道系统】"
+        },
+        {
+          "word": "snobbish",
+          "gloss": "势利的",
+          "first": false,
+          "mark": "snobbish【势利的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "truthful【真实的】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "connexion",
+          "gloss": "连接",
+          "first": false,
+          "mark": "connexion【连接】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "heartbeat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "heartbeat【心跳】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "sincerity",
+          "gloss": "真实",
+          "first": false,
+          "mark": "sincerity【真实】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "propaganda",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "propaganda【宣传】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "thoroughly",
+          "gloss": "彻底地",
+          "first": false,
+          "mark": "thoroughly【彻底地】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "vase",
+          "gloss": "瓶",
+          "first": false,
+          "mark": "vase【瓶】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "gloom",
+          "gloss": "昏暗",
+          "first": false,
+          "mark": "gloom【昏暗】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dustman",
+          "gloss": "清洁工人",
+          "first": false,
+          "mark": "dustman【清洁工人】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        },
+        {
+          "word": "seasick",
+          "gloss": "晕船的",
+          "first": false,
+          "mark": "seasick【晕船的】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "divorced",
+          "gloss": "离婚的",
+          "first": false,
+          "mark": "divorced【离婚的】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "resolute",
+          "gloss": "坚决的",
+          "first": false,
+          "mark": "resolute【坚决的】"
+        },
+        {
+          "word": "sewerage",
+          "gloss": "下水道系统",
+          "first": false,
+          "mark": "sewerage【下水道系统】"
+        },
+        {
+          "word": "snobbish",
+          "gloss": "势利的",
+          "first": false,
+          "mark": "snobbish【势利的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "truthful【真实的】"
+        },
+        {
+          "word": "youthful",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "youthful【年轻的】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "connexion",
+          "gloss": "连接",
+          "first": false,
+          "mark": "connexion【连接】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "heartbeat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "heartbeat【心跳】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "partially",
+          "gloss": "部分地",
+          "first": false,
+          "mark": "partially【部分地】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "lighthouse",
+          "gloss": "灯塔",
+          "first": false,
+          "mark": "lighthouse【灯塔】"
+        },
+        {
+          "word": "mercifully",
+          "gloss": "仁慈地",
+          "first": false,
+          "mark": "mercifully【仁慈地】"
+        },
+        {
+          "word": "propaganda",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "propaganda【宣传】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "thoroughly",
+          "gloss": "彻底地",
+          "first": false,
+          "mark": "thoroughly【彻底地】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        },
+        {
+          "word": "windscreen",
+          "gloss": "汽车挡风玻璃",
+          "first": false,
+          "mark": "windscreen【汽车挡风玻璃】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "vase",
+          "gloss": "瓶",
+          "first": false,
+          "mark": "vase【瓶】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "dustman",
+          "gloss": "清洁工人",
+          "first": false,
+          "mark": "dustman【清洁工人】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        },
+        {
+          "word": "seasick",
+          "gloss": "晕船的",
+          "first": false,
+          "mark": "seasick【晕船的】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "divorced",
+          "gloss": "离婚的",
+          "first": false,
+          "mark": "divorced【离婚的】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "resolute",
+          "gloss": "坚决的",
+          "first": false,
+          "mark": "resolute【坚决的】"
+        },
+        {
+          "word": "sewerage",
+          "gloss": "下水道系统",
+          "first": false,
+          "mark": "sewerage【下水道系统】"
+        },
+        {
+          "word": "snobbish",
+          "gloss": "势利的",
+          "first": false,
+          "mark": "snobbish【势利的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "truthful【真实的】"
+        },
+        {
+          "word": "youthful",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "youthful【年轻的】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "heartbeat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "heartbeat【心跳】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "partially",
+          "gloss": "部分地",
+          "first": false,
+          "mark": "partially【部分地】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "sincerity",
+          "gloss": "真实",
+          "first": false,
+          "mark": "sincerity【真实】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "lighthouse",
+          "gloss": "灯塔",
+          "first": false,
+          "mark": "lighthouse【灯塔】"
+        },
+        {
+          "word": "mercifully",
+          "gloss": "仁慈地",
+          "first": false,
+          "mark": "mercifully【仁慈地】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "thoroughly",
+          "gloss": "彻底地",
+          "first": false,
+          "mark": "thoroughly【彻底地】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        },
+        {
+          "word": "windscreen",
+          "gloss": "汽车挡风玻璃",
+          "first": false,
+          "mark": "windscreen【汽车挡风玻璃】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "vase",
+          "gloss": "瓶",
+          "first": false,
+          "mark": "vase【瓶】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "gloom",
+          "gloss": "昏暗",
+          "first": false,
+          "mark": "gloom【昏暗】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        },
+        {
+          "word": "seasick",
+          "gloss": "晕船的",
+          "first": false,
+          "mark": "seasick【晕船的】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "divorced",
+          "gloss": "离婚的",
+          "first": false,
+          "mark": "divorced【离婚的】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "sewerage",
+          "gloss": "下水道系统",
+          "first": false,
+          "mark": "sewerage【下水道系统】"
+        },
+        {
+          "word": "snobbish",
+          "gloss": "势利的",
+          "first": false,
+          "mark": "snobbish【势利的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "truthful【真实的】"
+        },
+        {
+          "word": "youthful",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "youthful【年轻的】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "connexion",
+          "gloss": "连接",
+          "first": false,
+          "mark": "connexion【连接】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "heartbeat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "heartbeat【心跳】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "partially",
+          "gloss": "部分地",
+          "first": false,
+          "mark": "partially【部分地】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "sincerity",
+          "gloss": "真实",
+          "first": false,
+          "mark": "sincerity【真实】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "lighthouse",
+          "gloss": "灯塔",
+          "first": false,
+          "mark": "lighthouse【灯塔】"
+        },
+        {
+          "word": "mercifully",
+          "gloss": "仁慈地",
+          "first": false,
+          "mark": "mercifully【仁慈地】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "propaganda",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "propaganda【宣传】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "thoroughly",
+          "gloss": "彻底地",
+          "first": false,
+          "mark": "thoroughly【彻底地】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        },
+        {
+          "word": "windscreen",
+          "gloss": "汽车挡风玻璃",
+          "first": false,
+          "mark": "windscreen【汽车挡风玻璃】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "vase",
+          "gloss": "瓶",
+          "first": false,
+          "mark": "vase【瓶】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "gloom",
+          "gloss": "昏暗",
+          "first": false,
+          "mark": "gloom【昏暗】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dustman",
+          "gloss": "清洁工人",
+          "first": false,
+          "mark": "dustman【清洁工人】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        },
+        {
+          "word": "seasick",
+          "gloss": "晕船的",
+          "first": false,
+          "mark": "seasick【晕船的】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "divorced",
+          "gloss": "离婚的",
+          "first": false,
+          "mark": "divorced【离婚的】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "resolute",
+          "gloss": "坚决的",
+          "first": false,
+          "mark": "resolute【坚决的】"
+        },
+        {
+          "word": "snobbish",
+          "gloss": "势利的",
+          "first": false,
+          "mark": "snobbish【势利的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "truthful【真实的】"
+        },
+        {
+          "word": "youthful",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "youthful【年轻的】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "connexion",
+          "gloss": "连接",
+          "first": false,
+          "mark": "connexion【连接】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "heartbeat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "heartbeat【心跳】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "partially",
+          "gloss": "部分地",
+          "first": false,
+          "mark": "partially【部分地】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "sincerity",
+          "gloss": "真实",
+          "first": false,
+          "mark": "sincerity【真实】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "lighthouse",
+          "gloss": "灯塔",
+          "first": false,
+          "mark": "lighthouse【灯塔】"
+        },
+        {
+          "word": "mercifully",
+          "gloss": "仁慈地",
+          "first": false,
+          "mark": "mercifully【仁慈地】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "propaganda",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "propaganda【宣传】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "thoroughly",
+          "gloss": "彻底地",
+          "first": false,
+          "mark": "thoroughly【彻底地】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        },
+        {
+          "word": "windscreen",
+          "gloss": "汽车挡风玻璃",
+          "first": false,
+          "mark": "windscreen【汽车挡风玻璃】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "vase",
+          "gloss": "瓶",
+          "first": false,
+          "mark": "vase【瓶】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "gloom",
+          "gloss": "昏暗",
+          "first": false,
+          "mark": "gloom【昏暗】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dustman",
+          "gloss": "清洁工人",
+          "first": false,
+          "mark": "dustman【清洁工人】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        },
+        {
+          "word": "seasick",
+          "gloss": "晕船的",
+          "first": false,
+          "mark": "seasick【晕船的】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "divorced",
+          "gloss": "离婚的",
+          "first": false,
+          "mark": "divorced【离婚的】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "resolute",
+          "gloss": "坚决的",
+          "first": false,
+          "mark": "resolute【坚决的】"
+        },
+        {
+          "word": "sewerage",
+          "gloss": "下水道系统",
+          "first": false,
+          "mark": "sewerage【下水道系统】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "truthful【真实的】"
+        },
+        {
+          "word": "youthful",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "youthful【年轻的】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "connexion",
+          "gloss": "连接",
+          "first": false,
+          "mark": "connexion【连接】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "partially",
+          "gloss": "部分地",
+          "first": false,
+          "mark": "partially【部分地】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "sincerity",
+          "gloss": "真实",
+          "first": false,
+          "mark": "sincerity【真实】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "lighthouse",
+          "gloss": "灯塔",
+          "first": false,
+          "mark": "lighthouse【灯塔】"
+        },
+        {
+          "word": "mercifully",
+          "gloss": "仁慈地",
+          "first": false,
+          "mark": "mercifully【仁慈地】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "propaganda",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "propaganda【宣传】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "veterinary",
+          "gloss": "兽医",
+          "first": false,
+          "mark": "veterinary【兽医】"
+        },
+        {
+          "word": "windscreen",
+          "gloss": "汽车挡风玻璃",
+          "first": false,
+          "mark": "windscreen【汽车挡风玻璃】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "vase",
+          "gloss": "瓶",
+          "first": false,
+          "mark": "vase【瓶】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "gloom",
+          "gloss": "昏暗",
+          "first": false,
+          "mark": "gloom【昏暗】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dustman",
+          "gloss": "清洁工人",
+          "first": false,
+          "mark": "dustman【清洁工人】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        },
+        {
+          "word": "seasick",
+          "gloss": "晕船的",
+          "first": false,
+          "mark": "seasick【晕船的】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "credible",
+          "gloss": "可靠的",
+          "first": false,
+          "mark": "credible【可靠的】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "resolute",
+          "gloss": "坚决的",
+          "first": false,
+          "mark": "resolute【坚决的】"
+        },
+        {
+          "word": "sewerage",
+          "gloss": "下水道系统",
+          "first": false,
+          "mark": "sewerage【下水道系统】"
+        },
+        {
+          "word": "snobbish",
+          "gloss": "势利的",
+          "first": false,
+          "mark": "snobbish【势利的】"
+        },
+        {
+          "word": "youthful",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "youthful【年轻的】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "connexion",
+          "gloss": "连接",
+          "first": false,
+          "mark": "connexion【连接】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "heartbeat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "heartbeat【心跳】"
+        },
+        {
+          "word": "partially",
+          "gloss": "部分地",
+          "first": false,
+          "mark": "partially【部分地】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "sincerity",
+          "gloss": "真实",
+          "first": false,
+          "mark": "sincerity【真实】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "lighthouse",
+          "gloss": "灯塔",
+          "first": false,
+          "mark": "lighthouse【灯塔】"
+        },
+        {
+          "word": "mercifully",
+          "gloss": "仁慈地",
+          "first": false,
+          "mark": "mercifully【仁慈地】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "propaganda",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "propaganda【宣传】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "thoroughly",
+          "gloss": "彻底地",
+          "first": false,
+          "mark": "thoroughly【彻底地】"
+        },
+        {
+          "word": "windscreen",
+          "gloss": "汽车挡风玻璃",
+          "first": false,
+          "mark": "windscreen【汽车挡风玻璃】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "vase",
+      "gloss": "瓶",
+      "first_ch": 2
+    },
+    {
+      "word": "atlas",
+      "gloss": "地图集",
+      "first_ch": 1
+    },
+    {
+      "word": "cigar",
+      "gloss": "雪茄",
+      "first_ch": 1
+    },
+    {
+      "word": "gloom",
+      "gloss": "昏暗",
+      "first_ch": 1
+    },
+    {
+      "word": "armpit",
+      "gloss": "腋窝",
+      "first_ch": 1
+    },
+    {
+      "word": "dosage",
+      "gloss": "剂量",
+      "first_ch": 1
+    },
+    {
+      "word": "liking",
+      "gloss": "嗜好",
+      "first_ch": 1
+    },
+    {
+      "word": "sprain",
+      "gloss": "扭伤",
+      "first_ch": 1
+    },
+    {
+      "word": "thesis",
+      "gloss": "论文",
+      "first_ch": 2
+    },
+    {
+      "word": "calorie",
+      "gloss": "卡路里",
+      "first_ch": 1
+    },
+    {
+      "word": "coastal",
+      "gloss": "沿海的",
+      "first_ch": 1
+    },
+    {
+      "word": "concise",
+      "gloss": "简明的",
+      "first_ch": 1
+    },
+    {
+      "word": "dustman",
+      "gloss": "清洁工人",
+      "first_ch": 1
+    },
+    {
+      "word": "factual",
+      "gloss": "事实的",
+      "first_ch": 1
+    },
+    {
+      "word": "gambler",
+      "gloss": "赌徒",
+      "first_ch": 1
+    },
+    {
+      "word": "haircut",
+      "gloss": "理发",
+      "first_ch": 1
+    },
+    {
+      "word": "honesty",
+      "gloss": "诚实",
+      "first_ch": 2
+    },
+    {
+      "word": "seasick",
+      "gloss": "晕船的",
+      "first_ch": 1
+    },
+    {
+      "word": "surgeon",
+      "gloss": "外科医生",
+      "first_ch": 1
+    },
+    {
+      "word": "utilize",
+      "gloss": "利用",
+      "first_ch": 1
+    },
+    {
+      "word": "accustom",
+      "gloss": "使习惯于",
+      "first_ch": 1
+    },
+    {
+      "word": "bracelet",
+      "gloss": "手镯",
+      "first_ch": 1
+    },
+    {
+      "word": "credible",
+      "gloss": "可靠的",
+      "first_ch": 1
+    },
+    {
+      "word": "divorced",
+      "gloss": "离婚的",
+      "first_ch": 1
+    },
+    {
+      "word": "gigantic",
+      "gloss": "巨大的",
+      "first_ch": 2
+    },
+    {
+      "word": "ignorant",
+      "gloss": "无知的",
+      "first_ch": 1
+    },
+    {
+      "word": "optimism",
+      "gloss": "乐观",
+      "first_ch": 1
+    },
+    {
+      "word": "pavement",
+      "gloss": "人行道",
+      "first_ch": 1
+    },
+    {
+      "word": "resolute",
+      "gloss": "坚决的",
+      "first_ch": 1
+    },
+    {
+      "word": "sewerage",
+      "gloss": "下水道系统",
+      "first_ch": 1
+    },
+    {
+      "word": "snobbish",
+      "gloss": "势利的",
+      "first_ch": 1
+    },
+    {
+      "word": "truthful",
+      "gloss": "真实的",
+      "first_ch": 1
+    },
+    {
+      "word": "youthful",
+      "gloss": "年轻的",
+      "first_ch": 2
+    },
+    {
+      "word": "anxiously",
+      "gloss": "不安地",
+      "first_ch": 1
+    },
+    {
+      "word": "celebrity",
+      "gloss": "名人",
+      "first_ch": 1
+    },
+    {
+      "word": "connexion",
+      "gloss": "连接",
+      "first_ch": 1
+    },
+    {
+      "word": "crocodile",
+      "gloss": "鳄鱼",
+      "first_ch": 1
+    },
+    {
+      "word": "digestion",
+      "gloss": "消化",
+      "first_ch": 1
+    },
+    {
+      "word": "heartbeat",
+      "gloss": "心跳",
+      "first_ch": 1
+    },
+    {
+      "word": "outskirts",
+      "gloss": "市郊",
+      "first_ch": 1
+    },
+    {
+      "word": "partially",
+      "gloss": "部分地",
+      "first_ch": 2
+    },
+    {
+      "word": "physician",
+      "gloss": "医师",
+      "first_ch": 1
+    },
+    {
+      "word": "sincerity",
+      "gloss": "真实",
+      "first_ch": 1
+    },
+    {
+      "word": "affordable",
+      "gloss": "负担得起的",
+      "first_ch": 1
+    },
+    {
+      "word": "arithmetic",
+      "gloss": "算术",
+      "first_ch": 1
+    },
+    {
+      "word": "discourage",
+      "gloss": "阻止",
+      "first_ch": 1
+    },
+    {
+      "word": "dissimilar",
+      "gloss": "不同的",
+      "first_ch": 1
+    },
+    {
+      "word": "illiteracy",
+      "gloss": "文盲",
+      "first_ch": 1
+    },
+    {
+      "word": "lighthouse",
+      "gloss": "灯塔",
+      "first_ch": 2
+    },
+    {
+      "word": "mercifully",
+      "gloss": "仁慈地",
+      "first_ch": 1
+    },
+    {
+      "word": "navigation",
+      "gloss": "航行",
+      "first_ch": 1
+    },
+    {
+      "word": "propaganda",
+      "gloss": "宣传",
+      "first_ch": 1
+    },
+    {
+      "word": "repetitive",
+      "gloss": "重复的",
+      "first_ch": 1
+    },
+    {
+      "word": "similarity",
+      "gloss": "类似",
+      "first_ch": 1
+    },
+    {
+      "word": "thoroughly",
+      "gloss": "彻底地",
+      "first_ch": 1
+    },
+    {
+      "word": "veterinary",
+      "gloss": "兽医",
+      "first_ch": 1
+    },
+    {
+      "word": "windscreen",
+      "gloss": "汽车挡风玻璃",
+      "first_ch": 2
+    }
+  ]
+}

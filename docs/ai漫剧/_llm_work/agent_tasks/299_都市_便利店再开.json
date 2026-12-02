@@ -1,0 +1,2180 @@
+{
+  "file": "299_都市_便利店再开.md",
+  "book_id": "lilinji_8f5bbc12e12b1093",
+  "book_title": "医学英语词汇",
+  "novel_title": "便利店再开",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "agar",
+          "gloss": "琼脂",
+          "first": true,
+          "mark": "【agar 琼脂】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": true,
+          "mark": "【alga 水藻】"
+        },
+        {
+          "word": "amine",
+          "gloss": "胺",
+          "first": true,
+          "mark": "【amine 胺】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": true,
+          "mark": "【acetic 醋的】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": true,
+          "mark": "【amnion 羊膜】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": true,
+          "mark": "【antrum 腔】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": true,
+          "mark": "【alcohol 酒精】"
+        },
+        {
+          "word": "ameboid",
+          "gloss": "似变形虫的",
+          "first": true,
+          "mark": "【ameboid 似变形虫的】"
+        },
+        {
+          "word": "ampoule",
+          "gloss": "安瓿",
+          "first": true,
+          "mark": "【ampoule 安瓿】"
+        },
+        {
+          "word": "amylase",
+          "gloss": "淀粉酶",
+          "first": true,
+          "mark": "【amylase 淀粉酶】"
+        },
+        {
+          "word": "arbutin",
+          "gloss": "熊果苷",
+          "first": true,
+          "mark": "【arbutin 熊果苷】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": true,
+          "mark": "【arousal 觉醒】"
+        },
+        {
+          "word": "ablation",
+          "gloss": "消融",
+          "first": true,
+          "mark": "【ablation 消融】"
+        },
+        {
+          "word": "adenosis",
+          "gloss": "腺病",
+          "first": true,
+          "mark": "【adenosis 腺病】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": true,
+          "mark": "【adjacent 邻近的】"
+        },
+        {
+          "word": "alkaline",
+          "gloss": "碱性的",
+          "first": true,
+          "mark": "【alkaline 碱性的】"
+        },
+        {
+          "word": "anorchia",
+          "gloss": "无睾",
+          "first": true,
+          "mark": "【anorchia 无睾】"
+        },
+        {
+          "word": "aortitis",
+          "gloss": "主动脉炎",
+          "first": true,
+          "mark": "【aortitis 主动脉炎】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": true,
+          "mark": "【appetite 食欲】"
+        },
+        {
+          "word": "achalasia",
+          "gloss": "弛缓不能",
+          "first": true,
+          "mark": "【achalasia 弛缓不能】"
+        },
+        {
+          "word": "adnexitis",
+          "gloss": "子宫附件炎",
+          "first": true,
+          "mark": "【adnexitis 子宫附件炎】"
+        },
+        {
+          "word": "allolalia",
+          "gloss": "反常言语",
+          "first": true,
+          "mark": "【allolalia 反常言语】"
+        },
+        {
+          "word": "alpinetin",
+          "gloss": "山姜素",
+          "first": true,
+          "mark": "【alpinetin 山姜素】"
+        },
+        {
+          "word": "andrology",
+          "gloss": "男科学",
+          "first": true,
+          "mark": "【andrology 男科学】"
+        },
+        {
+          "word": "angiogram",
+          "gloss": "血管造影片",
+          "first": true,
+          "mark": "【angiogram 血管造影片】"
+        },
+        {
+          "word": "anticodon",
+          "gloss": "反密码子",
+          "first": true,
+          "mark": "【anticodon 反密码子】"
+        },
+        {
+          "word": "antisense",
+          "gloss": "反义的",
+          "first": true,
+          "mark": "【antisense 反义的】"
+        },
+        {
+          "word": "areflexia",
+          "gloss": "无反射",
+          "first": true,
+          "mark": "【areflexia 无反射】"
+        },
+        {
+          "word": "absorbance",
+          "gloss": "吸光度",
+          "first": true,
+          "mark": "【absorbance 吸光度】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": true,
+          "mark": "【accentuate 强调】"
+        },
+        {
+          "word": "acromegaly",
+          "gloss": "肢端肥大症",
+          "first": true,
+          "mark": "【acromegaly 肢端肥大症】"
+        },
+        {
+          "word": "activation",
+          "gloss": "激活",
+          "first": true,
+          "mark": "【activation 激活】"
+        },
+        {
+          "word": "afterbirth",
+          "gloss": "胞衣",
+          "first": true,
+          "mark": "【afterbirth 胞衣】"
+        },
+        {
+          "word": "agrimophol",
+          "gloss": "仙鹤草酚",
+          "first": true,
+          "mark": "【agrimophol 仙鹤草酚】"
+        },
+        {
+          "word": "alveolitis",
+          "gloss": "齿槽炎",
+          "first": true,
+          "mark": "【alveolitis 齿槽炎】"
+        },
+        {
+          "word": "anamnestic",
+          "gloss": "记忆的",
+          "first": true,
+          "mark": "【anamnestic 记忆的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": true,
+          "mark": "【anesthesia 麻醉】"
+        },
+        {
+          "word": "antemortem",
+          "gloss": "临死前的",
+          "first": true,
+          "mark": "【antemortem 临死前的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "acne",
+          "gloss": "痤疮",
+          "first": true,
+          "mark": "【acne 痤疮】"
+        },
+        {
+          "word": "aerogel",
+          "gloss": "气凝胶",
+          "first": true,
+          "mark": "【aerogel 气凝胶】"
+        },
+        {
+          "word": "adenitis",
+          "gloss": "腺炎",
+          "first": true,
+          "mark": "【adenitis 腺炎】"
+        },
+        {
+          "word": "acyanotic",
+          "gloss": "不发绀的",
+          "first": true,
+          "mark": "【acyanotic 不发绀的】"
+        },
+        {
+          "word": "apoenzyme",
+          "gloss": "脱辅基酶蛋白",
+          "first": true,
+          "mark": "【apoenzyme 脱辅基酶蛋白】"
+        },
+        {
+          "word": "alkylation",
+          "gloss": "烃化",
+          "first": true,
+          "mark": "【alkylation 烃化】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "amine",
+          "gloss": "胺",
+          "first": false,
+          "mark": "amine【胺】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "ameboid",
+          "gloss": "似变形虫的",
+          "first": false,
+          "mark": "ameboid【似变形虫的】"
+        },
+        {
+          "word": "ampoule",
+          "gloss": "安瓿",
+          "first": false,
+          "mark": "ampoule【安瓿】"
+        },
+        {
+          "word": "amylase",
+          "gloss": "淀粉酶",
+          "first": false,
+          "mark": "amylase【淀粉酶】"
+        },
+        {
+          "word": "arbutin",
+          "gloss": "熊果苷",
+          "first": false,
+          "mark": "arbutin【熊果苷】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "ablation",
+          "gloss": "消融",
+          "first": false,
+          "mark": "ablation【消融】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "alkaline",
+          "gloss": "碱性的",
+          "first": false,
+          "mark": "alkaline【碱性的】"
+        },
+        {
+          "word": "anorchia",
+          "gloss": "无睾",
+          "first": false,
+          "mark": "anorchia【无睾】"
+        },
+        {
+          "word": "aortitis",
+          "gloss": "主动脉炎",
+          "first": false,
+          "mark": "aortitis【主动脉炎】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "achalasia",
+          "gloss": "弛缓不能",
+          "first": false,
+          "mark": "achalasia【弛缓不能】"
+        },
+        {
+          "word": "allolalia",
+          "gloss": "反常言语",
+          "first": false,
+          "mark": "allolalia【反常言语】"
+        },
+        {
+          "word": "alpinetin",
+          "gloss": "山姜素",
+          "first": false,
+          "mark": "alpinetin【山姜素】"
+        },
+        {
+          "word": "andrology",
+          "gloss": "男科学",
+          "first": false,
+          "mark": "andrology【男科学】"
+        },
+        {
+          "word": "angiogram",
+          "gloss": "血管造影片",
+          "first": false,
+          "mark": "angiogram【血管造影片】"
+        },
+        {
+          "word": "anticodon",
+          "gloss": "反密码子",
+          "first": false,
+          "mark": "anticodon【反密码子】"
+        },
+        {
+          "word": "antisense",
+          "gloss": "反义的",
+          "first": false,
+          "mark": "antisense【反义的】"
+        },
+        {
+          "word": "absorbance",
+          "gloss": "吸光度",
+          "first": false,
+          "mark": "absorbance【吸光度】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "acromegaly",
+          "gloss": "肢端肥大症",
+          "first": false,
+          "mark": "acromegaly【肢端肥大症】"
+        },
+        {
+          "word": "activation",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activation【激活】"
+        },
+        {
+          "word": "afterbirth",
+          "gloss": "胞衣",
+          "first": false,
+          "mark": "afterbirth【胞衣】"
+        },
+        {
+          "word": "agrimophol",
+          "gloss": "仙鹤草酚",
+          "first": false,
+          "mark": "agrimophol【仙鹤草酚】"
+        },
+        {
+          "word": "anamnestic",
+          "gloss": "记忆的",
+          "first": false,
+          "mark": "anamnestic【记忆的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        },
+        {
+          "word": "antemortem",
+          "gloss": "临死前的",
+          "first": false,
+          "mark": "antemortem【临死前的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "acne",
+          "gloss": "痤疮",
+          "first": false,
+          "mark": "acne【痤疮】"
+        },
+        {
+          "word": "agar",
+          "gloss": "琼脂",
+          "first": false,
+          "mark": "agar【琼脂】"
+        },
+        {
+          "word": "amine",
+          "gloss": "胺",
+          "first": false,
+          "mark": "amine【胺】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "aerogel",
+          "gloss": "气凝胶",
+          "first": false,
+          "mark": "aerogel【气凝胶】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "ampoule",
+          "gloss": "安瓿",
+          "first": false,
+          "mark": "ampoule【安瓿】"
+        },
+        {
+          "word": "amylase",
+          "gloss": "淀粉酶",
+          "first": false,
+          "mark": "amylase【淀粉酶】"
+        },
+        {
+          "word": "arbutin",
+          "gloss": "熊果苷",
+          "first": false,
+          "mark": "arbutin【熊果苷】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "ablation",
+          "gloss": "消融",
+          "first": false,
+          "mark": "ablation【消融】"
+        },
+        {
+          "word": "adenitis",
+          "gloss": "腺炎",
+          "first": false,
+          "mark": "adenitis【腺炎】"
+        },
+        {
+          "word": "adenosis",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenosis【腺病】"
+        },
+        {
+          "word": "alkaline",
+          "gloss": "碱性的",
+          "first": false,
+          "mark": "alkaline【碱性的】"
+        },
+        {
+          "word": "anorchia",
+          "gloss": "无睾",
+          "first": false,
+          "mark": "anorchia【无睾】"
+        },
+        {
+          "word": "aortitis",
+          "gloss": "主动脉炎",
+          "first": false,
+          "mark": "aortitis【主动脉炎】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "achalasia",
+          "gloss": "弛缓不能",
+          "first": false,
+          "mark": "achalasia【弛缓不能】"
+        },
+        {
+          "word": "acyanotic",
+          "gloss": "不发绀的",
+          "first": false,
+          "mark": "acyanotic【不发绀的】"
+        },
+        {
+          "word": "adnexitis",
+          "gloss": "子宫附件炎",
+          "first": false,
+          "mark": "adnexitis【子宫附件炎】"
+        },
+        {
+          "word": "alpinetin",
+          "gloss": "山姜素",
+          "first": false,
+          "mark": "alpinetin【山姜素】"
+        },
+        {
+          "word": "andrology",
+          "gloss": "男科学",
+          "first": false,
+          "mark": "andrology【男科学】"
+        },
+        {
+          "word": "angiogram",
+          "gloss": "血管造影片",
+          "first": false,
+          "mark": "angiogram【血管造影片】"
+        },
+        {
+          "word": "anticodon",
+          "gloss": "反密码子",
+          "first": false,
+          "mark": "anticodon【反密码子】"
+        },
+        {
+          "word": "antisense",
+          "gloss": "反义的",
+          "first": false,
+          "mark": "antisense【反义的】"
+        },
+        {
+          "word": "apoenzyme",
+          "gloss": "脱辅基酶蛋白",
+          "first": false,
+          "mark": "apoenzyme【脱辅基酶蛋白】"
+        },
+        {
+          "word": "areflexia",
+          "gloss": "无反射",
+          "first": false,
+          "mark": "areflexia【无反射】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "acromegaly",
+          "gloss": "肢端肥大症",
+          "first": false,
+          "mark": "acromegaly【肢端肥大症】"
+        },
+        {
+          "word": "activation",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activation【激活】"
+        },
+        {
+          "word": "afterbirth",
+          "gloss": "胞衣",
+          "first": false,
+          "mark": "afterbirth【胞衣】"
+        },
+        {
+          "word": "agrimophol",
+          "gloss": "仙鹤草酚",
+          "first": false,
+          "mark": "agrimophol【仙鹤草酚】"
+        },
+        {
+          "word": "alkylation",
+          "gloss": "烃化",
+          "first": false,
+          "mark": "alkylation【烃化】"
+        },
+        {
+          "word": "alveolitis",
+          "gloss": "齿槽炎",
+          "first": false,
+          "mark": "alveolitis【齿槽炎】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        },
+        {
+          "word": "antemortem",
+          "gloss": "临死前的",
+          "first": false,
+          "mark": "antemortem【临死前的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "acne",
+          "gloss": "痤疮",
+          "first": false,
+          "mark": "acne【痤疮】"
+        },
+        {
+          "word": "agar",
+          "gloss": "琼脂",
+          "first": false,
+          "mark": "agar【琼脂】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "aerogel",
+          "gloss": "气凝胶",
+          "first": false,
+          "mark": "aerogel【气凝胶】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "ameboid",
+          "gloss": "似变形虫的",
+          "first": false,
+          "mark": "ameboid【似变形虫的】"
+        },
+        {
+          "word": "amylase",
+          "gloss": "淀粉酶",
+          "first": false,
+          "mark": "amylase【淀粉酶】"
+        },
+        {
+          "word": "arbutin",
+          "gloss": "熊果苷",
+          "first": false,
+          "mark": "arbutin【熊果苷】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "ablation",
+          "gloss": "消融",
+          "first": false,
+          "mark": "ablation【消融】"
+        },
+        {
+          "word": "adenitis",
+          "gloss": "腺炎",
+          "first": false,
+          "mark": "adenitis【腺炎】"
+        },
+        {
+          "word": "adenosis",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenosis【腺病】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "anorchia",
+          "gloss": "无睾",
+          "first": false,
+          "mark": "anorchia【无睾】"
+        },
+        {
+          "word": "aortitis",
+          "gloss": "主动脉炎",
+          "first": false,
+          "mark": "aortitis【主动脉炎】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "achalasia",
+          "gloss": "弛缓不能",
+          "first": false,
+          "mark": "achalasia【弛缓不能】"
+        },
+        {
+          "word": "acyanotic",
+          "gloss": "不发绀的",
+          "first": false,
+          "mark": "acyanotic【不发绀的】"
+        },
+        {
+          "word": "adnexitis",
+          "gloss": "子宫附件炎",
+          "first": false,
+          "mark": "adnexitis【子宫附件炎】"
+        },
+        {
+          "word": "allolalia",
+          "gloss": "反常言语",
+          "first": false,
+          "mark": "allolalia【反常言语】"
+        },
+        {
+          "word": "andrology",
+          "gloss": "男科学",
+          "first": false,
+          "mark": "andrology【男科学】"
+        },
+        {
+          "word": "angiogram",
+          "gloss": "血管造影片",
+          "first": false,
+          "mark": "angiogram【血管造影片】"
+        },
+        {
+          "word": "anticodon",
+          "gloss": "反密码子",
+          "first": false,
+          "mark": "anticodon【反密码子】"
+        },
+        {
+          "word": "antisense",
+          "gloss": "反义的",
+          "first": false,
+          "mark": "antisense【反义的】"
+        },
+        {
+          "word": "apoenzyme",
+          "gloss": "脱辅基酶蛋白",
+          "first": false,
+          "mark": "apoenzyme【脱辅基酶蛋白】"
+        },
+        {
+          "word": "areflexia",
+          "gloss": "无反射",
+          "first": false,
+          "mark": "areflexia【无反射】"
+        },
+        {
+          "word": "absorbance",
+          "gloss": "吸光度",
+          "first": false,
+          "mark": "absorbance【吸光度】"
+        },
+        {
+          "word": "acromegaly",
+          "gloss": "肢端肥大症",
+          "first": false,
+          "mark": "acromegaly【肢端肥大症】"
+        },
+        {
+          "word": "activation",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activation【激活】"
+        },
+        {
+          "word": "afterbirth",
+          "gloss": "胞衣",
+          "first": false,
+          "mark": "afterbirth【胞衣】"
+        },
+        {
+          "word": "agrimophol",
+          "gloss": "仙鹤草酚",
+          "first": false,
+          "mark": "agrimophol【仙鹤草酚】"
+        },
+        {
+          "word": "alkylation",
+          "gloss": "烃化",
+          "first": false,
+          "mark": "alkylation【烃化】"
+        },
+        {
+          "word": "alveolitis",
+          "gloss": "齿槽炎",
+          "first": false,
+          "mark": "alveolitis【齿槽炎】"
+        },
+        {
+          "word": "anamnestic",
+          "gloss": "记忆的",
+          "first": false,
+          "mark": "anamnestic【记忆的】"
+        },
+        {
+          "word": "antemortem",
+          "gloss": "临死前的",
+          "first": false,
+          "mark": "antemortem【临死前的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "acne",
+          "gloss": "痤疮",
+          "first": false,
+          "mark": "acne【痤疮】"
+        },
+        {
+          "word": "agar",
+          "gloss": "琼脂",
+          "first": false,
+          "mark": "agar【琼脂】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "amine",
+          "gloss": "胺",
+          "first": false,
+          "mark": "amine【胺】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "aerogel",
+          "gloss": "气凝胶",
+          "first": false,
+          "mark": "aerogel【气凝胶】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "ameboid",
+          "gloss": "似变形虫的",
+          "first": false,
+          "mark": "ameboid【似变形虫的】"
+        },
+        {
+          "word": "ampoule",
+          "gloss": "安瓿",
+          "first": false,
+          "mark": "ampoule【安瓿】"
+        },
+        {
+          "word": "arbutin",
+          "gloss": "熊果苷",
+          "first": false,
+          "mark": "arbutin【熊果苷】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "ablation",
+          "gloss": "消融",
+          "first": false,
+          "mark": "ablation【消融】"
+        },
+        {
+          "word": "adenitis",
+          "gloss": "腺炎",
+          "first": false,
+          "mark": "adenitis【腺炎】"
+        },
+        {
+          "word": "adenosis",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenosis【腺病】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "alkaline",
+          "gloss": "碱性的",
+          "first": false,
+          "mark": "alkaline【碱性的】"
+        },
+        {
+          "word": "aortitis",
+          "gloss": "主动脉炎",
+          "first": false,
+          "mark": "aortitis【主动脉炎】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "achalasia",
+          "gloss": "弛缓不能",
+          "first": false,
+          "mark": "achalasia【弛缓不能】"
+        },
+        {
+          "word": "acyanotic",
+          "gloss": "不发绀的",
+          "first": false,
+          "mark": "acyanotic【不发绀的】"
+        },
+        {
+          "word": "adnexitis",
+          "gloss": "子宫附件炎",
+          "first": false,
+          "mark": "adnexitis【子宫附件炎】"
+        },
+        {
+          "word": "allolalia",
+          "gloss": "反常言语",
+          "first": false,
+          "mark": "allolalia【反常言语】"
+        },
+        {
+          "word": "alpinetin",
+          "gloss": "山姜素",
+          "first": false,
+          "mark": "alpinetin【山姜素】"
+        },
+        {
+          "word": "angiogram",
+          "gloss": "血管造影片",
+          "first": false,
+          "mark": "angiogram【血管造影片】"
+        },
+        {
+          "word": "anticodon",
+          "gloss": "反密码子",
+          "first": false,
+          "mark": "anticodon【反密码子】"
+        },
+        {
+          "word": "antisense",
+          "gloss": "反义的",
+          "first": false,
+          "mark": "antisense【反义的】"
+        },
+        {
+          "word": "apoenzyme",
+          "gloss": "脱辅基酶蛋白",
+          "first": false,
+          "mark": "apoenzyme【脱辅基酶蛋白】"
+        },
+        {
+          "word": "areflexia",
+          "gloss": "无反射",
+          "first": false,
+          "mark": "areflexia【无反射】"
+        },
+        {
+          "word": "absorbance",
+          "gloss": "吸光度",
+          "first": false,
+          "mark": "absorbance【吸光度】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "activation",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activation【激活】"
+        },
+        {
+          "word": "afterbirth",
+          "gloss": "胞衣",
+          "first": false,
+          "mark": "afterbirth【胞衣】"
+        },
+        {
+          "word": "agrimophol",
+          "gloss": "仙鹤草酚",
+          "first": false,
+          "mark": "agrimophol【仙鹤草酚】"
+        },
+        {
+          "word": "alkylation",
+          "gloss": "烃化",
+          "first": false,
+          "mark": "alkylation【烃化】"
+        },
+        {
+          "word": "alveolitis",
+          "gloss": "齿槽炎",
+          "first": false,
+          "mark": "alveolitis【齿槽炎】"
+        },
+        {
+          "word": "anamnestic",
+          "gloss": "记忆的",
+          "first": false,
+          "mark": "anamnestic【记忆的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "acne",
+          "gloss": "痤疮",
+          "first": false,
+          "mark": "acne【痤疮】"
+        },
+        {
+          "word": "agar",
+          "gloss": "琼脂",
+          "first": false,
+          "mark": "agar【琼脂】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "amine",
+          "gloss": "胺",
+          "first": false,
+          "mark": "amine【胺】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "aerogel",
+          "gloss": "气凝胶",
+          "first": false,
+          "mark": "aerogel【气凝胶】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "ameboid",
+          "gloss": "似变形虫的",
+          "first": false,
+          "mark": "ameboid【似变形虫的】"
+        },
+        {
+          "word": "ampoule",
+          "gloss": "安瓿",
+          "first": false,
+          "mark": "ampoule【安瓿】"
+        },
+        {
+          "word": "amylase",
+          "gloss": "淀粉酶",
+          "first": false,
+          "mark": "amylase【淀粉酶】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "ablation",
+          "gloss": "消融",
+          "first": false,
+          "mark": "ablation【消融】"
+        },
+        {
+          "word": "adenitis",
+          "gloss": "腺炎",
+          "first": false,
+          "mark": "adenitis【腺炎】"
+        },
+        {
+          "word": "adenosis",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenosis【腺病】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "alkaline",
+          "gloss": "碱性的",
+          "first": false,
+          "mark": "alkaline【碱性的】"
+        },
+        {
+          "word": "anorchia",
+          "gloss": "无睾",
+          "first": false,
+          "mark": "anorchia【无睾】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "achalasia",
+          "gloss": "弛缓不能",
+          "first": false,
+          "mark": "achalasia【弛缓不能】"
+        },
+        {
+          "word": "acyanotic",
+          "gloss": "不发绀的",
+          "first": false,
+          "mark": "acyanotic【不发绀的】"
+        },
+        {
+          "word": "adnexitis",
+          "gloss": "子宫附件炎",
+          "first": false,
+          "mark": "adnexitis【子宫附件炎】"
+        },
+        {
+          "word": "allolalia",
+          "gloss": "反常言语",
+          "first": false,
+          "mark": "allolalia【反常言语】"
+        },
+        {
+          "word": "alpinetin",
+          "gloss": "山姜素",
+          "first": false,
+          "mark": "alpinetin【山姜素】"
+        },
+        {
+          "word": "andrology",
+          "gloss": "男科学",
+          "first": false,
+          "mark": "andrology【男科学】"
+        },
+        {
+          "word": "anticodon",
+          "gloss": "反密码子",
+          "first": false,
+          "mark": "anticodon【反密码子】"
+        },
+        {
+          "word": "antisense",
+          "gloss": "反义的",
+          "first": false,
+          "mark": "antisense【反义的】"
+        },
+        {
+          "word": "apoenzyme",
+          "gloss": "脱辅基酶蛋白",
+          "first": false,
+          "mark": "apoenzyme【脱辅基酶蛋白】"
+        },
+        {
+          "word": "areflexia",
+          "gloss": "无反射",
+          "first": false,
+          "mark": "areflexia【无反射】"
+        },
+        {
+          "word": "absorbance",
+          "gloss": "吸光度",
+          "first": false,
+          "mark": "absorbance【吸光度】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "acromegaly",
+          "gloss": "肢端肥大症",
+          "first": false,
+          "mark": "acromegaly【肢端肥大症】"
+        },
+        {
+          "word": "afterbirth",
+          "gloss": "胞衣",
+          "first": false,
+          "mark": "afterbirth【胞衣】"
+        },
+        {
+          "word": "agrimophol",
+          "gloss": "仙鹤草酚",
+          "first": false,
+          "mark": "agrimophol【仙鹤草酚】"
+        },
+        {
+          "word": "alkylation",
+          "gloss": "烃化",
+          "first": false,
+          "mark": "alkylation【烃化】"
+        },
+        {
+          "word": "alveolitis",
+          "gloss": "齿槽炎",
+          "first": false,
+          "mark": "alveolitis【齿槽炎】"
+        },
+        {
+          "word": "anamnestic",
+          "gloss": "记忆的",
+          "first": false,
+          "mark": "anamnestic【记忆的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        },
+        {
+          "word": "antemortem",
+          "gloss": "临死前的",
+          "first": false,
+          "mark": "antemortem【临死前的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "acne",
+          "gloss": "痤疮",
+          "first": false,
+          "mark": "acne【痤疮】"
+        },
+        {
+          "word": "agar",
+          "gloss": "琼脂",
+          "first": false,
+          "mark": "agar【琼脂】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "amine",
+          "gloss": "胺",
+          "first": false,
+          "mark": "amine【胺】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "aerogel",
+          "gloss": "气凝胶",
+          "first": false,
+          "mark": "aerogel【气凝胶】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "ameboid",
+          "gloss": "似变形虫的",
+          "first": false,
+          "mark": "ameboid【似变形虫的】"
+        },
+        {
+          "word": "ampoule",
+          "gloss": "安瓿",
+          "first": false,
+          "mark": "ampoule【安瓿】"
+        },
+        {
+          "word": "amylase",
+          "gloss": "淀粉酶",
+          "first": false,
+          "mark": "amylase【淀粉酶】"
+        },
+        {
+          "word": "arbutin",
+          "gloss": "熊果苷",
+          "first": false,
+          "mark": "arbutin【熊果苷】"
+        },
+        {
+          "word": "ablation",
+          "gloss": "消融",
+          "first": false,
+          "mark": "ablation【消融】"
+        },
+        {
+          "word": "adenitis",
+          "gloss": "腺炎",
+          "first": false,
+          "mark": "adenitis【腺炎】"
+        },
+        {
+          "word": "adenosis",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenosis【腺病】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "alkaline",
+          "gloss": "碱性的",
+          "first": false,
+          "mark": "alkaline【碱性的】"
+        },
+        {
+          "word": "anorchia",
+          "gloss": "无睾",
+          "first": false,
+          "mark": "anorchia【无睾】"
+        },
+        {
+          "word": "aortitis",
+          "gloss": "主动脉炎",
+          "first": false,
+          "mark": "aortitis【主动脉炎】"
+        },
+        {
+          "word": "achalasia",
+          "gloss": "弛缓不能",
+          "first": false,
+          "mark": "achalasia【弛缓不能】"
+        },
+        {
+          "word": "acyanotic",
+          "gloss": "不发绀的",
+          "first": false,
+          "mark": "acyanotic【不发绀的】"
+        },
+        {
+          "word": "adnexitis",
+          "gloss": "子宫附件炎",
+          "first": false,
+          "mark": "adnexitis【子宫附件炎】"
+        },
+        {
+          "word": "allolalia",
+          "gloss": "反常言语",
+          "first": false,
+          "mark": "allolalia【反常言语】"
+        },
+        {
+          "word": "alpinetin",
+          "gloss": "山姜素",
+          "first": false,
+          "mark": "alpinetin【山姜素】"
+        },
+        {
+          "word": "andrology",
+          "gloss": "男科学",
+          "first": false,
+          "mark": "andrology【男科学】"
+        },
+        {
+          "word": "angiogram",
+          "gloss": "血管造影片",
+          "first": false,
+          "mark": "angiogram【血管造影片】"
+        },
+        {
+          "word": "antisense",
+          "gloss": "反义的",
+          "first": false,
+          "mark": "antisense【反义的】"
+        },
+        {
+          "word": "apoenzyme",
+          "gloss": "脱辅基酶蛋白",
+          "first": false,
+          "mark": "apoenzyme【脱辅基酶蛋白】"
+        },
+        {
+          "word": "areflexia",
+          "gloss": "无反射",
+          "first": false,
+          "mark": "areflexia【无反射】"
+        },
+        {
+          "word": "absorbance",
+          "gloss": "吸光度",
+          "first": false,
+          "mark": "absorbance【吸光度】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "acromegaly",
+          "gloss": "肢端肥大症",
+          "first": false,
+          "mark": "acromegaly【肢端肥大症】"
+        },
+        {
+          "word": "activation",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activation【激活】"
+        },
+        {
+          "word": "agrimophol",
+          "gloss": "仙鹤草酚",
+          "first": false,
+          "mark": "agrimophol【仙鹤草酚】"
+        },
+        {
+          "word": "alkylation",
+          "gloss": "烃化",
+          "first": false,
+          "mark": "alkylation【烃化】"
+        },
+        {
+          "word": "alveolitis",
+          "gloss": "齿槽炎",
+          "first": false,
+          "mark": "alveolitis【齿槽炎】"
+        },
+        {
+          "word": "anamnestic",
+          "gloss": "记忆的",
+          "first": false,
+          "mark": "anamnestic【记忆的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        },
+        {
+          "word": "antemortem",
+          "gloss": "临死前的",
+          "first": false,
+          "mark": "antemortem【临死前的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "acne",
+          "gloss": "痤疮",
+          "first": false,
+          "mark": "acne【痤疮】"
+        },
+        {
+          "word": "agar",
+          "gloss": "琼脂",
+          "first": false,
+          "mark": "agar【琼脂】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "amine",
+          "gloss": "胺",
+          "first": false,
+          "mark": "amine【胺】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "aerogel",
+          "gloss": "气凝胶",
+          "first": false,
+          "mark": "aerogel【气凝胶】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "ameboid",
+          "gloss": "似变形虫的",
+          "first": false,
+          "mark": "ameboid【似变形虫的】"
+        },
+        {
+          "word": "ampoule",
+          "gloss": "安瓿",
+          "first": false,
+          "mark": "ampoule【安瓿】"
+        },
+        {
+          "word": "amylase",
+          "gloss": "淀粉酶",
+          "first": false,
+          "mark": "amylase【淀粉酶】"
+        },
+        {
+          "word": "arbutin",
+          "gloss": "熊果苷",
+          "first": false,
+          "mark": "arbutin【熊果苷】"
+        },
+        {
+          "word": "arousal",
+          "gloss": "觉醒",
+          "first": false,
+          "mark": "arousal【觉醒】"
+        },
+        {
+          "word": "adenitis",
+          "gloss": "腺炎",
+          "first": false,
+          "mark": "adenitis【腺炎】"
+        },
+        {
+          "word": "adenosis",
+          "gloss": "腺病",
+          "first": false,
+          "mark": "adenosis【腺病】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "alkaline",
+          "gloss": "碱性的",
+          "first": false,
+          "mark": "alkaline【碱性的】"
+        },
+        {
+          "word": "anorchia",
+          "gloss": "无睾",
+          "first": false,
+          "mark": "anorchia【无睾】"
+        },
+        {
+          "word": "aortitis",
+          "gloss": "主动脉炎",
+          "first": false,
+          "mark": "aortitis【主动脉炎】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "acyanotic",
+          "gloss": "不发绀的",
+          "first": false,
+          "mark": "acyanotic【不发绀的】"
+        },
+        {
+          "word": "adnexitis",
+          "gloss": "子宫附件炎",
+          "first": false,
+          "mark": "adnexitis【子宫附件炎】"
+        },
+        {
+          "word": "allolalia",
+          "gloss": "反常言语",
+          "first": false,
+          "mark": "allolalia【反常言语】"
+        },
+        {
+          "word": "alpinetin",
+          "gloss": "山姜素",
+          "first": false,
+          "mark": "alpinetin【山姜素】"
+        },
+        {
+          "word": "andrology",
+          "gloss": "男科学",
+          "first": false,
+          "mark": "andrology【男科学】"
+        },
+        {
+          "word": "angiogram",
+          "gloss": "血管造影片",
+          "first": false,
+          "mark": "angiogram【血管造影片】"
+        },
+        {
+          "word": "anticodon",
+          "gloss": "反密码子",
+          "first": false,
+          "mark": "anticodon【反密码子】"
+        },
+        {
+          "word": "apoenzyme",
+          "gloss": "脱辅基酶蛋白",
+          "first": false,
+          "mark": "apoenzyme【脱辅基酶蛋白】"
+        },
+        {
+          "word": "areflexia",
+          "gloss": "无反射",
+          "first": false,
+          "mark": "areflexia【无反射】"
+        },
+        {
+          "word": "absorbance",
+          "gloss": "吸光度",
+          "first": false,
+          "mark": "absorbance【吸光度】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "acromegaly",
+          "gloss": "肢端肥大症",
+          "first": false,
+          "mark": "acromegaly【肢端肥大症】"
+        },
+        {
+          "word": "activation",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activation【激活】"
+        },
+        {
+          "word": "afterbirth",
+          "gloss": "胞衣",
+          "first": false,
+          "mark": "afterbirth【胞衣】"
+        },
+        {
+          "word": "alkylation",
+          "gloss": "烃化",
+          "first": false,
+          "mark": "alkylation【烃化】"
+        },
+        {
+          "word": "alveolitis",
+          "gloss": "齿槽炎",
+          "first": false,
+          "mark": "alveolitis【齿槽炎】"
+        },
+        {
+          "word": "anamnestic",
+          "gloss": "记忆的",
+          "first": false,
+          "mark": "anamnestic【记忆的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        },
+        {
+          "word": "antemortem",
+          "gloss": "临死前的",
+          "first": false,
+          "mark": "antemortem【临死前的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "acne",
+      "gloss": "痤疮",
+      "first_ch": 2
+    },
+    {
+      "word": "agar",
+      "gloss": "琼脂",
+      "first_ch": 1
+    },
+    {
+      "word": "alga",
+      "gloss": "水藻",
+      "first_ch": 1
+    },
+    {
+      "word": "amine",
+      "gloss": "胺",
+      "first_ch": 1
+    },
+    {
+      "word": "acetic",
+      "gloss": "醋的",
+      "first_ch": 1
+    },
+    {
+      "word": "amnion",
+      "gloss": "羊膜",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "antrum",
+      "gloss": "腔",
+      "first_ch": 1
+    },
+    {
+      "word": "aerogel",
+      "gloss": "气凝胶",
+      "first_ch": 2
+    },
+    {
+      "word": "alcohol",
+      "gloss": "酒精",
+      "first_ch": 1
+    },
+    {
+      "word": "ameboid",
+      "gloss": "似变形虫的",
+      "first_ch": 1
+    },
+    {
+      "word": "ampoule",
+      "gloss": "安瓿",
+      "first_ch": 1
+    },
+    {
+      "word": "amylase",
+      "gloss": "淀粉酶",
+      "first_ch": 1
+    },
+    {
+      "word": "arbutin",
+      "gloss": "熊果苷",
+      "first_ch": 1
+    },
+    {
+      "word": "arousal",
+      "gloss": "觉醒",
+      "first_ch": 1
+    },
+    {
+      "word": "ablation",
+      "gloss": "消融",
+      "first_ch": 1
+    },
+    {
+      "word": "adenitis",
+      "gloss": "腺炎",
+      "first_ch": 2
+    },
+    {
+      "word": "adenosis",
+      "gloss": "腺病",
+      "first_ch": 1
+    },
+    {
+      "word": "adjacent",
+      "gloss": "邻近的",
+      "first_ch": 1
+    },
+    {
+      "word": "alkaline",
+      "gloss": "碱性的",
+      "first_ch": 1
+    },
+    {
+      "word": "anorchia",
+      "gloss": "无睾",
+      "first_ch": 1
+    },
+    {
+      "word": "aortitis",
+      "gloss": "主动脉炎",
+      "first_ch": 1
+    },
+    {
+      "word": "appetite",
+      "gloss": "食欲",
+      "first_ch": 1
+    },
+    {
+      "word": "achalasia",
+      "gloss": "弛缓不能",
+      "first_ch": 1
+    },
+    {
+      "word": "acyanotic",
+      "gloss": "不发绀的",
+      "first_ch": 2
+    },
+    {
+      "word": "adnexitis",
+      "gloss": "子宫附件炎",
+      "first_ch": 1
+    },
+    {
+      "word": "allolalia",
+      "gloss": "反常言语",
+      "first_ch": 1
+    },
+    {
+      "word": "alpinetin",
+      "gloss": "山姜素",
+      "first_ch": 1
+    },
+    {
+      "word": "andrology",
+      "gloss": "男科学",
+      "first_ch": 1
+    },
+    {
+      "word": "angiogram",
+      "gloss": "血管造影片",
+      "first_ch": 1
+    },
+    {
+      "word": "anticodon",
+      "gloss": "反密码子",
+      "first_ch": 1
+    },
+    {
+      "word": "antisense",
+      "gloss": "反义的",
+      "first_ch": 1
+    },
+    {
+      "word": "apoenzyme",
+      "gloss": "脱辅基酶蛋白",
+      "first_ch": 2
+    },
+    {
+      "word": "areflexia",
+      "gloss": "无反射",
+      "first_ch": 1
+    },
+    {
+      "word": "absorbance",
+      "gloss": "吸光度",
+      "first_ch": 1
+    },
+    {
+      "word": "accentuate",
+      "gloss": "强调",
+      "first_ch": 1
+    },
+    {
+      "word": "acromegaly",
+      "gloss": "肢端肥大症",
+      "first_ch": 1
+    },
+    {
+      "word": "activation",
+      "gloss": "激活",
+      "first_ch": 1
+    },
+    {
+      "word": "afterbirth",
+      "gloss": "胞衣",
+      "first_ch": 1
+    },
+    {
+      "word": "agrimophol",
+      "gloss": "仙鹤草酚",
+      "first_ch": 1
+    },
+    {
+      "word": "alkylation",
+      "gloss": "烃化",
+      "first_ch": 2
+    },
+    {
+      "word": "alveolitis",
+      "gloss": "齿槽炎",
+      "first_ch": 1
+    },
+    {
+      "word": "anamnestic",
+      "gloss": "记忆的",
+      "first_ch": 1
+    },
+    {
+      "word": "anesthesia",
+      "gloss": "麻醉",
+      "first_ch": 1
+    },
+    {
+      "word": "antemortem",
+      "gloss": "临死前的",
+      "first_ch": 1
+    }
+  ]
+}

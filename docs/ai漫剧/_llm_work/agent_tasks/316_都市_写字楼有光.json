@@ -1,0 +1,2180 @@
+{
+  "file": "316_都市_写字楼有光.md",
+  "book_id": "lilinji_a16760be93ce59c8",
+  "book_title": "英语专业四级大纲词汇",
+  "novel_title": "写字楼有光",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": true,
+          "mark": "【atom 原子】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": true,
+          "mark": "【born 出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": true,
+          "mark": "【cola 可乐】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": true,
+          "mark": "【amaze 使吃惊】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": true,
+          "mark": "【bible 有权威的书】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": true,
+          "mark": "【cello 大提琴】"
+        },
+        {
+          "word": "cider",
+          "gloss": "苹果酒",
+          "first": true,
+          "mark": "【cider 苹果酒】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": true,
+          "mark": "【abound 富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": true,
+          "mark": "【adverb 副词】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": true,
+          "mark": "【almond 扁桃仁】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": true,
+          "mark": "【armpit 腋窝】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": true,
+          "mark": "【beaker 烧杯】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": true,
+          "mark": "【canary 金丝雀】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": true,
+          "mark": "【airmail 航空邮件】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": true,
+          "mark": "【anymore 再也不】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": true,
+          "mark": "【archway 拱门】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": true,
+          "mark": "【biscuit 小点心】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": true,
+          "mark": "【bouquet 花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": true,
+          "mark": "【bravery 勇敢】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": true,
+          "mark": "【builder 建筑者】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": true,
+          "mark": "【calcium 钙】"
+        },
+        {
+          "word": "carcase",
+          "gloss": "尸体",
+          "first": true,
+          "mark": "【carcase 尸体】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": true,
+          "mark": "【chiefly 主要地】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": true,
+          "mark": "【accuracy 精确度】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【aircraft 飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": true,
+          "mark": "【astonish 使惊讶】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": true,
+          "mark": "【backyard 后院】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【brochure 手册】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": true,
+          "mark": "【ancestral 祖先的】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": true,
+          "mark": "【announcer 广播员】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": true,
+          "mark": "【appointee 被任命者】"
+        },
+        {
+          "word": "bodyguard",
+          "gloss": "保镖",
+          "first": true,
+          "mark": "【bodyguard 保镖】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": true,
+          "mark": "【certainly 当然】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": true,
+          "mark": "【classmate 同班同学】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": true,
+          "mark": "【commander 指挥官】"
+        },
+        {
+          "word": "bookseller",
+          "gloss": "书商",
+          "first": true,
+          "mark": "【bookseller 书商】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": true,
+          "mark": "【categorize 分类】"
+        },
+        {
+          "word": "ball-point pen",
+          "gloss": "圆珠笔",
+          "first": true,
+          "mark": "【ball-point pen 圆珠笔】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": true,
+          "mark": "【asia 亚洲】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": true,
+          "mark": "【cliff 悬崖】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": true,
+          "mark": "【actress 女演员】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": true,
+          "mark": "【butcher 屠夫】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": true,
+          "mark": "【baseball 棒球】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": true,
+          "mark": "【coastline 海岸线】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "cider",
+          "gloss": "苹果酒",
+          "first": false,
+          "mark": "cider【苹果酒】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "carcase",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "carcase【尸体】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "bodyguard",
+          "gloss": "保镖",
+          "first": false,
+          "mark": "bodyguard【保镖】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "bookseller",
+          "gloss": "书商",
+          "first": false,
+          "mark": "bookseller【书商】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "ball-point pen",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ball-point pen【圆珠笔】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "cider",
+          "gloss": "苹果酒",
+          "first": false,
+          "mark": "cider【苹果酒】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "bodyguard",
+          "gloss": "保镖",
+          "first": false,
+          "mark": "bodyguard【保镖】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "ball-point pen",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ball-point pen【圆珠笔】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "cider",
+          "gloss": "苹果酒",
+          "first": false,
+          "mark": "cider【苹果酒】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "carcase",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "carcase【尸体】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "bodyguard",
+          "gloss": "保镖",
+          "first": false,
+          "mark": "bodyguard【保镖】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "bookseller",
+          "gloss": "书商",
+          "first": false,
+          "mark": "bookseller【书商】"
+        },
+        {
+          "word": "ball-point pen",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ball-point pen【圆珠笔】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "cider",
+          "gloss": "苹果酒",
+          "first": false,
+          "mark": "cider【苹果酒】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "carcase",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "carcase【尸体】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "bodyguard",
+          "gloss": "保镖",
+          "first": false,
+          "mark": "bodyguard【保镖】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "bookseller",
+          "gloss": "书商",
+          "first": false,
+          "mark": "bookseller【书商】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "cider",
+          "gloss": "苹果酒",
+          "first": false,
+          "mark": "cider【苹果酒】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "carcase",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "carcase【尸体】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "bookseller",
+          "gloss": "书商",
+          "first": false,
+          "mark": "bookseller【书商】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "ball-point pen",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ball-point pen【圆珠笔】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cider",
+          "gloss": "苹果酒",
+          "first": false,
+          "mark": "cider【苹果酒】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "carcase",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "carcase【尸体】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "bodyguard",
+          "gloss": "保镖",
+          "first": false,
+          "mark": "bodyguard【保镖】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "bookseller",
+          "gloss": "书商",
+          "first": false,
+          "mark": "bookseller【书商】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "ball-point pen",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ball-point pen【圆珠笔】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cello",
+          "gloss": "大提琴",
+          "first": false,
+          "mark": "cello【大提琴】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "carcase",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "carcase【尸体】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "bodyguard",
+          "gloss": "保镖",
+          "first": false,
+          "mark": "bodyguard【保镖】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "coastline",
+          "gloss": "海岸线",
+          "first": false,
+          "mark": "coastline【海岸线】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "bookseller",
+          "gloss": "书商",
+          "first": false,
+          "mark": "bookseller【书商】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "ball-point pen",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ball-point pen【圆珠笔】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "asia",
+      "gloss": "亚洲",
+      "first_ch": 2
+    },
+    {
+      "word": "atom",
+      "gloss": "原子",
+      "first_ch": 1
+    },
+    {
+      "word": "born",
+      "gloss": "出世",
+      "first_ch": 1
+    },
+    {
+      "word": "cola",
+      "gloss": "可乐",
+      "first_ch": 1
+    },
+    {
+      "word": "amaze",
+      "gloss": "使吃惊",
+      "first_ch": 1
+    },
+    {
+      "word": "bible",
+      "gloss": "有权威的书",
+      "first_ch": 1
+    },
+    {
+      "word": "cello",
+      "gloss": "大提琴",
+      "first_ch": 1
+    },
+    {
+      "word": "cider",
+      "gloss": "苹果酒",
+      "first_ch": 1
+    },
+    {
+      "word": "cliff",
+      "gloss": "悬崖",
+      "first_ch": 2
+    },
+    {
+      "word": "abound",
+      "gloss": "富于",
+      "first_ch": 1
+    },
+    {
+      "word": "adverb",
+      "gloss": "副词",
+      "first_ch": 1
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "almond",
+      "gloss": "扁桃仁",
+      "first_ch": 1
+    },
+    {
+      "word": "armpit",
+      "gloss": "腋窝",
+      "first_ch": 1
+    },
+    {
+      "word": "beaker",
+      "gloss": "烧杯",
+      "first_ch": 1
+    },
+    {
+      "word": "canary",
+      "gloss": "金丝雀",
+      "first_ch": 1
+    },
+    {
+      "word": "actress",
+      "gloss": "女演员",
+      "first_ch": 2
+    },
+    {
+      "word": "airmail",
+      "gloss": "航空邮件",
+      "first_ch": 1
+    },
+    {
+      "word": "anymore",
+      "gloss": "再也不",
+      "first_ch": 1
+    },
+    {
+      "word": "archway",
+      "gloss": "拱门",
+      "first_ch": 1
+    },
+    {
+      "word": "biscuit",
+      "gloss": "小点心",
+      "first_ch": 1
+    },
+    {
+      "word": "bouquet",
+      "gloss": "花束",
+      "first_ch": 1
+    },
+    {
+      "word": "bravery",
+      "gloss": "勇敢",
+      "first_ch": 1
+    },
+    {
+      "word": "builder",
+      "gloss": "建筑者",
+      "first_ch": 1
+    },
+    {
+      "word": "butcher",
+      "gloss": "屠夫",
+      "first_ch": 2
+    },
+    {
+      "word": "calcium",
+      "gloss": "钙",
+      "first_ch": 1
+    },
+    {
+      "word": "carcase",
+      "gloss": "尸体",
+      "first_ch": 1
+    },
+    {
+      "word": "chiefly",
+      "gloss": "主要地",
+      "first_ch": 1
+    },
+    {
+      "word": "accuracy",
+      "gloss": "精确度",
+      "first_ch": 1
+    },
+    {
+      "word": "aircraft",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "astonish",
+      "gloss": "使惊讶",
+      "first_ch": 1
+    },
+    {
+      "word": "backyard",
+      "gloss": "后院",
+      "first_ch": 1
+    },
+    {
+      "word": "baseball",
+      "gloss": "棒球",
+      "first_ch": 2
+    },
+    {
+      "word": "brochure",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "ancestral",
+      "gloss": "祖先的",
+      "first_ch": 1
+    },
+    {
+      "word": "announcer",
+      "gloss": "广播员",
+      "first_ch": 1
+    },
+    {
+      "word": "appointee",
+      "gloss": "被任命者",
+      "first_ch": 1
+    },
+    {
+      "word": "bodyguard",
+      "gloss": "保镖",
+      "first_ch": 1
+    },
+    {
+      "word": "certainly",
+      "gloss": "当然",
+      "first_ch": 1
+    },
+    {
+      "word": "classmate",
+      "gloss": "同班同学",
+      "first_ch": 1
+    },
+    {
+      "word": "coastline",
+      "gloss": "海岸线",
+      "first_ch": 2
+    },
+    {
+      "word": "commander",
+      "gloss": "指挥官",
+      "first_ch": 1
+    },
+    {
+      "word": "bookseller",
+      "gloss": "书商",
+      "first_ch": 1
+    },
+    {
+      "word": "categorize",
+      "gloss": "分类",
+      "first_ch": 1
+    },
+    {
+      "word": "ball-point pen",
+      "gloss": "圆珠笔",
+      "first_ch": 1
+    }
+  ]
+}

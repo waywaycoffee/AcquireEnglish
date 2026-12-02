@@ -1,0 +1,1099 @@
+{
+  "file": "184_都市_天台以外.md",
+  "book_id": "lilinji_1c9967098e1a2bd2",
+  "book_title": "初中考点精练英语词汇（中考）",
+  "novel_title": "天台以外",
+  "genre": "都市",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "grew",
+          "gloss": "成长",
+          "first": true,
+          "mark": "【grew 成长】"
+        },
+        {
+          "word": "begun",
+          "gloss": "开始",
+          "first": true,
+          "mark": "【begun 开始】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": true,
+          "mark": "【daddy 爸爸】"
+        },
+        {
+          "word": "geese",
+          "gloss": "鹅",
+          "first": true,
+          "mark": "【geese 鹅】"
+        },
+        {
+          "word": "heard",
+          "gloss": "听到",
+          "first": true,
+          "mark": "【heard 听到】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": true,
+          "mark": "【dialog 对话】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": true,
+          "mark": "【careful 仔细的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": true,
+          "mark": "【germany 德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【include 包含】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": true,
+          "mark": "【january 一月】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【airplane 飞机】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": true,
+          "mark": "【february 二月】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": true,
+          "mark": "【hometown 家乡】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": true,
+          "mark": "【australia 澳大利亚】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": true,
+          "mark": "【classroom 教室】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": true,
+          "mark": "【everybody 每个人】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": true,
+          "mark": "【chairwoman 女主席】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": true,
+          "mark": "【earthquake 地震】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": true,
+          "mark": "【feet 脚】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": true,
+          "mark": "【britain 英国】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": true,
+          "mark": "【kilogram 公斤】"
+        },
+        {
+          "word": "begun",
+          "gloss": "开始",
+          "first": false,
+          "mark": "begun【开始】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "geese",
+          "gloss": "鹅",
+          "first": false,
+          "mark": "geese【鹅】"
+        },
+        {
+          "word": "heard",
+          "gloss": "听到",
+          "first": false,
+          "mark": "heard【听到】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "grew",
+          "gloss": "成长",
+          "first": false,
+          "mark": "grew【成长】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "geese",
+          "gloss": "鹅",
+          "first": false,
+          "mark": "geese【鹅】"
+        },
+        {
+          "word": "heard",
+          "gloss": "听到",
+          "first": false,
+          "mark": "heard【听到】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "grew",
+          "gloss": "成长",
+          "first": false,
+          "mark": "grew【成长】"
+        },
+        {
+          "word": "begun",
+          "gloss": "开始",
+          "first": false,
+          "mark": "begun【开始】"
+        },
+        {
+          "word": "geese",
+          "gloss": "鹅",
+          "first": false,
+          "mark": "geese【鹅】"
+        },
+        {
+          "word": "heard",
+          "gloss": "听到",
+          "first": false,
+          "mark": "heard【听到】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "grew",
+          "gloss": "成长",
+          "first": false,
+          "mark": "grew【成长】"
+        },
+        {
+          "word": "begun",
+          "gloss": "开始",
+          "first": false,
+          "mark": "begun【开始】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "heard",
+          "gloss": "听到",
+          "first": false,
+          "mark": "heard【听到】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "grew",
+          "gloss": "成长",
+          "first": false,
+          "mark": "grew【成长】"
+        },
+        {
+          "word": "begun",
+          "gloss": "开始",
+          "first": false,
+          "mark": "begun【开始】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "geese",
+          "gloss": "鹅",
+          "first": false,
+          "mark": "geese【鹅】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "grew",
+          "gloss": "成长",
+          "first": false,
+          "mark": "grew【成长】"
+        },
+        {
+          "word": "begun",
+          "gloss": "开始",
+          "first": false,
+          "mark": "begun【开始】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "geese",
+          "gloss": "鹅",
+          "first": false,
+          "mark": "geese【鹅】"
+        },
+        {
+          "word": "heard",
+          "gloss": "听到",
+          "first": false,
+          "mark": "heard【听到】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "feet",
+          "gloss": "脚",
+          "first": false,
+          "mark": "feet【脚】"
+        },
+        {
+          "word": "grew",
+          "gloss": "成长",
+          "first": false,
+          "mark": "grew【成长】"
+        },
+        {
+          "word": "begun",
+          "gloss": "开始",
+          "first": false,
+          "mark": "begun【开始】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "geese",
+          "gloss": "鹅",
+          "first": false,
+          "mark": "geese【鹅】"
+        },
+        {
+          "word": "heard",
+          "gloss": "听到",
+          "first": false,
+          "mark": "heard【听到】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kilogram",
+          "gloss": "公斤",
+          "first": false,
+          "mark": "kilogram【公斤】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "chairwoman",
+          "gloss": "女主席",
+          "first": false,
+          "mark": "chairwoman【女主席】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "feet",
+      "gloss": "脚",
+      "first_ch": 2
+    },
+    {
+      "word": "grew",
+      "gloss": "成长",
+      "first_ch": 1
+    },
+    {
+      "word": "begun",
+      "gloss": "开始",
+      "first_ch": 1
+    },
+    {
+      "word": "daddy",
+      "gloss": "爸爸",
+      "first_ch": 1
+    },
+    {
+      "word": "geese",
+      "gloss": "鹅",
+      "first_ch": 1
+    },
+    {
+      "word": "heard",
+      "gloss": "听到",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "dialog",
+      "gloss": "对话",
+      "first_ch": 1
+    },
+    {
+      "word": "britain",
+      "gloss": "英国",
+      "first_ch": 2
+    },
+    {
+      "word": "careful",
+      "gloss": "仔细的",
+      "first_ch": 1
+    },
+    {
+      "word": "germany",
+      "gloss": "德国",
+      "first_ch": 1
+    },
+    {
+      "word": "include",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "january",
+      "gloss": "一月",
+      "first_ch": 1
+    },
+    {
+      "word": "airplane",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "february",
+      "gloss": "二月",
+      "first_ch": 1
+    },
+    {
+      "word": "hometown",
+      "gloss": "家乡",
+      "first_ch": 1
+    },
+    {
+      "word": "kilogram",
+      "gloss": "公斤",
+      "first_ch": 2
+    },
+    {
+      "word": "australia",
+      "gloss": "澳大利亚",
+      "first_ch": 1
+    },
+    {
+      "word": "classroom",
+      "gloss": "教室",
+      "first_ch": 1
+    },
+    {
+      "word": "everybody",
+      "gloss": "每个人",
+      "first_ch": 1
+    },
+    {
+      "word": "chairwoman",
+      "gloss": "女主席",
+      "first_ch": 1
+    },
+    {
+      "word": "earthquake",
+      "gloss": "地震",
+      "first_ch": 1
+    }
+  ]
+}

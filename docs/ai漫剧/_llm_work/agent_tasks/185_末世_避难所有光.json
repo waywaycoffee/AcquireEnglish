@@ -1,0 +1,1099 @@
+{
+  "file": "185_末世_避难所有光.md",
+  "book_id": "lilinji_1c9967098e1a2bd2",
+  "book_title": "初中考点精练英语词汇（中考）",
+  "novel_title": "避难所有光",
+  "genre": "末世",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": true,
+          "mark": "【hers 她的】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": true,
+          "mark": "【india 印度】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": true,
+          "mark": "【jeans 牛仔裤】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": true,
+          "mark": "【awoken 唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": true,
+          "mark": "【bought 买】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": true,
+          "mark": "【gotten 得到】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": true,
+          "mark": "【biscuit 小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": true,
+          "mark": "【grammar 语法】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": true,
+          "mark": "【anything 任何事】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": true,
+          "mark": "【hospital 医院】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": true,
+          "mark": "【dangerous 危险的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": true,
+          "mark": "【foreigner 外地人】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": true,
+          "mark": "【gymnasium 体育馆】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": true,
+          "mark": "【kilometre 公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": true,
+          "mark": "【dictionary 字典】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": true,
+          "mark": "【exam 考试】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": true,
+          "mark": "【fought 战斗】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "gymnasium",
+          "gloss": "体育馆",
+          "first": false,
+          "mark": "gymnasium【体育馆】"
+        },
+        {
+          "word": "kilometre",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometre【公里】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "exam",
+      "gloss": "考试",
+      "first_ch": 2
+    },
+    {
+      "word": "hers",
+      "gloss": "她的",
+      "first_ch": 1
+    },
+    {
+      "word": "india",
+      "gloss": "印度",
+      "first_ch": 1
+    },
+    {
+      "word": "jeans",
+      "gloss": "牛仔裤",
+      "first_ch": 1
+    },
+    {
+      "word": "awoken",
+      "gloss": "唤醒",
+      "first_ch": 1
+    },
+    {
+      "word": "bought",
+      "gloss": "买",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "fought",
+      "gloss": "战斗",
+      "first_ch": 2
+    },
+    {
+      "word": "gotten",
+      "gloss": "得到",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 1
+    },
+    {
+      "word": "biscuit",
+      "gloss": "小点心",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "grammar",
+      "gloss": "语法",
+      "first_ch": 1
+    },
+    {
+      "word": "anything",
+      "gloss": "任何事",
+      "first_ch": 1
+    },
+    {
+      "word": "hospital",
+      "gloss": "医院",
+      "first_ch": 1
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 2
+    },
+    {
+      "word": "dangerous",
+      "gloss": "危险的",
+      "first_ch": 1
+    },
+    {
+      "word": "foreigner",
+      "gloss": "外地人",
+      "first_ch": 1
+    },
+    {
+      "word": "gymnasium",
+      "gloss": "体育馆",
+      "first_ch": 1
+    },
+    {
+      "word": "kilometre",
+      "gloss": "公里",
+      "first_ch": 1
+    },
+    {
+      "word": "dictionary",
+      "gloss": "字典",
+      "first_ch": 1
+    }
+  ]
+}

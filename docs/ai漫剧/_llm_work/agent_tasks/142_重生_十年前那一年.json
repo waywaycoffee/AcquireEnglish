@@ -1,0 +1,1663 @@
+{
+  "file": "142_重生_十年前那一年.md",
+  "book_id": "highfreq_3000",
+  "book_title": "常用 3000 词",
+  "novel_title": "十年前那一年",
+  "genre": "重生",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": true,
+          "mark": "【care 小心】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": true,
+          "mark": "【city 城市】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": true,
+          "mark": "【ever 曾经】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": true,
+          "mark": "【fine 罚款】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": true,
+          "mark": "【free 自由的】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": true,
+          "mark": "【girl 女孩】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": true,
+          "mark": "【help 帮忙】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": true,
+          "mark": "【lord 统治者】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": true,
+          "mark": "【make 制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": true,
+          "mark": "【mean 低劣的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": true,
+          "mark": "【news 新闻】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": true,
+          "mark": "【show 显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": true,
+          "mark": "【take 拿】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": true,
+          "mark": "【used 使用过的】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": true,
+          "mark": "【word 话】"
+        },
+        {
+          "word": "about",
+          "gloss": "在",
+          "first": true,
+          "mark": "【about 在】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": true,
+          "mark": "【alive 活着的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": true,
+          "mark": "【great 大的】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": true,
+          "mark": "【haven 港】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": true,
+          "mark": "【night 夜】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": true,
+          "mark": "【sorry 难过的】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": true,
+          "mark": "【think 想】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": true,
+          "mark": "【coffee 咖啡】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": true,
+          "mark": "【doctor 医生】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": true,
+          "mark": "【hungry 饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": true,
+          "mark": "【police 警察】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": true,
+          "mark": "【wanted 被通缉的】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": true,
+          "mark": "【country 国家】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": true,
+          "mark": "【trouble 烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": true,
+          "mark": "【call 呼叫】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": true,
+          "mark": "【look 一看】"
+        },
+        {
+          "word": "with",
+          "gloss": "和",
+          "first": true,
+          "mark": "【with 和】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": true,
+          "mark": "【stand 站立】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": true,
+          "mark": "【picture 图画】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "about",
+          "gloss": "在",
+          "first": false,
+          "mark": "about【在】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "with",
+          "gloss": "和",
+          "first": false,
+          "mark": "with【和】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "with",
+          "gloss": "和",
+          "first": false,
+          "mark": "with【和】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "about",
+          "gloss": "在",
+          "first": false,
+          "mark": "about【在】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "with",
+          "gloss": "和",
+          "first": false,
+          "mark": "with【和】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "about",
+          "gloss": "在",
+          "first": false,
+          "mark": "about【在】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "with",
+          "gloss": "和",
+          "first": false,
+          "mark": "with【和】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "about",
+          "gloss": "在",
+          "first": false,
+          "mark": "about【在】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "with",
+          "gloss": "和",
+          "first": false,
+          "mark": "with【和】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "about",
+          "gloss": "在",
+          "first": false,
+          "mark": "about【在】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "care",
+          "gloss": "小心",
+          "first": false,
+          "mark": "care【小心】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "fine",
+          "gloss": "罚款",
+          "first": false,
+          "mark": "fine【罚款】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "mean",
+          "gloss": "低劣的",
+          "first": false,
+          "mark": "mean【低劣的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "take",
+          "gloss": "拿",
+          "first": false,
+          "mark": "take【拿】"
+        },
+        {
+          "word": "with",
+          "gloss": "和",
+          "first": false,
+          "mark": "with【和】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "about",
+          "gloss": "在",
+          "first": false,
+          "mark": "about【在】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "haven",
+          "gloss": "港",
+          "first": false,
+          "mark": "haven【港】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "think",
+          "gloss": "想",
+          "first": false,
+          "mark": "think【想】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "call",
+      "gloss": "呼叫",
+      "first_ch": 2
+    },
+    {
+      "word": "care",
+      "gloss": "小心",
+      "first_ch": 1
+    },
+    {
+      "word": "city",
+      "gloss": "城市",
+      "first_ch": 1
+    },
+    {
+      "word": "ever",
+      "gloss": "曾经",
+      "first_ch": 1
+    },
+    {
+      "word": "fine",
+      "gloss": "罚款",
+      "first_ch": 1
+    },
+    {
+      "word": "free",
+      "gloss": "自由的",
+      "first_ch": 1
+    },
+    {
+      "word": "girl",
+      "gloss": "女孩",
+      "first_ch": 1
+    },
+    {
+      "word": "help",
+      "gloss": "帮忙",
+      "first_ch": 1
+    },
+    {
+      "word": "look",
+      "gloss": "一看",
+      "first_ch": 2
+    },
+    {
+      "word": "lord",
+      "gloss": "统治者",
+      "first_ch": 1
+    },
+    {
+      "word": "make",
+      "gloss": "制造",
+      "first_ch": 1
+    },
+    {
+      "word": "mean",
+      "gloss": "低劣的",
+      "first_ch": 1
+    },
+    {
+      "word": "news",
+      "gloss": "新闻",
+      "first_ch": 1
+    },
+    {
+      "word": "show",
+      "gloss": "显示",
+      "first_ch": 1
+    },
+    {
+      "word": "take",
+      "gloss": "拿",
+      "first_ch": 1
+    },
+    {
+      "word": "used",
+      "gloss": "使用过的",
+      "first_ch": 1
+    },
+    {
+      "word": "with",
+      "gloss": "和",
+      "first_ch": 2
+    },
+    {
+      "word": "word",
+      "gloss": "话",
+      "first_ch": 1
+    },
+    {
+      "word": "about",
+      "gloss": "在",
+      "first_ch": 1
+    },
+    {
+      "word": "alive",
+      "gloss": "活着的",
+      "first_ch": 1
+    },
+    {
+      "word": "great",
+      "gloss": "大的",
+      "first_ch": 1
+    },
+    {
+      "word": "haven",
+      "gloss": "港",
+      "first_ch": 1
+    },
+    {
+      "word": "night",
+      "gloss": "夜",
+      "first_ch": 1
+    },
+    {
+      "word": "sorry",
+      "gloss": "难过的",
+      "first_ch": 1
+    },
+    {
+      "word": "stand",
+      "gloss": "站立",
+      "first_ch": 2
+    },
+    {
+      "word": "think",
+      "gloss": "想",
+      "first_ch": 1
+    },
+    {
+      "word": "coffee",
+      "gloss": "咖啡",
+      "first_ch": 1
+    },
+    {
+      "word": "doctor",
+      "gloss": "医生",
+      "first_ch": 1
+    },
+    {
+      "word": "hungry",
+      "gloss": "饥饿的",
+      "first_ch": 1
+    },
+    {
+      "word": "police",
+      "gloss": "警察",
+      "first_ch": 1
+    },
+    {
+      "word": "wanted",
+      "gloss": "被通缉的",
+      "first_ch": 1
+    },
+    {
+      "word": "country",
+      "gloss": "国家",
+      "first_ch": 1
+    },
+    {
+      "word": "picture",
+      "gloss": "图画",
+      "first_ch": 2
+    },
+    {
+      "word": "trouble",
+      "gloss": "烦恼",
+      "first_ch": 1
+    }
+  ]
+}

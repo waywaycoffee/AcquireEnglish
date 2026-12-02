@@ -1,0 +1,1099 @@
+{
+  "file": "236_末世_断电以北.md",
+  "book_id": "lilinji_44c7c1b1326d60f2",
+  "book_title": "5·3中考英语核心词汇",
+  "novel_title": "断电以北",
+  "genre": "末世",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": true,
+          "mark": "【food 食物】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": true,
+          "mark": "【hers 她的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": true,
+          "mark": "【april 四月】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": true,
+          "mark": "【burger 汉堡包】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": true,
+          "mark": "【america 美洲】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": true,
+          "mark": "【england 英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": true,
+          "mark": "【giraffe 长颈鹿】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": true,
+          "mark": "【baseball 棒球】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": true,
+          "mark": "【grandson 孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": true,
+          "mark": "【hometown 家乡】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": true,
+          "mark": "【afternoon 午后】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": true,
+          "mark": "【dangerous 危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": true,
+          "mark": "【delicious 美味的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": true,
+          "mark": "【ecosystem 生态系统】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": true,
+          "mark": "【discussion 讨论】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": true,
+          "mark": "【cola 可乐】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": true,
+          "mark": "【courage 勇气】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": true,
+          "mark": "【classmate 同班同学】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "grandson",
+          "gloss": "孙子",
+          "first": false,
+          "mark": "grandson【孙子】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cola",
+      "gloss": "可乐",
+      "first_ch": 2
+    },
+    {
+      "word": "food",
+      "gloss": "食物",
+      "first_ch": 1
+    },
+    {
+      "word": "hers",
+      "gloss": "她的",
+      "first_ch": 1
+    },
+    {
+      "word": "april",
+      "gloss": "四月",
+      "first_ch": 1
+    },
+    {
+      "word": "burger",
+      "gloss": "汉堡包",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "america",
+      "gloss": "美洲",
+      "first_ch": 1
+    },
+    {
+      "word": "courage",
+      "gloss": "勇气",
+      "first_ch": 2
+    },
+    {
+      "word": "england",
+      "gloss": "英格兰",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "giraffe",
+      "gloss": "长颈鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "baseball",
+      "gloss": "棒球",
+      "first_ch": 1
+    },
+    {
+      "word": "grandson",
+      "gloss": "孙子",
+      "first_ch": 1
+    },
+    {
+      "word": "hometown",
+      "gloss": "家乡",
+      "first_ch": 1
+    },
+    {
+      "word": "afternoon",
+      "gloss": "午后",
+      "first_ch": 1
+    },
+    {
+      "word": "classmate",
+      "gloss": "同班同学",
+      "first_ch": 2
+    },
+    {
+      "word": "dangerous",
+      "gloss": "危险的",
+      "first_ch": 1
+    },
+    {
+      "word": "delicious",
+      "gloss": "美味的",
+      "first_ch": 1
+    },
+    {
+      "word": "ecosystem",
+      "gloss": "生态系统",
+      "first_ch": 1
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 1
+    },
+    {
+      "word": "discussion",
+      "gloss": "讨论",
+      "first_ch": 1
+    }
+  ]
+}

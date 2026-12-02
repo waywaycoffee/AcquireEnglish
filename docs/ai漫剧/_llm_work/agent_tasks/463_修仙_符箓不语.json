@@ -1,0 +1,2744 @@
+{
+  "file": "463_修仙_符箓不语.md",
+  "book_id": "word_atlas_c1",
+  "book_title": "情景插画词书 · C1",
+  "novel_title": "符箓不语",
+  "genre": "修仙",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "unify",
+          "gloss": "统一",
+          "first": true,
+          "mark": "【unify 统一】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": true,
+          "mark": "【wharf 码头】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": true,
+          "mark": "【cubism 立体主义】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": true,
+          "mark": "【depict 描绘】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": true,
+          "mark": "【optics 光学】"
+        },
+        {
+          "word": "plasma",
+          "gloss": "血浆",
+          "first": true,
+          "mark": "【plasma 血浆】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": true,
+          "mark": "【quartz 石英】"
+        },
+        {
+          "word": "aimless",
+          "gloss": "漫无目的的",
+          "first": true,
+          "mark": "【aimless 漫无目的的】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": true,
+          "mark": "【ammonia 氨】"
+        },
+        {
+          "word": "certify",
+          "gloss": "正式证明",
+          "first": true,
+          "mark": "【certify 正式证明】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": true,
+          "mark": "【compute 计算】"
+        },
+        {
+          "word": "forgery",
+          "gloss": "伪造",
+          "first": true,
+          "mark": "【forgery 伪造】"
+        },
+        {
+          "word": "polymer",
+          "gloss": "聚合物",
+          "first": true,
+          "mark": "【polymer 聚合物】"
+        },
+        {
+          "word": "residue",
+          "gloss": "残留物",
+          "first": true,
+          "mark": "【residue 残留物】"
+        },
+        {
+          "word": "whaling",
+          "gloss": "捕鲸",
+          "first": true,
+          "mark": "【whaling 捕鲸】"
+        },
+        {
+          "word": "allocate",
+          "gloss": "分配",
+          "first": true,
+          "mark": "【allocate 分配】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": true,
+          "mark": "【aviation 航空】"
+        },
+        {
+          "word": "commence",
+          "gloss": "开始",
+          "first": true,
+          "mark": "【commence 开始】"
+        },
+        {
+          "word": "disperse",
+          "gloss": "散开",
+          "first": true,
+          "mark": "【disperse 散开】"
+        },
+        {
+          "word": "heighten",
+          "gloss": "增强",
+          "first": true,
+          "mark": "【heighten 增强】"
+        },
+        {
+          "word": "innovate",
+          "gloss": "创新",
+          "first": true,
+          "mark": "【innovate 创新】"
+        },
+        {
+          "word": "mediator",
+          "gloss": "调解人",
+          "first": true,
+          "mark": "【mediator 调解人】"
+        },
+        {
+          "word": "paranoia",
+          "gloss": "偏执",
+          "first": true,
+          "mark": "【paranoia 偏执】"
+        },
+        {
+          "word": "prophecy",
+          "gloss": "预言",
+          "first": true,
+          "mark": "【prophecy 预言】"
+        },
+        {
+          "word": "slowdown",
+          "gloss": "减速",
+          "first": true,
+          "mark": "【slowdown 减速】"
+        },
+        {
+          "word": "solvency",
+          "gloss": "偿付能力",
+          "first": true,
+          "mark": "【solvency 偿付能力】"
+        },
+        {
+          "word": "synopsis",
+          "gloss": "梗概",
+          "first": true,
+          "mark": "【synopsis 梗概】"
+        },
+        {
+          "word": "timidity",
+          "gloss": "胆怯",
+          "first": true,
+          "mark": "【timidity 胆怯】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": true,
+          "mark": "【alleviate 减轻】"
+        },
+        {
+          "word": "amplifier",
+          "gloss": "放大器",
+          "first": true,
+          "mark": "【amplifier 放大器】"
+        },
+        {
+          "word": "coherence",
+          "gloss": "连贯性",
+          "first": true,
+          "mark": "【coherence 连贯性】"
+        },
+        {
+          "word": "detriment",
+          "gloss": "损害",
+          "first": true,
+          "mark": "【detriment 损害】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": true,
+          "mark": "【endurance 耐力】"
+        },
+        {
+          "word": "fluctuate",
+          "gloss": "波动",
+          "first": true,
+          "mark": "【fluctuate 波动】"
+        },
+        {
+          "word": "hepatitis",
+          "gloss": "肝炎",
+          "first": true,
+          "mark": "【hepatitis 肝炎】"
+        },
+        {
+          "word": "infirmary",
+          "gloss": "医务室",
+          "first": true,
+          "mark": "【infirmary 医务室】"
+        },
+        {
+          "word": "propeller",
+          "gloss": "螺旋桨",
+          "first": true,
+          "mark": "【propeller 螺旋桨】"
+        },
+        {
+          "word": "regretful",
+          "gloss": "后悔的",
+          "first": true,
+          "mark": "【regretful 后悔的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": true,
+          "mark": "【biographer 传记作者】"
+        },
+        {
+          "word": "combustion",
+          "gloss": "燃烧",
+          "first": true,
+          "mark": "【combustion 燃烧】"
+        },
+        {
+          "word": "compliance",
+          "gloss": "遵守",
+          "first": true,
+          "mark": "【compliance 遵守】"
+        },
+        {
+          "word": "embankment",
+          "gloss": "堤岸",
+          "first": true,
+          "mark": "【embankment 堤岸】"
+        },
+        {
+          "word": "hereditary",
+          "gloss": "遗传的",
+          "first": true,
+          "mark": "【hereditary 遗传的】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": true,
+          "mark": "【horsepower 马力】"
+        },
+        {
+          "word": "irrigation",
+          "gloss": "灌溉",
+          "first": true,
+          "mark": "【irrigation 灌溉】"
+        },
+        {
+          "word": "proprietor",
+          "gloss": "业主",
+          "first": true,
+          "mark": "【proprietor 业主】"
+        },
+        {
+          "word": "prosecutor",
+          "gloss": "检察官",
+          "first": true,
+          "mark": "【prosecutor 检察官】"
+        },
+        {
+          "word": "recurrence",
+          "gloss": "再次发生",
+          "first": true,
+          "mark": "【recurrence 再次发生】"
+        },
+        {
+          "word": "supersonic",
+          "gloss": "超音速的",
+          "first": true,
+          "mark": "【supersonic 超音速的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "haste",
+          "gloss": "匆忙",
+          "first": true,
+          "mark": "【haste 匆忙】"
+        },
+        {
+          "word": "sonnet",
+          "gloss": "十四行诗",
+          "first": true,
+          "mark": "【sonnet 十四行诗】"
+        },
+        {
+          "word": "turbine",
+          "gloss": "涡轮机",
+          "first": true,
+          "mark": "【turbine 涡轮机】"
+        },
+        {
+          "word": "irrigate",
+          "gloss": "灌溉",
+          "first": true,
+          "mark": "【irrigate 灌溉】"
+        },
+        {
+          "word": "tranquil",
+          "gloss": "宁静的",
+          "first": true,
+          "mark": "【tranquil 宁静的】"
+        },
+        {
+          "word": "inference",
+          "gloss": "推断",
+          "first": true,
+          "mark": "【inference 推断】"
+        },
+        {
+          "word": "facilitate",
+          "gloss": "促进",
+          "first": true,
+          "mark": "【facilitate 促进】"
+        },
+        {
+          "word": "triumphant",
+          "gloss": "胜利的",
+          "first": true,
+          "mark": "【triumphant 胜利的】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "plasma",
+          "gloss": "血浆",
+          "first": false,
+          "mark": "plasma【血浆】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "certify",
+          "gloss": "正式证明",
+          "first": false,
+          "mark": "certify【正式证明】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "forgery",
+          "gloss": "伪造",
+          "first": false,
+          "mark": "forgery【伪造】"
+        },
+        {
+          "word": "polymer",
+          "gloss": "聚合物",
+          "first": false,
+          "mark": "polymer【聚合物】"
+        },
+        {
+          "word": "residue",
+          "gloss": "残留物",
+          "first": false,
+          "mark": "residue【残留物】"
+        },
+        {
+          "word": "allocate",
+          "gloss": "分配",
+          "first": false,
+          "mark": "allocate【分配】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "commence",
+          "gloss": "开始",
+          "first": false,
+          "mark": "commence【开始】"
+        },
+        {
+          "word": "disperse",
+          "gloss": "散开",
+          "first": false,
+          "mark": "disperse【散开】"
+        },
+        {
+          "word": "heighten",
+          "gloss": "增强",
+          "first": false,
+          "mark": "heighten【增强】"
+        },
+        {
+          "word": "innovate",
+          "gloss": "创新",
+          "first": false,
+          "mark": "innovate【创新】"
+        },
+        {
+          "word": "paranoia",
+          "gloss": "偏执",
+          "first": false,
+          "mark": "paranoia【偏执】"
+        },
+        {
+          "word": "prophecy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophecy【预言】"
+        },
+        {
+          "word": "slowdown",
+          "gloss": "减速",
+          "first": false,
+          "mark": "slowdown【减速】"
+        },
+        {
+          "word": "solvency",
+          "gloss": "偿付能力",
+          "first": false,
+          "mark": "solvency【偿付能力】"
+        },
+        {
+          "word": "synopsis",
+          "gloss": "梗概",
+          "first": false,
+          "mark": "synopsis【梗概】"
+        },
+        {
+          "word": "timidity",
+          "gloss": "胆怯",
+          "first": false,
+          "mark": "timidity【胆怯】"
+        },
+        {
+          "word": "amplifier",
+          "gloss": "放大器",
+          "first": false,
+          "mark": "amplifier【放大器】"
+        },
+        {
+          "word": "coherence",
+          "gloss": "连贯性",
+          "first": false,
+          "mark": "coherence【连贯性】"
+        },
+        {
+          "word": "detriment",
+          "gloss": "损害",
+          "first": false,
+          "mark": "detriment【损害】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "fluctuate",
+          "gloss": "波动",
+          "first": false,
+          "mark": "fluctuate【波动】"
+        },
+        {
+          "word": "hepatitis",
+          "gloss": "肝炎",
+          "first": false,
+          "mark": "hepatitis【肝炎】"
+        },
+        {
+          "word": "propeller",
+          "gloss": "螺旋桨",
+          "first": false,
+          "mark": "propeller【螺旋桨】"
+        },
+        {
+          "word": "regretful",
+          "gloss": "后悔的",
+          "first": false,
+          "mark": "regretful【后悔的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "combustion",
+          "gloss": "燃烧",
+          "first": false,
+          "mark": "combustion【燃烧】"
+        },
+        {
+          "word": "compliance",
+          "gloss": "遵守",
+          "first": false,
+          "mark": "compliance【遵守】"
+        },
+        {
+          "word": "embankment",
+          "gloss": "堤岸",
+          "first": false,
+          "mark": "embankment【堤岸】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "irrigation",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigation【灌溉】"
+        },
+        {
+          "word": "proprietor",
+          "gloss": "业主",
+          "first": false,
+          "mark": "proprietor【业主】"
+        },
+        {
+          "word": "prosecutor",
+          "gloss": "检察官",
+          "first": false,
+          "mark": "prosecutor【检察官】"
+        },
+        {
+          "word": "recurrence",
+          "gloss": "再次发生",
+          "first": false,
+          "mark": "recurrence【再次发生】"
+        },
+        {
+          "word": "supersonic",
+          "gloss": "超音速的",
+          "first": false,
+          "mark": "supersonic【超音速的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "haste",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "haste【匆忙】"
+        },
+        {
+          "word": "unify",
+          "gloss": "统一",
+          "first": false,
+          "mark": "unify【统一】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "plasma",
+          "gloss": "血浆",
+          "first": false,
+          "mark": "plasma【血浆】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "sonnet",
+          "gloss": "十四行诗",
+          "first": false,
+          "mark": "sonnet【十四行诗】"
+        },
+        {
+          "word": "aimless",
+          "gloss": "漫无目的的",
+          "first": false,
+          "mark": "aimless【漫无目的的】"
+        },
+        {
+          "word": "certify",
+          "gloss": "正式证明",
+          "first": false,
+          "mark": "certify【正式证明】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "forgery",
+          "gloss": "伪造",
+          "first": false,
+          "mark": "forgery【伪造】"
+        },
+        {
+          "word": "polymer",
+          "gloss": "聚合物",
+          "first": false,
+          "mark": "polymer【聚合物】"
+        },
+        {
+          "word": "residue",
+          "gloss": "残留物",
+          "first": false,
+          "mark": "residue【残留物】"
+        },
+        {
+          "word": "turbine",
+          "gloss": "涡轮机",
+          "first": false,
+          "mark": "turbine【涡轮机】"
+        },
+        {
+          "word": "whaling",
+          "gloss": "捕鲸",
+          "first": false,
+          "mark": "whaling【捕鲸】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "commence",
+          "gloss": "开始",
+          "first": false,
+          "mark": "commence【开始】"
+        },
+        {
+          "word": "disperse",
+          "gloss": "散开",
+          "first": false,
+          "mark": "disperse【散开】"
+        },
+        {
+          "word": "heighten",
+          "gloss": "增强",
+          "first": false,
+          "mark": "heighten【增强】"
+        },
+        {
+          "word": "innovate",
+          "gloss": "创新",
+          "first": false,
+          "mark": "innovate【创新】"
+        },
+        {
+          "word": "irrigate",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigate【灌溉】"
+        },
+        {
+          "word": "mediator",
+          "gloss": "调解人",
+          "first": false,
+          "mark": "mediator【调解人】"
+        },
+        {
+          "word": "prophecy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophecy【预言】"
+        },
+        {
+          "word": "slowdown",
+          "gloss": "减速",
+          "first": false,
+          "mark": "slowdown【减速】"
+        },
+        {
+          "word": "solvency",
+          "gloss": "偿付能力",
+          "first": false,
+          "mark": "solvency【偿付能力】"
+        },
+        {
+          "word": "synopsis",
+          "gloss": "梗概",
+          "first": false,
+          "mark": "synopsis【梗概】"
+        },
+        {
+          "word": "timidity",
+          "gloss": "胆怯",
+          "first": false,
+          "mark": "timidity【胆怯】"
+        },
+        {
+          "word": "tranquil",
+          "gloss": "宁静的",
+          "first": false,
+          "mark": "tranquil【宁静的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "coherence",
+          "gloss": "连贯性",
+          "first": false,
+          "mark": "coherence【连贯性】"
+        },
+        {
+          "word": "detriment",
+          "gloss": "损害",
+          "first": false,
+          "mark": "detriment【损害】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "fluctuate",
+          "gloss": "波动",
+          "first": false,
+          "mark": "fluctuate【波动】"
+        },
+        {
+          "word": "hepatitis",
+          "gloss": "肝炎",
+          "first": false,
+          "mark": "hepatitis【肝炎】"
+        },
+        {
+          "word": "inference",
+          "gloss": "推断",
+          "first": false,
+          "mark": "inference【推断】"
+        },
+        {
+          "word": "infirmary",
+          "gloss": "医务室",
+          "first": false,
+          "mark": "infirmary【医务室】"
+        },
+        {
+          "word": "regretful",
+          "gloss": "后悔的",
+          "first": false,
+          "mark": "regretful【后悔的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "combustion",
+          "gloss": "燃烧",
+          "first": false,
+          "mark": "combustion【燃烧】"
+        },
+        {
+          "word": "compliance",
+          "gloss": "遵守",
+          "first": false,
+          "mark": "compliance【遵守】"
+        },
+        {
+          "word": "embankment",
+          "gloss": "堤岸",
+          "first": false,
+          "mark": "embankment【堤岸】"
+        },
+        {
+          "word": "facilitate",
+          "gloss": "促进",
+          "first": false,
+          "mark": "facilitate【促进】"
+        },
+        {
+          "word": "hereditary",
+          "gloss": "遗传的",
+          "first": false,
+          "mark": "hereditary【遗传的】"
+        },
+        {
+          "word": "irrigation",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigation【灌溉】"
+        },
+        {
+          "word": "proprietor",
+          "gloss": "业主",
+          "first": false,
+          "mark": "proprietor【业主】"
+        },
+        {
+          "word": "prosecutor",
+          "gloss": "检察官",
+          "first": false,
+          "mark": "prosecutor【检察官】"
+        },
+        {
+          "word": "recurrence",
+          "gloss": "再次发生",
+          "first": false,
+          "mark": "recurrence【再次发生】"
+        },
+        {
+          "word": "supersonic",
+          "gloss": "超音速的",
+          "first": false,
+          "mark": "supersonic【超音速的】"
+        },
+        {
+          "word": "triumphant",
+          "gloss": "胜利的",
+          "first": false,
+          "mark": "triumphant【胜利的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "haste",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "haste【匆忙】"
+        },
+        {
+          "word": "unify",
+          "gloss": "统一",
+          "first": false,
+          "mark": "unify【统一】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "plasma",
+          "gloss": "血浆",
+          "first": false,
+          "mark": "plasma【血浆】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "sonnet",
+          "gloss": "十四行诗",
+          "first": false,
+          "mark": "sonnet【十四行诗】"
+        },
+        {
+          "word": "aimless",
+          "gloss": "漫无目的的",
+          "first": false,
+          "mark": "aimless【漫无目的的】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "forgery",
+          "gloss": "伪造",
+          "first": false,
+          "mark": "forgery【伪造】"
+        },
+        {
+          "word": "polymer",
+          "gloss": "聚合物",
+          "first": false,
+          "mark": "polymer【聚合物】"
+        },
+        {
+          "word": "residue",
+          "gloss": "残留物",
+          "first": false,
+          "mark": "residue【残留物】"
+        },
+        {
+          "word": "turbine",
+          "gloss": "涡轮机",
+          "first": false,
+          "mark": "turbine【涡轮机】"
+        },
+        {
+          "word": "whaling",
+          "gloss": "捕鲸",
+          "first": false,
+          "mark": "whaling【捕鲸】"
+        },
+        {
+          "word": "allocate",
+          "gloss": "分配",
+          "first": false,
+          "mark": "allocate【分配】"
+        },
+        {
+          "word": "commence",
+          "gloss": "开始",
+          "first": false,
+          "mark": "commence【开始】"
+        },
+        {
+          "word": "disperse",
+          "gloss": "散开",
+          "first": false,
+          "mark": "disperse【散开】"
+        },
+        {
+          "word": "heighten",
+          "gloss": "增强",
+          "first": false,
+          "mark": "heighten【增强】"
+        },
+        {
+          "word": "innovate",
+          "gloss": "创新",
+          "first": false,
+          "mark": "innovate【创新】"
+        },
+        {
+          "word": "irrigate",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigate【灌溉】"
+        },
+        {
+          "word": "mediator",
+          "gloss": "调解人",
+          "first": false,
+          "mark": "mediator【调解人】"
+        },
+        {
+          "word": "paranoia",
+          "gloss": "偏执",
+          "first": false,
+          "mark": "paranoia【偏执】"
+        },
+        {
+          "word": "slowdown",
+          "gloss": "减速",
+          "first": false,
+          "mark": "slowdown【减速】"
+        },
+        {
+          "word": "solvency",
+          "gloss": "偿付能力",
+          "first": false,
+          "mark": "solvency【偿付能力】"
+        },
+        {
+          "word": "synopsis",
+          "gloss": "梗概",
+          "first": false,
+          "mark": "synopsis【梗概】"
+        },
+        {
+          "word": "timidity",
+          "gloss": "胆怯",
+          "first": false,
+          "mark": "timidity【胆怯】"
+        },
+        {
+          "word": "tranquil",
+          "gloss": "宁静的",
+          "first": false,
+          "mark": "tranquil【宁静的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "amplifier",
+          "gloss": "放大器",
+          "first": false,
+          "mark": "amplifier【放大器】"
+        },
+        {
+          "word": "detriment",
+          "gloss": "损害",
+          "first": false,
+          "mark": "detriment【损害】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "fluctuate",
+          "gloss": "波动",
+          "first": false,
+          "mark": "fluctuate【波动】"
+        },
+        {
+          "word": "hepatitis",
+          "gloss": "肝炎",
+          "first": false,
+          "mark": "hepatitis【肝炎】"
+        },
+        {
+          "word": "inference",
+          "gloss": "推断",
+          "first": false,
+          "mark": "inference【推断】"
+        },
+        {
+          "word": "infirmary",
+          "gloss": "医务室",
+          "first": false,
+          "mark": "infirmary【医务室】"
+        },
+        {
+          "word": "propeller",
+          "gloss": "螺旋桨",
+          "first": false,
+          "mark": "propeller【螺旋桨】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "combustion",
+          "gloss": "燃烧",
+          "first": false,
+          "mark": "combustion【燃烧】"
+        },
+        {
+          "word": "compliance",
+          "gloss": "遵守",
+          "first": false,
+          "mark": "compliance【遵守】"
+        },
+        {
+          "word": "embankment",
+          "gloss": "堤岸",
+          "first": false,
+          "mark": "embankment【堤岸】"
+        },
+        {
+          "word": "facilitate",
+          "gloss": "促进",
+          "first": false,
+          "mark": "facilitate【促进】"
+        },
+        {
+          "word": "hereditary",
+          "gloss": "遗传的",
+          "first": false,
+          "mark": "hereditary【遗传的】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "proprietor",
+          "gloss": "业主",
+          "first": false,
+          "mark": "proprietor【业主】"
+        },
+        {
+          "word": "prosecutor",
+          "gloss": "检察官",
+          "first": false,
+          "mark": "prosecutor【检察官】"
+        },
+        {
+          "word": "recurrence",
+          "gloss": "再次发生",
+          "first": false,
+          "mark": "recurrence【再次发生】"
+        },
+        {
+          "word": "supersonic",
+          "gloss": "超音速的",
+          "first": false,
+          "mark": "supersonic【超音速的】"
+        },
+        {
+          "word": "triumphant",
+          "gloss": "胜利的",
+          "first": false,
+          "mark": "triumphant【胜利的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "haste",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "haste【匆忙】"
+        },
+        {
+          "word": "unify",
+          "gloss": "统一",
+          "first": false,
+          "mark": "unify【统一】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "plasma",
+          "gloss": "血浆",
+          "first": false,
+          "mark": "plasma【血浆】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "sonnet",
+          "gloss": "十四行诗",
+          "first": false,
+          "mark": "sonnet【十四行诗】"
+        },
+        {
+          "word": "aimless",
+          "gloss": "漫无目的的",
+          "first": false,
+          "mark": "aimless【漫无目的的】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "certify",
+          "gloss": "正式证明",
+          "first": false,
+          "mark": "certify【正式证明】"
+        },
+        {
+          "word": "forgery",
+          "gloss": "伪造",
+          "first": false,
+          "mark": "forgery【伪造】"
+        },
+        {
+          "word": "polymer",
+          "gloss": "聚合物",
+          "first": false,
+          "mark": "polymer【聚合物】"
+        },
+        {
+          "word": "residue",
+          "gloss": "残留物",
+          "first": false,
+          "mark": "residue【残留物】"
+        },
+        {
+          "word": "turbine",
+          "gloss": "涡轮机",
+          "first": false,
+          "mark": "turbine【涡轮机】"
+        },
+        {
+          "word": "whaling",
+          "gloss": "捕鲸",
+          "first": false,
+          "mark": "whaling【捕鲸】"
+        },
+        {
+          "word": "allocate",
+          "gloss": "分配",
+          "first": false,
+          "mark": "allocate【分配】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "disperse",
+          "gloss": "散开",
+          "first": false,
+          "mark": "disperse【散开】"
+        },
+        {
+          "word": "heighten",
+          "gloss": "增强",
+          "first": false,
+          "mark": "heighten【增强】"
+        },
+        {
+          "word": "innovate",
+          "gloss": "创新",
+          "first": false,
+          "mark": "innovate【创新】"
+        },
+        {
+          "word": "irrigate",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigate【灌溉】"
+        },
+        {
+          "word": "mediator",
+          "gloss": "调解人",
+          "first": false,
+          "mark": "mediator【调解人】"
+        },
+        {
+          "word": "paranoia",
+          "gloss": "偏执",
+          "first": false,
+          "mark": "paranoia【偏执】"
+        },
+        {
+          "word": "prophecy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophecy【预言】"
+        },
+        {
+          "word": "solvency",
+          "gloss": "偿付能力",
+          "first": false,
+          "mark": "solvency【偿付能力】"
+        },
+        {
+          "word": "synopsis",
+          "gloss": "梗概",
+          "first": false,
+          "mark": "synopsis【梗概】"
+        },
+        {
+          "word": "timidity",
+          "gloss": "胆怯",
+          "first": false,
+          "mark": "timidity【胆怯】"
+        },
+        {
+          "word": "tranquil",
+          "gloss": "宁静的",
+          "first": false,
+          "mark": "tranquil【宁静的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "amplifier",
+          "gloss": "放大器",
+          "first": false,
+          "mark": "amplifier【放大器】"
+        },
+        {
+          "word": "coherence",
+          "gloss": "连贯性",
+          "first": false,
+          "mark": "coherence【连贯性】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "fluctuate",
+          "gloss": "波动",
+          "first": false,
+          "mark": "fluctuate【波动】"
+        },
+        {
+          "word": "hepatitis",
+          "gloss": "肝炎",
+          "first": false,
+          "mark": "hepatitis【肝炎】"
+        },
+        {
+          "word": "inference",
+          "gloss": "推断",
+          "first": false,
+          "mark": "inference【推断】"
+        },
+        {
+          "word": "infirmary",
+          "gloss": "医务室",
+          "first": false,
+          "mark": "infirmary【医务室】"
+        },
+        {
+          "word": "propeller",
+          "gloss": "螺旋桨",
+          "first": false,
+          "mark": "propeller【螺旋桨】"
+        },
+        {
+          "word": "regretful",
+          "gloss": "后悔的",
+          "first": false,
+          "mark": "regretful【后悔的】"
+        },
+        {
+          "word": "combustion",
+          "gloss": "燃烧",
+          "first": false,
+          "mark": "combustion【燃烧】"
+        },
+        {
+          "word": "compliance",
+          "gloss": "遵守",
+          "first": false,
+          "mark": "compliance【遵守】"
+        },
+        {
+          "word": "embankment",
+          "gloss": "堤岸",
+          "first": false,
+          "mark": "embankment【堤岸】"
+        },
+        {
+          "word": "facilitate",
+          "gloss": "促进",
+          "first": false,
+          "mark": "facilitate【促进】"
+        },
+        {
+          "word": "hereditary",
+          "gloss": "遗传的",
+          "first": false,
+          "mark": "hereditary【遗传的】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "irrigation",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigation【灌溉】"
+        },
+        {
+          "word": "prosecutor",
+          "gloss": "检察官",
+          "first": false,
+          "mark": "prosecutor【检察官】"
+        },
+        {
+          "word": "recurrence",
+          "gloss": "再次发生",
+          "first": false,
+          "mark": "recurrence【再次发生】"
+        },
+        {
+          "word": "supersonic",
+          "gloss": "超音速的",
+          "first": false,
+          "mark": "supersonic【超音速的】"
+        },
+        {
+          "word": "triumphant",
+          "gloss": "胜利的",
+          "first": false,
+          "mark": "triumphant【胜利的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "haste",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "haste【匆忙】"
+        },
+        {
+          "word": "unify",
+          "gloss": "统一",
+          "first": false,
+          "mark": "unify【统一】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "plasma",
+          "gloss": "血浆",
+          "first": false,
+          "mark": "plasma【血浆】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "sonnet",
+          "gloss": "十四行诗",
+          "first": false,
+          "mark": "sonnet【十四行诗】"
+        },
+        {
+          "word": "aimless",
+          "gloss": "漫无目的的",
+          "first": false,
+          "mark": "aimless【漫无目的的】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "certify",
+          "gloss": "正式证明",
+          "first": false,
+          "mark": "certify【正式证明】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "polymer",
+          "gloss": "聚合物",
+          "first": false,
+          "mark": "polymer【聚合物】"
+        },
+        {
+          "word": "residue",
+          "gloss": "残留物",
+          "first": false,
+          "mark": "residue【残留物】"
+        },
+        {
+          "word": "turbine",
+          "gloss": "涡轮机",
+          "first": false,
+          "mark": "turbine【涡轮机】"
+        },
+        {
+          "word": "whaling",
+          "gloss": "捕鲸",
+          "first": false,
+          "mark": "whaling【捕鲸】"
+        },
+        {
+          "word": "allocate",
+          "gloss": "分配",
+          "first": false,
+          "mark": "allocate【分配】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "commence",
+          "gloss": "开始",
+          "first": false,
+          "mark": "commence【开始】"
+        },
+        {
+          "word": "heighten",
+          "gloss": "增强",
+          "first": false,
+          "mark": "heighten【增强】"
+        },
+        {
+          "word": "innovate",
+          "gloss": "创新",
+          "first": false,
+          "mark": "innovate【创新】"
+        },
+        {
+          "word": "irrigate",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigate【灌溉】"
+        },
+        {
+          "word": "mediator",
+          "gloss": "调解人",
+          "first": false,
+          "mark": "mediator【调解人】"
+        },
+        {
+          "word": "paranoia",
+          "gloss": "偏执",
+          "first": false,
+          "mark": "paranoia【偏执】"
+        },
+        {
+          "word": "prophecy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophecy【预言】"
+        },
+        {
+          "word": "slowdown",
+          "gloss": "减速",
+          "first": false,
+          "mark": "slowdown【减速】"
+        },
+        {
+          "word": "synopsis",
+          "gloss": "梗概",
+          "first": false,
+          "mark": "synopsis【梗概】"
+        },
+        {
+          "word": "timidity",
+          "gloss": "胆怯",
+          "first": false,
+          "mark": "timidity【胆怯】"
+        },
+        {
+          "word": "tranquil",
+          "gloss": "宁静的",
+          "first": false,
+          "mark": "tranquil【宁静的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "amplifier",
+          "gloss": "放大器",
+          "first": false,
+          "mark": "amplifier【放大器】"
+        },
+        {
+          "word": "coherence",
+          "gloss": "连贯性",
+          "first": false,
+          "mark": "coherence【连贯性】"
+        },
+        {
+          "word": "detriment",
+          "gloss": "损害",
+          "first": false,
+          "mark": "detriment【损害】"
+        },
+        {
+          "word": "fluctuate",
+          "gloss": "波动",
+          "first": false,
+          "mark": "fluctuate【波动】"
+        },
+        {
+          "word": "hepatitis",
+          "gloss": "肝炎",
+          "first": false,
+          "mark": "hepatitis【肝炎】"
+        },
+        {
+          "word": "inference",
+          "gloss": "推断",
+          "first": false,
+          "mark": "inference【推断】"
+        },
+        {
+          "word": "infirmary",
+          "gloss": "医务室",
+          "first": false,
+          "mark": "infirmary【医务室】"
+        },
+        {
+          "word": "propeller",
+          "gloss": "螺旋桨",
+          "first": false,
+          "mark": "propeller【螺旋桨】"
+        },
+        {
+          "word": "regretful",
+          "gloss": "后悔的",
+          "first": false,
+          "mark": "regretful【后悔的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "compliance",
+          "gloss": "遵守",
+          "first": false,
+          "mark": "compliance【遵守】"
+        },
+        {
+          "word": "embankment",
+          "gloss": "堤岸",
+          "first": false,
+          "mark": "embankment【堤岸】"
+        },
+        {
+          "word": "facilitate",
+          "gloss": "促进",
+          "first": false,
+          "mark": "facilitate【促进】"
+        },
+        {
+          "word": "hereditary",
+          "gloss": "遗传的",
+          "first": false,
+          "mark": "hereditary【遗传的】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "irrigation",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigation【灌溉】"
+        },
+        {
+          "word": "proprietor",
+          "gloss": "业主",
+          "first": false,
+          "mark": "proprietor【业主】"
+        },
+        {
+          "word": "recurrence",
+          "gloss": "再次发生",
+          "first": false,
+          "mark": "recurrence【再次发生】"
+        },
+        {
+          "word": "supersonic",
+          "gloss": "超音速的",
+          "first": false,
+          "mark": "supersonic【超音速的】"
+        },
+        {
+          "word": "triumphant",
+          "gloss": "胜利的",
+          "first": false,
+          "mark": "triumphant【胜利的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "haste",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "haste【匆忙】"
+        },
+        {
+          "word": "unify",
+          "gloss": "统一",
+          "first": false,
+          "mark": "unify【统一】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "quartz",
+          "gloss": "石英",
+          "first": false,
+          "mark": "quartz【石英】"
+        },
+        {
+          "word": "sonnet",
+          "gloss": "十四行诗",
+          "first": false,
+          "mark": "sonnet【十四行诗】"
+        },
+        {
+          "word": "aimless",
+          "gloss": "漫无目的的",
+          "first": false,
+          "mark": "aimless【漫无目的的】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "certify",
+          "gloss": "正式证明",
+          "first": false,
+          "mark": "certify【正式证明】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "forgery",
+          "gloss": "伪造",
+          "first": false,
+          "mark": "forgery【伪造】"
+        },
+        {
+          "word": "residue",
+          "gloss": "残留物",
+          "first": false,
+          "mark": "residue【残留物】"
+        },
+        {
+          "word": "turbine",
+          "gloss": "涡轮机",
+          "first": false,
+          "mark": "turbine【涡轮机】"
+        },
+        {
+          "word": "whaling",
+          "gloss": "捕鲸",
+          "first": false,
+          "mark": "whaling【捕鲸】"
+        },
+        {
+          "word": "allocate",
+          "gloss": "分配",
+          "first": false,
+          "mark": "allocate【分配】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "commence",
+          "gloss": "开始",
+          "first": false,
+          "mark": "commence【开始】"
+        },
+        {
+          "word": "disperse",
+          "gloss": "散开",
+          "first": false,
+          "mark": "disperse【散开】"
+        },
+        {
+          "word": "innovate",
+          "gloss": "创新",
+          "first": false,
+          "mark": "innovate【创新】"
+        },
+        {
+          "word": "irrigate",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigate【灌溉】"
+        },
+        {
+          "word": "mediator",
+          "gloss": "调解人",
+          "first": false,
+          "mark": "mediator【调解人】"
+        },
+        {
+          "word": "paranoia",
+          "gloss": "偏执",
+          "first": false,
+          "mark": "paranoia【偏执】"
+        },
+        {
+          "word": "prophecy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophecy【预言】"
+        },
+        {
+          "word": "slowdown",
+          "gloss": "减速",
+          "first": false,
+          "mark": "slowdown【减速】"
+        },
+        {
+          "word": "solvency",
+          "gloss": "偿付能力",
+          "first": false,
+          "mark": "solvency【偿付能力】"
+        },
+        {
+          "word": "timidity",
+          "gloss": "胆怯",
+          "first": false,
+          "mark": "timidity【胆怯】"
+        },
+        {
+          "word": "tranquil",
+          "gloss": "宁静的",
+          "first": false,
+          "mark": "tranquil【宁静的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "amplifier",
+          "gloss": "放大器",
+          "first": false,
+          "mark": "amplifier【放大器】"
+        },
+        {
+          "word": "coherence",
+          "gloss": "连贯性",
+          "first": false,
+          "mark": "coherence【连贯性】"
+        },
+        {
+          "word": "detriment",
+          "gloss": "损害",
+          "first": false,
+          "mark": "detriment【损害】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "hepatitis",
+          "gloss": "肝炎",
+          "first": false,
+          "mark": "hepatitis【肝炎】"
+        },
+        {
+          "word": "inference",
+          "gloss": "推断",
+          "first": false,
+          "mark": "inference【推断】"
+        },
+        {
+          "word": "infirmary",
+          "gloss": "医务室",
+          "first": false,
+          "mark": "infirmary【医务室】"
+        },
+        {
+          "word": "propeller",
+          "gloss": "螺旋桨",
+          "first": false,
+          "mark": "propeller【螺旋桨】"
+        },
+        {
+          "word": "regretful",
+          "gloss": "后悔的",
+          "first": false,
+          "mark": "regretful【后悔的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "combustion",
+          "gloss": "燃烧",
+          "first": false,
+          "mark": "combustion【燃烧】"
+        },
+        {
+          "word": "embankment",
+          "gloss": "堤岸",
+          "first": false,
+          "mark": "embankment【堤岸】"
+        },
+        {
+          "word": "facilitate",
+          "gloss": "促进",
+          "first": false,
+          "mark": "facilitate【促进】"
+        },
+        {
+          "word": "hereditary",
+          "gloss": "遗传的",
+          "first": false,
+          "mark": "hereditary【遗传的】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "irrigation",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigation【灌溉】"
+        },
+        {
+          "word": "proprietor",
+          "gloss": "业主",
+          "first": false,
+          "mark": "proprietor【业主】"
+        },
+        {
+          "word": "prosecutor",
+          "gloss": "检察官",
+          "first": false,
+          "mark": "prosecutor【检察官】"
+        },
+        {
+          "word": "supersonic",
+          "gloss": "超音速的",
+          "first": false,
+          "mark": "supersonic【超音速的】"
+        },
+        {
+          "word": "triumphant",
+          "gloss": "胜利的",
+          "first": false,
+          "mark": "triumphant【胜利的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "haste",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "haste【匆忙】"
+        },
+        {
+          "word": "unify",
+          "gloss": "统一",
+          "first": false,
+          "mark": "unify【统一】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "plasma",
+          "gloss": "血浆",
+          "first": false,
+          "mark": "plasma【血浆】"
+        },
+        {
+          "word": "sonnet",
+          "gloss": "十四行诗",
+          "first": false,
+          "mark": "sonnet【十四行诗】"
+        },
+        {
+          "word": "aimless",
+          "gloss": "漫无目的的",
+          "first": false,
+          "mark": "aimless【漫无目的的】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "certify",
+          "gloss": "正式证明",
+          "first": false,
+          "mark": "certify【正式证明】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "forgery",
+          "gloss": "伪造",
+          "first": false,
+          "mark": "forgery【伪造】"
+        },
+        {
+          "word": "polymer",
+          "gloss": "聚合物",
+          "first": false,
+          "mark": "polymer【聚合物】"
+        },
+        {
+          "word": "turbine",
+          "gloss": "涡轮机",
+          "first": false,
+          "mark": "turbine【涡轮机】"
+        },
+        {
+          "word": "whaling",
+          "gloss": "捕鲸",
+          "first": false,
+          "mark": "whaling【捕鲸】"
+        },
+        {
+          "word": "allocate",
+          "gloss": "分配",
+          "first": false,
+          "mark": "allocate【分配】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "commence",
+          "gloss": "开始",
+          "first": false,
+          "mark": "commence【开始】"
+        },
+        {
+          "word": "disperse",
+          "gloss": "散开",
+          "first": false,
+          "mark": "disperse【散开】"
+        },
+        {
+          "word": "heighten",
+          "gloss": "增强",
+          "first": false,
+          "mark": "heighten【增强】"
+        },
+        {
+          "word": "irrigate",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigate【灌溉】"
+        },
+        {
+          "word": "mediator",
+          "gloss": "调解人",
+          "first": false,
+          "mark": "mediator【调解人】"
+        },
+        {
+          "word": "paranoia",
+          "gloss": "偏执",
+          "first": false,
+          "mark": "paranoia【偏执】"
+        },
+        {
+          "word": "prophecy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophecy【预言】"
+        },
+        {
+          "word": "slowdown",
+          "gloss": "减速",
+          "first": false,
+          "mark": "slowdown【减速】"
+        },
+        {
+          "word": "solvency",
+          "gloss": "偿付能力",
+          "first": false,
+          "mark": "solvency【偿付能力】"
+        },
+        {
+          "word": "synopsis",
+          "gloss": "梗概",
+          "first": false,
+          "mark": "synopsis【梗概】"
+        },
+        {
+          "word": "tranquil",
+          "gloss": "宁静的",
+          "first": false,
+          "mark": "tranquil【宁静的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "amplifier",
+          "gloss": "放大器",
+          "first": false,
+          "mark": "amplifier【放大器】"
+        },
+        {
+          "word": "coherence",
+          "gloss": "连贯性",
+          "first": false,
+          "mark": "coherence【连贯性】"
+        },
+        {
+          "word": "detriment",
+          "gloss": "损害",
+          "first": false,
+          "mark": "detriment【损害】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "fluctuate",
+          "gloss": "波动",
+          "first": false,
+          "mark": "fluctuate【波动】"
+        },
+        {
+          "word": "inference",
+          "gloss": "推断",
+          "first": false,
+          "mark": "inference【推断】"
+        },
+        {
+          "word": "infirmary",
+          "gloss": "医务室",
+          "first": false,
+          "mark": "infirmary【医务室】"
+        },
+        {
+          "word": "propeller",
+          "gloss": "螺旋桨",
+          "first": false,
+          "mark": "propeller【螺旋桨】"
+        },
+        {
+          "word": "regretful",
+          "gloss": "后悔的",
+          "first": false,
+          "mark": "regretful【后悔的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "combustion",
+          "gloss": "燃烧",
+          "first": false,
+          "mark": "combustion【燃烧】"
+        },
+        {
+          "word": "compliance",
+          "gloss": "遵守",
+          "first": false,
+          "mark": "compliance【遵守】"
+        },
+        {
+          "word": "facilitate",
+          "gloss": "促进",
+          "first": false,
+          "mark": "facilitate【促进】"
+        },
+        {
+          "word": "hereditary",
+          "gloss": "遗传的",
+          "first": false,
+          "mark": "hereditary【遗传的】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "irrigation",
+          "gloss": "灌溉",
+          "first": false,
+          "mark": "irrigation【灌溉】"
+        },
+        {
+          "word": "proprietor",
+          "gloss": "业主",
+          "first": false,
+          "mark": "proprietor【业主】"
+        },
+        {
+          "word": "prosecutor",
+          "gloss": "检察官",
+          "first": false,
+          "mark": "prosecutor【检察官】"
+        },
+        {
+          "word": "recurrence",
+          "gloss": "再次发生",
+          "first": false,
+          "mark": "recurrence【再次发生】"
+        },
+        {
+          "word": "triumphant",
+          "gloss": "胜利的",
+          "first": false,
+          "mark": "triumphant【胜利的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "haste",
+      "gloss": "匆忙",
+      "first_ch": 2
+    },
+    {
+      "word": "unify",
+      "gloss": "统一",
+      "first_ch": 1
+    },
+    {
+      "word": "wharf",
+      "gloss": "码头",
+      "first_ch": 1
+    },
+    {
+      "word": "cubism",
+      "gloss": "立体主义",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描绘",
+      "first_ch": 1
+    },
+    {
+      "word": "optics",
+      "gloss": "光学",
+      "first_ch": 1
+    },
+    {
+      "word": "plasma",
+      "gloss": "血浆",
+      "first_ch": 1
+    },
+    {
+      "word": "quartz",
+      "gloss": "石英",
+      "first_ch": 1
+    },
+    {
+      "word": "sonnet",
+      "gloss": "十四行诗",
+      "first_ch": 2
+    },
+    {
+      "word": "aimless",
+      "gloss": "漫无目的的",
+      "first_ch": 1
+    },
+    {
+      "word": "ammonia",
+      "gloss": "氨",
+      "first_ch": 1
+    },
+    {
+      "word": "certify",
+      "gloss": "正式证明",
+      "first_ch": 1
+    },
+    {
+      "word": "compute",
+      "gloss": "计算",
+      "first_ch": 1
+    },
+    {
+      "word": "forgery",
+      "gloss": "伪造",
+      "first_ch": 1
+    },
+    {
+      "word": "polymer",
+      "gloss": "聚合物",
+      "first_ch": 1
+    },
+    {
+      "word": "residue",
+      "gloss": "残留物",
+      "first_ch": 1
+    },
+    {
+      "word": "turbine",
+      "gloss": "涡轮机",
+      "first_ch": 2
+    },
+    {
+      "word": "whaling",
+      "gloss": "捕鲸",
+      "first_ch": 1
+    },
+    {
+      "word": "allocate",
+      "gloss": "分配",
+      "first_ch": 1
+    },
+    {
+      "word": "aviation",
+      "gloss": "航空",
+      "first_ch": 1
+    },
+    {
+      "word": "commence",
+      "gloss": "开始",
+      "first_ch": 1
+    },
+    {
+      "word": "disperse",
+      "gloss": "散开",
+      "first_ch": 1
+    },
+    {
+      "word": "heighten",
+      "gloss": "增强",
+      "first_ch": 1
+    },
+    {
+      "word": "innovate",
+      "gloss": "创新",
+      "first_ch": 1
+    },
+    {
+      "word": "irrigate",
+      "gloss": "灌溉",
+      "first_ch": 2
+    },
+    {
+      "word": "mediator",
+      "gloss": "调解人",
+      "first_ch": 1
+    },
+    {
+      "word": "paranoia",
+      "gloss": "偏执",
+      "first_ch": 1
+    },
+    {
+      "word": "prophecy",
+      "gloss": "预言",
+      "first_ch": 1
+    },
+    {
+      "word": "slowdown",
+      "gloss": "减速",
+      "first_ch": 1
+    },
+    {
+      "word": "solvency",
+      "gloss": "偿付能力",
+      "first_ch": 1
+    },
+    {
+      "word": "synopsis",
+      "gloss": "梗概",
+      "first_ch": 1
+    },
+    {
+      "word": "timidity",
+      "gloss": "胆怯",
+      "first_ch": 1
+    },
+    {
+      "word": "tranquil",
+      "gloss": "宁静的",
+      "first_ch": 2
+    },
+    {
+      "word": "alleviate",
+      "gloss": "减轻",
+      "first_ch": 1
+    },
+    {
+      "word": "amplifier",
+      "gloss": "放大器",
+      "first_ch": 1
+    },
+    {
+      "word": "coherence",
+      "gloss": "连贯性",
+      "first_ch": 1
+    },
+    {
+      "word": "detriment",
+      "gloss": "损害",
+      "first_ch": 1
+    },
+    {
+      "word": "endurance",
+      "gloss": "耐力",
+      "first_ch": 1
+    },
+    {
+      "word": "fluctuate",
+      "gloss": "波动",
+      "first_ch": 1
+    },
+    {
+      "word": "hepatitis",
+      "gloss": "肝炎",
+      "first_ch": 1
+    },
+    {
+      "word": "inference",
+      "gloss": "推断",
+      "first_ch": 2
+    },
+    {
+      "word": "infirmary",
+      "gloss": "医务室",
+      "first_ch": 1
+    },
+    {
+      "word": "propeller",
+      "gloss": "螺旋桨",
+      "first_ch": 1
+    },
+    {
+      "word": "regretful",
+      "gloss": "后悔的",
+      "first_ch": 1
+    },
+    {
+      "word": "biographer",
+      "gloss": "传记作者",
+      "first_ch": 1
+    },
+    {
+      "word": "combustion",
+      "gloss": "燃烧",
+      "first_ch": 1
+    },
+    {
+      "word": "compliance",
+      "gloss": "遵守",
+      "first_ch": 1
+    },
+    {
+      "word": "embankment",
+      "gloss": "堤岸",
+      "first_ch": 1
+    },
+    {
+      "word": "facilitate",
+      "gloss": "促进",
+      "first_ch": 2
+    },
+    {
+      "word": "hereditary",
+      "gloss": "遗传的",
+      "first_ch": 1
+    },
+    {
+      "word": "horsepower",
+      "gloss": "马力",
+      "first_ch": 1
+    },
+    {
+      "word": "irrigation",
+      "gloss": "灌溉",
+      "first_ch": 1
+    },
+    {
+      "word": "proprietor",
+      "gloss": "业主",
+      "first_ch": 1
+    },
+    {
+      "word": "prosecutor",
+      "gloss": "检察官",
+      "first_ch": 1
+    },
+    {
+      "word": "recurrence",
+      "gloss": "再次发生",
+      "first_ch": 1
+    },
+    {
+      "word": "supersonic",
+      "gloss": "超音速的",
+      "first_ch": 1
+    },
+    {
+      "word": "triumphant",
+      "gloss": "胜利的",
+      "first_ch": 2
+    }
+  ]
+}

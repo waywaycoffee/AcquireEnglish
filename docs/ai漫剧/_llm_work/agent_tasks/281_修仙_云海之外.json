@@ -1,0 +1,1663 @@
+{
+  "file": "281_修仙_云海之外.md",
+  "book_id": "lilinji_7fcc8a9fb8450c9f",
+  "book_title": "高中英语词汇正序版",
+  "novel_title": "云海之外",
+  "genre": "修仙",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": true,
+          "mark": "【cafe 咖啡馆】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": true,
+          "mark": "【kilo 千克】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": true,
+          "mark": "【phrase 短语】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": true,
+          "mark": "【airmail 航空邮件】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【baggage 行李】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": true,
+          "mark": "【biscuit 小点心】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": true,
+          "mark": "【courage 勇气】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": true,
+          "mark": "【freeway 高速公路】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【include 包含】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": true,
+          "mark": "【settler 移居者】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": true,
+          "mark": "【accurate 精确的】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": true,
+          "mark": "【anything 任何事】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": true,
+          "mark": "【database 数据库】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": true,
+          "mark": "【eyesight 视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": true,
+          "mark": "【majority 多数】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": true,
+          "mark": "【province 省】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": true,
+          "mark": "【afternoon 午后】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": true,
+          "mark": "【backwards 倒】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": true,
+          "mark": "【confident 自信的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": true,
+          "mark": "【detective 侦探】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": true,
+          "mark": "【spokesman 发言人】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": true,
+          "mark": "【therefore 因此】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": true,
+          "mark": "【discussion 讨论】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【bury 埋葬】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": true,
+          "mark": "【urgent 紧急的】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": true,
+          "mark": "【opinion 意见】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": true,
+          "mark": "【resemble 类似】"
+        },
+        {
+          "word": "westwards",
+          "gloss": "向西",
+          "first": true,
+          "mark": "【westwards 向西】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "westwards",
+          "gloss": "向西",
+          "first": false,
+          "mark": "westwards【向西】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "westwards",
+          "gloss": "向西",
+          "first": false,
+          "mark": "westwards【向西】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "westwards",
+          "gloss": "向西",
+          "first": false,
+          "mark": "westwards【向西】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "westwards",
+          "gloss": "向西",
+          "first": false,
+          "mark": "westwards【向西】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "westwards",
+          "gloss": "向西",
+          "first": false,
+          "mark": "westwards【向西】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "kilo",
+          "gloss": "千克",
+          "first": false,
+          "mark": "kilo【千克】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "resemble",
+          "gloss": "类似",
+          "first": false,
+          "mark": "resemble【类似】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "westwards",
+          "gloss": "向西",
+          "first": false,
+          "mark": "westwards【向西】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "bury",
+      "gloss": "埋葬",
+      "first_ch": 2
+    },
+    {
+      "word": "cafe",
+      "gloss": "咖啡馆",
+      "first_ch": 1
+    },
+    {
+      "word": "kilo",
+      "gloss": "千克",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "phrase",
+      "gloss": "短语",
+      "first_ch": 1
+    },
+    {
+      "word": "urgent",
+      "gloss": "紧急的",
+      "first_ch": 2
+    },
+    {
+      "word": "airmail",
+      "gloss": "航空邮件",
+      "first_ch": 1
+    },
+    {
+      "word": "baggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 1
+    },
+    {
+      "word": "biscuit",
+      "gloss": "小点心",
+      "first_ch": 1
+    },
+    {
+      "word": "courage",
+      "gloss": "勇气",
+      "first_ch": 1
+    },
+    {
+      "word": "freeway",
+      "gloss": "高速公路",
+      "first_ch": 1
+    },
+    {
+      "word": "include",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "opinion",
+      "gloss": "意见",
+      "first_ch": 2
+    },
+    {
+      "word": "settler",
+      "gloss": "移居者",
+      "first_ch": 1
+    },
+    {
+      "word": "accurate",
+      "gloss": "精确的",
+      "first_ch": 1
+    },
+    {
+      "word": "anything",
+      "gloss": "任何事",
+      "first_ch": 1
+    },
+    {
+      "word": "database",
+      "gloss": "数据库",
+      "first_ch": 1
+    },
+    {
+      "word": "eyesight",
+      "gloss": "视力",
+      "first_ch": 1
+    },
+    {
+      "word": "majority",
+      "gloss": "多数",
+      "first_ch": 1
+    },
+    {
+      "word": "province",
+      "gloss": "省",
+      "first_ch": 1
+    },
+    {
+      "word": "resemble",
+      "gloss": "类似",
+      "first_ch": 2
+    },
+    {
+      "word": "afternoon",
+      "gloss": "午后",
+      "first_ch": 1
+    },
+    {
+      "word": "backwards",
+      "gloss": "倒",
+      "first_ch": 1
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 1
+    },
+    {
+      "word": "confident",
+      "gloss": "自信的",
+      "first_ch": 1
+    },
+    {
+      "word": "detective",
+      "gloss": "侦探",
+      "first_ch": 1
+    },
+    {
+      "word": "spokesman",
+      "gloss": "发言人",
+      "first_ch": 1
+    },
+    {
+      "word": "therefore",
+      "gloss": "因此",
+      "first_ch": 1
+    },
+    {
+      "word": "westwards",
+      "gloss": "向西",
+      "first_ch": 2
+    },
+    {
+      "word": "discussion",
+      "gloss": "讨论",
+      "first_ch": 1
+    }
+  ]
+}

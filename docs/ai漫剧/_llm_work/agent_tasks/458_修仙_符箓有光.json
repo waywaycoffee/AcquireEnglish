@@ -1,0 +1,2180 @@
+{
+  "file": "458_修仙_符箓有光.md",
+  "book_id": "word_atlas_b2",
+  "book_title": "情景插画词书 · B2",
+  "novel_title": "符箓有光",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": true,
+          "mark": "【smog 烟雾】"
+        },
+        {
+          "word": "volt",
+          "gloss": "伏特",
+          "first": true,
+          "mark": "【volt 伏特】"
+        },
+        {
+          "word": "liver",
+          "gloss": "肝脏",
+          "first": true,
+          "mark": "【liver 肝脏】"
+        },
+        {
+          "word": "prior",
+          "gloss": "先前的",
+          "first": true,
+          "mark": "【prior 先前的】"
+        },
+        {
+          "word": "skull",
+          "gloss": "颅骨",
+          "first": true,
+          "mark": "【skull 颅骨】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": true,
+          "mark": "【urban 城市的】"
+        },
+        {
+          "word": "voter",
+          "gloss": "选民",
+          "first": true,
+          "mark": "【voter 选民】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": true,
+          "mark": "【curved 弯曲的】"
+        },
+        {
+          "word": "errand",
+          "gloss": "跑腿的差事",
+          "first": true,
+          "mark": "【errand 跑腿的差事】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": true,
+          "mark": "【extent 程度】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": true,
+          "mark": "【gadget 小器具】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": true,
+          "mark": "【layout 布局】"
+        },
+        {
+          "word": "melody",
+          "gloss": "旋律",
+          "first": true,
+          "mark": "【melody 旋律】"
+        },
+        {
+          "word": "radish",
+          "gloss": "萝卜",
+          "first": true,
+          "mark": "【radish 萝卜】"
+        },
+        {
+          "word": "turnip",
+          "gloss": "芜菁",
+          "first": true,
+          "mark": "【turnip 芜菁】"
+        },
+        {
+          "word": "abolish",
+          "gloss": "废除",
+          "first": true,
+          "mark": "【abolish 废除】"
+        },
+        {
+          "word": "advisor",
+          "gloss": "顾问",
+          "first": true,
+          "mark": "【advisor 顾问】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": true,
+          "mark": "【antonym 反义词】"
+        },
+        {
+          "word": "funeral",
+          "gloss": "葬礼",
+          "first": true,
+          "mark": "【funeral 葬礼】"
+        },
+        {
+          "word": "genetic",
+          "gloss": "基因的",
+          "first": true,
+          "mark": "【genetic 基因的】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "豪宅",
+          "first": true,
+          "mark": "【mansion 豪宅】"
+        },
+        {
+          "word": "utterly",
+          "gloss": "完全地",
+          "first": true,
+          "mark": "【utterly 完全地】"
+        },
+        {
+          "word": "abnormal",
+          "gloss": "异常的",
+          "first": true,
+          "mark": "【abnormal 异常的】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": true,
+          "mark": "【database 数据库】"
+        },
+        {
+          "word": "emigrate",
+          "gloss": "移居国外",
+          "first": true,
+          "mark": "【emigrate 移居国外】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": true,
+          "mark": "【gigantic 巨大的】"
+        },
+        {
+          "word": "guidance",
+          "gloss": "指导",
+          "first": true,
+          "mark": "【guidance 指导】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": true,
+          "mark": "【medieval 中世纪的】"
+        },
+        {
+          "word": "relieved",
+          "gloss": "宽慰的",
+          "first": true,
+          "mark": "【relieved 宽慰的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "诚实的",
+          "first": true,
+          "mark": "【truthful 诚实的】"
+        },
+        {
+          "word": "incentive",
+          "gloss": "激励",
+          "first": true,
+          "mark": "【incentive 激励】"
+        },
+        {
+          "word": "marketing",
+          "gloss": "市场营销",
+          "first": true,
+          "mark": "【marketing 市场营销】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "农药",
+          "first": true,
+          "mark": "【pesticide 农药】"
+        },
+        {
+          "word": "rehearsal",
+          "gloss": "排练",
+          "first": true,
+          "mark": "【rehearsal 排练】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "男发言人",
+          "first": true,
+          "mark": "【spokesman 男发言人】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": true,
+          "mark": "【astronomer 天文学家】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": true,
+          "mark": "【hesitation 犹豫】"
+        },
+        {
+          "word": "prohibited",
+          "gloss": "被禁止的",
+          "first": true,
+          "mark": "【prohibited 被禁止的】"
+        },
+        {
+          "word": "subheading",
+          "gloss": "小标题",
+          "first": true,
+          "mark": "【subheading 小标题】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "auto",
+          "gloss": "汽车",
+          "first": true,
+          "mark": "【auto 汽车】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": true,
+          "mark": "【cannon 大炮】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": true,
+          "mark": "【slogan 口号】"
+        },
+        {
+          "word": "seaport",
+          "gloss": "海港",
+          "first": true,
+          "mark": "【seaport 海港】"
+        },
+        {
+          "word": "mistaken",
+          "gloss": "弄错的",
+          "first": true,
+          "mark": "【mistaken 弄错的】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": true,
+          "mark": "【affordable 负担得起的】"
+        },
+        {
+          "word": "volt",
+          "gloss": "伏特",
+          "first": false,
+          "mark": "volt【伏特】"
+        },
+        {
+          "word": "liver",
+          "gloss": "肝脏",
+          "first": false,
+          "mark": "liver【肝脏】"
+        },
+        {
+          "word": "prior",
+          "gloss": "先前的",
+          "first": false,
+          "mark": "prior【先前的】"
+        },
+        {
+          "word": "skull",
+          "gloss": "颅骨",
+          "first": false,
+          "mark": "skull【颅骨】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "voter",
+          "gloss": "选民",
+          "first": false,
+          "mark": "voter【选民】"
+        },
+        {
+          "word": "errand",
+          "gloss": "跑腿的差事",
+          "first": false,
+          "mark": "errand【跑腿的差事】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "melody",
+          "gloss": "旋律",
+          "first": false,
+          "mark": "melody【旋律】"
+        },
+        {
+          "word": "radish",
+          "gloss": "萝卜",
+          "first": false,
+          "mark": "radish【萝卜】"
+        },
+        {
+          "word": "abolish",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolish【废除】"
+        },
+        {
+          "word": "advisor",
+          "gloss": "顾问",
+          "first": false,
+          "mark": "advisor【顾问】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "funeral",
+          "gloss": "葬礼",
+          "first": false,
+          "mark": "funeral【葬礼】"
+        },
+        {
+          "word": "genetic",
+          "gloss": "基因的",
+          "first": false,
+          "mark": "genetic【基因的】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "豪宅",
+          "first": false,
+          "mark": "mansion【豪宅】"
+        },
+        {
+          "word": "abnormal",
+          "gloss": "异常的",
+          "first": false,
+          "mark": "abnormal【异常的】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "emigrate",
+          "gloss": "移居国外",
+          "first": false,
+          "mark": "emigrate【移居国外】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "guidance",
+          "gloss": "指导",
+          "first": false,
+          "mark": "guidance【指导】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "诚实的",
+          "first": false,
+          "mark": "truthful【诚实的】"
+        },
+        {
+          "word": "incentive",
+          "gloss": "激励",
+          "first": false,
+          "mark": "incentive【激励】"
+        },
+        {
+          "word": "marketing",
+          "gloss": "市场营销",
+          "first": false,
+          "mark": "marketing【市场营销】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "农药",
+          "first": false,
+          "mark": "pesticide【农药】"
+        },
+        {
+          "word": "rehearsal",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearsal【排练】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "男发言人",
+          "first": false,
+          "mark": "spokesman【男发言人】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "prohibited",
+          "gloss": "被禁止的",
+          "first": false,
+          "mark": "prohibited【被禁止的】"
+        },
+        {
+          "word": "subheading",
+          "gloss": "小标题",
+          "first": false,
+          "mark": "subheading【小标题】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "auto",
+          "gloss": "汽车",
+          "first": false,
+          "mark": "auto【汽车】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "liver",
+          "gloss": "肝脏",
+          "first": false,
+          "mark": "liver【肝脏】"
+        },
+        {
+          "word": "prior",
+          "gloss": "先前的",
+          "first": false,
+          "mark": "prior【先前的】"
+        },
+        {
+          "word": "skull",
+          "gloss": "颅骨",
+          "first": false,
+          "mark": "skull【颅骨】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "voter",
+          "gloss": "选民",
+          "first": false,
+          "mark": "voter【选民】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "melody",
+          "gloss": "旋律",
+          "first": false,
+          "mark": "melody【旋律】"
+        },
+        {
+          "word": "radish",
+          "gloss": "萝卜",
+          "first": false,
+          "mark": "radish【萝卜】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "turnip",
+          "gloss": "芜菁",
+          "first": false,
+          "mark": "turnip【芜菁】"
+        },
+        {
+          "word": "advisor",
+          "gloss": "顾问",
+          "first": false,
+          "mark": "advisor【顾问】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "funeral",
+          "gloss": "葬礼",
+          "first": false,
+          "mark": "funeral【葬礼】"
+        },
+        {
+          "word": "genetic",
+          "gloss": "基因的",
+          "first": false,
+          "mark": "genetic【基因的】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "豪宅",
+          "first": false,
+          "mark": "mansion【豪宅】"
+        },
+        {
+          "word": "seaport",
+          "gloss": "海港",
+          "first": false,
+          "mark": "seaport【海港】"
+        },
+        {
+          "word": "utterly",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "utterly【完全地】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "emigrate",
+          "gloss": "移居国外",
+          "first": false,
+          "mark": "emigrate【移居国外】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "guidance",
+          "gloss": "指导",
+          "first": false,
+          "mark": "guidance【指导】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "mistaken",
+          "gloss": "弄错的",
+          "first": false,
+          "mark": "mistaken【弄错的】"
+        },
+        {
+          "word": "relieved",
+          "gloss": "宽慰的",
+          "first": false,
+          "mark": "relieved【宽慰的】"
+        },
+        {
+          "word": "incentive",
+          "gloss": "激励",
+          "first": false,
+          "mark": "incentive【激励】"
+        },
+        {
+          "word": "marketing",
+          "gloss": "市场营销",
+          "first": false,
+          "mark": "marketing【市场营销】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "农药",
+          "first": false,
+          "mark": "pesticide【农药】"
+        },
+        {
+          "word": "rehearsal",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearsal【排练】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "男发言人",
+          "first": false,
+          "mark": "spokesman【男发言人】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "prohibited",
+          "gloss": "被禁止的",
+          "first": false,
+          "mark": "prohibited【被禁止的】"
+        },
+        {
+          "word": "subheading",
+          "gloss": "小标题",
+          "first": false,
+          "mark": "subheading【小标题】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "auto",
+          "gloss": "汽车",
+          "first": false,
+          "mark": "auto【汽车】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "volt",
+          "gloss": "伏特",
+          "first": false,
+          "mark": "volt【伏特】"
+        },
+        {
+          "word": "prior",
+          "gloss": "先前的",
+          "first": false,
+          "mark": "prior【先前的】"
+        },
+        {
+          "word": "skull",
+          "gloss": "颅骨",
+          "first": false,
+          "mark": "skull【颅骨】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "voter",
+          "gloss": "选民",
+          "first": false,
+          "mark": "voter【选民】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "errand",
+          "gloss": "跑腿的差事",
+          "first": false,
+          "mark": "errand【跑腿的差事】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "melody",
+          "gloss": "旋律",
+          "first": false,
+          "mark": "melody【旋律】"
+        },
+        {
+          "word": "radish",
+          "gloss": "萝卜",
+          "first": false,
+          "mark": "radish【萝卜】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "turnip",
+          "gloss": "芜菁",
+          "first": false,
+          "mark": "turnip【芜菁】"
+        },
+        {
+          "word": "abolish",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolish【废除】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "funeral",
+          "gloss": "葬礼",
+          "first": false,
+          "mark": "funeral【葬礼】"
+        },
+        {
+          "word": "genetic",
+          "gloss": "基因的",
+          "first": false,
+          "mark": "genetic【基因的】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "豪宅",
+          "first": false,
+          "mark": "mansion【豪宅】"
+        },
+        {
+          "word": "seaport",
+          "gloss": "海港",
+          "first": false,
+          "mark": "seaport【海港】"
+        },
+        {
+          "word": "utterly",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "utterly【完全地】"
+        },
+        {
+          "word": "abnormal",
+          "gloss": "异常的",
+          "first": false,
+          "mark": "abnormal【异常的】"
+        },
+        {
+          "word": "emigrate",
+          "gloss": "移居国外",
+          "first": false,
+          "mark": "emigrate【移居国外】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "guidance",
+          "gloss": "指导",
+          "first": false,
+          "mark": "guidance【指导】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "mistaken",
+          "gloss": "弄错的",
+          "first": false,
+          "mark": "mistaken【弄错的】"
+        },
+        {
+          "word": "relieved",
+          "gloss": "宽慰的",
+          "first": false,
+          "mark": "relieved【宽慰的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "诚实的",
+          "first": false,
+          "mark": "truthful【诚实的】"
+        },
+        {
+          "word": "marketing",
+          "gloss": "市场营销",
+          "first": false,
+          "mark": "marketing【市场营销】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "农药",
+          "first": false,
+          "mark": "pesticide【农药】"
+        },
+        {
+          "word": "rehearsal",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearsal【排练】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "男发言人",
+          "first": false,
+          "mark": "spokesman【男发言人】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "subheading",
+          "gloss": "小标题",
+          "first": false,
+          "mark": "subheading【小标题】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "auto",
+          "gloss": "汽车",
+          "first": false,
+          "mark": "auto【汽车】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "volt",
+          "gloss": "伏特",
+          "first": false,
+          "mark": "volt【伏特】"
+        },
+        {
+          "word": "liver",
+          "gloss": "肝脏",
+          "first": false,
+          "mark": "liver【肝脏】"
+        },
+        {
+          "word": "skull",
+          "gloss": "颅骨",
+          "first": false,
+          "mark": "skull【颅骨】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "voter",
+          "gloss": "选民",
+          "first": false,
+          "mark": "voter【选民】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "errand",
+          "gloss": "跑腿的差事",
+          "first": false,
+          "mark": "errand【跑腿的差事】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "melody",
+          "gloss": "旋律",
+          "first": false,
+          "mark": "melody【旋律】"
+        },
+        {
+          "word": "radish",
+          "gloss": "萝卜",
+          "first": false,
+          "mark": "radish【萝卜】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "turnip",
+          "gloss": "芜菁",
+          "first": false,
+          "mark": "turnip【芜菁】"
+        },
+        {
+          "word": "abolish",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolish【废除】"
+        },
+        {
+          "word": "advisor",
+          "gloss": "顾问",
+          "first": false,
+          "mark": "advisor【顾问】"
+        },
+        {
+          "word": "funeral",
+          "gloss": "葬礼",
+          "first": false,
+          "mark": "funeral【葬礼】"
+        },
+        {
+          "word": "genetic",
+          "gloss": "基因的",
+          "first": false,
+          "mark": "genetic【基因的】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "豪宅",
+          "first": false,
+          "mark": "mansion【豪宅】"
+        },
+        {
+          "word": "seaport",
+          "gloss": "海港",
+          "first": false,
+          "mark": "seaport【海港】"
+        },
+        {
+          "word": "utterly",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "utterly【完全地】"
+        },
+        {
+          "word": "abnormal",
+          "gloss": "异常的",
+          "first": false,
+          "mark": "abnormal【异常的】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "guidance",
+          "gloss": "指导",
+          "first": false,
+          "mark": "guidance【指导】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "mistaken",
+          "gloss": "弄错的",
+          "first": false,
+          "mark": "mistaken【弄错的】"
+        },
+        {
+          "word": "relieved",
+          "gloss": "宽慰的",
+          "first": false,
+          "mark": "relieved【宽慰的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "诚实的",
+          "first": false,
+          "mark": "truthful【诚实的】"
+        },
+        {
+          "word": "incentive",
+          "gloss": "激励",
+          "first": false,
+          "mark": "incentive【激励】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "农药",
+          "first": false,
+          "mark": "pesticide【农药】"
+        },
+        {
+          "word": "rehearsal",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearsal【排练】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "男发言人",
+          "first": false,
+          "mark": "spokesman【男发言人】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "prohibited",
+          "gloss": "被禁止的",
+          "first": false,
+          "mark": "prohibited【被禁止的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "auto",
+          "gloss": "汽车",
+          "first": false,
+          "mark": "auto【汽车】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "volt",
+          "gloss": "伏特",
+          "first": false,
+          "mark": "volt【伏特】"
+        },
+        {
+          "word": "liver",
+          "gloss": "肝脏",
+          "first": false,
+          "mark": "liver【肝脏】"
+        },
+        {
+          "word": "prior",
+          "gloss": "先前的",
+          "first": false,
+          "mark": "prior【先前的】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "voter",
+          "gloss": "选民",
+          "first": false,
+          "mark": "voter【选民】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "errand",
+          "gloss": "跑腿的差事",
+          "first": false,
+          "mark": "errand【跑腿的差事】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "melody",
+          "gloss": "旋律",
+          "first": false,
+          "mark": "melody【旋律】"
+        },
+        {
+          "word": "radish",
+          "gloss": "萝卜",
+          "first": false,
+          "mark": "radish【萝卜】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "turnip",
+          "gloss": "芜菁",
+          "first": false,
+          "mark": "turnip【芜菁】"
+        },
+        {
+          "word": "abolish",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolish【废除】"
+        },
+        {
+          "word": "advisor",
+          "gloss": "顾问",
+          "first": false,
+          "mark": "advisor【顾问】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "genetic",
+          "gloss": "基因的",
+          "first": false,
+          "mark": "genetic【基因的】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "豪宅",
+          "first": false,
+          "mark": "mansion【豪宅】"
+        },
+        {
+          "word": "seaport",
+          "gloss": "海港",
+          "first": false,
+          "mark": "seaport【海港】"
+        },
+        {
+          "word": "utterly",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "utterly【完全地】"
+        },
+        {
+          "word": "abnormal",
+          "gloss": "异常的",
+          "first": false,
+          "mark": "abnormal【异常的】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "emigrate",
+          "gloss": "移居国外",
+          "first": false,
+          "mark": "emigrate【移居国外】"
+        },
+        {
+          "word": "guidance",
+          "gloss": "指导",
+          "first": false,
+          "mark": "guidance【指导】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "mistaken",
+          "gloss": "弄错的",
+          "first": false,
+          "mark": "mistaken【弄错的】"
+        },
+        {
+          "word": "relieved",
+          "gloss": "宽慰的",
+          "first": false,
+          "mark": "relieved【宽慰的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "诚实的",
+          "first": false,
+          "mark": "truthful【诚实的】"
+        },
+        {
+          "word": "incentive",
+          "gloss": "激励",
+          "first": false,
+          "mark": "incentive【激励】"
+        },
+        {
+          "word": "marketing",
+          "gloss": "市场营销",
+          "first": false,
+          "mark": "marketing【市场营销】"
+        },
+        {
+          "word": "rehearsal",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearsal【排练】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "男发言人",
+          "first": false,
+          "mark": "spokesman【男发言人】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "prohibited",
+          "gloss": "被禁止的",
+          "first": false,
+          "mark": "prohibited【被禁止的】"
+        },
+        {
+          "word": "subheading",
+          "gloss": "小标题",
+          "first": false,
+          "mark": "subheading【小标题】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "auto",
+          "gloss": "汽车",
+          "first": false,
+          "mark": "auto【汽车】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "volt",
+          "gloss": "伏特",
+          "first": false,
+          "mark": "volt【伏特】"
+        },
+        {
+          "word": "liver",
+          "gloss": "肝脏",
+          "first": false,
+          "mark": "liver【肝脏】"
+        },
+        {
+          "word": "prior",
+          "gloss": "先前的",
+          "first": false,
+          "mark": "prior【先前的】"
+        },
+        {
+          "word": "skull",
+          "gloss": "颅骨",
+          "first": false,
+          "mark": "skull【颅骨】"
+        },
+        {
+          "word": "voter",
+          "gloss": "选民",
+          "first": false,
+          "mark": "voter【选民】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "errand",
+          "gloss": "跑腿的差事",
+          "first": false,
+          "mark": "errand【跑腿的差事】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "radish",
+          "gloss": "萝卜",
+          "first": false,
+          "mark": "radish【萝卜】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "turnip",
+          "gloss": "芜菁",
+          "first": false,
+          "mark": "turnip【芜菁】"
+        },
+        {
+          "word": "abolish",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolish【废除】"
+        },
+        {
+          "word": "advisor",
+          "gloss": "顾问",
+          "first": false,
+          "mark": "advisor【顾问】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "funeral",
+          "gloss": "葬礼",
+          "first": false,
+          "mark": "funeral【葬礼】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "豪宅",
+          "first": false,
+          "mark": "mansion【豪宅】"
+        },
+        {
+          "word": "seaport",
+          "gloss": "海港",
+          "first": false,
+          "mark": "seaport【海港】"
+        },
+        {
+          "word": "utterly",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "utterly【完全地】"
+        },
+        {
+          "word": "abnormal",
+          "gloss": "异常的",
+          "first": false,
+          "mark": "abnormal【异常的】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "emigrate",
+          "gloss": "移居国外",
+          "first": false,
+          "mark": "emigrate【移居国外】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "mistaken",
+          "gloss": "弄错的",
+          "first": false,
+          "mark": "mistaken【弄错的】"
+        },
+        {
+          "word": "relieved",
+          "gloss": "宽慰的",
+          "first": false,
+          "mark": "relieved【宽慰的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "诚实的",
+          "first": false,
+          "mark": "truthful【诚实的】"
+        },
+        {
+          "word": "incentive",
+          "gloss": "激励",
+          "first": false,
+          "mark": "incentive【激励】"
+        },
+        {
+          "word": "marketing",
+          "gloss": "市场营销",
+          "first": false,
+          "mark": "marketing【市场营销】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "农药",
+          "first": false,
+          "mark": "pesticide【农药】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "男发言人",
+          "first": false,
+          "mark": "spokesman【男发言人】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "prohibited",
+          "gloss": "被禁止的",
+          "first": false,
+          "mark": "prohibited【被禁止的】"
+        },
+        {
+          "word": "subheading",
+          "gloss": "小标题",
+          "first": false,
+          "mark": "subheading【小标题】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "auto",
+          "gloss": "汽车",
+          "first": false,
+          "mark": "auto【汽车】"
+        },
+        {
+          "word": "smog",
+          "gloss": "烟雾",
+          "first": false,
+          "mark": "smog【烟雾】"
+        },
+        {
+          "word": "volt",
+          "gloss": "伏特",
+          "first": false,
+          "mark": "volt【伏特】"
+        },
+        {
+          "word": "liver",
+          "gloss": "肝脏",
+          "first": false,
+          "mark": "liver【肝脏】"
+        },
+        {
+          "word": "prior",
+          "gloss": "先前的",
+          "first": false,
+          "mark": "prior【先前的】"
+        },
+        {
+          "word": "skull",
+          "gloss": "颅骨",
+          "first": false,
+          "mark": "skull【颅骨】"
+        },
+        {
+          "word": "urban",
+          "gloss": "城市的",
+          "first": false,
+          "mark": "urban【城市的】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "errand",
+          "gloss": "跑腿的差事",
+          "first": false,
+          "mark": "errand【跑腿的差事】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "melody",
+          "gloss": "旋律",
+          "first": false,
+          "mark": "melody【旋律】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "turnip",
+          "gloss": "芜菁",
+          "first": false,
+          "mark": "turnip【芜菁】"
+        },
+        {
+          "word": "abolish",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolish【废除】"
+        },
+        {
+          "word": "advisor",
+          "gloss": "顾问",
+          "first": false,
+          "mark": "advisor【顾问】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "funeral",
+          "gloss": "葬礼",
+          "first": false,
+          "mark": "funeral【葬礼】"
+        },
+        {
+          "word": "genetic",
+          "gloss": "基因的",
+          "first": false,
+          "mark": "genetic【基因的】"
+        },
+        {
+          "word": "seaport",
+          "gloss": "海港",
+          "first": false,
+          "mark": "seaport【海港】"
+        },
+        {
+          "word": "utterly",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "utterly【完全地】"
+        },
+        {
+          "word": "abnormal",
+          "gloss": "异常的",
+          "first": false,
+          "mark": "abnormal【异常的】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "emigrate",
+          "gloss": "移居国外",
+          "first": false,
+          "mark": "emigrate【移居国外】"
+        },
+        {
+          "word": "gigantic",
+          "gloss": "巨大的",
+          "first": false,
+          "mark": "gigantic【巨大的】"
+        },
+        {
+          "word": "guidance",
+          "gloss": "指导",
+          "first": false,
+          "mark": "guidance【指导】"
+        },
+        {
+          "word": "mistaken",
+          "gloss": "弄错的",
+          "first": false,
+          "mark": "mistaken【弄错的】"
+        },
+        {
+          "word": "relieved",
+          "gloss": "宽慰的",
+          "first": false,
+          "mark": "relieved【宽慰的】"
+        },
+        {
+          "word": "truthful",
+          "gloss": "诚实的",
+          "first": false,
+          "mark": "truthful【诚实的】"
+        },
+        {
+          "word": "incentive",
+          "gloss": "激励",
+          "first": false,
+          "mark": "incentive【激励】"
+        },
+        {
+          "word": "marketing",
+          "gloss": "市场营销",
+          "first": false,
+          "mark": "marketing【市场营销】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "农药",
+          "first": false,
+          "mark": "pesticide【农药】"
+        },
+        {
+          "word": "rehearsal",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearsal【排练】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "prohibited",
+          "gloss": "被禁止的",
+          "first": false,
+          "mark": "prohibited【被禁止的】"
+        },
+        {
+          "word": "subheading",
+          "gloss": "小标题",
+          "first": false,
+          "mark": "subheading【小标题】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "auto",
+      "gloss": "汽车",
+      "first_ch": 2
+    },
+    {
+      "word": "smog",
+      "gloss": "烟雾",
+      "first_ch": 1
+    },
+    {
+      "word": "volt",
+      "gloss": "伏特",
+      "first_ch": 1
+    },
+    {
+      "word": "liver",
+      "gloss": "肝脏",
+      "first_ch": 1
+    },
+    {
+      "word": "prior",
+      "gloss": "先前的",
+      "first_ch": 1
+    },
+    {
+      "word": "skull",
+      "gloss": "颅骨",
+      "first_ch": 1
+    },
+    {
+      "word": "urban",
+      "gloss": "城市的",
+      "first_ch": 1
+    },
+    {
+      "word": "voter",
+      "gloss": "选民",
+      "first_ch": 1
+    },
+    {
+      "word": "cannon",
+      "gloss": "大炮",
+      "first_ch": 2
+    },
+    {
+      "word": "curved",
+      "gloss": "弯曲的",
+      "first_ch": 1
+    },
+    {
+      "word": "errand",
+      "gloss": "跑腿的差事",
+      "first_ch": 1
+    },
+    {
+      "word": "extent",
+      "gloss": "程度",
+      "first_ch": 1
+    },
+    {
+      "word": "gadget",
+      "gloss": "小器具",
+      "first_ch": 1
+    },
+    {
+      "word": "layout",
+      "gloss": "布局",
+      "first_ch": 1
+    },
+    {
+      "word": "melody",
+      "gloss": "旋律",
+      "first_ch": 1
+    },
+    {
+      "word": "radish",
+      "gloss": "萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "slogan",
+      "gloss": "口号",
+      "first_ch": 2
+    },
+    {
+      "word": "turnip",
+      "gloss": "芜菁",
+      "first_ch": 1
+    },
+    {
+      "word": "abolish",
+      "gloss": "废除",
+      "first_ch": 1
+    },
+    {
+      "word": "advisor",
+      "gloss": "顾问",
+      "first_ch": 1
+    },
+    {
+      "word": "antonym",
+      "gloss": "反义词",
+      "first_ch": 1
+    },
+    {
+      "word": "funeral",
+      "gloss": "葬礼",
+      "first_ch": 1
+    },
+    {
+      "word": "genetic",
+      "gloss": "基因的",
+      "first_ch": 1
+    },
+    {
+      "word": "mansion",
+      "gloss": "豪宅",
+      "first_ch": 1
+    },
+    {
+      "word": "seaport",
+      "gloss": "海港",
+      "first_ch": 2
+    },
+    {
+      "word": "utterly",
+      "gloss": "完全地",
+      "first_ch": 1
+    },
+    {
+      "word": "abnormal",
+      "gloss": "异常的",
+      "first_ch": 1
+    },
+    {
+      "word": "database",
+      "gloss": "数据库",
+      "first_ch": 1
+    },
+    {
+      "word": "emigrate",
+      "gloss": "移居国外",
+      "first_ch": 1
+    },
+    {
+      "word": "gigantic",
+      "gloss": "巨大的",
+      "first_ch": 1
+    },
+    {
+      "word": "guidance",
+      "gloss": "指导",
+      "first_ch": 1
+    },
+    {
+      "word": "medieval",
+      "gloss": "中世纪的",
+      "first_ch": 1
+    },
+    {
+      "word": "mistaken",
+      "gloss": "弄错的",
+      "first_ch": 2
+    },
+    {
+      "word": "relieved",
+      "gloss": "宽慰的",
+      "first_ch": 1
+    },
+    {
+      "word": "truthful",
+      "gloss": "诚实的",
+      "first_ch": 1
+    },
+    {
+      "word": "incentive",
+      "gloss": "激励",
+      "first_ch": 1
+    },
+    {
+      "word": "marketing",
+      "gloss": "市场营销",
+      "first_ch": 1
+    },
+    {
+      "word": "pesticide",
+      "gloss": "农药",
+      "first_ch": 1
+    },
+    {
+      "word": "rehearsal",
+      "gloss": "排练",
+      "first_ch": 1
+    },
+    {
+      "word": "spokesman",
+      "gloss": "男发言人",
+      "first_ch": 1
+    },
+    {
+      "word": "affordable",
+      "gloss": "负担得起的",
+      "first_ch": 2
+    },
+    {
+      "word": "astronomer",
+      "gloss": "天文学家",
+      "first_ch": 1
+    },
+    {
+      "word": "hesitation",
+      "gloss": "犹豫",
+      "first_ch": 1
+    },
+    {
+      "word": "prohibited",
+      "gloss": "被禁止的",
+      "first_ch": 1
+    },
+    {
+      "word": "subheading",
+      "gloss": "小标题",
+      "first_ch": 1
+    }
+  ]
+}

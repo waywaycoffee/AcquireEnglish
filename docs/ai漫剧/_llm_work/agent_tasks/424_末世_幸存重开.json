@@ -1,0 +1,2744 @@
+{
+  "file": "424_末世_幸存重开.md",
+  "book_id": "lilinji_f3a033220e46c6c5",
+  "book_title": "GMAT词汇精选",
+  "novel_title": "幸存重开",
+  "genre": "末世",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "loch",
+          "gloss": "湖",
+          "first": true,
+          "mark": "【loch 湖】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": true,
+          "mark": "【equip 装备】"
+        },
+        {
+          "word": "fjord",
+          "gloss": "峡湾",
+          "first": true,
+          "mark": "【fjord 峡湾】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": true,
+          "mark": "【grove 小树林】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": true,
+          "mark": "【larva 幼体】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": true,
+          "mark": "【anemia 贫血】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": true,
+          "mark": "【avidly 贪心地】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": true,
+          "mark": "【helium 氦】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": true,
+          "mark": "【mosque 清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": true,
+          "mark": "【novice 初学者】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": true,
+          "mark": "【acreage 面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": true,
+          "mark": "【ailment 小病】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": true,
+          "mark": "【deficit 赤字】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": true,
+          "mark": "【divulge 泄露】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": true,
+          "mark": "【mileage 英里数】"
+        },
+        {
+          "word": "poultry",
+          "gloss": "家禽",
+          "first": true,
+          "mark": "【poultry 家禽】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": true,
+          "mark": "【altruism 利他】"
+        },
+        {
+          "word": "attendee",
+          "gloss": "出席者",
+          "first": true,
+          "mark": "【attendee 出席者】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": true,
+          "mark": "【calculus 结石】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【comprise 包含】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": true,
+          "mark": "【currency 货币】"
+        },
+        {
+          "word": "hispanic",
+          "gloss": "西班牙的",
+          "first": true,
+          "mark": "【hispanic 西班牙的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": true,
+          "mark": "【hydrogen 氢】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": true,
+          "mark": "【arthritis 关节炎】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": true,
+          "mark": "【certitude 确信】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": true,
+          "mark": "【cognitive 认知的】"
+        },
+        {
+          "word": "constrict",
+          "gloss": "压缩",
+          "first": true,
+          "mark": "【constrict 压缩】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": true,
+          "mark": "【ecosystem 生态系统】"
+        },
+        {
+          "word": "endorphin",
+          "gloss": "脑内啡",
+          "first": true,
+          "mark": "【endorphin 脑内啡】"
+        },
+        {
+          "word": "expulsion",
+          "gloss": "驱逐",
+          "first": true,
+          "mark": "【expulsion 驱逐】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": true,
+          "mark": "【frequency 频率】"
+        },
+        {
+          "word": "infringer",
+          "gloss": "侵权人",
+          "first": true,
+          "mark": "【infringer 侵权人】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": true,
+          "mark": "【intrinsic 本质的】"
+        },
+        {
+          "word": "juxtapose",
+          "gloss": "并列",
+          "first": true,
+          "mark": "【juxtapose 并列】"
+        },
+        {
+          "word": "operagoer",
+          "gloss": "经常看歌剧的",
+          "first": true,
+          "mark": "【operagoer 经常看歌剧的】"
+        },
+        {
+          "word": "pollinate",
+          "gloss": "对",
+          "first": true,
+          "mark": "【pollinate 对】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": true,
+          "mark": "【predation 捕食】"
+        },
+        {
+          "word": "antifreeze",
+          "gloss": "防冻剂",
+          "first": true,
+          "mark": "【antifreeze 防冻剂】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": true,
+          "mark": "【behavioral 行为的】"
+        },
+        {
+          "word": "carcinogen",
+          "gloss": "致癌物质",
+          "first": true,
+          "mark": "【carcinogen 致癌物质】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": true,
+          "mark": "【creativity 创造力】"
+        },
+        {
+          "word": "excavation",
+          "gloss": "挖掘",
+          "first": true,
+          "mark": "【excavation 挖掘】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": true,
+          "mark": "【inspection 视察】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": true,
+          "mark": "【managerial 管理的】"
+        },
+        {
+          "word": "metabolism",
+          "gloss": "新陈代谢",
+          "first": true,
+          "mark": "【metabolism 新陈代谢】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": true,
+          "mark": "【navigation 航行】"
+        },
+        {
+          "word": "pagination",
+          "gloss": "标记页数",
+          "first": true,
+          "mark": "【pagination 标记页数】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": true,
+          "mark": "【parliament 议会】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": true,
+          "mark": "【per capita 每人的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "bloc",
+          "gloss": "集团",
+          "first": true,
+          "mark": "【bloc 集团】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": true,
+          "mark": "【glacier 冰河】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": true,
+          "mark": "【diameter 直径】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": true,
+          "mark": "【eliminate 消除】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": true,
+          "mark": "【planetary 行星的】"
+        },
+        {
+          "word": "inaccurate",
+          "gloss": "错误的",
+          "first": true,
+          "mark": "【inaccurate 错误的】"
+        },
+        {
+          "word": "pressboard",
+          "gloss": "厚光面纸",
+          "first": true,
+          "mark": "【pressboard 厚光面纸】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "fjord",
+          "gloss": "峡湾",
+          "first": false,
+          "mark": "fjord【峡湾】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "poultry",
+          "gloss": "家禽",
+          "first": false,
+          "mark": "poultry【家禽】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "attendee",
+          "gloss": "出席者",
+          "first": false,
+          "mark": "attendee【出席者】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "constrict",
+          "gloss": "压缩",
+          "first": false,
+          "mark": "constrict【压缩】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "expulsion",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expulsion【驱逐】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "infringer",
+          "gloss": "侵权人",
+          "first": false,
+          "mark": "infringer【侵权人】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "juxtapose",
+          "gloss": "并列",
+          "first": false,
+          "mark": "juxtapose【并列】"
+        },
+        {
+          "word": "operagoer",
+          "gloss": "经常看歌剧的",
+          "first": false,
+          "mark": "operagoer【经常看歌剧的】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "antifreeze",
+          "gloss": "防冻剂",
+          "first": false,
+          "mark": "antifreeze【防冻剂】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "carcinogen",
+          "gloss": "致癌物质",
+          "first": false,
+          "mark": "carcinogen【致癌物质】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "excavation",
+          "gloss": "挖掘",
+          "first": false,
+          "mark": "excavation【挖掘】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "metabolism",
+          "gloss": "新陈代谢",
+          "first": false,
+          "mark": "metabolism【新陈代谢】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "pagination",
+          "gloss": "标记页数",
+          "first": false,
+          "mark": "pagination【标记页数】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "bloc",
+          "gloss": "集团",
+          "first": false,
+          "mark": "bloc【集团】"
+        },
+        {
+          "word": "loch",
+          "gloss": "湖",
+          "first": false,
+          "mark": "loch【湖】"
+        },
+        {
+          "word": "fjord",
+          "gloss": "峡湾",
+          "first": false,
+          "mark": "fjord【峡湾】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "attendee",
+          "gloss": "出席者",
+          "first": false,
+          "mark": "attendee【出席者】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "hispanic",
+          "gloss": "西班牙的",
+          "first": false,
+          "mark": "hispanic【西班牙的】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "constrict",
+          "gloss": "压缩",
+          "first": false,
+          "mark": "constrict【压缩】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "endorphin",
+          "gloss": "脑内啡",
+          "first": false,
+          "mark": "endorphin【脑内啡】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "infringer",
+          "gloss": "侵权人",
+          "first": false,
+          "mark": "infringer【侵权人】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "juxtapose",
+          "gloss": "并列",
+          "first": false,
+          "mark": "juxtapose【并列】"
+        },
+        {
+          "word": "operagoer",
+          "gloss": "经常看歌剧的",
+          "first": false,
+          "mark": "operagoer【经常看歌剧的】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "pollinate",
+          "gloss": "对",
+          "first": false,
+          "mark": "pollinate【对】"
+        },
+        {
+          "word": "antifreeze",
+          "gloss": "防冻剂",
+          "first": false,
+          "mark": "antifreeze【防冻剂】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "carcinogen",
+          "gloss": "致癌物质",
+          "first": false,
+          "mark": "carcinogen【致癌物质】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "excavation",
+          "gloss": "挖掘",
+          "first": false,
+          "mark": "excavation【挖掘】"
+        },
+        {
+          "word": "inaccurate",
+          "gloss": "错误的",
+          "first": false,
+          "mark": "inaccurate【错误的】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "metabolism",
+          "gloss": "新陈代谢",
+          "first": false,
+          "mark": "metabolism【新陈代谢】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "pagination",
+          "gloss": "标记页数",
+          "first": false,
+          "mark": "pagination【标记页数】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        },
+        {
+          "word": "pressboard",
+          "gloss": "厚光面纸",
+          "first": false,
+          "mark": "pressboard【厚光面纸】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "bloc",
+          "gloss": "集团",
+          "first": false,
+          "mark": "bloc【集团】"
+        },
+        {
+          "word": "loch",
+          "gloss": "湖",
+          "first": false,
+          "mark": "loch【湖】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "poultry",
+          "gloss": "家禽",
+          "first": false,
+          "mark": "poultry【家禽】"
+        },
+        {
+          "word": "attendee",
+          "gloss": "出席者",
+          "first": false,
+          "mark": "attendee【出席者】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "hispanic",
+          "gloss": "西班牙的",
+          "first": false,
+          "mark": "hispanic【西班牙的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "constrict",
+          "gloss": "压缩",
+          "first": false,
+          "mark": "constrict【压缩】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "endorphin",
+          "gloss": "脑内啡",
+          "first": false,
+          "mark": "endorphin【脑内啡】"
+        },
+        {
+          "word": "expulsion",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expulsion【驱逐】"
+        },
+        {
+          "word": "infringer",
+          "gloss": "侵权人",
+          "first": false,
+          "mark": "infringer【侵权人】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "juxtapose",
+          "gloss": "并列",
+          "first": false,
+          "mark": "juxtapose【并列】"
+        },
+        {
+          "word": "operagoer",
+          "gloss": "经常看歌剧的",
+          "first": false,
+          "mark": "operagoer【经常看歌剧的】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "pollinate",
+          "gloss": "对",
+          "first": false,
+          "mark": "pollinate【对】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "carcinogen",
+          "gloss": "致癌物质",
+          "first": false,
+          "mark": "carcinogen【致癌物质】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "excavation",
+          "gloss": "挖掘",
+          "first": false,
+          "mark": "excavation【挖掘】"
+        },
+        {
+          "word": "inaccurate",
+          "gloss": "错误的",
+          "first": false,
+          "mark": "inaccurate【错误的】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "pagination",
+          "gloss": "标记页数",
+          "first": false,
+          "mark": "pagination【标记页数】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        },
+        {
+          "word": "pressboard",
+          "gloss": "厚光面纸",
+          "first": false,
+          "mark": "pressboard【厚光面纸】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "bloc",
+          "gloss": "集团",
+          "first": false,
+          "mark": "bloc【集团】"
+        },
+        {
+          "word": "loch",
+          "gloss": "湖",
+          "first": false,
+          "mark": "loch【湖】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "fjord",
+          "gloss": "峡湾",
+          "first": false,
+          "mark": "fjord【峡湾】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "poultry",
+          "gloss": "家禽",
+          "first": false,
+          "mark": "poultry【家禽】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "hispanic",
+          "gloss": "西班牙的",
+          "first": false,
+          "mark": "hispanic【西班牙的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "constrict",
+          "gloss": "压缩",
+          "first": false,
+          "mark": "constrict【压缩】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "endorphin",
+          "gloss": "脑内啡",
+          "first": false,
+          "mark": "endorphin【脑内啡】"
+        },
+        {
+          "word": "expulsion",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expulsion【驱逐】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "juxtapose",
+          "gloss": "并列",
+          "first": false,
+          "mark": "juxtapose【并列】"
+        },
+        {
+          "word": "operagoer",
+          "gloss": "经常看歌剧的",
+          "first": false,
+          "mark": "operagoer【经常看歌剧的】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "pollinate",
+          "gloss": "对",
+          "first": false,
+          "mark": "pollinate【对】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "antifreeze",
+          "gloss": "防冻剂",
+          "first": false,
+          "mark": "antifreeze【防冻剂】"
+        },
+        {
+          "word": "carcinogen",
+          "gloss": "致癌物质",
+          "first": false,
+          "mark": "carcinogen【致癌物质】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "excavation",
+          "gloss": "挖掘",
+          "first": false,
+          "mark": "excavation【挖掘】"
+        },
+        {
+          "word": "inaccurate",
+          "gloss": "错误的",
+          "first": false,
+          "mark": "inaccurate【错误的】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "metabolism",
+          "gloss": "新陈代谢",
+          "first": false,
+          "mark": "metabolism【新陈代谢】"
+        },
+        {
+          "word": "pagination",
+          "gloss": "标记页数",
+          "first": false,
+          "mark": "pagination【标记页数】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        },
+        {
+          "word": "pressboard",
+          "gloss": "厚光面纸",
+          "first": false,
+          "mark": "pressboard【厚光面纸】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "bloc",
+          "gloss": "集团",
+          "first": false,
+          "mark": "bloc【集团】"
+        },
+        {
+          "word": "loch",
+          "gloss": "湖",
+          "first": false,
+          "mark": "loch【湖】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "fjord",
+          "gloss": "峡湾",
+          "first": false,
+          "mark": "fjord【峡湾】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "poultry",
+          "gloss": "家禽",
+          "first": false,
+          "mark": "poultry【家禽】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "attendee",
+          "gloss": "出席者",
+          "first": false,
+          "mark": "attendee【出席者】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "hispanic",
+          "gloss": "西班牙的",
+          "first": false,
+          "mark": "hispanic【西班牙的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "constrict",
+          "gloss": "压缩",
+          "first": false,
+          "mark": "constrict【压缩】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "endorphin",
+          "gloss": "脑内啡",
+          "first": false,
+          "mark": "endorphin【脑内啡】"
+        },
+        {
+          "word": "expulsion",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expulsion【驱逐】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "infringer",
+          "gloss": "侵权人",
+          "first": false,
+          "mark": "infringer【侵权人】"
+        },
+        {
+          "word": "juxtapose",
+          "gloss": "并列",
+          "first": false,
+          "mark": "juxtapose【并列】"
+        },
+        {
+          "word": "operagoer",
+          "gloss": "经常看歌剧的",
+          "first": false,
+          "mark": "operagoer【经常看歌剧的】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "pollinate",
+          "gloss": "对",
+          "first": false,
+          "mark": "pollinate【对】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "antifreeze",
+          "gloss": "防冻剂",
+          "first": false,
+          "mark": "antifreeze【防冻剂】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "excavation",
+          "gloss": "挖掘",
+          "first": false,
+          "mark": "excavation【挖掘】"
+        },
+        {
+          "word": "inaccurate",
+          "gloss": "错误的",
+          "first": false,
+          "mark": "inaccurate【错误的】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "metabolism",
+          "gloss": "新陈代谢",
+          "first": false,
+          "mark": "metabolism【新陈代谢】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        },
+        {
+          "word": "pressboard",
+          "gloss": "厚光面纸",
+          "first": false,
+          "mark": "pressboard【厚光面纸】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "bloc",
+          "gloss": "集团",
+          "first": false,
+          "mark": "bloc【集团】"
+        },
+        {
+          "word": "loch",
+          "gloss": "湖",
+          "first": false,
+          "mark": "loch【湖】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "fjord",
+          "gloss": "峡湾",
+          "first": false,
+          "mark": "fjord【峡湾】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "poultry",
+          "gloss": "家禽",
+          "first": false,
+          "mark": "poultry【家禽】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "attendee",
+          "gloss": "出席者",
+          "first": false,
+          "mark": "attendee【出席者】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "hispanic",
+          "gloss": "西班牙的",
+          "first": false,
+          "mark": "hispanic【西班牙的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "endorphin",
+          "gloss": "脑内啡",
+          "first": false,
+          "mark": "endorphin【脑内啡】"
+        },
+        {
+          "word": "expulsion",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expulsion【驱逐】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "infringer",
+          "gloss": "侵权人",
+          "first": false,
+          "mark": "infringer【侵权人】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "operagoer",
+          "gloss": "经常看歌剧的",
+          "first": false,
+          "mark": "operagoer【经常看歌剧的】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "pollinate",
+          "gloss": "对",
+          "first": false,
+          "mark": "pollinate【对】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "antifreeze",
+          "gloss": "防冻剂",
+          "first": false,
+          "mark": "antifreeze【防冻剂】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "carcinogen",
+          "gloss": "致癌物质",
+          "first": false,
+          "mark": "carcinogen【致癌物质】"
+        },
+        {
+          "word": "excavation",
+          "gloss": "挖掘",
+          "first": false,
+          "mark": "excavation【挖掘】"
+        },
+        {
+          "word": "inaccurate",
+          "gloss": "错误的",
+          "first": false,
+          "mark": "inaccurate【错误的】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "metabolism",
+          "gloss": "新陈代谢",
+          "first": false,
+          "mark": "metabolism【新陈代谢】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "pagination",
+          "gloss": "标记页数",
+          "first": false,
+          "mark": "pagination【标记页数】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        },
+        {
+          "word": "pressboard",
+          "gloss": "厚光面纸",
+          "first": false,
+          "mark": "pressboard【厚光面纸】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "bloc",
+          "gloss": "集团",
+          "first": false,
+          "mark": "bloc【集团】"
+        },
+        {
+          "word": "loch",
+          "gloss": "湖",
+          "first": false,
+          "mark": "loch【湖】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "fjord",
+          "gloss": "峡湾",
+          "first": false,
+          "mark": "fjord【峡湾】"
+        },
+        {
+          "word": "grove",
+          "gloss": "小树林",
+          "first": false,
+          "mark": "grove【小树林】"
+        },
+        {
+          "word": "larva",
+          "gloss": "幼体",
+          "first": false,
+          "mark": "larva【幼体】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "deficit",
+          "gloss": "赤字",
+          "first": false,
+          "mark": "deficit【赤字】"
+        },
+        {
+          "word": "glacier",
+          "gloss": "冰河",
+          "first": false,
+          "mark": "glacier【冰河】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "poultry",
+          "gloss": "家禽",
+          "first": false,
+          "mark": "poultry【家禽】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "attendee",
+          "gloss": "出席者",
+          "first": false,
+          "mark": "attendee【出席者】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "diameter",
+          "gloss": "直径",
+          "first": false,
+          "mark": "diameter【直径】"
+        },
+        {
+          "word": "hispanic",
+          "gloss": "西班牙的",
+          "first": false,
+          "mark": "hispanic【西班牙的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "arthritis",
+          "gloss": "关节炎",
+          "first": false,
+          "mark": "arthritis【关节炎】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "constrict",
+          "gloss": "压缩",
+          "first": false,
+          "mark": "constrict【压缩】"
+        },
+        {
+          "word": "eliminate",
+          "gloss": "消除",
+          "first": false,
+          "mark": "eliminate【消除】"
+        },
+        {
+          "word": "endorphin",
+          "gloss": "脑内啡",
+          "first": false,
+          "mark": "endorphin【脑内啡】"
+        },
+        {
+          "word": "expulsion",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expulsion【驱逐】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "infringer",
+          "gloss": "侵权人",
+          "first": false,
+          "mark": "infringer【侵权人】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "juxtapose",
+          "gloss": "并列",
+          "first": false,
+          "mark": "juxtapose【并列】"
+        },
+        {
+          "word": "planetary",
+          "gloss": "行星的",
+          "first": false,
+          "mark": "planetary【行星的】"
+        },
+        {
+          "word": "pollinate",
+          "gloss": "对",
+          "first": false,
+          "mark": "pollinate【对】"
+        },
+        {
+          "word": "predation",
+          "gloss": "捕食",
+          "first": false,
+          "mark": "predation【捕食】"
+        },
+        {
+          "word": "antifreeze",
+          "gloss": "防冻剂",
+          "first": false,
+          "mark": "antifreeze【防冻剂】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "carcinogen",
+          "gloss": "致癌物质",
+          "first": false,
+          "mark": "carcinogen【致癌物质】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "inaccurate",
+          "gloss": "错误的",
+          "first": false,
+          "mark": "inaccurate【错误的】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "metabolism",
+          "gloss": "新陈代谢",
+          "first": false,
+          "mark": "metabolism【新陈代谢】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "pagination",
+          "gloss": "标记页数",
+          "first": false,
+          "mark": "pagination【标记页数】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "pressboard",
+          "gloss": "厚光面纸",
+          "first": false,
+          "mark": "pressboard【厚光面纸】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "bloc",
+      "gloss": "集团",
+      "first_ch": 2
+    },
+    {
+      "word": "loch",
+      "gloss": "湖",
+      "first_ch": 1
+    },
+    {
+      "word": "equip",
+      "gloss": "装备",
+      "first_ch": 1
+    },
+    {
+      "word": "fjord",
+      "gloss": "峡湾",
+      "first_ch": 1
+    },
+    {
+      "word": "grove",
+      "gloss": "小树林",
+      "first_ch": 1
+    },
+    {
+      "word": "larva",
+      "gloss": "幼体",
+      "first_ch": 1
+    },
+    {
+      "word": "anemia",
+      "gloss": "贫血",
+      "first_ch": 1
+    },
+    {
+      "word": "avidly",
+      "gloss": "贪心地",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 2
+    },
+    {
+      "word": "helium",
+      "gloss": "氦",
+      "first_ch": 1
+    },
+    {
+      "word": "mosque",
+      "gloss": "清真寺",
+      "first_ch": 1
+    },
+    {
+      "word": "novice",
+      "gloss": "初学者",
+      "first_ch": 1
+    },
+    {
+      "word": "acreage",
+      "gloss": "面积",
+      "first_ch": 1
+    },
+    {
+      "word": "ailment",
+      "gloss": "小病",
+      "first_ch": 1
+    },
+    {
+      "word": "deficit",
+      "gloss": "赤字",
+      "first_ch": 1
+    },
+    {
+      "word": "divulge",
+      "gloss": "泄露",
+      "first_ch": 1
+    },
+    {
+      "word": "glacier",
+      "gloss": "冰河",
+      "first_ch": 2
+    },
+    {
+      "word": "mileage",
+      "gloss": "英里数",
+      "first_ch": 1
+    },
+    {
+      "word": "poultry",
+      "gloss": "家禽",
+      "first_ch": 1
+    },
+    {
+      "word": "altruism",
+      "gloss": "利他",
+      "first_ch": 1
+    },
+    {
+      "word": "attendee",
+      "gloss": "出席者",
+      "first_ch": 1
+    },
+    {
+      "word": "calculus",
+      "gloss": "结石",
+      "first_ch": 1
+    },
+    {
+      "word": "comprise",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "currency",
+      "gloss": "货币",
+      "first_ch": 1
+    },
+    {
+      "word": "diameter",
+      "gloss": "直径",
+      "first_ch": 2
+    },
+    {
+      "word": "hispanic",
+      "gloss": "西班牙的",
+      "first_ch": 1
+    },
+    {
+      "word": "hydrogen",
+      "gloss": "氢",
+      "first_ch": 1
+    },
+    {
+      "word": "arthritis",
+      "gloss": "关节炎",
+      "first_ch": 1
+    },
+    {
+      "word": "certitude",
+      "gloss": "确信",
+      "first_ch": 1
+    },
+    {
+      "word": "cognitive",
+      "gloss": "认知的",
+      "first_ch": 1
+    },
+    {
+      "word": "constrict",
+      "gloss": "压缩",
+      "first_ch": 1
+    },
+    {
+      "word": "ecosystem",
+      "gloss": "生态系统",
+      "first_ch": 1
+    },
+    {
+      "word": "eliminate",
+      "gloss": "消除",
+      "first_ch": 2
+    },
+    {
+      "word": "endorphin",
+      "gloss": "脑内啡",
+      "first_ch": 1
+    },
+    {
+      "word": "expulsion",
+      "gloss": "驱逐",
+      "first_ch": 1
+    },
+    {
+      "word": "frequency",
+      "gloss": "频率",
+      "first_ch": 1
+    },
+    {
+      "word": "infringer",
+      "gloss": "侵权人",
+      "first_ch": 1
+    },
+    {
+      "word": "intrinsic",
+      "gloss": "本质的",
+      "first_ch": 1
+    },
+    {
+      "word": "juxtapose",
+      "gloss": "并列",
+      "first_ch": 1
+    },
+    {
+      "word": "operagoer",
+      "gloss": "经常看歌剧的",
+      "first_ch": 1
+    },
+    {
+      "word": "planetary",
+      "gloss": "行星的",
+      "first_ch": 2
+    },
+    {
+      "word": "pollinate",
+      "gloss": "对",
+      "first_ch": 1
+    },
+    {
+      "word": "predation",
+      "gloss": "捕食",
+      "first_ch": 1
+    },
+    {
+      "word": "antifreeze",
+      "gloss": "防冻剂",
+      "first_ch": 1
+    },
+    {
+      "word": "behavioral",
+      "gloss": "行为的",
+      "first_ch": 1
+    },
+    {
+      "word": "carcinogen",
+      "gloss": "致癌物质",
+      "first_ch": 1
+    },
+    {
+      "word": "creativity",
+      "gloss": "创造力",
+      "first_ch": 1
+    },
+    {
+      "word": "excavation",
+      "gloss": "挖掘",
+      "first_ch": 1
+    },
+    {
+      "word": "inaccurate",
+      "gloss": "错误的",
+      "first_ch": 2
+    },
+    {
+      "word": "inspection",
+      "gloss": "视察",
+      "first_ch": 1
+    },
+    {
+      "word": "managerial",
+      "gloss": "管理的",
+      "first_ch": 1
+    },
+    {
+      "word": "metabolism",
+      "gloss": "新陈代谢",
+      "first_ch": 1
+    },
+    {
+      "word": "navigation",
+      "gloss": "航行",
+      "first_ch": 1
+    },
+    {
+      "word": "pagination",
+      "gloss": "标记页数",
+      "first_ch": 1
+    },
+    {
+      "word": "parliament",
+      "gloss": "议会",
+      "first_ch": 1
+    },
+    {
+      "word": "per capita",
+      "gloss": "每人的",
+      "first_ch": 1
+    },
+    {
+      "word": "pressboard",
+      "gloss": "厚光面纸",
+      "first_ch": 2
+    }
+  ]
+}

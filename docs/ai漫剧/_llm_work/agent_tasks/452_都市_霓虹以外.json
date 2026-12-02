@@ -1,0 +1,1663 @@
+{
+  "file": "452_都市_霓虹以外.md",
+  "book_id": "senior_high_core",
+  "book_title": "高中核心",
+  "novel_title": "霓虹以外",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": true,
+          "mark": "【deal 交易】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": true,
+          "mark": "【four 四】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": true,
+          "mark": "【hate 憎恨】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": true,
+          "mark": "【jack 插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": true,
+          "mark": "【land 陆地】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": true,
+          "mark": "【past 过去】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": true,
+          "mark": "【poor 贫穷的】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": true,
+          "mark": "【sell 卖】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": true,
+          "mark": "【side 旁边】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": true,
+          "mark": "【town 城镇】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": true,
+          "mark": "【horse 马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": true,
+          "mark": "【light 光】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": true,
+          "mark": "【party 宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": true,
+          "mark": "【piece 块】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": true,
+          "mark": "【tried 试验过的】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": true,
+          "mark": "【write 书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【afraid 害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": true,
+          "mark": "【answer 答案】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": true,
+          "mark": "【inside 内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": true,
+          "mark": "【nobody 小人物】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【scared 害怕的】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【allowed 允许】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": true,
+          "mark": "【captain 船长】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": true,
+          "mark": "【husband 丈夫】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": true,
+          "mark": "【playing 游戏】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": true,
+          "mark": "【welcome 欢迎】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": true,
+          "mark": "【question 问题】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": true,
+          "mark": "【happening 事件】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": true,
+          "mark": "【sometimes 有时】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": true,
+          "mark": "【boss 老板】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": true,
+          "mark": "【seat 座】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": true,
+          "mark": "【stand 站立】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": true,
+          "mark": "【street 街道】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": true,
+          "mark": "【president 总统】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "piece",
+          "gloss": "块",
+          "first": false,
+          "mark": "piece【块】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "seat",
+          "gloss": "座",
+          "first": false,
+          "mark": "seat【座】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "party",
+          "gloss": "宴会",
+          "first": false,
+          "mark": "party【宴会】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "husband",
+          "gloss": "丈夫",
+          "first": false,
+          "mark": "husband【丈夫】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "boss",
+      "gloss": "老板",
+      "first_ch": 2
+    },
+    {
+      "word": "deal",
+      "gloss": "交易",
+      "first_ch": 1
+    },
+    {
+      "word": "four",
+      "gloss": "四",
+      "first_ch": 1
+    },
+    {
+      "word": "hate",
+      "gloss": "憎恨",
+      "first_ch": 1
+    },
+    {
+      "word": "jack",
+      "gloss": "插座",
+      "first_ch": 1
+    },
+    {
+      "word": "land",
+      "gloss": "陆地",
+      "first_ch": 1
+    },
+    {
+      "word": "past",
+      "gloss": "过去",
+      "first_ch": 1
+    },
+    {
+      "word": "poor",
+      "gloss": "贫穷的",
+      "first_ch": 1
+    },
+    {
+      "word": "seat",
+      "gloss": "座",
+      "first_ch": 2
+    },
+    {
+      "word": "sell",
+      "gloss": "卖",
+      "first_ch": 1
+    },
+    {
+      "word": "side",
+      "gloss": "旁边",
+      "first_ch": 1
+    },
+    {
+      "word": "town",
+      "gloss": "城镇",
+      "first_ch": 1
+    },
+    {
+      "word": "horse",
+      "gloss": "马",
+      "first_ch": 1
+    },
+    {
+      "word": "light",
+      "gloss": "光",
+      "first_ch": 1
+    },
+    {
+      "word": "party",
+      "gloss": "宴会",
+      "first_ch": 1
+    },
+    {
+      "word": "piece",
+      "gloss": "块",
+      "first_ch": 1
+    },
+    {
+      "word": "stand",
+      "gloss": "站立",
+      "first_ch": 2
+    },
+    {
+      "word": "tried",
+      "gloss": "试验过的",
+      "first_ch": 1
+    },
+    {
+      "word": "write",
+      "gloss": "书写",
+      "first_ch": 1
+    },
+    {
+      "word": "afraid",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "answer",
+      "gloss": "答案",
+      "first_ch": 1
+    },
+    {
+      "word": "inside",
+      "gloss": "内部",
+      "first_ch": 1
+    },
+    {
+      "word": "nobody",
+      "gloss": "小人物",
+      "first_ch": 1
+    },
+    {
+      "word": "scared",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "street",
+      "gloss": "街道",
+      "first_ch": 2
+    },
+    {
+      "word": "allowed",
+      "gloss": "允许",
+      "first_ch": 1
+    },
+    {
+      "word": "captain",
+      "gloss": "船长",
+      "first_ch": 1
+    },
+    {
+      "word": "husband",
+      "gloss": "丈夫",
+      "first_ch": 1
+    },
+    {
+      "word": "playing",
+      "gloss": "游戏",
+      "first_ch": 1
+    },
+    {
+      "word": "welcome",
+      "gloss": "欢迎",
+      "first_ch": 1
+    },
+    {
+      "word": "question",
+      "gloss": "问题",
+      "first_ch": 1
+    },
+    {
+      "word": "happening",
+      "gloss": "事件",
+      "first_ch": 1
+    },
+    {
+      "word": "president",
+      "gloss": "总统",
+      "first_ch": 2
+    },
+    {
+      "word": "sometimes",
+      "gloss": "有时",
+      "first_ch": 1
+    }
+  ]
+}

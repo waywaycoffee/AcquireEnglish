@@ -1,0 +1,2180 @@
+{
+  "file": "443_穿越_灯下落子.md",
+  "book_id": "nce4_band",
+  "book_title": "新概念四册适配",
+  "novel_title": "灯下落子",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": true,
+          "mark": "【blue 蓝色】"
+        },
+        {
+          "word": "club",
+          "gloss": "俱乐部",
+          "first": true,
+          "mark": "【club 俱乐部】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": true,
+          "mark": "【dark 黑暗】"
+        },
+        {
+          "word": "fair",
+          "gloss": "展览会",
+          "first": true,
+          "mark": "【fair 展览会】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": true,
+          "mark": "【fish 鱼】"
+        },
+        {
+          "word": "join",
+          "gloss": "参加",
+          "first": true,
+          "mark": "【join 参加】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": true,
+          "mark": "【list 目录】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": true,
+          "mark": "【none 一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": true,
+          "mark": "【paid 受雇的】"
+        },
+        {
+          "word": "park",
+          "gloss": "公园",
+          "first": true,
+          "mark": "【park 公园】"
+        },
+        {
+          "word": "rich",
+          "gloss": "富裕的",
+          "first": true,
+          "mark": "【rich 富裕的】"
+        },
+        {
+          "word": "trip",
+          "gloss": "旅行",
+          "first": true,
+          "mark": "【trip 旅行】"
+        },
+        {
+          "word": "count",
+          "gloss": "计算",
+          "first": true,
+          "mark": "【count 计算】"
+        },
+        {
+          "word": "group",
+          "gloss": "团体",
+          "first": true,
+          "mark": "【group 团体】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": true,
+          "mark": "【lunch 午餐】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": true,
+          "mark": "【mouth 嘴】"
+        },
+        {
+          "word": "scene",
+          "gloss": "场",
+          "first": true,
+          "mark": "【scene 场】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": true,
+          "mark": "【short 短的】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": true,
+          "mark": "【spend 花费】"
+        },
+        {
+          "word": "train",
+          "gloss": "火车",
+          "first": true,
+          "mark": "【train 火车】"
+        },
+        {
+          "word": "weird",
+          "gloss": "怪异的",
+          "first": true,
+          "mark": "【weird 怪异的】"
+        },
+        {
+          "word": "entire",
+          "gloss": "整个",
+          "first": true,
+          "mark": "【entire 整个】"
+        },
+        {
+          "word": "expect",
+          "gloss": "预期",
+          "first": true,
+          "mark": "【expect 预期】"
+        },
+        {
+          "word": "lovely",
+          "gloss": "可爱的",
+          "first": true,
+          "mark": "【lovely 可爱的】"
+        },
+        {
+          "word": "moving",
+          "gloss": "动人的",
+          "first": true,
+          "mark": "【moving 动人的】"
+        },
+        {
+          "word": "prison",
+          "gloss": "监狱",
+          "first": true,
+          "mark": "【prison 监狱】"
+        },
+        {
+          "word": "certain",
+          "gloss": "确定的",
+          "first": true,
+          "mark": "【certain 确定的】"
+        },
+        {
+          "word": "decided",
+          "gloss": "确定的",
+          "first": true,
+          "mark": "【decided 确定的】"
+        },
+        {
+          "word": "imagine",
+          "gloss": "想像",
+          "first": true,
+          "mark": "【imagine 想像】"
+        },
+        {
+          "word": "missing",
+          "gloss": "不见的",
+          "first": true,
+          "mark": "【missing 不见的】"
+        },
+        {
+          "word": "mistake",
+          "gloss": "错误",
+          "first": true,
+          "mark": "【mistake 错误】"
+        },
+        {
+          "word": "officer",
+          "gloss": "军官",
+          "first": true,
+          "mark": "【officer 军官】"
+        },
+        {
+          "word": "service",
+          "gloss": "服务",
+          "first": true,
+          "mark": "【service 服务】"
+        },
+        {
+          "word": "stopped",
+          "gloss": "停止",
+          "first": true,
+          "mark": "【stopped 停止】"
+        },
+        {
+          "word": "wedding",
+          "gloss": "婚礼",
+          "first": true,
+          "mark": "【wedding 婚礼】"
+        },
+        {
+          "word": "evidence",
+          "gloss": "根据",
+          "first": true,
+          "mark": "【evidence 根据】"
+        },
+        {
+          "word": "surprise",
+          "gloss": "惊奇",
+          "first": true,
+          "mark": "【surprise 惊奇】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "确定地",
+          "first": true,
+          "mark": "【certainly 确定地】"
+        },
+        {
+          "word": "difficult",
+          "gloss": "困难的",
+          "first": true,
+          "mark": "【difficult 困难的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": true,
+          "mark": "【bill 帐单】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": true,
+          "mark": "【mike 偷懒】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "旅馆",
+          "first": true,
+          "mark": "【hotel 旅馆】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": true,
+          "mark": "【during 在】"
+        },
+        {
+          "word": "forever",
+          "gloss": "永远",
+          "first": true,
+          "mark": "【forever 永远】"
+        },
+        {
+          "word": "accident",
+          "gloss": "意外事件",
+          "first": true,
+          "mark": "【accident 意外事件】"
+        },
+        {
+          "word": "club",
+          "gloss": "俱乐部",
+          "first": false,
+          "mark": "club【俱乐部】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "fair",
+          "gloss": "展览会",
+          "first": false,
+          "mark": "fair【展览会】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "join",
+          "gloss": "参加",
+          "first": false,
+          "mark": "join【参加】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "park",
+          "gloss": "公园",
+          "first": false,
+          "mark": "park【公园】"
+        },
+        {
+          "word": "rich",
+          "gloss": "富裕的",
+          "first": false,
+          "mark": "rich【富裕的】"
+        },
+        {
+          "word": "trip",
+          "gloss": "旅行",
+          "first": false,
+          "mark": "trip【旅行】"
+        },
+        {
+          "word": "count",
+          "gloss": "计算",
+          "first": false,
+          "mark": "count【计算】"
+        },
+        {
+          "word": "group",
+          "gloss": "团体",
+          "first": false,
+          "mark": "group【团体】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "scene",
+          "gloss": "场",
+          "first": false,
+          "mark": "scene【场】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "train",
+          "gloss": "火车",
+          "first": false,
+          "mark": "train【火车】"
+        },
+        {
+          "word": "weird",
+          "gloss": "怪异的",
+          "first": false,
+          "mark": "weird【怪异的】"
+        },
+        {
+          "word": "expect",
+          "gloss": "预期",
+          "first": false,
+          "mark": "expect【预期】"
+        },
+        {
+          "word": "lovely",
+          "gloss": "可爱的",
+          "first": false,
+          "mark": "lovely【可爱的】"
+        },
+        {
+          "word": "moving",
+          "gloss": "动人的",
+          "first": false,
+          "mark": "moving【动人的】"
+        },
+        {
+          "word": "prison",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "prison【监狱】"
+        },
+        {
+          "word": "certain",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "certain【确定的】"
+        },
+        {
+          "word": "decided",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "decided【确定的】"
+        },
+        {
+          "word": "missing",
+          "gloss": "不见的",
+          "first": false,
+          "mark": "missing【不见的】"
+        },
+        {
+          "word": "mistake",
+          "gloss": "错误",
+          "first": false,
+          "mark": "mistake【错误】"
+        },
+        {
+          "word": "officer",
+          "gloss": "军官",
+          "first": false,
+          "mark": "officer【军官】"
+        },
+        {
+          "word": "service",
+          "gloss": "服务",
+          "first": false,
+          "mark": "service【服务】"
+        },
+        {
+          "word": "stopped",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stopped【停止】"
+        },
+        {
+          "word": "wedding",
+          "gloss": "婚礼",
+          "first": false,
+          "mark": "wedding【婚礼】"
+        },
+        {
+          "word": "surprise",
+          "gloss": "惊奇",
+          "first": false,
+          "mark": "surprise【惊奇】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "确定地",
+          "first": false,
+          "mark": "certainly【确定地】"
+        },
+        {
+          "word": "difficult",
+          "gloss": "困难的",
+          "first": false,
+          "mark": "difficult【困难的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "fair",
+          "gloss": "展览会",
+          "first": false,
+          "mark": "fair【展览会】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "join",
+          "gloss": "参加",
+          "first": false,
+          "mark": "join【参加】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "park",
+          "gloss": "公园",
+          "first": false,
+          "mark": "park【公园】"
+        },
+        {
+          "word": "rich",
+          "gloss": "富裕的",
+          "first": false,
+          "mark": "rich【富裕的】"
+        },
+        {
+          "word": "trip",
+          "gloss": "旅行",
+          "first": false,
+          "mark": "trip【旅行】"
+        },
+        {
+          "word": "count",
+          "gloss": "计算",
+          "first": false,
+          "mark": "count【计算】"
+        },
+        {
+          "word": "group",
+          "gloss": "团体",
+          "first": false,
+          "mark": "group【团体】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "旅馆",
+          "first": false,
+          "mark": "hotel【旅馆】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "scene",
+          "gloss": "场",
+          "first": false,
+          "mark": "scene【场】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "train",
+          "gloss": "火车",
+          "first": false,
+          "mark": "train【火车】"
+        },
+        {
+          "word": "weird",
+          "gloss": "怪异的",
+          "first": false,
+          "mark": "weird【怪异的】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        },
+        {
+          "word": "entire",
+          "gloss": "整个",
+          "first": false,
+          "mark": "entire【整个】"
+        },
+        {
+          "word": "lovely",
+          "gloss": "可爱的",
+          "first": false,
+          "mark": "lovely【可爱的】"
+        },
+        {
+          "word": "moving",
+          "gloss": "动人的",
+          "first": false,
+          "mark": "moving【动人的】"
+        },
+        {
+          "word": "prison",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "prison【监狱】"
+        },
+        {
+          "word": "certain",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "certain【确定的】"
+        },
+        {
+          "word": "decided",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "decided【确定的】"
+        },
+        {
+          "word": "forever",
+          "gloss": "永远",
+          "first": false,
+          "mark": "forever【永远】"
+        },
+        {
+          "word": "imagine",
+          "gloss": "想像",
+          "first": false,
+          "mark": "imagine【想像】"
+        },
+        {
+          "word": "mistake",
+          "gloss": "错误",
+          "first": false,
+          "mark": "mistake【错误】"
+        },
+        {
+          "word": "officer",
+          "gloss": "军官",
+          "first": false,
+          "mark": "officer【军官】"
+        },
+        {
+          "word": "service",
+          "gloss": "服务",
+          "first": false,
+          "mark": "service【服务】"
+        },
+        {
+          "word": "stopped",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stopped【停止】"
+        },
+        {
+          "word": "wedding",
+          "gloss": "婚礼",
+          "first": false,
+          "mark": "wedding【婚礼】"
+        },
+        {
+          "word": "accident",
+          "gloss": "意外事件",
+          "first": false,
+          "mark": "accident【意外事件】"
+        },
+        {
+          "word": "evidence",
+          "gloss": "根据",
+          "first": false,
+          "mark": "evidence【根据】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "确定地",
+          "first": false,
+          "mark": "certainly【确定地】"
+        },
+        {
+          "word": "difficult",
+          "gloss": "困难的",
+          "first": false,
+          "mark": "difficult【困难的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "club",
+          "gloss": "俱乐部",
+          "first": false,
+          "mark": "club【俱乐部】"
+        },
+        {
+          "word": "fair",
+          "gloss": "展览会",
+          "first": false,
+          "mark": "fair【展览会】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "join",
+          "gloss": "参加",
+          "first": false,
+          "mark": "join【参加】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "rich",
+          "gloss": "富裕的",
+          "first": false,
+          "mark": "rich【富裕的】"
+        },
+        {
+          "word": "trip",
+          "gloss": "旅行",
+          "first": false,
+          "mark": "trip【旅行】"
+        },
+        {
+          "word": "count",
+          "gloss": "计算",
+          "first": false,
+          "mark": "count【计算】"
+        },
+        {
+          "word": "group",
+          "gloss": "团体",
+          "first": false,
+          "mark": "group【团体】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "旅馆",
+          "first": false,
+          "mark": "hotel【旅馆】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "train",
+          "gloss": "火车",
+          "first": false,
+          "mark": "train【火车】"
+        },
+        {
+          "word": "weird",
+          "gloss": "怪异的",
+          "first": false,
+          "mark": "weird【怪异的】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        },
+        {
+          "word": "entire",
+          "gloss": "整个",
+          "first": false,
+          "mark": "entire【整个】"
+        },
+        {
+          "word": "expect",
+          "gloss": "预期",
+          "first": false,
+          "mark": "expect【预期】"
+        },
+        {
+          "word": "moving",
+          "gloss": "动人的",
+          "first": false,
+          "mark": "moving【动人的】"
+        },
+        {
+          "word": "prison",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "prison【监狱】"
+        },
+        {
+          "word": "certain",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "certain【确定的】"
+        },
+        {
+          "word": "decided",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "decided【确定的】"
+        },
+        {
+          "word": "forever",
+          "gloss": "永远",
+          "first": false,
+          "mark": "forever【永远】"
+        },
+        {
+          "word": "imagine",
+          "gloss": "想像",
+          "first": false,
+          "mark": "imagine【想像】"
+        },
+        {
+          "word": "missing",
+          "gloss": "不见的",
+          "first": false,
+          "mark": "missing【不见的】"
+        },
+        {
+          "word": "officer",
+          "gloss": "军官",
+          "first": false,
+          "mark": "officer【军官】"
+        },
+        {
+          "word": "service",
+          "gloss": "服务",
+          "first": false,
+          "mark": "service【服务】"
+        },
+        {
+          "word": "stopped",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stopped【停止】"
+        },
+        {
+          "word": "wedding",
+          "gloss": "婚礼",
+          "first": false,
+          "mark": "wedding【婚礼】"
+        },
+        {
+          "word": "accident",
+          "gloss": "意外事件",
+          "first": false,
+          "mark": "accident【意外事件】"
+        },
+        {
+          "word": "evidence",
+          "gloss": "根据",
+          "first": false,
+          "mark": "evidence【根据】"
+        },
+        {
+          "word": "surprise",
+          "gloss": "惊奇",
+          "first": false,
+          "mark": "surprise【惊奇】"
+        },
+        {
+          "word": "difficult",
+          "gloss": "困难的",
+          "first": false,
+          "mark": "difficult【困难的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "club",
+          "gloss": "俱乐部",
+          "first": false,
+          "mark": "club【俱乐部】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "join",
+          "gloss": "参加",
+          "first": false,
+          "mark": "join【参加】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "park",
+          "gloss": "公园",
+          "first": false,
+          "mark": "park【公园】"
+        },
+        {
+          "word": "trip",
+          "gloss": "旅行",
+          "first": false,
+          "mark": "trip【旅行】"
+        },
+        {
+          "word": "count",
+          "gloss": "计算",
+          "first": false,
+          "mark": "count【计算】"
+        },
+        {
+          "word": "group",
+          "gloss": "团体",
+          "first": false,
+          "mark": "group【团体】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "旅馆",
+          "first": false,
+          "mark": "hotel【旅馆】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "scene",
+          "gloss": "场",
+          "first": false,
+          "mark": "scene【场】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "train",
+          "gloss": "火车",
+          "first": false,
+          "mark": "train【火车】"
+        },
+        {
+          "word": "weird",
+          "gloss": "怪异的",
+          "first": false,
+          "mark": "weird【怪异的】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        },
+        {
+          "word": "entire",
+          "gloss": "整个",
+          "first": false,
+          "mark": "entire【整个】"
+        },
+        {
+          "word": "expect",
+          "gloss": "预期",
+          "first": false,
+          "mark": "expect【预期】"
+        },
+        {
+          "word": "lovely",
+          "gloss": "可爱的",
+          "first": false,
+          "mark": "lovely【可爱的】"
+        },
+        {
+          "word": "prison",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "prison【监狱】"
+        },
+        {
+          "word": "certain",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "certain【确定的】"
+        },
+        {
+          "word": "decided",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "decided【确定的】"
+        },
+        {
+          "word": "forever",
+          "gloss": "永远",
+          "first": false,
+          "mark": "forever【永远】"
+        },
+        {
+          "word": "imagine",
+          "gloss": "想像",
+          "first": false,
+          "mark": "imagine【想像】"
+        },
+        {
+          "word": "missing",
+          "gloss": "不见的",
+          "first": false,
+          "mark": "missing【不见的】"
+        },
+        {
+          "word": "mistake",
+          "gloss": "错误",
+          "first": false,
+          "mark": "mistake【错误】"
+        },
+        {
+          "word": "service",
+          "gloss": "服务",
+          "first": false,
+          "mark": "service【服务】"
+        },
+        {
+          "word": "stopped",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stopped【停止】"
+        },
+        {
+          "word": "wedding",
+          "gloss": "婚礼",
+          "first": false,
+          "mark": "wedding【婚礼】"
+        },
+        {
+          "word": "accident",
+          "gloss": "意外事件",
+          "first": false,
+          "mark": "accident【意外事件】"
+        },
+        {
+          "word": "evidence",
+          "gloss": "根据",
+          "first": false,
+          "mark": "evidence【根据】"
+        },
+        {
+          "word": "surprise",
+          "gloss": "惊奇",
+          "first": false,
+          "mark": "surprise【惊奇】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "确定地",
+          "first": false,
+          "mark": "certainly【确定地】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "club",
+          "gloss": "俱乐部",
+          "first": false,
+          "mark": "club【俱乐部】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "fair",
+          "gloss": "展览会",
+          "first": false,
+          "mark": "fair【展览会】"
+        },
+        {
+          "word": "join",
+          "gloss": "参加",
+          "first": false,
+          "mark": "join【参加】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "park",
+          "gloss": "公园",
+          "first": false,
+          "mark": "park【公园】"
+        },
+        {
+          "word": "rich",
+          "gloss": "富裕的",
+          "first": false,
+          "mark": "rich【富裕的】"
+        },
+        {
+          "word": "count",
+          "gloss": "计算",
+          "first": false,
+          "mark": "count【计算】"
+        },
+        {
+          "word": "group",
+          "gloss": "团体",
+          "first": false,
+          "mark": "group【团体】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "旅馆",
+          "first": false,
+          "mark": "hotel【旅馆】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "scene",
+          "gloss": "场",
+          "first": false,
+          "mark": "scene【场】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "train",
+          "gloss": "火车",
+          "first": false,
+          "mark": "train【火车】"
+        },
+        {
+          "word": "weird",
+          "gloss": "怪异的",
+          "first": false,
+          "mark": "weird【怪异的】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        },
+        {
+          "word": "entire",
+          "gloss": "整个",
+          "first": false,
+          "mark": "entire【整个】"
+        },
+        {
+          "word": "expect",
+          "gloss": "预期",
+          "first": false,
+          "mark": "expect【预期】"
+        },
+        {
+          "word": "lovely",
+          "gloss": "可爱的",
+          "first": false,
+          "mark": "lovely【可爱的】"
+        },
+        {
+          "word": "moving",
+          "gloss": "动人的",
+          "first": false,
+          "mark": "moving【动人的】"
+        },
+        {
+          "word": "certain",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "certain【确定的】"
+        },
+        {
+          "word": "decided",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "decided【确定的】"
+        },
+        {
+          "word": "forever",
+          "gloss": "永远",
+          "first": false,
+          "mark": "forever【永远】"
+        },
+        {
+          "word": "imagine",
+          "gloss": "想像",
+          "first": false,
+          "mark": "imagine【想像】"
+        },
+        {
+          "word": "missing",
+          "gloss": "不见的",
+          "first": false,
+          "mark": "missing【不见的】"
+        },
+        {
+          "word": "mistake",
+          "gloss": "错误",
+          "first": false,
+          "mark": "mistake【错误】"
+        },
+        {
+          "word": "officer",
+          "gloss": "军官",
+          "first": false,
+          "mark": "officer【军官】"
+        },
+        {
+          "word": "stopped",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stopped【停止】"
+        },
+        {
+          "word": "wedding",
+          "gloss": "婚礼",
+          "first": false,
+          "mark": "wedding【婚礼】"
+        },
+        {
+          "word": "accident",
+          "gloss": "意外事件",
+          "first": false,
+          "mark": "accident【意外事件】"
+        },
+        {
+          "word": "evidence",
+          "gloss": "根据",
+          "first": false,
+          "mark": "evidence【根据】"
+        },
+        {
+          "word": "surprise",
+          "gloss": "惊奇",
+          "first": false,
+          "mark": "surprise【惊奇】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "确定地",
+          "first": false,
+          "mark": "certainly【确定地】"
+        },
+        {
+          "word": "difficult",
+          "gloss": "困难的",
+          "first": false,
+          "mark": "difficult【困难的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "club",
+          "gloss": "俱乐部",
+          "first": false,
+          "mark": "club【俱乐部】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "fair",
+          "gloss": "展览会",
+          "first": false,
+          "mark": "fair【展览会】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "park",
+          "gloss": "公园",
+          "first": false,
+          "mark": "park【公园】"
+        },
+        {
+          "word": "rich",
+          "gloss": "富裕的",
+          "first": false,
+          "mark": "rich【富裕的】"
+        },
+        {
+          "word": "trip",
+          "gloss": "旅行",
+          "first": false,
+          "mark": "trip【旅行】"
+        },
+        {
+          "word": "group",
+          "gloss": "团体",
+          "first": false,
+          "mark": "group【团体】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "旅馆",
+          "first": false,
+          "mark": "hotel【旅馆】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "scene",
+          "gloss": "场",
+          "first": false,
+          "mark": "scene【场】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "weird",
+          "gloss": "怪异的",
+          "first": false,
+          "mark": "weird【怪异的】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        },
+        {
+          "word": "entire",
+          "gloss": "整个",
+          "first": false,
+          "mark": "entire【整个】"
+        },
+        {
+          "word": "expect",
+          "gloss": "预期",
+          "first": false,
+          "mark": "expect【预期】"
+        },
+        {
+          "word": "lovely",
+          "gloss": "可爱的",
+          "first": false,
+          "mark": "lovely【可爱的】"
+        },
+        {
+          "word": "moving",
+          "gloss": "动人的",
+          "first": false,
+          "mark": "moving【动人的】"
+        },
+        {
+          "word": "prison",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "prison【监狱】"
+        },
+        {
+          "word": "decided",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "decided【确定的】"
+        },
+        {
+          "word": "forever",
+          "gloss": "永远",
+          "first": false,
+          "mark": "forever【永远】"
+        },
+        {
+          "word": "imagine",
+          "gloss": "想像",
+          "first": false,
+          "mark": "imagine【想像】"
+        },
+        {
+          "word": "missing",
+          "gloss": "不见的",
+          "first": false,
+          "mark": "missing【不见的】"
+        },
+        {
+          "word": "mistake",
+          "gloss": "错误",
+          "first": false,
+          "mark": "mistake【错误】"
+        },
+        {
+          "word": "officer",
+          "gloss": "军官",
+          "first": false,
+          "mark": "officer【军官】"
+        },
+        {
+          "word": "service",
+          "gloss": "服务",
+          "first": false,
+          "mark": "service【服务】"
+        },
+        {
+          "word": "wedding",
+          "gloss": "婚礼",
+          "first": false,
+          "mark": "wedding【婚礼】"
+        },
+        {
+          "word": "accident",
+          "gloss": "意外事件",
+          "first": false,
+          "mark": "accident【意外事件】"
+        },
+        {
+          "word": "evidence",
+          "gloss": "根据",
+          "first": false,
+          "mark": "evidence【根据】"
+        },
+        {
+          "word": "surprise",
+          "gloss": "惊奇",
+          "first": false,
+          "mark": "surprise【惊奇】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "确定地",
+          "first": false,
+          "mark": "certainly【确定地】"
+        },
+        {
+          "word": "difficult",
+          "gloss": "困难的",
+          "first": false,
+          "mark": "difficult【困难的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "blue",
+          "gloss": "蓝色",
+          "first": false,
+          "mark": "blue【蓝色】"
+        },
+        {
+          "word": "club",
+          "gloss": "俱乐部",
+          "first": false,
+          "mark": "club【俱乐部】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "fair",
+          "gloss": "展览会",
+          "first": false,
+          "mark": "fair【展览会】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "join",
+          "gloss": "参加",
+          "first": false,
+          "mark": "join【参加】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "park",
+          "gloss": "公园",
+          "first": false,
+          "mark": "park【公园】"
+        },
+        {
+          "word": "rich",
+          "gloss": "富裕的",
+          "first": false,
+          "mark": "rich【富裕的】"
+        },
+        {
+          "word": "trip",
+          "gloss": "旅行",
+          "first": false,
+          "mark": "trip【旅行】"
+        },
+        {
+          "word": "count",
+          "gloss": "计算",
+          "first": false,
+          "mark": "count【计算】"
+        },
+        {
+          "word": "hotel",
+          "gloss": "旅馆",
+          "first": false,
+          "mark": "hotel【旅馆】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "scene",
+          "gloss": "场",
+          "first": false,
+          "mark": "scene【场】"
+        },
+        {
+          "word": "short",
+          "gloss": "短的",
+          "first": false,
+          "mark": "short【短的】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "train",
+          "gloss": "火车",
+          "first": false,
+          "mark": "train【火车】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        },
+        {
+          "word": "entire",
+          "gloss": "整个",
+          "first": false,
+          "mark": "entire【整个】"
+        },
+        {
+          "word": "expect",
+          "gloss": "预期",
+          "first": false,
+          "mark": "expect【预期】"
+        },
+        {
+          "word": "lovely",
+          "gloss": "可爱的",
+          "first": false,
+          "mark": "lovely【可爱的】"
+        },
+        {
+          "word": "moving",
+          "gloss": "动人的",
+          "first": false,
+          "mark": "moving【动人的】"
+        },
+        {
+          "word": "prison",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "prison【监狱】"
+        },
+        {
+          "word": "certain",
+          "gloss": "确定的",
+          "first": false,
+          "mark": "certain【确定的】"
+        },
+        {
+          "word": "forever",
+          "gloss": "永远",
+          "first": false,
+          "mark": "forever【永远】"
+        },
+        {
+          "word": "imagine",
+          "gloss": "想像",
+          "first": false,
+          "mark": "imagine【想像】"
+        },
+        {
+          "word": "missing",
+          "gloss": "不见的",
+          "first": false,
+          "mark": "missing【不见的】"
+        },
+        {
+          "word": "mistake",
+          "gloss": "错误",
+          "first": false,
+          "mark": "mistake【错误】"
+        },
+        {
+          "word": "officer",
+          "gloss": "军官",
+          "first": false,
+          "mark": "officer【军官】"
+        },
+        {
+          "word": "service",
+          "gloss": "服务",
+          "first": false,
+          "mark": "service【服务】"
+        },
+        {
+          "word": "stopped",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stopped【停止】"
+        },
+        {
+          "word": "accident",
+          "gloss": "意外事件",
+          "first": false,
+          "mark": "accident【意外事件】"
+        },
+        {
+          "word": "evidence",
+          "gloss": "根据",
+          "first": false,
+          "mark": "evidence【根据】"
+        },
+        {
+          "word": "surprise",
+          "gloss": "惊奇",
+          "first": false,
+          "mark": "surprise【惊奇】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "确定地",
+          "first": false,
+          "mark": "certainly【确定地】"
+        },
+        {
+          "word": "difficult",
+          "gloss": "困难的",
+          "first": false,
+          "mark": "difficult【困难的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "bill",
+      "gloss": "帐单",
+      "first_ch": 2
+    },
+    {
+      "word": "blue",
+      "gloss": "蓝色",
+      "first_ch": 1
+    },
+    {
+      "word": "club",
+      "gloss": "俱乐部",
+      "first_ch": 1
+    },
+    {
+      "word": "dark",
+      "gloss": "黑暗",
+      "first_ch": 1
+    },
+    {
+      "word": "fair",
+      "gloss": "展览会",
+      "first_ch": 1
+    },
+    {
+      "word": "fish",
+      "gloss": "鱼",
+      "first_ch": 1
+    },
+    {
+      "word": "join",
+      "gloss": "参加",
+      "first_ch": 1
+    },
+    {
+      "word": "list",
+      "gloss": "目录",
+      "first_ch": 1
+    },
+    {
+      "word": "mike",
+      "gloss": "偷懒",
+      "first_ch": 2
+    },
+    {
+      "word": "none",
+      "gloss": "一点也不",
+      "first_ch": 1
+    },
+    {
+      "word": "paid",
+      "gloss": "受雇的",
+      "first_ch": 1
+    },
+    {
+      "word": "park",
+      "gloss": "公园",
+      "first_ch": 1
+    },
+    {
+      "word": "rich",
+      "gloss": "富裕的",
+      "first_ch": 1
+    },
+    {
+      "word": "trip",
+      "gloss": "旅行",
+      "first_ch": 1
+    },
+    {
+      "word": "count",
+      "gloss": "计算",
+      "first_ch": 1
+    },
+    {
+      "word": "group",
+      "gloss": "团体",
+      "first_ch": 1
+    },
+    {
+      "word": "hotel",
+      "gloss": "旅馆",
+      "first_ch": 2
+    },
+    {
+      "word": "lunch",
+      "gloss": "午餐",
+      "first_ch": 1
+    },
+    {
+      "word": "mouth",
+      "gloss": "嘴",
+      "first_ch": 1
+    },
+    {
+      "word": "scene",
+      "gloss": "场",
+      "first_ch": 1
+    },
+    {
+      "word": "short",
+      "gloss": "短的",
+      "first_ch": 1
+    },
+    {
+      "word": "spend",
+      "gloss": "花费",
+      "first_ch": 1
+    },
+    {
+      "word": "train",
+      "gloss": "火车",
+      "first_ch": 1
+    },
+    {
+      "word": "weird",
+      "gloss": "怪异的",
+      "first_ch": 1
+    },
+    {
+      "word": "during",
+      "gloss": "在",
+      "first_ch": 2
+    },
+    {
+      "word": "entire",
+      "gloss": "整个",
+      "first_ch": 1
+    },
+    {
+      "word": "expect",
+      "gloss": "预期",
+      "first_ch": 1
+    },
+    {
+      "word": "lovely",
+      "gloss": "可爱的",
+      "first_ch": 1
+    },
+    {
+      "word": "moving",
+      "gloss": "动人的",
+      "first_ch": 1
+    },
+    {
+      "word": "prison",
+      "gloss": "监狱",
+      "first_ch": 1
+    },
+    {
+      "word": "certain",
+      "gloss": "确定的",
+      "first_ch": 1
+    },
+    {
+      "word": "decided",
+      "gloss": "确定的",
+      "first_ch": 1
+    },
+    {
+      "word": "forever",
+      "gloss": "永远",
+      "first_ch": 2
+    },
+    {
+      "word": "imagine",
+      "gloss": "想像",
+      "first_ch": 1
+    },
+    {
+      "word": "missing",
+      "gloss": "不见的",
+      "first_ch": 1
+    },
+    {
+      "word": "mistake",
+      "gloss": "错误",
+      "first_ch": 1
+    },
+    {
+      "word": "officer",
+      "gloss": "军官",
+      "first_ch": 1
+    },
+    {
+      "word": "service",
+      "gloss": "服务",
+      "first_ch": 1
+    },
+    {
+      "word": "stopped",
+      "gloss": "停止",
+      "first_ch": 1
+    },
+    {
+      "word": "wedding",
+      "gloss": "婚礼",
+      "first_ch": 1
+    },
+    {
+      "word": "accident",
+      "gloss": "意外事件",
+      "first_ch": 2
+    },
+    {
+      "word": "evidence",
+      "gloss": "根据",
+      "first_ch": 1
+    },
+    {
+      "word": "surprise",
+      "gloss": "惊奇",
+      "first_ch": 1
+    },
+    {
+      "word": "certainly",
+      "gloss": "确定地",
+      "first_ch": 1
+    },
+    {
+      "word": "difficult",
+      "gloss": "困难的",
+      "first_ch": 1
+    }
+  ]
+}

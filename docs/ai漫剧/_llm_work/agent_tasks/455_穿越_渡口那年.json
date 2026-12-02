@@ -1,0 +1,2180 @@
+{
+  "file": "455_穿越_渡口那年.md",
+  "book_id": "word_atlas",
+  "book_title": "爱快情景插画词书",
+  "novel_title": "渡口那年",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cent",
+          "gloss": "分",
+          "first": true,
+          "mark": "【cent 分】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": true,
+          "mark": "【exam 考试】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": true,
+          "mark": "【fact 事实】"
+        },
+        {
+          "word": "lady",
+          "gloss": "女士",
+          "first": true,
+          "mark": "【lady 女士】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": true,
+          "mark": "【month 月】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": true,
+          "mark": "【piano 钢琴】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": true,
+          "mark": "【river 河】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": true,
+          "mark": "【barber 理发师】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "decade",
+          "gloss": "十年",
+          "first": true,
+          "mark": "【decade 十年】"
+        },
+        {
+          "word": "france",
+          "gloss": "法国",
+          "first": true,
+          "mark": "【france 法国】"
+        },
+        {
+          "word": "palace",
+          "gloss": "王宫",
+          "first": true,
+          "mark": "【palace 王宫】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": true,
+          "mark": "【people 人】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": true,
+          "mark": "【planet 行星】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【scared 害怕的】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": true,
+          "mark": "【street 街道】"
+        },
+        {
+          "word": "summer",
+          "gloss": "夏天",
+          "first": true,
+          "mark": "【summer 夏天】"
+        },
+        {
+          "word": "typing",
+          "gloss": "打字",
+          "first": true,
+          "mark": "【typing 打字】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": true,
+          "mark": "【writer 作家】"
+        },
+        {
+          "word": "cricket",
+          "gloss": "板球运动",
+          "first": true,
+          "mark": "【cricket 板球运动】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": true,
+          "mark": "【grammar 语法】"
+        },
+        {
+          "word": "pleased",
+          "gloss": "高兴的",
+          "first": true,
+          "mark": "【pleased 高兴的】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "迅速地",
+          "first": true,
+          "mark": "【quickly 迅速地】"
+        },
+        {
+          "word": "recycle",
+          "gloss": "回收利用",
+          "first": true,
+          "mark": "【recycle 回收利用】"
+        },
+        {
+          "word": "stadium",
+          "gloss": "体育场",
+          "first": true,
+          "mark": "【stadium 体育场】"
+        },
+        {
+          "word": "thirsty",
+          "gloss": "口渴的",
+          "first": true,
+          "mark": "【thirsty 口渴的】"
+        },
+        {
+          "word": "alphabet",
+          "gloss": "字母表",
+          "first": true,
+          "mark": "【alphabet 字母表】"
+        },
+        {
+          "word": "although",
+          "gloss": "虽然",
+          "first": true,
+          "mark": "【although 虽然】"
+        },
+        {
+          "word": "election",
+          "gloss": "选举",
+          "first": true,
+          "mark": "【election 选举】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": true,
+          "mark": "【magazine 杂志】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": true,
+          "mark": "【medieval 中世纪的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": true,
+          "mark": "【password 密码】"
+        },
+        {
+          "word": "waitress",
+          "gloss": "女服务员",
+          "first": true,
+          "mark": "【waitress 女服务员】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": true,
+          "mark": "【colleague 同事】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": true,
+          "mark": "【hurricane 飓风】"
+        },
+        {
+          "word": "policeman",
+          "gloss": "男警察",
+          "first": true,
+          "mark": "【policeman 男警察】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": true,
+          "mark": "【political 政治的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimetre 厘米】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "boat",
+          "gloss": "船",
+          "first": true,
+          "mark": "【boat 船】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": true,
+          "mark": "【prefer 更喜欢】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "传单",
+          "first": true,
+          "mark": "【leaflet 传单】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": true,
+          "mark": "【customer 顾客】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": true,
+          "mark": "【dangerous 危险的】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "lady",
+          "gloss": "女士",
+          "first": false,
+          "mark": "lady【女士】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "decade",
+          "gloss": "十年",
+          "first": false,
+          "mark": "decade【十年】"
+        },
+        {
+          "word": "france",
+          "gloss": "法国",
+          "first": false,
+          "mark": "france【法国】"
+        },
+        {
+          "word": "palace",
+          "gloss": "王宫",
+          "first": false,
+          "mark": "palace【王宫】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "summer",
+          "gloss": "夏天",
+          "first": false,
+          "mark": "summer【夏天】"
+        },
+        {
+          "word": "typing",
+          "gloss": "打字",
+          "first": false,
+          "mark": "typing【打字】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "cricket",
+          "gloss": "板球运动",
+          "first": false,
+          "mark": "cricket【板球运动】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "迅速地",
+          "first": false,
+          "mark": "quickly【迅速地】"
+        },
+        {
+          "word": "recycle",
+          "gloss": "回收利用",
+          "first": false,
+          "mark": "recycle【回收利用】"
+        },
+        {
+          "word": "stadium",
+          "gloss": "体育场",
+          "first": false,
+          "mark": "stadium【体育场】"
+        },
+        {
+          "word": "thirsty",
+          "gloss": "口渴的",
+          "first": false,
+          "mark": "thirsty【口渴的】"
+        },
+        {
+          "word": "alphabet",
+          "gloss": "字母表",
+          "first": false,
+          "mark": "alphabet【字母表】"
+        },
+        {
+          "word": "although",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "although【虽然】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "waitress",
+          "gloss": "女服务员",
+          "first": false,
+          "mark": "waitress【女服务员】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "policeman",
+          "gloss": "男警察",
+          "first": false,
+          "mark": "policeman【男警察】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "boat",
+          "gloss": "船",
+          "first": false,
+          "mark": "boat【船】"
+        },
+        {
+          "word": "cent",
+          "gloss": "分",
+          "first": false,
+          "mark": "cent【分】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "lady",
+          "gloss": "女士",
+          "first": false,
+          "mark": "lady【女士】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "decade",
+          "gloss": "十年",
+          "first": false,
+          "mark": "decade【十年】"
+        },
+        {
+          "word": "france",
+          "gloss": "法国",
+          "first": false,
+          "mark": "france【法国】"
+        },
+        {
+          "word": "palace",
+          "gloss": "王宫",
+          "first": false,
+          "mark": "palace【王宫】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "summer",
+          "gloss": "夏天",
+          "first": false,
+          "mark": "summer【夏天】"
+        },
+        {
+          "word": "typing",
+          "gloss": "打字",
+          "first": false,
+          "mark": "typing【打字】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "cricket",
+          "gloss": "板球运动",
+          "first": false,
+          "mark": "cricket【板球运动】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "传单",
+          "first": false,
+          "mark": "leaflet【传单】"
+        },
+        {
+          "word": "pleased",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "pleased【高兴的】"
+        },
+        {
+          "word": "recycle",
+          "gloss": "回收利用",
+          "first": false,
+          "mark": "recycle【回收利用】"
+        },
+        {
+          "word": "stadium",
+          "gloss": "体育场",
+          "first": false,
+          "mark": "stadium【体育场】"
+        },
+        {
+          "word": "thirsty",
+          "gloss": "口渴的",
+          "first": false,
+          "mark": "thirsty【口渴的】"
+        },
+        {
+          "word": "alphabet",
+          "gloss": "字母表",
+          "first": false,
+          "mark": "alphabet【字母表】"
+        },
+        {
+          "word": "although",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "although【虽然】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "election",
+          "gloss": "选举",
+          "first": false,
+          "mark": "election【选举】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "waitress",
+          "gloss": "女服务员",
+          "first": false,
+          "mark": "waitress【女服务员】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "boat",
+          "gloss": "船",
+          "first": false,
+          "mark": "boat【船】"
+        },
+        {
+          "word": "cent",
+          "gloss": "分",
+          "first": false,
+          "mark": "cent【分】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "lady",
+          "gloss": "女士",
+          "first": false,
+          "mark": "lady【女士】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "france",
+          "gloss": "法国",
+          "first": false,
+          "mark": "france【法国】"
+        },
+        {
+          "word": "palace",
+          "gloss": "王宫",
+          "first": false,
+          "mark": "palace【王宫】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "typing",
+          "gloss": "打字",
+          "first": false,
+          "mark": "typing【打字】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "cricket",
+          "gloss": "板球运动",
+          "first": false,
+          "mark": "cricket【板球运动】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "传单",
+          "first": false,
+          "mark": "leaflet【传单】"
+        },
+        {
+          "word": "pleased",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "pleased【高兴的】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "迅速地",
+          "first": false,
+          "mark": "quickly【迅速地】"
+        },
+        {
+          "word": "stadium",
+          "gloss": "体育场",
+          "first": false,
+          "mark": "stadium【体育场】"
+        },
+        {
+          "word": "thirsty",
+          "gloss": "口渴的",
+          "first": false,
+          "mark": "thirsty【口渴的】"
+        },
+        {
+          "word": "alphabet",
+          "gloss": "字母表",
+          "first": false,
+          "mark": "alphabet【字母表】"
+        },
+        {
+          "word": "although",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "although【虽然】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "election",
+          "gloss": "选举",
+          "first": false,
+          "mark": "election【选举】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "waitress",
+          "gloss": "女服务员",
+          "first": false,
+          "mark": "waitress【女服务员】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "policeman",
+          "gloss": "男警察",
+          "first": false,
+          "mark": "policeman【男警察】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "boat",
+          "gloss": "船",
+          "first": false,
+          "mark": "boat【船】"
+        },
+        {
+          "word": "cent",
+          "gloss": "分",
+          "first": false,
+          "mark": "cent【分】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "decade",
+          "gloss": "十年",
+          "first": false,
+          "mark": "decade【十年】"
+        },
+        {
+          "word": "palace",
+          "gloss": "王宫",
+          "first": false,
+          "mark": "palace【王宫】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "summer",
+          "gloss": "夏天",
+          "first": false,
+          "mark": "summer【夏天】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "cricket",
+          "gloss": "板球运动",
+          "first": false,
+          "mark": "cricket【板球运动】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "传单",
+          "first": false,
+          "mark": "leaflet【传单】"
+        },
+        {
+          "word": "pleased",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "pleased【高兴的】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "迅速地",
+          "first": false,
+          "mark": "quickly【迅速地】"
+        },
+        {
+          "word": "recycle",
+          "gloss": "回收利用",
+          "first": false,
+          "mark": "recycle【回收利用】"
+        },
+        {
+          "word": "thirsty",
+          "gloss": "口渴的",
+          "first": false,
+          "mark": "thirsty【口渴的】"
+        },
+        {
+          "word": "alphabet",
+          "gloss": "字母表",
+          "first": false,
+          "mark": "alphabet【字母表】"
+        },
+        {
+          "word": "although",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "although【虽然】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "election",
+          "gloss": "选举",
+          "first": false,
+          "mark": "election【选举】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "waitress",
+          "gloss": "女服务员",
+          "first": false,
+          "mark": "waitress【女服务员】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "policeman",
+          "gloss": "男警察",
+          "first": false,
+          "mark": "policeman【男警察】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "boat",
+          "gloss": "船",
+          "first": false,
+          "mark": "boat【船】"
+        },
+        {
+          "word": "cent",
+          "gloss": "分",
+          "first": false,
+          "mark": "cent【分】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "lady",
+          "gloss": "女士",
+          "first": false,
+          "mark": "lady【女士】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "decade",
+          "gloss": "十年",
+          "first": false,
+          "mark": "decade【十年】"
+        },
+        {
+          "word": "france",
+          "gloss": "法国",
+          "first": false,
+          "mark": "france【法国】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "summer",
+          "gloss": "夏天",
+          "first": false,
+          "mark": "summer【夏天】"
+        },
+        {
+          "word": "typing",
+          "gloss": "打字",
+          "first": false,
+          "mark": "typing【打字】"
+        },
+        {
+          "word": "cricket",
+          "gloss": "板球运动",
+          "first": false,
+          "mark": "cricket【板球运动】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "传单",
+          "first": false,
+          "mark": "leaflet【传单】"
+        },
+        {
+          "word": "pleased",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "pleased【高兴的】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "迅速地",
+          "first": false,
+          "mark": "quickly【迅速地】"
+        },
+        {
+          "word": "recycle",
+          "gloss": "回收利用",
+          "first": false,
+          "mark": "recycle【回收利用】"
+        },
+        {
+          "word": "stadium",
+          "gloss": "体育场",
+          "first": false,
+          "mark": "stadium【体育场】"
+        },
+        {
+          "word": "alphabet",
+          "gloss": "字母表",
+          "first": false,
+          "mark": "alphabet【字母表】"
+        },
+        {
+          "word": "although",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "although【虽然】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "election",
+          "gloss": "选举",
+          "first": false,
+          "mark": "election【选举】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "policeman",
+          "gloss": "男警察",
+          "first": false,
+          "mark": "policeman【男警察】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "boat",
+          "gloss": "船",
+          "first": false,
+          "mark": "boat【船】"
+        },
+        {
+          "word": "cent",
+          "gloss": "分",
+          "first": false,
+          "mark": "cent【分】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "lady",
+          "gloss": "女士",
+          "first": false,
+          "mark": "lady【女士】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "decade",
+          "gloss": "十年",
+          "first": false,
+          "mark": "decade【十年】"
+        },
+        {
+          "word": "france",
+          "gloss": "法国",
+          "first": false,
+          "mark": "france【法国】"
+        },
+        {
+          "word": "palace",
+          "gloss": "王宫",
+          "first": false,
+          "mark": "palace【王宫】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "summer",
+          "gloss": "夏天",
+          "first": false,
+          "mark": "summer【夏天】"
+        },
+        {
+          "word": "typing",
+          "gloss": "打字",
+          "first": false,
+          "mark": "typing【打字】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "传单",
+          "first": false,
+          "mark": "leaflet【传单】"
+        },
+        {
+          "word": "pleased",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "pleased【高兴的】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "迅速地",
+          "first": false,
+          "mark": "quickly【迅速地】"
+        },
+        {
+          "word": "recycle",
+          "gloss": "回收利用",
+          "first": false,
+          "mark": "recycle【回收利用】"
+        },
+        {
+          "word": "stadium",
+          "gloss": "体育场",
+          "first": false,
+          "mark": "stadium【体育场】"
+        },
+        {
+          "word": "thirsty",
+          "gloss": "口渴的",
+          "first": false,
+          "mark": "thirsty【口渴的】"
+        },
+        {
+          "word": "although",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "although【虽然】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "election",
+          "gloss": "选举",
+          "first": false,
+          "mark": "election【选举】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "waitress",
+          "gloss": "女服务员",
+          "first": false,
+          "mark": "waitress【女服务员】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "policeman",
+          "gloss": "男警察",
+          "first": false,
+          "mark": "policeman【男警察】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "boat",
+          "gloss": "船",
+          "first": false,
+          "mark": "boat【船】"
+        },
+        {
+          "word": "cent",
+          "gloss": "分",
+          "first": false,
+          "mark": "cent【分】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "lady",
+          "gloss": "女士",
+          "first": false,
+          "mark": "lady【女士】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "decade",
+          "gloss": "十年",
+          "first": false,
+          "mark": "decade【十年】"
+        },
+        {
+          "word": "france",
+          "gloss": "法国",
+          "first": false,
+          "mark": "france【法国】"
+        },
+        {
+          "word": "palace",
+          "gloss": "王宫",
+          "first": false,
+          "mark": "palace【王宫】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "summer",
+          "gloss": "夏天",
+          "first": false,
+          "mark": "summer【夏天】"
+        },
+        {
+          "word": "typing",
+          "gloss": "打字",
+          "first": false,
+          "mark": "typing【打字】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "cricket",
+          "gloss": "板球运动",
+          "first": false,
+          "mark": "cricket【板球运动】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "传单",
+          "first": false,
+          "mark": "leaflet【传单】"
+        },
+        {
+          "word": "pleased",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "pleased【高兴的】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "迅速地",
+          "first": false,
+          "mark": "quickly【迅速地】"
+        },
+        {
+          "word": "recycle",
+          "gloss": "回收利用",
+          "first": false,
+          "mark": "recycle【回收利用】"
+        },
+        {
+          "word": "stadium",
+          "gloss": "体育场",
+          "first": false,
+          "mark": "stadium【体育场】"
+        },
+        {
+          "word": "thirsty",
+          "gloss": "口渴的",
+          "first": false,
+          "mark": "thirsty【口渴的】"
+        },
+        {
+          "word": "alphabet",
+          "gloss": "字母表",
+          "first": false,
+          "mark": "alphabet【字母表】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "election",
+          "gloss": "选举",
+          "first": false,
+          "mark": "election【选举】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        },
+        {
+          "word": "medieval",
+          "gloss": "中世纪的",
+          "first": false,
+          "mark": "medieval【中世纪的】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "waitress",
+          "gloss": "女服务员",
+          "first": false,
+          "mark": "waitress【女服务员】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "policeman",
+          "gloss": "男警察",
+          "first": false,
+          "mark": "policeman【男警察】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "boat",
+      "gloss": "船",
+      "first_ch": 2
+    },
+    {
+      "word": "cent",
+      "gloss": "分",
+      "first_ch": 1
+    },
+    {
+      "word": "exam",
+      "gloss": "考试",
+      "first_ch": 1
+    },
+    {
+      "word": "fact",
+      "gloss": "事实",
+      "first_ch": 1
+    },
+    {
+      "word": "lady",
+      "gloss": "女士",
+      "first_ch": 1
+    },
+    {
+      "word": "month",
+      "gloss": "月",
+      "first_ch": 1
+    },
+    {
+      "word": "piano",
+      "gloss": "钢琴",
+      "first_ch": 1
+    },
+    {
+      "word": "river",
+      "gloss": "河",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 2
+    },
+    {
+      "word": "barber",
+      "gloss": "理发师",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "decade",
+      "gloss": "十年",
+      "first_ch": 1
+    },
+    {
+      "word": "france",
+      "gloss": "法国",
+      "first_ch": 1
+    },
+    {
+      "word": "palace",
+      "gloss": "王宫",
+      "first_ch": 1
+    },
+    {
+      "word": "people",
+      "gloss": "人",
+      "first_ch": 1
+    },
+    {
+      "word": "planet",
+      "gloss": "行星",
+      "first_ch": 1
+    },
+    {
+      "word": "prefer",
+      "gloss": "更喜欢",
+      "first_ch": 2
+    },
+    {
+      "word": "scared",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "street",
+      "gloss": "街道",
+      "first_ch": 1
+    },
+    {
+      "word": "summer",
+      "gloss": "夏天",
+      "first_ch": 1
+    },
+    {
+      "word": "typing",
+      "gloss": "打字",
+      "first_ch": 1
+    },
+    {
+      "word": "writer",
+      "gloss": "作家",
+      "first_ch": 1
+    },
+    {
+      "word": "cricket",
+      "gloss": "板球运动",
+      "first_ch": 1
+    },
+    {
+      "word": "grammar",
+      "gloss": "语法",
+      "first_ch": 1
+    },
+    {
+      "word": "leaflet",
+      "gloss": "传单",
+      "first_ch": 2
+    },
+    {
+      "word": "pleased",
+      "gloss": "高兴的",
+      "first_ch": 1
+    },
+    {
+      "word": "quickly",
+      "gloss": "迅速地",
+      "first_ch": 1
+    },
+    {
+      "word": "recycle",
+      "gloss": "回收利用",
+      "first_ch": 1
+    },
+    {
+      "word": "stadium",
+      "gloss": "体育场",
+      "first_ch": 1
+    },
+    {
+      "word": "thirsty",
+      "gloss": "口渴的",
+      "first_ch": 1
+    },
+    {
+      "word": "alphabet",
+      "gloss": "字母表",
+      "first_ch": 1
+    },
+    {
+      "word": "although",
+      "gloss": "虽然",
+      "first_ch": 1
+    },
+    {
+      "word": "customer",
+      "gloss": "顾客",
+      "first_ch": 2
+    },
+    {
+      "word": "election",
+      "gloss": "选举",
+      "first_ch": 1
+    },
+    {
+      "word": "magazine",
+      "gloss": "杂志",
+      "first_ch": 1
+    },
+    {
+      "word": "medieval",
+      "gloss": "中世纪的",
+      "first_ch": 1
+    },
+    {
+      "word": "password",
+      "gloss": "密码",
+      "first_ch": 1
+    },
+    {
+      "word": "waitress",
+      "gloss": "女服务员",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "colleague",
+      "gloss": "同事",
+      "first_ch": 1
+    },
+    {
+      "word": "dangerous",
+      "gloss": "危险的",
+      "first_ch": 2
+    },
+    {
+      "word": "hurricane",
+      "gloss": "飓风",
+      "first_ch": 1
+    },
+    {
+      "word": "policeman",
+      "gloss": "男警察",
+      "first_ch": 1
+    },
+    {
+      "word": "political",
+      "gloss": "政治的",
+      "first_ch": 1
+    },
+    {
+      "word": "centimetre",
+      "gloss": "厘米",
+      "first_ch": 1
+    }
+  ]
+}

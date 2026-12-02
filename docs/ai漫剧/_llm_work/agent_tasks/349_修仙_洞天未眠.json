@@ -1,0 +1,1099 @@
+{
+  "file": "349_修仙_洞天未眠.md",
+  "book_id": "lilinji_bb04e5b50860c68c",
+  "book_title": "初中英语词汇乱序便携版",
+  "novel_title": "洞天未眠",
+  "genre": "修仙",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": true,
+          "mark": "【july 七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": true,
+          "mark": "【meat 肉】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": true,
+          "mark": "【juice 汁】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": true,
+          "mark": "【music 音乐】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": true,
+          "mark": "【panda 熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": true,
+          "mark": "【photo 照片】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "yogurt",
+          "gloss": "酸奶酪",
+          "first": true,
+          "mark": "【yogurt 酸奶酪】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": true,
+          "mark": "【careful 仔细的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": true,
+          "mark": "【oneself 自己】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": true,
+          "mark": "【teacher 教师】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": true,
+          "mark": "【tonight 今晚】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": true,
+          "mark": "【postcard 明信片】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": true,
+          "mark": "【raincoat 雨衣】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": true,
+          "mark": "【scientist 科学家】"
+        },
+        {
+          "word": "specially",
+          "gloss": "特别地",
+          "first": true,
+          "mark": "【specially 特别地】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": true,
+          "mark": "【earthquake 地震】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": true,
+          "mark": "【girlfriend 女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": true,
+          "mark": "【cola 可乐】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": true,
+          "mark": "【itself 它自己】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": true,
+          "mark": "【yourself 你自己】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "specially",
+          "gloss": "特别地",
+          "first": false,
+          "mark": "specially【特别地】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "yogurt",
+          "gloss": "酸奶酪",
+          "first": false,
+          "mark": "yogurt【酸奶酪】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "yogurt",
+          "gloss": "酸奶酪",
+          "first": false,
+          "mark": "yogurt【酸奶酪】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "specially",
+          "gloss": "特别地",
+          "first": false,
+          "mark": "specially【特别地】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "yogurt",
+          "gloss": "酸奶酪",
+          "first": false,
+          "mark": "yogurt【酸奶酪】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "specially",
+          "gloss": "特别地",
+          "first": false,
+          "mark": "specially【特别地】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "yogurt",
+          "gloss": "酸奶酪",
+          "first": false,
+          "mark": "yogurt【酸奶酪】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "specially",
+          "gloss": "特别地",
+          "first": false,
+          "mark": "specially【特别地】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "yogurt",
+          "gloss": "酸奶酪",
+          "first": false,
+          "mark": "yogurt【酸奶酪】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "specially",
+          "gloss": "特别地",
+          "first": false,
+          "mark": "specially【特别地】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "cola",
+          "gloss": "可乐",
+          "first": false,
+          "mark": "cola【可乐】"
+        },
+        {
+          "word": "july",
+          "gloss": "七月",
+          "first": false,
+          "mark": "july【七月】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "yogurt",
+          "gloss": "酸奶酪",
+          "first": false,
+          "mark": "yogurt【酸奶酪】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "yourself",
+          "gloss": "你自己",
+          "first": false,
+          "mark": "yourself【你自己】"
+        },
+        {
+          "word": "scientist",
+          "gloss": "科学家",
+          "first": false,
+          "mark": "scientist【科学家】"
+        },
+        {
+          "word": "specially",
+          "gloss": "特别地",
+          "first": false,
+          "mark": "specially【特别地】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cola",
+      "gloss": "可乐",
+      "first_ch": 2
+    },
+    {
+      "word": "july",
+      "gloss": "七月",
+      "first_ch": 1
+    },
+    {
+      "word": "meat",
+      "gloss": "肉",
+      "first_ch": 1
+    },
+    {
+      "word": "juice",
+      "gloss": "汁",
+      "first_ch": 1
+    },
+    {
+      "word": "music",
+      "gloss": "音乐",
+      "first_ch": 1
+    },
+    {
+      "word": "panda",
+      "gloss": "熊猫",
+      "first_ch": 1
+    },
+    {
+      "word": "photo",
+      "gloss": "照片",
+      "first_ch": 1
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "itself",
+      "gloss": "它自己",
+      "first_ch": 2
+    },
+    {
+      "word": "yogurt",
+      "gloss": "酸奶酪",
+      "first_ch": 1
+    },
+    {
+      "word": "careful",
+      "gloss": "仔细的",
+      "first_ch": 1
+    },
+    {
+      "word": "oneself",
+      "gloss": "自己",
+      "first_ch": 1
+    },
+    {
+      "word": "teacher",
+      "gloss": "教师",
+      "first_ch": 1
+    },
+    {
+      "word": "tonight",
+      "gloss": "今晚",
+      "first_ch": 1
+    },
+    {
+      "word": "postcard",
+      "gloss": "明信片",
+      "first_ch": 1
+    },
+    {
+      "word": "raincoat",
+      "gloss": "雨衣",
+      "first_ch": 1
+    },
+    {
+      "word": "yourself",
+      "gloss": "你自己",
+      "first_ch": 2
+    },
+    {
+      "word": "scientist",
+      "gloss": "科学家",
+      "first_ch": 1
+    },
+    {
+      "word": "specially",
+      "gloss": "特别地",
+      "first_ch": 1
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 1
+    },
+    {
+      "word": "earthquake",
+      "gloss": "地震",
+      "first_ch": 1
+    },
+    {
+      "word": "girlfriend",
+      "gloss": "女朋友",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,1663 @@
+{
+  "file": "449_重生_重来重启.md",
+  "book_id": "pet_core",
+  "book_title": "剑桥 PET 适配",
+  "novel_title": "重来重启",
+  "genre": "重生",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": true,
+          "mark": "【ever 曾经】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": true,
+          "mark": "【feel 感觉】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": true,
+          "mark": "【five 五】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": true,
+          "mark": "【girl 女孩】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": true,
+          "mark": "【give 弹性】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": true,
+          "mark": "【help 帮忙】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": true,
+          "mark": "【high 高度】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": true,
+          "mark": "【lord 统治者】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": true,
+          "mark": "【lost 失去的】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": true,
+          "mark": "【need 需要】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": true,
+          "mark": "【news 新闻】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": true,
+          "mark": "【over 结束】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": true,
+          "mark": "【part 部分】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": true,
+          "mark": "【word 话】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": true,
+          "mark": "【death 死亡】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": true,
+          "mark": "【doing 行为】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": true,
+          "mark": "【earth 地球】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": true,
+          "mark": "【found 建立】"
+        },
+        {
+          "word": "happy",
+          "gloss": "快乐的",
+          "first": true,
+          "mark": "【happy 快乐的】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": true,
+          "mark": "【money 金钱】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": true,
+          "mark": "【night 夜】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": true,
+          "mark": "【start 惊起】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": true,
+          "mark": "【world 世界】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": true,
+          "mark": "【called 被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": true,
+          "mark": "【dinner 晚餐】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": true,
+          "mark": "【killed 被杀死的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": true,
+          "mark": "【million 百万】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": true,
+          "mark": "【picture 图画】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": true,
+          "mark": "【trouble 烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": true,
+          "mark": "【call 呼叫】"
+        },
+        {
+          "word": "into",
+          "gloss": "进入",
+          "first": true,
+          "mark": "【into 进入】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": true,
+          "mark": "【along 平行地】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": true,
+          "mark": "【smell 味道】"
+        },
+        {
+          "word": "thought",
+          "gloss": "想法",
+          "first": true,
+          "mark": "【thought 想法】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "happy",
+          "gloss": "快乐的",
+          "first": false,
+          "mark": "happy【快乐的】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "into",
+          "gloss": "进入",
+          "first": false,
+          "mark": "into【进入】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "happy",
+          "gloss": "快乐的",
+          "first": false,
+          "mark": "happy【快乐的】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "thought",
+          "gloss": "想法",
+          "first": false,
+          "mark": "thought【想法】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "into",
+          "gloss": "进入",
+          "first": false,
+          "mark": "into【进入】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "happy",
+          "gloss": "快乐的",
+          "first": false,
+          "mark": "happy【快乐的】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "thought",
+          "gloss": "想法",
+          "first": false,
+          "mark": "thought【想法】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "into",
+          "gloss": "进入",
+          "first": false,
+          "mark": "into【进入】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "happy",
+          "gloss": "快乐的",
+          "first": false,
+          "mark": "happy【快乐的】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "thought",
+          "gloss": "想法",
+          "first": false,
+          "mark": "thought【想法】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "into",
+          "gloss": "进入",
+          "first": false,
+          "mark": "into【进入】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "thought",
+          "gloss": "想法",
+          "first": false,
+          "mark": "thought【想法】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "into",
+          "gloss": "进入",
+          "first": false,
+          "mark": "into【进入】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "happy",
+          "gloss": "快乐的",
+          "first": false,
+          "mark": "happy【快乐的】"
+        },
+        {
+          "word": "night",
+          "gloss": "夜",
+          "first": false,
+          "mark": "night【夜】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "thought",
+          "gloss": "想法",
+          "first": false,
+          "mark": "thought【想法】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "call",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call【呼叫】"
+        },
+        {
+          "word": "ever",
+          "gloss": "曾经",
+          "first": false,
+          "mark": "ever【曾经】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "girl",
+          "gloss": "女孩",
+          "first": false,
+          "mark": "girl【女孩】"
+        },
+        {
+          "word": "give",
+          "gloss": "弹性",
+          "first": false,
+          "mark": "give【弹性】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "into",
+          "gloss": "进入",
+          "first": false,
+          "mark": "into【进入】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "need",
+          "gloss": "需要",
+          "first": false,
+          "mark": "need【需要】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "happy",
+          "gloss": "快乐的",
+          "first": false,
+          "mark": "happy【快乐的】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "start",
+          "gloss": "惊起",
+          "first": false,
+          "mark": "start【惊起】"
+        },
+        {
+          "word": "world",
+          "gloss": "世界",
+          "first": false,
+          "mark": "world【世界】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "killed",
+          "gloss": "被杀死的",
+          "first": false,
+          "mark": "killed【被杀死的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "thought",
+          "gloss": "想法",
+          "first": false,
+          "mark": "thought【想法】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "call",
+      "gloss": "呼叫",
+      "first_ch": 2
+    },
+    {
+      "word": "ever",
+      "gloss": "曾经",
+      "first_ch": 1
+    },
+    {
+      "word": "feel",
+      "gloss": "感觉",
+      "first_ch": 1
+    },
+    {
+      "word": "five",
+      "gloss": "五",
+      "first_ch": 1
+    },
+    {
+      "word": "girl",
+      "gloss": "女孩",
+      "first_ch": 1
+    },
+    {
+      "word": "give",
+      "gloss": "弹性",
+      "first_ch": 1
+    },
+    {
+      "word": "help",
+      "gloss": "帮忙",
+      "first_ch": 1
+    },
+    {
+      "word": "high",
+      "gloss": "高度",
+      "first_ch": 1
+    },
+    {
+      "word": "into",
+      "gloss": "进入",
+      "first_ch": 2
+    },
+    {
+      "word": "lord",
+      "gloss": "统治者",
+      "first_ch": 1
+    },
+    {
+      "word": "lost",
+      "gloss": "失去的",
+      "first_ch": 1
+    },
+    {
+      "word": "need",
+      "gloss": "需要",
+      "first_ch": 1
+    },
+    {
+      "word": "news",
+      "gloss": "新闻",
+      "first_ch": 1
+    },
+    {
+      "word": "over",
+      "gloss": "结束",
+      "first_ch": 1
+    },
+    {
+      "word": "part",
+      "gloss": "部分",
+      "first_ch": 1
+    },
+    {
+      "word": "word",
+      "gloss": "话",
+      "first_ch": 1
+    },
+    {
+      "word": "along",
+      "gloss": "平行地",
+      "first_ch": 2
+    },
+    {
+      "word": "death",
+      "gloss": "死亡",
+      "first_ch": 1
+    },
+    {
+      "word": "doing",
+      "gloss": "行为",
+      "first_ch": 1
+    },
+    {
+      "word": "earth",
+      "gloss": "地球",
+      "first_ch": 1
+    },
+    {
+      "word": "found",
+      "gloss": "建立",
+      "first_ch": 1
+    },
+    {
+      "word": "happy",
+      "gloss": "快乐的",
+      "first_ch": 1
+    },
+    {
+      "word": "money",
+      "gloss": "金钱",
+      "first_ch": 1
+    },
+    {
+      "word": "night",
+      "gloss": "夜",
+      "first_ch": 1
+    },
+    {
+      "word": "smell",
+      "gloss": "味道",
+      "first_ch": 2
+    },
+    {
+      "word": "start",
+      "gloss": "惊起",
+      "first_ch": 1
+    },
+    {
+      "word": "world",
+      "gloss": "世界",
+      "first_ch": 1
+    },
+    {
+      "word": "called",
+      "gloss": "被呼叫的",
+      "first_ch": 1
+    },
+    {
+      "word": "dinner",
+      "gloss": "晚餐",
+      "first_ch": 1
+    },
+    {
+      "word": "killed",
+      "gloss": "被杀死的",
+      "first_ch": 1
+    },
+    {
+      "word": "million",
+      "gloss": "百万",
+      "first_ch": 1
+    },
+    {
+      "word": "picture",
+      "gloss": "图画",
+      "first_ch": 1
+    },
+    {
+      "word": "thought",
+      "gloss": "想法",
+      "first_ch": 2
+    },
+    {
+      "word": "trouble",
+      "gloss": "烦恼",
+      "first_ch": 1
+    }
+  ]
+}

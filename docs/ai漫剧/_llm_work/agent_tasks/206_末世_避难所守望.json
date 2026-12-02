@@ -1,0 +1,1663 @@
+{
+  "file": "206_末世_避难所守望.md",
+  "book_id": "lilinji_31dc2ca46c3d9313",
+  "book_title": "星火最新高考必备",
+  "novel_title": "避难所守望",
+  "genre": "末世",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": true,
+          "mark": "【beer 啤酒】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": true,
+          "mark": "【bible 有权威的书】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": true,
+          "mark": "【cigar 雪茄】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": true,
+          "mark": "【adverb 副词】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": true,
+          "mark": "【ampere 安培】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": true,
+          "mark": "【canada 加拿大】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": true,
+          "mark": "【caught 捕捉】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": true,
+          "mark": "【airmail 航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": true,
+          "mark": "【algebra 代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【baggage 行李】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": true,
+          "mark": "【bathtub 浴缸】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": true,
+          "mark": "【biscuit 小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": true,
+          "mark": "【booklet 小册子】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": true,
+          "mark": "【brewery 啤酒厂】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": true,
+          "mark": "【careful 仔细的】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": true,
+          "mark": "【chiefly 主要地】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": true,
+          "mark": "【accustom 使习惯于】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": true,
+          "mark": "【appetite 食欲】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": true,
+          "mark": "【astonish 使惊讶】"
+        },
+        {
+          "word": "backache",
+          "gloss": "背痛",
+          "first": true,
+          "mark": "【backache 背痛】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": true,
+          "mark": "【basement 地下室】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【brochure 手册】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": true,
+          "mark": "【abundance 充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": true,
+          "mark": "【afterward 以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminium 铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": true,
+          "mark": "【antarctic 南极的】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": true,
+          "mark": "【attentive 留意的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": true,
+          "mark": "【cafeteria 自助餐厅】"
+        },
+        {
+          "word": "centilitre",
+          "gloss": "厘升",
+          "first": true,
+          "mark": "【centilitre 厘升】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": true,
+          "mark": "【army 陆军】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": true,
+          "mark": "【cheery 愉快的】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": true,
+          "mark": "【burglar 夜贼】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": true,
+          "mark": "【bookshop 书店】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": true,
+          "mark": "【certainly 当然】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "backache",
+          "gloss": "背痛",
+          "first": false,
+          "mark": "backache【背痛】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "backache",
+          "gloss": "背痛",
+          "first": false,
+          "mark": "backache【背痛】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "centilitre",
+          "gloss": "厘升",
+          "first": false,
+          "mark": "centilitre【厘升】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "backache",
+          "gloss": "背痛",
+          "first": false,
+          "mark": "backache【背痛】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "centilitre",
+          "gloss": "厘升",
+          "first": false,
+          "mark": "centilitre【厘升】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "backache",
+          "gloss": "背痛",
+          "first": false,
+          "mark": "backache【背痛】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "centilitre",
+          "gloss": "厘升",
+          "first": false,
+          "mark": "centilitre【厘升】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "backache",
+          "gloss": "背痛",
+          "first": false,
+          "mark": "backache【背痛】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "centilitre",
+          "gloss": "厘升",
+          "first": false,
+          "mark": "centilitre【厘升】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "centilitre",
+          "gloss": "厘升",
+          "first": false,
+          "mark": "centilitre【厘升】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "bathtub",
+          "gloss": "浴缸",
+          "first": false,
+          "mark": "bathtub【浴缸】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "backache",
+          "gloss": "背痛",
+          "first": false,
+          "mark": "backache【背痛】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "certainly",
+          "gloss": "当然",
+          "first": false,
+          "mark": "certainly【当然】"
+        },
+        {
+          "word": "centilitre",
+          "gloss": "厘升",
+          "first": false,
+          "mark": "centilitre【厘升】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "army",
+      "gloss": "陆军",
+      "first_ch": 2
+    },
+    {
+      "word": "beer",
+      "gloss": "啤酒",
+      "first_ch": 1
+    },
+    {
+      "word": "bible",
+      "gloss": "有权威的书",
+      "first_ch": 1
+    },
+    {
+      "word": "cigar",
+      "gloss": "雪茄",
+      "first_ch": 1
+    },
+    {
+      "word": "adverb",
+      "gloss": "副词",
+      "first_ch": 1
+    },
+    {
+      "word": "ampere",
+      "gloss": "安培",
+      "first_ch": 1
+    },
+    {
+      "word": "canada",
+      "gloss": "加拿大",
+      "first_ch": 1
+    },
+    {
+      "word": "caught",
+      "gloss": "捕捉",
+      "first_ch": 1
+    },
+    {
+      "word": "cheery",
+      "gloss": "愉快的",
+      "first_ch": 2
+    },
+    {
+      "word": "airmail",
+      "gloss": "航空邮件",
+      "first_ch": 1
+    },
+    {
+      "word": "algebra",
+      "gloss": "代数学",
+      "first_ch": 1
+    },
+    {
+      "word": "baggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "bathtub",
+      "gloss": "浴缸",
+      "first_ch": 1
+    },
+    {
+      "word": "biscuit",
+      "gloss": "小点心",
+      "first_ch": 1
+    },
+    {
+      "word": "booklet",
+      "gloss": "小册子",
+      "first_ch": 1
+    },
+    {
+      "word": "brewery",
+      "gloss": "啤酒厂",
+      "first_ch": 1
+    },
+    {
+      "word": "burglar",
+      "gloss": "夜贼",
+      "first_ch": 2
+    },
+    {
+      "word": "careful",
+      "gloss": "仔细的",
+      "first_ch": 1
+    },
+    {
+      "word": "chiefly",
+      "gloss": "主要地",
+      "first_ch": 1
+    },
+    {
+      "word": "accustom",
+      "gloss": "使习惯于",
+      "first_ch": 1
+    },
+    {
+      "word": "appetite",
+      "gloss": "食欲",
+      "first_ch": 1
+    },
+    {
+      "word": "astonish",
+      "gloss": "使惊讶",
+      "first_ch": 1
+    },
+    {
+      "word": "backache",
+      "gloss": "背痛",
+      "first_ch": 1
+    },
+    {
+      "word": "basement",
+      "gloss": "地下室",
+      "first_ch": 1
+    },
+    {
+      "word": "bookshop",
+      "gloss": "书店",
+      "first_ch": 2
+    },
+    {
+      "word": "brochure",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "abundance",
+      "gloss": "充裕",
+      "first_ch": 1
+    },
+    {
+      "word": "afterward",
+      "gloss": "以后",
+      "first_ch": 1
+    },
+    {
+      "word": "aluminium",
+      "gloss": "铝",
+      "first_ch": 1
+    },
+    {
+      "word": "antarctic",
+      "gloss": "南极的",
+      "first_ch": 1
+    },
+    {
+      "word": "attentive",
+      "gloss": "留意的",
+      "first_ch": 1
+    },
+    {
+      "word": "cafeteria",
+      "gloss": "自助餐厅",
+      "first_ch": 1
+    },
+    {
+      "word": "certainly",
+      "gloss": "当然",
+      "first_ch": 2
+    },
+    {
+      "word": "centilitre",
+      "gloss": "厘升",
+      "first_ch": 1
+    }
+  ]
+}

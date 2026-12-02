@@ -1,0 +1,1663 @@
+{
+  "file": "135_修仙_石阶之后.md",
+  "book_id": "highfreq_2000",
+  "book_title": "常用 2000 词",
+  "novel_title": "石阶之后",
+  "genre": "修仙",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": true,
+          "mark": "【dead 死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": true,
+          "mark": "【down 向下的】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": true,
+          "mark": "【fire 火】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": true,
+          "mark": "【from 从】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": true,
+          "mark": "【hand 手】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": true,
+          "mark": "【high 高度】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": true,
+          "mark": "【kind 种类】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": true,
+          "mark": "【lost 失去的】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": true,
+          "mark": "【love 爱】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": true,
+          "mark": "【part 部分】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": true,
+          "mark": "【sign 符号】"
+        },
+        {
+          "word": "well",
+          "gloss": "井",
+          "first": true,
+          "mark": "【well 井】"
+        },
+        {
+          "word": "your",
+          "gloss": "你的",
+          "first": true,
+          "mark": "【your 你的】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": true,
+          "mark": "【along 平行地】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": true,
+          "mark": "【found 建立】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": true,
+          "mark": "【hello 喂】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": true,
+          "mark": "【light 光】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": true,
+          "mark": "【money 金钱】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": true,
+          "mark": "【never 从不】"
+        },
+        {
+          "word": "right",
+          "gloss": "权利",
+          "first": true,
+          "mark": "【right 权利】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": true,
+          "mark": "【smell 味道】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": true,
+          "mark": "【around 包围】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": true,
+          "mark": "【called 被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": true,
+          "mark": "【dinner 晚餐】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": true,
+          "mark": "【excuse 原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": true,
+          "mark": "【friend 朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": true,
+          "mark": "【people 人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": true,
+          "mark": "【school 学校】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": true,
+          "mark": "【million 百万】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": true,
+          "mark": "【body 身体】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": true,
+          "mark": "【line 列】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": true,
+          "mark": "【doing 行为】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": true,
+          "mark": "【thank 谢意】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "well",
+          "gloss": "井",
+          "first": false,
+          "mark": "well【井】"
+        },
+        {
+          "word": "your",
+          "gloss": "你的",
+          "first": false,
+          "mark": "your【你的】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "right",
+          "gloss": "权利",
+          "first": false,
+          "mark": "right【权利】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "well",
+          "gloss": "井",
+          "first": false,
+          "mark": "well【井】"
+        },
+        {
+          "word": "your",
+          "gloss": "你的",
+          "first": false,
+          "mark": "your【你的】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "right",
+          "gloss": "权利",
+          "first": false,
+          "mark": "right【权利】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "well",
+          "gloss": "井",
+          "first": false,
+          "mark": "well【井】"
+        },
+        {
+          "word": "your",
+          "gloss": "你的",
+          "first": false,
+          "mark": "your【你的】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "right",
+          "gloss": "权利",
+          "first": false,
+          "mark": "right【权利】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "well",
+          "gloss": "井",
+          "first": false,
+          "mark": "well【井】"
+        },
+        {
+          "word": "your",
+          "gloss": "你的",
+          "first": false,
+          "mark": "your【你的】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "right",
+          "gloss": "权利",
+          "first": false,
+          "mark": "right【权利】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "your",
+          "gloss": "你的",
+          "first": false,
+          "mark": "your【你的】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "right",
+          "gloss": "权利",
+          "first": false,
+          "mark": "right【权利】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "well",
+          "gloss": "井",
+          "first": false,
+          "mark": "well【井】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "school",
+          "gloss": "学校",
+          "first": false,
+          "mark": "school【学校】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "dead",
+          "gloss": "死的",
+          "first": false,
+          "mark": "dead【死的】"
+        },
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "hand",
+          "gloss": "手",
+          "first": false,
+          "mark": "hand【手】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "part",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part【部分】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "well",
+          "gloss": "井",
+          "first": false,
+          "mark": "well【井】"
+        },
+        {
+          "word": "your",
+          "gloss": "你的",
+          "first": false,
+          "mark": "your【你的】"
+        },
+        {
+          "word": "doing",
+          "gloss": "行为",
+          "first": false,
+          "mark": "doing【行为】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "hello",
+          "gloss": "喂",
+          "first": false,
+          "mark": "hello【喂】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "never",
+          "gloss": "从不",
+          "first": false,
+          "mark": "never【从不】"
+        },
+        {
+          "word": "right",
+          "gloss": "权利",
+          "first": false,
+          "mark": "right【权利】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "excuse",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "excuse【原谅】"
+        },
+        {
+          "word": "friend",
+          "gloss": "朋友",
+          "first": false,
+          "mark": "friend【朋友】"
+        },
+        {
+          "word": "people",
+          "gloss": "人",
+          "first": false,
+          "mark": "people【人】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "body",
+      "gloss": "身体",
+      "first_ch": 2
+    },
+    {
+      "word": "dead",
+      "gloss": "死的",
+      "first_ch": 1
+    },
+    {
+      "word": "down",
+      "gloss": "向下的",
+      "first_ch": 1
+    },
+    {
+      "word": "fire",
+      "gloss": "火",
+      "first_ch": 1
+    },
+    {
+      "word": "from",
+      "gloss": "从",
+      "first_ch": 1
+    },
+    {
+      "word": "hand",
+      "gloss": "手",
+      "first_ch": 1
+    },
+    {
+      "word": "high",
+      "gloss": "高度",
+      "first_ch": 1
+    },
+    {
+      "word": "kind",
+      "gloss": "种类",
+      "first_ch": 1
+    },
+    {
+      "word": "line",
+      "gloss": "列",
+      "first_ch": 2
+    },
+    {
+      "word": "lost",
+      "gloss": "失去的",
+      "first_ch": 1
+    },
+    {
+      "word": "love",
+      "gloss": "爱",
+      "first_ch": 1
+    },
+    {
+      "word": "part",
+      "gloss": "部分",
+      "first_ch": 1
+    },
+    {
+      "word": "sign",
+      "gloss": "符号",
+      "first_ch": 1
+    },
+    {
+      "word": "well",
+      "gloss": "井",
+      "first_ch": 1
+    },
+    {
+      "word": "your",
+      "gloss": "你的",
+      "first_ch": 1
+    },
+    {
+      "word": "along",
+      "gloss": "平行地",
+      "first_ch": 1
+    },
+    {
+      "word": "doing",
+      "gloss": "行为",
+      "first_ch": 2
+    },
+    {
+      "word": "found",
+      "gloss": "建立",
+      "first_ch": 1
+    },
+    {
+      "word": "hello",
+      "gloss": "喂",
+      "first_ch": 1
+    },
+    {
+      "word": "light",
+      "gloss": "光",
+      "first_ch": 1
+    },
+    {
+      "word": "money",
+      "gloss": "金钱",
+      "first_ch": 1
+    },
+    {
+      "word": "never",
+      "gloss": "从不",
+      "first_ch": 1
+    },
+    {
+      "word": "right",
+      "gloss": "权利",
+      "first_ch": 1
+    },
+    {
+      "word": "smell",
+      "gloss": "味道",
+      "first_ch": 1
+    },
+    {
+      "word": "thank",
+      "gloss": "谢意",
+      "first_ch": 2
+    },
+    {
+      "word": "around",
+      "gloss": "包围",
+      "first_ch": 1
+    },
+    {
+      "word": "called",
+      "gloss": "被呼叫的",
+      "first_ch": 1
+    },
+    {
+      "word": "dinner",
+      "gloss": "晚餐",
+      "first_ch": 1
+    },
+    {
+      "word": "excuse",
+      "gloss": "原谅",
+      "first_ch": 1
+    },
+    {
+      "word": "friend",
+      "gloss": "朋友",
+      "first_ch": 1
+    },
+    {
+      "word": "people",
+      "gloss": "人",
+      "first_ch": 1
+    },
+    {
+      "word": "school",
+      "gloss": "学校",
+      "first_ch": 1
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 2
+    },
+    {
+      "word": "million",
+      "gloss": "百万",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,4342 @@
+{
+  "file": "415_末世_幸存以北.md",
+  "book_id": "lilinji_f0625c53a7930122",
+  "book_title": "2019考博词汇周计划",
+  "novel_title": "幸存以北",
+  "genre": "末世",
+  "level": "C2",
+  "cap": 80,
+  "target_words": 91,
+  "actual_words": 91,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": true,
+          "mark": "【deer 鹿】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": true,
+          "mark": "【exam 考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": true,
+          "mark": "【food 食物】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": true,
+          "mark": "【lung 肺】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": true,
+          "mark": "【poem 诗】"
+        },
+        {
+          "word": "creek",
+          "gloss": "小溪",
+          "first": true,
+          "mark": "【creek 小溪】"
+        },
+        {
+          "word": "greed",
+          "gloss": "贪婪",
+          "first": true,
+          "mark": "【greed 贪婪】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": true,
+          "mark": "【march 三月】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": true,
+          "mark": "【naval 海军的】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": true,
+          "mark": "【photo 照片】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": true,
+          "mark": "【pizza 比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": true,
+          "mark": "【salad 色拉】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": true,
+          "mark": "【thief 小偷】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": true,
+          "mark": "【tiger 老虎】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": true,
+          "mark": "【indoor 室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": true,
+          "mark": "【lawyer 律师】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": true,
+          "mark": "【mutton 羊肉】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": true,
+          "mark": "【racial 种族的】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": true,
+          "mark": "【recent 最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": true,
+          "mark": "【slogan 标语】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": true,
+          "mark": "【sunset 日落】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": true,
+          "mark": "【writer 作家】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": true,
+          "mark": "【ailment 小病】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": true,
+          "mark": "【burglar 夜贼】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": true,
+          "mark": "【chimney 烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": true,
+          "mark": "【courage 勇气】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": true,
+          "mark": "【dioxide 二氧化物】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": true,
+          "mark": "【drought 干旱】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": true,
+          "mark": "【equator 赤道】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": true,
+          "mark": "【grammar 语法】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": true,
+          "mark": "【habitat 栖息地】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": true,
+          "mark": "【handset 手机】"
+        },
+        {
+          "word": "midwest",
+          "gloss": "美国的中西部",
+          "first": true,
+          "mark": "【midwest 美国的中西部】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": true,
+          "mark": "【peasant 农民】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": true,
+          "mark": "【seaweed 海藻】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": true,
+          "mark": "【someone 有人】"
+        },
+        {
+          "word": "tuesday",
+          "gloss": "星期二",
+          "first": true,
+          "mark": "【tuesday 星期二】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【airplane 飞机】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": true,
+          "mark": "【cemetery 墓地】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": true,
+          "mark": "【customer 顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": true,
+          "mark": "【database 数据库】"
+        },
+        {
+          "word": "enquirer",
+          "gloss": "寻问者",
+          "first": true,
+          "mark": "【enquirer 寻问者】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": true,
+          "mark": "【eyesight 视力】"
+        },
+        {
+          "word": "lecturer",
+          "gloss": "讲师",
+          "first": true,
+          "mark": "【lecturer 讲师】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": true,
+          "mark": "【november 十一月】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": true,
+          "mark": "【overcoat 大衣】"
+        },
+        {
+          "word": "printing",
+          "gloss": "印刷",
+          "first": true,
+          "mark": "【printing 印刷】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": true,
+          "mark": "【reviewer 评论者】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": true,
+          "mark": "【saturday 星期六】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": true,
+          "mark": "【suitcase 手提箱】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【aeroplane 飞机】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": true,
+          "mark": "【astronomy 天文学】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": true,
+          "mark": "【biologist 生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": true,
+          "mark": "【briefcase 公文包】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": true,
+          "mark": "【communism 共产主义】"
+        },
+        {
+          "word": "courtroom",
+          "gloss": "法庭",
+          "first": true,
+          "mark": "【courtroom 法庭】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": true,
+          "mark": "【elsewhere 在别处】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": true,
+          "mark": "【longitude 经度】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": true,
+          "mark": "【motorbike 摩托车】"
+        },
+        {
+          "word": "paperwork",
+          "gloss": "文书工作",
+          "first": true,
+          "mark": "【paperwork 文书工作】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": true,
+          "mark": "【pollution 污染】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": true,
+          "mark": "【spaceship 宇宙飞船】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": true,
+          "mark": "【wednesday 星期三】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": true,
+          "mark": "【bankruptcy 破产】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": true,
+          "mark": "【dictionary 字典】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": true,
+          "mark": "【earthquake 地震】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": true,
+          "mark": "【microscope 显微镜】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": true,
+          "mark": "【parliament 议会】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": true,
+          "mark": "【precedence 优先】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": true,
+          "mark": "【shopkeeper 店主】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": true,
+          "mark": "【strawberry 草莓】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": true,
+          "mark": "【volleyball 排球】"
+        },
+        {
+          "word": "watermelon",
+          "gloss": "西瓜",
+          "first": true,
+          "mark": "【watermelon 西瓜】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": true,
+          "mark": "【army 陆军】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": true,
+          "mark": "【kneel 跪下】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": true,
+          "mark": "【width 宽度】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": true,
+          "mark": "【monday 星期一】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": true,
+          "mark": "【booklet 小册子】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": true,
+          "mark": "【freeway 高速公路】"
+        },
+        {
+          "word": "tourism",
+          "gloss": "旅游业",
+          "first": true,
+          "mark": "【tourism 旅游业】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": true,
+          "mark": "【hospital 医院】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": true,
+          "mark": "【textbook 教科书】"
+        },
+        {
+          "word": "humankind",
+          "gloss": "人类",
+          "first": true,
+          "mark": "【humankind 人类】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": true,
+          "mark": "【basketball 篮球】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": true,
+          "mark": "【typewriter 打字机】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "creek",
+          "gloss": "小溪",
+          "first": false,
+          "mark": "creek【小溪】"
+        },
+        {
+          "word": "greed",
+          "gloss": "贪婪",
+          "first": false,
+          "mark": "greed【贪婪】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "midwest",
+          "gloss": "美国的中西部",
+          "first": false,
+          "mark": "midwest【美国的中西部】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "enquirer",
+          "gloss": "寻问者",
+          "first": false,
+          "mark": "enquirer【寻问者】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "printing",
+          "gloss": "印刷",
+          "first": false,
+          "mark": "printing【印刷】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "courtroom",
+          "gloss": "法庭",
+          "first": false,
+          "mark": "courtroom【法庭】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "paperwork",
+          "gloss": "文书工作",
+          "first": false,
+          "mark": "paperwork【文书工作】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "watermelon",
+          "gloss": "西瓜",
+          "first": false,
+          "mark": "watermelon【西瓜】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "creek",
+          "gloss": "小溪",
+          "first": false,
+          "mark": "creek【小溪】"
+        },
+        {
+          "word": "greed",
+          "gloss": "贪婪",
+          "first": false,
+          "mark": "greed【贪婪】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "midwest",
+          "gloss": "美国的中西部",
+          "first": false,
+          "mark": "midwest【美国的中西部】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "tourism",
+          "gloss": "旅游业",
+          "first": false,
+          "mark": "tourism【旅游业】"
+        },
+        {
+          "word": "tuesday",
+          "gloss": "星期二",
+          "first": false,
+          "mark": "tuesday【星期二】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "enquirer",
+          "gloss": "寻问者",
+          "first": false,
+          "mark": "enquirer【寻问者】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "lecturer",
+          "gloss": "讲师",
+          "first": false,
+          "mark": "lecturer【讲师】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "printing",
+          "gloss": "印刷",
+          "first": false,
+          "mark": "printing【印刷】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "courtroom",
+          "gloss": "法庭",
+          "first": false,
+          "mark": "courtroom【法庭】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "humankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "humankind【人类】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "paperwork",
+          "gloss": "文书工作",
+          "first": false,
+          "mark": "paperwork【文书工作】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "creek",
+          "gloss": "小溪",
+          "first": false,
+          "mark": "creek【小溪】"
+        },
+        {
+          "word": "greed",
+          "gloss": "贪婪",
+          "first": false,
+          "mark": "greed【贪婪】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "midwest",
+          "gloss": "美国的中西部",
+          "first": false,
+          "mark": "midwest【美国的中西部】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "tourism",
+          "gloss": "旅游业",
+          "first": false,
+          "mark": "tourism【旅游业】"
+        },
+        {
+          "word": "tuesday",
+          "gloss": "星期二",
+          "first": false,
+          "mark": "tuesday【星期二】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "enquirer",
+          "gloss": "寻问者",
+          "first": false,
+          "mark": "enquirer【寻问者】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "lecturer",
+          "gloss": "讲师",
+          "first": false,
+          "mark": "lecturer【讲师】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "printing",
+          "gloss": "印刷",
+          "first": false,
+          "mark": "printing【印刷】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "courtroom",
+          "gloss": "法庭",
+          "first": false,
+          "mark": "courtroom【法庭】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "humankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "humankind【人类】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        },
+        {
+          "word": "watermelon",
+          "gloss": "西瓜",
+          "first": false,
+          "mark": "watermelon【西瓜】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "creek",
+          "gloss": "小溪",
+          "first": false,
+          "mark": "creek【小溪】"
+        },
+        {
+          "word": "greed",
+          "gloss": "贪婪",
+          "first": false,
+          "mark": "greed【贪婪】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "tourism",
+          "gloss": "旅游业",
+          "first": false,
+          "mark": "tourism【旅游业】"
+        },
+        {
+          "word": "tuesday",
+          "gloss": "星期二",
+          "first": false,
+          "mark": "tuesday【星期二】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "enquirer",
+          "gloss": "寻问者",
+          "first": false,
+          "mark": "enquirer【寻问者】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "lecturer",
+          "gloss": "讲师",
+          "first": false,
+          "mark": "lecturer【讲师】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "courtroom",
+          "gloss": "法庭",
+          "first": false,
+          "mark": "courtroom【法庭】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "humankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "humankind【人类】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "paperwork",
+          "gloss": "文书工作",
+          "first": false,
+          "mark": "paperwork【文书工作】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        },
+        {
+          "word": "watermelon",
+          "gloss": "西瓜",
+          "first": false,
+          "mark": "watermelon【西瓜】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "creek",
+          "gloss": "小溪",
+          "first": false,
+          "mark": "creek【小溪】"
+        },
+        {
+          "word": "greed",
+          "gloss": "贪婪",
+          "first": false,
+          "mark": "greed【贪婪】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "midwest",
+          "gloss": "美国的中西部",
+          "first": false,
+          "mark": "midwest【美国的中西部】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "tourism",
+          "gloss": "旅游业",
+          "first": false,
+          "mark": "tourism【旅游业】"
+        },
+        {
+          "word": "tuesday",
+          "gloss": "星期二",
+          "first": false,
+          "mark": "tuesday【星期二】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "enquirer",
+          "gloss": "寻问者",
+          "first": false,
+          "mark": "enquirer【寻问者】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "lecturer",
+          "gloss": "讲师",
+          "first": false,
+          "mark": "lecturer【讲师】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "printing",
+          "gloss": "印刷",
+          "first": false,
+          "mark": "printing【印刷】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "courtroom",
+          "gloss": "法庭",
+          "first": false,
+          "mark": "courtroom【法庭】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "humankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "humankind【人类】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "paperwork",
+          "gloss": "文书工作",
+          "first": false,
+          "mark": "paperwork【文书工作】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        },
+        {
+          "word": "watermelon",
+          "gloss": "西瓜",
+          "first": false,
+          "mark": "watermelon【西瓜】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "greed",
+          "gloss": "贪婪",
+          "first": false,
+          "mark": "greed【贪婪】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "tiger",
+          "gloss": "老虎",
+          "first": false,
+          "mark": "tiger【老虎】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "midwest",
+          "gloss": "美国的中西部",
+          "first": false,
+          "mark": "midwest【美国的中西部】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "tourism",
+          "gloss": "旅游业",
+          "first": false,
+          "mark": "tourism【旅游业】"
+        },
+        {
+          "word": "tuesday",
+          "gloss": "星期二",
+          "first": false,
+          "mark": "tuesday【星期二】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "lecturer",
+          "gloss": "讲师",
+          "first": false,
+          "mark": "lecturer【讲师】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "printing",
+          "gloss": "印刷",
+          "first": false,
+          "mark": "printing【印刷】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "suitcase",
+          "gloss": "手提箱",
+          "first": false,
+          "mark": "suitcase【手提箱】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "humankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "humankind【人类】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "paperwork",
+          "gloss": "文书工作",
+          "first": false,
+          "mark": "paperwork【文书工作】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        },
+        {
+          "word": "watermelon",
+          "gloss": "西瓜",
+          "first": false,
+          "mark": "watermelon【西瓜】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "creek",
+          "gloss": "小溪",
+          "first": false,
+          "mark": "creek【小溪】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "photo",
+          "gloss": "照片",
+          "first": false,
+          "mark": "photo【照片】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "midwest",
+          "gloss": "美国的中西部",
+          "first": false,
+          "mark": "midwest【美国的中西部】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "seaweed",
+          "gloss": "海藻",
+          "first": false,
+          "mark": "seaweed【海藻】"
+        },
+        {
+          "word": "tourism",
+          "gloss": "旅游业",
+          "first": false,
+          "mark": "tourism【旅游业】"
+        },
+        {
+          "word": "tuesday",
+          "gloss": "星期二",
+          "first": false,
+          "mark": "tuesday【星期二】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "enquirer",
+          "gloss": "寻问者",
+          "first": false,
+          "mark": "enquirer【寻问者】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "lecturer",
+          "gloss": "讲师",
+          "first": false,
+          "mark": "lecturer【讲师】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "overcoat",
+          "gloss": "大衣",
+          "first": false,
+          "mark": "overcoat【大衣】"
+        },
+        {
+          "word": "printing",
+          "gloss": "印刷",
+          "first": false,
+          "mark": "printing【印刷】"
+        },
+        {
+          "word": "reviewer",
+          "gloss": "评论者",
+          "first": false,
+          "mark": "reviewer【评论者】"
+        },
+        {
+          "word": "saturday",
+          "gloss": "星期六",
+          "first": false,
+          "mark": "saturday【星期六】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "courtroom",
+          "gloss": "法庭",
+          "first": false,
+          "mark": "courtroom【法庭】"
+        },
+        {
+          "word": "humankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "humankind【人类】"
+        },
+        {
+          "word": "longitude",
+          "gloss": "经度",
+          "first": false,
+          "mark": "longitude【经度】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "paperwork",
+          "gloss": "文书工作",
+          "first": false,
+          "mark": "paperwork【文书工作】"
+        },
+        {
+          "word": "pollution",
+          "gloss": "污染",
+          "first": false,
+          "mark": "pollution【污染】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "wednesday",
+          "gloss": "星期三",
+          "first": false,
+          "mark": "wednesday【星期三】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "earthquake",
+          "gloss": "地震",
+          "first": false,
+          "mark": "earthquake【地震】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "volleyball",
+          "gloss": "排球",
+          "first": false,
+          "mark": "volleyball【排球】"
+        },
+        {
+          "word": "watermelon",
+          "gloss": "西瓜",
+          "first": false,
+          "mark": "watermelon【西瓜】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "army",
+      "gloss": "陆军",
+      "first_ch": 2
+    },
+    {
+      "word": "deer",
+      "gloss": "鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "exam",
+      "gloss": "考试",
+      "first_ch": 1
+    },
+    {
+      "word": "food",
+      "gloss": "食物",
+      "first_ch": 1
+    },
+    {
+      "word": "lung",
+      "gloss": "肺",
+      "first_ch": 1
+    },
+    {
+      "word": "poem",
+      "gloss": "诗",
+      "first_ch": 1
+    },
+    {
+      "word": "creek",
+      "gloss": "小溪",
+      "first_ch": 1
+    },
+    {
+      "word": "greed",
+      "gloss": "贪婪",
+      "first_ch": 1
+    },
+    {
+      "word": "kneel",
+      "gloss": "跪下",
+      "first_ch": 2
+    },
+    {
+      "word": "march",
+      "gloss": "三月",
+      "first_ch": 1
+    },
+    {
+      "word": "naval",
+      "gloss": "海军的",
+      "first_ch": 1
+    },
+    {
+      "word": "photo",
+      "gloss": "照片",
+      "first_ch": 1
+    },
+    {
+      "word": "pizza",
+      "gloss": "比萨饼",
+      "first_ch": 1
+    },
+    {
+      "word": "salad",
+      "gloss": "色拉",
+      "first_ch": 1
+    },
+    {
+      "word": "thief",
+      "gloss": "小偷",
+      "first_ch": 1
+    },
+    {
+      "word": "tiger",
+      "gloss": "老虎",
+      "first_ch": 1
+    },
+    {
+      "word": "width",
+      "gloss": "宽度",
+      "first_ch": 2
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 1
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "indoor",
+      "gloss": "室内的",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 1
+    },
+    {
+      "word": "lawyer",
+      "gloss": "律师",
+      "first_ch": 1
+    },
+    {
+      "word": "monday",
+      "gloss": "星期一",
+      "first_ch": 2
+    },
+    {
+      "word": "mutton",
+      "gloss": "羊肉",
+      "first_ch": 1
+    },
+    {
+      "word": "racial",
+      "gloss": "种族的",
+      "first_ch": 1
+    },
+    {
+      "word": "recent",
+      "gloss": "最近的",
+      "first_ch": 1
+    },
+    {
+      "word": "slogan",
+      "gloss": "标语",
+      "first_ch": 1
+    },
+    {
+      "word": "sunset",
+      "gloss": "日落",
+      "first_ch": 1
+    },
+    {
+      "word": "writer",
+      "gloss": "作家",
+      "first_ch": 1
+    },
+    {
+      "word": "ailment",
+      "gloss": "小病",
+      "first_ch": 1
+    },
+    {
+      "word": "booklet",
+      "gloss": "小册子",
+      "first_ch": 2
+    },
+    {
+      "word": "burglar",
+      "gloss": "夜贼",
+      "first_ch": 1
+    },
+    {
+      "word": "chimney",
+      "gloss": "烟囱",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "courage",
+      "gloss": "勇气",
+      "first_ch": 1
+    },
+    {
+      "word": "dioxide",
+      "gloss": "二氧化物",
+      "first_ch": 1
+    },
+    {
+      "word": "drought",
+      "gloss": "干旱",
+      "first_ch": 1
+    },
+    {
+      "word": "equator",
+      "gloss": "赤道",
+      "first_ch": 1
+    },
+    {
+      "word": "freeway",
+      "gloss": "高速公路",
+      "first_ch": 2
+    },
+    {
+      "word": "grammar",
+      "gloss": "语法",
+      "first_ch": 1
+    },
+    {
+      "word": "habitat",
+      "gloss": "栖息地",
+      "first_ch": 1
+    },
+    {
+      "word": "handset",
+      "gloss": "手机",
+      "first_ch": 1
+    },
+    {
+      "word": "midwest",
+      "gloss": "美国的中西部",
+      "first_ch": 1
+    },
+    {
+      "word": "peasant",
+      "gloss": "农民",
+      "first_ch": 1
+    },
+    {
+      "word": "seaweed",
+      "gloss": "海藻",
+      "first_ch": 1
+    },
+    {
+      "word": "someone",
+      "gloss": "有人",
+      "first_ch": 1
+    },
+    {
+      "word": "tourism",
+      "gloss": "旅游业",
+      "first_ch": 2
+    },
+    {
+      "word": "tuesday",
+      "gloss": "星期二",
+      "first_ch": 1
+    },
+    {
+      "word": "airplane",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "cemetery",
+      "gloss": "墓地",
+      "first_ch": 1
+    },
+    {
+      "word": "customer",
+      "gloss": "顾客",
+      "first_ch": 1
+    },
+    {
+      "word": "database",
+      "gloss": "数据库",
+      "first_ch": 1
+    },
+    {
+      "word": "enquirer",
+      "gloss": "寻问者",
+      "first_ch": 1
+    },
+    {
+      "word": "eyesight",
+      "gloss": "视力",
+      "first_ch": 1
+    },
+    {
+      "word": "hospital",
+      "gloss": "医院",
+      "first_ch": 2
+    },
+    {
+      "word": "lecturer",
+      "gloss": "讲师",
+      "first_ch": 1
+    },
+    {
+      "word": "november",
+      "gloss": "十一月",
+      "first_ch": 1
+    },
+    {
+      "word": "overcoat",
+      "gloss": "大衣",
+      "first_ch": 1
+    },
+    {
+      "word": "printing",
+      "gloss": "印刷",
+      "first_ch": 1
+    },
+    {
+      "word": "reviewer",
+      "gloss": "评论者",
+      "first_ch": 1
+    },
+    {
+      "word": "saturday",
+      "gloss": "星期六",
+      "first_ch": 1
+    },
+    {
+      "word": "suitcase",
+      "gloss": "手提箱",
+      "first_ch": 1
+    },
+    {
+      "word": "textbook",
+      "gloss": "教科书",
+      "first_ch": 2
+    },
+    {
+      "word": "aeroplane",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomy",
+      "gloss": "天文学",
+      "first_ch": 1
+    },
+    {
+      "word": "biologist",
+      "gloss": "生物学家",
+      "first_ch": 1
+    },
+    {
+      "word": "briefcase",
+      "gloss": "公文包",
+      "first_ch": 1
+    },
+    {
+      "word": "communism",
+      "gloss": "共产主义",
+      "first_ch": 1
+    },
+    {
+      "word": "courtroom",
+      "gloss": "法庭",
+      "first_ch": 1
+    },
+    {
+      "word": "elsewhere",
+      "gloss": "在别处",
+      "first_ch": 1
+    },
+    {
+      "word": "humankind",
+      "gloss": "人类",
+      "first_ch": 2
+    },
+    {
+      "word": "longitude",
+      "gloss": "经度",
+      "first_ch": 1
+    },
+    {
+      "word": "motorbike",
+      "gloss": "摩托车",
+      "first_ch": 1
+    },
+    {
+      "word": "paperwork",
+      "gloss": "文书工作",
+      "first_ch": 1
+    },
+    {
+      "word": "pollution",
+      "gloss": "污染",
+      "first_ch": 1
+    },
+    {
+      "word": "spaceship",
+      "gloss": "宇宙飞船",
+      "first_ch": 1
+    },
+    {
+      "word": "wednesday",
+      "gloss": "星期三",
+      "first_ch": 1
+    },
+    {
+      "word": "bankruptcy",
+      "gloss": "破产",
+      "first_ch": 1
+    },
+    {
+      "word": "basketball",
+      "gloss": "篮球",
+      "first_ch": 2
+    },
+    {
+      "word": "dictionary",
+      "gloss": "字典",
+      "first_ch": 1
+    },
+    {
+      "word": "earthquake",
+      "gloss": "地震",
+      "first_ch": 1
+    },
+    {
+      "word": "microscope",
+      "gloss": "显微镜",
+      "first_ch": 1
+    },
+    {
+      "word": "parliament",
+      "gloss": "议会",
+      "first_ch": 1
+    },
+    {
+      "word": "precedence",
+      "gloss": "优先",
+      "first_ch": 1
+    },
+    {
+      "word": "shopkeeper",
+      "gloss": "店主",
+      "first_ch": 1
+    },
+    {
+      "word": "strawberry",
+      "gloss": "草莓",
+      "first_ch": 1
+    },
+    {
+      "word": "typewriter",
+      "gloss": "打字机",
+      "first_ch": 2
+    },
+    {
+      "word": "volleyball",
+      "gloss": "排球",
+      "first_ch": 1
+    },
+    {
+      "word": "watermelon",
+      "gloss": "西瓜",
+      "first_ch": 1
+    }
+  ]
+}

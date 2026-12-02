@@ -1,0 +1,2744 @@
+{
+  "file": "358_重生_旧路重启.md",
+  "book_id": "lilinji_bbd5e897c52b6f51",
+  "book_title": "专四词汇词以类记",
+  "novel_title": "旧路重启",
+  "genre": "重生",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": true,
+          "mark": "【ankle 踝关节】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": true,
+          "mark": "【expel 驱逐】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": true,
+          "mark": "【salty 咸的】"
+        },
+        {
+          "word": "villa",
+          "gloss": "别墅",
+          "first": true,
+          "mark": "【villa 别墅】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": true,
+          "mark": "【chilli 红辣椒】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": true,
+          "mark": "【cookie 饼干】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": true,
+          "mark": "【nephew 侄子】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": true,
+          "mark": "【rumour 谣言】"
+        },
+        {
+          "word": "sinner",
+          "gloss": "罪人",
+          "first": true,
+          "mark": "【sinner 罪人】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": true,
+          "mark": "【solely 单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": true,
+          "mark": "【sticky 粘的】"
+        },
+        {
+          "word": "tavern",
+          "gloss": "酒馆",
+          "first": true,
+          "mark": "【tavern 酒馆】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "瘤",
+          "first": true,
+          "mark": "【tumour 瘤】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": true,
+          "mark": "【airmail 航空邮件】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": true,
+          "mark": "【antonym 反义词】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": true,
+          "mark": "【bravery 勇敢】"
+        },
+        {
+          "word": "densely",
+          "gloss": "浓密地",
+          "first": true,
+          "mark": "【densely 浓密地】"
+        },
+        {
+          "word": "diction",
+          "gloss": "用语",
+          "first": true,
+          "mark": "【diction 用语】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": true,
+          "mark": "【dignity 尊严】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": true,
+          "mark": "【dustbin 垃圾箱】"
+        },
+        {
+          "word": "haughty",
+          "gloss": "傲慢的",
+          "first": true,
+          "mark": "【haughty 傲慢的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": true,
+          "mark": "【hideous 可怕的】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": true,
+          "mark": "【leaflet 小叶】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": true,
+          "mark": "【malaria 疟疾】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": true,
+          "mark": "【pastime 娱乐】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": true,
+          "mark": "【prolong 延长】"
+        },
+        {
+          "word": "satchel",
+          "gloss": "书包",
+          "first": true,
+          "mark": "【satchel 书包】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": true,
+          "mark": "【bungalow 平房】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": true,
+          "mark": "【definite 一定的】"
+        },
+        {
+          "word": "entirety",
+          "gloss": "全部",
+          "first": true,
+          "mark": "【entirety 全部】"
+        },
+        {
+          "word": "especial",
+          "gloss": "特殊的",
+          "first": true,
+          "mark": "【especial 特殊的】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": true,
+          "mark": "【forehead 额】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": true,
+          "mark": "【fragrant 芳香的】"
+        },
+        {
+          "word": "knapsack",
+          "gloss": "背包",
+          "first": true,
+          "mark": "【knapsack 背包】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": true,
+          "mark": "【passerby 行人】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": true,
+          "mark": "【reappear 再出现】"
+        },
+        {
+          "word": "reliably",
+          "gloss": "可靠地",
+          "first": true,
+          "mark": "【reliably 可靠地】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": true,
+          "mark": "【attentive 留意的】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": true,
+          "mark": "【diagnosis 诊断】"
+        },
+        {
+          "word": "disinfect",
+          "gloss": "将",
+          "first": true,
+          "mark": "【disinfect 将】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": true,
+          "mark": "【gratitude 感谢】"
+        },
+        {
+          "word": "gymnastic",
+          "gloss": "体操的",
+          "first": true,
+          "mark": "【gymnastic 体操的】"
+        },
+        {
+          "word": "shrinkage",
+          "gloss": "收缩",
+          "first": true,
+          "mark": "【shrinkage 收缩】"
+        },
+        {
+          "word": "sunstroke",
+          "gloss": "中暑",
+          "first": true,
+          "mark": "【sunstroke 中暑】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": true,
+          "mark": "【underwear 内衣物】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": true,
+          "mark": "【youngster 年轻人】"
+        },
+        {
+          "word": "abundantly",
+          "gloss": "丰富地",
+          "first": true,
+          "mark": "【abundantly 丰富地】"
+        },
+        {
+          "word": "forecaster",
+          "gloss": "预报员",
+          "first": true,
+          "mark": "【forecaster 预报员】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": true,
+          "mark": "【tear 流泪】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": true,
+          "mark": "【crafty 狡猾的】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": true,
+          "mark": "【vigour 活力】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": true,
+          "mark": "【envious 羡慕的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": true,
+          "mark": "【beverage 饮料】"
+        },
+        {
+          "word": "paralyze",
+          "gloss": "使麻痹",
+          "first": true,
+          "mark": "【paralyze 使麻痹】"
+        },
+        {
+          "word": "graveyard",
+          "gloss": "墓地",
+          "first": true,
+          "mark": "【graveyard 墓地】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": true,
+          "mark": "【hesitation 犹豫】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "villa",
+          "gloss": "别墅",
+          "first": false,
+          "mark": "villa【别墅】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "sinner",
+          "gloss": "罪人",
+          "first": false,
+          "mark": "sinner【罪人】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "tavern",
+          "gloss": "酒馆",
+          "first": false,
+          "mark": "tavern【酒馆】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "瘤",
+          "first": false,
+          "mark": "tumour【瘤】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "densely",
+          "gloss": "浓密地",
+          "first": false,
+          "mark": "densely【浓密地】"
+        },
+        {
+          "word": "diction",
+          "gloss": "用语",
+          "first": false,
+          "mark": "diction【用语】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "satchel",
+          "gloss": "书包",
+          "first": false,
+          "mark": "satchel【书包】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "entirety",
+          "gloss": "全部",
+          "first": false,
+          "mark": "entirety【全部】"
+        },
+        {
+          "word": "especial",
+          "gloss": "特殊的",
+          "first": false,
+          "mark": "especial【特殊的】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "knapsack",
+          "gloss": "背包",
+          "first": false,
+          "mark": "knapsack【背包】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "reliably",
+          "gloss": "可靠地",
+          "first": false,
+          "mark": "reliably【可靠地】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "disinfect",
+          "gloss": "将",
+          "first": false,
+          "mark": "disinfect【将】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "shrinkage",
+          "gloss": "收缩",
+          "first": false,
+          "mark": "shrinkage【收缩】"
+        },
+        {
+          "word": "sunstroke",
+          "gloss": "中暑",
+          "first": false,
+          "mark": "sunstroke【中暑】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "abundantly",
+          "gloss": "丰富地",
+          "first": false,
+          "mark": "abundantly【丰富地】"
+        },
+        {
+          "word": "forecaster",
+          "gloss": "预报员",
+          "first": false,
+          "mark": "forecaster【预报员】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "villa",
+          "gloss": "别墅",
+          "first": false,
+          "mark": "villa【别墅】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "sinner",
+          "gloss": "罪人",
+          "first": false,
+          "mark": "sinner【罪人】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "tavern",
+          "gloss": "酒馆",
+          "first": false,
+          "mark": "tavern【酒馆】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "瘤",
+          "first": false,
+          "mark": "tumour【瘤】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "densely",
+          "gloss": "浓密地",
+          "first": false,
+          "mark": "densely【浓密地】"
+        },
+        {
+          "word": "diction",
+          "gloss": "用语",
+          "first": false,
+          "mark": "diction【用语】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "haughty",
+          "gloss": "傲慢的",
+          "first": false,
+          "mark": "haughty【傲慢的】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "satchel",
+          "gloss": "书包",
+          "first": false,
+          "mark": "satchel【书包】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "entirety",
+          "gloss": "全部",
+          "first": false,
+          "mark": "entirety【全部】"
+        },
+        {
+          "word": "especial",
+          "gloss": "特殊的",
+          "first": false,
+          "mark": "especial【特殊的】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "knapsack",
+          "gloss": "背包",
+          "first": false,
+          "mark": "knapsack【背包】"
+        },
+        {
+          "word": "paralyze",
+          "gloss": "使麻痹",
+          "first": false,
+          "mark": "paralyze【使麻痹】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "reliably",
+          "gloss": "可靠地",
+          "first": false,
+          "mark": "reliably【可靠地】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "disinfect",
+          "gloss": "将",
+          "first": false,
+          "mark": "disinfect【将】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "graveyard",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "graveyard【墓地】"
+        },
+        {
+          "word": "gymnastic",
+          "gloss": "体操的",
+          "first": false,
+          "mark": "gymnastic【体操的】"
+        },
+        {
+          "word": "sunstroke",
+          "gloss": "中暑",
+          "first": false,
+          "mark": "sunstroke【中暑】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "abundantly",
+          "gloss": "丰富地",
+          "first": false,
+          "mark": "abundantly【丰富地】"
+        },
+        {
+          "word": "forecaster",
+          "gloss": "预报员",
+          "first": false,
+          "mark": "forecaster【预报员】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "villa",
+          "gloss": "别墅",
+          "first": false,
+          "mark": "villa【别墅】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "tavern",
+          "gloss": "酒馆",
+          "first": false,
+          "mark": "tavern【酒馆】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "瘤",
+          "first": false,
+          "mark": "tumour【瘤】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "densely",
+          "gloss": "浓密地",
+          "first": false,
+          "mark": "densely【浓密地】"
+        },
+        {
+          "word": "diction",
+          "gloss": "用语",
+          "first": false,
+          "mark": "diction【用语】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "haughty",
+          "gloss": "傲慢的",
+          "first": false,
+          "mark": "haughty【傲慢的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "satchel",
+          "gloss": "书包",
+          "first": false,
+          "mark": "satchel【书包】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "especial",
+          "gloss": "特殊的",
+          "first": false,
+          "mark": "especial【特殊的】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "knapsack",
+          "gloss": "背包",
+          "first": false,
+          "mark": "knapsack【背包】"
+        },
+        {
+          "word": "paralyze",
+          "gloss": "使麻痹",
+          "first": false,
+          "mark": "paralyze【使麻痹】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "disinfect",
+          "gloss": "将",
+          "first": false,
+          "mark": "disinfect【将】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "graveyard",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "graveyard【墓地】"
+        },
+        {
+          "word": "gymnastic",
+          "gloss": "体操的",
+          "first": false,
+          "mark": "gymnastic【体操的】"
+        },
+        {
+          "word": "shrinkage",
+          "gloss": "收缩",
+          "first": false,
+          "mark": "shrinkage【收缩】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "abundantly",
+          "gloss": "丰富地",
+          "first": false,
+          "mark": "abundantly【丰富地】"
+        },
+        {
+          "word": "forecaster",
+          "gloss": "预报员",
+          "first": false,
+          "mark": "forecaster【预报员】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "sinner",
+          "gloss": "罪人",
+          "first": false,
+          "mark": "sinner【罪人】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "tavern",
+          "gloss": "酒馆",
+          "first": false,
+          "mark": "tavern【酒馆】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "瘤",
+          "first": false,
+          "mark": "tumour【瘤】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "diction",
+          "gloss": "用语",
+          "first": false,
+          "mark": "diction【用语】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "haughty",
+          "gloss": "傲慢的",
+          "first": false,
+          "mark": "haughty【傲慢的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "satchel",
+          "gloss": "书包",
+          "first": false,
+          "mark": "satchel【书包】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "entirety",
+          "gloss": "全部",
+          "first": false,
+          "mark": "entirety【全部】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "knapsack",
+          "gloss": "背包",
+          "first": false,
+          "mark": "knapsack【背包】"
+        },
+        {
+          "word": "paralyze",
+          "gloss": "使麻痹",
+          "first": false,
+          "mark": "paralyze【使麻痹】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "reliably",
+          "gloss": "可靠地",
+          "first": false,
+          "mark": "reliably【可靠地】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "disinfect",
+          "gloss": "将",
+          "first": false,
+          "mark": "disinfect【将】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "graveyard",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "graveyard【墓地】"
+        },
+        {
+          "word": "gymnastic",
+          "gloss": "体操的",
+          "first": false,
+          "mark": "gymnastic【体操的】"
+        },
+        {
+          "word": "shrinkage",
+          "gloss": "收缩",
+          "first": false,
+          "mark": "shrinkage【收缩】"
+        },
+        {
+          "word": "sunstroke",
+          "gloss": "中暑",
+          "first": false,
+          "mark": "sunstroke【中暑】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "abundantly",
+          "gloss": "丰富地",
+          "first": false,
+          "mark": "abundantly【丰富地】"
+        },
+        {
+          "word": "forecaster",
+          "gloss": "预报员",
+          "first": false,
+          "mark": "forecaster【预报员】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "villa",
+          "gloss": "别墅",
+          "first": false,
+          "mark": "villa【别墅】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "sinner",
+          "gloss": "罪人",
+          "first": false,
+          "mark": "sinner【罪人】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "tavern",
+          "gloss": "酒馆",
+          "first": false,
+          "mark": "tavern【酒馆】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "瘤",
+          "first": false,
+          "mark": "tumour【瘤】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "densely",
+          "gloss": "浓密地",
+          "first": false,
+          "mark": "densely【浓密地】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "haughty",
+          "gloss": "傲慢的",
+          "first": false,
+          "mark": "haughty【傲慢的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "satchel",
+          "gloss": "书包",
+          "first": false,
+          "mark": "satchel【书包】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "entirety",
+          "gloss": "全部",
+          "first": false,
+          "mark": "entirety【全部】"
+        },
+        {
+          "word": "especial",
+          "gloss": "特殊的",
+          "first": false,
+          "mark": "especial【特殊的】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "knapsack",
+          "gloss": "背包",
+          "first": false,
+          "mark": "knapsack【背包】"
+        },
+        {
+          "word": "paralyze",
+          "gloss": "使麻痹",
+          "first": false,
+          "mark": "paralyze【使麻痹】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "reliably",
+          "gloss": "可靠地",
+          "first": false,
+          "mark": "reliably【可靠地】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "disinfect",
+          "gloss": "将",
+          "first": false,
+          "mark": "disinfect【将】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "graveyard",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "graveyard【墓地】"
+        },
+        {
+          "word": "gymnastic",
+          "gloss": "体操的",
+          "first": false,
+          "mark": "gymnastic【体操的】"
+        },
+        {
+          "word": "shrinkage",
+          "gloss": "收缩",
+          "first": false,
+          "mark": "shrinkage【收缩】"
+        },
+        {
+          "word": "sunstroke",
+          "gloss": "中暑",
+          "first": false,
+          "mark": "sunstroke【中暑】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "abundantly",
+          "gloss": "丰富地",
+          "first": false,
+          "mark": "abundantly【丰富地】"
+        },
+        {
+          "word": "forecaster",
+          "gloss": "预报员",
+          "first": false,
+          "mark": "forecaster【预报员】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "villa",
+          "gloss": "别墅",
+          "first": false,
+          "mark": "villa【别墅】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "sinner",
+          "gloss": "罪人",
+          "first": false,
+          "mark": "sinner【罪人】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "瘤",
+          "first": false,
+          "mark": "tumour【瘤】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "densely",
+          "gloss": "浓密地",
+          "first": false,
+          "mark": "densely【浓密地】"
+        },
+        {
+          "word": "diction",
+          "gloss": "用语",
+          "first": false,
+          "mark": "diction【用语】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "haughty",
+          "gloss": "傲慢的",
+          "first": false,
+          "mark": "haughty【傲慢的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "satchel",
+          "gloss": "书包",
+          "first": false,
+          "mark": "satchel【书包】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "entirety",
+          "gloss": "全部",
+          "first": false,
+          "mark": "entirety【全部】"
+        },
+        {
+          "word": "especial",
+          "gloss": "特殊的",
+          "first": false,
+          "mark": "especial【特殊的】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "knapsack",
+          "gloss": "背包",
+          "first": false,
+          "mark": "knapsack【背包】"
+        },
+        {
+          "word": "paralyze",
+          "gloss": "使麻痹",
+          "first": false,
+          "mark": "paralyze【使麻痹】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "reliably",
+          "gloss": "可靠地",
+          "first": false,
+          "mark": "reliably【可靠地】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "graveyard",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "graveyard【墓地】"
+        },
+        {
+          "word": "gymnastic",
+          "gloss": "体操的",
+          "first": false,
+          "mark": "gymnastic【体操的】"
+        },
+        {
+          "word": "shrinkage",
+          "gloss": "收缩",
+          "first": false,
+          "mark": "shrinkage【收缩】"
+        },
+        {
+          "word": "sunstroke",
+          "gloss": "中暑",
+          "first": false,
+          "mark": "sunstroke【中暑】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "forecaster",
+          "gloss": "预报员",
+          "first": false,
+          "mark": "forecaster【预报员】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "villa",
+          "gloss": "别墅",
+          "first": false,
+          "mark": "villa【别墅】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "sinner",
+          "gloss": "罪人",
+          "first": false,
+          "mark": "sinner【罪人】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "tavern",
+          "gloss": "酒馆",
+          "first": false,
+          "mark": "tavern【酒馆】"
+        },
+        {
+          "word": "vigour",
+          "gloss": "活力",
+          "first": false,
+          "mark": "vigour【活力】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "densely",
+          "gloss": "浓密地",
+          "first": false,
+          "mark": "densely【浓密地】"
+        },
+        {
+          "word": "diction",
+          "gloss": "用语",
+          "first": false,
+          "mark": "diction【用语】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "haughty",
+          "gloss": "傲慢的",
+          "first": false,
+          "mark": "haughty【傲慢的】"
+        },
+        {
+          "word": "hideous",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "hideous【可怕的】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "entirety",
+          "gloss": "全部",
+          "first": false,
+          "mark": "entirety【全部】"
+        },
+        {
+          "word": "especial",
+          "gloss": "特殊的",
+          "first": false,
+          "mark": "especial【特殊的】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "paralyze",
+          "gloss": "使麻痹",
+          "first": false,
+          "mark": "paralyze【使麻痹】"
+        },
+        {
+          "word": "passerby",
+          "gloss": "行人",
+          "first": false,
+          "mark": "passerby【行人】"
+        },
+        {
+          "word": "reappear",
+          "gloss": "再出现",
+          "first": false,
+          "mark": "reappear【再出现】"
+        },
+        {
+          "word": "reliably",
+          "gloss": "可靠地",
+          "first": false,
+          "mark": "reliably【可靠地】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "disinfect",
+          "gloss": "将",
+          "first": false,
+          "mark": "disinfect【将】"
+        },
+        {
+          "word": "graveyard",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "graveyard【墓地】"
+        },
+        {
+          "word": "gymnastic",
+          "gloss": "体操的",
+          "first": false,
+          "mark": "gymnastic【体操的】"
+        },
+        {
+          "word": "shrinkage",
+          "gloss": "收缩",
+          "first": false,
+          "mark": "shrinkage【收缩】"
+        },
+        {
+          "word": "sunstroke",
+          "gloss": "中暑",
+          "first": false,
+          "mark": "sunstroke【中暑】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "abundantly",
+          "gloss": "丰富地",
+          "first": false,
+          "mark": "abundantly【丰富地】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "tear",
+      "gloss": "流泪",
+      "first_ch": 2
+    },
+    {
+      "word": "ankle",
+      "gloss": "踝关节",
+      "first_ch": 1
+    },
+    {
+      "word": "expel",
+      "gloss": "驱逐",
+      "first_ch": 1
+    },
+    {
+      "word": "salty",
+      "gloss": "咸的",
+      "first_ch": 1
+    },
+    {
+      "word": "villa",
+      "gloss": "别墅",
+      "first_ch": 1
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 1
+    },
+    {
+      "word": "chilli",
+      "gloss": "红辣椒",
+      "first_ch": 1
+    },
+    {
+      "word": "cookie",
+      "gloss": "饼干",
+      "first_ch": 1
+    },
+    {
+      "word": "crafty",
+      "gloss": "狡猾的",
+      "first_ch": 2
+    },
+    {
+      "word": "nephew",
+      "gloss": "侄子",
+      "first_ch": 1
+    },
+    {
+      "word": "rumour",
+      "gloss": "谣言",
+      "first_ch": 1
+    },
+    {
+      "word": "sinner",
+      "gloss": "罪人",
+      "first_ch": 1
+    },
+    {
+      "word": "solely",
+      "gloss": "单独地",
+      "first_ch": 1
+    },
+    {
+      "word": "sticky",
+      "gloss": "粘的",
+      "first_ch": 1
+    },
+    {
+      "word": "tavern",
+      "gloss": "酒馆",
+      "first_ch": 1
+    },
+    {
+      "word": "tumour",
+      "gloss": "瘤",
+      "first_ch": 1
+    },
+    {
+      "word": "vigour",
+      "gloss": "活力",
+      "first_ch": 2
+    },
+    {
+      "word": "airmail",
+      "gloss": "航空邮件",
+      "first_ch": 1
+    },
+    {
+      "word": "antonym",
+      "gloss": "反义词",
+      "first_ch": 1
+    },
+    {
+      "word": "bravery",
+      "gloss": "勇敢",
+      "first_ch": 1
+    },
+    {
+      "word": "densely",
+      "gloss": "浓密地",
+      "first_ch": 1
+    },
+    {
+      "word": "diction",
+      "gloss": "用语",
+      "first_ch": 1
+    },
+    {
+      "word": "dignity",
+      "gloss": "尊严",
+      "first_ch": 1
+    },
+    {
+      "word": "dustbin",
+      "gloss": "垃圾箱",
+      "first_ch": 1
+    },
+    {
+      "word": "envious",
+      "gloss": "羡慕的",
+      "first_ch": 2
+    },
+    {
+      "word": "haughty",
+      "gloss": "傲慢的",
+      "first_ch": 1
+    },
+    {
+      "word": "hideous",
+      "gloss": "可怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "leaflet",
+      "gloss": "小叶",
+      "first_ch": 1
+    },
+    {
+      "word": "malaria",
+      "gloss": "疟疾",
+      "first_ch": 1
+    },
+    {
+      "word": "pastime",
+      "gloss": "娱乐",
+      "first_ch": 1
+    },
+    {
+      "word": "prolong",
+      "gloss": "延长",
+      "first_ch": 1
+    },
+    {
+      "word": "satchel",
+      "gloss": "书包",
+      "first_ch": 1
+    },
+    {
+      "word": "beverage",
+      "gloss": "饮料",
+      "first_ch": 2
+    },
+    {
+      "word": "bungalow",
+      "gloss": "平房",
+      "first_ch": 1
+    },
+    {
+      "word": "definite",
+      "gloss": "一定的",
+      "first_ch": 1
+    },
+    {
+      "word": "entirety",
+      "gloss": "全部",
+      "first_ch": 1
+    },
+    {
+      "word": "especial",
+      "gloss": "特殊的",
+      "first_ch": 1
+    },
+    {
+      "word": "forehead",
+      "gloss": "额",
+      "first_ch": 1
+    },
+    {
+      "word": "fragrant",
+      "gloss": "芳香的",
+      "first_ch": 1
+    },
+    {
+      "word": "knapsack",
+      "gloss": "背包",
+      "first_ch": 1
+    },
+    {
+      "word": "paralyze",
+      "gloss": "使麻痹",
+      "first_ch": 2
+    },
+    {
+      "word": "passerby",
+      "gloss": "行人",
+      "first_ch": 1
+    },
+    {
+      "word": "reappear",
+      "gloss": "再出现",
+      "first_ch": 1
+    },
+    {
+      "word": "reliably",
+      "gloss": "可靠地",
+      "first_ch": 1
+    },
+    {
+      "word": "attentive",
+      "gloss": "留意的",
+      "first_ch": 1
+    },
+    {
+      "word": "diagnosis",
+      "gloss": "诊断",
+      "first_ch": 1
+    },
+    {
+      "word": "disinfect",
+      "gloss": "将",
+      "first_ch": 1
+    },
+    {
+      "word": "gratitude",
+      "gloss": "感谢",
+      "first_ch": 1
+    },
+    {
+      "word": "graveyard",
+      "gloss": "墓地",
+      "first_ch": 2
+    },
+    {
+      "word": "gymnastic",
+      "gloss": "体操的",
+      "first_ch": 1
+    },
+    {
+      "word": "shrinkage",
+      "gloss": "收缩",
+      "first_ch": 1
+    },
+    {
+      "word": "sunstroke",
+      "gloss": "中暑",
+      "first_ch": 1
+    },
+    {
+      "word": "underwear",
+      "gloss": "内衣物",
+      "first_ch": 1
+    },
+    {
+      "word": "youngster",
+      "gloss": "年轻人",
+      "first_ch": 1
+    },
+    {
+      "word": "abundantly",
+      "gloss": "丰富地",
+      "first_ch": 1
+    },
+    {
+      "word": "forecaster",
+      "gloss": "预报员",
+      "first_ch": 1
+    },
+    {
+      "word": "hesitation",
+      "gloss": "犹豫",
+      "first_ch": 2
+    }
+  ]
+}

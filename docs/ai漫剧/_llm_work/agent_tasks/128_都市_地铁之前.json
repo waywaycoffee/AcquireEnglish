@@ -1,0 +1,2180 @@
+{
+  "file": "128_都市_地铁之前.md",
+  "book_id": "fce_core",
+  "book_title": "剑桥 FCE 适配",
+  "novel_title": "地铁之前",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": true,
+          "mark": "【fact 事实】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": true,
+          "mark": "【four 四】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": true,
+          "mark": "【free 自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": true,
+          "mark": "【game 比赛】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": true,
+          "mark": "【jack 插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": true,
+          "mark": "【land 陆地】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": true,
+          "mark": "【line 列】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": true,
+          "mark": "【road 路】"
+        },
+        {
+          "word": "soon",
+          "gloss": "不久",
+          "first": true,
+          "mark": "【soon 不久】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": true,
+          "mark": "【team 队】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": true,
+          "mark": "【walk 走】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": true,
+          "mark": "【wish 希望】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": true,
+          "mark": "【check 检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": true,
+          "mark": "【class 班级】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": true,
+          "mark": "【death 死亡】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": true,
+          "mark": "【drive 驾车】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": true,
+          "mark": "【funny 好笑的】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": true,
+          "mark": "【horse 马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": true,
+          "mark": "【light 光】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": true,
+          "mark": "【means 方法】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": true,
+          "mark": "【smell 味道】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": true,
+          "mark": "【story 故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": true,
+          "mark": "【times 时代】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": true,
+          "mark": "【truth 事实】"
+        },
+        {
+          "word": "under",
+          "gloss": "在",
+          "first": true,
+          "mark": "【under 在】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": true,
+          "mark": "【worth 价值】"
+        },
+        {
+          "word": "young",
+          "gloss": "年轻的",
+          "first": true,
+          "mark": "【young 年轻的】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": true,
+          "mark": "【yours 你的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": true,
+          "mark": "【dinner 晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": true,
+          "mark": "【happen 发生】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": true,
+          "mark": "【inside 内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": true,
+          "mark": "【nobody 小人物】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": true,
+          "mark": "【alright 没问题的】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": true,
+          "mark": "【captain 船长】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": true,
+          "mark": "【helping 帮助】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": true,
+          "mark": "【trouble 烦恼】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": true,
+          "mark": "【working 工作】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": true,
+          "mark": "【everybody 每个人】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": true,
+          "mark": "【happening 事件】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": true,
+          "mark": "【beer 啤酒】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": true,
+          "mark": "【mark 标志】"
+        },
+        {
+          "word": "crazy",
+          "gloss": "发狂的",
+          "first": true,
+          "mark": "【crazy 发狂的】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": true,
+          "mark": "【spend 花费】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": true,
+          "mark": "【bother 烦扰】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": true,
+          "mark": "【meeting 会议】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "soon",
+          "gloss": "不久",
+          "first": false,
+          "mark": "soon【不久】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "under",
+          "gloss": "在",
+          "first": false,
+          "mark": "under【在】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "young",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "young【年轻的】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "crazy",
+          "gloss": "发狂的",
+          "first": false,
+          "mark": "crazy【发狂的】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "under",
+          "gloss": "在",
+          "first": false,
+          "mark": "under【在】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "young",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "young【年轻的】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "soon",
+          "gloss": "不久",
+          "first": false,
+          "mark": "soon【不久】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "crazy",
+          "gloss": "发狂的",
+          "first": false,
+          "mark": "crazy【发狂的】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "under",
+          "gloss": "在",
+          "first": false,
+          "mark": "under【在】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "young",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "young【年轻的】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "soon",
+          "gloss": "不久",
+          "first": false,
+          "mark": "soon【不久】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "crazy",
+          "gloss": "发狂的",
+          "first": false,
+          "mark": "crazy【发狂的】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "young",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "young【年轻的】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "soon",
+          "gloss": "不久",
+          "first": false,
+          "mark": "soon【不久】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "crazy",
+          "gloss": "发狂的",
+          "first": false,
+          "mark": "crazy【发狂的】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "under",
+          "gloss": "在",
+          "first": false,
+          "mark": "under【在】"
+        },
+        {
+          "word": "young",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "young【年轻的】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "soon",
+          "gloss": "不久",
+          "first": false,
+          "mark": "soon【不久】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "crazy",
+          "gloss": "发狂的",
+          "first": false,
+          "mark": "crazy【发狂的】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "under",
+          "gloss": "在",
+          "first": false,
+          "mark": "under【在】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "four",
+          "gloss": "四",
+          "first": false,
+          "mark": "four【四】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "soon",
+          "gloss": "不久",
+          "first": false,
+          "mark": "soon【不久】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "wish",
+          "gloss": "希望",
+          "first": false,
+          "mark": "wish【希望】"
+        },
+        {
+          "word": "check",
+          "gloss": "检查",
+          "first": false,
+          "mark": "check【检查】"
+        },
+        {
+          "word": "crazy",
+          "gloss": "发狂的",
+          "first": false,
+          "mark": "crazy【发狂的】"
+        },
+        {
+          "word": "death",
+          "gloss": "死亡",
+          "first": false,
+          "mark": "death【死亡】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "under",
+          "gloss": "在",
+          "first": false,
+          "mark": "under【在】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "young",
+          "gloss": "年轻的",
+          "first": false,
+          "mark": "young【年轻的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "inside",
+          "gloss": "内部",
+          "first": false,
+          "mark": "inside【内部】"
+        },
+        {
+          "word": "nobody",
+          "gloss": "小人物",
+          "first": false,
+          "mark": "nobody【小人物】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "beer",
+      "gloss": "啤酒",
+      "first_ch": 2
+    },
+    {
+      "word": "fact",
+      "gloss": "事实",
+      "first_ch": 1
+    },
+    {
+      "word": "four",
+      "gloss": "四",
+      "first_ch": 1
+    },
+    {
+      "word": "free",
+      "gloss": "自由的",
+      "first_ch": 1
+    },
+    {
+      "word": "game",
+      "gloss": "比赛",
+      "first_ch": 1
+    },
+    {
+      "word": "jack",
+      "gloss": "插座",
+      "first_ch": 1
+    },
+    {
+      "word": "land",
+      "gloss": "陆地",
+      "first_ch": 1
+    },
+    {
+      "word": "line",
+      "gloss": "列",
+      "first_ch": 1
+    },
+    {
+      "word": "mark",
+      "gloss": "标志",
+      "first_ch": 2
+    },
+    {
+      "word": "road",
+      "gloss": "路",
+      "first_ch": 1
+    },
+    {
+      "word": "soon",
+      "gloss": "不久",
+      "first_ch": 1
+    },
+    {
+      "word": "team",
+      "gloss": "队",
+      "first_ch": 1
+    },
+    {
+      "word": "walk",
+      "gloss": "走",
+      "first_ch": 1
+    },
+    {
+      "word": "wish",
+      "gloss": "希望",
+      "first_ch": 1
+    },
+    {
+      "word": "check",
+      "gloss": "检查",
+      "first_ch": 1
+    },
+    {
+      "word": "class",
+      "gloss": "班级",
+      "first_ch": 1
+    },
+    {
+      "word": "crazy",
+      "gloss": "发狂的",
+      "first_ch": 2
+    },
+    {
+      "word": "death",
+      "gloss": "死亡",
+      "first_ch": 1
+    },
+    {
+      "word": "drive",
+      "gloss": "驾车",
+      "first_ch": 1
+    },
+    {
+      "word": "funny",
+      "gloss": "好笑的",
+      "first_ch": 1
+    },
+    {
+      "word": "horse",
+      "gloss": "马",
+      "first_ch": 1
+    },
+    {
+      "word": "light",
+      "gloss": "光",
+      "first_ch": 1
+    },
+    {
+      "word": "means",
+      "gloss": "方法",
+      "first_ch": 1
+    },
+    {
+      "word": "smell",
+      "gloss": "味道",
+      "first_ch": 1
+    },
+    {
+      "word": "spend",
+      "gloss": "花费",
+      "first_ch": 2
+    },
+    {
+      "word": "story",
+      "gloss": "故事",
+      "first_ch": 1
+    },
+    {
+      "word": "times",
+      "gloss": "时代",
+      "first_ch": 1
+    },
+    {
+      "word": "truth",
+      "gloss": "事实",
+      "first_ch": 1
+    },
+    {
+      "word": "under",
+      "gloss": "在",
+      "first_ch": 1
+    },
+    {
+      "word": "worth",
+      "gloss": "价值",
+      "first_ch": 1
+    },
+    {
+      "word": "young",
+      "gloss": "年轻的",
+      "first_ch": 1
+    },
+    {
+      "word": "yours",
+      "gloss": "你的",
+      "first_ch": 1
+    },
+    {
+      "word": "bother",
+      "gloss": "烦扰",
+      "first_ch": 2
+    },
+    {
+      "word": "dinner",
+      "gloss": "晚餐",
+      "first_ch": 1
+    },
+    {
+      "word": "happen",
+      "gloss": "发生",
+      "first_ch": 1
+    },
+    {
+      "word": "inside",
+      "gloss": "内部",
+      "first_ch": 1
+    },
+    {
+      "word": "nobody",
+      "gloss": "小人物",
+      "first_ch": 1
+    },
+    {
+      "word": "alright",
+      "gloss": "没问题的",
+      "first_ch": 1
+    },
+    {
+      "word": "captain",
+      "gloss": "船长",
+      "first_ch": 1
+    },
+    {
+      "word": "helping",
+      "gloss": "帮助",
+      "first_ch": 1
+    },
+    {
+      "word": "meeting",
+      "gloss": "会议",
+      "first_ch": 2
+    },
+    {
+      "word": "trouble",
+      "gloss": "烦恼",
+      "first_ch": 1
+    },
+    {
+      "word": "working",
+      "gloss": "工作",
+      "first_ch": 1
+    },
+    {
+      "word": "everybody",
+      "gloss": "每个人",
+      "first_ch": 1
+    },
+    {
+      "word": "happening",
+      "gloss": "事件",
+      "first_ch": 1
+    }
+  ]
+}

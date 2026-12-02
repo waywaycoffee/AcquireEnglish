@@ -1,0 +1,2180 @@
+{
+  "file": "301_重生_旧路有雨.md",
+  "book_id": "lilinji_8f5bbc12e12b1093",
+  "book_title": "医学英语词汇",
+  "novel_title": "旧路有雨",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": true,
+          "mark": "【ankle 踝关节】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": true,
+          "mark": "【abound 富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": true,
+          "mark": "【acumen 聪明】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": true,
+          "mark": "【ainhum 阿洪病】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": true,
+          "mark": "【anoxic 缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": true,
+          "mark": "【antral 窦的】"
+        },
+        {
+          "word": "amentia",
+          "gloss": "智力缺陷",
+          "first": true,
+          "mark": "【amentia 智力缺陷】"
+        },
+        {
+          "word": "arctiin",
+          "gloss": "牛蒡子苷",
+          "first": true,
+          "mark": "【arctiin 牛蒡子苷】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": true,
+          "mark": "【accuracy 精确度】"
+        },
+        {
+          "word": "acidemia",
+          "gloss": "酸血症",
+          "first": true,
+          "mark": "【acidemia 酸血症】"
+        },
+        {
+          "word": "afebrile",
+          "gloss": "无热",
+          "first": true,
+          "mark": "【afebrile 无热】"
+        },
+        {
+          "word": "agenesis",
+          "gloss": "发育不全",
+          "first": true,
+          "mark": "【agenesis 发育不全】"
+        },
+        {
+          "word": "aldehyde",
+          "gloss": "醛",
+          "first": true,
+          "mark": "【aldehyde 醛】"
+        },
+        {
+          "word": "alginate",
+          "gloss": "藻朊酸盐",
+          "first": true,
+          "mark": "【alginate 藻朊酸盐】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": true,
+          "mark": "【altruism 利他】"
+        },
+        {
+          "word": "amniotic",
+          "gloss": "羊膜的",
+          "first": true,
+          "mark": "【amniotic 羊膜的】"
+        },
+        {
+          "word": "anaerobe",
+          "gloss": "厌氧性生物",
+          "first": true,
+          "mark": "【anaerobe 厌氧性生物】"
+        },
+        {
+          "word": "anemonin",
+          "gloss": "白头翁素",
+          "first": true,
+          "mark": "【anemonin 白头翁素】"
+        },
+        {
+          "word": "angiitis",
+          "gloss": "脉管炎",
+          "first": true,
+          "mark": "【angiitis 脉管炎】"
+        },
+        {
+          "word": "anterior",
+          "gloss": "前面的",
+          "first": true,
+          "mark": "【anterior 前面的】"
+        },
+        {
+          "word": "apoplexy",
+          "gloss": "中风",
+          "first": true,
+          "mark": "【apoplexy 中风】"
+        },
+        {
+          "word": "arsenism",
+          "gloss": "慢性砷中毒",
+          "first": true,
+          "mark": "【arsenism 慢性砷中毒】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": true,
+          "mark": "【abundance 充裕】"
+        },
+        {
+          "word": "aconitine",
+          "gloss": "乌头碱",
+          "first": true,
+          "mark": "【aconitine 乌头碱】"
+        },
+        {
+          "word": "acropachy",
+          "gloss": "杵状指",
+          "first": true,
+          "mark": "【acropachy 杵状指】"
+        },
+        {
+          "word": "adipocyte",
+          "gloss": "脂肪细胞",
+          "first": true,
+          "mark": "【adipocyte 脂肪细胞】"
+        },
+        {
+          "word": "afterload",
+          "gloss": "后负荷",
+          "first": true,
+          "mark": "【afterload 后负荷】"
+        },
+        {
+          "word": "alkalosis",
+          "gloss": "碱毒症",
+          "first": true,
+          "mark": "【alkalosis 碱毒症】"
+        },
+        {
+          "word": "amblyopia",
+          "gloss": "弱视",
+          "first": true,
+          "mark": "【amblyopia 弱视】"
+        },
+        {
+          "word": "aminoacid",
+          "gloss": "氨",
+          "first": true,
+          "mark": "【aminoacid 氨】"
+        },
+        {
+          "word": "anaplasia",
+          "gloss": "间变",
+          "first": true,
+          "mark": "【anaplasia 间变】"
+        },
+        {
+          "word": "antigenic",
+          "gloss": "抗原的",
+          "first": true,
+          "mark": "【antigenic 抗原的】"
+        },
+        {
+          "word": "aprotinin",
+          "gloss": "抑肽酶",
+          "first": true,
+          "mark": "【aprotinin 抑肽酶】"
+        },
+        {
+          "word": "acetonuria",
+          "gloss": "丙酮尿",
+          "first": true,
+          "mark": "【acetonuria 丙酮尿】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": true,
+          "mark": "【additional 附加的】"
+        },
+        {
+          "word": "admonition",
+          "gloss": "警告",
+          "first": true,
+          "mark": "【admonition 警告】"
+        },
+        {
+          "word": "adsorption",
+          "gloss": "吸附",
+          "first": true,
+          "mark": "【adsorption 吸附】"
+        },
+        {
+          "word": "amputation",
+          "gloss": "截肢",
+          "first": true,
+          "mark": "【amputation 截肢】"
+        },
+        {
+          "word": "anhidrosis",
+          "gloss": "无汗症",
+          "first": true,
+          "mark": "【anhidrosis 无汗症】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": true,
+          "mark": "【anus 肛门】"
+        },
+        {
+          "word": "aphasia",
+          "gloss": "失语症",
+          "first": true,
+          "mark": "【aphasia 失语症】"
+        },
+        {
+          "word": "allergen",
+          "gloss": "过敏原",
+          "first": true,
+          "mark": "【allergen 过敏原】"
+        },
+        {
+          "word": "arginine",
+          "gloss": "精氨酸",
+          "first": true,
+          "mark": "【arginine 精氨酸】"
+        },
+        {
+          "word": "allotropy",
+          "gloss": "同素异形",
+          "first": true,
+          "mark": "【allotropy 同素异形】"
+        },
+        {
+          "word": "adenomyoma",
+          "gloss": "腺肌瘤",
+          "first": true,
+          "mark": "【adenomyoma 腺肌瘤】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "amentia",
+          "gloss": "智力缺陷",
+          "first": false,
+          "mark": "amentia【智力缺陷】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "acidemia",
+          "gloss": "酸血症",
+          "first": false,
+          "mark": "acidemia【酸血症】"
+        },
+        {
+          "word": "afebrile",
+          "gloss": "无热",
+          "first": false,
+          "mark": "afebrile【无热】"
+        },
+        {
+          "word": "agenesis",
+          "gloss": "发育不全",
+          "first": false,
+          "mark": "agenesis【发育不全】"
+        },
+        {
+          "word": "aldehyde",
+          "gloss": "醛",
+          "first": false,
+          "mark": "aldehyde【醛】"
+        },
+        {
+          "word": "alginate",
+          "gloss": "藻朊酸盐",
+          "first": false,
+          "mark": "alginate【藻朊酸盐】"
+        },
+        {
+          "word": "amniotic",
+          "gloss": "羊膜的",
+          "first": false,
+          "mark": "amniotic【羊膜的】"
+        },
+        {
+          "word": "anaerobe",
+          "gloss": "厌氧性生物",
+          "first": false,
+          "mark": "anaerobe【厌氧性生物】"
+        },
+        {
+          "word": "anemonin",
+          "gloss": "白头翁素",
+          "first": false,
+          "mark": "anemonin【白头翁素】"
+        },
+        {
+          "word": "angiitis",
+          "gloss": "脉管炎",
+          "first": false,
+          "mark": "angiitis【脉管炎】"
+        },
+        {
+          "word": "anterior",
+          "gloss": "前面的",
+          "first": false,
+          "mark": "anterior【前面的】"
+        },
+        {
+          "word": "apoplexy",
+          "gloss": "中风",
+          "first": false,
+          "mark": "apoplexy【中风】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "aconitine",
+          "gloss": "乌头碱",
+          "first": false,
+          "mark": "aconitine【乌头碱】"
+        },
+        {
+          "word": "acropachy",
+          "gloss": "杵状指",
+          "first": false,
+          "mark": "acropachy【杵状指】"
+        },
+        {
+          "word": "adipocyte",
+          "gloss": "脂肪细胞",
+          "first": false,
+          "mark": "adipocyte【脂肪细胞】"
+        },
+        {
+          "word": "afterload",
+          "gloss": "后负荷",
+          "first": false,
+          "mark": "afterload【后负荷】"
+        },
+        {
+          "word": "alkalosis",
+          "gloss": "碱毒症",
+          "first": false,
+          "mark": "alkalosis【碱毒症】"
+        },
+        {
+          "word": "aminoacid",
+          "gloss": "氨",
+          "first": false,
+          "mark": "aminoacid【氨】"
+        },
+        {
+          "word": "anaplasia",
+          "gloss": "间变",
+          "first": false,
+          "mark": "anaplasia【间变】"
+        },
+        {
+          "word": "antigenic",
+          "gloss": "抗原的",
+          "first": false,
+          "mark": "antigenic【抗原的】"
+        },
+        {
+          "word": "aprotinin",
+          "gloss": "抑肽酶",
+          "first": false,
+          "mark": "aprotinin【抑肽酶】"
+        },
+        {
+          "word": "acetonuria",
+          "gloss": "丙酮尿",
+          "first": false,
+          "mark": "acetonuria【丙酮尿】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "adsorption",
+          "gloss": "吸附",
+          "first": false,
+          "mark": "adsorption【吸附】"
+        },
+        {
+          "word": "amputation",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputation【截肢】"
+        },
+        {
+          "word": "anhidrosis",
+          "gloss": "无汗症",
+          "first": false,
+          "mark": "anhidrosis【无汗症】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "amentia",
+          "gloss": "智力缺陷",
+          "first": false,
+          "mark": "amentia【智力缺陷】"
+        },
+        {
+          "word": "aphasia",
+          "gloss": "失语症",
+          "first": false,
+          "mark": "aphasia【失语症】"
+        },
+        {
+          "word": "arctiin",
+          "gloss": "牛蒡子苷",
+          "first": false,
+          "mark": "arctiin【牛蒡子苷】"
+        },
+        {
+          "word": "acidemia",
+          "gloss": "酸血症",
+          "first": false,
+          "mark": "acidemia【酸血症】"
+        },
+        {
+          "word": "afebrile",
+          "gloss": "无热",
+          "first": false,
+          "mark": "afebrile【无热】"
+        },
+        {
+          "word": "agenesis",
+          "gloss": "发育不全",
+          "first": false,
+          "mark": "agenesis【发育不全】"
+        },
+        {
+          "word": "aldehyde",
+          "gloss": "醛",
+          "first": false,
+          "mark": "aldehyde【醛】"
+        },
+        {
+          "word": "alginate",
+          "gloss": "藻朊酸盐",
+          "first": false,
+          "mark": "alginate【藻朊酸盐】"
+        },
+        {
+          "word": "allergen",
+          "gloss": "过敏原",
+          "first": false,
+          "mark": "allergen【过敏原】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "anaerobe",
+          "gloss": "厌氧性生物",
+          "first": false,
+          "mark": "anaerobe【厌氧性生物】"
+        },
+        {
+          "word": "anemonin",
+          "gloss": "白头翁素",
+          "first": false,
+          "mark": "anemonin【白头翁素】"
+        },
+        {
+          "word": "angiitis",
+          "gloss": "脉管炎",
+          "first": false,
+          "mark": "angiitis【脉管炎】"
+        },
+        {
+          "word": "anterior",
+          "gloss": "前面的",
+          "first": false,
+          "mark": "anterior【前面的】"
+        },
+        {
+          "word": "apoplexy",
+          "gloss": "中风",
+          "first": false,
+          "mark": "apoplexy【中风】"
+        },
+        {
+          "word": "arginine",
+          "gloss": "精氨酸",
+          "first": false,
+          "mark": "arginine【精氨酸】"
+        },
+        {
+          "word": "arsenism",
+          "gloss": "慢性砷中毒",
+          "first": false,
+          "mark": "arsenism【慢性砷中毒】"
+        },
+        {
+          "word": "aconitine",
+          "gloss": "乌头碱",
+          "first": false,
+          "mark": "aconitine【乌头碱】"
+        },
+        {
+          "word": "acropachy",
+          "gloss": "杵状指",
+          "first": false,
+          "mark": "acropachy【杵状指】"
+        },
+        {
+          "word": "adipocyte",
+          "gloss": "脂肪细胞",
+          "first": false,
+          "mark": "adipocyte【脂肪细胞】"
+        },
+        {
+          "word": "afterload",
+          "gloss": "后负荷",
+          "first": false,
+          "mark": "afterload【后负荷】"
+        },
+        {
+          "word": "alkalosis",
+          "gloss": "碱毒症",
+          "first": false,
+          "mark": "alkalosis【碱毒症】"
+        },
+        {
+          "word": "allotropy",
+          "gloss": "同素异形",
+          "first": false,
+          "mark": "allotropy【同素异形】"
+        },
+        {
+          "word": "amblyopia",
+          "gloss": "弱视",
+          "first": false,
+          "mark": "amblyopia【弱视】"
+        },
+        {
+          "word": "anaplasia",
+          "gloss": "间变",
+          "first": false,
+          "mark": "anaplasia【间变】"
+        },
+        {
+          "word": "antigenic",
+          "gloss": "抗原的",
+          "first": false,
+          "mark": "antigenic【抗原的】"
+        },
+        {
+          "word": "aprotinin",
+          "gloss": "抑肽酶",
+          "first": false,
+          "mark": "aprotinin【抑肽酶】"
+        },
+        {
+          "word": "acetonuria",
+          "gloss": "丙酮尿",
+          "first": false,
+          "mark": "acetonuria【丙酮尿】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "adenomyoma",
+          "gloss": "腺肌瘤",
+          "first": false,
+          "mark": "adenomyoma【腺肌瘤】"
+        },
+        {
+          "word": "admonition",
+          "gloss": "警告",
+          "first": false,
+          "mark": "admonition【警告】"
+        },
+        {
+          "word": "amputation",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputation【截肢】"
+        },
+        {
+          "word": "anhidrosis",
+          "gloss": "无汗症",
+          "first": false,
+          "mark": "anhidrosis【无汗症】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "amentia",
+          "gloss": "智力缺陷",
+          "first": false,
+          "mark": "amentia【智力缺陷】"
+        },
+        {
+          "word": "aphasia",
+          "gloss": "失语症",
+          "first": false,
+          "mark": "aphasia【失语症】"
+        },
+        {
+          "word": "arctiin",
+          "gloss": "牛蒡子苷",
+          "first": false,
+          "mark": "arctiin【牛蒡子苷】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "afebrile",
+          "gloss": "无热",
+          "first": false,
+          "mark": "afebrile【无热】"
+        },
+        {
+          "word": "agenesis",
+          "gloss": "发育不全",
+          "first": false,
+          "mark": "agenesis【发育不全】"
+        },
+        {
+          "word": "aldehyde",
+          "gloss": "醛",
+          "first": false,
+          "mark": "aldehyde【醛】"
+        },
+        {
+          "word": "alginate",
+          "gloss": "藻朊酸盐",
+          "first": false,
+          "mark": "alginate【藻朊酸盐】"
+        },
+        {
+          "word": "allergen",
+          "gloss": "过敏原",
+          "first": false,
+          "mark": "allergen【过敏原】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "amniotic",
+          "gloss": "羊膜的",
+          "first": false,
+          "mark": "amniotic【羊膜的】"
+        },
+        {
+          "word": "anemonin",
+          "gloss": "白头翁素",
+          "first": false,
+          "mark": "anemonin【白头翁素】"
+        },
+        {
+          "word": "angiitis",
+          "gloss": "脉管炎",
+          "first": false,
+          "mark": "angiitis【脉管炎】"
+        },
+        {
+          "word": "anterior",
+          "gloss": "前面的",
+          "first": false,
+          "mark": "anterior【前面的】"
+        },
+        {
+          "word": "apoplexy",
+          "gloss": "中风",
+          "first": false,
+          "mark": "apoplexy【中风】"
+        },
+        {
+          "word": "arginine",
+          "gloss": "精氨酸",
+          "first": false,
+          "mark": "arginine【精氨酸】"
+        },
+        {
+          "word": "arsenism",
+          "gloss": "慢性砷中毒",
+          "first": false,
+          "mark": "arsenism【慢性砷中毒】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "acropachy",
+          "gloss": "杵状指",
+          "first": false,
+          "mark": "acropachy【杵状指】"
+        },
+        {
+          "word": "adipocyte",
+          "gloss": "脂肪细胞",
+          "first": false,
+          "mark": "adipocyte【脂肪细胞】"
+        },
+        {
+          "word": "afterload",
+          "gloss": "后负荷",
+          "first": false,
+          "mark": "afterload【后负荷】"
+        },
+        {
+          "word": "alkalosis",
+          "gloss": "碱毒症",
+          "first": false,
+          "mark": "alkalosis【碱毒症】"
+        },
+        {
+          "word": "allotropy",
+          "gloss": "同素异形",
+          "first": false,
+          "mark": "allotropy【同素异形】"
+        },
+        {
+          "word": "amblyopia",
+          "gloss": "弱视",
+          "first": false,
+          "mark": "amblyopia【弱视】"
+        },
+        {
+          "word": "aminoacid",
+          "gloss": "氨",
+          "first": false,
+          "mark": "aminoacid【氨】"
+        },
+        {
+          "word": "antigenic",
+          "gloss": "抗原的",
+          "first": false,
+          "mark": "antigenic【抗原的】"
+        },
+        {
+          "word": "aprotinin",
+          "gloss": "抑肽酶",
+          "first": false,
+          "mark": "aprotinin【抑肽酶】"
+        },
+        {
+          "word": "acetonuria",
+          "gloss": "丙酮尿",
+          "first": false,
+          "mark": "acetonuria【丙酮尿】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "adenomyoma",
+          "gloss": "腺肌瘤",
+          "first": false,
+          "mark": "adenomyoma【腺肌瘤】"
+        },
+        {
+          "word": "admonition",
+          "gloss": "警告",
+          "first": false,
+          "mark": "admonition【警告】"
+        },
+        {
+          "word": "adsorption",
+          "gloss": "吸附",
+          "first": false,
+          "mark": "adsorption【吸附】"
+        },
+        {
+          "word": "anhidrosis",
+          "gloss": "无汗症",
+          "first": false,
+          "mark": "anhidrosis【无汗症】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "amentia",
+          "gloss": "智力缺陷",
+          "first": false,
+          "mark": "amentia【智力缺陷】"
+        },
+        {
+          "word": "aphasia",
+          "gloss": "失语症",
+          "first": false,
+          "mark": "aphasia【失语症】"
+        },
+        {
+          "word": "arctiin",
+          "gloss": "牛蒡子苷",
+          "first": false,
+          "mark": "arctiin【牛蒡子苷】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "acidemia",
+          "gloss": "酸血症",
+          "first": false,
+          "mark": "acidemia【酸血症】"
+        },
+        {
+          "word": "agenesis",
+          "gloss": "发育不全",
+          "first": false,
+          "mark": "agenesis【发育不全】"
+        },
+        {
+          "word": "aldehyde",
+          "gloss": "醛",
+          "first": false,
+          "mark": "aldehyde【醛】"
+        },
+        {
+          "word": "alginate",
+          "gloss": "藻朊酸盐",
+          "first": false,
+          "mark": "alginate【藻朊酸盐】"
+        },
+        {
+          "word": "allergen",
+          "gloss": "过敏原",
+          "first": false,
+          "mark": "allergen【过敏原】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "amniotic",
+          "gloss": "羊膜的",
+          "first": false,
+          "mark": "amniotic【羊膜的】"
+        },
+        {
+          "word": "anaerobe",
+          "gloss": "厌氧性生物",
+          "first": false,
+          "mark": "anaerobe【厌氧性生物】"
+        },
+        {
+          "word": "angiitis",
+          "gloss": "脉管炎",
+          "first": false,
+          "mark": "angiitis【脉管炎】"
+        },
+        {
+          "word": "anterior",
+          "gloss": "前面的",
+          "first": false,
+          "mark": "anterior【前面的】"
+        },
+        {
+          "word": "apoplexy",
+          "gloss": "中风",
+          "first": false,
+          "mark": "apoplexy【中风】"
+        },
+        {
+          "word": "arginine",
+          "gloss": "精氨酸",
+          "first": false,
+          "mark": "arginine【精氨酸】"
+        },
+        {
+          "word": "arsenism",
+          "gloss": "慢性砷中毒",
+          "first": false,
+          "mark": "arsenism【慢性砷中毒】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "aconitine",
+          "gloss": "乌头碱",
+          "first": false,
+          "mark": "aconitine【乌头碱】"
+        },
+        {
+          "word": "adipocyte",
+          "gloss": "脂肪细胞",
+          "first": false,
+          "mark": "adipocyte【脂肪细胞】"
+        },
+        {
+          "word": "afterload",
+          "gloss": "后负荷",
+          "first": false,
+          "mark": "afterload【后负荷】"
+        },
+        {
+          "word": "alkalosis",
+          "gloss": "碱毒症",
+          "first": false,
+          "mark": "alkalosis【碱毒症】"
+        },
+        {
+          "word": "allotropy",
+          "gloss": "同素异形",
+          "first": false,
+          "mark": "allotropy【同素异形】"
+        },
+        {
+          "word": "amblyopia",
+          "gloss": "弱视",
+          "first": false,
+          "mark": "amblyopia【弱视】"
+        },
+        {
+          "word": "aminoacid",
+          "gloss": "氨",
+          "first": false,
+          "mark": "aminoacid【氨】"
+        },
+        {
+          "word": "anaplasia",
+          "gloss": "间变",
+          "first": false,
+          "mark": "anaplasia【间变】"
+        },
+        {
+          "word": "aprotinin",
+          "gloss": "抑肽酶",
+          "first": false,
+          "mark": "aprotinin【抑肽酶】"
+        },
+        {
+          "word": "acetonuria",
+          "gloss": "丙酮尿",
+          "first": false,
+          "mark": "acetonuria【丙酮尿】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "adenomyoma",
+          "gloss": "腺肌瘤",
+          "first": false,
+          "mark": "adenomyoma【腺肌瘤】"
+        },
+        {
+          "word": "admonition",
+          "gloss": "警告",
+          "first": false,
+          "mark": "admonition【警告】"
+        },
+        {
+          "word": "adsorption",
+          "gloss": "吸附",
+          "first": false,
+          "mark": "adsorption【吸附】"
+        },
+        {
+          "word": "amputation",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputation【截肢】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "amentia",
+          "gloss": "智力缺陷",
+          "first": false,
+          "mark": "amentia【智力缺陷】"
+        },
+        {
+          "word": "aphasia",
+          "gloss": "失语症",
+          "first": false,
+          "mark": "aphasia【失语症】"
+        },
+        {
+          "word": "arctiin",
+          "gloss": "牛蒡子苷",
+          "first": false,
+          "mark": "arctiin【牛蒡子苷】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "acidemia",
+          "gloss": "酸血症",
+          "first": false,
+          "mark": "acidemia【酸血症】"
+        },
+        {
+          "word": "afebrile",
+          "gloss": "无热",
+          "first": false,
+          "mark": "afebrile【无热】"
+        },
+        {
+          "word": "aldehyde",
+          "gloss": "醛",
+          "first": false,
+          "mark": "aldehyde【醛】"
+        },
+        {
+          "word": "alginate",
+          "gloss": "藻朊酸盐",
+          "first": false,
+          "mark": "alginate【藻朊酸盐】"
+        },
+        {
+          "word": "allergen",
+          "gloss": "过敏原",
+          "first": false,
+          "mark": "allergen【过敏原】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "amniotic",
+          "gloss": "羊膜的",
+          "first": false,
+          "mark": "amniotic【羊膜的】"
+        },
+        {
+          "word": "anaerobe",
+          "gloss": "厌氧性生物",
+          "first": false,
+          "mark": "anaerobe【厌氧性生物】"
+        },
+        {
+          "word": "anemonin",
+          "gloss": "白头翁素",
+          "first": false,
+          "mark": "anemonin【白头翁素】"
+        },
+        {
+          "word": "anterior",
+          "gloss": "前面的",
+          "first": false,
+          "mark": "anterior【前面的】"
+        },
+        {
+          "word": "apoplexy",
+          "gloss": "中风",
+          "first": false,
+          "mark": "apoplexy【中风】"
+        },
+        {
+          "word": "arginine",
+          "gloss": "精氨酸",
+          "first": false,
+          "mark": "arginine【精氨酸】"
+        },
+        {
+          "word": "arsenism",
+          "gloss": "慢性砷中毒",
+          "first": false,
+          "mark": "arsenism【慢性砷中毒】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "aconitine",
+          "gloss": "乌头碱",
+          "first": false,
+          "mark": "aconitine【乌头碱】"
+        },
+        {
+          "word": "acropachy",
+          "gloss": "杵状指",
+          "first": false,
+          "mark": "acropachy【杵状指】"
+        },
+        {
+          "word": "afterload",
+          "gloss": "后负荷",
+          "first": false,
+          "mark": "afterload【后负荷】"
+        },
+        {
+          "word": "alkalosis",
+          "gloss": "碱毒症",
+          "first": false,
+          "mark": "alkalosis【碱毒症】"
+        },
+        {
+          "word": "allotropy",
+          "gloss": "同素异形",
+          "first": false,
+          "mark": "allotropy【同素异形】"
+        },
+        {
+          "word": "amblyopia",
+          "gloss": "弱视",
+          "first": false,
+          "mark": "amblyopia【弱视】"
+        },
+        {
+          "word": "aminoacid",
+          "gloss": "氨",
+          "first": false,
+          "mark": "aminoacid【氨】"
+        },
+        {
+          "word": "anaplasia",
+          "gloss": "间变",
+          "first": false,
+          "mark": "anaplasia【间变】"
+        },
+        {
+          "word": "antigenic",
+          "gloss": "抗原的",
+          "first": false,
+          "mark": "antigenic【抗原的】"
+        },
+        {
+          "word": "acetonuria",
+          "gloss": "丙酮尿",
+          "first": false,
+          "mark": "acetonuria【丙酮尿】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "adenomyoma",
+          "gloss": "腺肌瘤",
+          "first": false,
+          "mark": "adenomyoma【腺肌瘤】"
+        },
+        {
+          "word": "admonition",
+          "gloss": "警告",
+          "first": false,
+          "mark": "admonition【警告】"
+        },
+        {
+          "word": "adsorption",
+          "gloss": "吸附",
+          "first": false,
+          "mark": "adsorption【吸附】"
+        },
+        {
+          "word": "amputation",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputation【截肢】"
+        },
+        {
+          "word": "anhidrosis",
+          "gloss": "无汗症",
+          "first": false,
+          "mark": "anhidrosis【无汗症】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "amentia",
+          "gloss": "智力缺陷",
+          "first": false,
+          "mark": "amentia【智力缺陷】"
+        },
+        {
+          "word": "aphasia",
+          "gloss": "失语症",
+          "first": false,
+          "mark": "aphasia【失语症】"
+        },
+        {
+          "word": "arctiin",
+          "gloss": "牛蒡子苷",
+          "first": false,
+          "mark": "arctiin【牛蒡子苷】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "acidemia",
+          "gloss": "酸血症",
+          "first": false,
+          "mark": "acidemia【酸血症】"
+        },
+        {
+          "word": "afebrile",
+          "gloss": "无热",
+          "first": false,
+          "mark": "afebrile【无热】"
+        },
+        {
+          "word": "agenesis",
+          "gloss": "发育不全",
+          "first": false,
+          "mark": "agenesis【发育不全】"
+        },
+        {
+          "word": "alginate",
+          "gloss": "藻朊酸盐",
+          "first": false,
+          "mark": "alginate【藻朊酸盐】"
+        },
+        {
+          "word": "allergen",
+          "gloss": "过敏原",
+          "first": false,
+          "mark": "allergen【过敏原】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "amniotic",
+          "gloss": "羊膜的",
+          "first": false,
+          "mark": "amniotic【羊膜的】"
+        },
+        {
+          "word": "anaerobe",
+          "gloss": "厌氧性生物",
+          "first": false,
+          "mark": "anaerobe【厌氧性生物】"
+        },
+        {
+          "word": "anemonin",
+          "gloss": "白头翁素",
+          "first": false,
+          "mark": "anemonin【白头翁素】"
+        },
+        {
+          "word": "angiitis",
+          "gloss": "脉管炎",
+          "first": false,
+          "mark": "angiitis【脉管炎】"
+        },
+        {
+          "word": "apoplexy",
+          "gloss": "中风",
+          "first": false,
+          "mark": "apoplexy【中风】"
+        },
+        {
+          "word": "arginine",
+          "gloss": "精氨酸",
+          "first": false,
+          "mark": "arginine【精氨酸】"
+        },
+        {
+          "word": "arsenism",
+          "gloss": "慢性砷中毒",
+          "first": false,
+          "mark": "arsenism【慢性砷中毒】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "aconitine",
+          "gloss": "乌头碱",
+          "first": false,
+          "mark": "aconitine【乌头碱】"
+        },
+        {
+          "word": "acropachy",
+          "gloss": "杵状指",
+          "first": false,
+          "mark": "acropachy【杵状指】"
+        },
+        {
+          "word": "adipocyte",
+          "gloss": "脂肪细胞",
+          "first": false,
+          "mark": "adipocyte【脂肪细胞】"
+        },
+        {
+          "word": "alkalosis",
+          "gloss": "碱毒症",
+          "first": false,
+          "mark": "alkalosis【碱毒症】"
+        },
+        {
+          "word": "allotropy",
+          "gloss": "同素异形",
+          "first": false,
+          "mark": "allotropy【同素异形】"
+        },
+        {
+          "word": "amblyopia",
+          "gloss": "弱视",
+          "first": false,
+          "mark": "amblyopia【弱视】"
+        },
+        {
+          "word": "aminoacid",
+          "gloss": "氨",
+          "first": false,
+          "mark": "aminoacid【氨】"
+        },
+        {
+          "word": "anaplasia",
+          "gloss": "间变",
+          "first": false,
+          "mark": "anaplasia【间变】"
+        },
+        {
+          "word": "antigenic",
+          "gloss": "抗原的",
+          "first": false,
+          "mark": "antigenic【抗原的】"
+        },
+        {
+          "word": "aprotinin",
+          "gloss": "抑肽酶",
+          "first": false,
+          "mark": "aprotinin【抑肽酶】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "adenomyoma",
+          "gloss": "腺肌瘤",
+          "first": false,
+          "mark": "adenomyoma【腺肌瘤】"
+        },
+        {
+          "word": "admonition",
+          "gloss": "警告",
+          "first": false,
+          "mark": "admonition【警告】"
+        },
+        {
+          "word": "adsorption",
+          "gloss": "吸附",
+          "first": false,
+          "mark": "adsorption【吸附】"
+        },
+        {
+          "word": "amputation",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputation【截肢】"
+        },
+        {
+          "word": "anhidrosis",
+          "gloss": "无汗症",
+          "first": false,
+          "mark": "anhidrosis【无汗症】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "aphasia",
+          "gloss": "失语症",
+          "first": false,
+          "mark": "aphasia【失语症】"
+        },
+        {
+          "word": "arctiin",
+          "gloss": "牛蒡子苷",
+          "first": false,
+          "mark": "arctiin【牛蒡子苷】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "acidemia",
+          "gloss": "酸血症",
+          "first": false,
+          "mark": "acidemia【酸血症】"
+        },
+        {
+          "word": "afebrile",
+          "gloss": "无热",
+          "first": false,
+          "mark": "afebrile【无热】"
+        },
+        {
+          "word": "agenesis",
+          "gloss": "发育不全",
+          "first": false,
+          "mark": "agenesis【发育不全】"
+        },
+        {
+          "word": "aldehyde",
+          "gloss": "醛",
+          "first": false,
+          "mark": "aldehyde【醛】"
+        },
+        {
+          "word": "allergen",
+          "gloss": "过敏原",
+          "first": false,
+          "mark": "allergen【过敏原】"
+        },
+        {
+          "word": "altruism",
+          "gloss": "利他",
+          "first": false,
+          "mark": "altruism【利他】"
+        },
+        {
+          "word": "amniotic",
+          "gloss": "羊膜的",
+          "first": false,
+          "mark": "amniotic【羊膜的】"
+        },
+        {
+          "word": "anaerobe",
+          "gloss": "厌氧性生物",
+          "first": false,
+          "mark": "anaerobe【厌氧性生物】"
+        },
+        {
+          "word": "anemonin",
+          "gloss": "白头翁素",
+          "first": false,
+          "mark": "anemonin【白头翁素】"
+        },
+        {
+          "word": "angiitis",
+          "gloss": "脉管炎",
+          "first": false,
+          "mark": "angiitis【脉管炎】"
+        },
+        {
+          "word": "anterior",
+          "gloss": "前面的",
+          "first": false,
+          "mark": "anterior【前面的】"
+        },
+        {
+          "word": "arginine",
+          "gloss": "精氨酸",
+          "first": false,
+          "mark": "arginine【精氨酸】"
+        },
+        {
+          "word": "arsenism",
+          "gloss": "慢性砷中毒",
+          "first": false,
+          "mark": "arsenism【慢性砷中毒】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "aconitine",
+          "gloss": "乌头碱",
+          "first": false,
+          "mark": "aconitine【乌头碱】"
+        },
+        {
+          "word": "acropachy",
+          "gloss": "杵状指",
+          "first": false,
+          "mark": "acropachy【杵状指】"
+        },
+        {
+          "word": "adipocyte",
+          "gloss": "脂肪细胞",
+          "first": false,
+          "mark": "adipocyte【脂肪细胞】"
+        },
+        {
+          "word": "afterload",
+          "gloss": "后负荷",
+          "first": false,
+          "mark": "afterload【后负荷】"
+        },
+        {
+          "word": "allotropy",
+          "gloss": "同素异形",
+          "first": false,
+          "mark": "allotropy【同素异形】"
+        },
+        {
+          "word": "amblyopia",
+          "gloss": "弱视",
+          "first": false,
+          "mark": "amblyopia【弱视】"
+        },
+        {
+          "word": "aminoacid",
+          "gloss": "氨",
+          "first": false,
+          "mark": "aminoacid【氨】"
+        },
+        {
+          "word": "anaplasia",
+          "gloss": "间变",
+          "first": false,
+          "mark": "anaplasia【间变】"
+        },
+        {
+          "word": "antigenic",
+          "gloss": "抗原的",
+          "first": false,
+          "mark": "antigenic【抗原的】"
+        },
+        {
+          "word": "aprotinin",
+          "gloss": "抑肽酶",
+          "first": false,
+          "mark": "aprotinin【抑肽酶】"
+        },
+        {
+          "word": "acetonuria",
+          "gloss": "丙酮尿",
+          "first": false,
+          "mark": "acetonuria【丙酮尿】"
+        },
+        {
+          "word": "adenomyoma",
+          "gloss": "腺肌瘤",
+          "first": false,
+          "mark": "adenomyoma【腺肌瘤】"
+        },
+        {
+          "word": "admonition",
+          "gloss": "警告",
+          "first": false,
+          "mark": "admonition【警告】"
+        },
+        {
+          "word": "adsorption",
+          "gloss": "吸附",
+          "first": false,
+          "mark": "adsorption【吸附】"
+        },
+        {
+          "word": "amputation",
+          "gloss": "截肢",
+          "first": false,
+          "mark": "amputation【截肢】"
+        },
+        {
+          "word": "anhidrosis",
+          "gloss": "无汗症",
+          "first": false,
+          "mark": "anhidrosis【无汗症】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "anus",
+      "gloss": "肛门",
+      "first_ch": 2
+    },
+    {
+      "word": "ankle",
+      "gloss": "踝关节",
+      "first_ch": 1
+    },
+    {
+      "word": "abound",
+      "gloss": "富于",
+      "first_ch": 1
+    },
+    {
+      "word": "acumen",
+      "gloss": "聪明",
+      "first_ch": 1
+    },
+    {
+      "word": "ainhum",
+      "gloss": "阿洪病",
+      "first_ch": 1
+    },
+    {
+      "word": "anoxic",
+      "gloss": "缺氧的",
+      "first_ch": 1
+    },
+    {
+      "word": "antral",
+      "gloss": "窦的",
+      "first_ch": 1
+    },
+    {
+      "word": "amentia",
+      "gloss": "智力缺陷",
+      "first_ch": 1
+    },
+    {
+      "word": "aphasia",
+      "gloss": "失语症",
+      "first_ch": 2
+    },
+    {
+      "word": "arctiin",
+      "gloss": "牛蒡子苷",
+      "first_ch": 1
+    },
+    {
+      "word": "accuracy",
+      "gloss": "精确度",
+      "first_ch": 1
+    },
+    {
+      "word": "acidemia",
+      "gloss": "酸血症",
+      "first_ch": 1
+    },
+    {
+      "word": "afebrile",
+      "gloss": "无热",
+      "first_ch": 1
+    },
+    {
+      "word": "agenesis",
+      "gloss": "发育不全",
+      "first_ch": 1
+    },
+    {
+      "word": "aldehyde",
+      "gloss": "醛",
+      "first_ch": 1
+    },
+    {
+      "word": "alginate",
+      "gloss": "藻朊酸盐",
+      "first_ch": 1
+    },
+    {
+      "word": "allergen",
+      "gloss": "过敏原",
+      "first_ch": 2
+    },
+    {
+      "word": "altruism",
+      "gloss": "利他",
+      "first_ch": 1
+    },
+    {
+      "word": "amniotic",
+      "gloss": "羊膜的",
+      "first_ch": 1
+    },
+    {
+      "word": "anaerobe",
+      "gloss": "厌氧性生物",
+      "first_ch": 1
+    },
+    {
+      "word": "anemonin",
+      "gloss": "白头翁素",
+      "first_ch": 1
+    },
+    {
+      "word": "angiitis",
+      "gloss": "脉管炎",
+      "first_ch": 1
+    },
+    {
+      "word": "anterior",
+      "gloss": "前面的",
+      "first_ch": 1
+    },
+    {
+      "word": "apoplexy",
+      "gloss": "中风",
+      "first_ch": 1
+    },
+    {
+      "word": "arginine",
+      "gloss": "精氨酸",
+      "first_ch": 2
+    },
+    {
+      "word": "arsenism",
+      "gloss": "慢性砷中毒",
+      "first_ch": 1
+    },
+    {
+      "word": "abundance",
+      "gloss": "充裕",
+      "first_ch": 1
+    },
+    {
+      "word": "aconitine",
+      "gloss": "乌头碱",
+      "first_ch": 1
+    },
+    {
+      "word": "acropachy",
+      "gloss": "杵状指",
+      "first_ch": 1
+    },
+    {
+      "word": "adipocyte",
+      "gloss": "脂肪细胞",
+      "first_ch": 1
+    },
+    {
+      "word": "afterload",
+      "gloss": "后负荷",
+      "first_ch": 1
+    },
+    {
+      "word": "alkalosis",
+      "gloss": "碱毒症",
+      "first_ch": 1
+    },
+    {
+      "word": "allotropy",
+      "gloss": "同素异形",
+      "first_ch": 2
+    },
+    {
+      "word": "amblyopia",
+      "gloss": "弱视",
+      "first_ch": 1
+    },
+    {
+      "word": "aminoacid",
+      "gloss": "氨",
+      "first_ch": 1
+    },
+    {
+      "word": "anaplasia",
+      "gloss": "间变",
+      "first_ch": 1
+    },
+    {
+      "word": "antigenic",
+      "gloss": "抗原的",
+      "first_ch": 1
+    },
+    {
+      "word": "aprotinin",
+      "gloss": "抑肽酶",
+      "first_ch": 1
+    },
+    {
+      "word": "acetonuria",
+      "gloss": "丙酮尿",
+      "first_ch": 1
+    },
+    {
+      "word": "additional",
+      "gloss": "附加的",
+      "first_ch": 1
+    },
+    {
+      "word": "adenomyoma",
+      "gloss": "腺肌瘤",
+      "first_ch": 2
+    },
+    {
+      "word": "admonition",
+      "gloss": "警告",
+      "first_ch": 1
+    },
+    {
+      "word": "adsorption",
+      "gloss": "吸附",
+      "first_ch": 1
+    },
+    {
+      "word": "amputation",
+      "gloss": "截肢",
+      "first_ch": 1
+    },
+    {
+      "word": "anhidrosis",
+      "gloss": "无汗症",
+      "first_ch": 1
+    }
+  ]
+}

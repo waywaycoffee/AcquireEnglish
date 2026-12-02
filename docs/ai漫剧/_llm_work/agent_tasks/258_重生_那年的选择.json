@@ -1,0 +1,2180 @@
+{
+  "file": "258_重生_那年的选择.md",
+  "book_id": "lilinji_69b7b4e2156bda0e",
+  "book_title": "全国大学生英语竞赛必背词汇8000",
+  "novel_title": "那年的选择",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "navy",
+          "gloss": "海军",
+          "first": true,
+          "mark": "【navy 海军】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": true,
+          "mark": "【role 角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": true,
+          "mark": "【amaze 使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": true,
+          "mark": "【ankle 踝关节】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": true,
+          "mark": "【eagle 鹰】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": true,
+          "mark": "【fibre 纤维】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": true,
+          "mark": "【piano 钢琴】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": true,
+          "mark": "【clause 条款】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": true,
+          "mark": "【delete 删除】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": true,
+          "mark": "【outset 开始】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": true,
+          "mark": "【remind 提醒】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": true,
+          "mark": "【rumour 谣言】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": true,
+          "mark": "【sticky 粘的】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": true,
+          "mark": "【tomato 番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": true,
+          "mark": "【weapon 武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": true,
+          "mark": "【window 窗】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": true,
+          "mark": "【alcohol 酒精】"
+        },
+        {
+          "word": "cigaret",
+          "gloss": "香烟",
+          "first": true,
+          "mark": "【cigaret 香烟】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": true,
+          "mark": "【cyclist 骑自行车的人】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": true,
+          "mark": "【emotion 情感】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": true,
+          "mark": "【freeway 高速公路】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": true,
+          "mark": "【garbage 垃圾】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": true,
+          "mark": "【surgeon 外科医生】"
+        },
+        {
+          "word": "divorcee",
+          "gloss": "离了婚的人",
+          "first": true,
+          "mark": "【divorcee 离了婚的人】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": true,
+          "mark": "【forehead 额】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": true,
+          "mark": "【gasoline 汽油】"
+        },
+        {
+          "word": "suddenly",
+          "gloss": "突然地",
+          "first": true,
+          "mark": "【suddenly 突然地】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": true,
+          "mark": "【afterward 以后】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": true,
+          "mark": "【classroom 教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": true,
+          "mark": "【emphasize 强调】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": true,
+          "mark": "【political 政治的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": true,
+          "mark": "【astronomer 天文学家】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": true,
+          "mark": "【microscope 显微镜】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": true,
+          "mark": "【politician 政治家】"
+        },
+        {
+          "word": "radicalism",
+          "gloss": "激进主义",
+          "first": true,
+          "mark": "【radicalism 激进主义】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": true,
+          "mark": "【sunglasses 太阳镜】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": true,
+          "mark": "【hers 她的】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": true,
+          "mark": "【waist 腰】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": true,
+          "mark": "【seldom 很少】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": true,
+          "mark": "【edition 版本】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": true,
+          "mark": "【hospital 医院】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": true,
+          "mark": "【horsepower 马力】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "cigaret",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigaret【香烟】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "divorcee",
+          "gloss": "离了婚的人",
+          "first": false,
+          "mark": "divorcee【离了婚的人】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "radicalism",
+          "gloss": "激进主义",
+          "first": false,
+          "mark": "radicalism【激进主义】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "navy",
+          "gloss": "海军",
+          "first": false,
+          "mark": "navy【海军】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "cigaret",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigaret【香烟】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "divorcee",
+          "gloss": "离了婚的人",
+          "first": false,
+          "mark": "divorcee【离了婚的人】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "suddenly",
+          "gloss": "突然地",
+          "first": false,
+          "mark": "suddenly【突然地】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "radicalism",
+          "gloss": "激进主义",
+          "first": false,
+          "mark": "radicalism【激进主义】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "navy",
+          "gloss": "海军",
+          "first": false,
+          "mark": "navy【海军】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "cigaret",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigaret【香烟】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "divorcee",
+          "gloss": "离了婚的人",
+          "first": false,
+          "mark": "divorcee【离了婚的人】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "suddenly",
+          "gloss": "突然地",
+          "first": false,
+          "mark": "suddenly【突然地】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "navy",
+          "gloss": "海军",
+          "first": false,
+          "mark": "navy【海军】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "cigaret",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigaret【香烟】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "divorcee",
+          "gloss": "离了婚的人",
+          "first": false,
+          "mark": "divorcee【离了婚的人】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "suddenly",
+          "gloss": "突然地",
+          "first": false,
+          "mark": "suddenly【突然地】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "radicalism",
+          "gloss": "激进主义",
+          "first": false,
+          "mark": "radicalism【激进主义】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "navy",
+          "gloss": "海军",
+          "first": false,
+          "mark": "navy【海军】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "cigaret",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigaret【香烟】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "suddenly",
+          "gloss": "突然地",
+          "first": false,
+          "mark": "suddenly【突然地】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "radicalism",
+          "gloss": "激进主义",
+          "first": false,
+          "mark": "radicalism【激进主义】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "navy",
+          "gloss": "海军",
+          "first": false,
+          "mark": "navy【海军】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "piano",
+          "gloss": "钢琴",
+          "first": false,
+          "mark": "piano【钢琴】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "divorcee",
+          "gloss": "离了婚的人",
+          "first": false,
+          "mark": "divorcee【离了婚的人】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "suddenly",
+          "gloss": "突然地",
+          "first": false,
+          "mark": "suddenly【突然地】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "radicalism",
+          "gloss": "激进主义",
+          "first": false,
+          "mark": "radicalism【激进主义】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "navy",
+          "gloss": "海军",
+          "first": false,
+          "mark": "navy【海军】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "cigaret",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigaret【香烟】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "freeway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "freeway【高速公路】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "divorcee",
+          "gloss": "离了婚的人",
+          "first": false,
+          "mark": "divorcee【离了婚的人】"
+        },
+        {
+          "word": "forehead",
+          "gloss": "额",
+          "first": false,
+          "mark": "forehead【额】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "suddenly",
+          "gloss": "突然地",
+          "first": false,
+          "mark": "suddenly【突然地】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "horsepower",
+          "gloss": "马力",
+          "first": false,
+          "mark": "horsepower【马力】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "radicalism",
+          "gloss": "激进主义",
+          "first": false,
+          "mark": "radicalism【激进主义】"
+        },
+        {
+          "word": "sunglasses",
+          "gloss": "太阳镜",
+          "first": false,
+          "mark": "sunglasses【太阳镜】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "hers",
+      "gloss": "她的",
+      "first_ch": 2
+    },
+    {
+      "word": "navy",
+      "gloss": "海军",
+      "first_ch": 1
+    },
+    {
+      "word": "role",
+      "gloss": "角色",
+      "first_ch": 1
+    },
+    {
+      "word": "amaze",
+      "gloss": "使吃惊",
+      "first_ch": 1
+    },
+    {
+      "word": "ankle",
+      "gloss": "踝关节",
+      "first_ch": 1
+    },
+    {
+      "word": "eagle",
+      "gloss": "鹰",
+      "first_ch": 1
+    },
+    {
+      "word": "fibre",
+      "gloss": "纤维",
+      "first_ch": 1
+    },
+    {
+      "word": "piano",
+      "gloss": "钢琴",
+      "first_ch": 1
+    },
+    {
+      "word": "waist",
+      "gloss": "腰",
+      "first_ch": 2
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "clause",
+      "gloss": "条款",
+      "first_ch": 1
+    },
+    {
+      "word": "delete",
+      "gloss": "删除",
+      "first_ch": 1
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 1
+    },
+    {
+      "word": "outset",
+      "gloss": "开始",
+      "first_ch": 1
+    },
+    {
+      "word": "remind",
+      "gloss": "提醒",
+      "first_ch": 1
+    },
+    {
+      "word": "rumour",
+      "gloss": "谣言",
+      "first_ch": 1
+    },
+    {
+      "word": "seldom",
+      "gloss": "很少",
+      "first_ch": 2
+    },
+    {
+      "word": "sticky",
+      "gloss": "粘的",
+      "first_ch": 1
+    },
+    {
+      "word": "tomato",
+      "gloss": "番茄",
+      "first_ch": 1
+    },
+    {
+      "word": "weapon",
+      "gloss": "武器",
+      "first_ch": 1
+    },
+    {
+      "word": "window",
+      "gloss": "窗",
+      "first_ch": 1
+    },
+    {
+      "word": "alcohol",
+      "gloss": "酒精",
+      "first_ch": 1
+    },
+    {
+      "word": "cigaret",
+      "gloss": "香烟",
+      "first_ch": 1
+    },
+    {
+      "word": "cyclist",
+      "gloss": "骑自行车的人",
+      "first_ch": 1
+    },
+    {
+      "word": "edition",
+      "gloss": "版本",
+      "first_ch": 2
+    },
+    {
+      "word": "emotion",
+      "gloss": "情感",
+      "first_ch": 1
+    },
+    {
+      "word": "freeway",
+      "gloss": "高速公路",
+      "first_ch": 1
+    },
+    {
+      "word": "garbage",
+      "gloss": "垃圾",
+      "first_ch": 1
+    },
+    {
+      "word": "surgeon",
+      "gloss": "外科医生",
+      "first_ch": 1
+    },
+    {
+      "word": "divorcee",
+      "gloss": "离了婚的人",
+      "first_ch": 1
+    },
+    {
+      "word": "forehead",
+      "gloss": "额",
+      "first_ch": 1
+    },
+    {
+      "word": "gasoline",
+      "gloss": "汽油",
+      "first_ch": 1
+    },
+    {
+      "word": "hospital",
+      "gloss": "医院",
+      "first_ch": 2
+    },
+    {
+      "word": "suddenly",
+      "gloss": "突然地",
+      "first_ch": 1
+    },
+    {
+      "word": "afterward",
+      "gloss": "以后",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "classroom",
+      "gloss": "教室",
+      "first_ch": 1
+    },
+    {
+      "word": "emphasize",
+      "gloss": "强调",
+      "first_ch": 1
+    },
+    {
+      "word": "political",
+      "gloss": "政治的",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomer",
+      "gloss": "天文学家",
+      "first_ch": 1
+    },
+    {
+      "word": "horsepower",
+      "gloss": "马力",
+      "first_ch": 2
+    },
+    {
+      "word": "microscope",
+      "gloss": "显微镜",
+      "first_ch": 1
+    },
+    {
+      "word": "politician",
+      "gloss": "政治家",
+      "first_ch": 1
+    },
+    {
+      "word": "radicalism",
+      "gloss": "激进主义",
+      "first_ch": 1
+    },
+    {
+      "word": "sunglasses",
+      "gloss": "太阳镜",
+      "first_ch": 1
+    }
+  ]
+}

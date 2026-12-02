@@ -1,0 +1,1663 @@
+{
+  "file": "448_末世_水源之后.md",
+  "book_id": "pet_core",
+  "book_title": "剑桥 PET 适配",
+  "novel_title": "水源之后",
+  "genre": "末世",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": true,
+          "mark": "【city 城市】"
+        },
+        {
+          "word": "done",
+          "gloss": "完成了的",
+          "first": true,
+          "mark": "【done 完成了的】"
+        },
+        {
+          "word": "even",
+          "gloss": "平坦的",
+          "first": true,
+          "mark": "【even 平坦的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": true,
+          "mark": "【free 自由的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": true,
+          "mark": "【kill 杀】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": true,
+          "mark": "【kind 种类】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": true,
+          "mark": "【love 爱】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": true,
+          "mark": "【show 显示】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": true,
+          "mark": "【sure 确信】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": true,
+          "mark": "【talk 谈话】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": true,
+          "mark": "【used 使用过的】"
+        },
+        {
+          "word": "alone",
+          "gloss": "孤独的",
+          "first": true,
+          "mark": "【alone 孤独的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": true,
+          "mark": "【great 大的】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": true,
+          "mark": "【heart 心】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": true,
+          "mark": "【phone 电话】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": true,
+          "mark": "【stand 站立】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": true,
+          "mark": "【water 水】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": true,
+          "mark": "【always 总是】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": true,
+          "mark": "【coffee 咖啡】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": true,
+          "mark": "【hungry 饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": true,
+          "mark": "【police 警察】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": true,
+          "mark": "【report 报告】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": true,
+          "mark": "【wanted 被通缉的】"
+        },
+        {
+          "word": "believe",
+          "gloss": "相信",
+          "first": true,
+          "mark": "【believe 相信】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": true,
+          "mark": "【country 国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": true,
+          "mark": "【serious 严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": true,
+          "mark": "【talking 说话的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": true,
+          "mark": "【welcome 欢迎】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": true,
+          "mark": "【something 某事】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": true,
+          "mark": "【book 书】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": true,
+          "mark": "【read 读】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": true,
+          "mark": "【leave 许可】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": true,
+          "mark": "【really 实际上】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": true,
+          "mark": "【somebody 了不起的人】"
+        },
+        {
+          "word": "done",
+          "gloss": "完成了的",
+          "first": false,
+          "mark": "done【完成了的】"
+        },
+        {
+          "word": "even",
+          "gloss": "平坦的",
+          "first": false,
+          "mark": "even【平坦的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "alone",
+          "gloss": "孤独的",
+          "first": false,
+          "mark": "alone【孤独的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "believe",
+          "gloss": "相信",
+          "first": false,
+          "mark": "believe【相信】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "even",
+          "gloss": "平坦的",
+          "first": false,
+          "mark": "even【平坦的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "alone",
+          "gloss": "孤独的",
+          "first": false,
+          "mark": "alone【孤独的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "believe",
+          "gloss": "相信",
+          "first": false,
+          "mark": "believe【相信】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "done",
+          "gloss": "完成了的",
+          "first": false,
+          "mark": "done【完成了的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "alone",
+          "gloss": "孤独的",
+          "first": false,
+          "mark": "alone【孤独的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "done",
+          "gloss": "完成了的",
+          "first": false,
+          "mark": "done【完成了的】"
+        },
+        {
+          "word": "even",
+          "gloss": "平坦的",
+          "first": false,
+          "mark": "even【平坦的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "alone",
+          "gloss": "孤独的",
+          "first": false,
+          "mark": "alone【孤独的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "believe",
+          "gloss": "相信",
+          "first": false,
+          "mark": "believe【相信】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "done",
+          "gloss": "完成了的",
+          "first": false,
+          "mark": "done【完成了的】"
+        },
+        {
+          "word": "even",
+          "gloss": "平坦的",
+          "first": false,
+          "mark": "even【平坦的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "believe",
+          "gloss": "相信",
+          "first": false,
+          "mark": "believe【相信】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "done",
+          "gloss": "完成了的",
+          "first": false,
+          "mark": "done【完成了的】"
+        },
+        {
+          "word": "even",
+          "gloss": "平坦的",
+          "first": false,
+          "mark": "even【平坦的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "alone",
+          "gloss": "孤独的",
+          "first": false,
+          "mark": "alone【孤独的】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "believe",
+          "gloss": "相信",
+          "first": false,
+          "mark": "believe【相信】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "done",
+          "gloss": "完成了的",
+          "first": false,
+          "mark": "done【完成了的】"
+        },
+        {
+          "word": "even",
+          "gloss": "平坦的",
+          "first": false,
+          "mark": "even【平坦的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "kind",
+          "gloss": "种类",
+          "first": false,
+          "mark": "kind【种类】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "talk",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "talk【谈话】"
+        },
+        {
+          "word": "used",
+          "gloss": "使用过的",
+          "first": false,
+          "mark": "used【使用过的】"
+        },
+        {
+          "word": "alone",
+          "gloss": "孤独的",
+          "first": false,
+          "mark": "alone【孤独的】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "wanted",
+          "gloss": "被通缉的",
+          "first": false,
+          "mark": "wanted【被通缉的】"
+        },
+        {
+          "word": "believe",
+          "gloss": "相信",
+          "first": false,
+          "mark": "believe【相信】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "talking",
+          "gloss": "说话的",
+          "first": false,
+          "mark": "talking【说话的】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "book",
+      "gloss": "书",
+      "first_ch": 2
+    },
+    {
+      "word": "city",
+      "gloss": "城市",
+      "first_ch": 1
+    },
+    {
+      "word": "done",
+      "gloss": "完成了的",
+      "first_ch": 1
+    },
+    {
+      "word": "even",
+      "gloss": "平坦的",
+      "first_ch": 1
+    },
+    {
+      "word": "free",
+      "gloss": "自由的",
+      "first_ch": 1
+    },
+    {
+      "word": "kill",
+      "gloss": "杀",
+      "first_ch": 1
+    },
+    {
+      "word": "kind",
+      "gloss": "种类",
+      "first_ch": 1
+    },
+    {
+      "word": "love",
+      "gloss": "爱",
+      "first_ch": 1
+    },
+    {
+      "word": "read",
+      "gloss": "读",
+      "first_ch": 2
+    },
+    {
+      "word": "show",
+      "gloss": "显示",
+      "first_ch": 1
+    },
+    {
+      "word": "sure",
+      "gloss": "确信",
+      "first_ch": 1
+    },
+    {
+      "word": "talk",
+      "gloss": "谈话",
+      "first_ch": 1
+    },
+    {
+      "word": "used",
+      "gloss": "使用过的",
+      "first_ch": 1
+    },
+    {
+      "word": "alone",
+      "gloss": "孤独的",
+      "first_ch": 1
+    },
+    {
+      "word": "great",
+      "gloss": "大的",
+      "first_ch": 1
+    },
+    {
+      "word": "heart",
+      "gloss": "心",
+      "first_ch": 1
+    },
+    {
+      "word": "leave",
+      "gloss": "许可",
+      "first_ch": 2
+    },
+    {
+      "word": "phone",
+      "gloss": "电话",
+      "first_ch": 1
+    },
+    {
+      "word": "stand",
+      "gloss": "站立",
+      "first_ch": 1
+    },
+    {
+      "word": "water",
+      "gloss": "水",
+      "first_ch": 1
+    },
+    {
+      "word": "always",
+      "gloss": "总是",
+      "first_ch": 1
+    },
+    {
+      "word": "coffee",
+      "gloss": "咖啡",
+      "first_ch": 1
+    },
+    {
+      "word": "hungry",
+      "gloss": "饥饿的",
+      "first_ch": 1
+    },
+    {
+      "word": "police",
+      "gloss": "警察",
+      "first_ch": 1
+    },
+    {
+      "word": "really",
+      "gloss": "实际上",
+      "first_ch": 2
+    },
+    {
+      "word": "report",
+      "gloss": "报告",
+      "first_ch": 1
+    },
+    {
+      "word": "wanted",
+      "gloss": "被通缉的",
+      "first_ch": 1
+    },
+    {
+      "word": "believe",
+      "gloss": "相信",
+      "first_ch": 1
+    },
+    {
+      "word": "country",
+      "gloss": "国家",
+      "first_ch": 1
+    },
+    {
+      "word": "serious",
+      "gloss": "严肃的",
+      "first_ch": 1
+    },
+    {
+      "word": "talking",
+      "gloss": "说话的",
+      "first_ch": 1
+    },
+    {
+      "word": "welcome",
+      "gloss": "欢迎",
+      "first_ch": 1
+    },
+    {
+      "word": "somebody",
+      "gloss": "了不起的人",
+      "first_ch": 2
+    },
+    {
+      "word": "something",
+      "gloss": "某事",
+      "first_ch": 1
+    }
+  ]
+}

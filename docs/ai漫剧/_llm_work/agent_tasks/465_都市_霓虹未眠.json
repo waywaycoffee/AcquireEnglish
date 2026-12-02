@@ -1,0 +1,2744 @@
+{
+  "file": "465_都市_霓虹未眠.md",
+  "book_id": "word_atlas_c1",
+  "book_title": "情景插画词书 · C1",
+  "novel_title": "霓虹未眠",
+  "genre": "都市",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": true,
+          "mark": "【zinc 锌】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": true,
+          "mark": "【aural 听觉的】"
+        },
+        {
+          "word": "crave",
+          "gloss": "渴望",
+          "first": true,
+          "mark": "【crave 渴望】"
+        },
+        {
+          "word": "noted",
+          "gloss": "著名的",
+          "first": true,
+          "mark": "【noted 著名的】"
+        },
+        {
+          "word": "uncap",
+          "gloss": "取下盖子",
+          "first": true,
+          "mark": "【uncap 取下盖子】"
+        },
+        {
+          "word": "vouch",
+          "gloss": "担保",
+          "first": true,
+          "mark": "【vouch 担保】"
+        },
+        {
+          "word": "waken",
+          "gloss": "醒来",
+          "first": true,
+          "mark": "【waken 醒来】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": true,
+          "mark": "【census 人口普查】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": true,
+          "mark": "【dagger 匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": true,
+          "mark": "【deafen 使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": true,
+          "mark": "【denote 表示】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": true,
+          "mark": "【elapse 时间流逝】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": true,
+          "mark": "【gratis 免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": true,
+          "mark": "【hereby 特此】"
+        },
+        {
+          "word": "meddle",
+          "gloss": "干涉",
+          "first": true,
+          "mark": "【meddle 干涉】"
+        },
+        {
+          "word": "rodent",
+          "gloss": "啮齿类动物",
+          "first": true,
+          "mark": "【rodent 啮齿类动物】"
+        },
+        {
+          "word": "seaman",
+          "gloss": "海员",
+          "first": true,
+          "mark": "【seaman 海员】"
+        },
+        {
+          "word": "accrued",
+          "gloss": "累积的",
+          "first": true,
+          "mark": "【accrued 累积的】"
+        },
+        {
+          "word": "afflict",
+          "gloss": "使受折磨",
+          "first": true,
+          "mark": "【afflict 使受折磨】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": true,
+          "mark": "【dungeon 地牢】"
+        },
+        {
+          "word": "faction",
+          "gloss": "派别",
+          "first": true,
+          "mark": "【faction 派别】"
+        },
+        {
+          "word": "prudent",
+          "gloss": "谨慎的",
+          "first": true,
+          "mark": "【prudent 谨慎的】"
+        },
+        {
+          "word": "subsidy",
+          "gloss": "补贴",
+          "first": true,
+          "mark": "【subsidy 补贴】"
+        },
+        {
+          "word": "thereby",
+          "gloss": "从而",
+          "first": true,
+          "mark": "【thereby 从而】"
+        },
+        {
+          "word": "warfare",
+          "gloss": "战争",
+          "first": true,
+          "mark": "【warfare 战争】"
+        },
+        {
+          "word": "zoology",
+          "gloss": "动物学",
+          "first": true,
+          "mark": "【zoology 动物学】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自主权",
+          "first": true,
+          "mark": "【autonomy 自主权】"
+        },
+        {
+          "word": "judicial",
+          "gloss": "司法的",
+          "first": true,
+          "mark": "【judicial 司法的】"
+        },
+        {
+          "word": "mourning",
+          "gloss": "哀悼",
+          "first": true,
+          "mark": "【mourning 哀悼】"
+        },
+        {
+          "word": "symmetry",
+          "gloss": "对称",
+          "first": true,
+          "mark": "【symmetry 对称】"
+        },
+        {
+          "word": "syndrome",
+          "gloss": "综合征",
+          "first": true,
+          "mark": "【syndrome 综合征】"
+        },
+        {
+          "word": "commotion",
+          "gloss": "喧闹",
+          "first": true,
+          "mark": "【commotion 喧闹】"
+        },
+        {
+          "word": "consulate",
+          "gloss": "领事馆",
+          "first": true,
+          "mark": "【consulate 领事馆】"
+        },
+        {
+          "word": "enlighten",
+          "gloss": "启发",
+          "first": true,
+          "mark": "【enlighten 启发】"
+        },
+        {
+          "word": "humiliate",
+          "gloss": "羞辱",
+          "first": true,
+          "mark": "【humiliate 羞辱】"
+        },
+        {
+          "word": "manifesto",
+          "gloss": "宣言",
+          "first": true,
+          "mark": "【manifesto 宣言】"
+        },
+        {
+          "word": "notoriety",
+          "gloss": "恶名",
+          "first": true,
+          "mark": "【notoriety 恶名】"
+        },
+        {
+          "word": "phonetics",
+          "gloss": "语音学",
+          "first": true,
+          "mark": "【phonetics 语音学】"
+        },
+        {
+          "word": "pneumonia",
+          "gloss": "肺炎",
+          "first": true,
+          "mark": "【pneumonia 肺炎】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": true,
+          "mark": "【reiterate 重申】"
+        },
+        {
+          "word": "subsidize",
+          "gloss": "补贴",
+          "first": true,
+          "mark": "【subsidize 补贴】"
+        },
+        {
+          "word": "allegiance",
+          "gloss": "忠诚",
+          "first": true,
+          "mark": "【allegiance 忠诚】"
+        },
+        {
+          "word": "expiration",
+          "gloss": "到期",
+          "first": true,
+          "mark": "【expiration 到期】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "从今以后",
+          "first": true,
+          "mark": "【henceforth 从今以后】"
+        },
+        {
+          "word": "invigilate",
+          "gloss": "监考",
+          "first": true,
+          "mark": "【invigilate 监考】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": true,
+          "mark": "【prosperity 繁荣】"
+        },
+        {
+          "word": "retrospect",
+          "gloss": "回顾",
+          "first": true,
+          "mark": "【retrospect 回顾】"
+        },
+        {
+          "word": "standstill",
+          "gloss": "停顿",
+          "first": true,
+          "mark": "【standstill 停顿】"
+        },
+        {
+          "word": "vegetation",
+          "gloss": "植被",
+          "first": true,
+          "mark": "【vegetation 植被】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deft",
+          "gloss": "灵巧熟练的",
+          "first": true,
+          "mark": "【deft 灵巧熟练的】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": true,
+          "mark": "【amends 赔罪】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": true,
+          "mark": "【malice 恶意】"
+        },
+        {
+          "word": "primate",
+          "gloss": "灵长类动物",
+          "first": true,
+          "mark": "【primate 灵长类动物】"
+        },
+        {
+          "word": "massacre",
+          "gloss": "大屠杀",
+          "first": true,
+          "mark": "【massacre 大屠杀】"
+        },
+        {
+          "word": "hydraulic",
+          "gloss": "液压的",
+          "first": true,
+          "mark": "【hydraulic 液压的】"
+        },
+        {
+          "word": "depreciate",
+          "gloss": "贬值",
+          "first": true,
+          "mark": "【depreciate 贬值】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": true,
+          "mark": "【victorious 获胜的】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "crave",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "crave【渴望】"
+        },
+        {
+          "word": "noted",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "noted【著名的】"
+        },
+        {
+          "word": "uncap",
+          "gloss": "取下盖子",
+          "first": false,
+          "mark": "uncap【取下盖子】"
+        },
+        {
+          "word": "vouch",
+          "gloss": "担保",
+          "first": false,
+          "mark": "vouch【担保】"
+        },
+        {
+          "word": "waken",
+          "gloss": "醒来",
+          "first": false,
+          "mark": "waken【醒来】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "rodent",
+          "gloss": "啮齿类动物",
+          "first": false,
+          "mark": "rodent【啮齿类动物】"
+        },
+        {
+          "word": "seaman",
+          "gloss": "海员",
+          "first": false,
+          "mark": "seaman【海员】"
+        },
+        {
+          "word": "accrued",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "accrued【累积的】"
+        },
+        {
+          "word": "afflict",
+          "gloss": "使受折磨",
+          "first": false,
+          "mark": "afflict【使受折磨】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "faction",
+          "gloss": "派别",
+          "first": false,
+          "mark": "faction【派别】"
+        },
+        {
+          "word": "subsidy",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidy【补贴】"
+        },
+        {
+          "word": "thereby",
+          "gloss": "从而",
+          "first": false,
+          "mark": "thereby【从而】"
+        },
+        {
+          "word": "warfare",
+          "gloss": "战争",
+          "first": false,
+          "mark": "warfare【战争】"
+        },
+        {
+          "word": "zoology",
+          "gloss": "动物学",
+          "first": false,
+          "mark": "zoology【动物学】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自主权",
+          "first": false,
+          "mark": "autonomy【自主权】"
+        },
+        {
+          "word": "judicial",
+          "gloss": "司法的",
+          "first": false,
+          "mark": "judicial【司法的】"
+        },
+        {
+          "word": "symmetry",
+          "gloss": "对称",
+          "first": false,
+          "mark": "symmetry【对称】"
+        },
+        {
+          "word": "syndrome",
+          "gloss": "综合征",
+          "first": false,
+          "mark": "syndrome【综合征】"
+        },
+        {
+          "word": "commotion",
+          "gloss": "喧闹",
+          "first": false,
+          "mark": "commotion【喧闹】"
+        },
+        {
+          "word": "consulate",
+          "gloss": "领事馆",
+          "first": false,
+          "mark": "consulate【领事馆】"
+        },
+        {
+          "word": "enlighten",
+          "gloss": "启发",
+          "first": false,
+          "mark": "enlighten【启发】"
+        },
+        {
+          "word": "humiliate",
+          "gloss": "羞辱",
+          "first": false,
+          "mark": "humiliate【羞辱】"
+        },
+        {
+          "word": "notoriety",
+          "gloss": "恶名",
+          "first": false,
+          "mark": "notoriety【恶名】"
+        },
+        {
+          "word": "phonetics",
+          "gloss": "语音学",
+          "first": false,
+          "mark": "phonetics【语音学】"
+        },
+        {
+          "word": "pneumonia",
+          "gloss": "肺炎",
+          "first": false,
+          "mark": "pneumonia【肺炎】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        },
+        {
+          "word": "subsidize",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidize【补贴】"
+        },
+        {
+          "word": "allegiance",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "allegiance【忠诚】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "从今以后",
+          "first": false,
+          "mark": "henceforth【从今以后】"
+        },
+        {
+          "word": "invigilate",
+          "gloss": "监考",
+          "first": false,
+          "mark": "invigilate【监考】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "retrospect",
+          "gloss": "回顾",
+          "first": false,
+          "mark": "retrospect【回顾】"
+        },
+        {
+          "word": "standstill",
+          "gloss": "停顿",
+          "first": false,
+          "mark": "standstill【停顿】"
+        },
+        {
+          "word": "vegetation",
+          "gloss": "植被",
+          "first": false,
+          "mark": "vegetation【植被】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deft",
+          "gloss": "灵巧熟练的",
+          "first": false,
+          "mark": "deft【灵巧熟练的】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "crave",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "crave【渴望】"
+        },
+        {
+          "word": "noted",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "noted【著名的】"
+        },
+        {
+          "word": "uncap",
+          "gloss": "取下盖子",
+          "first": false,
+          "mark": "uncap【取下盖子】"
+        },
+        {
+          "word": "vouch",
+          "gloss": "担保",
+          "first": false,
+          "mark": "vouch【担保】"
+        },
+        {
+          "word": "waken",
+          "gloss": "醒来",
+          "first": false,
+          "mark": "waken【醒来】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "meddle",
+          "gloss": "干涉",
+          "first": false,
+          "mark": "meddle【干涉】"
+        },
+        {
+          "word": "seaman",
+          "gloss": "海员",
+          "first": false,
+          "mark": "seaman【海员】"
+        },
+        {
+          "word": "accrued",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "accrued【累积的】"
+        },
+        {
+          "word": "afflict",
+          "gloss": "使受折磨",
+          "first": false,
+          "mark": "afflict【使受折磨】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "faction",
+          "gloss": "派别",
+          "first": false,
+          "mark": "faction【派别】"
+        },
+        {
+          "word": "primate",
+          "gloss": "灵长类动物",
+          "first": false,
+          "mark": "primate【灵长类动物】"
+        },
+        {
+          "word": "prudent",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "prudent【谨慎的】"
+        },
+        {
+          "word": "thereby",
+          "gloss": "从而",
+          "first": false,
+          "mark": "thereby【从而】"
+        },
+        {
+          "word": "warfare",
+          "gloss": "战争",
+          "first": false,
+          "mark": "warfare【战争】"
+        },
+        {
+          "word": "zoology",
+          "gloss": "动物学",
+          "first": false,
+          "mark": "zoology【动物学】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自主权",
+          "first": false,
+          "mark": "autonomy【自主权】"
+        },
+        {
+          "word": "judicial",
+          "gloss": "司法的",
+          "first": false,
+          "mark": "judicial【司法的】"
+        },
+        {
+          "word": "massacre",
+          "gloss": "大屠杀",
+          "first": false,
+          "mark": "massacre【大屠杀】"
+        },
+        {
+          "word": "mourning",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "mourning【哀悼】"
+        },
+        {
+          "word": "syndrome",
+          "gloss": "综合征",
+          "first": false,
+          "mark": "syndrome【综合征】"
+        },
+        {
+          "word": "commotion",
+          "gloss": "喧闹",
+          "first": false,
+          "mark": "commotion【喧闹】"
+        },
+        {
+          "word": "consulate",
+          "gloss": "领事馆",
+          "first": false,
+          "mark": "consulate【领事馆】"
+        },
+        {
+          "word": "enlighten",
+          "gloss": "启发",
+          "first": false,
+          "mark": "enlighten【启发】"
+        },
+        {
+          "word": "humiliate",
+          "gloss": "羞辱",
+          "first": false,
+          "mark": "humiliate【羞辱】"
+        },
+        {
+          "word": "hydraulic",
+          "gloss": "液压的",
+          "first": false,
+          "mark": "hydraulic【液压的】"
+        },
+        {
+          "word": "manifesto",
+          "gloss": "宣言",
+          "first": false,
+          "mark": "manifesto【宣言】"
+        },
+        {
+          "word": "phonetics",
+          "gloss": "语音学",
+          "first": false,
+          "mark": "phonetics【语音学】"
+        },
+        {
+          "word": "pneumonia",
+          "gloss": "肺炎",
+          "first": false,
+          "mark": "pneumonia【肺炎】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        },
+        {
+          "word": "subsidize",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidize【补贴】"
+        },
+        {
+          "word": "allegiance",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "allegiance【忠诚】"
+        },
+        {
+          "word": "depreciate",
+          "gloss": "贬值",
+          "first": false,
+          "mark": "depreciate【贬值】"
+        },
+        {
+          "word": "expiration",
+          "gloss": "到期",
+          "first": false,
+          "mark": "expiration【到期】"
+        },
+        {
+          "word": "invigilate",
+          "gloss": "监考",
+          "first": false,
+          "mark": "invigilate【监考】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "retrospect",
+          "gloss": "回顾",
+          "first": false,
+          "mark": "retrospect【回顾】"
+        },
+        {
+          "word": "standstill",
+          "gloss": "停顿",
+          "first": false,
+          "mark": "standstill【停顿】"
+        },
+        {
+          "word": "vegetation",
+          "gloss": "植被",
+          "first": false,
+          "mark": "vegetation【植被】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deft",
+          "gloss": "灵巧熟练的",
+          "first": false,
+          "mark": "deft【灵巧熟练的】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "noted",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "noted【著名的】"
+        },
+        {
+          "word": "uncap",
+          "gloss": "取下盖子",
+          "first": false,
+          "mark": "uncap【取下盖子】"
+        },
+        {
+          "word": "vouch",
+          "gloss": "担保",
+          "first": false,
+          "mark": "vouch【担保】"
+        },
+        {
+          "word": "waken",
+          "gloss": "醒来",
+          "first": false,
+          "mark": "waken【醒来】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "meddle",
+          "gloss": "干涉",
+          "first": false,
+          "mark": "meddle【干涉】"
+        },
+        {
+          "word": "rodent",
+          "gloss": "啮齿类动物",
+          "first": false,
+          "mark": "rodent【啮齿类动物】"
+        },
+        {
+          "word": "accrued",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "accrued【累积的】"
+        },
+        {
+          "word": "afflict",
+          "gloss": "使受折磨",
+          "first": false,
+          "mark": "afflict【使受折磨】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "faction",
+          "gloss": "派别",
+          "first": false,
+          "mark": "faction【派别】"
+        },
+        {
+          "word": "primate",
+          "gloss": "灵长类动物",
+          "first": false,
+          "mark": "primate【灵长类动物】"
+        },
+        {
+          "word": "prudent",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "prudent【谨慎的】"
+        },
+        {
+          "word": "subsidy",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidy【补贴】"
+        },
+        {
+          "word": "warfare",
+          "gloss": "战争",
+          "first": false,
+          "mark": "warfare【战争】"
+        },
+        {
+          "word": "zoology",
+          "gloss": "动物学",
+          "first": false,
+          "mark": "zoology【动物学】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自主权",
+          "first": false,
+          "mark": "autonomy【自主权】"
+        },
+        {
+          "word": "judicial",
+          "gloss": "司法的",
+          "first": false,
+          "mark": "judicial【司法的】"
+        },
+        {
+          "word": "massacre",
+          "gloss": "大屠杀",
+          "first": false,
+          "mark": "massacre【大屠杀】"
+        },
+        {
+          "word": "mourning",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "mourning【哀悼】"
+        },
+        {
+          "word": "symmetry",
+          "gloss": "对称",
+          "first": false,
+          "mark": "symmetry【对称】"
+        },
+        {
+          "word": "commotion",
+          "gloss": "喧闹",
+          "first": false,
+          "mark": "commotion【喧闹】"
+        },
+        {
+          "word": "consulate",
+          "gloss": "领事馆",
+          "first": false,
+          "mark": "consulate【领事馆】"
+        },
+        {
+          "word": "enlighten",
+          "gloss": "启发",
+          "first": false,
+          "mark": "enlighten【启发】"
+        },
+        {
+          "word": "humiliate",
+          "gloss": "羞辱",
+          "first": false,
+          "mark": "humiliate【羞辱】"
+        },
+        {
+          "word": "hydraulic",
+          "gloss": "液压的",
+          "first": false,
+          "mark": "hydraulic【液压的】"
+        },
+        {
+          "word": "manifesto",
+          "gloss": "宣言",
+          "first": false,
+          "mark": "manifesto【宣言】"
+        },
+        {
+          "word": "notoriety",
+          "gloss": "恶名",
+          "first": false,
+          "mark": "notoriety【恶名】"
+        },
+        {
+          "word": "pneumonia",
+          "gloss": "肺炎",
+          "first": false,
+          "mark": "pneumonia【肺炎】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        },
+        {
+          "word": "subsidize",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidize【补贴】"
+        },
+        {
+          "word": "allegiance",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "allegiance【忠诚】"
+        },
+        {
+          "word": "depreciate",
+          "gloss": "贬值",
+          "first": false,
+          "mark": "depreciate【贬值】"
+        },
+        {
+          "word": "expiration",
+          "gloss": "到期",
+          "first": false,
+          "mark": "expiration【到期】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "从今以后",
+          "first": false,
+          "mark": "henceforth【从今以后】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "retrospect",
+          "gloss": "回顾",
+          "first": false,
+          "mark": "retrospect【回顾】"
+        },
+        {
+          "word": "standstill",
+          "gloss": "停顿",
+          "first": false,
+          "mark": "standstill【停顿】"
+        },
+        {
+          "word": "vegetation",
+          "gloss": "植被",
+          "first": false,
+          "mark": "vegetation【植被】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deft",
+          "gloss": "灵巧熟练的",
+          "first": false,
+          "mark": "deft【灵巧熟练的】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "crave",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "crave【渴望】"
+        },
+        {
+          "word": "uncap",
+          "gloss": "取下盖子",
+          "first": false,
+          "mark": "uncap【取下盖子】"
+        },
+        {
+          "word": "vouch",
+          "gloss": "担保",
+          "first": false,
+          "mark": "vouch【担保】"
+        },
+        {
+          "word": "waken",
+          "gloss": "醒来",
+          "first": false,
+          "mark": "waken【醒来】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "meddle",
+          "gloss": "干涉",
+          "first": false,
+          "mark": "meddle【干涉】"
+        },
+        {
+          "word": "rodent",
+          "gloss": "啮齿类动物",
+          "first": false,
+          "mark": "rodent【啮齿类动物】"
+        },
+        {
+          "word": "seaman",
+          "gloss": "海员",
+          "first": false,
+          "mark": "seaman【海员】"
+        },
+        {
+          "word": "afflict",
+          "gloss": "使受折磨",
+          "first": false,
+          "mark": "afflict【使受折磨】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "faction",
+          "gloss": "派别",
+          "first": false,
+          "mark": "faction【派别】"
+        },
+        {
+          "word": "primate",
+          "gloss": "灵长类动物",
+          "first": false,
+          "mark": "primate【灵长类动物】"
+        },
+        {
+          "word": "prudent",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "prudent【谨慎的】"
+        },
+        {
+          "word": "subsidy",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidy【补贴】"
+        },
+        {
+          "word": "thereby",
+          "gloss": "从而",
+          "first": false,
+          "mark": "thereby【从而】"
+        },
+        {
+          "word": "zoology",
+          "gloss": "动物学",
+          "first": false,
+          "mark": "zoology【动物学】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自主权",
+          "first": false,
+          "mark": "autonomy【自主权】"
+        },
+        {
+          "word": "judicial",
+          "gloss": "司法的",
+          "first": false,
+          "mark": "judicial【司法的】"
+        },
+        {
+          "word": "massacre",
+          "gloss": "大屠杀",
+          "first": false,
+          "mark": "massacre【大屠杀】"
+        },
+        {
+          "word": "mourning",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "mourning【哀悼】"
+        },
+        {
+          "word": "symmetry",
+          "gloss": "对称",
+          "first": false,
+          "mark": "symmetry【对称】"
+        },
+        {
+          "word": "syndrome",
+          "gloss": "综合征",
+          "first": false,
+          "mark": "syndrome【综合征】"
+        },
+        {
+          "word": "consulate",
+          "gloss": "领事馆",
+          "first": false,
+          "mark": "consulate【领事馆】"
+        },
+        {
+          "word": "enlighten",
+          "gloss": "启发",
+          "first": false,
+          "mark": "enlighten【启发】"
+        },
+        {
+          "word": "humiliate",
+          "gloss": "羞辱",
+          "first": false,
+          "mark": "humiliate【羞辱】"
+        },
+        {
+          "word": "hydraulic",
+          "gloss": "液压的",
+          "first": false,
+          "mark": "hydraulic【液压的】"
+        },
+        {
+          "word": "manifesto",
+          "gloss": "宣言",
+          "first": false,
+          "mark": "manifesto【宣言】"
+        },
+        {
+          "word": "notoriety",
+          "gloss": "恶名",
+          "first": false,
+          "mark": "notoriety【恶名】"
+        },
+        {
+          "word": "phonetics",
+          "gloss": "语音学",
+          "first": false,
+          "mark": "phonetics【语音学】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        },
+        {
+          "word": "subsidize",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidize【补贴】"
+        },
+        {
+          "word": "allegiance",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "allegiance【忠诚】"
+        },
+        {
+          "word": "depreciate",
+          "gloss": "贬值",
+          "first": false,
+          "mark": "depreciate【贬值】"
+        },
+        {
+          "word": "expiration",
+          "gloss": "到期",
+          "first": false,
+          "mark": "expiration【到期】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "从今以后",
+          "first": false,
+          "mark": "henceforth【从今以后】"
+        },
+        {
+          "word": "invigilate",
+          "gloss": "监考",
+          "first": false,
+          "mark": "invigilate【监考】"
+        },
+        {
+          "word": "retrospect",
+          "gloss": "回顾",
+          "first": false,
+          "mark": "retrospect【回顾】"
+        },
+        {
+          "word": "standstill",
+          "gloss": "停顿",
+          "first": false,
+          "mark": "standstill【停顿】"
+        },
+        {
+          "word": "vegetation",
+          "gloss": "植被",
+          "first": false,
+          "mark": "vegetation【植被】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deft",
+          "gloss": "灵巧熟练的",
+          "first": false,
+          "mark": "deft【灵巧熟练的】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "crave",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "crave【渴望】"
+        },
+        {
+          "word": "noted",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "noted【著名的】"
+        },
+        {
+          "word": "vouch",
+          "gloss": "担保",
+          "first": false,
+          "mark": "vouch【担保】"
+        },
+        {
+          "word": "waken",
+          "gloss": "醒来",
+          "first": false,
+          "mark": "waken【醒来】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "meddle",
+          "gloss": "干涉",
+          "first": false,
+          "mark": "meddle【干涉】"
+        },
+        {
+          "word": "rodent",
+          "gloss": "啮齿类动物",
+          "first": false,
+          "mark": "rodent【啮齿类动物】"
+        },
+        {
+          "word": "seaman",
+          "gloss": "海员",
+          "first": false,
+          "mark": "seaman【海员】"
+        },
+        {
+          "word": "accrued",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "accrued【累积的】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "faction",
+          "gloss": "派别",
+          "first": false,
+          "mark": "faction【派别】"
+        },
+        {
+          "word": "primate",
+          "gloss": "灵长类动物",
+          "first": false,
+          "mark": "primate【灵长类动物】"
+        },
+        {
+          "word": "prudent",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "prudent【谨慎的】"
+        },
+        {
+          "word": "subsidy",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidy【补贴】"
+        },
+        {
+          "word": "thereby",
+          "gloss": "从而",
+          "first": false,
+          "mark": "thereby【从而】"
+        },
+        {
+          "word": "warfare",
+          "gloss": "战争",
+          "first": false,
+          "mark": "warfare【战争】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自主权",
+          "first": false,
+          "mark": "autonomy【自主权】"
+        },
+        {
+          "word": "judicial",
+          "gloss": "司法的",
+          "first": false,
+          "mark": "judicial【司法的】"
+        },
+        {
+          "word": "massacre",
+          "gloss": "大屠杀",
+          "first": false,
+          "mark": "massacre【大屠杀】"
+        },
+        {
+          "word": "mourning",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "mourning【哀悼】"
+        },
+        {
+          "word": "symmetry",
+          "gloss": "对称",
+          "first": false,
+          "mark": "symmetry【对称】"
+        },
+        {
+          "word": "syndrome",
+          "gloss": "综合征",
+          "first": false,
+          "mark": "syndrome【综合征】"
+        },
+        {
+          "word": "commotion",
+          "gloss": "喧闹",
+          "first": false,
+          "mark": "commotion【喧闹】"
+        },
+        {
+          "word": "enlighten",
+          "gloss": "启发",
+          "first": false,
+          "mark": "enlighten【启发】"
+        },
+        {
+          "word": "humiliate",
+          "gloss": "羞辱",
+          "first": false,
+          "mark": "humiliate【羞辱】"
+        },
+        {
+          "word": "hydraulic",
+          "gloss": "液压的",
+          "first": false,
+          "mark": "hydraulic【液压的】"
+        },
+        {
+          "word": "manifesto",
+          "gloss": "宣言",
+          "first": false,
+          "mark": "manifesto【宣言】"
+        },
+        {
+          "word": "notoriety",
+          "gloss": "恶名",
+          "first": false,
+          "mark": "notoriety【恶名】"
+        },
+        {
+          "word": "phonetics",
+          "gloss": "语音学",
+          "first": false,
+          "mark": "phonetics【语音学】"
+        },
+        {
+          "word": "pneumonia",
+          "gloss": "肺炎",
+          "first": false,
+          "mark": "pneumonia【肺炎】"
+        },
+        {
+          "word": "subsidize",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidize【补贴】"
+        },
+        {
+          "word": "allegiance",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "allegiance【忠诚】"
+        },
+        {
+          "word": "depreciate",
+          "gloss": "贬值",
+          "first": false,
+          "mark": "depreciate【贬值】"
+        },
+        {
+          "word": "expiration",
+          "gloss": "到期",
+          "first": false,
+          "mark": "expiration【到期】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "从今以后",
+          "first": false,
+          "mark": "henceforth【从今以后】"
+        },
+        {
+          "word": "invigilate",
+          "gloss": "监考",
+          "first": false,
+          "mark": "invigilate【监考】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "standstill",
+          "gloss": "停顿",
+          "first": false,
+          "mark": "standstill【停顿】"
+        },
+        {
+          "word": "vegetation",
+          "gloss": "植被",
+          "first": false,
+          "mark": "vegetation【植被】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deft",
+          "gloss": "灵巧熟练的",
+          "first": false,
+          "mark": "deft【灵巧熟练的】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "crave",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "crave【渴望】"
+        },
+        {
+          "word": "noted",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "noted【著名的】"
+        },
+        {
+          "word": "uncap",
+          "gloss": "取下盖子",
+          "first": false,
+          "mark": "uncap【取下盖子】"
+        },
+        {
+          "word": "waken",
+          "gloss": "醒来",
+          "first": false,
+          "mark": "waken【醒来】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "meddle",
+          "gloss": "干涉",
+          "first": false,
+          "mark": "meddle【干涉】"
+        },
+        {
+          "word": "rodent",
+          "gloss": "啮齿类动物",
+          "first": false,
+          "mark": "rodent【啮齿类动物】"
+        },
+        {
+          "word": "seaman",
+          "gloss": "海员",
+          "first": false,
+          "mark": "seaman【海员】"
+        },
+        {
+          "word": "accrued",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "accrued【累积的】"
+        },
+        {
+          "word": "afflict",
+          "gloss": "使受折磨",
+          "first": false,
+          "mark": "afflict【使受折磨】"
+        },
+        {
+          "word": "faction",
+          "gloss": "派别",
+          "first": false,
+          "mark": "faction【派别】"
+        },
+        {
+          "word": "primate",
+          "gloss": "灵长类动物",
+          "first": false,
+          "mark": "primate【灵长类动物】"
+        },
+        {
+          "word": "prudent",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "prudent【谨慎的】"
+        },
+        {
+          "word": "subsidy",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidy【补贴】"
+        },
+        {
+          "word": "thereby",
+          "gloss": "从而",
+          "first": false,
+          "mark": "thereby【从而】"
+        },
+        {
+          "word": "warfare",
+          "gloss": "战争",
+          "first": false,
+          "mark": "warfare【战争】"
+        },
+        {
+          "word": "zoology",
+          "gloss": "动物学",
+          "first": false,
+          "mark": "zoology【动物学】"
+        },
+        {
+          "word": "judicial",
+          "gloss": "司法的",
+          "first": false,
+          "mark": "judicial【司法的】"
+        },
+        {
+          "word": "massacre",
+          "gloss": "大屠杀",
+          "first": false,
+          "mark": "massacre【大屠杀】"
+        },
+        {
+          "word": "mourning",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "mourning【哀悼】"
+        },
+        {
+          "word": "symmetry",
+          "gloss": "对称",
+          "first": false,
+          "mark": "symmetry【对称】"
+        },
+        {
+          "word": "syndrome",
+          "gloss": "综合征",
+          "first": false,
+          "mark": "syndrome【综合征】"
+        },
+        {
+          "word": "commotion",
+          "gloss": "喧闹",
+          "first": false,
+          "mark": "commotion【喧闹】"
+        },
+        {
+          "word": "consulate",
+          "gloss": "领事馆",
+          "first": false,
+          "mark": "consulate【领事馆】"
+        },
+        {
+          "word": "humiliate",
+          "gloss": "羞辱",
+          "first": false,
+          "mark": "humiliate【羞辱】"
+        },
+        {
+          "word": "hydraulic",
+          "gloss": "液压的",
+          "first": false,
+          "mark": "hydraulic【液压的】"
+        },
+        {
+          "word": "manifesto",
+          "gloss": "宣言",
+          "first": false,
+          "mark": "manifesto【宣言】"
+        },
+        {
+          "word": "notoriety",
+          "gloss": "恶名",
+          "first": false,
+          "mark": "notoriety【恶名】"
+        },
+        {
+          "word": "phonetics",
+          "gloss": "语音学",
+          "first": false,
+          "mark": "phonetics【语音学】"
+        },
+        {
+          "word": "pneumonia",
+          "gloss": "肺炎",
+          "first": false,
+          "mark": "pneumonia【肺炎】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        },
+        {
+          "word": "allegiance",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "allegiance【忠诚】"
+        },
+        {
+          "word": "depreciate",
+          "gloss": "贬值",
+          "first": false,
+          "mark": "depreciate【贬值】"
+        },
+        {
+          "word": "expiration",
+          "gloss": "到期",
+          "first": false,
+          "mark": "expiration【到期】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "从今以后",
+          "first": false,
+          "mark": "henceforth【从今以后】"
+        },
+        {
+          "word": "invigilate",
+          "gloss": "监考",
+          "first": false,
+          "mark": "invigilate【监考】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "retrospect",
+          "gloss": "回顾",
+          "first": false,
+          "mark": "retrospect【回顾】"
+        },
+        {
+          "word": "vegetation",
+          "gloss": "植被",
+          "first": false,
+          "mark": "vegetation【植被】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "deft",
+          "gloss": "灵巧熟练的",
+          "first": false,
+          "mark": "deft【灵巧熟练的】"
+        },
+        {
+          "word": "zinc",
+          "gloss": "锌",
+          "first": false,
+          "mark": "zinc【锌】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "crave",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "crave【渴望】"
+        },
+        {
+          "word": "noted",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "noted【著名的】"
+        },
+        {
+          "word": "uncap",
+          "gloss": "取下盖子",
+          "first": false,
+          "mark": "uncap【取下盖子】"
+        },
+        {
+          "word": "vouch",
+          "gloss": "担保",
+          "first": false,
+          "mark": "vouch【担保】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "meddle",
+          "gloss": "干涉",
+          "first": false,
+          "mark": "meddle【干涉】"
+        },
+        {
+          "word": "rodent",
+          "gloss": "啮齿类动物",
+          "first": false,
+          "mark": "rodent【啮齿类动物】"
+        },
+        {
+          "word": "seaman",
+          "gloss": "海员",
+          "first": false,
+          "mark": "seaman【海员】"
+        },
+        {
+          "word": "accrued",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "accrued【累积的】"
+        },
+        {
+          "word": "afflict",
+          "gloss": "使受折磨",
+          "first": false,
+          "mark": "afflict【使受折磨】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "primate",
+          "gloss": "灵长类动物",
+          "first": false,
+          "mark": "primate【灵长类动物】"
+        },
+        {
+          "word": "prudent",
+          "gloss": "谨慎的",
+          "first": false,
+          "mark": "prudent【谨慎的】"
+        },
+        {
+          "word": "subsidy",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidy【补贴】"
+        },
+        {
+          "word": "thereby",
+          "gloss": "从而",
+          "first": false,
+          "mark": "thereby【从而】"
+        },
+        {
+          "word": "warfare",
+          "gloss": "战争",
+          "first": false,
+          "mark": "warfare【战争】"
+        },
+        {
+          "word": "zoology",
+          "gloss": "动物学",
+          "first": false,
+          "mark": "zoology【动物学】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自主权",
+          "first": false,
+          "mark": "autonomy【自主权】"
+        },
+        {
+          "word": "massacre",
+          "gloss": "大屠杀",
+          "first": false,
+          "mark": "massacre【大屠杀】"
+        },
+        {
+          "word": "mourning",
+          "gloss": "哀悼",
+          "first": false,
+          "mark": "mourning【哀悼】"
+        },
+        {
+          "word": "symmetry",
+          "gloss": "对称",
+          "first": false,
+          "mark": "symmetry【对称】"
+        },
+        {
+          "word": "syndrome",
+          "gloss": "综合征",
+          "first": false,
+          "mark": "syndrome【综合征】"
+        },
+        {
+          "word": "commotion",
+          "gloss": "喧闹",
+          "first": false,
+          "mark": "commotion【喧闹】"
+        },
+        {
+          "word": "consulate",
+          "gloss": "领事馆",
+          "first": false,
+          "mark": "consulate【领事馆】"
+        },
+        {
+          "word": "enlighten",
+          "gloss": "启发",
+          "first": false,
+          "mark": "enlighten【启发】"
+        },
+        {
+          "word": "hydraulic",
+          "gloss": "液压的",
+          "first": false,
+          "mark": "hydraulic【液压的】"
+        },
+        {
+          "word": "manifesto",
+          "gloss": "宣言",
+          "first": false,
+          "mark": "manifesto【宣言】"
+        },
+        {
+          "word": "notoriety",
+          "gloss": "恶名",
+          "first": false,
+          "mark": "notoriety【恶名】"
+        },
+        {
+          "word": "phonetics",
+          "gloss": "语音学",
+          "first": false,
+          "mark": "phonetics【语音学】"
+        },
+        {
+          "word": "pneumonia",
+          "gloss": "肺炎",
+          "first": false,
+          "mark": "pneumonia【肺炎】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        },
+        {
+          "word": "subsidize",
+          "gloss": "补贴",
+          "first": false,
+          "mark": "subsidize【补贴】"
+        },
+        {
+          "word": "depreciate",
+          "gloss": "贬值",
+          "first": false,
+          "mark": "depreciate【贬值】"
+        },
+        {
+          "word": "expiration",
+          "gloss": "到期",
+          "first": false,
+          "mark": "expiration【到期】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "从今以后",
+          "first": false,
+          "mark": "henceforth【从今以后】"
+        },
+        {
+          "word": "invigilate",
+          "gloss": "监考",
+          "first": false,
+          "mark": "invigilate【监考】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "retrospect",
+          "gloss": "回顾",
+          "first": false,
+          "mark": "retrospect【回顾】"
+        },
+        {
+          "word": "standstill",
+          "gloss": "停顿",
+          "first": false,
+          "mark": "standstill【停顿】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "deft",
+      "gloss": "灵巧熟练的",
+      "first_ch": 2
+    },
+    {
+      "word": "zinc",
+      "gloss": "锌",
+      "first_ch": 1
+    },
+    {
+      "word": "aural",
+      "gloss": "听觉的",
+      "first_ch": 1
+    },
+    {
+      "word": "crave",
+      "gloss": "渴望",
+      "first_ch": 1
+    },
+    {
+      "word": "noted",
+      "gloss": "著名的",
+      "first_ch": 1
+    },
+    {
+      "word": "uncap",
+      "gloss": "取下盖子",
+      "first_ch": 1
+    },
+    {
+      "word": "vouch",
+      "gloss": "担保",
+      "first_ch": 1
+    },
+    {
+      "word": "waken",
+      "gloss": "醒来",
+      "first_ch": 1
+    },
+    {
+      "word": "amends",
+      "gloss": "赔罪",
+      "first_ch": 2
+    },
+    {
+      "word": "census",
+      "gloss": "人口普查",
+      "first_ch": 1
+    },
+    {
+      "word": "dagger",
+      "gloss": "匕首",
+      "first_ch": 1
+    },
+    {
+      "word": "deafen",
+      "gloss": "使听不见",
+      "first_ch": 1
+    },
+    {
+      "word": "denote",
+      "gloss": "表示",
+      "first_ch": 1
+    },
+    {
+      "word": "elapse",
+      "gloss": "时间流逝",
+      "first_ch": 1
+    },
+    {
+      "word": "gratis",
+      "gloss": "免费地",
+      "first_ch": 1
+    },
+    {
+      "word": "hereby",
+      "gloss": "特此",
+      "first_ch": 1
+    },
+    {
+      "word": "malice",
+      "gloss": "恶意",
+      "first_ch": 2
+    },
+    {
+      "word": "meddle",
+      "gloss": "干涉",
+      "first_ch": 1
+    },
+    {
+      "word": "rodent",
+      "gloss": "啮齿类动物",
+      "first_ch": 1
+    },
+    {
+      "word": "seaman",
+      "gloss": "海员",
+      "first_ch": 1
+    },
+    {
+      "word": "accrued",
+      "gloss": "累积的",
+      "first_ch": 1
+    },
+    {
+      "word": "afflict",
+      "gloss": "使受折磨",
+      "first_ch": 1
+    },
+    {
+      "word": "dungeon",
+      "gloss": "地牢",
+      "first_ch": 1
+    },
+    {
+      "word": "faction",
+      "gloss": "派别",
+      "first_ch": 1
+    },
+    {
+      "word": "primate",
+      "gloss": "灵长类动物",
+      "first_ch": 2
+    },
+    {
+      "word": "prudent",
+      "gloss": "谨慎的",
+      "first_ch": 1
+    },
+    {
+      "word": "subsidy",
+      "gloss": "补贴",
+      "first_ch": 1
+    },
+    {
+      "word": "thereby",
+      "gloss": "从而",
+      "first_ch": 1
+    },
+    {
+      "word": "warfare",
+      "gloss": "战争",
+      "first_ch": 1
+    },
+    {
+      "word": "zoology",
+      "gloss": "动物学",
+      "first_ch": 1
+    },
+    {
+      "word": "autonomy",
+      "gloss": "自主权",
+      "first_ch": 1
+    },
+    {
+      "word": "judicial",
+      "gloss": "司法的",
+      "first_ch": 1
+    },
+    {
+      "word": "massacre",
+      "gloss": "大屠杀",
+      "first_ch": 2
+    },
+    {
+      "word": "mourning",
+      "gloss": "哀悼",
+      "first_ch": 1
+    },
+    {
+      "word": "symmetry",
+      "gloss": "对称",
+      "first_ch": 1
+    },
+    {
+      "word": "syndrome",
+      "gloss": "综合征",
+      "first_ch": 1
+    },
+    {
+      "word": "commotion",
+      "gloss": "喧闹",
+      "first_ch": 1
+    },
+    {
+      "word": "consulate",
+      "gloss": "领事馆",
+      "first_ch": 1
+    },
+    {
+      "word": "enlighten",
+      "gloss": "启发",
+      "first_ch": 1
+    },
+    {
+      "word": "humiliate",
+      "gloss": "羞辱",
+      "first_ch": 1
+    },
+    {
+      "word": "hydraulic",
+      "gloss": "液压的",
+      "first_ch": 2
+    },
+    {
+      "word": "manifesto",
+      "gloss": "宣言",
+      "first_ch": 1
+    },
+    {
+      "word": "notoriety",
+      "gloss": "恶名",
+      "first_ch": 1
+    },
+    {
+      "word": "phonetics",
+      "gloss": "语音学",
+      "first_ch": 1
+    },
+    {
+      "word": "pneumonia",
+      "gloss": "肺炎",
+      "first_ch": 1
+    },
+    {
+      "word": "reiterate",
+      "gloss": "重申",
+      "first_ch": 1
+    },
+    {
+      "word": "subsidize",
+      "gloss": "补贴",
+      "first_ch": 1
+    },
+    {
+      "word": "allegiance",
+      "gloss": "忠诚",
+      "first_ch": 1
+    },
+    {
+      "word": "depreciate",
+      "gloss": "贬值",
+      "first_ch": 2
+    },
+    {
+      "word": "expiration",
+      "gloss": "到期",
+      "first_ch": 1
+    },
+    {
+      "word": "henceforth",
+      "gloss": "从今以后",
+      "first_ch": 1
+    },
+    {
+      "word": "invigilate",
+      "gloss": "监考",
+      "first_ch": 1
+    },
+    {
+      "word": "prosperity",
+      "gloss": "繁荣",
+      "first_ch": 1
+    },
+    {
+      "word": "retrospect",
+      "gloss": "回顾",
+      "first_ch": 1
+    },
+    {
+      "word": "standstill",
+      "gloss": "停顿",
+      "first_ch": 1
+    },
+    {
+      "word": "vegetation",
+      "gloss": "植被",
+      "first_ch": 1
+    },
+    {
+      "word": "victorious",
+      "gloss": "获胜的",
+      "first_ch": 2
+    }
+  ]
+}

@@ -1,0 +1,2180 @@
+{
+  "file": "153_都市_地铁不语.md",
+  "book_id": "lilinji_052cb5d62f1d44c7",
+  "book_title": "托业词汇正序版",
+  "novel_title": "地铁不语",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": true,
+          "mark": "【entice 诱使】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": true,
+          "mark": "【inject 注入】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": true,
+          "mark": "【morale 士气】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": true,
+          "mark": "【certify 证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": true,
+          "mark": "【confine 界限】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": true,
+          "mark": "【deprive 使丧失】"
+        },
+        {
+          "word": "itemize",
+          "gloss": "逐条列记",
+          "first": true,
+          "mark": "【itemize 逐条列记】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": true,
+          "mark": "【accurate 精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": true,
+          "mark": "【appetite 食欲】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": true,
+          "mark": "【customer 顾客】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": true,
+          "mark": "【earnings 收入】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": true,
+          "mark": "【attentive 留意的】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": true,
+          "mark": "【colleague 同事】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": true,
+          "mark": "【diagnosis 诊断】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": true,
+          "mark": "【emphasize 强调】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": true,
+          "mark": "【petroleum 石油】"
+        },
+        {
+          "word": "arise from",
+          "gloss": "从",
+          "first": true,
+          "mark": "【arise from 从】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": true,
+          "mark": "【calculator 计算器】"
+        },
+        {
+          "word": "consist of",
+          "gloss": "由",
+          "first": true,
+          "mark": "【consist of 由】"
+        },
+        {
+          "word": "gateway to",
+          "gloss": "通向",
+          "first": true,
+          "mark": "【gateway to 通向】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": true,
+          "mark": "【in need of 需要】"
+        },
+        {
+          "word": "head office",
+          "gloss": "总部",
+          "first": true,
+          "mark": "【head office 总部】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": true,
+          "mark": "【parking lot 停车场】"
+        },
+        {
+          "word": "peak season",
+          "gloss": "旺季",
+          "first": true,
+          "mark": "【peak season 旺季】"
+        },
+        {
+          "word": "be devoted to",
+          "gloss": "献身于",
+          "first": true,
+          "mark": "【be devoted to 献身于】"
+        },
+        {
+          "word": "be abundant in",
+          "gloss": "丰富的",
+          "first": true,
+          "mark": "【be abundant in 丰富的】"
+        },
+        {
+          "word": "be in favor of",
+          "gloss": "有利于",
+          "first": true,
+          "mark": "【be in favor of 有利于】"
+        },
+        {
+          "word": "complain about",
+          "gloss": "埋怨",
+          "first": true,
+          "mark": "【complain about 埋怨】"
+        },
+        {
+          "word": "purchase order",
+          "gloss": "采购订单",
+          "first": true,
+          "mark": "【purchase order 采购订单】"
+        },
+        {
+          "word": "be tied up with",
+          "gloss": "和",
+          "first": true,
+          "mark": "【be tied up with 和】"
+        },
+        {
+          "word": "beyond capacity",
+          "gloss": "为力所不及",
+          "first": true,
+          "mark": "【beyond capacity 为力所不及】"
+        },
+        {
+          "word": "correspond with",
+          "gloss": "相当",
+          "first": true,
+          "mark": "【correspond with 相当】"
+        },
+        {
+          "word": "for some reason",
+          "gloss": "由于某种原因",
+          "first": true,
+          "mark": "【for some reason 由于某种原因】"
+        },
+        {
+          "word": "be proficient at",
+          "gloss": "精通于",
+          "first": true,
+          "mark": "【be proficient at 精通于】"
+        },
+        {
+          "word": "adjust oneself to",
+          "gloss": "使自己适应于",
+          "first": true,
+          "mark": "【adjust oneself to 使自己适应于】"
+        },
+        {
+          "word": "meet the deadline",
+          "gloss": "按限期完成",
+          "first": true,
+          "mark": "【meet the deadline 按限期完成】"
+        },
+        {
+          "word": "long-distance call",
+          "gloss": "长途电话",
+          "first": true,
+          "mark": "【long-distance call 长途电话】"
+        },
+        {
+          "word": "keep sb informed of",
+          "gloss": "使我了解",
+          "first": true,
+          "mark": "【keep sb informed of 使我了解】"
+        },
+        {
+          "word": "make an estimate of",
+          "gloss": "给",
+          "first": true,
+          "mark": "【make an estimate of 给】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": true,
+          "mark": "【amply 充足地】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": true,
+          "mark": "【postage 邮资】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": true,
+          "mark": "【diversity 多样性】"
+        },
+        {
+          "word": "be bound to",
+          "gloss": "一定要",
+          "first": true,
+          "mark": "【be bound to 一定要】"
+        },
+        {
+          "word": "one-way ticket",
+          "gloss": "单程票",
+          "first": true,
+          "mark": "【one-way ticket 单程票】"
+        },
+        {
+          "word": "fire extinguisher",
+          "gloss": "灭火器",
+          "first": true,
+          "mark": "【fire extinguisher 灭火器】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "itemize",
+          "gloss": "逐条列记",
+          "first": false,
+          "mark": "itemize【逐条列记】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "arise from",
+          "gloss": "从",
+          "first": false,
+          "mark": "arise from【从】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "consist of",
+          "gloss": "由",
+          "first": false,
+          "mark": "consist of【由】"
+        },
+        {
+          "word": "gateway to",
+          "gloss": "通向",
+          "first": false,
+          "mark": "gateway to【通向】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "peak season",
+          "gloss": "旺季",
+          "first": false,
+          "mark": "peak season【旺季】"
+        },
+        {
+          "word": "be devoted to",
+          "gloss": "献身于",
+          "first": false,
+          "mark": "be devoted to【献身于】"
+        },
+        {
+          "word": "be abundant in",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "be abundant in【丰富的】"
+        },
+        {
+          "word": "be in favor of",
+          "gloss": "有利于",
+          "first": false,
+          "mark": "be in favor of【有利于】"
+        },
+        {
+          "word": "complain about",
+          "gloss": "埋怨",
+          "first": false,
+          "mark": "complain about【埋怨】"
+        },
+        {
+          "word": "be tied up with",
+          "gloss": "和",
+          "first": false,
+          "mark": "be tied up with【和】"
+        },
+        {
+          "word": "beyond capacity",
+          "gloss": "为力所不及",
+          "first": false,
+          "mark": "beyond capacity【为力所不及】"
+        },
+        {
+          "word": "correspond with",
+          "gloss": "相当",
+          "first": false,
+          "mark": "correspond with【相当】"
+        },
+        {
+          "word": "for some reason",
+          "gloss": "由于某种原因",
+          "first": false,
+          "mark": "for some reason【由于某种原因】"
+        },
+        {
+          "word": "be proficient at",
+          "gloss": "精通于",
+          "first": false,
+          "mark": "be proficient at【精通于】"
+        },
+        {
+          "word": "adjust oneself to",
+          "gloss": "使自己适应于",
+          "first": false,
+          "mark": "adjust oneself to【使自己适应于】"
+        },
+        {
+          "word": "long-distance call",
+          "gloss": "长途电话",
+          "first": false,
+          "mark": "long-distance call【长途电话】"
+        },
+        {
+          "word": "keep sb informed of",
+          "gloss": "使我了解",
+          "first": false,
+          "mark": "keep sb informed of【使我了解】"
+        },
+        {
+          "word": "make an estimate of",
+          "gloss": "给",
+          "first": false,
+          "mark": "make an estimate of【给】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "itemize",
+          "gloss": "逐条列记",
+          "first": false,
+          "mark": "itemize【逐条列记】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "arise from",
+          "gloss": "从",
+          "first": false,
+          "mark": "arise from【从】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "consist of",
+          "gloss": "由",
+          "first": false,
+          "mark": "consist of【由】"
+        },
+        {
+          "word": "gateway to",
+          "gloss": "通向",
+          "first": false,
+          "mark": "gateway to【通向】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "be bound to",
+          "gloss": "一定要",
+          "first": false,
+          "mark": "be bound to【一定要】"
+        },
+        {
+          "word": "head office",
+          "gloss": "总部",
+          "first": false,
+          "mark": "head office【总部】"
+        },
+        {
+          "word": "peak season",
+          "gloss": "旺季",
+          "first": false,
+          "mark": "peak season【旺季】"
+        },
+        {
+          "word": "be devoted to",
+          "gloss": "献身于",
+          "first": false,
+          "mark": "be devoted to【献身于】"
+        },
+        {
+          "word": "be abundant in",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "be abundant in【丰富的】"
+        },
+        {
+          "word": "be in favor of",
+          "gloss": "有利于",
+          "first": false,
+          "mark": "be in favor of【有利于】"
+        },
+        {
+          "word": "complain about",
+          "gloss": "埋怨",
+          "first": false,
+          "mark": "complain about【埋怨】"
+        },
+        {
+          "word": "one-way ticket",
+          "gloss": "单程票",
+          "first": false,
+          "mark": "one-way ticket【单程票】"
+        },
+        {
+          "word": "purchase order",
+          "gloss": "采购订单",
+          "first": false,
+          "mark": "purchase order【采购订单】"
+        },
+        {
+          "word": "beyond capacity",
+          "gloss": "为力所不及",
+          "first": false,
+          "mark": "beyond capacity【为力所不及】"
+        },
+        {
+          "word": "correspond with",
+          "gloss": "相当",
+          "first": false,
+          "mark": "correspond with【相当】"
+        },
+        {
+          "word": "for some reason",
+          "gloss": "由于某种原因",
+          "first": false,
+          "mark": "for some reason【由于某种原因】"
+        },
+        {
+          "word": "be proficient at",
+          "gloss": "精通于",
+          "first": false,
+          "mark": "be proficient at【精通于】"
+        },
+        {
+          "word": "adjust oneself to",
+          "gloss": "使自己适应于",
+          "first": false,
+          "mark": "adjust oneself to【使自己适应于】"
+        },
+        {
+          "word": "fire extinguisher",
+          "gloss": "灭火器",
+          "first": false,
+          "mark": "fire extinguisher【灭火器】"
+        },
+        {
+          "word": "meet the deadline",
+          "gloss": "按限期完成",
+          "first": false,
+          "mark": "meet the deadline【按限期完成】"
+        },
+        {
+          "word": "keep sb informed of",
+          "gloss": "使我了解",
+          "first": false,
+          "mark": "keep sb informed of【使我了解】"
+        },
+        {
+          "word": "make an estimate of",
+          "gloss": "给",
+          "first": false,
+          "mark": "make an estimate of【给】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "itemize",
+          "gloss": "逐条列记",
+          "first": false,
+          "mark": "itemize【逐条列记】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "consist of",
+          "gloss": "由",
+          "first": false,
+          "mark": "consist of【由】"
+        },
+        {
+          "word": "gateway to",
+          "gloss": "通向",
+          "first": false,
+          "mark": "gateway to【通向】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "be bound to",
+          "gloss": "一定要",
+          "first": false,
+          "mark": "be bound to【一定要】"
+        },
+        {
+          "word": "head office",
+          "gloss": "总部",
+          "first": false,
+          "mark": "head office【总部】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "be devoted to",
+          "gloss": "献身于",
+          "first": false,
+          "mark": "be devoted to【献身于】"
+        },
+        {
+          "word": "be abundant in",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "be abundant in【丰富的】"
+        },
+        {
+          "word": "be in favor of",
+          "gloss": "有利于",
+          "first": false,
+          "mark": "be in favor of【有利于】"
+        },
+        {
+          "word": "complain about",
+          "gloss": "埋怨",
+          "first": false,
+          "mark": "complain about【埋怨】"
+        },
+        {
+          "word": "one-way ticket",
+          "gloss": "单程票",
+          "first": false,
+          "mark": "one-way ticket【单程票】"
+        },
+        {
+          "word": "purchase order",
+          "gloss": "采购订单",
+          "first": false,
+          "mark": "purchase order【采购订单】"
+        },
+        {
+          "word": "be tied up with",
+          "gloss": "和",
+          "first": false,
+          "mark": "be tied up with【和】"
+        },
+        {
+          "word": "correspond with",
+          "gloss": "相当",
+          "first": false,
+          "mark": "correspond with【相当】"
+        },
+        {
+          "word": "for some reason",
+          "gloss": "由于某种原因",
+          "first": false,
+          "mark": "for some reason【由于某种原因】"
+        },
+        {
+          "word": "be proficient at",
+          "gloss": "精通于",
+          "first": false,
+          "mark": "be proficient at【精通于】"
+        },
+        {
+          "word": "adjust oneself to",
+          "gloss": "使自己适应于",
+          "first": false,
+          "mark": "adjust oneself to【使自己适应于】"
+        },
+        {
+          "word": "fire extinguisher",
+          "gloss": "灭火器",
+          "first": false,
+          "mark": "fire extinguisher【灭火器】"
+        },
+        {
+          "word": "meet the deadline",
+          "gloss": "按限期完成",
+          "first": false,
+          "mark": "meet the deadline【按限期完成】"
+        },
+        {
+          "word": "long-distance call",
+          "gloss": "长途电话",
+          "first": false,
+          "mark": "long-distance call【长途电话】"
+        },
+        {
+          "word": "make an estimate of",
+          "gloss": "给",
+          "first": false,
+          "mark": "make an estimate of【给】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "itemize",
+          "gloss": "逐条列记",
+          "first": false,
+          "mark": "itemize【逐条列记】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "arise from",
+          "gloss": "从",
+          "first": false,
+          "mark": "arise from【从】"
+        },
+        {
+          "word": "consist of",
+          "gloss": "由",
+          "first": false,
+          "mark": "consist of【由】"
+        },
+        {
+          "word": "gateway to",
+          "gloss": "通向",
+          "first": false,
+          "mark": "gateway to【通向】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "be bound to",
+          "gloss": "一定要",
+          "first": false,
+          "mark": "be bound to【一定要】"
+        },
+        {
+          "word": "head office",
+          "gloss": "总部",
+          "first": false,
+          "mark": "head office【总部】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "peak season",
+          "gloss": "旺季",
+          "first": false,
+          "mark": "peak season【旺季】"
+        },
+        {
+          "word": "be abundant in",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "be abundant in【丰富的】"
+        },
+        {
+          "word": "be in favor of",
+          "gloss": "有利于",
+          "first": false,
+          "mark": "be in favor of【有利于】"
+        },
+        {
+          "word": "complain about",
+          "gloss": "埋怨",
+          "first": false,
+          "mark": "complain about【埋怨】"
+        },
+        {
+          "word": "one-way ticket",
+          "gloss": "单程票",
+          "first": false,
+          "mark": "one-way ticket【单程票】"
+        },
+        {
+          "word": "purchase order",
+          "gloss": "采购订单",
+          "first": false,
+          "mark": "purchase order【采购订单】"
+        },
+        {
+          "word": "be tied up with",
+          "gloss": "和",
+          "first": false,
+          "mark": "be tied up with【和】"
+        },
+        {
+          "word": "beyond capacity",
+          "gloss": "为力所不及",
+          "first": false,
+          "mark": "beyond capacity【为力所不及】"
+        },
+        {
+          "word": "for some reason",
+          "gloss": "由于某种原因",
+          "first": false,
+          "mark": "for some reason【由于某种原因】"
+        },
+        {
+          "word": "be proficient at",
+          "gloss": "精通于",
+          "first": false,
+          "mark": "be proficient at【精通于】"
+        },
+        {
+          "word": "adjust oneself to",
+          "gloss": "使自己适应于",
+          "first": false,
+          "mark": "adjust oneself to【使自己适应于】"
+        },
+        {
+          "word": "fire extinguisher",
+          "gloss": "灭火器",
+          "first": false,
+          "mark": "fire extinguisher【灭火器】"
+        },
+        {
+          "word": "meet the deadline",
+          "gloss": "按限期完成",
+          "first": false,
+          "mark": "meet the deadline【按限期完成】"
+        },
+        {
+          "word": "long-distance call",
+          "gloss": "长途电话",
+          "first": false,
+          "mark": "long-distance call【长途电话】"
+        },
+        {
+          "word": "keep sb informed of",
+          "gloss": "使我了解",
+          "first": false,
+          "mark": "keep sb informed of【使我了解】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "itemize",
+          "gloss": "逐条列记",
+          "first": false,
+          "mark": "itemize【逐条列记】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "arise from",
+          "gloss": "从",
+          "first": false,
+          "mark": "arise from【从】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "gateway to",
+          "gloss": "通向",
+          "first": false,
+          "mark": "gateway to【通向】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "be bound to",
+          "gloss": "一定要",
+          "first": false,
+          "mark": "be bound to【一定要】"
+        },
+        {
+          "word": "head office",
+          "gloss": "总部",
+          "first": false,
+          "mark": "head office【总部】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "peak season",
+          "gloss": "旺季",
+          "first": false,
+          "mark": "peak season【旺季】"
+        },
+        {
+          "word": "be devoted to",
+          "gloss": "献身于",
+          "first": false,
+          "mark": "be devoted to【献身于】"
+        },
+        {
+          "word": "be in favor of",
+          "gloss": "有利于",
+          "first": false,
+          "mark": "be in favor of【有利于】"
+        },
+        {
+          "word": "complain about",
+          "gloss": "埋怨",
+          "first": false,
+          "mark": "complain about【埋怨】"
+        },
+        {
+          "word": "one-way ticket",
+          "gloss": "单程票",
+          "first": false,
+          "mark": "one-way ticket【单程票】"
+        },
+        {
+          "word": "purchase order",
+          "gloss": "采购订单",
+          "first": false,
+          "mark": "purchase order【采购订单】"
+        },
+        {
+          "word": "be tied up with",
+          "gloss": "和",
+          "first": false,
+          "mark": "be tied up with【和】"
+        },
+        {
+          "word": "beyond capacity",
+          "gloss": "为力所不及",
+          "first": false,
+          "mark": "beyond capacity【为力所不及】"
+        },
+        {
+          "word": "correspond with",
+          "gloss": "相当",
+          "first": false,
+          "mark": "correspond with【相当】"
+        },
+        {
+          "word": "be proficient at",
+          "gloss": "精通于",
+          "first": false,
+          "mark": "be proficient at【精通于】"
+        },
+        {
+          "word": "adjust oneself to",
+          "gloss": "使自己适应于",
+          "first": false,
+          "mark": "adjust oneself to【使自己适应于】"
+        },
+        {
+          "word": "fire extinguisher",
+          "gloss": "灭火器",
+          "first": false,
+          "mark": "fire extinguisher【灭火器】"
+        },
+        {
+          "word": "meet the deadline",
+          "gloss": "按限期完成",
+          "first": false,
+          "mark": "meet the deadline【按限期完成】"
+        },
+        {
+          "word": "long-distance call",
+          "gloss": "长途电话",
+          "first": false,
+          "mark": "long-distance call【长途电话】"
+        },
+        {
+          "word": "keep sb informed of",
+          "gloss": "使我了解",
+          "first": false,
+          "mark": "keep sb informed of【使我了解】"
+        },
+        {
+          "word": "make an estimate of",
+          "gloss": "给",
+          "first": false,
+          "mark": "make an estimate of【给】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "itemize",
+          "gloss": "逐条列记",
+          "first": false,
+          "mark": "itemize【逐条列记】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "diagnosis",
+          "gloss": "诊断",
+          "first": false,
+          "mark": "diagnosis【诊断】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "arise from",
+          "gloss": "从",
+          "first": false,
+          "mark": "arise from【从】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "consist of",
+          "gloss": "由",
+          "first": false,
+          "mark": "consist of【由】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "be bound to",
+          "gloss": "一定要",
+          "first": false,
+          "mark": "be bound to【一定要】"
+        },
+        {
+          "word": "head office",
+          "gloss": "总部",
+          "first": false,
+          "mark": "head office【总部】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "peak season",
+          "gloss": "旺季",
+          "first": false,
+          "mark": "peak season【旺季】"
+        },
+        {
+          "word": "be devoted to",
+          "gloss": "献身于",
+          "first": false,
+          "mark": "be devoted to【献身于】"
+        },
+        {
+          "word": "be abundant in",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "be abundant in【丰富的】"
+        },
+        {
+          "word": "complain about",
+          "gloss": "埋怨",
+          "first": false,
+          "mark": "complain about【埋怨】"
+        },
+        {
+          "word": "one-way ticket",
+          "gloss": "单程票",
+          "first": false,
+          "mark": "one-way ticket【单程票】"
+        },
+        {
+          "word": "purchase order",
+          "gloss": "采购订单",
+          "first": false,
+          "mark": "purchase order【采购订单】"
+        },
+        {
+          "word": "be tied up with",
+          "gloss": "和",
+          "first": false,
+          "mark": "be tied up with【和】"
+        },
+        {
+          "word": "beyond capacity",
+          "gloss": "为力所不及",
+          "first": false,
+          "mark": "beyond capacity【为力所不及】"
+        },
+        {
+          "word": "correspond with",
+          "gloss": "相当",
+          "first": false,
+          "mark": "correspond with【相当】"
+        },
+        {
+          "word": "for some reason",
+          "gloss": "由于某种原因",
+          "first": false,
+          "mark": "for some reason【由于某种原因】"
+        },
+        {
+          "word": "adjust oneself to",
+          "gloss": "使自己适应于",
+          "first": false,
+          "mark": "adjust oneself to【使自己适应于】"
+        },
+        {
+          "word": "fire extinguisher",
+          "gloss": "灭火器",
+          "first": false,
+          "mark": "fire extinguisher【灭火器】"
+        },
+        {
+          "word": "meet the deadline",
+          "gloss": "按限期完成",
+          "first": false,
+          "mark": "meet the deadline【按限期完成】"
+        },
+        {
+          "word": "long-distance call",
+          "gloss": "长途电话",
+          "first": false,
+          "mark": "long-distance call【长途电话】"
+        },
+        {
+          "word": "keep sb informed of",
+          "gloss": "使我了解",
+          "first": false,
+          "mark": "keep sb informed of【使我了解】"
+        },
+        {
+          "word": "make an estimate of",
+          "gloss": "给",
+          "first": false,
+          "mark": "make an estimate of【给】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "attentive",
+          "gloss": "留意的",
+          "first": false,
+          "mark": "attentive【留意的】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "arise from",
+          "gloss": "从",
+          "first": false,
+          "mark": "arise from【从】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "consist of",
+          "gloss": "由",
+          "first": false,
+          "mark": "consist of【由】"
+        },
+        {
+          "word": "gateway to",
+          "gloss": "通向",
+          "first": false,
+          "mark": "gateway to【通向】"
+        },
+        {
+          "word": "be bound to",
+          "gloss": "一定要",
+          "first": false,
+          "mark": "be bound to【一定要】"
+        },
+        {
+          "word": "head office",
+          "gloss": "总部",
+          "first": false,
+          "mark": "head office【总部】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "peak season",
+          "gloss": "旺季",
+          "first": false,
+          "mark": "peak season【旺季】"
+        },
+        {
+          "word": "be devoted to",
+          "gloss": "献身于",
+          "first": false,
+          "mark": "be devoted to【献身于】"
+        },
+        {
+          "word": "be abundant in",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "be abundant in【丰富的】"
+        },
+        {
+          "word": "be in favor of",
+          "gloss": "有利于",
+          "first": false,
+          "mark": "be in favor of【有利于】"
+        },
+        {
+          "word": "one-way ticket",
+          "gloss": "单程票",
+          "first": false,
+          "mark": "one-way ticket【单程票】"
+        },
+        {
+          "word": "purchase order",
+          "gloss": "采购订单",
+          "first": false,
+          "mark": "purchase order【采购订单】"
+        },
+        {
+          "word": "be tied up with",
+          "gloss": "和",
+          "first": false,
+          "mark": "be tied up with【和】"
+        },
+        {
+          "word": "beyond capacity",
+          "gloss": "为力所不及",
+          "first": false,
+          "mark": "beyond capacity【为力所不及】"
+        },
+        {
+          "word": "correspond with",
+          "gloss": "相当",
+          "first": false,
+          "mark": "correspond with【相当】"
+        },
+        {
+          "word": "for some reason",
+          "gloss": "由于某种原因",
+          "first": false,
+          "mark": "for some reason【由于某种原因】"
+        },
+        {
+          "word": "be proficient at",
+          "gloss": "精通于",
+          "first": false,
+          "mark": "be proficient at【精通于】"
+        },
+        {
+          "word": "fire extinguisher",
+          "gloss": "灭火器",
+          "first": false,
+          "mark": "fire extinguisher【灭火器】"
+        },
+        {
+          "word": "meet the deadline",
+          "gloss": "按限期完成",
+          "first": false,
+          "mark": "meet the deadline【按限期完成】"
+        },
+        {
+          "word": "long-distance call",
+          "gloss": "长途电话",
+          "first": false,
+          "mark": "long-distance call【长途电话】"
+        },
+        {
+          "word": "keep sb informed of",
+          "gloss": "使我了解",
+          "first": false,
+          "mark": "keep sb informed of【使我了解】"
+        },
+        {
+          "word": "make an estimate of",
+          "gloss": "给",
+          "first": false,
+          "mark": "make an estimate of【给】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "amply",
+      "gloss": "充足地",
+      "first_ch": 2
+    },
+    {
+      "word": "entice",
+      "gloss": "诱使",
+      "first_ch": 1
+    },
+    {
+      "word": "inject",
+      "gloss": "注入",
+      "first_ch": 1
+    },
+    {
+      "word": "morale",
+      "gloss": "士气",
+      "first_ch": 1
+    },
+    {
+      "word": "certify",
+      "gloss": "证明",
+      "first_ch": 1
+    },
+    {
+      "word": "confine",
+      "gloss": "界限",
+      "first_ch": 1
+    },
+    {
+      "word": "deprive",
+      "gloss": "使丧失",
+      "first_ch": 1
+    },
+    {
+      "word": "itemize",
+      "gloss": "逐条列记",
+      "first_ch": 1
+    },
+    {
+      "word": "postage",
+      "gloss": "邮资",
+      "first_ch": 2
+    },
+    {
+      "word": "accurate",
+      "gloss": "精确的",
+      "first_ch": 1
+    },
+    {
+      "word": "appetite",
+      "gloss": "食欲",
+      "first_ch": 1
+    },
+    {
+      "word": "customer",
+      "gloss": "顾客",
+      "first_ch": 1
+    },
+    {
+      "word": "earnings",
+      "gloss": "收入",
+      "first_ch": 1
+    },
+    {
+      "word": "attentive",
+      "gloss": "留意的",
+      "first_ch": 1
+    },
+    {
+      "word": "colleague",
+      "gloss": "同事",
+      "first_ch": 1
+    },
+    {
+      "word": "diagnosis",
+      "gloss": "诊断",
+      "first_ch": 1
+    },
+    {
+      "word": "diversity",
+      "gloss": "多样性",
+      "first_ch": 2
+    },
+    {
+      "word": "emphasize",
+      "gloss": "强调",
+      "first_ch": 1
+    },
+    {
+      "word": "petroleum",
+      "gloss": "石油",
+      "first_ch": 1
+    },
+    {
+      "word": "arise from",
+      "gloss": "从",
+      "first_ch": 1
+    },
+    {
+      "word": "calculator",
+      "gloss": "计算器",
+      "first_ch": 1
+    },
+    {
+      "word": "consist of",
+      "gloss": "由",
+      "first_ch": 1
+    },
+    {
+      "word": "gateway to",
+      "gloss": "通向",
+      "first_ch": 1
+    },
+    {
+      "word": "in need of",
+      "gloss": "需要",
+      "first_ch": 1
+    },
+    {
+      "word": "be bound to",
+      "gloss": "一定要",
+      "first_ch": 2
+    },
+    {
+      "word": "head office",
+      "gloss": "总部",
+      "first_ch": 1
+    },
+    {
+      "word": "parking lot",
+      "gloss": "停车场",
+      "first_ch": 1
+    },
+    {
+      "word": "peak season",
+      "gloss": "旺季",
+      "first_ch": 1
+    },
+    {
+      "word": "be devoted to",
+      "gloss": "献身于",
+      "first_ch": 1
+    },
+    {
+      "word": "be abundant in",
+      "gloss": "丰富的",
+      "first_ch": 1
+    },
+    {
+      "word": "be in favor of",
+      "gloss": "有利于",
+      "first_ch": 1
+    },
+    {
+      "word": "complain about",
+      "gloss": "埋怨",
+      "first_ch": 1
+    },
+    {
+      "word": "one-way ticket",
+      "gloss": "单程票",
+      "first_ch": 2
+    },
+    {
+      "word": "purchase order",
+      "gloss": "采购订单",
+      "first_ch": 1
+    },
+    {
+      "word": "be tied up with",
+      "gloss": "和",
+      "first_ch": 1
+    },
+    {
+      "word": "beyond capacity",
+      "gloss": "为力所不及",
+      "first_ch": 1
+    },
+    {
+      "word": "correspond with",
+      "gloss": "相当",
+      "first_ch": 1
+    },
+    {
+      "word": "for some reason",
+      "gloss": "由于某种原因",
+      "first_ch": 1
+    },
+    {
+      "word": "be proficient at",
+      "gloss": "精通于",
+      "first_ch": 1
+    },
+    {
+      "word": "adjust oneself to",
+      "gloss": "使自己适应于",
+      "first_ch": 1
+    },
+    {
+      "word": "fire extinguisher",
+      "gloss": "灭火器",
+      "first_ch": 2
+    },
+    {
+      "word": "meet the deadline",
+      "gloss": "按限期完成",
+      "first_ch": 1
+    },
+    {
+      "word": "long-distance call",
+      "gloss": "长途电话",
+      "first_ch": 1
+    },
+    {
+      "word": "keep sb informed of",
+      "gloss": "使我了解",
+      "first_ch": 1
+    },
+    {
+      "word": "make an estimate of",
+      "gloss": "给",
+      "first_ch": 1
+    }
+  ]
+}

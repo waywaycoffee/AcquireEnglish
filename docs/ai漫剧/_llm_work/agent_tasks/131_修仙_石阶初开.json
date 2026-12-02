@@ -1,0 +1,1663 @@
+{
+  "file": "131_修仙_石阶初开.md",
+  "book_id": "gaokao_core",
+  "book_title": "高考核心",
+  "novel_title": "石阶初开",
+  "genre": "修仙",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": true,
+          "mark": "【cold 感冒】"
+        },
+        {
+          "word": "felt",
+          "gloss": "毛毯",
+          "first": true,
+          "mark": "【felt 毛毯】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": true,
+          "mark": "【land 陆地】"
+        },
+        {
+          "word": "less",
+          "gloss": "较少",
+          "first": true,
+          "mark": "【less 较少】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": true,
+          "mark": "【mark 标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": true,
+          "mark": "【road 路】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": true,
+          "mark": "【ship 船】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": true,
+          "mark": "【class 班级】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": true,
+          "mark": "【drive 驾车】"
+        },
+        {
+          "word": "early",
+          "gloss": "早的",
+          "first": true,
+          "mark": "【early 早的】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": true,
+          "mark": "【eight 八】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": true,
+          "mark": "【force 力量】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": true,
+          "mark": "【horse 马】"
+        },
+        {
+          "word": "loved",
+          "gloss": "热爱",
+          "first": true,
+          "mark": "【loved 热爱】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": true,
+          "mark": "【sweet 甜蜜】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": true,
+          "mark": "【trial 审判】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": true,
+          "mark": "【coffee 咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": true,
+          "mark": "【figure 数字】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": true,
+          "mark": "【follow 跟随】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": true,
+          "mark": "【hungry 饥饿的】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": true,
+          "mark": "【murder 谋杀】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【allowed 允许】"
+        },
+        {
+          "word": "calling",
+          "gloss": "职业",
+          "first": true,
+          "mark": "【calling 职业】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": true,
+          "mark": "【evening 傍晚】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": true,
+          "mark": "【kitchen 厨房】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": true,
+          "mark": "【meeting 会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": true,
+          "mark": "【picture 图画】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": true,
+          "mark": "【birthday 生日】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": true,
+          "mark": "【situation 情形】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": true,
+          "mark": "【bill 帐单】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": true,
+          "mark": "【chief 领袖】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": true,
+          "mark": "【state 州】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": true,
+          "mark": "【strong 强壮的】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": true,
+          "mark": "【finished 完成的】"
+        },
+        {
+          "word": "felt",
+          "gloss": "毛毯",
+          "first": false,
+          "mark": "felt【毛毯】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "less",
+          "gloss": "较少",
+          "first": false,
+          "mark": "less【较少】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "early",
+          "gloss": "早的",
+          "first": false,
+          "mark": "early【早的】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "loved",
+          "gloss": "热爱",
+          "first": false,
+          "mark": "loved【热爱】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "calling",
+          "gloss": "职业",
+          "first": false,
+          "mark": "calling【职业】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "less",
+          "gloss": "较少",
+          "first": false,
+          "mark": "less【较少】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "early",
+          "gloss": "早的",
+          "first": false,
+          "mark": "early【早的】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "loved",
+          "gloss": "热爱",
+          "first": false,
+          "mark": "loved【热爱】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "felt",
+          "gloss": "毛毯",
+          "first": false,
+          "mark": "felt【毛毯】"
+        },
+        {
+          "word": "less",
+          "gloss": "较少",
+          "first": false,
+          "mark": "less【较少】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "loved",
+          "gloss": "热爱",
+          "first": false,
+          "mark": "loved【热爱】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "calling",
+          "gloss": "职业",
+          "first": false,
+          "mark": "calling【职业】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "felt",
+          "gloss": "毛毯",
+          "first": false,
+          "mark": "felt【毛毯】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "early",
+          "gloss": "早的",
+          "first": false,
+          "mark": "early【早的】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "loved",
+          "gloss": "热爱",
+          "first": false,
+          "mark": "loved【热爱】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "calling",
+          "gloss": "职业",
+          "first": false,
+          "mark": "calling【职业】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "felt",
+          "gloss": "毛毯",
+          "first": false,
+          "mark": "felt【毛毯】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "less",
+          "gloss": "较少",
+          "first": false,
+          "mark": "less【较少】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "early",
+          "gloss": "早的",
+          "first": false,
+          "mark": "early【早的】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "loved",
+          "gloss": "热爱",
+          "first": false,
+          "mark": "loved【热爱】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "calling",
+          "gloss": "职业",
+          "first": false,
+          "mark": "calling【职业】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "felt",
+          "gloss": "毛毯",
+          "first": false,
+          "mark": "felt【毛毯】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "less",
+          "gloss": "较少",
+          "first": false,
+          "mark": "less【较少】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "early",
+          "gloss": "早的",
+          "first": false,
+          "mark": "early【早的】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "loved",
+          "gloss": "热爱",
+          "first": false,
+          "mark": "loved【热爱】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "calling",
+          "gloss": "职业",
+          "first": false,
+          "mark": "calling【职业】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bill",
+          "gloss": "帐单",
+          "first": false,
+          "mark": "bill【帐单】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "felt",
+          "gloss": "毛毯",
+          "first": false,
+          "mark": "felt【毛毯】"
+        },
+        {
+          "word": "land",
+          "gloss": "陆地",
+          "first": false,
+          "mark": "land【陆地】"
+        },
+        {
+          "word": "less",
+          "gloss": "较少",
+          "first": false,
+          "mark": "less【较少】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "road",
+          "gloss": "路",
+          "first": false,
+          "mark": "road【路】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "early",
+          "gloss": "早的",
+          "first": false,
+          "mark": "early【早的】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "trial",
+          "gloss": "审判",
+          "first": false,
+          "mark": "trial【审判】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "allowed",
+          "gloss": "允许",
+          "first": false,
+          "mark": "allowed【允许】"
+        },
+        {
+          "word": "calling",
+          "gloss": "职业",
+          "first": false,
+          "mark": "calling【职业】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "kitchen",
+          "gloss": "厨房",
+          "first": false,
+          "mark": "kitchen【厨房】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "bill",
+      "gloss": "帐单",
+      "first_ch": 2
+    },
+    {
+      "word": "cold",
+      "gloss": "感冒",
+      "first_ch": 1
+    },
+    {
+      "word": "felt",
+      "gloss": "毛毯",
+      "first_ch": 1
+    },
+    {
+      "word": "land",
+      "gloss": "陆地",
+      "first_ch": 1
+    },
+    {
+      "word": "less",
+      "gloss": "较少",
+      "first_ch": 1
+    },
+    {
+      "word": "mark",
+      "gloss": "标志",
+      "first_ch": 1
+    },
+    {
+      "word": "road",
+      "gloss": "路",
+      "first_ch": 1
+    },
+    {
+      "word": "ship",
+      "gloss": "船",
+      "first_ch": 1
+    },
+    {
+      "word": "chief",
+      "gloss": "领袖",
+      "first_ch": 2
+    },
+    {
+      "word": "class",
+      "gloss": "班级",
+      "first_ch": 1
+    },
+    {
+      "word": "drive",
+      "gloss": "驾车",
+      "first_ch": 1
+    },
+    {
+      "word": "early",
+      "gloss": "早的",
+      "first_ch": 1
+    },
+    {
+      "word": "eight",
+      "gloss": "八",
+      "first_ch": 1
+    },
+    {
+      "word": "force",
+      "gloss": "力量",
+      "first_ch": 1
+    },
+    {
+      "word": "horse",
+      "gloss": "马",
+      "first_ch": 1
+    },
+    {
+      "word": "loved",
+      "gloss": "热爱",
+      "first_ch": 1
+    },
+    {
+      "word": "state",
+      "gloss": "州",
+      "first_ch": 2
+    },
+    {
+      "word": "sweet",
+      "gloss": "甜蜜",
+      "first_ch": 1
+    },
+    {
+      "word": "trial",
+      "gloss": "审判",
+      "first_ch": 1
+    },
+    {
+      "word": "coffee",
+      "gloss": "咖啡",
+      "first_ch": 1
+    },
+    {
+      "word": "figure",
+      "gloss": "数字",
+      "first_ch": 1
+    },
+    {
+      "word": "follow",
+      "gloss": "跟随",
+      "first_ch": 1
+    },
+    {
+      "word": "hungry",
+      "gloss": "饥饿的",
+      "first_ch": 1
+    },
+    {
+      "word": "murder",
+      "gloss": "谋杀",
+      "first_ch": 1
+    },
+    {
+      "word": "strong",
+      "gloss": "强壮的",
+      "first_ch": 2
+    },
+    {
+      "word": "allowed",
+      "gloss": "允许",
+      "first_ch": 1
+    },
+    {
+      "word": "calling",
+      "gloss": "职业",
+      "first_ch": 1
+    },
+    {
+      "word": "evening",
+      "gloss": "傍晚",
+      "first_ch": 1
+    },
+    {
+      "word": "kitchen",
+      "gloss": "厨房",
+      "first_ch": 1
+    },
+    {
+      "word": "meeting",
+      "gloss": "会议",
+      "first_ch": 1
+    },
+    {
+      "word": "picture",
+      "gloss": "图画",
+      "first_ch": 1
+    },
+    {
+      "word": "birthday",
+      "gloss": "生日",
+      "first_ch": 1
+    },
+    {
+      "word": "finished",
+      "gloss": "完成的",
+      "first_ch": 2
+    },
+    {
+      "word": "situation",
+      "gloss": "情形",
+      "first_ch": 1
+    }
+  ]
+}

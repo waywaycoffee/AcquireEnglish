@@ -1,0 +1,2180 @@
+{
+  "file": "254_修仙_丹房未眠.md",
+  "book_id": "lilinji_69b7b4e2156bda0e",
+  "book_title": "全国大学生英语竞赛必背词汇8000",
+  "novel_title": "丹房未眠",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": true,
+          "mark": "【euro 欧元】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": true,
+          "mark": "【rely 依靠】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": true,
+          "mark": "【chaos 混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": true,
+          "mark": "【cigar 雪茄】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": true,
+          "mark": "【negro 黑人】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": true,
+          "mark": "【often 常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": true,
+          "mark": "【owner 所有者】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": true,
+          "mark": "【adverb 副词】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": true,
+          "mark": "【ethnic 种族的】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": true,
+          "mark": "【hotdog 卖弄】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": true,
+          "mark": "【racial 种族的】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": true,
+          "mark": "【shorts 短裤】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": true,
+          "mark": "【conceal 隐藏】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": true,
+          "mark": "【emperor 皇帝】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": true,
+          "mark": "【eternal 永恒的】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": true,
+          "mark": "【evident 明显的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": true,
+          "mark": "【foolish 愚蠢的】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": true,
+          "mark": "【herself 她自己】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": true,
+          "mark": "【snowman 雪人】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": true,
+          "mark": "【utilize 利用】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": true,
+          "mark": "【violent 暴力的】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【comprise 包含】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【handbook 手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": true,
+          "mark": "【internet 因特网】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": true,
+          "mark": "【moreover 而且】"
+        },
+        {
+          "word": "amazement",
+          "gloss": "惊异",
+          "first": true,
+          "mark": "【amazement 惊异】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": true,
+          "mark": "【cigarette 香烟】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": true,
+          "mark": "【commander 指挥官】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": true,
+          "mark": "【detective 侦探】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": true,
+          "mark": "【dismissal 解雇】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": true,
+          "mark": "【frequency 频率】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": true,
+          "mark": "【geography 地理】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": true,
+          "mark": "【presently 目前】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": true,
+          "mark": "【difficulty 困难】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": true,
+          "mark": "【functional 功能的】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【permission 允许】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": true,
+          "mark": "【prosperous 繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": true,
+          "mark": "【atom 原子】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": true,
+          "mark": "【thief 小偷】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": true,
+          "mark": "【someone 有人】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": true,
+          "mark": "【backwards 倒】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": true,
+          "mark": "【chopsticks 筷子】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "amazement",
+          "gloss": "惊异",
+          "first": false,
+          "mark": "amazement【惊异】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "amazement",
+          "gloss": "惊异",
+          "first": false,
+          "mark": "amazement【惊异】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "amazement",
+          "gloss": "惊异",
+          "first": false,
+          "mark": "amazement【惊异】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "amazement",
+          "gloss": "惊异",
+          "first": false,
+          "mark": "amazement【惊异】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "amazement",
+          "gloss": "惊异",
+          "first": false,
+          "mark": "amazement【惊异】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "amazement",
+          "gloss": "惊异",
+          "first": false,
+          "mark": "amazement【惊异】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "presently",
+          "gloss": "目前",
+          "first": false,
+          "mark": "presently【目前】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "often",
+          "gloss": "常常",
+          "first": false,
+          "mark": "often【常常】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "hotdog",
+          "gloss": "卖弄",
+          "first": false,
+          "mark": "hotdog【卖弄】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "utilize",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilize【利用】"
+        },
+        {
+          "word": "violent",
+          "gloss": "暴力的",
+          "first": false,
+          "mark": "violent【暴力的】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "handbook",
+          "gloss": "手册",
+          "first": false,
+          "mark": "handbook【手册】"
+        },
+        {
+          "word": "internet",
+          "gloss": "因特网",
+          "first": false,
+          "mark": "internet【因特网】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "cigarette",
+          "gloss": "香烟",
+          "first": false,
+          "mark": "cigarette【香烟】"
+        },
+        {
+          "word": "commander",
+          "gloss": "指挥官",
+          "first": false,
+          "mark": "commander【指挥官】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "atom",
+      "gloss": "原子",
+      "first_ch": 2
+    },
+    {
+      "word": "euro",
+      "gloss": "欧元",
+      "first_ch": 1
+    },
+    {
+      "word": "rely",
+      "gloss": "依靠",
+      "first_ch": 1
+    },
+    {
+      "word": "chaos",
+      "gloss": "混沌",
+      "first_ch": 1
+    },
+    {
+      "word": "cigar",
+      "gloss": "雪茄",
+      "first_ch": 1
+    },
+    {
+      "word": "negro",
+      "gloss": "黑人",
+      "first_ch": 1
+    },
+    {
+      "word": "often",
+      "gloss": "常常",
+      "first_ch": 1
+    },
+    {
+      "word": "owner",
+      "gloss": "所有者",
+      "first_ch": 1
+    },
+    {
+      "word": "thief",
+      "gloss": "小偷",
+      "first_ch": 2
+    },
+    {
+      "word": "adverb",
+      "gloss": "副词",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "ethnic",
+      "gloss": "种族的",
+      "first_ch": 1
+    },
+    {
+      "word": "hotdog",
+      "gloss": "卖弄",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 1
+    },
+    {
+      "word": "racial",
+      "gloss": "种族的",
+      "first_ch": 1
+    },
+    {
+      "word": "shorts",
+      "gloss": "短裤",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 2
+    },
+    {
+      "word": "conceal",
+      "gloss": "隐藏",
+      "first_ch": 1
+    },
+    {
+      "word": "emperor",
+      "gloss": "皇帝",
+      "first_ch": 1
+    },
+    {
+      "word": "eternal",
+      "gloss": "永恒的",
+      "first_ch": 1
+    },
+    {
+      "word": "evident",
+      "gloss": "明显的",
+      "first_ch": 1
+    },
+    {
+      "word": "foolish",
+      "gloss": "愚蠢的",
+      "first_ch": 1
+    },
+    {
+      "word": "herself",
+      "gloss": "她自己",
+      "first_ch": 1
+    },
+    {
+      "word": "snowman",
+      "gloss": "雪人",
+      "first_ch": 1
+    },
+    {
+      "word": "someone",
+      "gloss": "有人",
+      "first_ch": 2
+    },
+    {
+      "word": "utilize",
+      "gloss": "利用",
+      "first_ch": 1
+    },
+    {
+      "word": "violent",
+      "gloss": "暴力的",
+      "first_ch": 1
+    },
+    {
+      "word": "comprise",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "handbook",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "internet",
+      "gloss": "因特网",
+      "first_ch": 1
+    },
+    {
+      "word": "moreover",
+      "gloss": "而且",
+      "first_ch": 1
+    },
+    {
+      "word": "amazement",
+      "gloss": "惊异",
+      "first_ch": 1
+    },
+    {
+      "word": "backwards",
+      "gloss": "倒",
+      "first_ch": 2
+    },
+    {
+      "word": "cigarette",
+      "gloss": "香烟",
+      "first_ch": 1
+    },
+    {
+      "word": "commander",
+      "gloss": "指挥官",
+      "first_ch": 1
+    },
+    {
+      "word": "detective",
+      "gloss": "侦探",
+      "first_ch": 1
+    },
+    {
+      "word": "dismissal",
+      "gloss": "解雇",
+      "first_ch": 1
+    },
+    {
+      "word": "frequency",
+      "gloss": "频率",
+      "first_ch": 1
+    },
+    {
+      "word": "geography",
+      "gloss": "地理",
+      "first_ch": 1
+    },
+    {
+      "word": "presently",
+      "gloss": "目前",
+      "first_ch": 1
+    },
+    {
+      "word": "chopsticks",
+      "gloss": "筷子",
+      "first_ch": 2
+    },
+    {
+      "word": "difficulty",
+      "gloss": "困难",
+      "first_ch": 1
+    },
+    {
+      "word": "functional",
+      "gloss": "功能的",
+      "first_ch": 1
+    },
+    {
+      "word": "permission",
+      "gloss": "允许",
+      "first_ch": 1
+    },
+    {
+      "word": "prosperous",
+      "gloss": "繁荣的",
+      "first_ch": 1
+    }
+  ]
+}

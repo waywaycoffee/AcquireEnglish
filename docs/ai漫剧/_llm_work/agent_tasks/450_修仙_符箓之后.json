@@ -1,0 +1,1663 @@
+{
+  "file": "450_修仙_符箓之后.md",
+  "book_id": "senior_high_core",
+  "book_title": "高中核心",
+  "novel_title": "符箓之后",
+  "genre": "修仙",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": true,
+          "mark": "【city 城市】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": true,
+          "mark": "【cool 凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": true,
+          "mark": "【fact 事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": true,
+          "mark": "【fast 快速的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": true,
+          "mark": "【free 自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": true,
+          "mark": "【game 比赛】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": true,
+          "mark": "【lord 统治者】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": true,
+          "mark": "【news 新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": true,
+          "mark": "【plan 计划】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": true,
+          "mark": "【rock 岩石】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": true,
+          "mark": "【shot 发射】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": true,
+          "mark": "【suit 套装】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": true,
+          "mark": "【team 队】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": true,
+          "mark": "【whoa 惊叹声】"
+        },
+        {
+          "word": "close",
+          "gloss": "结束",
+          "first": true,
+          "mark": "【close 结束】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": true,
+          "mark": "【earth 地球】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": true,
+          "mark": "【means 方法】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": true,
+          "mark": "【sleep 睡眠】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": true,
+          "mark": "【smell 味道】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": true,
+          "mark": "【story 故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": true,
+          "mark": "【times 时代】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": true,
+          "mark": "【worth 价值】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": true,
+          "mark": "【dinner 晚餐】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": true,
+          "mark": "【needed 需要的】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": true,
+          "mark": "【return 回来】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": true,
+          "mark": "【country 国家】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": true,
+          "mark": "【feeling 摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": true,
+          "mark": "【history 历史】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": true,
+          "mark": "【picture 图画】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": true,
+          "mark": "【body 身体】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": true,
+          "mark": "【mine 矿】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": true,
+          "mark": "【word 话】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": true,
+          "mark": "【truth 事实】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": true,
+          "mark": "【meeting 会议】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "close",
+          "gloss": "结束",
+          "first": false,
+          "mark": "close【结束】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "close",
+          "gloss": "结束",
+          "first": false,
+          "mark": "close【结束】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "close",
+          "gloss": "结束",
+          "first": false,
+          "mark": "close【结束】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "close",
+          "gloss": "结束",
+          "first": false,
+          "mark": "close【结束】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "close",
+          "gloss": "结束",
+          "first": false,
+          "mark": "close【结束】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "times",
+          "gloss": "时代",
+          "first": false,
+          "mark": "times【时代】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "body",
+          "gloss": "身体",
+          "first": false,
+          "mark": "body【身体】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "game",
+          "gloss": "比赛",
+          "first": false,
+          "mark": "game【比赛】"
+        },
+        {
+          "word": "mine",
+          "gloss": "矿",
+          "first": false,
+          "mark": "mine【矿】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "word",
+          "gloss": "话",
+          "first": false,
+          "mark": "word【话】"
+        },
+        {
+          "word": "close",
+          "gloss": "结束",
+          "first": false,
+          "mark": "close【结束】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "means",
+          "gloss": "方法",
+          "first": false,
+          "mark": "means【方法】"
+        },
+        {
+          "word": "sleep",
+          "gloss": "睡眠",
+          "first": false,
+          "mark": "sleep【睡眠】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "story",
+          "gloss": "故事",
+          "first": false,
+          "mark": "story【故事】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "picture",
+          "gloss": "图画",
+          "first": false,
+          "mark": "picture【图画】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "body",
+      "gloss": "身体",
+      "first_ch": 2
+    },
+    {
+      "word": "city",
+      "gloss": "城市",
+      "first_ch": 1
+    },
+    {
+      "word": "cool",
+      "gloss": "凉爽",
+      "first_ch": 1
+    },
+    {
+      "word": "fact",
+      "gloss": "事实",
+      "first_ch": 1
+    },
+    {
+      "word": "fast",
+      "gloss": "快速的",
+      "first_ch": 1
+    },
+    {
+      "word": "free",
+      "gloss": "自由的",
+      "first_ch": 1
+    },
+    {
+      "word": "game",
+      "gloss": "比赛",
+      "first_ch": 1
+    },
+    {
+      "word": "lord",
+      "gloss": "统治者",
+      "first_ch": 1
+    },
+    {
+      "word": "mine",
+      "gloss": "矿",
+      "first_ch": 2
+    },
+    {
+      "word": "news",
+      "gloss": "新闻",
+      "first_ch": 1
+    },
+    {
+      "word": "plan",
+      "gloss": "计划",
+      "first_ch": 1
+    },
+    {
+      "word": "rock",
+      "gloss": "岩石",
+      "first_ch": 1
+    },
+    {
+      "word": "shot",
+      "gloss": "发射",
+      "first_ch": 1
+    },
+    {
+      "word": "suit",
+      "gloss": "套装",
+      "first_ch": 1
+    },
+    {
+      "word": "team",
+      "gloss": "队",
+      "first_ch": 1
+    },
+    {
+      "word": "whoa",
+      "gloss": "惊叹声",
+      "first_ch": 1
+    },
+    {
+      "word": "word",
+      "gloss": "话",
+      "first_ch": 2
+    },
+    {
+      "word": "close",
+      "gloss": "结束",
+      "first_ch": 1
+    },
+    {
+      "word": "earth",
+      "gloss": "地球",
+      "first_ch": 1
+    },
+    {
+      "word": "means",
+      "gloss": "方法",
+      "first_ch": 1
+    },
+    {
+      "word": "sleep",
+      "gloss": "睡眠",
+      "first_ch": 1
+    },
+    {
+      "word": "smell",
+      "gloss": "味道",
+      "first_ch": 1
+    },
+    {
+      "word": "story",
+      "gloss": "故事",
+      "first_ch": 1
+    },
+    {
+      "word": "times",
+      "gloss": "时代",
+      "first_ch": 1
+    },
+    {
+      "word": "truth",
+      "gloss": "事实",
+      "first_ch": 2
+    },
+    {
+      "word": "worth",
+      "gloss": "价值",
+      "first_ch": 1
+    },
+    {
+      "word": "dinner",
+      "gloss": "晚餐",
+      "first_ch": 1
+    },
+    {
+      "word": "needed",
+      "gloss": "需要的",
+      "first_ch": 1
+    },
+    {
+      "word": "return",
+      "gloss": "回来",
+      "first_ch": 1
+    },
+    {
+      "word": "country",
+      "gloss": "国家",
+      "first_ch": 1
+    },
+    {
+      "word": "feeling",
+      "gloss": "摸",
+      "first_ch": 1
+    },
+    {
+      "word": "history",
+      "gloss": "历史",
+      "first_ch": 1
+    },
+    {
+      "word": "meeting",
+      "gloss": "会议",
+      "first_ch": 2
+    },
+    {
+      "word": "picture",
+      "gloss": "图画",
+      "first_ch": 1
+    }
+  ]
+}

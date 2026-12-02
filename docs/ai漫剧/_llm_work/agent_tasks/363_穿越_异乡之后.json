@@ -1,0 +1,2180 @@
+{
+  "file": "363_穿越_异乡之后.md",
+  "book_id": "lilinji_c81ba8de52eeada6",
+  "book_title": "FCE核心词 巧记速练",
+  "novel_title": "异乡之后",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": true,
+          "mark": "【rely 依靠】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": true,
+          "mark": "【tear 流泪】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": true,
+          "mark": "【egypt 埃及】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": true,
+          "mark": "【quite 很】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": true,
+          "mark": "【ripen 使成熟】"
+        },
+        {
+          "word": "timid",
+          "gloss": "胆小的",
+          "first": true,
+          "mark": "【timid 胆小的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": true,
+          "mark": "【brazil 巴西】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": true,
+          "mark": "【retain 保持】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": true,
+          "mark": "【suburb 郊区】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": true,
+          "mark": "【verify 核实】"
+        },
+        {
+          "word": "coexist",
+          "gloss": "共存",
+          "first": true,
+          "mark": "【coexist 共存】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": true,
+          "mark": "【dynasty 王朝】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": true,
+          "mark": "【emotion 情感】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": true,
+          "mark": "【foresee 预见】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【include 包含】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": true,
+          "mark": "【accurate 精确的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": true,
+          "mark": "【arrogant 自大的】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": true,
+          "mark": "【definite 一定的】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": true,
+          "mark": "【hometown 家乡】"
+        },
+        {
+          "word": "majestic",
+          "gloss": "庄严的",
+          "first": true,
+          "mark": "【majestic 庄严的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": true,
+          "mark": "【moreover 而且】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": true,
+          "mark": "【sediment 沉积】"
+        },
+        {
+          "word": "unspoilt",
+          "gloss": "未受破坏的",
+          "first": true,
+          "mark": "【unspoilt 未受破坏的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "farmhouse",
+          "gloss": "农家",
+          "first": true,
+          "mark": "【farmhouse 农家】"
+        },
+        {
+          "word": "greenland",
+          "gloss": "格陵兰",
+          "first": true,
+          "mark": "【greenland 格陵兰】"
+        },
+        {
+          "word": "kill time",
+          "gloss": "消磨时间",
+          "first": true,
+          "mark": "【kill time 消磨时间】"
+        },
+        {
+          "word": "nightlife",
+          "gloss": "夜生活",
+          "first": true,
+          "mark": "【nightlife 夜生活】"
+        },
+        {
+          "word": "painfully",
+          "gloss": "痛苦地",
+          "first": true,
+          "mark": "【painfully 痛苦地】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": true,
+          "mark": "【political 政治的】"
+        },
+        {
+          "word": "startling",
+          "gloss": "令人吃惊的",
+          "first": true,
+          "mark": "【startling 令人吃惊的】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": true,
+          "mark": "【eventually 最后】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": true,
+          "mark": "【per capita 每人的】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": true,
+          "mark": "【repetitive 重复的】"
+        },
+        {
+          "word": "get sucked in",
+          "gloss": "卷入",
+          "first": true,
+          "mark": "【get sucked in 卷入】"
+        },
+        {
+          "word": "opt to do sth",
+          "gloss": "选择做某事",
+          "first": true,
+          "mark": "【opt to do sth 选择做某事】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【bury 埋葬】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": true,
+          "mark": "【athens 雅典】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": true,
+          "mark": "【confine 界限】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": true,
+          "mark": "【distract 转移】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": true,
+          "mark": "【geography 地理】"
+        },
+        {
+          "word": "innocently",
+          "gloss": "纯洁地",
+          "first": true,
+          "mark": "【innocently 纯洁地】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "timid",
+          "gloss": "胆小的",
+          "first": false,
+          "mark": "timid【胆小的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "coexist",
+          "gloss": "共存",
+          "first": false,
+          "mark": "coexist【共存】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "majestic",
+          "gloss": "庄严的",
+          "first": false,
+          "mark": "majestic【庄严的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "unspoilt",
+          "gloss": "未受破坏的",
+          "first": false,
+          "mark": "unspoilt【未受破坏的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "farmhouse",
+          "gloss": "农家",
+          "first": false,
+          "mark": "farmhouse【农家】"
+        },
+        {
+          "word": "kill time",
+          "gloss": "消磨时间",
+          "first": false,
+          "mark": "kill time【消磨时间】"
+        },
+        {
+          "word": "nightlife",
+          "gloss": "夜生活",
+          "first": false,
+          "mark": "nightlife【夜生活】"
+        },
+        {
+          "word": "painfully",
+          "gloss": "痛苦地",
+          "first": false,
+          "mark": "painfully【痛苦地】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "startling",
+          "gloss": "令人吃惊的",
+          "first": false,
+          "mark": "startling【令人吃惊的】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "get sucked in",
+          "gloss": "卷入",
+          "first": false,
+          "mark": "get sucked in【卷入】"
+        },
+        {
+          "word": "opt to do sth",
+          "gloss": "选择做某事",
+          "first": false,
+          "mark": "opt to do sth【选择做某事】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "timid",
+          "gloss": "胆小的",
+          "first": false,
+          "mark": "timid【胆小的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "coexist",
+          "gloss": "共存",
+          "first": false,
+          "mark": "coexist【共存】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "unspoilt",
+          "gloss": "未受破坏的",
+          "first": false,
+          "mark": "unspoilt【未受破坏的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "farmhouse",
+          "gloss": "农家",
+          "first": false,
+          "mark": "farmhouse【农家】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "greenland",
+          "gloss": "格陵兰",
+          "first": false,
+          "mark": "greenland【格陵兰】"
+        },
+        {
+          "word": "nightlife",
+          "gloss": "夜生活",
+          "first": false,
+          "mark": "nightlife【夜生活】"
+        },
+        {
+          "word": "painfully",
+          "gloss": "痛苦地",
+          "first": false,
+          "mark": "painfully【痛苦地】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "startling",
+          "gloss": "令人吃惊的",
+          "first": false,
+          "mark": "startling【令人吃惊的】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "innocently",
+          "gloss": "纯洁地",
+          "first": false,
+          "mark": "innocently【纯洁地】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        },
+        {
+          "word": "get sucked in",
+          "gloss": "卷入",
+          "first": false,
+          "mark": "get sucked in【卷入】"
+        },
+        {
+          "word": "opt to do sth",
+          "gloss": "选择做某事",
+          "first": false,
+          "mark": "opt to do sth【选择做某事】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "timid",
+          "gloss": "胆小的",
+          "first": false,
+          "mark": "timid【胆小的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "coexist",
+          "gloss": "共存",
+          "first": false,
+          "mark": "coexist【共存】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "majestic",
+          "gloss": "庄严的",
+          "first": false,
+          "mark": "majestic【庄严的】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "unspoilt",
+          "gloss": "未受破坏的",
+          "first": false,
+          "mark": "unspoilt【未受破坏的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "farmhouse",
+          "gloss": "农家",
+          "first": false,
+          "mark": "farmhouse【农家】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "greenland",
+          "gloss": "格陵兰",
+          "first": false,
+          "mark": "greenland【格陵兰】"
+        },
+        {
+          "word": "kill time",
+          "gloss": "消磨时间",
+          "first": false,
+          "mark": "kill time【消磨时间】"
+        },
+        {
+          "word": "painfully",
+          "gloss": "痛苦地",
+          "first": false,
+          "mark": "painfully【痛苦地】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "startling",
+          "gloss": "令人吃惊的",
+          "first": false,
+          "mark": "startling【令人吃惊的】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "innocently",
+          "gloss": "纯洁地",
+          "first": false,
+          "mark": "innocently【纯洁地】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "opt to do sth",
+          "gloss": "选择做某事",
+          "first": false,
+          "mark": "opt to do sth【选择做某事】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "timid",
+          "gloss": "胆小的",
+          "first": false,
+          "mark": "timid【胆小的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "coexist",
+          "gloss": "共存",
+          "first": false,
+          "mark": "coexist【共存】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "majestic",
+          "gloss": "庄严的",
+          "first": false,
+          "mark": "majestic【庄严的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "unspoilt",
+          "gloss": "未受破坏的",
+          "first": false,
+          "mark": "unspoilt【未受破坏的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "farmhouse",
+          "gloss": "农家",
+          "first": false,
+          "mark": "farmhouse【农家】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "greenland",
+          "gloss": "格陵兰",
+          "first": false,
+          "mark": "greenland【格陵兰】"
+        },
+        {
+          "word": "kill time",
+          "gloss": "消磨时间",
+          "first": false,
+          "mark": "kill time【消磨时间】"
+        },
+        {
+          "word": "nightlife",
+          "gloss": "夜生活",
+          "first": false,
+          "mark": "nightlife【夜生活】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "startling",
+          "gloss": "令人吃惊的",
+          "first": false,
+          "mark": "startling【令人吃惊的】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "innocently",
+          "gloss": "纯洁地",
+          "first": false,
+          "mark": "innocently【纯洁地】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "get sucked in",
+          "gloss": "卷入",
+          "first": false,
+          "mark": "get sucked in【卷入】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "timid",
+          "gloss": "胆小的",
+          "first": false,
+          "mark": "timid【胆小的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "coexist",
+          "gloss": "共存",
+          "first": false,
+          "mark": "coexist【共存】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "majestic",
+          "gloss": "庄严的",
+          "first": false,
+          "mark": "majestic【庄严的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "farmhouse",
+          "gloss": "农家",
+          "first": false,
+          "mark": "farmhouse【农家】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "greenland",
+          "gloss": "格陵兰",
+          "first": false,
+          "mark": "greenland【格陵兰】"
+        },
+        {
+          "word": "kill time",
+          "gloss": "消磨时间",
+          "first": false,
+          "mark": "kill time【消磨时间】"
+        },
+        {
+          "word": "nightlife",
+          "gloss": "夜生活",
+          "first": false,
+          "mark": "nightlife【夜生活】"
+        },
+        {
+          "word": "painfully",
+          "gloss": "痛苦地",
+          "first": false,
+          "mark": "painfully【痛苦地】"
+        },
+        {
+          "word": "startling",
+          "gloss": "令人吃惊的",
+          "first": false,
+          "mark": "startling【令人吃惊的】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "innocently",
+          "gloss": "纯洁地",
+          "first": false,
+          "mark": "innocently【纯洁地】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "get sucked in",
+          "gloss": "卷入",
+          "first": false,
+          "mark": "get sucked in【卷入】"
+        },
+        {
+          "word": "opt to do sth",
+          "gloss": "选择做某事",
+          "first": false,
+          "mark": "opt to do sth【选择做某事】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "coexist",
+          "gloss": "共存",
+          "first": false,
+          "mark": "coexist【共存】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "majestic",
+          "gloss": "庄严的",
+          "first": false,
+          "mark": "majestic【庄严的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "unspoilt",
+          "gloss": "未受破坏的",
+          "first": false,
+          "mark": "unspoilt【未受破坏的】"
+        },
+        {
+          "word": "farmhouse",
+          "gloss": "农家",
+          "first": false,
+          "mark": "farmhouse【农家】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "greenland",
+          "gloss": "格陵兰",
+          "first": false,
+          "mark": "greenland【格陵兰】"
+        },
+        {
+          "word": "kill time",
+          "gloss": "消磨时间",
+          "first": false,
+          "mark": "kill time【消磨时间】"
+        },
+        {
+          "word": "nightlife",
+          "gloss": "夜生活",
+          "first": false,
+          "mark": "nightlife【夜生活】"
+        },
+        {
+          "word": "painfully",
+          "gloss": "痛苦地",
+          "first": false,
+          "mark": "painfully【痛苦地】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "innocently",
+          "gloss": "纯洁地",
+          "first": false,
+          "mark": "innocently【纯洁地】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "get sucked in",
+          "gloss": "卷入",
+          "first": false,
+          "mark": "get sucked in【卷入】"
+        },
+        {
+          "word": "opt to do sth",
+          "gloss": "选择做某事",
+          "first": false,
+          "mark": "opt to do sth【选择做某事】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "tear",
+          "gloss": "流泪",
+          "first": false,
+          "mark": "tear【流泪】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "timid",
+          "gloss": "胆小的",
+          "first": false,
+          "mark": "timid【胆小的】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "emotion",
+          "gloss": "情感",
+          "first": false,
+          "mark": "emotion【情感】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "majestic",
+          "gloss": "庄严的",
+          "first": false,
+          "mark": "majestic【庄严的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "unspoilt",
+          "gloss": "未受破坏的",
+          "first": false,
+          "mark": "unspoilt【未受破坏的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "greenland",
+          "gloss": "格陵兰",
+          "first": false,
+          "mark": "greenland【格陵兰】"
+        },
+        {
+          "word": "kill time",
+          "gloss": "消磨时间",
+          "first": false,
+          "mark": "kill time【消磨时间】"
+        },
+        {
+          "word": "nightlife",
+          "gloss": "夜生活",
+          "first": false,
+          "mark": "nightlife【夜生活】"
+        },
+        {
+          "word": "painfully",
+          "gloss": "痛苦地",
+          "first": false,
+          "mark": "painfully【痛苦地】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "startling",
+          "gloss": "令人吃惊的",
+          "first": false,
+          "mark": "startling【令人吃惊的】"
+        },
+        {
+          "word": "innocently",
+          "gloss": "纯洁地",
+          "first": false,
+          "mark": "innocently【纯洁地】"
+        },
+        {
+          "word": "per capita",
+          "gloss": "每人的",
+          "first": false,
+          "mark": "per capita【每人的】"
+        },
+        {
+          "word": "repetitive",
+          "gloss": "重复的",
+          "first": false,
+          "mark": "repetitive【重复的】"
+        },
+        {
+          "word": "get sucked in",
+          "gloss": "卷入",
+          "first": false,
+          "mark": "get sucked in【卷入】"
+        },
+        {
+          "word": "opt to do sth",
+          "gloss": "选择做某事",
+          "first": false,
+          "mark": "opt to do sth【选择做某事】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "bury",
+      "gloss": "埋葬",
+      "first_ch": 2
+    },
+    {
+      "word": "rely",
+      "gloss": "依靠",
+      "first_ch": 1
+    },
+    {
+      "word": "tear",
+      "gloss": "流泪",
+      "first_ch": 1
+    },
+    {
+      "word": "egypt",
+      "gloss": "埃及",
+      "first_ch": 1
+    },
+    {
+      "word": "quite",
+      "gloss": "很",
+      "first_ch": 1
+    },
+    {
+      "word": "ripen",
+      "gloss": "使成熟",
+      "first_ch": 1
+    },
+    {
+      "word": "timid",
+      "gloss": "胆小的",
+      "first_ch": 1
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "athens",
+      "gloss": "雅典",
+      "first_ch": 2
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "brazil",
+      "gloss": "巴西",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "retain",
+      "gloss": "保持",
+      "first_ch": 1
+    },
+    {
+      "word": "suburb",
+      "gloss": "郊区",
+      "first_ch": 1
+    },
+    {
+      "word": "verify",
+      "gloss": "核实",
+      "first_ch": 1
+    },
+    {
+      "word": "coexist",
+      "gloss": "共存",
+      "first_ch": 1
+    },
+    {
+      "word": "confine",
+      "gloss": "界限",
+      "first_ch": 2
+    },
+    {
+      "word": "dynasty",
+      "gloss": "王朝",
+      "first_ch": 1
+    },
+    {
+      "word": "emotion",
+      "gloss": "情感",
+      "first_ch": 1
+    },
+    {
+      "word": "foresee",
+      "gloss": "预见",
+      "first_ch": 1
+    },
+    {
+      "word": "include",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "accurate",
+      "gloss": "精确的",
+      "first_ch": 1
+    },
+    {
+      "word": "arrogant",
+      "gloss": "自大的",
+      "first_ch": 1
+    },
+    {
+      "word": "definite",
+      "gloss": "一定的",
+      "first_ch": 1
+    },
+    {
+      "word": "distract",
+      "gloss": "转移",
+      "first_ch": 2
+    },
+    {
+      "word": "hometown",
+      "gloss": "家乡",
+      "first_ch": 1
+    },
+    {
+      "word": "majestic",
+      "gloss": "庄严的",
+      "first_ch": 1
+    },
+    {
+      "word": "moreover",
+      "gloss": "而且",
+      "first_ch": 1
+    },
+    {
+      "word": "sediment",
+      "gloss": "沉积",
+      "first_ch": 1
+    },
+    {
+      "word": "unspoilt",
+      "gloss": "未受破坏的",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "farmhouse",
+      "gloss": "农家",
+      "first_ch": 1
+    },
+    {
+      "word": "geography",
+      "gloss": "地理",
+      "first_ch": 2
+    },
+    {
+      "word": "greenland",
+      "gloss": "格陵兰",
+      "first_ch": 1
+    },
+    {
+      "word": "kill time",
+      "gloss": "消磨时间",
+      "first_ch": 1
+    },
+    {
+      "word": "nightlife",
+      "gloss": "夜生活",
+      "first_ch": 1
+    },
+    {
+      "word": "painfully",
+      "gloss": "痛苦地",
+      "first_ch": 1
+    },
+    {
+      "word": "political",
+      "gloss": "政治的",
+      "first_ch": 1
+    },
+    {
+      "word": "startling",
+      "gloss": "令人吃惊的",
+      "first_ch": 1
+    },
+    {
+      "word": "eventually",
+      "gloss": "最后",
+      "first_ch": 1
+    },
+    {
+      "word": "innocently",
+      "gloss": "纯洁地",
+      "first_ch": 2
+    },
+    {
+      "word": "per capita",
+      "gloss": "每人的",
+      "first_ch": 1
+    },
+    {
+      "word": "repetitive",
+      "gloss": "重复的",
+      "first_ch": 1
+    },
+    {
+      "word": "get sucked in",
+      "gloss": "卷入",
+      "first_ch": 1
+    },
+    {
+      "word": "opt to do sth",
+      "gloss": "选择做某事",
+      "first_ch": 1
+    }
+  ]
+}

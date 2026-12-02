@@ -1,0 +1,1663 @@
+{
+  "file": "381_都市_末班微凉.md",
+  "book_id": "lilinji_d98d63604de88456",
+  "book_title": "星火高考词汇周计划",
+  "novel_title": "末班微凉",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": true,
+          "mark": "【atom 原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": true,
+          "mark": "【beer 啤酒】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【bury 埋葬】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": true,
+          "mark": "【role 角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": true,
+          "mark": "【amaze 使吃惊】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": true,
+          "mark": "【chaos 混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": true,
+          "mark": "【cigar 雪茄】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": true,
+          "mark": "【bakery 面包店】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": true,
+          "mark": "【cannot 不能】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": true,
+          "mark": "【clinic 临床】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": true,
+          "mark": "【itself 它自己】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": true,
+          "mark": "【algebra 代数学】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": true,
+          "mark": "【britain 英国】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": true,
+          "mark": "【comrade 同志】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": true,
+          "mark": "【oneself 自己】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": true,
+          "mark": "【realise 实现】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": true,
+          "mark": "【astonish 使惊讶】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": true,
+          "mark": "【december 十二月】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": true,
+          "mark": "【skillful 熟练的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": true,
+          "mark": "【addictive 使人上瘾的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": true,
+          "mark": "【container 集装箱】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": true,
+          "mark": "【therefore 因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": true,
+          "mark": "【afterwards 后来】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimeter 厘米】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": true,
+          "mark": "【correction 改正】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": true,
+          "mark": "【curriculum 课程】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": true,
+          "mark": "【headmaster 校长】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": true,
+          "mark": "【army 陆军】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": true,
+          "mark": "【depth 深度】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": true,
+          "mark": "【burglar 夜贼】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": true,
+          "mark": "【antarctic 南极的】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": true,
+          "mark": "【dictionary 字典】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄",
+          "first": false,
+          "mark": "cigar【雪茄】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "addictive",
+          "gloss": "使人上瘾的",
+          "first": false,
+          "mark": "addictive【使人上瘾的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "correction",
+          "gloss": "改正",
+          "first": false,
+          "mark": "correction【改正】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "army",
+      "gloss": "陆军",
+      "first_ch": 2
+    },
+    {
+      "word": "atom",
+      "gloss": "原子",
+      "first_ch": 1
+    },
+    {
+      "word": "beer",
+      "gloss": "啤酒",
+      "first_ch": 1
+    },
+    {
+      "word": "bury",
+      "gloss": "埋葬",
+      "first_ch": 1
+    },
+    {
+      "word": "role",
+      "gloss": "角色",
+      "first_ch": 1
+    },
+    {
+      "word": "amaze",
+      "gloss": "使吃惊",
+      "first_ch": 1
+    },
+    {
+      "word": "chaos",
+      "gloss": "混沌",
+      "first_ch": 1
+    },
+    {
+      "word": "cigar",
+      "gloss": "雪茄",
+      "first_ch": 1
+    },
+    {
+      "word": "depth",
+      "gloss": "深度",
+      "first_ch": 2
+    },
+    {
+      "word": "bakery",
+      "gloss": "面包店",
+      "first_ch": 1
+    },
+    {
+      "word": "cannot",
+      "gloss": "不能",
+      "first_ch": 1
+    },
+    {
+      "word": "clinic",
+      "gloss": "临床",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "itself",
+      "gloss": "它自己",
+      "first_ch": 1
+    },
+    {
+      "word": "algebra",
+      "gloss": "代数学",
+      "first_ch": 1
+    },
+    {
+      "word": "britain",
+      "gloss": "英国",
+      "first_ch": 1
+    },
+    {
+      "word": "burglar",
+      "gloss": "夜贼",
+      "first_ch": 2
+    },
+    {
+      "word": "comrade",
+      "gloss": "同志",
+      "first_ch": 1
+    },
+    {
+      "word": "oneself",
+      "gloss": "自己",
+      "first_ch": 1
+    },
+    {
+      "word": "realise",
+      "gloss": "实现",
+      "first_ch": 1
+    },
+    {
+      "word": "astonish",
+      "gloss": "使惊讶",
+      "first_ch": 1
+    },
+    {
+      "word": "december",
+      "gloss": "十二月",
+      "first_ch": 1
+    },
+    {
+      "word": "skillful",
+      "gloss": "熟练的",
+      "first_ch": 1
+    },
+    {
+      "word": "addictive",
+      "gloss": "使人上瘾的",
+      "first_ch": 1
+    },
+    {
+      "word": "antarctic",
+      "gloss": "南极的",
+      "first_ch": 2
+    },
+    {
+      "word": "container",
+      "gloss": "集装箱",
+      "first_ch": 1
+    },
+    {
+      "word": "therefore",
+      "gloss": "因此",
+      "first_ch": 1
+    },
+    {
+      "word": "afterwards",
+      "gloss": "后来",
+      "first_ch": 1
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 1
+    },
+    {
+      "word": "centimeter",
+      "gloss": "厘米",
+      "first_ch": 1
+    },
+    {
+      "word": "correction",
+      "gloss": "改正",
+      "first_ch": 1
+    },
+    {
+      "word": "curriculum",
+      "gloss": "课程",
+      "first_ch": 1
+    },
+    {
+      "word": "dictionary",
+      "gloss": "字典",
+      "first_ch": 2
+    },
+    {
+      "word": "headmaster",
+      "gloss": "校长",
+      "first_ch": 1
+    }
+  ]
+}

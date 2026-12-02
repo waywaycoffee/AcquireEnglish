@@ -1,0 +1,1663 @@
+{
+  "file": "136_穿越_隔世那年.md",
+  "book_id": "highfreq_2000",
+  "book_title": "常用 2000 词",
+  "novel_title": "隔世那年",
+  "genre": "穿越",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": true,
+          "mark": "【feel 感觉】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": true,
+          "mark": "【food 食物】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": true,
+          "mark": "【good 善行】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": true,
+          "mark": "【guys 各位】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": true,
+          "mark": "【jack 插座】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": true,
+          "mark": "【kill 杀】"
+        },
+        {
+          "word": "know",
+          "gloss": "知道",
+          "first": true,
+          "mark": "【know 知道】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": true,
+          "mark": "【poor 贫穷的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": true,
+          "mark": "【stay 停留】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": true,
+          "mark": "【sure 确信】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": true,
+          "mark": "【tell 告诉】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": true,
+          "mark": "【town 城镇】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": true,
+          "mark": "【want 需要的东西】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": true,
+          "mark": "【work 工作】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": true,
+          "mark": "【heart 心】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": true,
+          "mark": "【lunch 午餐】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": true,
+          "mark": "【water 水】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": true,
+          "mark": "【woman 女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": true,
+          "mark": "【write 书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": true,
+          "mark": "【answer 答案】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": true,
+          "mark": "【asking 请求】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": true,
+          "mark": "【happen 发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": true,
+          "mark": "【please 请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": true,
+          "mark": "【really 实际上】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": true,
+          "mark": "【thanks 感谢】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": true,
+          "mark": "【trying 难受的】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": true,
+          "mark": "【fucking 该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": true,
+          "mark": "【working 工作】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": true,
+          "mark": "【something 某事】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": true,
+          "mark": "【deal 交易】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": true,
+          "mark": "【long 长的】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": true,
+          "mark": "【yeah 是】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": true,
+          "mark": "【course 课程】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": true,
+          "mark": "【somebody 了不起的人】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "know",
+          "gloss": "知道",
+          "first": false,
+          "mark": "know【知道】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "know",
+          "gloss": "知道",
+          "first": false,
+          "mark": "know【知道】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "know",
+          "gloss": "知道",
+          "first": false,
+          "mark": "know【知道】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "know",
+          "gloss": "知道",
+          "first": false,
+          "mark": "know【知道】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "know",
+          "gloss": "知道",
+          "first": false,
+          "mark": "know【知道】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "know",
+          "gloss": "知道",
+          "first": false,
+          "mark": "know【知道】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "working",
+          "gloss": "工作",
+          "first": false,
+          "mark": "working【工作】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "deal",
+          "gloss": "交易",
+          "first": false,
+          "mark": "deal【交易】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "guys",
+          "gloss": "各位",
+          "first": false,
+          "mark": "guys【各位】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "kill",
+          "gloss": "杀",
+          "first": false,
+          "mark": "kill【杀】"
+        },
+        {
+          "word": "long",
+          "gloss": "长的",
+          "first": false,
+          "mark": "long【长的】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "sure",
+          "gloss": "确信",
+          "first": false,
+          "mark": "sure【确信】"
+        },
+        {
+          "word": "tell",
+          "gloss": "告诉",
+          "first": false,
+          "mark": "tell【告诉】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "want",
+          "gloss": "需要的东西",
+          "first": false,
+          "mark": "want【需要的东西】"
+        },
+        {
+          "word": "yeah",
+          "gloss": "是",
+          "first": false,
+          "mark": "yeah【是】"
+        },
+        {
+          "word": "heart",
+          "gloss": "心",
+          "first": false,
+          "mark": "heart【心】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "woman",
+          "gloss": "女人",
+          "first": false,
+          "mark": "woman【女人】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "course",
+          "gloss": "课程",
+          "first": false,
+          "mark": "course【课程】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "thanks【感谢】"
+        },
+        {
+          "word": "trying",
+          "gloss": "难受的",
+          "first": false,
+          "mark": "trying【难受的】"
+        },
+        {
+          "word": "fucking",
+          "gloss": "该死的",
+          "first": false,
+          "mark": "fucking【该死的】"
+        },
+        {
+          "word": "somebody",
+          "gloss": "了不起的人",
+          "first": false,
+          "mark": "somebody【了不起的人】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "deal",
+      "gloss": "交易",
+      "first_ch": 2
+    },
+    {
+      "word": "feel",
+      "gloss": "感觉",
+      "first_ch": 1
+    },
+    {
+      "word": "food",
+      "gloss": "食物",
+      "first_ch": 1
+    },
+    {
+      "word": "good",
+      "gloss": "善行",
+      "first_ch": 1
+    },
+    {
+      "word": "guys",
+      "gloss": "各位",
+      "first_ch": 1
+    },
+    {
+      "word": "jack",
+      "gloss": "插座",
+      "first_ch": 1
+    },
+    {
+      "word": "kill",
+      "gloss": "杀",
+      "first_ch": 1
+    },
+    {
+      "word": "know",
+      "gloss": "知道",
+      "first_ch": 1
+    },
+    {
+      "word": "long",
+      "gloss": "长的",
+      "first_ch": 2
+    },
+    {
+      "word": "poor",
+      "gloss": "贫穷的",
+      "first_ch": 1
+    },
+    {
+      "word": "stay",
+      "gloss": "停留",
+      "first_ch": 1
+    },
+    {
+      "word": "sure",
+      "gloss": "确信",
+      "first_ch": 1
+    },
+    {
+      "word": "tell",
+      "gloss": "告诉",
+      "first_ch": 1
+    },
+    {
+      "word": "town",
+      "gloss": "城镇",
+      "first_ch": 1
+    },
+    {
+      "word": "want",
+      "gloss": "需要的东西",
+      "first_ch": 1
+    },
+    {
+      "word": "work",
+      "gloss": "工作",
+      "first_ch": 1
+    },
+    {
+      "word": "yeah",
+      "gloss": "是",
+      "first_ch": 2
+    },
+    {
+      "word": "heart",
+      "gloss": "心",
+      "first_ch": 1
+    },
+    {
+      "word": "lunch",
+      "gloss": "午餐",
+      "first_ch": 1
+    },
+    {
+      "word": "water",
+      "gloss": "水",
+      "first_ch": 1
+    },
+    {
+      "word": "woman",
+      "gloss": "女人",
+      "first_ch": 1
+    },
+    {
+      "word": "write",
+      "gloss": "书写",
+      "first_ch": 1
+    },
+    {
+      "word": "answer",
+      "gloss": "答案",
+      "first_ch": 1
+    },
+    {
+      "word": "asking",
+      "gloss": "请求",
+      "first_ch": 1
+    },
+    {
+      "word": "course",
+      "gloss": "课程",
+      "first_ch": 2
+    },
+    {
+      "word": "happen",
+      "gloss": "发生",
+      "first_ch": 1
+    },
+    {
+      "word": "please",
+      "gloss": "请",
+      "first_ch": 1
+    },
+    {
+      "word": "really",
+      "gloss": "实际上",
+      "first_ch": 1
+    },
+    {
+      "word": "thanks",
+      "gloss": "感谢",
+      "first_ch": 1
+    },
+    {
+      "word": "trying",
+      "gloss": "难受的",
+      "first_ch": 1
+    },
+    {
+      "word": "fucking",
+      "gloss": "该死的",
+      "first_ch": 1
+    },
+    {
+      "word": "working",
+      "gloss": "工作",
+      "first_ch": 1
+    },
+    {
+      "word": "somebody",
+      "gloss": "了不起的人",
+      "first_ch": 2
+    },
+    {
+      "word": "something",
+      "gloss": "某事",
+      "first_ch": 1
+    }
+  ]
+}

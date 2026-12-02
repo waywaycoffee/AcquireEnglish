@@ -1,0 +1,2180 @@
+{
+  "file": "298_穿越_归途重逢.md",
+  "book_id": "lilinji_8f5bbc12e12b1093",
+  "book_title": "医学英语词汇",
+  "novel_title": "归途重逢",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "areca",
+          "gloss": "槟榔",
+          "first": true,
+          "mark": "【areca 槟榔】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": true,
+          "mark": "【acinar 腺泡的】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": true,
+          "mark": "【aerobe 需氧菌】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": true,
+          "mark": "【aortic 大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": true,
+          "mark": "【armpit 腋窝】"
+        },
+        {
+          "word": "acutely",
+          "gloss": "尖锐地",
+          "first": true,
+          "mark": "【acutely 尖锐地】"
+        },
+        {
+          "word": "adenine",
+          "gloss": "腺嘌呤",
+          "first": true,
+          "mark": "【adenine 腺嘌呤】"
+        },
+        {
+          "word": "agonist",
+          "gloss": "收缩筋",
+          "first": true,
+          "mark": "【agonist 收缩筋】"
+        },
+        {
+          "word": "analgin",
+          "gloss": "安乃近",
+          "first": true,
+          "mark": "【analgin 安乃近】"
+        },
+        {
+          "word": "anergic",
+          "gloss": "无活动力的",
+          "first": true,
+          "mark": "【anergic 无活动力的】"
+        },
+        {
+          "word": "abductor",
+          "gloss": "诱拐者",
+          "first": true,
+          "mark": "【abductor 诱拐者】"
+        },
+        {
+          "word": "akinesia",
+          "gloss": "运动不能",
+          "first": true,
+          "mark": "【akinesia 运动不能】"
+        },
+        {
+          "word": "alkylate",
+          "gloss": "烷基化物",
+          "first": true,
+          "mark": "【alkylate 烷基化物】"
+        },
+        {
+          "word": "alopecia",
+          "gloss": "秃头症",
+          "first": true,
+          "mark": "【alopecia 秃头症】"
+        },
+        {
+          "word": "ammonium",
+          "gloss": "铵",
+          "first": true,
+          "mark": "【ammonium 铵】"
+        },
+        {
+          "word": "amplicon",
+          "gloss": "扩增子",
+          "first": true,
+          "mark": "【amplicon 扩增子】"
+        },
+        {
+          "word": "amygdale",
+          "gloss": "杏仁孔",
+          "first": true,
+          "mark": "【amygdale 杏仁孔】"
+        },
+        {
+          "word": "annually",
+          "gloss": "每年",
+          "first": true,
+          "mark": "【annually 每年】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": true,
+          "mark": "【antibody 抗体】"
+        },
+        {
+          "word": "acariasis",
+          "gloss": "疥癣",
+          "first": true,
+          "mark": "【acariasis 疥癣】"
+        },
+        {
+          "word": "adenosine",
+          "gloss": "腺苷",
+          "first": true,
+          "mark": "【adenosine 腺苷】"
+        },
+        {
+          "word": "aflatoxin",
+          "gloss": "黄曲霉毒素",
+          "first": true,
+          "mark": "【aflatoxin 黄曲霉毒素】"
+        },
+        {
+          "word": "agalactia",
+          "gloss": "无乳",
+          "first": true,
+          "mark": "【agalactia 无乳】"
+        },
+        {
+          "word": "alertness",
+          "gloss": "警戒",
+          "first": true,
+          "mark": "【alertness 警戒】"
+        },
+        {
+          "word": "allograft",
+          "gloss": "同种异体移植",
+          "first": true,
+          "mark": "【allograft 同种异体移植】"
+        },
+        {
+          "word": "amebiasis",
+          "gloss": "阿米巴病",
+          "first": true,
+          "mark": "【amebiasis 阿米巴病】"
+        },
+        {
+          "word": "amination",
+          "gloss": "氨基化",
+          "first": true,
+          "mark": "【amination 氨基化】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": true,
+          "mark": "【ancestral 祖先的】"
+        },
+        {
+          "word": "antegrade",
+          "gloss": "前进的",
+          "first": true,
+          "mark": "【antegrade 前进的】"
+        },
+        {
+          "word": "apoptotic",
+          "gloss": "凋亡",
+          "first": true,
+          "mark": "【apoptotic 凋亡】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": true,
+          "mark": "【absolutely 绝对地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": true,
+          "mark": "【accurately 精确地】"
+        },
+        {
+          "word": "acetylator",
+          "gloss": "乙酰化器",
+          "first": true,
+          "mark": "【acetylator 乙酰化器】"
+        },
+        {
+          "word": "acrognosis",
+          "gloss": "肢体感",
+          "first": true,
+          "mark": "【acrognosis 肢体感】"
+        },
+        {
+          "word": "alimentary",
+          "gloss": "滋养的",
+          "first": true,
+          "mark": "【alimentary 滋养的】"
+        },
+        {
+          "word": "antipyrine",
+          "gloss": "安替比林",
+          "first": true,
+          "mark": "【antipyrine 安替比林】"
+        },
+        {
+          "word": "antrophose",
+          "gloss": "中枢性光幻觉",
+          "first": true,
+          "mark": "【antrophose 中枢性光幻觉】"
+        },
+        {
+          "word": "apicostomy",
+          "gloss": "根尖造口术",
+          "first": true,
+          "mark": "【apicostomy 根尖造口术】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": true,
+          "mark": "【arbitrator 公断人】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "actin",
+          "gloss": "肌动蛋白",
+          "first": true,
+          "mark": "【actin 肌动蛋白】"
+        },
+        {
+          "word": "adnexal",
+          "gloss": "附件的",
+          "first": true,
+          "mark": "【adnexal 附件的】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminum 铝】"
+        },
+        {
+          "word": "adiposity",
+          "gloss": "肥胖",
+          "first": true,
+          "mark": "【adiposity 肥胖】"
+        },
+        {
+          "word": "anicteric",
+          "gloss": "无黄疸的",
+          "first": true,
+          "mark": "【anicteric 无黄疸的】"
+        },
+        {
+          "word": "angioedema",
+          "gloss": "血管性水肿",
+          "first": true,
+          "mark": "【angioedema 血管性水肿】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "acutely",
+          "gloss": "尖锐地",
+          "first": false,
+          "mark": "acutely【尖锐地】"
+        },
+        {
+          "word": "adenine",
+          "gloss": "腺嘌呤",
+          "first": false,
+          "mark": "adenine【腺嘌呤】"
+        },
+        {
+          "word": "analgin",
+          "gloss": "安乃近",
+          "first": false,
+          "mark": "analgin【安乃近】"
+        },
+        {
+          "word": "anergic",
+          "gloss": "无活动力的",
+          "first": false,
+          "mark": "anergic【无活动力的】"
+        },
+        {
+          "word": "abductor",
+          "gloss": "诱拐者",
+          "first": false,
+          "mark": "abductor【诱拐者】"
+        },
+        {
+          "word": "akinesia",
+          "gloss": "运动不能",
+          "first": false,
+          "mark": "akinesia【运动不能】"
+        },
+        {
+          "word": "alkylate",
+          "gloss": "烷基化物",
+          "first": false,
+          "mark": "alkylate【烷基化物】"
+        },
+        {
+          "word": "alopecia",
+          "gloss": "秃头症",
+          "first": false,
+          "mark": "alopecia【秃头症】"
+        },
+        {
+          "word": "amplicon",
+          "gloss": "扩增子",
+          "first": false,
+          "mark": "amplicon【扩增子】"
+        },
+        {
+          "word": "amygdale",
+          "gloss": "杏仁孔",
+          "first": false,
+          "mark": "amygdale【杏仁孔】"
+        },
+        {
+          "word": "annually",
+          "gloss": "每年",
+          "first": false,
+          "mark": "annually【每年】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "acariasis",
+          "gloss": "疥癣",
+          "first": false,
+          "mark": "acariasis【疥癣】"
+        },
+        {
+          "word": "adenosine",
+          "gloss": "腺苷",
+          "first": false,
+          "mark": "adenosine【腺苷】"
+        },
+        {
+          "word": "agalactia",
+          "gloss": "无乳",
+          "first": false,
+          "mark": "agalactia【无乳】"
+        },
+        {
+          "word": "alertness",
+          "gloss": "警戒",
+          "first": false,
+          "mark": "alertness【警戒】"
+        },
+        {
+          "word": "allograft",
+          "gloss": "同种异体移植",
+          "first": false,
+          "mark": "allograft【同种异体移植】"
+        },
+        {
+          "word": "amebiasis",
+          "gloss": "阿米巴病",
+          "first": false,
+          "mark": "amebiasis【阿米巴病】"
+        },
+        {
+          "word": "amination",
+          "gloss": "氨基化",
+          "first": false,
+          "mark": "amination【氨基化】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "apoptotic",
+          "gloss": "凋亡",
+          "first": false,
+          "mark": "apoptotic【凋亡】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "acetylator",
+          "gloss": "乙酰化器",
+          "first": false,
+          "mark": "acetylator【乙酰化器】"
+        },
+        {
+          "word": "acrognosis",
+          "gloss": "肢体感",
+          "first": false,
+          "mark": "acrognosis【肢体感】"
+        },
+        {
+          "word": "alimentary",
+          "gloss": "滋养的",
+          "first": false,
+          "mark": "alimentary【滋养的】"
+        },
+        {
+          "word": "antrophose",
+          "gloss": "中枢性光幻觉",
+          "first": false,
+          "mark": "antrophose【中枢性光幻觉】"
+        },
+        {
+          "word": "apicostomy",
+          "gloss": "根尖造口术",
+          "first": false,
+          "mark": "apicostomy【根尖造口术】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "actin",
+          "gloss": "肌动蛋白",
+          "first": false,
+          "mark": "actin【肌动蛋白】"
+        },
+        {
+          "word": "areca",
+          "gloss": "槟榔",
+          "first": false,
+          "mark": "areca【槟榔】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "acutely",
+          "gloss": "尖锐地",
+          "first": false,
+          "mark": "acutely【尖锐地】"
+        },
+        {
+          "word": "adenine",
+          "gloss": "腺嘌呤",
+          "first": false,
+          "mark": "adenine【腺嘌呤】"
+        },
+        {
+          "word": "adnexal",
+          "gloss": "附件的",
+          "first": false,
+          "mark": "adnexal【附件的】"
+        },
+        {
+          "word": "agonist",
+          "gloss": "收缩筋",
+          "first": false,
+          "mark": "agonist【收缩筋】"
+        },
+        {
+          "word": "anergic",
+          "gloss": "无活动力的",
+          "first": false,
+          "mark": "anergic【无活动力的】"
+        },
+        {
+          "word": "abductor",
+          "gloss": "诱拐者",
+          "first": false,
+          "mark": "abductor【诱拐者】"
+        },
+        {
+          "word": "akinesia",
+          "gloss": "运动不能",
+          "first": false,
+          "mark": "akinesia【运动不能】"
+        },
+        {
+          "word": "alkylate",
+          "gloss": "烷基化物",
+          "first": false,
+          "mark": "alkylate【烷基化物】"
+        },
+        {
+          "word": "alopecia",
+          "gloss": "秃头症",
+          "first": false,
+          "mark": "alopecia【秃头症】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "ammonium",
+          "gloss": "铵",
+          "first": false,
+          "mark": "ammonium【铵】"
+        },
+        {
+          "word": "amygdale",
+          "gloss": "杏仁孔",
+          "first": false,
+          "mark": "amygdale【杏仁孔】"
+        },
+        {
+          "word": "annually",
+          "gloss": "每年",
+          "first": false,
+          "mark": "annually【每年】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "acariasis",
+          "gloss": "疥癣",
+          "first": false,
+          "mark": "acariasis【疥癣】"
+        },
+        {
+          "word": "adenosine",
+          "gloss": "腺苷",
+          "first": false,
+          "mark": "adenosine【腺苷】"
+        },
+        {
+          "word": "adiposity",
+          "gloss": "肥胖",
+          "first": false,
+          "mark": "adiposity【肥胖】"
+        },
+        {
+          "word": "aflatoxin",
+          "gloss": "黄曲霉毒素",
+          "first": false,
+          "mark": "aflatoxin【黄曲霉毒素】"
+        },
+        {
+          "word": "alertness",
+          "gloss": "警戒",
+          "first": false,
+          "mark": "alertness【警戒】"
+        },
+        {
+          "word": "allograft",
+          "gloss": "同种异体移植",
+          "first": false,
+          "mark": "allograft【同种异体移植】"
+        },
+        {
+          "word": "amebiasis",
+          "gloss": "阿米巴病",
+          "first": false,
+          "mark": "amebiasis【阿米巴病】"
+        },
+        {
+          "word": "amination",
+          "gloss": "氨基化",
+          "first": false,
+          "mark": "amination【氨基化】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "anicteric",
+          "gloss": "无黄疸的",
+          "first": false,
+          "mark": "anicteric【无黄疸的】"
+        },
+        {
+          "word": "antegrade",
+          "gloss": "前进的",
+          "first": false,
+          "mark": "antegrade【前进的】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "acetylator",
+          "gloss": "乙酰化器",
+          "first": false,
+          "mark": "acetylator【乙酰化器】"
+        },
+        {
+          "word": "acrognosis",
+          "gloss": "肢体感",
+          "first": false,
+          "mark": "acrognosis【肢体感】"
+        },
+        {
+          "word": "alimentary",
+          "gloss": "滋养的",
+          "first": false,
+          "mark": "alimentary【滋养的】"
+        },
+        {
+          "word": "angioedema",
+          "gloss": "血管性水肿",
+          "first": false,
+          "mark": "angioedema【血管性水肿】"
+        },
+        {
+          "word": "antipyrine",
+          "gloss": "安替比林",
+          "first": false,
+          "mark": "antipyrine【安替比林】"
+        },
+        {
+          "word": "apicostomy",
+          "gloss": "根尖造口术",
+          "first": false,
+          "mark": "apicostomy【根尖造口术】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "actin",
+          "gloss": "肌动蛋白",
+          "first": false,
+          "mark": "actin【肌动蛋白】"
+        },
+        {
+          "word": "areca",
+          "gloss": "槟榔",
+          "first": false,
+          "mark": "areca【槟榔】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "acutely",
+          "gloss": "尖锐地",
+          "first": false,
+          "mark": "acutely【尖锐地】"
+        },
+        {
+          "word": "adenine",
+          "gloss": "腺嘌呤",
+          "first": false,
+          "mark": "adenine【腺嘌呤】"
+        },
+        {
+          "word": "adnexal",
+          "gloss": "附件的",
+          "first": false,
+          "mark": "adnexal【附件的】"
+        },
+        {
+          "word": "agonist",
+          "gloss": "收缩筋",
+          "first": false,
+          "mark": "agonist【收缩筋】"
+        },
+        {
+          "word": "analgin",
+          "gloss": "安乃近",
+          "first": false,
+          "mark": "analgin【安乃近】"
+        },
+        {
+          "word": "abductor",
+          "gloss": "诱拐者",
+          "first": false,
+          "mark": "abductor【诱拐者】"
+        },
+        {
+          "word": "akinesia",
+          "gloss": "运动不能",
+          "first": false,
+          "mark": "akinesia【运动不能】"
+        },
+        {
+          "word": "alkylate",
+          "gloss": "烷基化物",
+          "first": false,
+          "mark": "alkylate【烷基化物】"
+        },
+        {
+          "word": "alopecia",
+          "gloss": "秃头症",
+          "first": false,
+          "mark": "alopecia【秃头症】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "ammonium",
+          "gloss": "铵",
+          "first": false,
+          "mark": "ammonium【铵】"
+        },
+        {
+          "word": "amplicon",
+          "gloss": "扩增子",
+          "first": false,
+          "mark": "amplicon【扩增子】"
+        },
+        {
+          "word": "annually",
+          "gloss": "每年",
+          "first": false,
+          "mark": "annually【每年】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "acariasis",
+          "gloss": "疥癣",
+          "first": false,
+          "mark": "acariasis【疥癣】"
+        },
+        {
+          "word": "adenosine",
+          "gloss": "腺苷",
+          "first": false,
+          "mark": "adenosine【腺苷】"
+        },
+        {
+          "word": "adiposity",
+          "gloss": "肥胖",
+          "first": false,
+          "mark": "adiposity【肥胖】"
+        },
+        {
+          "word": "aflatoxin",
+          "gloss": "黄曲霉毒素",
+          "first": false,
+          "mark": "aflatoxin【黄曲霉毒素】"
+        },
+        {
+          "word": "agalactia",
+          "gloss": "无乳",
+          "first": false,
+          "mark": "agalactia【无乳】"
+        },
+        {
+          "word": "allograft",
+          "gloss": "同种异体移植",
+          "first": false,
+          "mark": "allograft【同种异体移植】"
+        },
+        {
+          "word": "amebiasis",
+          "gloss": "阿米巴病",
+          "first": false,
+          "mark": "amebiasis【阿米巴病】"
+        },
+        {
+          "word": "amination",
+          "gloss": "氨基化",
+          "first": false,
+          "mark": "amination【氨基化】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "anicteric",
+          "gloss": "无黄疸的",
+          "first": false,
+          "mark": "anicteric【无黄疸的】"
+        },
+        {
+          "word": "antegrade",
+          "gloss": "前进的",
+          "first": false,
+          "mark": "antegrade【前进的】"
+        },
+        {
+          "word": "apoptotic",
+          "gloss": "凋亡",
+          "first": false,
+          "mark": "apoptotic【凋亡】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "acetylator",
+          "gloss": "乙酰化器",
+          "first": false,
+          "mark": "acetylator【乙酰化器】"
+        },
+        {
+          "word": "acrognosis",
+          "gloss": "肢体感",
+          "first": false,
+          "mark": "acrognosis【肢体感】"
+        },
+        {
+          "word": "alimentary",
+          "gloss": "滋养的",
+          "first": false,
+          "mark": "alimentary【滋养的】"
+        },
+        {
+          "word": "angioedema",
+          "gloss": "血管性水肿",
+          "first": false,
+          "mark": "angioedema【血管性水肿】"
+        },
+        {
+          "word": "antipyrine",
+          "gloss": "安替比林",
+          "first": false,
+          "mark": "antipyrine【安替比林】"
+        },
+        {
+          "word": "antrophose",
+          "gloss": "中枢性光幻觉",
+          "first": false,
+          "mark": "antrophose【中枢性光幻觉】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "actin",
+          "gloss": "肌动蛋白",
+          "first": false,
+          "mark": "actin【肌动蛋白】"
+        },
+        {
+          "word": "areca",
+          "gloss": "槟榔",
+          "first": false,
+          "mark": "areca【槟榔】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "acutely",
+          "gloss": "尖锐地",
+          "first": false,
+          "mark": "acutely【尖锐地】"
+        },
+        {
+          "word": "adenine",
+          "gloss": "腺嘌呤",
+          "first": false,
+          "mark": "adenine【腺嘌呤】"
+        },
+        {
+          "word": "adnexal",
+          "gloss": "附件的",
+          "first": false,
+          "mark": "adnexal【附件的】"
+        },
+        {
+          "word": "agonist",
+          "gloss": "收缩筋",
+          "first": false,
+          "mark": "agonist【收缩筋】"
+        },
+        {
+          "word": "analgin",
+          "gloss": "安乃近",
+          "first": false,
+          "mark": "analgin【安乃近】"
+        },
+        {
+          "word": "anergic",
+          "gloss": "无活动力的",
+          "first": false,
+          "mark": "anergic【无活动力的】"
+        },
+        {
+          "word": "akinesia",
+          "gloss": "运动不能",
+          "first": false,
+          "mark": "akinesia【运动不能】"
+        },
+        {
+          "word": "alkylate",
+          "gloss": "烷基化物",
+          "first": false,
+          "mark": "alkylate【烷基化物】"
+        },
+        {
+          "word": "alopecia",
+          "gloss": "秃头症",
+          "first": false,
+          "mark": "alopecia【秃头症】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "ammonium",
+          "gloss": "铵",
+          "first": false,
+          "mark": "ammonium【铵】"
+        },
+        {
+          "word": "amplicon",
+          "gloss": "扩增子",
+          "first": false,
+          "mark": "amplicon【扩增子】"
+        },
+        {
+          "word": "amygdale",
+          "gloss": "杏仁孔",
+          "first": false,
+          "mark": "amygdale【杏仁孔】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "acariasis",
+          "gloss": "疥癣",
+          "first": false,
+          "mark": "acariasis【疥癣】"
+        },
+        {
+          "word": "adenosine",
+          "gloss": "腺苷",
+          "first": false,
+          "mark": "adenosine【腺苷】"
+        },
+        {
+          "word": "adiposity",
+          "gloss": "肥胖",
+          "first": false,
+          "mark": "adiposity【肥胖】"
+        },
+        {
+          "word": "aflatoxin",
+          "gloss": "黄曲霉毒素",
+          "first": false,
+          "mark": "aflatoxin【黄曲霉毒素】"
+        },
+        {
+          "word": "agalactia",
+          "gloss": "无乳",
+          "first": false,
+          "mark": "agalactia【无乳】"
+        },
+        {
+          "word": "alertness",
+          "gloss": "警戒",
+          "first": false,
+          "mark": "alertness【警戒】"
+        },
+        {
+          "word": "amebiasis",
+          "gloss": "阿米巴病",
+          "first": false,
+          "mark": "amebiasis【阿米巴病】"
+        },
+        {
+          "word": "amination",
+          "gloss": "氨基化",
+          "first": false,
+          "mark": "amination【氨基化】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "anicteric",
+          "gloss": "无黄疸的",
+          "first": false,
+          "mark": "anicteric【无黄疸的】"
+        },
+        {
+          "word": "antegrade",
+          "gloss": "前进的",
+          "first": false,
+          "mark": "antegrade【前进的】"
+        },
+        {
+          "word": "apoptotic",
+          "gloss": "凋亡",
+          "first": false,
+          "mark": "apoptotic【凋亡】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "acetylator",
+          "gloss": "乙酰化器",
+          "first": false,
+          "mark": "acetylator【乙酰化器】"
+        },
+        {
+          "word": "acrognosis",
+          "gloss": "肢体感",
+          "first": false,
+          "mark": "acrognosis【肢体感】"
+        },
+        {
+          "word": "alimentary",
+          "gloss": "滋养的",
+          "first": false,
+          "mark": "alimentary【滋养的】"
+        },
+        {
+          "word": "angioedema",
+          "gloss": "血管性水肿",
+          "first": false,
+          "mark": "angioedema【血管性水肿】"
+        },
+        {
+          "word": "antipyrine",
+          "gloss": "安替比林",
+          "first": false,
+          "mark": "antipyrine【安替比林】"
+        },
+        {
+          "word": "antrophose",
+          "gloss": "中枢性光幻觉",
+          "first": false,
+          "mark": "antrophose【中枢性光幻觉】"
+        },
+        {
+          "word": "apicostomy",
+          "gloss": "根尖造口术",
+          "first": false,
+          "mark": "apicostomy【根尖造口术】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "actin",
+          "gloss": "肌动蛋白",
+          "first": false,
+          "mark": "actin【肌动蛋白】"
+        },
+        {
+          "word": "areca",
+          "gloss": "槟榔",
+          "first": false,
+          "mark": "areca【槟榔】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "acutely",
+          "gloss": "尖锐地",
+          "first": false,
+          "mark": "acutely【尖锐地】"
+        },
+        {
+          "word": "adenine",
+          "gloss": "腺嘌呤",
+          "first": false,
+          "mark": "adenine【腺嘌呤】"
+        },
+        {
+          "word": "adnexal",
+          "gloss": "附件的",
+          "first": false,
+          "mark": "adnexal【附件的】"
+        },
+        {
+          "word": "agonist",
+          "gloss": "收缩筋",
+          "first": false,
+          "mark": "agonist【收缩筋】"
+        },
+        {
+          "word": "analgin",
+          "gloss": "安乃近",
+          "first": false,
+          "mark": "analgin【安乃近】"
+        },
+        {
+          "word": "anergic",
+          "gloss": "无活动力的",
+          "first": false,
+          "mark": "anergic【无活动力的】"
+        },
+        {
+          "word": "abductor",
+          "gloss": "诱拐者",
+          "first": false,
+          "mark": "abductor【诱拐者】"
+        },
+        {
+          "word": "alkylate",
+          "gloss": "烷基化物",
+          "first": false,
+          "mark": "alkylate【烷基化物】"
+        },
+        {
+          "word": "alopecia",
+          "gloss": "秃头症",
+          "first": false,
+          "mark": "alopecia【秃头症】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "ammonium",
+          "gloss": "铵",
+          "first": false,
+          "mark": "ammonium【铵】"
+        },
+        {
+          "word": "amplicon",
+          "gloss": "扩增子",
+          "first": false,
+          "mark": "amplicon【扩增子】"
+        },
+        {
+          "word": "amygdale",
+          "gloss": "杏仁孔",
+          "first": false,
+          "mark": "amygdale【杏仁孔】"
+        },
+        {
+          "word": "annually",
+          "gloss": "每年",
+          "first": false,
+          "mark": "annually【每年】"
+        },
+        {
+          "word": "acariasis",
+          "gloss": "疥癣",
+          "first": false,
+          "mark": "acariasis【疥癣】"
+        },
+        {
+          "word": "adenosine",
+          "gloss": "腺苷",
+          "first": false,
+          "mark": "adenosine【腺苷】"
+        },
+        {
+          "word": "adiposity",
+          "gloss": "肥胖",
+          "first": false,
+          "mark": "adiposity【肥胖】"
+        },
+        {
+          "word": "aflatoxin",
+          "gloss": "黄曲霉毒素",
+          "first": false,
+          "mark": "aflatoxin【黄曲霉毒素】"
+        },
+        {
+          "word": "agalactia",
+          "gloss": "无乳",
+          "first": false,
+          "mark": "agalactia【无乳】"
+        },
+        {
+          "word": "alertness",
+          "gloss": "警戒",
+          "first": false,
+          "mark": "alertness【警戒】"
+        },
+        {
+          "word": "allograft",
+          "gloss": "同种异体移植",
+          "first": false,
+          "mark": "allograft【同种异体移植】"
+        },
+        {
+          "word": "amination",
+          "gloss": "氨基化",
+          "first": false,
+          "mark": "amination【氨基化】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "anicteric",
+          "gloss": "无黄疸的",
+          "first": false,
+          "mark": "anicteric【无黄疸的】"
+        },
+        {
+          "word": "antegrade",
+          "gloss": "前进的",
+          "first": false,
+          "mark": "antegrade【前进的】"
+        },
+        {
+          "word": "apoptotic",
+          "gloss": "凋亡",
+          "first": false,
+          "mark": "apoptotic【凋亡】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "acrognosis",
+          "gloss": "肢体感",
+          "first": false,
+          "mark": "acrognosis【肢体感】"
+        },
+        {
+          "word": "alimentary",
+          "gloss": "滋养的",
+          "first": false,
+          "mark": "alimentary【滋养的】"
+        },
+        {
+          "word": "angioedema",
+          "gloss": "血管性水肿",
+          "first": false,
+          "mark": "angioedema【血管性水肿】"
+        },
+        {
+          "word": "antipyrine",
+          "gloss": "安替比林",
+          "first": false,
+          "mark": "antipyrine【安替比林】"
+        },
+        {
+          "word": "antrophose",
+          "gloss": "中枢性光幻觉",
+          "first": false,
+          "mark": "antrophose【中枢性光幻觉】"
+        },
+        {
+          "word": "apicostomy",
+          "gloss": "根尖造口术",
+          "first": false,
+          "mark": "apicostomy【根尖造口术】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "actin",
+          "gloss": "肌动蛋白",
+          "first": false,
+          "mark": "actin【肌动蛋白】"
+        },
+        {
+          "word": "areca",
+          "gloss": "槟榔",
+          "first": false,
+          "mark": "areca【槟榔】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "adenine",
+          "gloss": "腺嘌呤",
+          "first": false,
+          "mark": "adenine【腺嘌呤】"
+        },
+        {
+          "word": "adnexal",
+          "gloss": "附件的",
+          "first": false,
+          "mark": "adnexal【附件的】"
+        },
+        {
+          "word": "agonist",
+          "gloss": "收缩筋",
+          "first": false,
+          "mark": "agonist【收缩筋】"
+        },
+        {
+          "word": "analgin",
+          "gloss": "安乃近",
+          "first": false,
+          "mark": "analgin【安乃近】"
+        },
+        {
+          "word": "anergic",
+          "gloss": "无活动力的",
+          "first": false,
+          "mark": "anergic【无活动力的】"
+        },
+        {
+          "word": "abductor",
+          "gloss": "诱拐者",
+          "first": false,
+          "mark": "abductor【诱拐者】"
+        },
+        {
+          "word": "akinesia",
+          "gloss": "运动不能",
+          "first": false,
+          "mark": "akinesia【运动不能】"
+        },
+        {
+          "word": "alopecia",
+          "gloss": "秃头症",
+          "first": false,
+          "mark": "alopecia【秃头症】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "ammonium",
+          "gloss": "铵",
+          "first": false,
+          "mark": "ammonium【铵】"
+        },
+        {
+          "word": "amplicon",
+          "gloss": "扩增子",
+          "first": false,
+          "mark": "amplicon【扩增子】"
+        },
+        {
+          "word": "amygdale",
+          "gloss": "杏仁孔",
+          "first": false,
+          "mark": "amygdale【杏仁孔】"
+        },
+        {
+          "word": "annually",
+          "gloss": "每年",
+          "first": false,
+          "mark": "annually【每年】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "adenosine",
+          "gloss": "腺苷",
+          "first": false,
+          "mark": "adenosine【腺苷】"
+        },
+        {
+          "word": "adiposity",
+          "gloss": "肥胖",
+          "first": false,
+          "mark": "adiposity【肥胖】"
+        },
+        {
+          "word": "aflatoxin",
+          "gloss": "黄曲霉毒素",
+          "first": false,
+          "mark": "aflatoxin【黄曲霉毒素】"
+        },
+        {
+          "word": "agalactia",
+          "gloss": "无乳",
+          "first": false,
+          "mark": "agalactia【无乳】"
+        },
+        {
+          "word": "alertness",
+          "gloss": "警戒",
+          "first": false,
+          "mark": "alertness【警戒】"
+        },
+        {
+          "word": "allograft",
+          "gloss": "同种异体移植",
+          "first": false,
+          "mark": "allograft【同种异体移植】"
+        },
+        {
+          "word": "amebiasis",
+          "gloss": "阿米巴病",
+          "first": false,
+          "mark": "amebiasis【阿米巴病】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "anicteric",
+          "gloss": "无黄疸的",
+          "first": false,
+          "mark": "anicteric【无黄疸的】"
+        },
+        {
+          "word": "antegrade",
+          "gloss": "前进的",
+          "first": false,
+          "mark": "antegrade【前进的】"
+        },
+        {
+          "word": "apoptotic",
+          "gloss": "凋亡",
+          "first": false,
+          "mark": "apoptotic【凋亡】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "acetylator",
+          "gloss": "乙酰化器",
+          "first": false,
+          "mark": "acetylator【乙酰化器】"
+        },
+        {
+          "word": "alimentary",
+          "gloss": "滋养的",
+          "first": false,
+          "mark": "alimentary【滋养的】"
+        },
+        {
+          "word": "angioedema",
+          "gloss": "血管性水肿",
+          "first": false,
+          "mark": "angioedema【血管性水肿】"
+        },
+        {
+          "word": "antipyrine",
+          "gloss": "安替比林",
+          "first": false,
+          "mark": "antipyrine【安替比林】"
+        },
+        {
+          "word": "antrophose",
+          "gloss": "中枢性光幻觉",
+          "first": false,
+          "mark": "antrophose【中枢性光幻觉】"
+        },
+        {
+          "word": "apicostomy",
+          "gloss": "根尖造口术",
+          "first": false,
+          "mark": "apicostomy【根尖造口术】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "actin",
+          "gloss": "肌动蛋白",
+          "first": false,
+          "mark": "actin【肌动蛋白】"
+        },
+        {
+          "word": "areca",
+          "gloss": "槟榔",
+          "first": false,
+          "mark": "areca【槟榔】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "acutely",
+          "gloss": "尖锐地",
+          "first": false,
+          "mark": "acutely【尖锐地】"
+        },
+        {
+          "word": "adnexal",
+          "gloss": "附件的",
+          "first": false,
+          "mark": "adnexal【附件的】"
+        },
+        {
+          "word": "agonist",
+          "gloss": "收缩筋",
+          "first": false,
+          "mark": "agonist【收缩筋】"
+        },
+        {
+          "word": "analgin",
+          "gloss": "安乃近",
+          "first": false,
+          "mark": "analgin【安乃近】"
+        },
+        {
+          "word": "anergic",
+          "gloss": "无活动力的",
+          "first": false,
+          "mark": "anergic【无活动力的】"
+        },
+        {
+          "word": "abductor",
+          "gloss": "诱拐者",
+          "first": false,
+          "mark": "abductor【诱拐者】"
+        },
+        {
+          "word": "akinesia",
+          "gloss": "运动不能",
+          "first": false,
+          "mark": "akinesia【运动不能】"
+        },
+        {
+          "word": "alkylate",
+          "gloss": "烷基化物",
+          "first": false,
+          "mark": "alkylate【烷基化物】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "ammonium",
+          "gloss": "铵",
+          "first": false,
+          "mark": "ammonium【铵】"
+        },
+        {
+          "word": "amplicon",
+          "gloss": "扩增子",
+          "first": false,
+          "mark": "amplicon【扩增子】"
+        },
+        {
+          "word": "amygdale",
+          "gloss": "杏仁孔",
+          "first": false,
+          "mark": "amygdale【杏仁孔】"
+        },
+        {
+          "word": "annually",
+          "gloss": "每年",
+          "first": false,
+          "mark": "annually【每年】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "acariasis",
+          "gloss": "疥癣",
+          "first": false,
+          "mark": "acariasis【疥癣】"
+        },
+        {
+          "word": "adiposity",
+          "gloss": "肥胖",
+          "first": false,
+          "mark": "adiposity【肥胖】"
+        },
+        {
+          "word": "aflatoxin",
+          "gloss": "黄曲霉毒素",
+          "first": false,
+          "mark": "aflatoxin【黄曲霉毒素】"
+        },
+        {
+          "word": "agalactia",
+          "gloss": "无乳",
+          "first": false,
+          "mark": "agalactia【无乳】"
+        },
+        {
+          "word": "alertness",
+          "gloss": "警戒",
+          "first": false,
+          "mark": "alertness【警戒】"
+        },
+        {
+          "word": "allograft",
+          "gloss": "同种异体移植",
+          "first": false,
+          "mark": "allograft【同种异体移植】"
+        },
+        {
+          "word": "amebiasis",
+          "gloss": "阿米巴病",
+          "first": false,
+          "mark": "amebiasis【阿米巴病】"
+        },
+        {
+          "word": "amination",
+          "gloss": "氨基化",
+          "first": false,
+          "mark": "amination【氨基化】"
+        },
+        {
+          "word": "anicteric",
+          "gloss": "无黄疸的",
+          "first": false,
+          "mark": "anicteric【无黄疸的】"
+        },
+        {
+          "word": "antegrade",
+          "gloss": "前进的",
+          "first": false,
+          "mark": "antegrade【前进的】"
+        },
+        {
+          "word": "apoptotic",
+          "gloss": "凋亡",
+          "first": false,
+          "mark": "apoptotic【凋亡】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "accurately",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "accurately【精确地】"
+        },
+        {
+          "word": "acetylator",
+          "gloss": "乙酰化器",
+          "first": false,
+          "mark": "acetylator【乙酰化器】"
+        },
+        {
+          "word": "acrognosis",
+          "gloss": "肢体感",
+          "first": false,
+          "mark": "acrognosis【肢体感】"
+        },
+        {
+          "word": "angioedema",
+          "gloss": "血管性水肿",
+          "first": false,
+          "mark": "angioedema【血管性水肿】"
+        },
+        {
+          "word": "antipyrine",
+          "gloss": "安替比林",
+          "first": false,
+          "mark": "antipyrine【安替比林】"
+        },
+        {
+          "word": "antrophose",
+          "gloss": "中枢性光幻觉",
+          "first": false,
+          "mark": "antrophose【中枢性光幻觉】"
+        },
+        {
+          "word": "apicostomy",
+          "gloss": "根尖造口术",
+          "first": false,
+          "mark": "apicostomy【根尖造口术】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "actin",
+      "gloss": "肌动蛋白",
+      "first_ch": 2
+    },
+    {
+      "word": "areca",
+      "gloss": "槟榔",
+      "first_ch": 1
+    },
+    {
+      "word": "acinar",
+      "gloss": "腺泡的",
+      "first_ch": 1
+    },
+    {
+      "word": "aerobe",
+      "gloss": "需氧菌",
+      "first_ch": 1
+    },
+    {
+      "word": "aortic",
+      "gloss": "大动脉的",
+      "first_ch": 1
+    },
+    {
+      "word": "armpit",
+      "gloss": "腋窝",
+      "first_ch": 1
+    },
+    {
+      "word": "acutely",
+      "gloss": "尖锐地",
+      "first_ch": 1
+    },
+    {
+      "word": "adenine",
+      "gloss": "腺嘌呤",
+      "first_ch": 1
+    },
+    {
+      "word": "adnexal",
+      "gloss": "附件的",
+      "first_ch": 2
+    },
+    {
+      "word": "agonist",
+      "gloss": "收缩筋",
+      "first_ch": 1
+    },
+    {
+      "word": "analgin",
+      "gloss": "安乃近",
+      "first_ch": 1
+    },
+    {
+      "word": "anergic",
+      "gloss": "无活动力的",
+      "first_ch": 1
+    },
+    {
+      "word": "abductor",
+      "gloss": "诱拐者",
+      "first_ch": 1
+    },
+    {
+      "word": "akinesia",
+      "gloss": "运动不能",
+      "first_ch": 1
+    },
+    {
+      "word": "alkylate",
+      "gloss": "烷基化物",
+      "first_ch": 1
+    },
+    {
+      "word": "alopecia",
+      "gloss": "秃头症",
+      "first_ch": 1
+    },
+    {
+      "word": "aluminum",
+      "gloss": "铝",
+      "first_ch": 2
+    },
+    {
+      "word": "ammonium",
+      "gloss": "铵",
+      "first_ch": 1
+    },
+    {
+      "word": "amplicon",
+      "gloss": "扩增子",
+      "first_ch": 1
+    },
+    {
+      "word": "amygdale",
+      "gloss": "杏仁孔",
+      "first_ch": 1
+    },
+    {
+      "word": "annually",
+      "gloss": "每年",
+      "first_ch": 1
+    },
+    {
+      "word": "antibody",
+      "gloss": "抗体",
+      "first_ch": 1
+    },
+    {
+      "word": "acariasis",
+      "gloss": "疥癣",
+      "first_ch": 1
+    },
+    {
+      "word": "adenosine",
+      "gloss": "腺苷",
+      "first_ch": 1
+    },
+    {
+      "word": "adiposity",
+      "gloss": "肥胖",
+      "first_ch": 2
+    },
+    {
+      "word": "aflatoxin",
+      "gloss": "黄曲霉毒素",
+      "first_ch": 1
+    },
+    {
+      "word": "agalactia",
+      "gloss": "无乳",
+      "first_ch": 1
+    },
+    {
+      "word": "alertness",
+      "gloss": "警戒",
+      "first_ch": 1
+    },
+    {
+      "word": "allograft",
+      "gloss": "同种异体移植",
+      "first_ch": 1
+    },
+    {
+      "word": "amebiasis",
+      "gloss": "阿米巴病",
+      "first_ch": 1
+    },
+    {
+      "word": "amination",
+      "gloss": "氨基化",
+      "first_ch": 1
+    },
+    {
+      "word": "ancestral",
+      "gloss": "祖先的",
+      "first_ch": 1
+    },
+    {
+      "word": "anicteric",
+      "gloss": "无黄疸的",
+      "first_ch": 2
+    },
+    {
+      "word": "antegrade",
+      "gloss": "前进的",
+      "first_ch": 1
+    },
+    {
+      "word": "apoptotic",
+      "gloss": "凋亡",
+      "first_ch": 1
+    },
+    {
+      "word": "absolutely",
+      "gloss": "绝对地",
+      "first_ch": 1
+    },
+    {
+      "word": "accurately",
+      "gloss": "精确地",
+      "first_ch": 1
+    },
+    {
+      "word": "acetylator",
+      "gloss": "乙酰化器",
+      "first_ch": 1
+    },
+    {
+      "word": "acrognosis",
+      "gloss": "肢体感",
+      "first_ch": 1
+    },
+    {
+      "word": "alimentary",
+      "gloss": "滋养的",
+      "first_ch": 1
+    },
+    {
+      "word": "angioedema",
+      "gloss": "血管性水肿",
+      "first_ch": 2
+    },
+    {
+      "word": "antipyrine",
+      "gloss": "安替比林",
+      "first_ch": 1
+    },
+    {
+      "word": "antrophose",
+      "gloss": "中枢性光幻觉",
+      "first_ch": 1
+    },
+    {
+      "word": "apicostomy",
+      "gloss": "根尖造口术",
+      "first_ch": 1
+    },
+    {
+      "word": "arbitrator",
+      "gloss": "公断人",
+      "first_ch": 1
+    }
+  ]
+}

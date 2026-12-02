@@ -1,0 +1,2180 @@
+{
+  "file": "444_末世_幸存守望.md",
+  "book_id": "nce4_band",
+  "book_title": "新概念四册适配",
+  "novel_title": "幸存守望",
+  "genre": "末世",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "军队",
+          "first": true,
+          "mark": "【army 军队】"
+        },
+        {
+          "word": "fear",
+          "gloss": "恐怖",
+          "first": true,
+          "mark": "【fear 恐怖】"
+        },
+        {
+          "word": "film",
+          "gloss": "软片",
+          "first": true,
+          "mark": "【film 软片】"
+        },
+        {
+          "word": "hide",
+          "gloss": "兽皮",
+          "first": true,
+          "mark": "【hide 兽皮】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": true,
+          "mark": "【mark 标志】"
+        },
+        {
+          "word": "near",
+          "gloss": "近的",
+          "first": true,
+          "mark": "【near 近的】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": true,
+          "mark": "【pass 经过】"
+        },
+        {
+          "word": "sing",
+          "gloss": "唱",
+          "first": true,
+          "mark": "【sing 唱】"
+        },
+        {
+          "word": "soul",
+          "gloss": "灵魂",
+          "first": true,
+          "mark": "【soul 灵魂】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": true,
+          "mark": "【star 星】"
+        },
+        {
+          "word": "wake",
+          "gloss": "叫醒",
+          "first": true,
+          "mark": "【wake 叫醒】"
+        },
+        {
+          "word": "agent",
+          "gloss": "代理商",
+          "first": true,
+          "mark": "【agent 代理商】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": true,
+          "mark": "【court 法院】"
+        },
+        {
+          "word": "crime",
+          "gloss": "犯罪",
+          "first": true,
+          "mark": "【crime 犯罪】"
+        },
+        {
+          "word": "major",
+          "gloss": "主修课",
+          "first": true,
+          "mark": "【major 主修课】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": true,
+          "mark": "【movie 电影】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": true,
+          "mark": "【paper 纸】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": true,
+          "mark": "【radio 无线电】"
+        },
+        {
+          "word": "relax",
+          "gloss": "放松",
+          "first": true,
+          "mark": "【relax 放松】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": true,
+          "mark": "【seven 七】"
+        },
+        {
+          "word": "smart",
+          "gloss": "聪明的",
+          "first": true,
+          "mark": "【smart 聪明的】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": true,
+          "mark": "【choice 选择】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": true,
+          "mark": "【figure 数字】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": true,
+          "mark": "【handle 柄】"
+        },
+        {
+          "word": "letter",
+          "gloss": "信",
+          "first": true,
+          "mark": "【letter 信】"
+        },
+        {
+          "word": "normal",
+          "gloss": "常态",
+          "first": true,
+          "mark": "【normal 常态】"
+        },
+        {
+          "word": "simple",
+          "gloss": "简单的",
+          "first": true,
+          "mark": "【simple 简单的】"
+        },
+        {
+          "word": "single",
+          "gloss": "单身的",
+          "first": true,
+          "mark": "【single 单身的】"
+        },
+        {
+          "word": "instead",
+          "gloss": "作为替代",
+          "first": true,
+          "mark": "【instead 作为替代】"
+        },
+        {
+          "word": "killing",
+          "gloss": "谋杀",
+          "first": true,
+          "mark": "【killing 谋杀】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": true,
+          "mark": "【protect 防卫】"
+        },
+        {
+          "word": "strange",
+          "gloss": "奇怪的",
+          "first": true,
+          "mark": "【strange 奇怪的】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": true,
+          "mark": "【totally 完全地】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": true,
+          "mark": "【worried 担心的】"
+        },
+        {
+          "word": "watching",
+          "gloss": "观看",
+          "first": true,
+          "mark": "【watching 观看】"
+        },
+        {
+          "word": "christmas",
+          "gloss": "圣诞节",
+          "first": true,
+          "mark": "【christmas 圣诞节】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": true,
+          "mark": "【screaming 发出尖叫声的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": true,
+          "mark": "【situation 情形】"
+        },
+        {
+          "word": "government",
+          "gloss": "政府",
+          "first": true,
+          "mark": "【government 政府】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "area",
+          "gloss": "区域",
+          "first": true,
+          "mark": "【area 区域】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": true,
+          "mark": "【ship 船】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": true,
+          "mark": "【frank 坦白的】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": true,
+          "mark": "【table 桌子】"
+        },
+        {
+          "word": "amazing",
+          "gloss": "令人惊异的",
+          "first": true,
+          "mark": "【amazing 令人惊异的】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": true,
+          "mark": "【afternoon 午后】"
+        },
+        {
+          "word": "fear",
+          "gloss": "恐怖",
+          "first": false,
+          "mark": "fear【恐怖】"
+        },
+        {
+          "word": "film",
+          "gloss": "软片",
+          "first": false,
+          "mark": "film【软片】"
+        },
+        {
+          "word": "hide",
+          "gloss": "兽皮",
+          "first": false,
+          "mark": "hide【兽皮】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "near",
+          "gloss": "近的",
+          "first": false,
+          "mark": "near【近的】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "soul",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "soul【灵魂】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "wake",
+          "gloss": "叫醒",
+          "first": false,
+          "mark": "wake【叫醒】"
+        },
+        {
+          "word": "agent",
+          "gloss": "代理商",
+          "first": false,
+          "mark": "agent【代理商】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "crime",
+          "gloss": "犯罪",
+          "first": false,
+          "mark": "crime【犯罪】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "relax",
+          "gloss": "放松",
+          "first": false,
+          "mark": "relax【放松】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "smart",
+          "gloss": "聪明的",
+          "first": false,
+          "mark": "smart【聪明的】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "letter",
+          "gloss": "信",
+          "first": false,
+          "mark": "letter【信】"
+        },
+        {
+          "word": "normal",
+          "gloss": "常态",
+          "first": false,
+          "mark": "normal【常态】"
+        },
+        {
+          "word": "simple",
+          "gloss": "简单的",
+          "first": false,
+          "mark": "simple【简单的】"
+        },
+        {
+          "word": "single",
+          "gloss": "单身的",
+          "first": false,
+          "mark": "single【单身的】"
+        },
+        {
+          "word": "killing",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "killing【谋杀】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "strange",
+          "gloss": "奇怪的",
+          "first": false,
+          "mark": "strange【奇怪的】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "watching",
+          "gloss": "观看",
+          "first": false,
+          "mark": "watching【观看】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        },
+        {
+          "word": "government",
+          "gloss": "政府",
+          "first": false,
+          "mark": "government【政府】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "area",
+          "gloss": "区域",
+          "first": false,
+          "mark": "area【区域】"
+        },
+        {
+          "word": "army",
+          "gloss": "军队",
+          "first": false,
+          "mark": "army【军队】"
+        },
+        {
+          "word": "film",
+          "gloss": "软片",
+          "first": false,
+          "mark": "film【软片】"
+        },
+        {
+          "word": "hide",
+          "gloss": "兽皮",
+          "first": false,
+          "mark": "hide【兽皮】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "near",
+          "gloss": "近的",
+          "first": false,
+          "mark": "near【近的】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "sing",
+          "gloss": "唱",
+          "first": false,
+          "mark": "sing【唱】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "wake",
+          "gloss": "叫醒",
+          "first": false,
+          "mark": "wake【叫醒】"
+        },
+        {
+          "word": "agent",
+          "gloss": "代理商",
+          "first": false,
+          "mark": "agent【代理商】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "crime",
+          "gloss": "犯罪",
+          "first": false,
+          "mark": "crime【犯罪】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "major",
+          "gloss": "主修课",
+          "first": false,
+          "mark": "major【主修课】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "relax",
+          "gloss": "放松",
+          "first": false,
+          "mark": "relax【放松】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "smart",
+          "gloss": "聪明的",
+          "first": false,
+          "mark": "smart【聪明的】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "letter",
+          "gloss": "信",
+          "first": false,
+          "mark": "letter【信】"
+        },
+        {
+          "word": "normal",
+          "gloss": "常态",
+          "first": false,
+          "mark": "normal【常态】"
+        },
+        {
+          "word": "simple",
+          "gloss": "简单的",
+          "first": false,
+          "mark": "simple【简单的】"
+        },
+        {
+          "word": "single",
+          "gloss": "单身的",
+          "first": false,
+          "mark": "single【单身的】"
+        },
+        {
+          "word": "amazing",
+          "gloss": "令人惊异的",
+          "first": false,
+          "mark": "amazing【令人惊异的】"
+        },
+        {
+          "word": "instead",
+          "gloss": "作为替代",
+          "first": false,
+          "mark": "instead【作为替代】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "strange",
+          "gloss": "奇怪的",
+          "first": false,
+          "mark": "strange【奇怪的】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "watching",
+          "gloss": "观看",
+          "first": false,
+          "mark": "watching【观看】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "christmas",
+          "gloss": "圣诞节",
+          "first": false,
+          "mark": "christmas【圣诞节】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        },
+        {
+          "word": "government",
+          "gloss": "政府",
+          "first": false,
+          "mark": "government【政府】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "area",
+          "gloss": "区域",
+          "first": false,
+          "mark": "area【区域】"
+        },
+        {
+          "word": "army",
+          "gloss": "军队",
+          "first": false,
+          "mark": "army【军队】"
+        },
+        {
+          "word": "fear",
+          "gloss": "恐怖",
+          "first": false,
+          "mark": "fear【恐怖】"
+        },
+        {
+          "word": "hide",
+          "gloss": "兽皮",
+          "first": false,
+          "mark": "hide【兽皮】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "near",
+          "gloss": "近的",
+          "first": false,
+          "mark": "near【近的】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "sing",
+          "gloss": "唱",
+          "first": false,
+          "mark": "sing【唱】"
+        },
+        {
+          "word": "soul",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "soul【灵魂】"
+        },
+        {
+          "word": "wake",
+          "gloss": "叫醒",
+          "first": false,
+          "mark": "wake【叫醒】"
+        },
+        {
+          "word": "agent",
+          "gloss": "代理商",
+          "first": false,
+          "mark": "agent【代理商】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "crime",
+          "gloss": "犯罪",
+          "first": false,
+          "mark": "crime【犯罪】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "major",
+          "gloss": "主修课",
+          "first": false,
+          "mark": "major【主修课】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "relax",
+          "gloss": "放松",
+          "first": false,
+          "mark": "relax【放松】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "smart",
+          "gloss": "聪明的",
+          "first": false,
+          "mark": "smart【聪明的】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "letter",
+          "gloss": "信",
+          "first": false,
+          "mark": "letter【信】"
+        },
+        {
+          "word": "normal",
+          "gloss": "常态",
+          "first": false,
+          "mark": "normal【常态】"
+        },
+        {
+          "word": "simple",
+          "gloss": "简单的",
+          "first": false,
+          "mark": "simple【简单的】"
+        },
+        {
+          "word": "single",
+          "gloss": "单身的",
+          "first": false,
+          "mark": "single【单身的】"
+        },
+        {
+          "word": "amazing",
+          "gloss": "令人惊异的",
+          "first": false,
+          "mark": "amazing【令人惊异的】"
+        },
+        {
+          "word": "instead",
+          "gloss": "作为替代",
+          "first": false,
+          "mark": "instead【作为替代】"
+        },
+        {
+          "word": "killing",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "killing【谋杀】"
+        },
+        {
+          "word": "strange",
+          "gloss": "奇怪的",
+          "first": false,
+          "mark": "strange【奇怪的】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "watching",
+          "gloss": "观看",
+          "first": false,
+          "mark": "watching【观看】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "christmas",
+          "gloss": "圣诞节",
+          "first": false,
+          "mark": "christmas【圣诞节】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "government",
+          "gloss": "政府",
+          "first": false,
+          "mark": "government【政府】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "area",
+          "gloss": "区域",
+          "first": false,
+          "mark": "area【区域】"
+        },
+        {
+          "word": "army",
+          "gloss": "军队",
+          "first": false,
+          "mark": "army【军队】"
+        },
+        {
+          "word": "fear",
+          "gloss": "恐怖",
+          "first": false,
+          "mark": "fear【恐怖】"
+        },
+        {
+          "word": "film",
+          "gloss": "软片",
+          "first": false,
+          "mark": "film【软片】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "near",
+          "gloss": "近的",
+          "first": false,
+          "mark": "near【近的】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "sing",
+          "gloss": "唱",
+          "first": false,
+          "mark": "sing【唱】"
+        },
+        {
+          "word": "soul",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "soul【灵魂】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "agent",
+          "gloss": "代理商",
+          "first": false,
+          "mark": "agent【代理商】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "crime",
+          "gloss": "犯罪",
+          "first": false,
+          "mark": "crime【犯罪】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "major",
+          "gloss": "主修课",
+          "first": false,
+          "mark": "major【主修课】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "relax",
+          "gloss": "放松",
+          "first": false,
+          "mark": "relax【放松】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "smart",
+          "gloss": "聪明的",
+          "first": false,
+          "mark": "smart【聪明的】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "normal",
+          "gloss": "常态",
+          "first": false,
+          "mark": "normal【常态】"
+        },
+        {
+          "word": "simple",
+          "gloss": "简单的",
+          "first": false,
+          "mark": "simple【简单的】"
+        },
+        {
+          "word": "single",
+          "gloss": "单身的",
+          "first": false,
+          "mark": "single【单身的】"
+        },
+        {
+          "word": "amazing",
+          "gloss": "令人惊异的",
+          "first": false,
+          "mark": "amazing【令人惊异的】"
+        },
+        {
+          "word": "instead",
+          "gloss": "作为替代",
+          "first": false,
+          "mark": "instead【作为替代】"
+        },
+        {
+          "word": "killing",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "killing【谋杀】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "watching",
+          "gloss": "观看",
+          "first": false,
+          "mark": "watching【观看】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "christmas",
+          "gloss": "圣诞节",
+          "first": false,
+          "mark": "christmas【圣诞节】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "area",
+          "gloss": "区域",
+          "first": false,
+          "mark": "area【区域】"
+        },
+        {
+          "word": "army",
+          "gloss": "军队",
+          "first": false,
+          "mark": "army【军队】"
+        },
+        {
+          "word": "fear",
+          "gloss": "恐怖",
+          "first": false,
+          "mark": "fear【恐怖】"
+        },
+        {
+          "word": "film",
+          "gloss": "软片",
+          "first": false,
+          "mark": "film【软片】"
+        },
+        {
+          "word": "hide",
+          "gloss": "兽皮",
+          "first": false,
+          "mark": "hide【兽皮】"
+        },
+        {
+          "word": "near",
+          "gloss": "近的",
+          "first": false,
+          "mark": "near【近的】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "sing",
+          "gloss": "唱",
+          "first": false,
+          "mark": "sing【唱】"
+        },
+        {
+          "word": "soul",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "soul【灵魂】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "wake",
+          "gloss": "叫醒",
+          "first": false,
+          "mark": "wake【叫醒】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "crime",
+          "gloss": "犯罪",
+          "first": false,
+          "mark": "crime【犯罪】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "major",
+          "gloss": "主修课",
+          "first": false,
+          "mark": "major【主修课】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "smart",
+          "gloss": "聪明的",
+          "first": false,
+          "mark": "smart【聪明的】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "letter",
+          "gloss": "信",
+          "first": false,
+          "mark": "letter【信】"
+        },
+        {
+          "word": "simple",
+          "gloss": "简单的",
+          "first": false,
+          "mark": "simple【简单的】"
+        },
+        {
+          "word": "single",
+          "gloss": "单身的",
+          "first": false,
+          "mark": "single【单身的】"
+        },
+        {
+          "word": "amazing",
+          "gloss": "令人惊异的",
+          "first": false,
+          "mark": "amazing【令人惊异的】"
+        },
+        {
+          "word": "instead",
+          "gloss": "作为替代",
+          "first": false,
+          "mark": "instead【作为替代】"
+        },
+        {
+          "word": "killing",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "killing【谋杀】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "strange",
+          "gloss": "奇怪的",
+          "first": false,
+          "mark": "strange【奇怪的】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "watching",
+          "gloss": "观看",
+          "first": false,
+          "mark": "watching【观看】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "christmas",
+          "gloss": "圣诞节",
+          "first": false,
+          "mark": "christmas【圣诞节】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        },
+        {
+          "word": "government",
+          "gloss": "政府",
+          "first": false,
+          "mark": "government【政府】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "area",
+          "gloss": "区域",
+          "first": false,
+          "mark": "area【区域】"
+        },
+        {
+          "word": "army",
+          "gloss": "军队",
+          "first": false,
+          "mark": "army【军队】"
+        },
+        {
+          "word": "fear",
+          "gloss": "恐怖",
+          "first": false,
+          "mark": "fear【恐怖】"
+        },
+        {
+          "word": "film",
+          "gloss": "软片",
+          "first": false,
+          "mark": "film【软片】"
+        },
+        {
+          "word": "hide",
+          "gloss": "兽皮",
+          "first": false,
+          "mark": "hide【兽皮】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "pass",
+          "gloss": "经过",
+          "first": false,
+          "mark": "pass【经过】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "sing",
+          "gloss": "唱",
+          "first": false,
+          "mark": "sing【唱】"
+        },
+        {
+          "word": "soul",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "soul【灵魂】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "wake",
+          "gloss": "叫醒",
+          "first": false,
+          "mark": "wake【叫醒】"
+        },
+        {
+          "word": "agent",
+          "gloss": "代理商",
+          "first": false,
+          "mark": "agent【代理商】"
+        },
+        {
+          "word": "crime",
+          "gloss": "犯罪",
+          "first": false,
+          "mark": "crime【犯罪】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "major",
+          "gloss": "主修课",
+          "first": false,
+          "mark": "major【主修课】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "relax",
+          "gloss": "放松",
+          "first": false,
+          "mark": "relax【放松】"
+        },
+        {
+          "word": "smart",
+          "gloss": "聪明的",
+          "first": false,
+          "mark": "smart【聪明的】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "letter",
+          "gloss": "信",
+          "first": false,
+          "mark": "letter【信】"
+        },
+        {
+          "word": "normal",
+          "gloss": "常态",
+          "first": false,
+          "mark": "normal【常态】"
+        },
+        {
+          "word": "single",
+          "gloss": "单身的",
+          "first": false,
+          "mark": "single【单身的】"
+        },
+        {
+          "word": "amazing",
+          "gloss": "令人惊异的",
+          "first": false,
+          "mark": "amazing【令人惊异的】"
+        },
+        {
+          "word": "instead",
+          "gloss": "作为替代",
+          "first": false,
+          "mark": "instead【作为替代】"
+        },
+        {
+          "word": "killing",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "killing【谋杀】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "strange",
+          "gloss": "奇怪的",
+          "first": false,
+          "mark": "strange【奇怪的】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "watching",
+          "gloss": "观看",
+          "first": false,
+          "mark": "watching【观看】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "christmas",
+          "gloss": "圣诞节",
+          "first": false,
+          "mark": "christmas【圣诞节】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        },
+        {
+          "word": "government",
+          "gloss": "政府",
+          "first": false,
+          "mark": "government【政府】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "area",
+          "gloss": "区域",
+          "first": false,
+          "mark": "area【区域】"
+        },
+        {
+          "word": "army",
+          "gloss": "军队",
+          "first": false,
+          "mark": "army【军队】"
+        },
+        {
+          "word": "fear",
+          "gloss": "恐怖",
+          "first": false,
+          "mark": "fear【恐怖】"
+        },
+        {
+          "word": "film",
+          "gloss": "软片",
+          "first": false,
+          "mark": "film【软片】"
+        },
+        {
+          "word": "hide",
+          "gloss": "兽皮",
+          "first": false,
+          "mark": "hide【兽皮】"
+        },
+        {
+          "word": "mark",
+          "gloss": "标志",
+          "first": false,
+          "mark": "mark【标志】"
+        },
+        {
+          "word": "near",
+          "gloss": "近的",
+          "first": false,
+          "mark": "near【近的】"
+        },
+        {
+          "word": "ship",
+          "gloss": "船",
+          "first": false,
+          "mark": "ship【船】"
+        },
+        {
+          "word": "sing",
+          "gloss": "唱",
+          "first": false,
+          "mark": "sing【唱】"
+        },
+        {
+          "word": "soul",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "soul【灵魂】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "wake",
+          "gloss": "叫醒",
+          "first": false,
+          "mark": "wake【叫醒】"
+        },
+        {
+          "word": "agent",
+          "gloss": "代理商",
+          "first": false,
+          "mark": "agent【代理商】"
+        },
+        {
+          "word": "court",
+          "gloss": "法院",
+          "first": false,
+          "mark": "court【法院】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "major",
+          "gloss": "主修课",
+          "first": false,
+          "mark": "major【主修课】"
+        },
+        {
+          "word": "movie",
+          "gloss": "电影",
+          "first": false,
+          "mark": "movie【电影】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "relax",
+          "gloss": "放松",
+          "first": false,
+          "mark": "relax【放松】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "letter",
+          "gloss": "信",
+          "first": false,
+          "mark": "letter【信】"
+        },
+        {
+          "word": "normal",
+          "gloss": "常态",
+          "first": false,
+          "mark": "normal【常态】"
+        },
+        {
+          "word": "simple",
+          "gloss": "简单的",
+          "first": false,
+          "mark": "simple【简单的】"
+        },
+        {
+          "word": "amazing",
+          "gloss": "令人惊异的",
+          "first": false,
+          "mark": "amazing【令人惊异的】"
+        },
+        {
+          "word": "instead",
+          "gloss": "作为替代",
+          "first": false,
+          "mark": "instead【作为替代】"
+        },
+        {
+          "word": "killing",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "killing【谋杀】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "strange",
+          "gloss": "奇怪的",
+          "first": false,
+          "mark": "strange【奇怪的】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "worried",
+          "gloss": "担心的",
+          "first": false,
+          "mark": "worried【担心的】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "christmas",
+          "gloss": "圣诞节",
+          "first": false,
+          "mark": "christmas【圣诞节】"
+        },
+        {
+          "word": "screaming",
+          "gloss": "发出尖叫声的",
+          "first": false,
+          "mark": "screaming【发出尖叫声的】"
+        },
+        {
+          "word": "situation",
+          "gloss": "情形",
+          "first": false,
+          "mark": "situation【情形】"
+        },
+        {
+          "word": "government",
+          "gloss": "政府",
+          "first": false,
+          "mark": "government【政府】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "area",
+      "gloss": "区域",
+      "first_ch": 2
+    },
+    {
+      "word": "army",
+      "gloss": "军队",
+      "first_ch": 1
+    },
+    {
+      "word": "fear",
+      "gloss": "恐怖",
+      "first_ch": 1
+    },
+    {
+      "word": "film",
+      "gloss": "软片",
+      "first_ch": 1
+    },
+    {
+      "word": "hide",
+      "gloss": "兽皮",
+      "first_ch": 1
+    },
+    {
+      "word": "mark",
+      "gloss": "标志",
+      "first_ch": 1
+    },
+    {
+      "word": "near",
+      "gloss": "近的",
+      "first_ch": 1
+    },
+    {
+      "word": "pass",
+      "gloss": "经过",
+      "first_ch": 1
+    },
+    {
+      "word": "ship",
+      "gloss": "船",
+      "first_ch": 2
+    },
+    {
+      "word": "sing",
+      "gloss": "唱",
+      "first_ch": 1
+    },
+    {
+      "word": "soul",
+      "gloss": "灵魂",
+      "first_ch": 1
+    },
+    {
+      "word": "star",
+      "gloss": "星",
+      "first_ch": 1
+    },
+    {
+      "word": "wake",
+      "gloss": "叫醒",
+      "first_ch": 1
+    },
+    {
+      "word": "agent",
+      "gloss": "代理商",
+      "first_ch": 1
+    },
+    {
+      "word": "court",
+      "gloss": "法院",
+      "first_ch": 1
+    },
+    {
+      "word": "crime",
+      "gloss": "犯罪",
+      "first_ch": 1
+    },
+    {
+      "word": "frank",
+      "gloss": "坦白的",
+      "first_ch": 2
+    },
+    {
+      "word": "major",
+      "gloss": "主修课",
+      "first_ch": 1
+    },
+    {
+      "word": "movie",
+      "gloss": "电影",
+      "first_ch": 1
+    },
+    {
+      "word": "paper",
+      "gloss": "纸",
+      "first_ch": 1
+    },
+    {
+      "word": "radio",
+      "gloss": "无线电",
+      "first_ch": 1
+    },
+    {
+      "word": "relax",
+      "gloss": "放松",
+      "first_ch": 1
+    },
+    {
+      "word": "seven",
+      "gloss": "七",
+      "first_ch": 1
+    },
+    {
+      "word": "smart",
+      "gloss": "聪明的",
+      "first_ch": 1
+    },
+    {
+      "word": "table",
+      "gloss": "桌子",
+      "first_ch": 2
+    },
+    {
+      "word": "choice",
+      "gloss": "选择",
+      "first_ch": 1
+    },
+    {
+      "word": "figure",
+      "gloss": "数字",
+      "first_ch": 1
+    },
+    {
+      "word": "handle",
+      "gloss": "柄",
+      "first_ch": 1
+    },
+    {
+      "word": "letter",
+      "gloss": "信",
+      "first_ch": 1
+    },
+    {
+      "word": "normal",
+      "gloss": "常态",
+      "first_ch": 1
+    },
+    {
+      "word": "simple",
+      "gloss": "简单的",
+      "first_ch": 1
+    },
+    {
+      "word": "single",
+      "gloss": "单身的",
+      "first_ch": 1
+    },
+    {
+      "word": "amazing",
+      "gloss": "令人惊异的",
+      "first_ch": 2
+    },
+    {
+      "word": "instead",
+      "gloss": "作为替代",
+      "first_ch": 1
+    },
+    {
+      "word": "killing",
+      "gloss": "谋杀",
+      "first_ch": 1
+    },
+    {
+      "word": "protect",
+      "gloss": "防卫",
+      "first_ch": 1
+    },
+    {
+      "word": "strange",
+      "gloss": "奇怪的",
+      "first_ch": 1
+    },
+    {
+      "word": "totally",
+      "gloss": "完全地",
+      "first_ch": 1
+    },
+    {
+      "word": "worried",
+      "gloss": "担心的",
+      "first_ch": 1
+    },
+    {
+      "word": "watching",
+      "gloss": "观看",
+      "first_ch": 1
+    },
+    {
+      "word": "afternoon",
+      "gloss": "午后",
+      "first_ch": 2
+    },
+    {
+      "word": "christmas",
+      "gloss": "圣诞节",
+      "first_ch": 1
+    },
+    {
+      "word": "screaming",
+      "gloss": "发出尖叫声的",
+      "first_ch": 1
+    },
+    {
+      "word": "situation",
+      "gloss": "情形",
+      "first_ch": 1
+    },
+    {
+      "word": "government",
+      "gloss": "政府",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,582 @@
+{
+  "file": "143_修仙_石阶有光.md",
+  "book_id": "junior_high_core",
+  "book_title": "初中核心",
+  "novel_title": "石阶有光",
+  "genre": "修仙",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": true,
+          "mark": "【feel 感觉】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": true,
+          "mark": "【love 爱】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": true,
+          "mark": "【make 制造】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": true,
+          "mark": "【over 结束】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": true,
+          "mark": "【show 显示】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": true,
+          "mark": "【money 金钱】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": true,
+          "mark": "【sorry 难过的】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": true,
+          "mark": "【change 变化】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": true,
+          "mark": "【something 某事】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": true,
+          "mark": "【down 向下的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": true,
+          "mark": "【still 蒸馏室】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "sorry",
+          "gloss": "难过的",
+          "first": false,
+          "mark": "sorry【难过的】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "down",
+          "gloss": "向下的",
+          "first": false,
+          "mark": "down【向下的】"
+        },
+        {
+          "word": "feel",
+          "gloss": "感觉",
+          "first": false,
+          "mark": "feel【感觉】"
+        },
+        {
+          "word": "love",
+          "gloss": "爱",
+          "first": false,
+          "mark": "love【爱】"
+        },
+        {
+          "word": "make",
+          "gloss": "制造",
+          "first": false,
+          "mark": "make【制造】"
+        },
+        {
+          "word": "over",
+          "gloss": "结束",
+          "first": false,
+          "mark": "over【结束】"
+        },
+        {
+          "word": "show",
+          "gloss": "显示",
+          "first": false,
+          "mark": "show【显示】"
+        },
+        {
+          "word": "money",
+          "gloss": "金钱",
+          "first": false,
+          "mark": "money【金钱】"
+        },
+        {
+          "word": "still",
+          "gloss": "蒸馏室",
+          "first": false,
+          "mark": "still【蒸馏室】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "something",
+          "gloss": "某事",
+          "first": false,
+          "mark": "something【某事】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "down",
+      "gloss": "向下的",
+      "first_ch": 2
+    },
+    {
+      "word": "feel",
+      "gloss": "感觉",
+      "first_ch": 1
+    },
+    {
+      "word": "love",
+      "gloss": "爱",
+      "first_ch": 1
+    },
+    {
+      "word": "make",
+      "gloss": "制造",
+      "first_ch": 1
+    },
+    {
+      "word": "over",
+      "gloss": "结束",
+      "first_ch": 1
+    },
+    {
+      "word": "show",
+      "gloss": "显示",
+      "first_ch": 1
+    },
+    {
+      "word": "money",
+      "gloss": "金钱",
+      "first_ch": 1
+    },
+    {
+      "word": "sorry",
+      "gloss": "难过的",
+      "first_ch": 1
+    },
+    {
+      "word": "still",
+      "gloss": "蒸馏室",
+      "first_ch": 2
+    },
+    {
+      "word": "change",
+      "gloss": "变化",
+      "first_ch": 1
+    },
+    {
+      "word": "something",
+      "gloss": "某事",
+      "first_ch": 1
+    }
+  ]
+}

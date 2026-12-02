@@ -1,0 +1,2180 @@
+{
+  "file": "462_重生_第二次未晚.md",
+  "book_id": "word_atlas_b2",
+  "book_title": "情景插画词书 · B2",
+  "novel_title": "第二次未晚",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "slum",
+          "gloss": "贫民窟",
+          "first": true,
+          "mark": "【slum 贫民窟】"
+        },
+        {
+          "word": "carve",
+          "gloss": "雕刻",
+          "first": true,
+          "mark": "【carve 雕刻】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄烟",
+          "first": true,
+          "mark": "【cigar 雪茄烟】"
+        },
+        {
+          "word": "islam",
+          "gloss": "伊斯兰教",
+          "first": true,
+          "mark": "【islam 伊斯兰教】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比",
+          "first": true,
+          "mark": "【ratio 比】"
+        },
+        {
+          "word": "syrup",
+          "gloss": "糖浆",
+          "first": true,
+          "mark": "【syrup 糖浆】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": true,
+          "mark": "【county 郡】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": true,
+          "mark": "【plough 犁】"
+        },
+        {
+          "word": "tiptoe",
+          "gloss": "踮着脚尖走",
+          "first": true,
+          "mark": "【tiptoe 踮着脚尖走】"
+        },
+        {
+          "word": "auction",
+          "gloss": "拍卖",
+          "first": true,
+          "mark": "【auction 拍卖】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪风格",
+          "first": true,
+          "mark": "【cuisine 烹饪风格】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": true,
+          "mark": "【emperor 皇帝】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": true,
+          "mark": "【hostage 人质】"
+        },
+        {
+          "word": "peacock",
+          "gloss": "雄孔雀",
+          "first": true,
+          "mark": "【peacock 雄孔雀】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "研讨课",
+          "first": true,
+          "mark": "【seminar 研讨课】"
+        },
+        {
+          "word": "species",
+          "gloss": "物种",
+          "first": true,
+          "mark": "【species 物种】"
+        },
+        {
+          "word": "wealthy",
+          "gloss": "富有的",
+          "first": true,
+          "mark": "【wealthy 富有的】"
+        },
+        {
+          "word": "analysis",
+          "gloss": "分析",
+          "first": true,
+          "mark": "【analysis 分析】"
+        },
+        {
+          "word": "blockage",
+          "gloss": "堵塞",
+          "first": true,
+          "mark": "【blockage 堵塞】"
+        },
+        {
+          "word": "bulletin",
+          "gloss": "新闻简报",
+          "first": true,
+          "mark": "【bulletin 新闻简报】"
+        },
+        {
+          "word": "detailed",
+          "gloss": "详细的",
+          "first": true,
+          "mark": "【detailed 详细的】"
+        },
+        {
+          "word": "graphics",
+          "gloss": "图形",
+          "first": true,
+          "mark": "【graphics 图形】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": true,
+          "mark": "【hydrogen 氢】"
+        },
+        {
+          "word": "lighting",
+          "gloss": "照明",
+          "first": true,
+          "mark": "【lighting 照明】"
+        },
+        {
+          "word": "novelist",
+          "gloss": "小说家",
+          "first": true,
+          "mark": "【novelist 小说家】"
+        },
+        {
+          "word": "outdated",
+          "gloss": "过时的",
+          "first": true,
+          "mark": "【outdated 过时的】"
+        },
+        {
+          "word": "somewhat",
+          "gloss": "有点",
+          "first": true,
+          "mark": "【somewhat 有点】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "策略",
+          "first": true,
+          "mark": "【strategy 策略】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": true,
+          "mark": "【digestion 消化】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": true,
+          "mark": "【elsewhere 在别处】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导原则",
+          "first": true,
+          "mark": "【guideline 指导原则】"
+        },
+        {
+          "word": "accomplish",
+          "gloss": "完成",
+          "first": true,
+          "mark": "【accomplish 完成】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": true,
+          "mark": "【constantly 不断地】"
+        },
+        {
+          "word": "disturbing",
+          "gloss": "令人不安的",
+          "first": true,
+          "mark": "【disturbing 令人不安的】"
+        },
+        {
+          "word": "enthusiasm",
+          "gloss": "热情",
+          "first": true,
+          "mark": "【enthusiasm 热情】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": true,
+          "mark": "【pickpocket 扒手】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": true,
+          "mark": "【sufficient 足够的】"
+        },
+        {
+          "word": "unbearable",
+          "gloss": "难以忍受的",
+          "first": true,
+          "mark": "【unbearable 难以忍受的】"
+        },
+        {
+          "word": "boarding school",
+          "gloss": "寄宿学校",
+          "first": true,
+          "mark": "【boarding school 寄宿学校】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fame",
+          "gloss": "名声",
+          "first": true,
+          "mark": "【fame 名声】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": true,
+          "mark": "【crisis 危机】"
+        },
+        {
+          "word": "protein",
+          "gloss": "蛋白质",
+          "first": true,
+          "mark": "【protein 蛋白质】"
+        },
+        {
+          "word": "formerly",
+          "gloss": "以前",
+          "first": true,
+          "mark": "【formerly 以前】"
+        },
+        {
+          "word": "clubhouse",
+          "gloss": "俱乐部会所",
+          "first": true,
+          "mark": "【clubhouse 俱乐部会所】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": true,
+          "mark": "【parliament 议会】"
+        },
+        {
+          "word": "carve",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "carve【雕刻】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄烟",
+          "first": false,
+          "mark": "cigar【雪茄烟】"
+        },
+        {
+          "word": "islam",
+          "gloss": "伊斯兰教",
+          "first": false,
+          "mark": "islam【伊斯兰教】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比",
+          "first": false,
+          "mark": "ratio【比】"
+        },
+        {
+          "word": "syrup",
+          "gloss": "糖浆",
+          "first": false,
+          "mark": "syrup【糖浆】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "tiptoe",
+          "gloss": "踮着脚尖走",
+          "first": false,
+          "mark": "tiptoe【踮着脚尖走】"
+        },
+        {
+          "word": "auction",
+          "gloss": "拍卖",
+          "first": false,
+          "mark": "auction【拍卖】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪风格",
+          "first": false,
+          "mark": "cuisine【烹饪风格】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "peacock",
+          "gloss": "雄孔雀",
+          "first": false,
+          "mark": "peacock【雄孔雀】"
+        },
+        {
+          "word": "species",
+          "gloss": "物种",
+          "first": false,
+          "mark": "species【物种】"
+        },
+        {
+          "word": "wealthy",
+          "gloss": "富有的",
+          "first": false,
+          "mark": "wealthy【富有的】"
+        },
+        {
+          "word": "analysis",
+          "gloss": "分析",
+          "first": false,
+          "mark": "analysis【分析】"
+        },
+        {
+          "word": "blockage",
+          "gloss": "堵塞",
+          "first": false,
+          "mark": "blockage【堵塞】"
+        },
+        {
+          "word": "bulletin",
+          "gloss": "新闻简报",
+          "first": false,
+          "mark": "bulletin【新闻简报】"
+        },
+        {
+          "word": "detailed",
+          "gloss": "详细的",
+          "first": false,
+          "mark": "detailed【详细的】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "lighting",
+          "gloss": "照明",
+          "first": false,
+          "mark": "lighting【照明】"
+        },
+        {
+          "word": "novelist",
+          "gloss": "小说家",
+          "first": false,
+          "mark": "novelist【小说家】"
+        },
+        {
+          "word": "outdated",
+          "gloss": "过时的",
+          "first": false,
+          "mark": "outdated【过时的】"
+        },
+        {
+          "word": "somewhat",
+          "gloss": "有点",
+          "first": false,
+          "mark": "somewhat【有点】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "策略",
+          "first": false,
+          "mark": "strategy【策略】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导原则",
+          "first": false,
+          "mark": "guideline【指导原则】"
+        },
+        {
+          "word": "accomplish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "accomplish【完成】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "disturbing",
+          "gloss": "令人不安的",
+          "first": false,
+          "mark": "disturbing【令人不安的】"
+        },
+        {
+          "word": "enthusiasm",
+          "gloss": "热情",
+          "first": false,
+          "mark": "enthusiasm【热情】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "unbearable",
+          "gloss": "难以忍受的",
+          "first": false,
+          "mark": "unbearable【难以忍受的】"
+        },
+        {
+          "word": "boarding school",
+          "gloss": "寄宿学校",
+          "first": false,
+          "mark": "boarding school【寄宿学校】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fame",
+          "gloss": "名声",
+          "first": false,
+          "mark": "fame【名声】"
+        },
+        {
+          "word": "slum",
+          "gloss": "贫民窟",
+          "first": false,
+          "mark": "slum【贫民窟】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄烟",
+          "first": false,
+          "mark": "cigar【雪茄烟】"
+        },
+        {
+          "word": "islam",
+          "gloss": "伊斯兰教",
+          "first": false,
+          "mark": "islam【伊斯兰教】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比",
+          "first": false,
+          "mark": "ratio【比】"
+        },
+        {
+          "word": "syrup",
+          "gloss": "糖浆",
+          "first": false,
+          "mark": "syrup【糖浆】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "auction",
+          "gloss": "拍卖",
+          "first": false,
+          "mark": "auction【拍卖】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪风格",
+          "first": false,
+          "mark": "cuisine【烹饪风格】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "peacock",
+          "gloss": "雄孔雀",
+          "first": false,
+          "mark": "peacock【雄孔雀】"
+        },
+        {
+          "word": "protein",
+          "gloss": "蛋白质",
+          "first": false,
+          "mark": "protein【蛋白质】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "研讨课",
+          "first": false,
+          "mark": "seminar【研讨课】"
+        },
+        {
+          "word": "wealthy",
+          "gloss": "富有的",
+          "first": false,
+          "mark": "wealthy【富有的】"
+        },
+        {
+          "word": "analysis",
+          "gloss": "分析",
+          "first": false,
+          "mark": "analysis【分析】"
+        },
+        {
+          "word": "blockage",
+          "gloss": "堵塞",
+          "first": false,
+          "mark": "blockage【堵塞】"
+        },
+        {
+          "word": "bulletin",
+          "gloss": "新闻简报",
+          "first": false,
+          "mark": "bulletin【新闻简报】"
+        },
+        {
+          "word": "detailed",
+          "gloss": "详细的",
+          "first": false,
+          "mark": "detailed【详细的】"
+        },
+        {
+          "word": "formerly",
+          "gloss": "以前",
+          "first": false,
+          "mark": "formerly【以前】"
+        },
+        {
+          "word": "graphics",
+          "gloss": "图形",
+          "first": false,
+          "mark": "graphics【图形】"
+        },
+        {
+          "word": "lighting",
+          "gloss": "照明",
+          "first": false,
+          "mark": "lighting【照明】"
+        },
+        {
+          "word": "novelist",
+          "gloss": "小说家",
+          "first": false,
+          "mark": "novelist【小说家】"
+        },
+        {
+          "word": "outdated",
+          "gloss": "过时的",
+          "first": false,
+          "mark": "outdated【过时的】"
+        },
+        {
+          "word": "somewhat",
+          "gloss": "有点",
+          "first": false,
+          "mark": "somewhat【有点】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "策略",
+          "first": false,
+          "mark": "strategy【策略】"
+        },
+        {
+          "word": "clubhouse",
+          "gloss": "俱乐部会所",
+          "first": false,
+          "mark": "clubhouse【俱乐部会所】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导原则",
+          "first": false,
+          "mark": "guideline【指导原则】"
+        },
+        {
+          "word": "accomplish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "accomplish【完成】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "disturbing",
+          "gloss": "令人不安的",
+          "first": false,
+          "mark": "disturbing【令人不安的】"
+        },
+        {
+          "word": "enthusiasm",
+          "gloss": "热情",
+          "first": false,
+          "mark": "enthusiasm【热情】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "unbearable",
+          "gloss": "难以忍受的",
+          "first": false,
+          "mark": "unbearable【难以忍受的】"
+        },
+        {
+          "word": "boarding school",
+          "gloss": "寄宿学校",
+          "first": false,
+          "mark": "boarding school【寄宿学校】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fame",
+          "gloss": "名声",
+          "first": false,
+          "mark": "fame【名声】"
+        },
+        {
+          "word": "slum",
+          "gloss": "贫民窟",
+          "first": false,
+          "mark": "slum【贫民窟】"
+        },
+        {
+          "word": "carve",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "carve【雕刻】"
+        },
+        {
+          "word": "islam",
+          "gloss": "伊斯兰教",
+          "first": false,
+          "mark": "islam【伊斯兰教】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比",
+          "first": false,
+          "mark": "ratio【比】"
+        },
+        {
+          "word": "syrup",
+          "gloss": "糖浆",
+          "first": false,
+          "mark": "syrup【糖浆】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "tiptoe",
+          "gloss": "踮着脚尖走",
+          "first": false,
+          "mark": "tiptoe【踮着脚尖走】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪风格",
+          "first": false,
+          "mark": "cuisine【烹饪风格】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "peacock",
+          "gloss": "雄孔雀",
+          "first": false,
+          "mark": "peacock【雄孔雀】"
+        },
+        {
+          "word": "protein",
+          "gloss": "蛋白质",
+          "first": false,
+          "mark": "protein【蛋白质】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "研讨课",
+          "first": false,
+          "mark": "seminar【研讨课】"
+        },
+        {
+          "word": "species",
+          "gloss": "物种",
+          "first": false,
+          "mark": "species【物种】"
+        },
+        {
+          "word": "analysis",
+          "gloss": "分析",
+          "first": false,
+          "mark": "analysis【分析】"
+        },
+        {
+          "word": "blockage",
+          "gloss": "堵塞",
+          "first": false,
+          "mark": "blockage【堵塞】"
+        },
+        {
+          "word": "bulletin",
+          "gloss": "新闻简报",
+          "first": false,
+          "mark": "bulletin【新闻简报】"
+        },
+        {
+          "word": "detailed",
+          "gloss": "详细的",
+          "first": false,
+          "mark": "detailed【详细的】"
+        },
+        {
+          "word": "formerly",
+          "gloss": "以前",
+          "first": false,
+          "mark": "formerly【以前】"
+        },
+        {
+          "word": "graphics",
+          "gloss": "图形",
+          "first": false,
+          "mark": "graphics【图形】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "novelist",
+          "gloss": "小说家",
+          "first": false,
+          "mark": "novelist【小说家】"
+        },
+        {
+          "word": "outdated",
+          "gloss": "过时的",
+          "first": false,
+          "mark": "outdated【过时的】"
+        },
+        {
+          "word": "somewhat",
+          "gloss": "有点",
+          "first": false,
+          "mark": "somewhat【有点】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "策略",
+          "first": false,
+          "mark": "strategy【策略】"
+        },
+        {
+          "word": "clubhouse",
+          "gloss": "俱乐部会所",
+          "first": false,
+          "mark": "clubhouse【俱乐部会所】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "accomplish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "accomplish【完成】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "disturbing",
+          "gloss": "令人不安的",
+          "first": false,
+          "mark": "disturbing【令人不安的】"
+        },
+        {
+          "word": "enthusiasm",
+          "gloss": "热情",
+          "first": false,
+          "mark": "enthusiasm【热情】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "boarding school",
+          "gloss": "寄宿学校",
+          "first": false,
+          "mark": "boarding school【寄宿学校】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fame",
+          "gloss": "名声",
+          "first": false,
+          "mark": "fame【名声】"
+        },
+        {
+          "word": "slum",
+          "gloss": "贫民窟",
+          "first": false,
+          "mark": "slum【贫民窟】"
+        },
+        {
+          "word": "carve",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "carve【雕刻】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄烟",
+          "first": false,
+          "mark": "cigar【雪茄烟】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比",
+          "first": false,
+          "mark": "ratio【比】"
+        },
+        {
+          "word": "syrup",
+          "gloss": "糖浆",
+          "first": false,
+          "mark": "syrup【糖浆】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "tiptoe",
+          "gloss": "踮着脚尖走",
+          "first": false,
+          "mark": "tiptoe【踮着脚尖走】"
+        },
+        {
+          "word": "auction",
+          "gloss": "拍卖",
+          "first": false,
+          "mark": "auction【拍卖】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "peacock",
+          "gloss": "雄孔雀",
+          "first": false,
+          "mark": "peacock【雄孔雀】"
+        },
+        {
+          "word": "protein",
+          "gloss": "蛋白质",
+          "first": false,
+          "mark": "protein【蛋白质】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "研讨课",
+          "first": false,
+          "mark": "seminar【研讨课】"
+        },
+        {
+          "word": "species",
+          "gloss": "物种",
+          "first": false,
+          "mark": "species【物种】"
+        },
+        {
+          "word": "wealthy",
+          "gloss": "富有的",
+          "first": false,
+          "mark": "wealthy【富有的】"
+        },
+        {
+          "word": "blockage",
+          "gloss": "堵塞",
+          "first": false,
+          "mark": "blockage【堵塞】"
+        },
+        {
+          "word": "bulletin",
+          "gloss": "新闻简报",
+          "first": false,
+          "mark": "bulletin【新闻简报】"
+        },
+        {
+          "word": "detailed",
+          "gloss": "详细的",
+          "first": false,
+          "mark": "detailed【详细的】"
+        },
+        {
+          "word": "formerly",
+          "gloss": "以前",
+          "first": false,
+          "mark": "formerly【以前】"
+        },
+        {
+          "word": "graphics",
+          "gloss": "图形",
+          "first": false,
+          "mark": "graphics【图形】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "lighting",
+          "gloss": "照明",
+          "first": false,
+          "mark": "lighting【照明】"
+        },
+        {
+          "word": "outdated",
+          "gloss": "过时的",
+          "first": false,
+          "mark": "outdated【过时的】"
+        },
+        {
+          "word": "somewhat",
+          "gloss": "有点",
+          "first": false,
+          "mark": "somewhat【有点】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "策略",
+          "first": false,
+          "mark": "strategy【策略】"
+        },
+        {
+          "word": "clubhouse",
+          "gloss": "俱乐部会所",
+          "first": false,
+          "mark": "clubhouse【俱乐部会所】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导原则",
+          "first": false,
+          "mark": "guideline【指导原则】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "disturbing",
+          "gloss": "令人不安的",
+          "first": false,
+          "mark": "disturbing【令人不安的】"
+        },
+        {
+          "word": "enthusiasm",
+          "gloss": "热情",
+          "first": false,
+          "mark": "enthusiasm【热情】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "unbearable",
+          "gloss": "难以忍受的",
+          "first": false,
+          "mark": "unbearable【难以忍受的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "fame",
+          "gloss": "名声",
+          "first": false,
+          "mark": "fame【名声】"
+        },
+        {
+          "word": "slum",
+          "gloss": "贫民窟",
+          "first": false,
+          "mark": "slum【贫民窟】"
+        },
+        {
+          "word": "carve",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "carve【雕刻】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄烟",
+          "first": false,
+          "mark": "cigar【雪茄烟】"
+        },
+        {
+          "word": "islam",
+          "gloss": "伊斯兰教",
+          "first": false,
+          "mark": "islam【伊斯兰教】"
+        },
+        {
+          "word": "syrup",
+          "gloss": "糖浆",
+          "first": false,
+          "mark": "syrup【糖浆】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "tiptoe",
+          "gloss": "踮着脚尖走",
+          "first": false,
+          "mark": "tiptoe【踮着脚尖走】"
+        },
+        {
+          "word": "auction",
+          "gloss": "拍卖",
+          "first": false,
+          "mark": "auction【拍卖】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪风格",
+          "first": false,
+          "mark": "cuisine【烹饪风格】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "peacock",
+          "gloss": "雄孔雀",
+          "first": false,
+          "mark": "peacock【雄孔雀】"
+        },
+        {
+          "word": "protein",
+          "gloss": "蛋白质",
+          "first": false,
+          "mark": "protein【蛋白质】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "研讨课",
+          "first": false,
+          "mark": "seminar【研讨课】"
+        },
+        {
+          "word": "species",
+          "gloss": "物种",
+          "first": false,
+          "mark": "species【物种】"
+        },
+        {
+          "word": "wealthy",
+          "gloss": "富有的",
+          "first": false,
+          "mark": "wealthy【富有的】"
+        },
+        {
+          "word": "analysis",
+          "gloss": "分析",
+          "first": false,
+          "mark": "analysis【分析】"
+        },
+        {
+          "word": "bulletin",
+          "gloss": "新闻简报",
+          "first": false,
+          "mark": "bulletin【新闻简报】"
+        },
+        {
+          "word": "detailed",
+          "gloss": "详细的",
+          "first": false,
+          "mark": "detailed【详细的】"
+        },
+        {
+          "word": "formerly",
+          "gloss": "以前",
+          "first": false,
+          "mark": "formerly【以前】"
+        },
+        {
+          "word": "graphics",
+          "gloss": "图形",
+          "first": false,
+          "mark": "graphics【图形】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "lighting",
+          "gloss": "照明",
+          "first": false,
+          "mark": "lighting【照明】"
+        },
+        {
+          "word": "novelist",
+          "gloss": "小说家",
+          "first": false,
+          "mark": "novelist【小说家】"
+        },
+        {
+          "word": "somewhat",
+          "gloss": "有点",
+          "first": false,
+          "mark": "somewhat【有点】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "策略",
+          "first": false,
+          "mark": "strategy【策略】"
+        },
+        {
+          "word": "clubhouse",
+          "gloss": "俱乐部会所",
+          "first": false,
+          "mark": "clubhouse【俱乐部会所】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导原则",
+          "first": false,
+          "mark": "guideline【指导原则】"
+        },
+        {
+          "word": "accomplish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "accomplish【完成】"
+        },
+        {
+          "word": "disturbing",
+          "gloss": "令人不安的",
+          "first": false,
+          "mark": "disturbing【令人不安的】"
+        },
+        {
+          "word": "enthusiasm",
+          "gloss": "热情",
+          "first": false,
+          "mark": "enthusiasm【热情】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "unbearable",
+          "gloss": "难以忍受的",
+          "first": false,
+          "mark": "unbearable【难以忍受的】"
+        },
+        {
+          "word": "boarding school",
+          "gloss": "寄宿学校",
+          "first": false,
+          "mark": "boarding school【寄宿学校】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "fame",
+          "gloss": "名声",
+          "first": false,
+          "mark": "fame【名声】"
+        },
+        {
+          "word": "slum",
+          "gloss": "贫民窟",
+          "first": false,
+          "mark": "slum【贫民窟】"
+        },
+        {
+          "word": "carve",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "carve【雕刻】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄烟",
+          "first": false,
+          "mark": "cigar【雪茄烟】"
+        },
+        {
+          "word": "islam",
+          "gloss": "伊斯兰教",
+          "first": false,
+          "mark": "islam【伊斯兰教】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比",
+          "first": false,
+          "mark": "ratio【比】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "tiptoe",
+          "gloss": "踮着脚尖走",
+          "first": false,
+          "mark": "tiptoe【踮着脚尖走】"
+        },
+        {
+          "word": "auction",
+          "gloss": "拍卖",
+          "first": false,
+          "mark": "auction【拍卖】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪风格",
+          "first": false,
+          "mark": "cuisine【烹饪风格】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "peacock",
+          "gloss": "雄孔雀",
+          "first": false,
+          "mark": "peacock【雄孔雀】"
+        },
+        {
+          "word": "protein",
+          "gloss": "蛋白质",
+          "first": false,
+          "mark": "protein【蛋白质】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "研讨课",
+          "first": false,
+          "mark": "seminar【研讨课】"
+        },
+        {
+          "word": "species",
+          "gloss": "物种",
+          "first": false,
+          "mark": "species【物种】"
+        },
+        {
+          "word": "wealthy",
+          "gloss": "富有的",
+          "first": false,
+          "mark": "wealthy【富有的】"
+        },
+        {
+          "word": "analysis",
+          "gloss": "分析",
+          "first": false,
+          "mark": "analysis【分析】"
+        },
+        {
+          "word": "blockage",
+          "gloss": "堵塞",
+          "first": false,
+          "mark": "blockage【堵塞】"
+        },
+        {
+          "word": "detailed",
+          "gloss": "详细的",
+          "first": false,
+          "mark": "detailed【详细的】"
+        },
+        {
+          "word": "formerly",
+          "gloss": "以前",
+          "first": false,
+          "mark": "formerly【以前】"
+        },
+        {
+          "word": "graphics",
+          "gloss": "图形",
+          "first": false,
+          "mark": "graphics【图形】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "lighting",
+          "gloss": "照明",
+          "first": false,
+          "mark": "lighting【照明】"
+        },
+        {
+          "word": "novelist",
+          "gloss": "小说家",
+          "first": false,
+          "mark": "novelist【小说家】"
+        },
+        {
+          "word": "outdated",
+          "gloss": "过时的",
+          "first": false,
+          "mark": "outdated【过时的】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "策略",
+          "first": false,
+          "mark": "strategy【策略】"
+        },
+        {
+          "word": "clubhouse",
+          "gloss": "俱乐部会所",
+          "first": false,
+          "mark": "clubhouse【俱乐部会所】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导原则",
+          "first": false,
+          "mark": "guideline【指导原则】"
+        },
+        {
+          "word": "accomplish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "accomplish【完成】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "enthusiasm",
+          "gloss": "热情",
+          "first": false,
+          "mark": "enthusiasm【热情】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "unbearable",
+          "gloss": "难以忍受的",
+          "first": false,
+          "mark": "unbearable【难以忍受的】"
+        },
+        {
+          "word": "boarding school",
+          "gloss": "寄宿学校",
+          "first": false,
+          "mark": "boarding school【寄宿学校】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "fame",
+          "gloss": "名声",
+          "first": false,
+          "mark": "fame【名声】"
+        },
+        {
+          "word": "slum",
+          "gloss": "贫民窟",
+          "first": false,
+          "mark": "slum【贫民窟】"
+        },
+        {
+          "word": "carve",
+          "gloss": "雕刻",
+          "first": false,
+          "mark": "carve【雕刻】"
+        },
+        {
+          "word": "cigar",
+          "gloss": "雪茄烟",
+          "first": false,
+          "mark": "cigar【雪茄烟】"
+        },
+        {
+          "word": "islam",
+          "gloss": "伊斯兰教",
+          "first": false,
+          "mark": "islam【伊斯兰教】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比",
+          "first": false,
+          "mark": "ratio【比】"
+        },
+        {
+          "word": "syrup",
+          "gloss": "糖浆",
+          "first": false,
+          "mark": "syrup【糖浆】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "tiptoe",
+          "gloss": "踮着脚尖走",
+          "first": false,
+          "mark": "tiptoe【踮着脚尖走】"
+        },
+        {
+          "word": "auction",
+          "gloss": "拍卖",
+          "first": false,
+          "mark": "auction【拍卖】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪风格",
+          "first": false,
+          "mark": "cuisine【烹饪风格】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "protein",
+          "gloss": "蛋白质",
+          "first": false,
+          "mark": "protein【蛋白质】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "研讨课",
+          "first": false,
+          "mark": "seminar【研讨课】"
+        },
+        {
+          "word": "species",
+          "gloss": "物种",
+          "first": false,
+          "mark": "species【物种】"
+        },
+        {
+          "word": "wealthy",
+          "gloss": "富有的",
+          "first": false,
+          "mark": "wealthy【富有的】"
+        },
+        {
+          "word": "analysis",
+          "gloss": "分析",
+          "first": false,
+          "mark": "analysis【分析】"
+        },
+        {
+          "word": "blockage",
+          "gloss": "堵塞",
+          "first": false,
+          "mark": "blockage【堵塞】"
+        },
+        {
+          "word": "bulletin",
+          "gloss": "新闻简报",
+          "first": false,
+          "mark": "bulletin【新闻简报】"
+        },
+        {
+          "word": "formerly",
+          "gloss": "以前",
+          "first": false,
+          "mark": "formerly【以前】"
+        },
+        {
+          "word": "graphics",
+          "gloss": "图形",
+          "first": false,
+          "mark": "graphics【图形】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "lighting",
+          "gloss": "照明",
+          "first": false,
+          "mark": "lighting【照明】"
+        },
+        {
+          "word": "novelist",
+          "gloss": "小说家",
+          "first": false,
+          "mark": "novelist【小说家】"
+        },
+        {
+          "word": "outdated",
+          "gloss": "过时的",
+          "first": false,
+          "mark": "outdated【过时的】"
+        },
+        {
+          "word": "somewhat",
+          "gloss": "有点",
+          "first": false,
+          "mark": "somewhat【有点】"
+        },
+        {
+          "word": "clubhouse",
+          "gloss": "俱乐部会所",
+          "first": false,
+          "mark": "clubhouse【俱乐部会所】"
+        },
+        {
+          "word": "digestion",
+          "gloss": "消化",
+          "first": false,
+          "mark": "digestion【消化】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导原则",
+          "first": false,
+          "mark": "guideline【指导原则】"
+        },
+        {
+          "word": "accomplish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "accomplish【完成】"
+        },
+        {
+          "word": "constantly",
+          "gloss": "不断地",
+          "first": false,
+          "mark": "constantly【不断地】"
+        },
+        {
+          "word": "disturbing",
+          "gloss": "令人不安的",
+          "first": false,
+          "mark": "disturbing【令人不安的】"
+        },
+        {
+          "word": "parliament",
+          "gloss": "议会",
+          "first": false,
+          "mark": "parliament【议会】"
+        },
+        {
+          "word": "pickpocket",
+          "gloss": "扒手",
+          "first": false,
+          "mark": "pickpocket【扒手】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "unbearable",
+          "gloss": "难以忍受的",
+          "first": false,
+          "mark": "unbearable【难以忍受的】"
+        },
+        {
+          "word": "boarding school",
+          "gloss": "寄宿学校",
+          "first": false,
+          "mark": "boarding school【寄宿学校】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "fame",
+      "gloss": "名声",
+      "first_ch": 2
+    },
+    {
+      "word": "slum",
+      "gloss": "贫民窟",
+      "first_ch": 1
+    },
+    {
+      "word": "carve",
+      "gloss": "雕刻",
+      "first_ch": 1
+    },
+    {
+      "word": "cigar",
+      "gloss": "雪茄烟",
+      "first_ch": 1
+    },
+    {
+      "word": "islam",
+      "gloss": "伊斯兰教",
+      "first_ch": 1
+    },
+    {
+      "word": "ratio",
+      "gloss": "比",
+      "first_ch": 1
+    },
+    {
+      "word": "syrup",
+      "gloss": "糖浆",
+      "first_ch": 1
+    },
+    {
+      "word": "county",
+      "gloss": "郡",
+      "first_ch": 1
+    },
+    {
+      "word": "crisis",
+      "gloss": "危机",
+      "first_ch": 2
+    },
+    {
+      "word": "plough",
+      "gloss": "犁",
+      "first_ch": 1
+    },
+    {
+      "word": "tiptoe",
+      "gloss": "踮着脚尖走",
+      "first_ch": 1
+    },
+    {
+      "word": "auction",
+      "gloss": "拍卖",
+      "first_ch": 1
+    },
+    {
+      "word": "cuisine",
+      "gloss": "烹饪风格",
+      "first_ch": 1
+    },
+    {
+      "word": "emperor",
+      "gloss": "皇帝",
+      "first_ch": 1
+    },
+    {
+      "word": "hostage",
+      "gloss": "人质",
+      "first_ch": 1
+    },
+    {
+      "word": "peacock",
+      "gloss": "雄孔雀",
+      "first_ch": 1
+    },
+    {
+      "word": "protein",
+      "gloss": "蛋白质",
+      "first_ch": 2
+    },
+    {
+      "word": "seminar",
+      "gloss": "研讨课",
+      "first_ch": 1
+    },
+    {
+      "word": "species",
+      "gloss": "物种",
+      "first_ch": 1
+    },
+    {
+      "word": "wealthy",
+      "gloss": "富有的",
+      "first_ch": 1
+    },
+    {
+      "word": "analysis",
+      "gloss": "分析",
+      "first_ch": 1
+    },
+    {
+      "word": "blockage",
+      "gloss": "堵塞",
+      "first_ch": 1
+    },
+    {
+      "word": "bulletin",
+      "gloss": "新闻简报",
+      "first_ch": 1
+    },
+    {
+      "word": "detailed",
+      "gloss": "详细的",
+      "first_ch": 1
+    },
+    {
+      "word": "formerly",
+      "gloss": "以前",
+      "first_ch": 2
+    },
+    {
+      "word": "graphics",
+      "gloss": "图形",
+      "first_ch": 1
+    },
+    {
+      "word": "hydrogen",
+      "gloss": "氢",
+      "first_ch": 1
+    },
+    {
+      "word": "lighting",
+      "gloss": "照明",
+      "first_ch": 1
+    },
+    {
+      "word": "novelist",
+      "gloss": "小说家",
+      "first_ch": 1
+    },
+    {
+      "word": "outdated",
+      "gloss": "过时的",
+      "first_ch": 1
+    },
+    {
+      "word": "somewhat",
+      "gloss": "有点",
+      "first_ch": 1
+    },
+    {
+      "word": "strategy",
+      "gloss": "策略",
+      "first_ch": 1
+    },
+    {
+      "word": "clubhouse",
+      "gloss": "俱乐部会所",
+      "first_ch": 2
+    },
+    {
+      "word": "digestion",
+      "gloss": "消化",
+      "first_ch": 1
+    },
+    {
+      "word": "elsewhere",
+      "gloss": "在别处",
+      "first_ch": 1
+    },
+    {
+      "word": "guideline",
+      "gloss": "指导原则",
+      "first_ch": 1
+    },
+    {
+      "word": "accomplish",
+      "gloss": "完成",
+      "first_ch": 1
+    },
+    {
+      "word": "constantly",
+      "gloss": "不断地",
+      "first_ch": 1
+    },
+    {
+      "word": "disturbing",
+      "gloss": "令人不安的",
+      "first_ch": 1
+    },
+    {
+      "word": "enthusiasm",
+      "gloss": "热情",
+      "first_ch": 1
+    },
+    {
+      "word": "parliament",
+      "gloss": "议会",
+      "first_ch": 2
+    },
+    {
+      "word": "pickpocket",
+      "gloss": "扒手",
+      "first_ch": 1
+    },
+    {
+      "word": "sufficient",
+      "gloss": "足够的",
+      "first_ch": 1
+    },
+    {
+      "word": "unbearable",
+      "gloss": "难以忍受的",
+      "first_ch": 1
+    },
+    {
+      "word": "boarding school",
+      "gloss": "寄宿学校",
+      "first_ch": 1
+    }
+  ]
+}

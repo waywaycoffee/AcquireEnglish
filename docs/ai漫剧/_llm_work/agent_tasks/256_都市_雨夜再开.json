@@ -1,0 +1,2180 @@
+{
+  "file": "256_都市_雨夜再开.md",
+  "book_id": "lilinji_69b7b4e2156bda0e",
+  "book_title": "全国大学生英语竞赛必背词汇8000",
+  "novel_title": "雨夜再开",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": true,
+          "mark": "【gram 克】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": true,
+          "mark": "【lung 肺】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": true,
+          "mark": "【pear 梨树】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": true,
+          "mark": "【dusty 落满灰尘的】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": true,
+          "mark": "【kneel 跪下】"
+        },
+        {
+          "word": "liter",
+          "gloss": "公升",
+          "first": true,
+          "mark": "【liter 公升】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": true,
+          "mark": "【modem 调制解调器】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": true,
+          "mark": "【naval 海军的】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": true,
+          "mark": "【theft 盗窃】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": true,
+          "mark": "【jetlag 时差综合症】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": true,
+          "mark": "【lately 近来】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": true,
+          "mark": "【sunday 星期日】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": true,
+          "mark": "【sunset 日落】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": true,
+          "mark": "【courage 勇气】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": true,
+          "mark": "【enquiry 询问】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": true,
+          "mark": "【haircut 理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": true,
+          "mark": "【handbag 手提包】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": true,
+          "mark": "【opinion 意见】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": true,
+          "mark": "【peasant 农民】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": true,
+          "mark": "【portray 描绘】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminum 铝】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": true,
+          "mark": "【bacteria 细菌】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": true,
+          "mark": "【classify 分类】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": true,
+          "mark": "【corridor 走廊】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": true,
+          "mark": "【download 下载】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": true,
+          "mark": "【eyesight 视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": true,
+          "mark": "【majority 多数】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": true,
+          "mark": "【password 密码】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": true,
+          "mark": "【trousers 裤子】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": true,
+          "mark": "【workmate 同事】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": true,
+          "mark": "【classmate 同班同学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": true,
+          "mark": "【confident 自信的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": true,
+          "mark": "【sandstorm 沙暴】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimetre 厘米】"
+        },
+        {
+          "word": "depressive",
+          "gloss": "抑郁的",
+          "first": true,
+          "mark": "【depressive 抑郁的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "持久",
+          "first": true,
+          "mark": "【permanence 持久】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": true,
+          "mark": "【ridiculous 可笑的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": true,
+          "mark": "【deaf 聋的】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": true,
+          "mark": "【music 音乐】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": true,
+          "mark": "【verify 核实】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": true,
+          "mark": "【tractor 拖拉机】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": true,
+          "mark": "【ministry 部门】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "liter",
+          "gloss": "公升",
+          "first": false,
+          "mark": "liter【公升】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "depressive",
+          "gloss": "抑郁的",
+          "first": false,
+          "mark": "depressive【抑郁的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "持久",
+          "first": false,
+          "mark": "permanence【持久】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "liter",
+          "gloss": "公升",
+          "first": false,
+          "mark": "liter【公升】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "持久",
+          "first": false,
+          "mark": "permanence【持久】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "liter",
+          "gloss": "公升",
+          "first": false,
+          "mark": "liter【公升】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "depressive",
+          "gloss": "抑郁的",
+          "first": false,
+          "mark": "depressive【抑郁的】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "liter",
+          "gloss": "公升",
+          "first": false,
+          "mark": "liter【公升】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "depressive",
+          "gloss": "抑郁的",
+          "first": false,
+          "mark": "depressive【抑郁的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "持久",
+          "first": false,
+          "mark": "permanence【持久】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "liter",
+          "gloss": "公升",
+          "first": false,
+          "mark": "liter【公升】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "depressive",
+          "gloss": "抑郁的",
+          "first": false,
+          "mark": "depressive【抑郁的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "持久",
+          "first": false,
+          "mark": "permanence【持久】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "sandstorm",
+          "gloss": "沙暴",
+          "first": false,
+          "mark": "sandstorm【沙暴】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "depressive",
+          "gloss": "抑郁的",
+          "first": false,
+          "mark": "depressive【抑郁的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "持久",
+          "first": false,
+          "mark": "permanence【持久】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "lung",
+          "gloss": "肺",
+          "first": false,
+          "mark": "lung【肺】"
+        },
+        {
+          "word": "pear",
+          "gloss": "梨树",
+          "first": false,
+          "mark": "pear【梨树】"
+        },
+        {
+          "word": "dusty",
+          "gloss": "落满灰尘的",
+          "first": false,
+          "mark": "dusty【落满灰尘的】"
+        },
+        {
+          "word": "kneel",
+          "gloss": "跪下",
+          "first": false,
+          "mark": "kneel【跪下】"
+        },
+        {
+          "word": "liter",
+          "gloss": "公升",
+          "first": false,
+          "mark": "liter【公升】"
+        },
+        {
+          "word": "music",
+          "gloss": "音乐",
+          "first": false,
+          "mark": "music【音乐】"
+        },
+        {
+          "word": "naval",
+          "gloss": "海军的",
+          "first": false,
+          "mark": "naval【海军的】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "download",
+          "gloss": "下载",
+          "first": false,
+          "mark": "download【下载】"
+        },
+        {
+          "word": "eyesight",
+          "gloss": "视力",
+          "first": false,
+          "mark": "eyesight【视力】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "password",
+          "gloss": "密码",
+          "first": false,
+          "mark": "password【密码】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "workmate",
+          "gloss": "同事",
+          "first": false,
+          "mark": "workmate【同事】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "depressive",
+          "gloss": "抑郁的",
+          "first": false,
+          "mark": "depressive【抑郁的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "持久",
+          "first": false,
+          "mark": "permanence【持久】"
+        },
+        {
+          "word": "ridiculous",
+          "gloss": "可笑的",
+          "first": false,
+          "mark": "ridiculous【可笑的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "deaf",
+      "gloss": "聋的",
+      "first_ch": 2
+    },
+    {
+      "word": "gram",
+      "gloss": "克",
+      "first_ch": 1
+    },
+    {
+      "word": "lung",
+      "gloss": "肺",
+      "first_ch": 1
+    },
+    {
+      "word": "pear",
+      "gloss": "梨树",
+      "first_ch": 1
+    },
+    {
+      "word": "dusty",
+      "gloss": "落满灰尘的",
+      "first_ch": 1
+    },
+    {
+      "word": "kneel",
+      "gloss": "跪下",
+      "first_ch": 1
+    },
+    {
+      "word": "liter",
+      "gloss": "公升",
+      "first_ch": 1
+    },
+    {
+      "word": "modem",
+      "gloss": "调制解调器",
+      "first_ch": 1
+    },
+    {
+      "word": "music",
+      "gloss": "音乐",
+      "first_ch": 2
+    },
+    {
+      "word": "naval",
+      "gloss": "海军的",
+      "first_ch": 1
+    },
+    {
+      "word": "theft",
+      "gloss": "盗窃",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "jetlag",
+      "gloss": "时差综合症",
+      "first_ch": 1
+    },
+    {
+      "word": "lately",
+      "gloss": "近来",
+      "first_ch": 1
+    },
+    {
+      "word": "sunday",
+      "gloss": "星期日",
+      "first_ch": 1
+    },
+    {
+      "word": "sunset",
+      "gloss": "日落",
+      "first_ch": 1
+    },
+    {
+      "word": "verify",
+      "gloss": "核实",
+      "first_ch": 2
+    },
+    {
+      "word": "courage",
+      "gloss": "勇气",
+      "first_ch": 1
+    },
+    {
+      "word": "enquiry",
+      "gloss": "询问",
+      "first_ch": 1
+    },
+    {
+      "word": "haircut",
+      "gloss": "理发",
+      "first_ch": 1
+    },
+    {
+      "word": "handbag",
+      "gloss": "手提包",
+      "first_ch": 1
+    },
+    {
+      "word": "opinion",
+      "gloss": "意见",
+      "first_ch": 1
+    },
+    {
+      "word": "peasant",
+      "gloss": "农民",
+      "first_ch": 1
+    },
+    {
+      "word": "portray",
+      "gloss": "描绘",
+      "first_ch": 1
+    },
+    {
+      "word": "tractor",
+      "gloss": "拖拉机",
+      "first_ch": 2
+    },
+    {
+      "word": "aluminum",
+      "gloss": "铝",
+      "first_ch": 1
+    },
+    {
+      "word": "bacteria",
+      "gloss": "细菌",
+      "first_ch": 1
+    },
+    {
+      "word": "classify",
+      "gloss": "分类",
+      "first_ch": 1
+    },
+    {
+      "word": "corridor",
+      "gloss": "走廊",
+      "first_ch": 1
+    },
+    {
+      "word": "download",
+      "gloss": "下载",
+      "first_ch": 1
+    },
+    {
+      "word": "eyesight",
+      "gloss": "视力",
+      "first_ch": 1
+    },
+    {
+      "word": "majority",
+      "gloss": "多数",
+      "first_ch": 1
+    },
+    {
+      "word": "ministry",
+      "gloss": "部门",
+      "first_ch": 2
+    },
+    {
+      "word": "password",
+      "gloss": "密码",
+      "first_ch": 1
+    },
+    {
+      "word": "trousers",
+      "gloss": "裤子",
+      "first_ch": 1
+    },
+    {
+      "word": "workmate",
+      "gloss": "同事",
+      "first_ch": 1
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 1
+    },
+    {
+      "word": "classmate",
+      "gloss": "同班同学",
+      "first_ch": 1
+    },
+    {
+      "word": "confident",
+      "gloss": "自信的",
+      "first_ch": 1
+    },
+    {
+      "word": "sandstorm",
+      "gloss": "沙暴",
+      "first_ch": 1
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 2
+    },
+    {
+      "word": "centimetre",
+      "gloss": "厘米",
+      "first_ch": 1
+    },
+    {
+      "word": "depressive",
+      "gloss": "抑郁的",
+      "first_ch": 1
+    },
+    {
+      "word": "permanence",
+      "gloss": "持久",
+      "first_ch": 1
+    },
+    {
+      "word": "ridiculous",
+      "gloss": "可笑的",
+      "first_ch": 1
+    }
+  ]
+}

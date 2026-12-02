@@ -1,0 +1,2180 @@
+{
+  "file": "442_修仙_符箓之下.md",
+  "book_id": "nce4_band",
+  "book_title": "新概念四册适配",
+  "novel_title": "符箓之下",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "bank",
+          "gloss": "银行",
+          "first": true,
+          "mark": "【bank 银行】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": true,
+          "mark": "【busy 忙碌的】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": true,
+          "mark": "【gold 黄金】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": true,
+          "mark": "【pain 痛苦】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": true,
+          "mark": "【rock 岩石】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": true,
+          "mark": "【sell 卖】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": true,
+          "mark": "【test 测试】"
+        },
+        {
+          "word": "buddy",
+          "gloss": "好朋友",
+          "first": true,
+          "mark": "【buddy 好朋友】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": true,
+          "mark": "【chief 领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": true,
+          "mark": "【class 班级】"
+        },
+        {
+          "word": "cover",
+          "gloss": "盖子",
+          "first": true,
+          "mark": "【cover 盖子】"
+        },
+        {
+          "word": "dress",
+          "gloss": "服装",
+          "first": true,
+          "mark": "【dress 服装】"
+        },
+        {
+          "word": "enjoy",
+          "gloss": "享受",
+          "first": true,
+          "mark": "【enjoy 享受】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": true,
+          "mark": "【force 力量】"
+        },
+        {
+          "word": "lying",
+          "gloss": "说谎",
+          "first": true,
+          "mark": "【lying 说谎】"
+        },
+        {
+          "word": "offer",
+          "gloss": "给予",
+          "first": true,
+          "mark": "【offer 给予】"
+        },
+        {
+          "word": "peter",
+          "gloss": "逐渐消失",
+          "first": true,
+          "mark": "【peter 逐渐消失】"
+        },
+        {
+          "word": "proud",
+          "gloss": "骄傲的",
+          "first": true,
+          "mark": "【proud 骄傲的】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": true,
+          "mark": "【quick 快的】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": true,
+          "mark": "【round 圆】"
+        },
+        {
+          "word": "swear",
+          "gloss": "发誓",
+          "first": true,
+          "mark": "【swear 发誓】"
+        },
+        {
+          "word": "finish",
+          "gloss": "完成",
+          "first": true,
+          "mark": "【finish 完成】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": true,
+          "mark": "【ground 土地】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": true,
+          "mark": "【needed 需要的】"
+        },
+        {
+          "word": "public",
+          "gloss": "公众",
+          "first": true,
+          "mark": "【public 公众】"
+        },
+        {
+          "word": "record",
+          "gloss": "记录",
+          "first": true,
+          "mark": "【record 记录】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": true,
+          "mark": "【strong 强壮的】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "goodbye",
+          "gloss": "再见",
+          "first": true,
+          "mark": "【goodbye 再见】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": true,
+          "mark": "【history 历史】"
+        },
+        {
+          "word": "message",
+          "gloss": "消息",
+          "first": true,
+          "mark": "【message 消息】"
+        },
+        {
+          "word": "suppose",
+          "gloss": "推想",
+          "first": true,
+          "mark": "【suppose 推想】"
+        },
+        {
+          "word": "anywhere",
+          "gloss": "无论何处",
+          "first": true,
+          "mark": "【anywhere 无论何处】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": true,
+          "mark": "【finished 完成的】"
+        },
+        {
+          "word": "marriage",
+          "gloss": "婚姻",
+          "first": true,
+          "mark": "【marriage 婚姻】"
+        },
+        {
+          "word": "attention",
+          "gloss": "注意",
+          "first": true,
+          "mark": "【attention 注意】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": true,
+          "mark": "【detective 侦探】"
+        },
+        {
+          "word": "seriously",
+          "gloss": "严肃地",
+          "first": true,
+          "mark": "【seriously 严肃地】"
+        },
+        {
+          "word": "completely",
+          "gloss": "完全地",
+          "first": true,
+          "mark": "【completely 完全地】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "ball",
+          "gloss": "球",
+          "first": true,
+          "mark": "【ball 球】"
+        },
+        {
+          "word": "angry",
+          "gloss": "生气的",
+          "first": true,
+          "mark": "【angry 生气的】"
+        },
+        {
+          "word": "honor",
+          "gloss": "荣誉",
+          "first": true,
+          "mark": "【honor 荣誉】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": true,
+          "mark": "【crying 叫喊的】"
+        },
+        {
+          "word": "forgive",
+          "gloss": "原谅",
+          "first": true,
+          "mark": "【forgive 原谅】"
+        },
+        {
+          "word": "security",
+          "gloss": "安全",
+          "first": true,
+          "mark": "【security 安全】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "cover",
+          "gloss": "盖子",
+          "first": false,
+          "mark": "cover【盖子】"
+        },
+        {
+          "word": "dress",
+          "gloss": "服装",
+          "first": false,
+          "mark": "dress【服装】"
+        },
+        {
+          "word": "enjoy",
+          "gloss": "享受",
+          "first": false,
+          "mark": "enjoy【享受】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "offer",
+          "gloss": "给予",
+          "first": false,
+          "mark": "offer【给予】"
+        },
+        {
+          "word": "peter",
+          "gloss": "逐渐消失",
+          "first": false,
+          "mark": "peter【逐渐消失】"
+        },
+        {
+          "word": "proud",
+          "gloss": "骄傲的",
+          "first": false,
+          "mark": "proud【骄傲的】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "swear",
+          "gloss": "发誓",
+          "first": false,
+          "mark": "swear【发誓】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "public",
+          "gloss": "公众",
+          "first": false,
+          "mark": "public【公众】"
+        },
+        {
+          "word": "record",
+          "gloss": "记录",
+          "first": false,
+          "mark": "record【记录】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "message",
+          "gloss": "消息",
+          "first": false,
+          "mark": "message【消息】"
+        },
+        {
+          "word": "suppose",
+          "gloss": "推想",
+          "first": false,
+          "mark": "suppose【推想】"
+        },
+        {
+          "word": "anywhere",
+          "gloss": "无论何处",
+          "first": false,
+          "mark": "anywhere【无论何处】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "marriage",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "marriage【婚姻】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "seriously",
+          "gloss": "严肃地",
+          "first": false,
+          "mark": "seriously【严肃地】"
+        },
+        {
+          "word": "completely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "completely【完全地】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "ball",
+          "gloss": "球",
+          "first": false,
+          "mark": "ball【球】"
+        },
+        {
+          "word": "bank",
+          "gloss": "银行",
+          "first": false,
+          "mark": "bank【银行】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "angry",
+          "gloss": "生气的",
+          "first": false,
+          "mark": "angry【生气的】"
+        },
+        {
+          "word": "buddy",
+          "gloss": "好朋友",
+          "first": false,
+          "mark": "buddy【好朋友】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "cover",
+          "gloss": "盖子",
+          "first": false,
+          "mark": "cover【盖子】"
+        },
+        {
+          "word": "dress",
+          "gloss": "服装",
+          "first": false,
+          "mark": "dress【服装】"
+        },
+        {
+          "word": "enjoy",
+          "gloss": "享受",
+          "first": false,
+          "mark": "enjoy【享受】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "honor",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honor【荣誉】"
+        },
+        {
+          "word": "lying",
+          "gloss": "说谎",
+          "first": false,
+          "mark": "lying【说谎】"
+        },
+        {
+          "word": "peter",
+          "gloss": "逐渐消失",
+          "first": false,
+          "mark": "peter【逐渐消失】"
+        },
+        {
+          "word": "proud",
+          "gloss": "骄傲的",
+          "first": false,
+          "mark": "proud【骄傲的】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "swear",
+          "gloss": "发誓",
+          "first": false,
+          "mark": "swear【发誓】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "finish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "finish【完成】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "public",
+          "gloss": "公众",
+          "first": false,
+          "mark": "public【公众】"
+        },
+        {
+          "word": "record",
+          "gloss": "记录",
+          "first": false,
+          "mark": "record【记录】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "forgive",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "forgive【原谅】"
+        },
+        {
+          "word": "goodbye",
+          "gloss": "再见",
+          "first": false,
+          "mark": "goodbye【再见】"
+        },
+        {
+          "word": "message",
+          "gloss": "消息",
+          "first": false,
+          "mark": "message【消息】"
+        },
+        {
+          "word": "suppose",
+          "gloss": "推想",
+          "first": false,
+          "mark": "suppose【推想】"
+        },
+        {
+          "word": "anywhere",
+          "gloss": "无论何处",
+          "first": false,
+          "mark": "anywhere【无论何处】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "marriage",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "marriage【婚姻】"
+        },
+        {
+          "word": "security",
+          "gloss": "安全",
+          "first": false,
+          "mark": "security【安全】"
+        },
+        {
+          "word": "attention",
+          "gloss": "注意",
+          "first": false,
+          "mark": "attention【注意】"
+        },
+        {
+          "word": "seriously",
+          "gloss": "严肃地",
+          "first": false,
+          "mark": "seriously【严肃地】"
+        },
+        {
+          "word": "completely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "completely【完全地】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "ball",
+          "gloss": "球",
+          "first": false,
+          "mark": "ball【球】"
+        },
+        {
+          "word": "bank",
+          "gloss": "银行",
+          "first": false,
+          "mark": "bank【银行】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "angry",
+          "gloss": "生气的",
+          "first": false,
+          "mark": "angry【生气的】"
+        },
+        {
+          "word": "buddy",
+          "gloss": "好朋友",
+          "first": false,
+          "mark": "buddy【好朋友】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "cover",
+          "gloss": "盖子",
+          "first": false,
+          "mark": "cover【盖子】"
+        },
+        {
+          "word": "dress",
+          "gloss": "服装",
+          "first": false,
+          "mark": "dress【服装】"
+        },
+        {
+          "word": "enjoy",
+          "gloss": "享受",
+          "first": false,
+          "mark": "enjoy【享受】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "honor",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honor【荣誉】"
+        },
+        {
+          "word": "lying",
+          "gloss": "说谎",
+          "first": false,
+          "mark": "lying【说谎】"
+        },
+        {
+          "word": "offer",
+          "gloss": "给予",
+          "first": false,
+          "mark": "offer【给予】"
+        },
+        {
+          "word": "proud",
+          "gloss": "骄傲的",
+          "first": false,
+          "mark": "proud【骄傲的】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "swear",
+          "gloss": "发誓",
+          "first": false,
+          "mark": "swear【发誓】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "finish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "finish【完成】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "public",
+          "gloss": "公众",
+          "first": false,
+          "mark": "public【公众】"
+        },
+        {
+          "word": "record",
+          "gloss": "记录",
+          "first": false,
+          "mark": "record【记录】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "forgive",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "forgive【原谅】"
+        },
+        {
+          "word": "goodbye",
+          "gloss": "再见",
+          "first": false,
+          "mark": "goodbye【再见】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "suppose",
+          "gloss": "推想",
+          "first": false,
+          "mark": "suppose【推想】"
+        },
+        {
+          "word": "anywhere",
+          "gloss": "无论何处",
+          "first": false,
+          "mark": "anywhere【无论何处】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "marriage",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "marriage【婚姻】"
+        },
+        {
+          "word": "security",
+          "gloss": "安全",
+          "first": false,
+          "mark": "security【安全】"
+        },
+        {
+          "word": "attention",
+          "gloss": "注意",
+          "first": false,
+          "mark": "attention【注意】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "completely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "completely【完全地】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "ball",
+          "gloss": "球",
+          "first": false,
+          "mark": "ball【球】"
+        },
+        {
+          "word": "bank",
+          "gloss": "银行",
+          "first": false,
+          "mark": "bank【银行】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "angry",
+          "gloss": "生气的",
+          "first": false,
+          "mark": "angry【生气的】"
+        },
+        {
+          "word": "buddy",
+          "gloss": "好朋友",
+          "first": false,
+          "mark": "buddy【好朋友】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "dress",
+          "gloss": "服装",
+          "first": false,
+          "mark": "dress【服装】"
+        },
+        {
+          "word": "enjoy",
+          "gloss": "享受",
+          "first": false,
+          "mark": "enjoy【享受】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "honor",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honor【荣誉】"
+        },
+        {
+          "word": "lying",
+          "gloss": "说谎",
+          "first": false,
+          "mark": "lying【说谎】"
+        },
+        {
+          "word": "offer",
+          "gloss": "给予",
+          "first": false,
+          "mark": "offer【给予】"
+        },
+        {
+          "word": "peter",
+          "gloss": "逐渐消失",
+          "first": false,
+          "mark": "peter【逐渐消失】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "swear",
+          "gloss": "发誓",
+          "first": false,
+          "mark": "swear【发誓】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "finish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "finish【完成】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "record",
+          "gloss": "记录",
+          "first": false,
+          "mark": "record【记录】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "forgive",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "forgive【原谅】"
+        },
+        {
+          "word": "goodbye",
+          "gloss": "再见",
+          "first": false,
+          "mark": "goodbye【再见】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "message",
+          "gloss": "消息",
+          "first": false,
+          "mark": "message【消息】"
+        },
+        {
+          "word": "anywhere",
+          "gloss": "无论何处",
+          "first": false,
+          "mark": "anywhere【无论何处】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "marriage",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "marriage【婚姻】"
+        },
+        {
+          "word": "security",
+          "gloss": "安全",
+          "first": false,
+          "mark": "security【安全】"
+        },
+        {
+          "word": "attention",
+          "gloss": "注意",
+          "first": false,
+          "mark": "attention【注意】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "seriously",
+          "gloss": "严肃地",
+          "first": false,
+          "mark": "seriously【严肃地】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "ball",
+          "gloss": "球",
+          "first": false,
+          "mark": "ball【球】"
+        },
+        {
+          "word": "bank",
+          "gloss": "银行",
+          "first": false,
+          "mark": "bank【银行】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "angry",
+          "gloss": "生气的",
+          "first": false,
+          "mark": "angry【生气的】"
+        },
+        {
+          "word": "buddy",
+          "gloss": "好朋友",
+          "first": false,
+          "mark": "buddy【好朋友】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "cover",
+          "gloss": "盖子",
+          "first": false,
+          "mark": "cover【盖子】"
+        },
+        {
+          "word": "enjoy",
+          "gloss": "享受",
+          "first": false,
+          "mark": "enjoy【享受】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "honor",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honor【荣誉】"
+        },
+        {
+          "word": "lying",
+          "gloss": "说谎",
+          "first": false,
+          "mark": "lying【说谎】"
+        },
+        {
+          "word": "offer",
+          "gloss": "给予",
+          "first": false,
+          "mark": "offer【给予】"
+        },
+        {
+          "word": "peter",
+          "gloss": "逐渐消失",
+          "first": false,
+          "mark": "peter【逐渐消失】"
+        },
+        {
+          "word": "proud",
+          "gloss": "骄傲的",
+          "first": false,
+          "mark": "proud【骄傲的】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "swear",
+          "gloss": "发誓",
+          "first": false,
+          "mark": "swear【发誓】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "finish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "finish【完成】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "public",
+          "gloss": "公众",
+          "first": false,
+          "mark": "public【公众】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "forgive",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "forgive【原谅】"
+        },
+        {
+          "word": "goodbye",
+          "gloss": "再见",
+          "first": false,
+          "mark": "goodbye【再见】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "message",
+          "gloss": "消息",
+          "first": false,
+          "mark": "message【消息】"
+        },
+        {
+          "word": "suppose",
+          "gloss": "推想",
+          "first": false,
+          "mark": "suppose【推想】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "marriage",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "marriage【婚姻】"
+        },
+        {
+          "word": "security",
+          "gloss": "安全",
+          "first": false,
+          "mark": "security【安全】"
+        },
+        {
+          "word": "attention",
+          "gloss": "注意",
+          "first": false,
+          "mark": "attention【注意】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "seriously",
+          "gloss": "严肃地",
+          "first": false,
+          "mark": "seriously【严肃地】"
+        },
+        {
+          "word": "completely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "completely【完全地】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "ball",
+          "gloss": "球",
+          "first": false,
+          "mark": "ball【球】"
+        },
+        {
+          "word": "bank",
+          "gloss": "银行",
+          "first": false,
+          "mark": "bank【银行】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "angry",
+          "gloss": "生气的",
+          "first": false,
+          "mark": "angry【生气的】"
+        },
+        {
+          "word": "buddy",
+          "gloss": "好朋友",
+          "first": false,
+          "mark": "buddy【好朋友】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "cover",
+          "gloss": "盖子",
+          "first": false,
+          "mark": "cover【盖子】"
+        },
+        {
+          "word": "dress",
+          "gloss": "服装",
+          "first": false,
+          "mark": "dress【服装】"
+        },
+        {
+          "word": "force",
+          "gloss": "力量",
+          "first": false,
+          "mark": "force【力量】"
+        },
+        {
+          "word": "honor",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honor【荣誉】"
+        },
+        {
+          "word": "lying",
+          "gloss": "说谎",
+          "first": false,
+          "mark": "lying【说谎】"
+        },
+        {
+          "word": "offer",
+          "gloss": "给予",
+          "first": false,
+          "mark": "offer【给予】"
+        },
+        {
+          "word": "peter",
+          "gloss": "逐渐消失",
+          "first": false,
+          "mark": "peter【逐渐消失】"
+        },
+        {
+          "word": "proud",
+          "gloss": "骄傲的",
+          "first": false,
+          "mark": "proud【骄傲的】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "swear",
+          "gloss": "发誓",
+          "first": false,
+          "mark": "swear【发誓】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "finish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "finish【完成】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "public",
+          "gloss": "公众",
+          "first": false,
+          "mark": "public【公众】"
+        },
+        {
+          "word": "record",
+          "gloss": "记录",
+          "first": false,
+          "mark": "record【记录】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "forgive",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "forgive【原谅】"
+        },
+        {
+          "word": "goodbye",
+          "gloss": "再见",
+          "first": false,
+          "mark": "goodbye【再见】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "message",
+          "gloss": "消息",
+          "first": false,
+          "mark": "message【消息】"
+        },
+        {
+          "word": "suppose",
+          "gloss": "推想",
+          "first": false,
+          "mark": "suppose【推想】"
+        },
+        {
+          "word": "anywhere",
+          "gloss": "无论何处",
+          "first": false,
+          "mark": "anywhere【无论何处】"
+        },
+        {
+          "word": "marriage",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "marriage【婚姻】"
+        },
+        {
+          "word": "security",
+          "gloss": "安全",
+          "first": false,
+          "mark": "security【安全】"
+        },
+        {
+          "word": "attention",
+          "gloss": "注意",
+          "first": false,
+          "mark": "attention【注意】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "seriously",
+          "gloss": "严肃地",
+          "first": false,
+          "mark": "seriously【严肃地】"
+        },
+        {
+          "word": "completely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "completely【完全地】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "ball",
+          "gloss": "球",
+          "first": false,
+          "mark": "ball【球】"
+        },
+        {
+          "word": "bank",
+          "gloss": "银行",
+          "first": false,
+          "mark": "bank【银行】"
+        },
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "pain",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "pain【痛苦】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "sell",
+          "gloss": "卖",
+          "first": false,
+          "mark": "sell【卖】"
+        },
+        {
+          "word": "angry",
+          "gloss": "生气的",
+          "first": false,
+          "mark": "angry【生气的】"
+        },
+        {
+          "word": "buddy",
+          "gloss": "好朋友",
+          "first": false,
+          "mark": "buddy【好朋友】"
+        },
+        {
+          "word": "chief",
+          "gloss": "领袖",
+          "first": false,
+          "mark": "chief【领袖】"
+        },
+        {
+          "word": "class",
+          "gloss": "班级",
+          "first": false,
+          "mark": "class【班级】"
+        },
+        {
+          "word": "cover",
+          "gloss": "盖子",
+          "first": false,
+          "mark": "cover【盖子】"
+        },
+        {
+          "word": "dress",
+          "gloss": "服装",
+          "first": false,
+          "mark": "dress【服装】"
+        },
+        {
+          "word": "enjoy",
+          "gloss": "享受",
+          "first": false,
+          "mark": "enjoy【享受】"
+        },
+        {
+          "word": "honor",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honor【荣誉】"
+        },
+        {
+          "word": "lying",
+          "gloss": "说谎",
+          "first": false,
+          "mark": "lying【说谎】"
+        },
+        {
+          "word": "offer",
+          "gloss": "给予",
+          "first": false,
+          "mark": "offer【给予】"
+        },
+        {
+          "word": "peter",
+          "gloss": "逐渐消失",
+          "first": false,
+          "mark": "peter【逐渐消失】"
+        },
+        {
+          "word": "proud",
+          "gloss": "骄傲的",
+          "first": false,
+          "mark": "proud【骄傲的】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "finish",
+          "gloss": "完成",
+          "first": false,
+          "mark": "finish【完成】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "public",
+          "gloss": "公众",
+          "first": false,
+          "mark": "public【公众】"
+        },
+        {
+          "word": "record",
+          "gloss": "记录",
+          "first": false,
+          "mark": "record【记录】"
+        },
+        {
+          "word": "strong",
+          "gloss": "强壮的",
+          "first": false,
+          "mark": "strong【强壮的】"
+        },
+        {
+          "word": "forgive",
+          "gloss": "原谅",
+          "first": false,
+          "mark": "forgive【原谅】"
+        },
+        {
+          "word": "goodbye",
+          "gloss": "再见",
+          "first": false,
+          "mark": "goodbye【再见】"
+        },
+        {
+          "word": "history",
+          "gloss": "历史",
+          "first": false,
+          "mark": "history【历史】"
+        },
+        {
+          "word": "message",
+          "gloss": "消息",
+          "first": false,
+          "mark": "message【消息】"
+        },
+        {
+          "word": "suppose",
+          "gloss": "推想",
+          "first": false,
+          "mark": "suppose【推想】"
+        },
+        {
+          "word": "anywhere",
+          "gloss": "无论何处",
+          "first": false,
+          "mark": "anywhere【无论何处】"
+        },
+        {
+          "word": "finished",
+          "gloss": "完成的",
+          "first": false,
+          "mark": "finished【完成的】"
+        },
+        {
+          "word": "security",
+          "gloss": "安全",
+          "first": false,
+          "mark": "security【安全】"
+        },
+        {
+          "word": "attention",
+          "gloss": "注意",
+          "first": false,
+          "mark": "attention【注意】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "seriously",
+          "gloss": "严肃地",
+          "first": false,
+          "mark": "seriously【严肃地】"
+        },
+        {
+          "word": "completely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "completely【完全地】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "ball",
+      "gloss": "球",
+      "first_ch": 2
+    },
+    {
+      "word": "bank",
+      "gloss": "银行",
+      "first_ch": 1
+    },
+    {
+      "word": "busy",
+      "gloss": "忙碌的",
+      "first_ch": 1
+    },
+    {
+      "word": "gold",
+      "gloss": "黄金",
+      "first_ch": 1
+    },
+    {
+      "word": "pain",
+      "gloss": "痛苦",
+      "first_ch": 1
+    },
+    {
+      "word": "rock",
+      "gloss": "岩石",
+      "first_ch": 1
+    },
+    {
+      "word": "sell",
+      "gloss": "卖",
+      "first_ch": 1
+    },
+    {
+      "word": "test",
+      "gloss": "测试",
+      "first_ch": 1
+    },
+    {
+      "word": "angry",
+      "gloss": "生气的",
+      "first_ch": 2
+    },
+    {
+      "word": "buddy",
+      "gloss": "好朋友",
+      "first_ch": 1
+    },
+    {
+      "word": "chief",
+      "gloss": "领袖",
+      "first_ch": 1
+    },
+    {
+      "word": "class",
+      "gloss": "班级",
+      "first_ch": 1
+    },
+    {
+      "word": "cover",
+      "gloss": "盖子",
+      "first_ch": 1
+    },
+    {
+      "word": "dress",
+      "gloss": "服装",
+      "first_ch": 1
+    },
+    {
+      "word": "enjoy",
+      "gloss": "享受",
+      "first_ch": 1
+    },
+    {
+      "word": "force",
+      "gloss": "力量",
+      "first_ch": 1
+    },
+    {
+      "word": "honor",
+      "gloss": "荣誉",
+      "first_ch": 2
+    },
+    {
+      "word": "lying",
+      "gloss": "说谎",
+      "first_ch": 1
+    },
+    {
+      "word": "offer",
+      "gloss": "给予",
+      "first_ch": 1
+    },
+    {
+      "word": "peter",
+      "gloss": "逐渐消失",
+      "first_ch": 1
+    },
+    {
+      "word": "proud",
+      "gloss": "骄傲的",
+      "first_ch": 1
+    },
+    {
+      "word": "quick",
+      "gloss": "快的",
+      "first_ch": 1
+    },
+    {
+      "word": "round",
+      "gloss": "圆",
+      "first_ch": 1
+    },
+    {
+      "word": "swear",
+      "gloss": "发誓",
+      "first_ch": 1
+    },
+    {
+      "word": "crying",
+      "gloss": "叫喊的",
+      "first_ch": 2
+    },
+    {
+      "word": "finish",
+      "gloss": "完成",
+      "first_ch": 1
+    },
+    {
+      "word": "ground",
+      "gloss": "土地",
+      "first_ch": 1
+    },
+    {
+      "word": "needed",
+      "gloss": "需要的",
+      "first_ch": 1
+    },
+    {
+      "word": "public",
+      "gloss": "公众",
+      "first_ch": 1
+    },
+    {
+      "word": "record",
+      "gloss": "记录",
+      "first_ch": 1
+    },
+    {
+      "word": "strong",
+      "gloss": "强壮的",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "forgive",
+      "gloss": "原谅",
+      "first_ch": 2
+    },
+    {
+      "word": "goodbye",
+      "gloss": "再见",
+      "first_ch": 1
+    },
+    {
+      "word": "history",
+      "gloss": "历史",
+      "first_ch": 1
+    },
+    {
+      "word": "message",
+      "gloss": "消息",
+      "first_ch": 1
+    },
+    {
+      "word": "suppose",
+      "gloss": "推想",
+      "first_ch": 1
+    },
+    {
+      "word": "anywhere",
+      "gloss": "无论何处",
+      "first_ch": 1
+    },
+    {
+      "word": "finished",
+      "gloss": "完成的",
+      "first_ch": 1
+    },
+    {
+      "word": "marriage",
+      "gloss": "婚姻",
+      "first_ch": 1
+    },
+    {
+      "word": "security",
+      "gloss": "安全",
+      "first_ch": 2
+    },
+    {
+      "word": "attention",
+      "gloss": "注意",
+      "first_ch": 1
+    },
+    {
+      "word": "detective",
+      "gloss": "侦探",
+      "first_ch": 1
+    },
+    {
+      "word": "seriously",
+      "gloss": "严肃地",
+      "first_ch": 1
+    },
+    {
+      "word": "completely",
+      "gloss": "完全地",
+      "first_ch": 1
+    }
+  ]
+}

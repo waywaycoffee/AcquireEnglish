@@ -1,0 +1,1099 @@
+{
+  "file": "186_重生_那年之前.md",
+  "book_id": "lilinji_1c9967098e1a2bd2",
+  "book_title": "初中考点精练英语词汇（中考）",
+  "novel_title": "那年之前",
+  "genre": "重生",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": true,
+          "mark": "【deaf 聋的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": true,
+          "mark": "【april 四月】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": true,
+          "mark": "【juice 汁】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": true,
+          "mark": "【caught 捕捉】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": true,
+          "mark": "【friday 星期五】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": true,
+          "mark": "【giraffe 长颈鹿】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": true,
+          "mark": "【grandpa 爷爷】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": true,
+          "mark": "【handbag 手提包】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": true,
+          "mark": "【herself 她自己】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": true,
+          "mark": "【baseball 棒球】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": true,
+          "mark": "【children 孩子们】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": true,
+          "mark": "【elephant 象】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": true,
+          "mark": "【fisherman 渔夫】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": true,
+          "mark": "【housework 家务事】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": true,
+          "mark": "【kilometer 公里】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": true,
+          "mark": "【difficulty 困难】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": true,
+          "mark": "【coke 可口可乐】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": true,
+          "mark": "【expensive 昂贵的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "deaf",
+          "gloss": "聋的",
+          "first": false,
+          "mark": "deaf【聋的】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "giraffe",
+          "gloss": "长颈鹿",
+          "first": false,
+          "mark": "giraffe【长颈鹿】"
+        },
+        {
+          "word": "grandpa",
+          "gloss": "爷爷",
+          "first": false,
+          "mark": "grandpa【爷爷】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "herself",
+          "gloss": "她自己",
+          "first": false,
+          "mark": "herself【她自己】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子们",
+          "first": false,
+          "mark": "children【孩子们】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "kilometer",
+          "gloss": "公里",
+          "first": false,
+          "mark": "kilometer【公里】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "coke",
+      "gloss": "可口可乐",
+      "first_ch": 2
+    },
+    {
+      "word": "deaf",
+      "gloss": "聋的",
+      "first_ch": 1
+    },
+    {
+      "word": "april",
+      "gloss": "四月",
+      "first_ch": 1
+    },
+    {
+      "word": "juice",
+      "gloss": "汁",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "caught",
+      "gloss": "捕捉",
+      "first_ch": 1
+    },
+    {
+      "word": "friday",
+      "gloss": "星期五",
+      "first_ch": 1
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 2
+    },
+    {
+      "word": "giraffe",
+      "gloss": "长颈鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "grandpa",
+      "gloss": "爷爷",
+      "first_ch": 1
+    },
+    {
+      "word": "handbag",
+      "gloss": "手提包",
+      "first_ch": 1
+    },
+    {
+      "word": "herself",
+      "gloss": "她自己",
+      "first_ch": 1
+    },
+    {
+      "word": "baseball",
+      "gloss": "棒球",
+      "first_ch": 1
+    },
+    {
+      "word": "children",
+      "gloss": "孩子们",
+      "first_ch": 1
+    },
+    {
+      "word": "elephant",
+      "gloss": "象",
+      "first_ch": 1
+    },
+    {
+      "word": "expensive",
+      "gloss": "昂贵的",
+      "first_ch": 2
+    },
+    {
+      "word": "fisherman",
+      "gloss": "渔夫",
+      "first_ch": 1
+    },
+    {
+      "word": "housework",
+      "gloss": "家务事",
+      "first_ch": 1
+    },
+    {
+      "word": "kilometer",
+      "gloss": "公里",
+      "first_ch": 1
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 1
+    },
+    {
+      "word": "difficulty",
+      "gloss": "困难",
+      "first_ch": 1
+    }
+  ]
+}

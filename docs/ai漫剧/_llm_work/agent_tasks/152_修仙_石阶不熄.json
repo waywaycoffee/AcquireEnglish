@@ -1,0 +1,2180 @@
+{
+  "file": "152_修仙_石阶不熄.md",
+  "book_id": "lilinji_052cb5d62f1d44c7",
+  "book_title": "托业词汇正序版",
+  "novel_title": "石阶不熄",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": true,
+          "mark": "【base on 根据】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": true,
+          "mark": "【burglar 夜贼】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": true,
+          "mark": "【however 无论以何种方】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": true,
+          "mark": "【leaflet 小叶】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": true,
+          "mark": "【adjacent 邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": true,
+          "mark": "【beverage 饮料】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": true,
+          "mark": "【currency 货币】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": true,
+          "mark": "【distract 转移】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": true,
+          "mark": "【monetary 货币的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": true,
+          "mark": "【alleviate 减轻】"
+        },
+        {
+          "word": "appeal to",
+          "gloss": "求助于",
+          "first": true,
+          "mark": "【appeal to 求助于】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": true,
+          "mark": "【arbitrate 仲裁】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": true,
+          "mark": "【celebrity 名人】"
+        },
+        {
+          "word": "concierge",
+          "gloss": "门房",
+          "first": true,
+          "mark": "【concierge 门房】"
+        },
+        {
+          "word": "enroll in",
+          "gloss": "登记",
+          "first": true,
+          "mark": "【enroll in 登记】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": true,
+          "mark": "【competitor 竞争者】"
+        },
+        {
+          "word": "consent to",
+          "gloss": "同意",
+          "first": true,
+          "mark": "【consent to 同意】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": true,
+          "mark": "【functional 功能的】"
+        },
+        {
+          "word": "indulge in",
+          "gloss": "沉迷于",
+          "first": true,
+          "mark": "【indulge in 沉迷于】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": true,
+          "mark": "【managerial 管理的】"
+        },
+        {
+          "word": "persist in",
+          "gloss": "坚持",
+          "first": true,
+          "mark": "【persist in 坚持】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": true,
+          "mark": "【prosperity 繁荣】"
+        },
+        {
+          "word": "feedback on",
+          "gloss": "反馈",
+          "first": true,
+          "mark": "【feedback on 反馈】"
+        },
+        {
+          "word": "be in blossom",
+          "gloss": "开花",
+          "first": true,
+          "mark": "【be in blossom 开花】"
+        },
+        {
+          "word": "interest rate",
+          "gloss": "利率",
+          "first": true,
+          "mark": "【interest rate 利率】"
+        },
+        {
+          "word": "on the market",
+          "gloss": "在出售",
+          "first": true,
+          "mark": "【on the market 在出售】"
+        },
+        {
+          "word": "account number",
+          "gloss": "科目编号",
+          "first": true,
+          "mark": "【account number 科目编号】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": true,
+          "mark": "【emergency room 急诊室】"
+        },
+        {
+          "word": "keep an eye on",
+          "gloss": "密切注意",
+          "first": true,
+          "mark": "【keep an eye on 密切注意】"
+        },
+        {
+          "word": "parent company",
+          "gloss": "总公司",
+          "first": true,
+          "mark": "【parent company 总公司】"
+        },
+        {
+          "word": "be dedicated to",
+          "gloss": "专注于",
+          "first": true,
+          "mark": "【be dedicated to 专注于】"
+        },
+        {
+          "word": "be out of stock",
+          "gloss": "缺货",
+          "first": true,
+          "mark": "【be out of stock 缺货】"
+        },
+        {
+          "word": "at one's expense",
+          "gloss": "自费",
+          "first": true,
+          "mark": "【at one's expense 自费】"
+        },
+        {
+          "word": "be beneficial to",
+          "gloss": "有益于",
+          "first": true,
+          "mark": "【be beneficial to 有益于】"
+        },
+        {
+          "word": "be scheduled for",
+          "gloss": "订于",
+          "first": true,
+          "mark": "【be scheduled for 订于】"
+        },
+        {
+          "word": "convenience store",
+          "gloss": "便利商店",
+          "first": true,
+          "mark": "【convenience store 便利商店】"
+        },
+        {
+          "word": "pay no attention to",
+          "gloss": "疏忽",
+          "first": true,
+          "mark": "【pay no attention to 疏忽】"
+        },
+        {
+          "word": "make an announcement",
+          "gloss": "发布通知",
+          "first": true,
+          "mark": "【make an announcement 发布通知】"
+        },
+        {
+          "word": "focus one's attention on",
+          "gloss": "把注意力集中",
+          "first": true,
+          "mark": "【focus one's attention on 把注意力集中】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": true,
+          "mark": "【demote 使降级】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": true,
+          "mark": "【diabetes 糖尿病】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": true,
+          "mark": "【drugstore 药房】"
+        },
+        {
+          "word": "playwright",
+          "gloss": "剧作家",
+          "first": true,
+          "mark": "【playwright 剧作家】"
+        },
+        {
+          "word": "go into effect",
+          "gloss": "生效",
+          "first": true,
+          "mark": "【go into effect 生效】"
+        },
+        {
+          "word": "collaborate with",
+          "gloss": "私通",
+          "first": true,
+          "mark": "【collaborate with 私通】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "appeal to",
+          "gloss": "求助于",
+          "first": false,
+          "mark": "appeal to【求助于】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "concierge",
+          "gloss": "门房",
+          "first": false,
+          "mark": "concierge【门房】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "consent to",
+          "gloss": "同意",
+          "first": false,
+          "mark": "consent to【同意】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "indulge in",
+          "gloss": "沉迷于",
+          "first": false,
+          "mark": "indulge in【沉迷于】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "persist in",
+          "gloss": "坚持",
+          "first": false,
+          "mark": "persist in【坚持】"
+        },
+        {
+          "word": "feedback on",
+          "gloss": "反馈",
+          "first": false,
+          "mark": "feedback on【反馈】"
+        },
+        {
+          "word": "be in blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "be in blossom【开花】"
+        },
+        {
+          "word": "interest rate",
+          "gloss": "利率",
+          "first": false,
+          "mark": "interest rate【利率】"
+        },
+        {
+          "word": "on the market",
+          "gloss": "在出售",
+          "first": false,
+          "mark": "on the market【在出售】"
+        },
+        {
+          "word": "account number",
+          "gloss": "科目编号",
+          "first": false,
+          "mark": "account number【科目编号】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "parent company",
+          "gloss": "总公司",
+          "first": false,
+          "mark": "parent company【总公司】"
+        },
+        {
+          "word": "be dedicated to",
+          "gloss": "专注于",
+          "first": false,
+          "mark": "be dedicated to【专注于】"
+        },
+        {
+          "word": "be out of stock",
+          "gloss": "缺货",
+          "first": false,
+          "mark": "be out of stock【缺货】"
+        },
+        {
+          "word": "at one's expense",
+          "gloss": "自费",
+          "first": false,
+          "mark": "at one's expense【自费】"
+        },
+        {
+          "word": "be beneficial to",
+          "gloss": "有益于",
+          "first": false,
+          "mark": "be beneficial to【有益于】"
+        },
+        {
+          "word": "be scheduled for",
+          "gloss": "订于",
+          "first": false,
+          "mark": "be scheduled for【订于】"
+        },
+        {
+          "word": "pay no attention to",
+          "gloss": "疏忽",
+          "first": false,
+          "mark": "pay no attention to【疏忽】"
+        },
+        {
+          "word": "make an announcement",
+          "gloss": "发布通知",
+          "first": false,
+          "mark": "make an announcement【发布通知】"
+        },
+        {
+          "word": "focus one's attention on",
+          "gloss": "把注意力集中",
+          "first": false,
+          "mark": "focus one's attention on【把注意力集中】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "appeal to",
+          "gloss": "求助于",
+          "first": false,
+          "mark": "appeal to【求助于】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "concierge",
+          "gloss": "门房",
+          "first": false,
+          "mark": "concierge【门房】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "enroll in",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enroll in【登记】"
+        },
+        {
+          "word": "consent to",
+          "gloss": "同意",
+          "first": false,
+          "mark": "consent to【同意】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "indulge in",
+          "gloss": "沉迷于",
+          "first": false,
+          "mark": "indulge in【沉迷于】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "persist in",
+          "gloss": "坚持",
+          "first": false,
+          "mark": "persist in【坚持】"
+        },
+        {
+          "word": "playwright",
+          "gloss": "剧作家",
+          "first": false,
+          "mark": "playwright【剧作家】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "be in blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "be in blossom【开花】"
+        },
+        {
+          "word": "interest rate",
+          "gloss": "利率",
+          "first": false,
+          "mark": "interest rate【利率】"
+        },
+        {
+          "word": "on the market",
+          "gloss": "在出售",
+          "first": false,
+          "mark": "on the market【在出售】"
+        },
+        {
+          "word": "account number",
+          "gloss": "科目编号",
+          "first": false,
+          "mark": "account number【科目编号】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "go into effect",
+          "gloss": "生效",
+          "first": false,
+          "mark": "go into effect【生效】"
+        },
+        {
+          "word": "keep an eye on",
+          "gloss": "密切注意",
+          "first": false,
+          "mark": "keep an eye on【密切注意】"
+        },
+        {
+          "word": "be dedicated to",
+          "gloss": "专注于",
+          "first": false,
+          "mark": "be dedicated to【专注于】"
+        },
+        {
+          "word": "be out of stock",
+          "gloss": "缺货",
+          "first": false,
+          "mark": "be out of stock【缺货】"
+        },
+        {
+          "word": "at one's expense",
+          "gloss": "自费",
+          "first": false,
+          "mark": "at one's expense【自费】"
+        },
+        {
+          "word": "be beneficial to",
+          "gloss": "有益于",
+          "first": false,
+          "mark": "be beneficial to【有益于】"
+        },
+        {
+          "word": "be scheduled for",
+          "gloss": "订于",
+          "first": false,
+          "mark": "be scheduled for【订于】"
+        },
+        {
+          "word": "collaborate with",
+          "gloss": "私通",
+          "first": false,
+          "mark": "collaborate with【私通】"
+        },
+        {
+          "word": "convenience store",
+          "gloss": "便利商店",
+          "first": false,
+          "mark": "convenience store【便利商店】"
+        },
+        {
+          "word": "make an announcement",
+          "gloss": "发布通知",
+          "first": false,
+          "mark": "make an announcement【发布通知】"
+        },
+        {
+          "word": "focus one's attention on",
+          "gloss": "把注意力集中",
+          "first": false,
+          "mark": "focus one's attention on【把注意力集中】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "appeal to",
+          "gloss": "求助于",
+          "first": false,
+          "mark": "appeal to【求助于】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "concierge",
+          "gloss": "门房",
+          "first": false,
+          "mark": "concierge【门房】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "enroll in",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enroll in【登记】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "indulge in",
+          "gloss": "沉迷于",
+          "first": false,
+          "mark": "indulge in【沉迷于】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "persist in",
+          "gloss": "坚持",
+          "first": false,
+          "mark": "persist in【坚持】"
+        },
+        {
+          "word": "playwright",
+          "gloss": "剧作家",
+          "first": false,
+          "mark": "playwright【剧作家】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "feedback on",
+          "gloss": "反馈",
+          "first": false,
+          "mark": "feedback on【反馈】"
+        },
+        {
+          "word": "interest rate",
+          "gloss": "利率",
+          "first": false,
+          "mark": "interest rate【利率】"
+        },
+        {
+          "word": "on the market",
+          "gloss": "在出售",
+          "first": false,
+          "mark": "on the market【在出售】"
+        },
+        {
+          "word": "account number",
+          "gloss": "科目编号",
+          "first": false,
+          "mark": "account number【科目编号】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "go into effect",
+          "gloss": "生效",
+          "first": false,
+          "mark": "go into effect【生效】"
+        },
+        {
+          "word": "keep an eye on",
+          "gloss": "密切注意",
+          "first": false,
+          "mark": "keep an eye on【密切注意】"
+        },
+        {
+          "word": "parent company",
+          "gloss": "总公司",
+          "first": false,
+          "mark": "parent company【总公司】"
+        },
+        {
+          "word": "be out of stock",
+          "gloss": "缺货",
+          "first": false,
+          "mark": "be out of stock【缺货】"
+        },
+        {
+          "word": "at one's expense",
+          "gloss": "自费",
+          "first": false,
+          "mark": "at one's expense【自费】"
+        },
+        {
+          "word": "be beneficial to",
+          "gloss": "有益于",
+          "first": false,
+          "mark": "be beneficial to【有益于】"
+        },
+        {
+          "word": "be scheduled for",
+          "gloss": "订于",
+          "first": false,
+          "mark": "be scheduled for【订于】"
+        },
+        {
+          "word": "collaborate with",
+          "gloss": "私通",
+          "first": false,
+          "mark": "collaborate with【私通】"
+        },
+        {
+          "word": "convenience store",
+          "gloss": "便利商店",
+          "first": false,
+          "mark": "convenience store【便利商店】"
+        },
+        {
+          "word": "pay no attention to",
+          "gloss": "疏忽",
+          "first": false,
+          "mark": "pay no attention to【疏忽】"
+        },
+        {
+          "word": "focus one's attention on",
+          "gloss": "把注意力集中",
+          "first": false,
+          "mark": "focus one's attention on【把注意力集中】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "concierge",
+          "gloss": "门房",
+          "first": false,
+          "mark": "concierge【门房】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "enroll in",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enroll in【登记】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "consent to",
+          "gloss": "同意",
+          "first": false,
+          "mark": "consent to【同意】"
+        },
+        {
+          "word": "indulge in",
+          "gloss": "沉迷于",
+          "first": false,
+          "mark": "indulge in【沉迷于】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "persist in",
+          "gloss": "坚持",
+          "first": false,
+          "mark": "persist in【坚持】"
+        },
+        {
+          "word": "playwright",
+          "gloss": "剧作家",
+          "first": false,
+          "mark": "playwright【剧作家】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "feedback on",
+          "gloss": "反馈",
+          "first": false,
+          "mark": "feedback on【反馈】"
+        },
+        {
+          "word": "be in blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "be in blossom【开花】"
+        },
+        {
+          "word": "on the market",
+          "gloss": "在出售",
+          "first": false,
+          "mark": "on the market【在出售】"
+        },
+        {
+          "word": "account number",
+          "gloss": "科目编号",
+          "first": false,
+          "mark": "account number【科目编号】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "go into effect",
+          "gloss": "生效",
+          "first": false,
+          "mark": "go into effect【生效】"
+        },
+        {
+          "word": "keep an eye on",
+          "gloss": "密切注意",
+          "first": false,
+          "mark": "keep an eye on【密切注意】"
+        },
+        {
+          "word": "parent company",
+          "gloss": "总公司",
+          "first": false,
+          "mark": "parent company【总公司】"
+        },
+        {
+          "word": "be dedicated to",
+          "gloss": "专注于",
+          "first": false,
+          "mark": "be dedicated to【专注于】"
+        },
+        {
+          "word": "at one's expense",
+          "gloss": "自费",
+          "first": false,
+          "mark": "at one's expense【自费】"
+        },
+        {
+          "word": "be beneficial to",
+          "gloss": "有益于",
+          "first": false,
+          "mark": "be beneficial to【有益于】"
+        },
+        {
+          "word": "be scheduled for",
+          "gloss": "订于",
+          "first": false,
+          "mark": "be scheduled for【订于】"
+        },
+        {
+          "word": "collaborate with",
+          "gloss": "私通",
+          "first": false,
+          "mark": "collaborate with【私通】"
+        },
+        {
+          "word": "convenience store",
+          "gloss": "便利商店",
+          "first": false,
+          "mark": "convenience store【便利商店】"
+        },
+        {
+          "word": "pay no attention to",
+          "gloss": "疏忽",
+          "first": false,
+          "mark": "pay no attention to【疏忽】"
+        },
+        {
+          "word": "make an announcement",
+          "gloss": "发布通知",
+          "first": false,
+          "mark": "make an announcement【发布通知】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "appeal to",
+          "gloss": "求助于",
+          "first": false,
+          "mark": "appeal to【求助于】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "concierge",
+          "gloss": "门房",
+          "first": false,
+          "mark": "concierge【门房】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "enroll in",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enroll in【登记】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "consent to",
+          "gloss": "同意",
+          "first": false,
+          "mark": "consent to【同意】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "persist in",
+          "gloss": "坚持",
+          "first": false,
+          "mark": "persist in【坚持】"
+        },
+        {
+          "word": "playwright",
+          "gloss": "剧作家",
+          "first": false,
+          "mark": "playwright【剧作家】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "feedback on",
+          "gloss": "反馈",
+          "first": false,
+          "mark": "feedback on【反馈】"
+        },
+        {
+          "word": "be in blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "be in blossom【开花】"
+        },
+        {
+          "word": "interest rate",
+          "gloss": "利率",
+          "first": false,
+          "mark": "interest rate【利率】"
+        },
+        {
+          "word": "account number",
+          "gloss": "科目编号",
+          "first": false,
+          "mark": "account number【科目编号】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "go into effect",
+          "gloss": "生效",
+          "first": false,
+          "mark": "go into effect【生效】"
+        },
+        {
+          "word": "keep an eye on",
+          "gloss": "密切注意",
+          "first": false,
+          "mark": "keep an eye on【密切注意】"
+        },
+        {
+          "word": "parent company",
+          "gloss": "总公司",
+          "first": false,
+          "mark": "parent company【总公司】"
+        },
+        {
+          "word": "be dedicated to",
+          "gloss": "专注于",
+          "first": false,
+          "mark": "be dedicated to【专注于】"
+        },
+        {
+          "word": "be out of stock",
+          "gloss": "缺货",
+          "first": false,
+          "mark": "be out of stock【缺货】"
+        },
+        {
+          "word": "be beneficial to",
+          "gloss": "有益于",
+          "first": false,
+          "mark": "be beneficial to【有益于】"
+        },
+        {
+          "word": "be scheduled for",
+          "gloss": "订于",
+          "first": false,
+          "mark": "be scheduled for【订于】"
+        },
+        {
+          "word": "collaborate with",
+          "gloss": "私通",
+          "first": false,
+          "mark": "collaborate with【私通】"
+        },
+        {
+          "word": "convenience store",
+          "gloss": "便利商店",
+          "first": false,
+          "mark": "convenience store【便利商店】"
+        },
+        {
+          "word": "pay no attention to",
+          "gloss": "疏忽",
+          "first": false,
+          "mark": "pay no attention to【疏忽】"
+        },
+        {
+          "word": "make an announcement",
+          "gloss": "发布通知",
+          "first": false,
+          "mark": "make an announcement【发布通知】"
+        },
+        {
+          "word": "focus one's attention on",
+          "gloss": "把注意力集中",
+          "first": false,
+          "mark": "focus one's attention on【把注意力集中】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "appeal to",
+          "gloss": "求助于",
+          "first": false,
+          "mark": "appeal to【求助于】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "concierge",
+          "gloss": "门房",
+          "first": false,
+          "mark": "concierge【门房】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "enroll in",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enroll in【登记】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "consent to",
+          "gloss": "同意",
+          "first": false,
+          "mark": "consent to【同意】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "indulge in",
+          "gloss": "沉迷于",
+          "first": false,
+          "mark": "indulge in【沉迷于】"
+        },
+        {
+          "word": "persist in",
+          "gloss": "坚持",
+          "first": false,
+          "mark": "persist in【坚持】"
+        },
+        {
+          "word": "playwright",
+          "gloss": "剧作家",
+          "first": false,
+          "mark": "playwright【剧作家】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "feedback on",
+          "gloss": "反馈",
+          "first": false,
+          "mark": "feedback on【反馈】"
+        },
+        {
+          "word": "be in blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "be in blossom【开花】"
+        },
+        {
+          "word": "interest rate",
+          "gloss": "利率",
+          "first": false,
+          "mark": "interest rate【利率】"
+        },
+        {
+          "word": "on the market",
+          "gloss": "在出售",
+          "first": false,
+          "mark": "on the market【在出售】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "go into effect",
+          "gloss": "生效",
+          "first": false,
+          "mark": "go into effect【生效】"
+        },
+        {
+          "word": "keep an eye on",
+          "gloss": "密切注意",
+          "first": false,
+          "mark": "keep an eye on【密切注意】"
+        },
+        {
+          "word": "parent company",
+          "gloss": "总公司",
+          "first": false,
+          "mark": "parent company【总公司】"
+        },
+        {
+          "word": "be dedicated to",
+          "gloss": "专注于",
+          "first": false,
+          "mark": "be dedicated to【专注于】"
+        },
+        {
+          "word": "be out of stock",
+          "gloss": "缺货",
+          "first": false,
+          "mark": "be out of stock【缺货】"
+        },
+        {
+          "word": "at one's expense",
+          "gloss": "自费",
+          "first": false,
+          "mark": "at one's expense【自费】"
+        },
+        {
+          "word": "be scheduled for",
+          "gloss": "订于",
+          "first": false,
+          "mark": "be scheduled for【订于】"
+        },
+        {
+          "word": "collaborate with",
+          "gloss": "私通",
+          "first": false,
+          "mark": "collaborate with【私通】"
+        },
+        {
+          "word": "convenience store",
+          "gloss": "便利商店",
+          "first": false,
+          "mark": "convenience store【便利商店】"
+        },
+        {
+          "word": "pay no attention to",
+          "gloss": "疏忽",
+          "first": false,
+          "mark": "pay no attention to【疏忽】"
+        },
+        {
+          "word": "make an announcement",
+          "gloss": "发布通知",
+          "first": false,
+          "mark": "make an announcement【发布通知】"
+        },
+        {
+          "word": "focus one's attention on",
+          "gloss": "把注意力集中",
+          "first": false,
+          "mark": "focus one's attention on【把注意力集中】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "appeal to",
+          "gloss": "求助于",
+          "first": false,
+          "mark": "appeal to【求助于】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "drugstore",
+          "gloss": "药房",
+          "first": false,
+          "mark": "drugstore【药房】"
+        },
+        {
+          "word": "enroll in",
+          "gloss": "登记",
+          "first": false,
+          "mark": "enroll in【登记】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "consent to",
+          "gloss": "同意",
+          "first": false,
+          "mark": "consent to【同意】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "indulge in",
+          "gloss": "沉迷于",
+          "first": false,
+          "mark": "indulge in【沉迷于】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "playwright",
+          "gloss": "剧作家",
+          "first": false,
+          "mark": "playwright【剧作家】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "feedback on",
+          "gloss": "反馈",
+          "first": false,
+          "mark": "feedback on【反馈】"
+        },
+        {
+          "word": "be in blossom",
+          "gloss": "开花",
+          "first": false,
+          "mark": "be in blossom【开花】"
+        },
+        {
+          "word": "interest rate",
+          "gloss": "利率",
+          "first": false,
+          "mark": "interest rate【利率】"
+        },
+        {
+          "word": "on the market",
+          "gloss": "在出售",
+          "first": false,
+          "mark": "on the market【在出售】"
+        },
+        {
+          "word": "account number",
+          "gloss": "科目编号",
+          "first": false,
+          "mark": "account number【科目编号】"
+        },
+        {
+          "word": "go into effect",
+          "gloss": "生效",
+          "first": false,
+          "mark": "go into effect【生效】"
+        },
+        {
+          "word": "keep an eye on",
+          "gloss": "密切注意",
+          "first": false,
+          "mark": "keep an eye on【密切注意】"
+        },
+        {
+          "word": "parent company",
+          "gloss": "总公司",
+          "first": false,
+          "mark": "parent company【总公司】"
+        },
+        {
+          "word": "be dedicated to",
+          "gloss": "专注于",
+          "first": false,
+          "mark": "be dedicated to【专注于】"
+        },
+        {
+          "word": "be out of stock",
+          "gloss": "缺货",
+          "first": false,
+          "mark": "be out of stock【缺货】"
+        },
+        {
+          "word": "at one's expense",
+          "gloss": "自费",
+          "first": false,
+          "mark": "at one's expense【自费】"
+        },
+        {
+          "word": "be beneficial to",
+          "gloss": "有益于",
+          "first": false,
+          "mark": "be beneficial to【有益于】"
+        },
+        {
+          "word": "collaborate with",
+          "gloss": "私通",
+          "first": false,
+          "mark": "collaborate with【私通】"
+        },
+        {
+          "word": "convenience store",
+          "gloss": "便利商店",
+          "first": false,
+          "mark": "convenience store【便利商店】"
+        },
+        {
+          "word": "pay no attention to",
+          "gloss": "疏忽",
+          "first": false,
+          "mark": "pay no attention to【疏忽】"
+        },
+        {
+          "word": "make an announcement",
+          "gloss": "发布通知",
+          "first": false,
+          "mark": "make an announcement【发布通知】"
+        },
+        {
+          "word": "focus one's attention on",
+          "gloss": "把注意力集中",
+          "first": false,
+          "mark": "focus one's attention on【把注意力集中】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "demote",
+      "gloss": "使降级",
+      "first_ch": 2
+    },
+    {
+      "word": "base on",
+      "gloss": "根据",
+      "first_ch": 1
+    },
+    {
+      "word": "burglar",
+      "gloss": "夜贼",
+      "first_ch": 1
+    },
+    {
+      "word": "however",
+      "gloss": "无论以何种方",
+      "first_ch": 1
+    },
+    {
+      "word": "leaflet",
+      "gloss": "小叶",
+      "first_ch": 1
+    },
+    {
+      "word": "adjacent",
+      "gloss": "邻近的",
+      "first_ch": 1
+    },
+    {
+      "word": "beverage",
+      "gloss": "饮料",
+      "first_ch": 1
+    },
+    {
+      "word": "currency",
+      "gloss": "货币",
+      "first_ch": 1
+    },
+    {
+      "word": "diabetes",
+      "gloss": "糖尿病",
+      "first_ch": 2
+    },
+    {
+      "word": "distract",
+      "gloss": "转移",
+      "first_ch": 1
+    },
+    {
+      "word": "monetary",
+      "gloss": "货币的",
+      "first_ch": 1
+    },
+    {
+      "word": "alleviate",
+      "gloss": "减轻",
+      "first_ch": 1
+    },
+    {
+      "word": "appeal to",
+      "gloss": "求助于",
+      "first_ch": 1
+    },
+    {
+      "word": "arbitrate",
+      "gloss": "仲裁",
+      "first_ch": 1
+    },
+    {
+      "word": "celebrity",
+      "gloss": "名人",
+      "first_ch": 1
+    },
+    {
+      "word": "concierge",
+      "gloss": "门房",
+      "first_ch": 1
+    },
+    {
+      "word": "drugstore",
+      "gloss": "药房",
+      "first_ch": 2
+    },
+    {
+      "word": "enroll in",
+      "gloss": "登记",
+      "first_ch": 1
+    },
+    {
+      "word": "competitor",
+      "gloss": "竞争者",
+      "first_ch": 1
+    },
+    {
+      "word": "consent to",
+      "gloss": "同意",
+      "first_ch": 1
+    },
+    {
+      "word": "functional",
+      "gloss": "功能的",
+      "first_ch": 1
+    },
+    {
+      "word": "indulge in",
+      "gloss": "沉迷于",
+      "first_ch": 1
+    },
+    {
+      "word": "managerial",
+      "gloss": "管理的",
+      "first_ch": 1
+    },
+    {
+      "word": "persist in",
+      "gloss": "坚持",
+      "first_ch": 1
+    },
+    {
+      "word": "playwright",
+      "gloss": "剧作家",
+      "first_ch": 2
+    },
+    {
+      "word": "prosperity",
+      "gloss": "繁荣",
+      "first_ch": 1
+    },
+    {
+      "word": "feedback on",
+      "gloss": "反馈",
+      "first_ch": 1
+    },
+    {
+      "word": "be in blossom",
+      "gloss": "开花",
+      "first_ch": 1
+    },
+    {
+      "word": "interest rate",
+      "gloss": "利率",
+      "first_ch": 1
+    },
+    {
+      "word": "on the market",
+      "gloss": "在出售",
+      "first_ch": 1
+    },
+    {
+      "word": "account number",
+      "gloss": "科目编号",
+      "first_ch": 1
+    },
+    {
+      "word": "emergency room",
+      "gloss": "急诊室",
+      "first_ch": 1
+    },
+    {
+      "word": "go into effect",
+      "gloss": "生效",
+      "first_ch": 2
+    },
+    {
+      "word": "keep an eye on",
+      "gloss": "密切注意",
+      "first_ch": 1
+    },
+    {
+      "word": "parent company",
+      "gloss": "总公司",
+      "first_ch": 1
+    },
+    {
+      "word": "be dedicated to",
+      "gloss": "专注于",
+      "first_ch": 1
+    },
+    {
+      "word": "be out of stock",
+      "gloss": "缺货",
+      "first_ch": 1
+    },
+    {
+      "word": "at one's expense",
+      "gloss": "自费",
+      "first_ch": 1
+    },
+    {
+      "word": "be beneficial to",
+      "gloss": "有益于",
+      "first_ch": 1
+    },
+    {
+      "word": "be scheduled for",
+      "gloss": "订于",
+      "first_ch": 1
+    },
+    {
+      "word": "collaborate with",
+      "gloss": "私通",
+      "first_ch": 2
+    },
+    {
+      "word": "convenience store",
+      "gloss": "便利商店",
+      "first_ch": 1
+    },
+    {
+      "word": "pay no attention to",
+      "gloss": "疏忽",
+      "first_ch": 1
+    },
+    {
+      "word": "make an announcement",
+      "gloss": "发布通知",
+      "first_ch": 1
+    },
+    {
+      "word": "focus one's attention on",
+      "gloss": "把注意力集中",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,1663 @@
+{
+  "file": "434_修仙_符箓之外.md",
+  "book_id": "lilinji_ffdef78f3b9f2ec1",
+  "book_title": "星火高中英语词汇乱序版",
+  "novel_title": "符箓之外",
+  "genre": "修仙",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": true,
+          "mark": "【crowd 群众】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": true,
+          "mark": "【ripen 使成熟】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": true,
+          "mark": "【recent 最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": true,
+          "mark": "【remind 提醒】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": true,
+          "mark": "【tricky 狡猾的】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": true,
+          "mark": "【evident 明显的】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": true,
+          "mark": "【foolish 愚蠢的】"
+        },
+        {
+          "word": "rescuer",
+          "gloss": "救助者",
+          "first": true,
+          "mark": "【rescuer 救助者】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": true,
+          "mark": "【useless 无用的】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": true,
+          "mark": "【accuracy 精确度】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": true,
+          "mark": "【employee 雇员】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": true,
+          "mark": "【ignorant 无知的】"
+        },
+        {
+          "word": "importer",
+          "gloss": "进口商",
+          "first": true,
+          "mark": "【importer 进口商】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": true,
+          "mark": "【religion 宗教】"
+        },
+        {
+          "word": "secretly",
+          "gloss": "秘密地",
+          "first": true,
+          "mark": "【secretly 秘密地】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": true,
+          "mark": "【committee 委员会】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": true,
+          "mark": "【developed 发达的】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": true,
+          "mark": "【sorrowful 悲伤的】"
+        },
+        {
+          "word": "supporter",
+          "gloss": "支持者",
+          "first": true,
+          "mark": "【supporter 支持者】"
+        },
+        {
+          "word": "symbolise",
+          "gloss": "象征",
+          "first": true,
+          "mark": "【symbolise 象征】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": true,
+          "mark": "【traveller 旅行者】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": true,
+          "mark": "【assessment 评定】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": true,
+          "mark": "【competitor 竞争者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": true,
+          "mark": "【discourage 阻止】"
+        },
+        {
+          "word": "translator",
+          "gloss": "译者",
+          "first": true,
+          "mark": "【translator 译者】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【bury 埋葬】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": true,
+          "mark": "【courage 勇气】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": true,
+          "mark": "【friction 摩擦】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": true,
+          "mark": "【gradually 逐步地】"
+        },
+        {
+          "word": "liberation",
+          "gloss": "释放",
+          "first": true,
+          "mark": "【liberation 释放】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "rescuer",
+          "gloss": "救助者",
+          "first": false,
+          "mark": "rescuer【救助者】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "importer",
+          "gloss": "进口商",
+          "first": false,
+          "mark": "importer【进口商】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "secretly",
+          "gloss": "秘密地",
+          "first": false,
+          "mark": "secretly【秘密地】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "supporter",
+          "gloss": "支持者",
+          "first": false,
+          "mark": "supporter【支持者】"
+        },
+        {
+          "word": "symbolise",
+          "gloss": "象征",
+          "first": false,
+          "mark": "symbolise【象征】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "rescuer",
+          "gloss": "救助者",
+          "first": false,
+          "mark": "rescuer【救助者】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "secretly",
+          "gloss": "秘密地",
+          "first": false,
+          "mark": "secretly【秘密地】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "symbolise",
+          "gloss": "象征",
+          "first": false,
+          "mark": "symbolise【象征】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "liberation",
+          "gloss": "释放",
+          "first": false,
+          "mark": "liberation【释放】"
+        },
+        {
+          "word": "translator",
+          "gloss": "译者",
+          "first": false,
+          "mark": "translator【译者】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "rescuer",
+          "gloss": "救助者",
+          "first": false,
+          "mark": "rescuer【救助者】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "importer",
+          "gloss": "进口商",
+          "first": false,
+          "mark": "importer【进口商】"
+        },
+        {
+          "word": "secretly",
+          "gloss": "秘密地",
+          "first": false,
+          "mark": "secretly【秘密地】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "supporter",
+          "gloss": "支持者",
+          "first": false,
+          "mark": "supporter【支持者】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "liberation",
+          "gloss": "释放",
+          "first": false,
+          "mark": "liberation【释放】"
+        },
+        {
+          "word": "translator",
+          "gloss": "译者",
+          "first": false,
+          "mark": "translator【译者】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "importer",
+          "gloss": "进口商",
+          "first": false,
+          "mark": "importer【进口商】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "supporter",
+          "gloss": "支持者",
+          "first": false,
+          "mark": "supporter【支持者】"
+        },
+        {
+          "word": "symbolise",
+          "gloss": "象征",
+          "first": false,
+          "mark": "symbolise【象征】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "liberation",
+          "gloss": "释放",
+          "first": false,
+          "mark": "liberation【释放】"
+        },
+        {
+          "word": "translator",
+          "gloss": "译者",
+          "first": false,
+          "mark": "translator【译者】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "rescuer",
+          "gloss": "救助者",
+          "first": false,
+          "mark": "rescuer【救助者】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "importer",
+          "gloss": "进口商",
+          "first": false,
+          "mark": "importer【进口商】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "secretly",
+          "gloss": "秘密地",
+          "first": false,
+          "mark": "secretly【秘密地】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "supporter",
+          "gloss": "支持者",
+          "first": false,
+          "mark": "supporter【支持者】"
+        },
+        {
+          "word": "symbolise",
+          "gloss": "象征",
+          "first": false,
+          "mark": "symbolise【象征】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "liberation",
+          "gloss": "释放",
+          "first": false,
+          "mark": "liberation【释放】"
+        },
+        {
+          "word": "translator",
+          "gloss": "译者",
+          "first": false,
+          "mark": "translator【译者】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "rescuer",
+          "gloss": "救助者",
+          "first": false,
+          "mark": "rescuer【救助者】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "employee",
+          "gloss": "雇员",
+          "first": false,
+          "mark": "employee【雇员】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "importer",
+          "gloss": "进口商",
+          "first": false,
+          "mark": "importer【进口商】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "secretly",
+          "gloss": "秘密地",
+          "first": false,
+          "mark": "secretly【秘密地】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "developed",
+          "gloss": "发达的",
+          "first": false,
+          "mark": "developed【发达的】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "supporter",
+          "gloss": "支持者",
+          "first": false,
+          "mark": "supporter【支持者】"
+        },
+        {
+          "word": "symbolise",
+          "gloss": "象征",
+          "first": false,
+          "mark": "symbolise【象征】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "liberation",
+          "gloss": "释放",
+          "first": false,
+          "mark": "liberation【释放】"
+        },
+        {
+          "word": "translator",
+          "gloss": "译者",
+          "first": false,
+          "mark": "translator【译者】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "ripen",
+          "gloss": "使成熟",
+          "first": false,
+          "mark": "ripen【使成熟】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "rescuer",
+          "gloss": "救助者",
+          "first": false,
+          "mark": "rescuer【救助者】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "importer",
+          "gloss": "进口商",
+          "first": false,
+          "mark": "importer【进口商】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "secretly",
+          "gloss": "秘密地",
+          "first": false,
+          "mark": "secretly【秘密地】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "committee",
+          "gloss": "委员会",
+          "first": false,
+          "mark": "committee【委员会】"
+        },
+        {
+          "word": "gradually",
+          "gloss": "逐步地",
+          "first": false,
+          "mark": "gradually【逐步地】"
+        },
+        {
+          "word": "sorrowful",
+          "gloss": "悲伤的",
+          "first": false,
+          "mark": "sorrowful【悲伤的】"
+        },
+        {
+          "word": "supporter",
+          "gloss": "支持者",
+          "first": false,
+          "mark": "supporter【支持者】"
+        },
+        {
+          "word": "symbolise",
+          "gloss": "象征",
+          "first": false,
+          "mark": "symbolise【象征】"
+        },
+        {
+          "word": "traveller",
+          "gloss": "旅行者",
+          "first": false,
+          "mark": "traveller【旅行者】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "liberation",
+          "gloss": "释放",
+          "first": false,
+          "mark": "liberation【释放】"
+        },
+        {
+          "word": "translator",
+          "gloss": "译者",
+          "first": false,
+          "mark": "translator【译者】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "bury",
+      "gloss": "埋葬",
+      "first_ch": 2
+    },
+    {
+      "word": "crowd",
+      "gloss": "群众",
+      "first_ch": 1
+    },
+    {
+      "word": "ripen",
+      "gloss": "使成熟",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "recent",
+      "gloss": "最近的",
+      "first_ch": 1
+    },
+    {
+      "word": "remind",
+      "gloss": "提醒",
+      "first_ch": 1
+    },
+    {
+      "word": "tricky",
+      "gloss": "狡猾的",
+      "first_ch": 1
+    },
+    {
+      "word": "courage",
+      "gloss": "勇气",
+      "first_ch": 2
+    },
+    {
+      "word": "evident",
+      "gloss": "明显的",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "foolish",
+      "gloss": "愚蠢的",
+      "first_ch": 1
+    },
+    {
+      "word": "rescuer",
+      "gloss": "救助者",
+      "first_ch": 1
+    },
+    {
+      "word": "useless",
+      "gloss": "无用的",
+      "first_ch": 1
+    },
+    {
+      "word": "accuracy",
+      "gloss": "精确度",
+      "first_ch": 1
+    },
+    {
+      "word": "employee",
+      "gloss": "雇员",
+      "first_ch": 1
+    },
+    {
+      "word": "friction",
+      "gloss": "摩擦",
+      "first_ch": 2
+    },
+    {
+      "word": "ignorant",
+      "gloss": "无知的",
+      "first_ch": 1
+    },
+    {
+      "word": "importer",
+      "gloss": "进口商",
+      "first_ch": 1
+    },
+    {
+      "word": "religion",
+      "gloss": "宗教",
+      "first_ch": 1
+    },
+    {
+      "word": "secretly",
+      "gloss": "秘密地",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "committee",
+      "gloss": "委员会",
+      "first_ch": 1
+    },
+    {
+      "word": "developed",
+      "gloss": "发达的",
+      "first_ch": 1
+    },
+    {
+      "word": "gradually",
+      "gloss": "逐步地",
+      "first_ch": 2
+    },
+    {
+      "word": "sorrowful",
+      "gloss": "悲伤的",
+      "first_ch": 1
+    },
+    {
+      "word": "supporter",
+      "gloss": "支持者",
+      "first_ch": 1
+    },
+    {
+      "word": "symbolise",
+      "gloss": "象征",
+      "first_ch": 1
+    },
+    {
+      "word": "traveller",
+      "gloss": "旅行者",
+      "first_ch": 1
+    },
+    {
+      "word": "assessment",
+      "gloss": "评定",
+      "first_ch": 1
+    },
+    {
+      "word": "competitor",
+      "gloss": "竞争者",
+      "first_ch": 1
+    },
+    {
+      "word": "discourage",
+      "gloss": "阻止",
+      "first_ch": 1
+    },
+    {
+      "word": "liberation",
+      "gloss": "释放",
+      "first_ch": 2
+    },
+    {
+      "word": "translator",
+      "gloss": "译者",
+      "first_ch": 1
+    }
+  ]
+}

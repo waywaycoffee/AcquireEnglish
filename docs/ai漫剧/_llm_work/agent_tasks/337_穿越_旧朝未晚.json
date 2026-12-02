@@ -1,0 +1,1099 @@
+{
+  "file": "337_穿越_旧朝未晚.md",
+  "book_id": "lilinji_b92ed4b3c879e529",
+  "book_title": "初中词汇正序版",
+  "novel_title": "旧朝未晚",
+  "genre": "穿越",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": true,
+          "mark": "【menu 菜单】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【aloud 大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": true,
+          "mark": "【april 四月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": true,
+          "mark": "【india 印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": true,
+          "mark": "【march 三月】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": true,
+          "mark": "【museum 博物馆】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": true,
+          "mark": "【grammar 语法】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": true,
+          "mark": "【cupboard 碗柜】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": true,
+          "mark": "【february 二月】"
+        },
+        {
+          "word": "kangaroo",
+          "gloss": "袋鼠",
+          "first": true,
+          "mark": "【kangaroo 袋鼠】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": true,
+          "mark": "【november 十一月】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": true,
+          "mark": "【confident 自信的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": true,
+          "mark": "【everybody 每个人】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": true,
+          "mark": "【housework 家务事】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": true,
+          "mark": "【calculator 计算器】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": true,
+          "mark": "【dictionary 字典】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": true,
+          "mark": "【hers 她的】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": true,
+          "mark": "【itself 它自己】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kangaroo",
+          "gloss": "袋鼠",
+          "first": false,
+          "mark": "kangaroo【袋鼠】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kangaroo",
+          "gloss": "袋鼠",
+          "first": false,
+          "mark": "kangaroo【袋鼠】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kangaroo",
+          "gloss": "袋鼠",
+          "first": false,
+          "mark": "kangaroo【袋鼠】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kangaroo",
+          "gloss": "袋鼠",
+          "first": false,
+          "mark": "kangaroo【袋鼠】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "kangaroo",
+          "gloss": "袋鼠",
+          "first": false,
+          "mark": "kangaroo【袋鼠】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "november",
+          "gloss": "十一月",
+          "first": false,
+          "mark": "november【十一月】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "india",
+          "gloss": "印度",
+          "first": false,
+          "mark": "india【印度】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "cupboard",
+          "gloss": "碗柜",
+          "first": false,
+          "mark": "cupboard【碗柜】"
+        },
+        {
+          "word": "february",
+          "gloss": "二月",
+          "first": false,
+          "mark": "february【二月】"
+        },
+        {
+          "word": "kangaroo",
+          "gloss": "袋鼠",
+          "first": false,
+          "mark": "kangaroo【袋鼠】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "housework",
+          "gloss": "家务事",
+          "first": false,
+          "mark": "housework【家务事】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "hers",
+      "gloss": "她的",
+      "first_ch": 2
+    },
+    {
+      "word": "menu",
+      "gloss": "菜单",
+      "first_ch": 1
+    },
+    {
+      "word": "aloud",
+      "gloss": "大声地",
+      "first_ch": 1
+    },
+    {
+      "word": "april",
+      "gloss": "四月",
+      "first_ch": 1
+    },
+    {
+      "word": "india",
+      "gloss": "印度",
+      "first_ch": 1
+    },
+    {
+      "word": "march",
+      "gloss": "三月",
+      "first_ch": 1
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "itself",
+      "gloss": "它自己",
+      "first_ch": 2
+    },
+    {
+      "word": "museum",
+      "gloss": "博物馆",
+      "first_ch": 1
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 1
+    },
+    {
+      "word": "grammar",
+      "gloss": "语法",
+      "first_ch": 1
+    },
+    {
+      "word": "cupboard",
+      "gloss": "碗柜",
+      "first_ch": 1
+    },
+    {
+      "word": "february",
+      "gloss": "二月",
+      "first_ch": 1
+    },
+    {
+      "word": "kangaroo",
+      "gloss": "袋鼠",
+      "first_ch": 1
+    },
+    {
+      "word": "november",
+      "gloss": "十一月",
+      "first_ch": 1
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 2
+    },
+    {
+      "word": "confident",
+      "gloss": "自信的",
+      "first_ch": 1
+    },
+    {
+      "word": "everybody",
+      "gloss": "每个人",
+      "first_ch": 1
+    },
+    {
+      "word": "housework",
+      "gloss": "家务事",
+      "first_ch": 1
+    },
+    {
+      "word": "calculator",
+      "gloss": "计算器",
+      "first_ch": 1
+    },
+    {
+      "word": "dictionary",
+      "gloss": "字典",
+      "first_ch": 1
+    }
+  ]
+}

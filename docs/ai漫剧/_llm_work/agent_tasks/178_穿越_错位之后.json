@@ -1,0 +1,2180 @@
+{
+  "file": "178_穿越_错位之后.md",
+  "book_id": "lilinji_190655d4fb16db9f",
+  "book_title": "BEC词汇乱序版",
+  "novel_title": "错位之后",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": true,
+          "mark": "【hobby 嗜好】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": true,
+          "mark": "【juice 汁】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": true,
+          "mark": "【bourse 交易所】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": true,
+          "mark": "【hostel 旅社】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【injure 伤害】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": true,
+          "mark": "【lawyer 律师】"
+        },
+        {
+          "word": "lessor",
+          "gloss": "出租人",
+          "first": true,
+          "mark": "【lessor 出租人】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": true,
+          "mark": "【slogan 标语】"
+        },
+        {
+          "word": "deskill",
+          "gloss": "使非技能化",
+          "first": true,
+          "mark": "【deskill 使非技能化】"
+        },
+        {
+          "word": "desktop",
+          "gloss": "桌面",
+          "first": true,
+          "mark": "【desktop 桌面】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": true,
+          "mark": "【haircut 理发】"
+        },
+        {
+          "word": "mailbox",
+          "gloss": "邮箱",
+          "first": true,
+          "mark": "【mailbox 邮箱】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": true,
+          "mark": "【mankind 人类】"
+        },
+        {
+          "word": "odyssey",
+          "gloss": "奥德赛",
+          "first": true,
+          "mark": "【odyssey 奥德赛】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "废除",
+          "first": true,
+          "mark": "【abrogate 废除】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": true,
+          "mark": "【actually 实际上】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": true,
+          "mark": "【beverage 饮料】"
+        },
+        {
+          "word": "bodywork",
+          "gloss": "车体",
+          "first": true,
+          "mark": "【bodywork 车体】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": true,
+          "mark": "【dissuade 劝阻】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": true,
+          "mark": "【earnings 收入】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": true,
+          "mark": "【employer 雇主】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": true,
+          "mark": "【gasoline 汽油】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": true,
+          "mark": "【sensible 可感觉到的东】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": true,
+          "mark": "【announcer 广播员】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": true,
+          "mark": "【confident 自信的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": true,
+          "mark": "【container 集装箱】"
+        },
+        {
+          "word": "flexitime",
+          "gloss": "弹性上班制",
+          "first": true,
+          "mark": "【flexitime 弹性上班制】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": true,
+          "mark": "【fortnight 两星期】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": true,
+          "mark": "【guideline 指导方针】"
+        },
+        {
+          "word": "publicize",
+          "gloss": "宣传",
+          "first": true,
+          "mark": "【publicize 宣传】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": true,
+          "mark": "【sometimes 有时】"
+        },
+        {
+          "word": "transcend",
+          "gloss": "胜过",
+          "first": true,
+          "mark": "【transcend 胜过】"
+        },
+        {
+          "word": "abdication",
+          "gloss": "辞职",
+          "first": true,
+          "mark": "【abdication 辞职】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": true,
+          "mark": "【arbitrator 公断人】"
+        },
+        {
+          "word": "challenger",
+          "gloss": "挑战者",
+          "first": true,
+          "mark": "【challenger 挑战者】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": true,
+          "mark": "【stationery 文具】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": true,
+          "mark": "【typewriter 打字机】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": true,
+          "mark": "【vocational 职业的】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": true,
+          "mark": "【wholesaler 批发商】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cede",
+          "gloss": "放弃",
+          "first": true,
+          "mark": "【cede 放弃】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": true,
+          "mark": "【recent 最近的】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": true,
+          "mark": "【realise 实现】"
+        },
+        {
+          "word": "finances",
+          "gloss": "资产",
+          "first": true,
+          "mark": "【finances 资产】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": true,
+          "mark": "【gratitude 感谢】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": true,
+          "mark": "【memorandum 备忘录】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "lessor",
+          "gloss": "出租人",
+          "first": false,
+          "mark": "lessor【出租人】"
+        },
+        {
+          "word": "deskill",
+          "gloss": "使非技能化",
+          "first": false,
+          "mark": "deskill【使非技能化】"
+        },
+        {
+          "word": "desktop",
+          "gloss": "桌面",
+          "first": false,
+          "mark": "desktop【桌面】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "mailbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "mailbox【邮箱】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "odyssey",
+          "gloss": "奥德赛",
+          "first": false,
+          "mark": "odyssey【奥德赛】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bodywork",
+          "gloss": "车体",
+          "first": false,
+          "mark": "bodywork【车体】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "flexitime",
+          "gloss": "弹性上班制",
+          "first": false,
+          "mark": "flexitime【弹性上班制】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "publicize",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "publicize【宣传】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "transcend",
+          "gloss": "胜过",
+          "first": false,
+          "mark": "transcend【胜过】"
+        },
+        {
+          "word": "abdication",
+          "gloss": "辞职",
+          "first": false,
+          "mark": "abdication【辞职】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        },
+        {
+          "word": "challenger",
+          "gloss": "挑战者",
+          "first": false,
+          "mark": "challenger【挑战者】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cede",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "cede【放弃】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "lessor",
+          "gloss": "出租人",
+          "first": false,
+          "mark": "lessor【出租人】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "desktop",
+          "gloss": "桌面",
+          "first": false,
+          "mark": "desktop【桌面】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "mailbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "mailbox【邮箱】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "odyssey",
+          "gloss": "奥德赛",
+          "first": false,
+          "mark": "odyssey【奥德赛】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abrogate【废除】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bodywork",
+          "gloss": "车体",
+          "first": false,
+          "mark": "bodywork【车体】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "finances",
+          "gloss": "资产",
+          "first": false,
+          "mark": "finances【资产】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "flexitime",
+          "gloss": "弹性上班制",
+          "first": false,
+          "mark": "flexitime【弹性上班制】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "transcend",
+          "gloss": "胜过",
+          "first": false,
+          "mark": "transcend【胜过】"
+        },
+        {
+          "word": "abdication",
+          "gloss": "辞职",
+          "first": false,
+          "mark": "abdication【辞职】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        },
+        {
+          "word": "challenger",
+          "gloss": "挑战者",
+          "first": false,
+          "mark": "challenger【挑战者】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cede",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "cede【放弃】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "lessor",
+          "gloss": "出租人",
+          "first": false,
+          "mark": "lessor【出租人】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "deskill",
+          "gloss": "使非技能化",
+          "first": false,
+          "mark": "deskill【使非技能化】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "mailbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "mailbox【邮箱】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "odyssey",
+          "gloss": "奥德赛",
+          "first": false,
+          "mark": "odyssey【奥德赛】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abrogate【废除】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "bodywork",
+          "gloss": "车体",
+          "first": false,
+          "mark": "bodywork【车体】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "finances",
+          "gloss": "资产",
+          "first": false,
+          "mark": "finances【资产】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "flexitime",
+          "gloss": "弹性上班制",
+          "first": false,
+          "mark": "flexitime【弹性上班制】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "publicize",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "publicize【宣传】"
+        },
+        {
+          "word": "transcend",
+          "gloss": "胜过",
+          "first": false,
+          "mark": "transcend【胜过】"
+        },
+        {
+          "word": "abdication",
+          "gloss": "辞职",
+          "first": false,
+          "mark": "abdication【辞职】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        },
+        {
+          "word": "challenger",
+          "gloss": "挑战者",
+          "first": false,
+          "mark": "challenger【挑战者】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cede",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "cede【放弃】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "lessor",
+          "gloss": "出租人",
+          "first": false,
+          "mark": "lessor【出租人】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "deskill",
+          "gloss": "使非技能化",
+          "first": false,
+          "mark": "deskill【使非技能化】"
+        },
+        {
+          "word": "desktop",
+          "gloss": "桌面",
+          "first": false,
+          "mark": "desktop【桌面】"
+        },
+        {
+          "word": "mailbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "mailbox【邮箱】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "odyssey",
+          "gloss": "奥德赛",
+          "first": false,
+          "mark": "odyssey【奥德赛】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abrogate【废除】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "finances",
+          "gloss": "资产",
+          "first": false,
+          "mark": "finances【资产】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "flexitime",
+          "gloss": "弹性上班制",
+          "first": false,
+          "mark": "flexitime【弹性上班制】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "publicize",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "publicize【宣传】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "abdication",
+          "gloss": "辞职",
+          "first": false,
+          "mark": "abdication【辞职】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        },
+        {
+          "word": "challenger",
+          "gloss": "挑战者",
+          "first": false,
+          "mark": "challenger【挑战者】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cede",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "cede【放弃】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "lessor",
+          "gloss": "出租人",
+          "first": false,
+          "mark": "lessor【出租人】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "deskill",
+          "gloss": "使非技能化",
+          "first": false,
+          "mark": "deskill【使非技能化】"
+        },
+        {
+          "word": "desktop",
+          "gloss": "桌面",
+          "first": false,
+          "mark": "desktop【桌面】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "odyssey",
+          "gloss": "奥德赛",
+          "first": false,
+          "mark": "odyssey【奥德赛】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abrogate【废除】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bodywork",
+          "gloss": "车体",
+          "first": false,
+          "mark": "bodywork【车体】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "finances",
+          "gloss": "资产",
+          "first": false,
+          "mark": "finances【资产】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "flexitime",
+          "gloss": "弹性上班制",
+          "first": false,
+          "mark": "flexitime【弹性上班制】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "publicize",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "publicize【宣传】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "transcend",
+          "gloss": "胜过",
+          "first": false,
+          "mark": "transcend【胜过】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        },
+        {
+          "word": "challenger",
+          "gloss": "挑战者",
+          "first": false,
+          "mark": "challenger【挑战者】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cede",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "cede【放弃】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "lessor",
+          "gloss": "出租人",
+          "first": false,
+          "mark": "lessor【出租人】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "deskill",
+          "gloss": "使非技能化",
+          "first": false,
+          "mark": "deskill【使非技能化】"
+        },
+        {
+          "word": "desktop",
+          "gloss": "桌面",
+          "first": false,
+          "mark": "desktop【桌面】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "mailbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "mailbox【邮箱】"
+        },
+        {
+          "word": "odyssey",
+          "gloss": "奥德赛",
+          "first": false,
+          "mark": "odyssey【奥德赛】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abrogate【废除】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bodywork",
+          "gloss": "车体",
+          "first": false,
+          "mark": "bodywork【车体】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "finances",
+          "gloss": "资产",
+          "first": false,
+          "mark": "finances【资产】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "publicize",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "publicize【宣传】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "transcend",
+          "gloss": "胜过",
+          "first": false,
+          "mark": "transcend【胜过】"
+        },
+        {
+          "word": "abdication",
+          "gloss": "辞职",
+          "first": false,
+          "mark": "abdication【辞职】"
+        },
+        {
+          "word": "challenger",
+          "gloss": "挑战者",
+          "first": false,
+          "mark": "challenger【挑战者】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cede",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "cede【放弃】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "deskill",
+          "gloss": "使非技能化",
+          "first": false,
+          "mark": "deskill【使非技能化】"
+        },
+        {
+          "word": "desktop",
+          "gloss": "桌面",
+          "first": false,
+          "mark": "desktop【桌面】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "mailbox",
+          "gloss": "邮箱",
+          "first": false,
+          "mark": "mailbox【邮箱】"
+        },
+        {
+          "word": "mankind",
+          "gloss": "人类",
+          "first": false,
+          "mark": "mankind【人类】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abrogate【废除】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bodywork",
+          "gloss": "车体",
+          "first": false,
+          "mark": "bodywork【车体】"
+        },
+        {
+          "word": "dissuade",
+          "gloss": "劝阻",
+          "first": false,
+          "mark": "dissuade【劝阻】"
+        },
+        {
+          "word": "earnings",
+          "gloss": "收入",
+          "first": false,
+          "mark": "earnings【收入】"
+        },
+        {
+          "word": "finances",
+          "gloss": "资产",
+          "first": false,
+          "mark": "finances【资产】"
+        },
+        {
+          "word": "gasoline",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "gasoline【汽油】"
+        },
+        {
+          "word": "sensible",
+          "gloss": "可感觉到的东",
+          "first": false,
+          "mark": "sensible【可感觉到的东】"
+        },
+        {
+          "word": "announcer",
+          "gloss": "广播员",
+          "first": false,
+          "mark": "announcer【广播员】"
+        },
+        {
+          "word": "confident",
+          "gloss": "自信的",
+          "first": false,
+          "mark": "confident【自信的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "flexitime",
+          "gloss": "弹性上班制",
+          "first": false,
+          "mark": "flexitime【弹性上班制】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感谢",
+          "first": false,
+          "mark": "gratitude【感谢】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "publicize",
+          "gloss": "宣传",
+          "first": false,
+          "mark": "publicize【宣传】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "transcend",
+          "gloss": "胜过",
+          "first": false,
+          "mark": "transcend【胜过】"
+        },
+        {
+          "word": "abdication",
+          "gloss": "辞职",
+          "first": false,
+          "mark": "abdication【辞职】"
+        },
+        {
+          "word": "arbitrator",
+          "gloss": "公断人",
+          "first": false,
+          "mark": "arbitrator【公断人】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        },
+        {
+          "word": "typewriter",
+          "gloss": "打字机",
+          "first": false,
+          "mark": "typewriter【打字机】"
+        },
+        {
+          "word": "vocational",
+          "gloss": "职业的",
+          "first": false,
+          "mark": "vocational【职业的】"
+        },
+        {
+          "word": "wholesaler",
+          "gloss": "批发商",
+          "first": false,
+          "mark": "wholesaler【批发商】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cede",
+      "gloss": "放弃",
+      "first_ch": 2
+    },
+    {
+      "word": "hobby",
+      "gloss": "嗜好",
+      "first_ch": 1
+    },
+    {
+      "word": "juice",
+      "gloss": "汁",
+      "first_ch": 1
+    },
+    {
+      "word": "bourse",
+      "gloss": "交易所",
+      "first_ch": 1
+    },
+    {
+      "word": "hostel",
+      "gloss": "旅社",
+      "first_ch": 1
+    },
+    {
+      "word": "injure",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "lawyer",
+      "gloss": "律师",
+      "first_ch": 1
+    },
+    {
+      "word": "lessor",
+      "gloss": "出租人",
+      "first_ch": 1
+    },
+    {
+      "word": "recent",
+      "gloss": "最近的",
+      "first_ch": 2
+    },
+    {
+      "word": "slogan",
+      "gloss": "标语",
+      "first_ch": 1
+    },
+    {
+      "word": "deskill",
+      "gloss": "使非技能化",
+      "first_ch": 1
+    },
+    {
+      "word": "desktop",
+      "gloss": "桌面",
+      "first_ch": 1
+    },
+    {
+      "word": "haircut",
+      "gloss": "理发",
+      "first_ch": 1
+    },
+    {
+      "word": "mailbox",
+      "gloss": "邮箱",
+      "first_ch": 1
+    },
+    {
+      "word": "mankind",
+      "gloss": "人类",
+      "first_ch": 1
+    },
+    {
+      "word": "odyssey",
+      "gloss": "奥德赛",
+      "first_ch": 1
+    },
+    {
+      "word": "realise",
+      "gloss": "实现",
+      "first_ch": 2
+    },
+    {
+      "word": "abrogate",
+      "gloss": "废除",
+      "first_ch": 1
+    },
+    {
+      "word": "actually",
+      "gloss": "实际上",
+      "first_ch": 1
+    },
+    {
+      "word": "beverage",
+      "gloss": "饮料",
+      "first_ch": 1
+    },
+    {
+      "word": "bodywork",
+      "gloss": "车体",
+      "first_ch": 1
+    },
+    {
+      "word": "dissuade",
+      "gloss": "劝阻",
+      "first_ch": 1
+    },
+    {
+      "word": "earnings",
+      "gloss": "收入",
+      "first_ch": 1
+    },
+    {
+      "word": "employer",
+      "gloss": "雇主",
+      "first_ch": 1
+    },
+    {
+      "word": "finances",
+      "gloss": "资产",
+      "first_ch": 2
+    },
+    {
+      "word": "gasoline",
+      "gloss": "汽油",
+      "first_ch": 1
+    },
+    {
+      "word": "sensible",
+      "gloss": "可感觉到的东",
+      "first_ch": 1
+    },
+    {
+      "word": "announcer",
+      "gloss": "广播员",
+      "first_ch": 1
+    },
+    {
+      "word": "confident",
+      "gloss": "自信的",
+      "first_ch": 1
+    },
+    {
+      "word": "container",
+      "gloss": "集装箱",
+      "first_ch": 1
+    },
+    {
+      "word": "flexitime",
+      "gloss": "弹性上班制",
+      "first_ch": 1
+    },
+    {
+      "word": "fortnight",
+      "gloss": "两星期",
+      "first_ch": 1
+    },
+    {
+      "word": "gratitude",
+      "gloss": "感谢",
+      "first_ch": 2
+    },
+    {
+      "word": "guideline",
+      "gloss": "指导方针",
+      "first_ch": 1
+    },
+    {
+      "word": "publicize",
+      "gloss": "宣传",
+      "first_ch": 1
+    },
+    {
+      "word": "sometimes",
+      "gloss": "有时",
+      "first_ch": 1
+    },
+    {
+      "word": "transcend",
+      "gloss": "胜过",
+      "first_ch": 1
+    },
+    {
+      "word": "abdication",
+      "gloss": "辞职",
+      "first_ch": 1
+    },
+    {
+      "word": "arbitrator",
+      "gloss": "公断人",
+      "first_ch": 1
+    },
+    {
+      "word": "challenger",
+      "gloss": "挑战者",
+      "first_ch": 1
+    },
+    {
+      "word": "memorandum",
+      "gloss": "备忘录",
+      "first_ch": 2
+    },
+    {
+      "word": "stationery",
+      "gloss": "文具",
+      "first_ch": 1
+    },
+    {
+      "word": "typewriter",
+      "gloss": "打字机",
+      "first_ch": 1
+    },
+    {
+      "word": "vocational",
+      "gloss": "职业的",
+      "first_ch": 1
+    },
+    {
+      "word": "wholesaler",
+      "gloss": "批发商",
+      "first_ch": 1
+    }
+  ]
+}

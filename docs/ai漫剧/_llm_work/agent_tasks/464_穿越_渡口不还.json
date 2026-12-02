@@ -1,0 +1,2744 @@
+{
+  "file": "464_穿越_渡口不还.md",
+  "book_id": "word_atlas_c1",
+  "book_title": "情景插画词书 · C1",
+  "novel_title": "渡口不还",
+  "genre": "穿越",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": true,
+          "mark": "【adorn 装饰】"
+        },
+        {
+          "word": "gaudy",
+          "gloss": "俗艳的",
+          "first": true,
+          "mark": "【gaudy 俗艳的】"
+        },
+        {
+          "word": "opium",
+          "gloss": "鸦片",
+          "first": true,
+          "mark": "【opium 鸦片】"
+        },
+        {
+          "word": "peril",
+          "gloss": "严重危险",
+          "first": true,
+          "mark": "【peril 严重危险】"
+        },
+        {
+          "word": "prose",
+          "gloss": "散文",
+          "first": true,
+          "mark": "【prose 散文】"
+        },
+        {
+          "word": "valve",
+          "gloss": "阀",
+          "first": true,
+          "mark": "【valve 阀】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": true,
+          "mark": "【advent 出现】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": true,
+          "mark": "【compel 迫使】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": true,
+          "mark": "【consul 领事】"
+        },
+        {
+          "word": "embryo",
+          "gloss": "胚胎",
+          "first": true,
+          "mark": "【embryo 胚胎】"
+        },
+        {
+          "word": "hinder",
+          "gloss": "阻碍",
+          "first": true,
+          "mark": "【hinder 阻碍】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": true,
+          "mark": "【lethal 致命的】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": true,
+          "mark": "【morale 士气】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": true,
+          "mark": "【outlay 支出】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": true,
+          "mark": "【truant 逃学者】"
+        },
+        {
+          "word": "eminent",
+          "gloss": "杰出且受尊敬",
+          "first": true,
+          "mark": "【eminent 杰出且受尊敬】"
+        },
+        {
+          "word": "incense",
+          "gloss": "香",
+          "first": true,
+          "mark": "【incense 香】"
+        },
+        {
+          "word": "inflict",
+          "gloss": "使遭受",
+          "first": true,
+          "mark": "【inflict 使遭受】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": true,
+          "mark": "【manhole 检修孔】"
+        },
+        {
+          "word": "monarch",
+          "gloss": "君主",
+          "first": true,
+          "mark": "【monarch 君主】"
+        },
+        {
+          "word": "panther",
+          "gloss": "黑豹",
+          "first": true,
+          "mark": "【panther 黑豹】"
+        },
+        {
+          "word": "procure",
+          "gloss": "设法获得",
+          "first": true,
+          "mark": "【procure 设法获得】"
+        },
+        {
+          "word": "tigress",
+          "gloss": "雌虎",
+          "first": true,
+          "mark": "【tigress 雌虎】"
+        },
+        {
+          "word": "utilise",
+          "gloss": "利用",
+          "first": true,
+          "mark": "【utilise 利用】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": true,
+          "mark": "【adjacent 相邻的】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "逐步侵占",
+          "first": true,
+          "mark": "【encroach 逐步侵占】"
+        },
+        {
+          "word": "envisage",
+          "gloss": "设想",
+          "first": true,
+          "mark": "【envisage 设想】"
+        },
+        {
+          "word": "esthetic",
+          "gloss": "审美的",
+          "first": true,
+          "mark": "【esthetic 审美的】"
+        },
+        {
+          "word": "genocide",
+          "gloss": "种族灭绝",
+          "first": true,
+          "mark": "【genocide 种族灭绝】"
+        },
+        {
+          "word": "inscribe",
+          "gloss": "题写",
+          "first": true,
+          "mark": "【inscribe 题写】"
+        },
+        {
+          "word": "kerosene",
+          "gloss": "煤油",
+          "first": true,
+          "mark": "【kerosene 煤油】"
+        },
+        {
+          "word": "mangrove",
+          "gloss": "红树",
+          "first": true,
+          "mark": "【mangrove 红树】"
+        },
+        {
+          "word": "mitigate",
+          "gloss": "减轻",
+          "first": true,
+          "mark": "【mitigate 减轻】"
+        },
+        {
+          "word": "platypus",
+          "gloss": "鸭嘴兽",
+          "first": true,
+          "mark": "【platypus 鸭嘴兽】"
+        },
+        {
+          "word": "scornful",
+          "gloss": "轻蔑的",
+          "first": true,
+          "mark": "【scornful 轻蔑的】"
+        },
+        {
+          "word": "traverse",
+          "gloss": "横越",
+          "first": true,
+          "mark": "【traverse 横越】"
+        },
+        {
+          "word": "vocalist",
+          "gloss": "歌手",
+          "first": true,
+          "mark": "【vocalist 歌手】"
+        },
+        {
+          "word": "depletion",
+          "gloss": "消耗",
+          "first": true,
+          "mark": "【depletion 消耗】"
+        },
+        {
+          "word": "feudalism",
+          "gloss": "封建制度",
+          "first": true,
+          "mark": "【feudalism 封建制度】"
+        },
+        {
+          "word": "microcosm",
+          "gloss": "缩影",
+          "first": true,
+          "mark": "【microcosm 缩影】"
+        },
+        {
+          "word": "middleman",
+          "gloss": "中间商",
+          "first": true,
+          "mark": "【middleman 中间商】"
+        },
+        {
+          "word": "pertinent",
+          "gloss": "相关的",
+          "first": true,
+          "mark": "【pertinent 相关的】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "反过来",
+          "first": true,
+          "mark": "【conversely 反过来】"
+        },
+        {
+          "word": "dissatisfy",
+          "gloss": "使不满意",
+          "first": true,
+          "mark": "【dissatisfy 使不满意】"
+        },
+        {
+          "word": "inducement",
+          "gloss": "诱因",
+          "first": true,
+          "mark": "【inducement 诱因】"
+        },
+        {
+          "word": "nomination",
+          "gloss": "提名",
+          "first": true,
+          "mark": "【nomination 提名】"
+        },
+        {
+          "word": "obtainable",
+          "gloss": "可获得的",
+          "first": true,
+          "mark": "【obtainable 可获得的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "永久性",
+          "first": true,
+          "mark": "【permanence 永久性】"
+        },
+        {
+          "word": "regularity",
+          "gloss": "规律性",
+          "first": true,
+          "mark": "【regularity 规律性】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "hoof",
+          "gloss": "蹄",
+          "first": true,
+          "mark": "【hoof 蹄】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": true,
+          "mark": "【allude 间接提及】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": true,
+          "mark": "【outset 开始】"
+        },
+        {
+          "word": "preside",
+          "gloss": "主持",
+          "first": true,
+          "mark": "【preside 主持】"
+        },
+        {
+          "word": "farmhand",
+          "gloss": "农场雇工",
+          "first": true,
+          "mark": "【farmhand 农场雇工】"
+        },
+        {
+          "word": "secluded",
+          "gloss": "僻静的",
+          "first": true,
+          "mark": "【secluded 僻静的】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": true,
+          "mark": "【capitalism 资本主义】"
+        },
+        {
+          "word": "relinquish",
+          "gloss": "放弃",
+          "first": true,
+          "mark": "【relinquish 放弃】"
+        },
+        {
+          "word": "gaudy",
+          "gloss": "俗艳的",
+          "first": false,
+          "mark": "gaudy【俗艳的】"
+        },
+        {
+          "word": "opium",
+          "gloss": "鸦片",
+          "first": false,
+          "mark": "opium【鸦片】"
+        },
+        {
+          "word": "peril",
+          "gloss": "严重危险",
+          "first": false,
+          "mark": "peril【严重危险】"
+        },
+        {
+          "word": "prose",
+          "gloss": "散文",
+          "first": false,
+          "mark": "prose【散文】"
+        },
+        {
+          "word": "valve",
+          "gloss": "阀",
+          "first": false,
+          "mark": "valve【阀】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "embryo",
+          "gloss": "胚胎",
+          "first": false,
+          "mark": "embryo【胚胎】"
+        },
+        {
+          "word": "hinder",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "hinder【阻碍】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "eminent",
+          "gloss": "杰出且受尊敬",
+          "first": false,
+          "mark": "eminent【杰出且受尊敬】"
+        },
+        {
+          "word": "incense",
+          "gloss": "香",
+          "first": false,
+          "mark": "incense【香】"
+        },
+        {
+          "word": "inflict",
+          "gloss": "使遭受",
+          "first": false,
+          "mark": "inflict【使遭受】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "monarch",
+          "gloss": "君主",
+          "first": false,
+          "mark": "monarch【君主】"
+        },
+        {
+          "word": "panther",
+          "gloss": "黑豹",
+          "first": false,
+          "mark": "panther【黑豹】"
+        },
+        {
+          "word": "tigress",
+          "gloss": "雌虎",
+          "first": false,
+          "mark": "tigress【雌虎】"
+        },
+        {
+          "word": "utilise",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilise【利用】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "逐步侵占",
+          "first": false,
+          "mark": "encroach【逐步侵占】"
+        },
+        {
+          "word": "envisage",
+          "gloss": "设想",
+          "first": false,
+          "mark": "envisage【设想】"
+        },
+        {
+          "word": "esthetic",
+          "gloss": "审美的",
+          "first": false,
+          "mark": "esthetic【审美的】"
+        },
+        {
+          "word": "inscribe",
+          "gloss": "题写",
+          "first": false,
+          "mark": "inscribe【题写】"
+        },
+        {
+          "word": "kerosene",
+          "gloss": "煤油",
+          "first": false,
+          "mark": "kerosene【煤油】"
+        },
+        {
+          "word": "mangrove",
+          "gloss": "红树",
+          "first": false,
+          "mark": "mangrove【红树】"
+        },
+        {
+          "word": "mitigate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "mitigate【减轻】"
+        },
+        {
+          "word": "platypus",
+          "gloss": "鸭嘴兽",
+          "first": false,
+          "mark": "platypus【鸭嘴兽】"
+        },
+        {
+          "word": "scornful",
+          "gloss": "轻蔑的",
+          "first": false,
+          "mark": "scornful【轻蔑的】"
+        },
+        {
+          "word": "vocalist",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "vocalist【歌手】"
+        },
+        {
+          "word": "depletion",
+          "gloss": "消耗",
+          "first": false,
+          "mark": "depletion【消耗】"
+        },
+        {
+          "word": "feudalism",
+          "gloss": "封建制度",
+          "first": false,
+          "mark": "feudalism【封建制度】"
+        },
+        {
+          "word": "microcosm",
+          "gloss": "缩影",
+          "first": false,
+          "mark": "microcosm【缩影】"
+        },
+        {
+          "word": "middleman",
+          "gloss": "中间商",
+          "first": false,
+          "mark": "middleman【中间商】"
+        },
+        {
+          "word": "pertinent",
+          "gloss": "相关的",
+          "first": false,
+          "mark": "pertinent【相关的】"
+        },
+        {
+          "word": "dissatisfy",
+          "gloss": "使不满意",
+          "first": false,
+          "mark": "dissatisfy【使不满意】"
+        },
+        {
+          "word": "inducement",
+          "gloss": "诱因",
+          "first": false,
+          "mark": "inducement【诱因】"
+        },
+        {
+          "word": "nomination",
+          "gloss": "提名",
+          "first": false,
+          "mark": "nomination【提名】"
+        },
+        {
+          "word": "obtainable",
+          "gloss": "可获得的",
+          "first": false,
+          "mark": "obtainable【可获得的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "永久性",
+          "first": false,
+          "mark": "permanence【永久性】"
+        },
+        {
+          "word": "regularity",
+          "gloss": "规律性",
+          "first": false,
+          "mark": "regularity【规律性】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "hoof",
+          "gloss": "蹄",
+          "first": false,
+          "mark": "hoof【蹄】"
+        },
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "opium",
+          "gloss": "鸦片",
+          "first": false,
+          "mark": "opium【鸦片】"
+        },
+        {
+          "word": "peril",
+          "gloss": "严重危险",
+          "first": false,
+          "mark": "peril【严重危险】"
+        },
+        {
+          "word": "prose",
+          "gloss": "散文",
+          "first": false,
+          "mark": "prose【散文】"
+        },
+        {
+          "word": "valve",
+          "gloss": "阀",
+          "first": false,
+          "mark": "valve【阀】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "embryo",
+          "gloss": "胚胎",
+          "first": false,
+          "mark": "embryo【胚胎】"
+        },
+        {
+          "word": "hinder",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "hinder【阻碍】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "incense",
+          "gloss": "香",
+          "first": false,
+          "mark": "incense【香】"
+        },
+        {
+          "word": "inflict",
+          "gloss": "使遭受",
+          "first": false,
+          "mark": "inflict【使遭受】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "monarch",
+          "gloss": "君主",
+          "first": false,
+          "mark": "monarch【君主】"
+        },
+        {
+          "word": "panther",
+          "gloss": "黑豹",
+          "first": false,
+          "mark": "panther【黑豹】"
+        },
+        {
+          "word": "preside",
+          "gloss": "主持",
+          "first": false,
+          "mark": "preside【主持】"
+        },
+        {
+          "word": "procure",
+          "gloss": "设法获得",
+          "first": false,
+          "mark": "procure【设法获得】"
+        },
+        {
+          "word": "utilise",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilise【利用】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "逐步侵占",
+          "first": false,
+          "mark": "encroach【逐步侵占】"
+        },
+        {
+          "word": "envisage",
+          "gloss": "设想",
+          "first": false,
+          "mark": "envisage【设想】"
+        },
+        {
+          "word": "esthetic",
+          "gloss": "审美的",
+          "first": false,
+          "mark": "esthetic【审美的】"
+        },
+        {
+          "word": "farmhand",
+          "gloss": "农场雇工",
+          "first": false,
+          "mark": "farmhand【农场雇工】"
+        },
+        {
+          "word": "genocide",
+          "gloss": "种族灭绝",
+          "first": false,
+          "mark": "genocide【种族灭绝】"
+        },
+        {
+          "word": "kerosene",
+          "gloss": "煤油",
+          "first": false,
+          "mark": "kerosene【煤油】"
+        },
+        {
+          "word": "mangrove",
+          "gloss": "红树",
+          "first": false,
+          "mark": "mangrove【红树】"
+        },
+        {
+          "word": "mitigate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "mitigate【减轻】"
+        },
+        {
+          "word": "platypus",
+          "gloss": "鸭嘴兽",
+          "first": false,
+          "mark": "platypus【鸭嘴兽】"
+        },
+        {
+          "word": "scornful",
+          "gloss": "轻蔑的",
+          "first": false,
+          "mark": "scornful【轻蔑的】"
+        },
+        {
+          "word": "secluded",
+          "gloss": "僻静的",
+          "first": false,
+          "mark": "secluded【僻静的】"
+        },
+        {
+          "word": "traverse",
+          "gloss": "横越",
+          "first": false,
+          "mark": "traverse【横越】"
+        },
+        {
+          "word": "depletion",
+          "gloss": "消耗",
+          "first": false,
+          "mark": "depletion【消耗】"
+        },
+        {
+          "word": "feudalism",
+          "gloss": "封建制度",
+          "first": false,
+          "mark": "feudalism【封建制度】"
+        },
+        {
+          "word": "microcosm",
+          "gloss": "缩影",
+          "first": false,
+          "mark": "microcosm【缩影】"
+        },
+        {
+          "word": "middleman",
+          "gloss": "中间商",
+          "first": false,
+          "mark": "middleman【中间商】"
+        },
+        {
+          "word": "pertinent",
+          "gloss": "相关的",
+          "first": false,
+          "mark": "pertinent【相关的】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "反过来",
+          "first": false,
+          "mark": "conversely【反过来】"
+        },
+        {
+          "word": "inducement",
+          "gloss": "诱因",
+          "first": false,
+          "mark": "inducement【诱因】"
+        },
+        {
+          "word": "nomination",
+          "gloss": "提名",
+          "first": false,
+          "mark": "nomination【提名】"
+        },
+        {
+          "word": "obtainable",
+          "gloss": "可获得的",
+          "first": false,
+          "mark": "obtainable【可获得的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "永久性",
+          "first": false,
+          "mark": "permanence【永久性】"
+        },
+        {
+          "word": "regularity",
+          "gloss": "规律性",
+          "first": false,
+          "mark": "regularity【规律性】"
+        },
+        {
+          "word": "relinquish",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "relinquish【放弃】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "hoof",
+          "gloss": "蹄",
+          "first": false,
+          "mark": "hoof【蹄】"
+        },
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "gaudy",
+          "gloss": "俗艳的",
+          "first": false,
+          "mark": "gaudy【俗艳的】"
+        },
+        {
+          "word": "peril",
+          "gloss": "严重危险",
+          "first": false,
+          "mark": "peril【严重危险】"
+        },
+        {
+          "word": "prose",
+          "gloss": "散文",
+          "first": false,
+          "mark": "prose【散文】"
+        },
+        {
+          "word": "valve",
+          "gloss": "阀",
+          "first": false,
+          "mark": "valve【阀】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "hinder",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "hinder【阻碍】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "eminent",
+          "gloss": "杰出且受尊敬",
+          "first": false,
+          "mark": "eminent【杰出且受尊敬】"
+        },
+        {
+          "word": "inflict",
+          "gloss": "使遭受",
+          "first": false,
+          "mark": "inflict【使遭受】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "monarch",
+          "gloss": "君主",
+          "first": false,
+          "mark": "monarch【君主】"
+        },
+        {
+          "word": "panther",
+          "gloss": "黑豹",
+          "first": false,
+          "mark": "panther【黑豹】"
+        },
+        {
+          "word": "preside",
+          "gloss": "主持",
+          "first": false,
+          "mark": "preside【主持】"
+        },
+        {
+          "word": "procure",
+          "gloss": "设法获得",
+          "first": false,
+          "mark": "procure【设法获得】"
+        },
+        {
+          "word": "tigress",
+          "gloss": "雌虎",
+          "first": false,
+          "mark": "tigress【雌虎】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "逐步侵占",
+          "first": false,
+          "mark": "encroach【逐步侵占】"
+        },
+        {
+          "word": "envisage",
+          "gloss": "设想",
+          "first": false,
+          "mark": "envisage【设想】"
+        },
+        {
+          "word": "esthetic",
+          "gloss": "审美的",
+          "first": false,
+          "mark": "esthetic【审美的】"
+        },
+        {
+          "word": "farmhand",
+          "gloss": "农场雇工",
+          "first": false,
+          "mark": "farmhand【农场雇工】"
+        },
+        {
+          "word": "genocide",
+          "gloss": "种族灭绝",
+          "first": false,
+          "mark": "genocide【种族灭绝】"
+        },
+        {
+          "word": "inscribe",
+          "gloss": "题写",
+          "first": false,
+          "mark": "inscribe【题写】"
+        },
+        {
+          "word": "mangrove",
+          "gloss": "红树",
+          "first": false,
+          "mark": "mangrove【红树】"
+        },
+        {
+          "word": "mitigate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "mitigate【减轻】"
+        },
+        {
+          "word": "platypus",
+          "gloss": "鸭嘴兽",
+          "first": false,
+          "mark": "platypus【鸭嘴兽】"
+        },
+        {
+          "word": "scornful",
+          "gloss": "轻蔑的",
+          "first": false,
+          "mark": "scornful【轻蔑的】"
+        },
+        {
+          "word": "secluded",
+          "gloss": "僻静的",
+          "first": false,
+          "mark": "secluded【僻静的】"
+        },
+        {
+          "word": "traverse",
+          "gloss": "横越",
+          "first": false,
+          "mark": "traverse【横越】"
+        },
+        {
+          "word": "vocalist",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "vocalist【歌手】"
+        },
+        {
+          "word": "feudalism",
+          "gloss": "封建制度",
+          "first": false,
+          "mark": "feudalism【封建制度】"
+        },
+        {
+          "word": "microcosm",
+          "gloss": "缩影",
+          "first": false,
+          "mark": "microcosm【缩影】"
+        },
+        {
+          "word": "middleman",
+          "gloss": "中间商",
+          "first": false,
+          "mark": "middleman【中间商】"
+        },
+        {
+          "word": "pertinent",
+          "gloss": "相关的",
+          "first": false,
+          "mark": "pertinent【相关的】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "反过来",
+          "first": false,
+          "mark": "conversely【反过来】"
+        },
+        {
+          "word": "dissatisfy",
+          "gloss": "使不满意",
+          "first": false,
+          "mark": "dissatisfy【使不满意】"
+        },
+        {
+          "word": "nomination",
+          "gloss": "提名",
+          "first": false,
+          "mark": "nomination【提名】"
+        },
+        {
+          "word": "obtainable",
+          "gloss": "可获得的",
+          "first": false,
+          "mark": "obtainable【可获得的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "永久性",
+          "first": false,
+          "mark": "permanence【永久性】"
+        },
+        {
+          "word": "regularity",
+          "gloss": "规律性",
+          "first": false,
+          "mark": "regularity【规律性】"
+        },
+        {
+          "word": "relinquish",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "relinquish【放弃】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "hoof",
+          "gloss": "蹄",
+          "first": false,
+          "mark": "hoof【蹄】"
+        },
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "gaudy",
+          "gloss": "俗艳的",
+          "first": false,
+          "mark": "gaudy【俗艳的】"
+        },
+        {
+          "word": "opium",
+          "gloss": "鸦片",
+          "first": false,
+          "mark": "opium【鸦片】"
+        },
+        {
+          "word": "prose",
+          "gloss": "散文",
+          "first": false,
+          "mark": "prose【散文】"
+        },
+        {
+          "word": "valve",
+          "gloss": "阀",
+          "first": false,
+          "mark": "valve【阀】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "embryo",
+          "gloss": "胚胎",
+          "first": false,
+          "mark": "embryo【胚胎】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "eminent",
+          "gloss": "杰出且受尊敬",
+          "first": false,
+          "mark": "eminent【杰出且受尊敬】"
+        },
+        {
+          "word": "incense",
+          "gloss": "香",
+          "first": false,
+          "mark": "incense【香】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "monarch",
+          "gloss": "君主",
+          "first": false,
+          "mark": "monarch【君主】"
+        },
+        {
+          "word": "panther",
+          "gloss": "黑豹",
+          "first": false,
+          "mark": "panther【黑豹】"
+        },
+        {
+          "word": "preside",
+          "gloss": "主持",
+          "first": false,
+          "mark": "preside【主持】"
+        },
+        {
+          "word": "procure",
+          "gloss": "设法获得",
+          "first": false,
+          "mark": "procure【设法获得】"
+        },
+        {
+          "word": "tigress",
+          "gloss": "雌虎",
+          "first": false,
+          "mark": "tigress【雌虎】"
+        },
+        {
+          "word": "utilise",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilise【利用】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "逐步侵占",
+          "first": false,
+          "mark": "encroach【逐步侵占】"
+        },
+        {
+          "word": "envisage",
+          "gloss": "设想",
+          "first": false,
+          "mark": "envisage【设想】"
+        },
+        {
+          "word": "esthetic",
+          "gloss": "审美的",
+          "first": false,
+          "mark": "esthetic【审美的】"
+        },
+        {
+          "word": "farmhand",
+          "gloss": "农场雇工",
+          "first": false,
+          "mark": "farmhand【农场雇工】"
+        },
+        {
+          "word": "genocide",
+          "gloss": "种族灭绝",
+          "first": false,
+          "mark": "genocide【种族灭绝】"
+        },
+        {
+          "word": "inscribe",
+          "gloss": "题写",
+          "first": false,
+          "mark": "inscribe【题写】"
+        },
+        {
+          "word": "kerosene",
+          "gloss": "煤油",
+          "first": false,
+          "mark": "kerosene【煤油】"
+        },
+        {
+          "word": "mitigate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "mitigate【减轻】"
+        },
+        {
+          "word": "platypus",
+          "gloss": "鸭嘴兽",
+          "first": false,
+          "mark": "platypus【鸭嘴兽】"
+        },
+        {
+          "word": "scornful",
+          "gloss": "轻蔑的",
+          "first": false,
+          "mark": "scornful【轻蔑的】"
+        },
+        {
+          "word": "secluded",
+          "gloss": "僻静的",
+          "first": false,
+          "mark": "secluded【僻静的】"
+        },
+        {
+          "word": "traverse",
+          "gloss": "横越",
+          "first": false,
+          "mark": "traverse【横越】"
+        },
+        {
+          "word": "vocalist",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "vocalist【歌手】"
+        },
+        {
+          "word": "depletion",
+          "gloss": "消耗",
+          "first": false,
+          "mark": "depletion【消耗】"
+        },
+        {
+          "word": "microcosm",
+          "gloss": "缩影",
+          "first": false,
+          "mark": "microcosm【缩影】"
+        },
+        {
+          "word": "middleman",
+          "gloss": "中间商",
+          "first": false,
+          "mark": "middleman【中间商】"
+        },
+        {
+          "word": "pertinent",
+          "gloss": "相关的",
+          "first": false,
+          "mark": "pertinent【相关的】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "反过来",
+          "first": false,
+          "mark": "conversely【反过来】"
+        },
+        {
+          "word": "dissatisfy",
+          "gloss": "使不满意",
+          "first": false,
+          "mark": "dissatisfy【使不满意】"
+        },
+        {
+          "word": "inducement",
+          "gloss": "诱因",
+          "first": false,
+          "mark": "inducement【诱因】"
+        },
+        {
+          "word": "obtainable",
+          "gloss": "可获得的",
+          "first": false,
+          "mark": "obtainable【可获得的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "永久性",
+          "first": false,
+          "mark": "permanence【永久性】"
+        },
+        {
+          "word": "regularity",
+          "gloss": "规律性",
+          "first": false,
+          "mark": "regularity【规律性】"
+        },
+        {
+          "word": "relinquish",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "relinquish【放弃】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "hoof",
+          "gloss": "蹄",
+          "first": false,
+          "mark": "hoof【蹄】"
+        },
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "gaudy",
+          "gloss": "俗艳的",
+          "first": false,
+          "mark": "gaudy【俗艳的】"
+        },
+        {
+          "word": "opium",
+          "gloss": "鸦片",
+          "first": false,
+          "mark": "opium【鸦片】"
+        },
+        {
+          "word": "peril",
+          "gloss": "严重危险",
+          "first": false,
+          "mark": "peril【严重危险】"
+        },
+        {
+          "word": "valve",
+          "gloss": "阀",
+          "first": false,
+          "mark": "valve【阀】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "embryo",
+          "gloss": "胚胎",
+          "first": false,
+          "mark": "embryo【胚胎】"
+        },
+        {
+          "word": "hinder",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "hinder【阻碍】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "eminent",
+          "gloss": "杰出且受尊敬",
+          "first": false,
+          "mark": "eminent【杰出且受尊敬】"
+        },
+        {
+          "word": "incense",
+          "gloss": "香",
+          "first": false,
+          "mark": "incense【香】"
+        },
+        {
+          "word": "inflict",
+          "gloss": "使遭受",
+          "first": false,
+          "mark": "inflict【使遭受】"
+        },
+        {
+          "word": "monarch",
+          "gloss": "君主",
+          "first": false,
+          "mark": "monarch【君主】"
+        },
+        {
+          "word": "panther",
+          "gloss": "黑豹",
+          "first": false,
+          "mark": "panther【黑豹】"
+        },
+        {
+          "word": "preside",
+          "gloss": "主持",
+          "first": false,
+          "mark": "preside【主持】"
+        },
+        {
+          "word": "procure",
+          "gloss": "设法获得",
+          "first": false,
+          "mark": "procure【设法获得】"
+        },
+        {
+          "word": "tigress",
+          "gloss": "雌虎",
+          "first": false,
+          "mark": "tigress【雌虎】"
+        },
+        {
+          "word": "utilise",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilise【利用】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "envisage",
+          "gloss": "设想",
+          "first": false,
+          "mark": "envisage【设想】"
+        },
+        {
+          "word": "esthetic",
+          "gloss": "审美的",
+          "first": false,
+          "mark": "esthetic【审美的】"
+        },
+        {
+          "word": "farmhand",
+          "gloss": "农场雇工",
+          "first": false,
+          "mark": "farmhand【农场雇工】"
+        },
+        {
+          "word": "genocide",
+          "gloss": "种族灭绝",
+          "first": false,
+          "mark": "genocide【种族灭绝】"
+        },
+        {
+          "word": "inscribe",
+          "gloss": "题写",
+          "first": false,
+          "mark": "inscribe【题写】"
+        },
+        {
+          "word": "kerosene",
+          "gloss": "煤油",
+          "first": false,
+          "mark": "kerosene【煤油】"
+        },
+        {
+          "word": "mangrove",
+          "gloss": "红树",
+          "first": false,
+          "mark": "mangrove【红树】"
+        },
+        {
+          "word": "platypus",
+          "gloss": "鸭嘴兽",
+          "first": false,
+          "mark": "platypus【鸭嘴兽】"
+        },
+        {
+          "word": "scornful",
+          "gloss": "轻蔑的",
+          "first": false,
+          "mark": "scornful【轻蔑的】"
+        },
+        {
+          "word": "secluded",
+          "gloss": "僻静的",
+          "first": false,
+          "mark": "secluded【僻静的】"
+        },
+        {
+          "word": "traverse",
+          "gloss": "横越",
+          "first": false,
+          "mark": "traverse【横越】"
+        },
+        {
+          "word": "vocalist",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "vocalist【歌手】"
+        },
+        {
+          "word": "depletion",
+          "gloss": "消耗",
+          "first": false,
+          "mark": "depletion【消耗】"
+        },
+        {
+          "word": "feudalism",
+          "gloss": "封建制度",
+          "first": false,
+          "mark": "feudalism【封建制度】"
+        },
+        {
+          "word": "middleman",
+          "gloss": "中间商",
+          "first": false,
+          "mark": "middleman【中间商】"
+        },
+        {
+          "word": "pertinent",
+          "gloss": "相关的",
+          "first": false,
+          "mark": "pertinent【相关的】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "反过来",
+          "first": false,
+          "mark": "conversely【反过来】"
+        },
+        {
+          "word": "dissatisfy",
+          "gloss": "使不满意",
+          "first": false,
+          "mark": "dissatisfy【使不满意】"
+        },
+        {
+          "word": "inducement",
+          "gloss": "诱因",
+          "first": false,
+          "mark": "inducement【诱因】"
+        },
+        {
+          "word": "nomination",
+          "gloss": "提名",
+          "first": false,
+          "mark": "nomination【提名】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "永久性",
+          "first": false,
+          "mark": "permanence【永久性】"
+        },
+        {
+          "word": "regularity",
+          "gloss": "规律性",
+          "first": false,
+          "mark": "regularity【规律性】"
+        },
+        {
+          "word": "relinquish",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "relinquish【放弃】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "hoof",
+          "gloss": "蹄",
+          "first": false,
+          "mark": "hoof【蹄】"
+        },
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "gaudy",
+          "gloss": "俗艳的",
+          "first": false,
+          "mark": "gaudy【俗艳的】"
+        },
+        {
+          "word": "opium",
+          "gloss": "鸦片",
+          "first": false,
+          "mark": "opium【鸦片】"
+        },
+        {
+          "word": "peril",
+          "gloss": "严重危险",
+          "first": false,
+          "mark": "peril【严重危险】"
+        },
+        {
+          "word": "prose",
+          "gloss": "散文",
+          "first": false,
+          "mark": "prose【散文】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "embryo",
+          "gloss": "胚胎",
+          "first": false,
+          "mark": "embryo【胚胎】"
+        },
+        {
+          "word": "hinder",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "hinder【阻碍】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "eminent",
+          "gloss": "杰出且受尊敬",
+          "first": false,
+          "mark": "eminent【杰出且受尊敬】"
+        },
+        {
+          "word": "incense",
+          "gloss": "香",
+          "first": false,
+          "mark": "incense【香】"
+        },
+        {
+          "word": "inflict",
+          "gloss": "使遭受",
+          "first": false,
+          "mark": "inflict【使遭受】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "panther",
+          "gloss": "黑豹",
+          "first": false,
+          "mark": "panther【黑豹】"
+        },
+        {
+          "word": "preside",
+          "gloss": "主持",
+          "first": false,
+          "mark": "preside【主持】"
+        },
+        {
+          "word": "procure",
+          "gloss": "设法获得",
+          "first": false,
+          "mark": "procure【设法获得】"
+        },
+        {
+          "word": "tigress",
+          "gloss": "雌虎",
+          "first": false,
+          "mark": "tigress【雌虎】"
+        },
+        {
+          "word": "utilise",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilise【利用】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "逐步侵占",
+          "first": false,
+          "mark": "encroach【逐步侵占】"
+        },
+        {
+          "word": "esthetic",
+          "gloss": "审美的",
+          "first": false,
+          "mark": "esthetic【审美的】"
+        },
+        {
+          "word": "farmhand",
+          "gloss": "农场雇工",
+          "first": false,
+          "mark": "farmhand【农场雇工】"
+        },
+        {
+          "word": "genocide",
+          "gloss": "种族灭绝",
+          "first": false,
+          "mark": "genocide【种族灭绝】"
+        },
+        {
+          "word": "inscribe",
+          "gloss": "题写",
+          "first": false,
+          "mark": "inscribe【题写】"
+        },
+        {
+          "word": "kerosene",
+          "gloss": "煤油",
+          "first": false,
+          "mark": "kerosene【煤油】"
+        },
+        {
+          "word": "mangrove",
+          "gloss": "红树",
+          "first": false,
+          "mark": "mangrove【红树】"
+        },
+        {
+          "word": "mitigate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "mitigate【减轻】"
+        },
+        {
+          "word": "scornful",
+          "gloss": "轻蔑的",
+          "first": false,
+          "mark": "scornful【轻蔑的】"
+        },
+        {
+          "word": "secluded",
+          "gloss": "僻静的",
+          "first": false,
+          "mark": "secluded【僻静的】"
+        },
+        {
+          "word": "traverse",
+          "gloss": "横越",
+          "first": false,
+          "mark": "traverse【横越】"
+        },
+        {
+          "word": "vocalist",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "vocalist【歌手】"
+        },
+        {
+          "word": "depletion",
+          "gloss": "消耗",
+          "first": false,
+          "mark": "depletion【消耗】"
+        },
+        {
+          "word": "feudalism",
+          "gloss": "封建制度",
+          "first": false,
+          "mark": "feudalism【封建制度】"
+        },
+        {
+          "word": "microcosm",
+          "gloss": "缩影",
+          "first": false,
+          "mark": "microcosm【缩影】"
+        },
+        {
+          "word": "pertinent",
+          "gloss": "相关的",
+          "first": false,
+          "mark": "pertinent【相关的】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "反过来",
+          "first": false,
+          "mark": "conversely【反过来】"
+        },
+        {
+          "word": "dissatisfy",
+          "gloss": "使不满意",
+          "first": false,
+          "mark": "dissatisfy【使不满意】"
+        },
+        {
+          "word": "inducement",
+          "gloss": "诱因",
+          "first": false,
+          "mark": "inducement【诱因】"
+        },
+        {
+          "word": "nomination",
+          "gloss": "提名",
+          "first": false,
+          "mark": "nomination【提名】"
+        },
+        {
+          "word": "obtainable",
+          "gloss": "可获得的",
+          "first": false,
+          "mark": "obtainable【可获得的】"
+        },
+        {
+          "word": "regularity",
+          "gloss": "规律性",
+          "first": false,
+          "mark": "regularity【规律性】"
+        },
+        {
+          "word": "relinquish",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "relinquish【放弃】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "hoof",
+          "gloss": "蹄",
+          "first": false,
+          "mark": "hoof【蹄】"
+        },
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "gaudy",
+          "gloss": "俗艳的",
+          "first": false,
+          "mark": "gaudy【俗艳的】"
+        },
+        {
+          "word": "opium",
+          "gloss": "鸦片",
+          "first": false,
+          "mark": "opium【鸦片】"
+        },
+        {
+          "word": "peril",
+          "gloss": "严重危险",
+          "first": false,
+          "mark": "peril【严重危险】"
+        },
+        {
+          "word": "prose",
+          "gloss": "散文",
+          "first": false,
+          "mark": "prose【散文】"
+        },
+        {
+          "word": "valve",
+          "gloss": "阀",
+          "first": false,
+          "mark": "valve【阀】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "embryo",
+          "gloss": "胚胎",
+          "first": false,
+          "mark": "embryo【胚胎】"
+        },
+        {
+          "word": "hinder",
+          "gloss": "阻碍",
+          "first": false,
+          "mark": "hinder【阻碍】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "eminent",
+          "gloss": "杰出且受尊敬",
+          "first": false,
+          "mark": "eminent【杰出且受尊敬】"
+        },
+        {
+          "word": "incense",
+          "gloss": "香",
+          "first": false,
+          "mark": "incense【香】"
+        },
+        {
+          "word": "inflict",
+          "gloss": "使遭受",
+          "first": false,
+          "mark": "inflict【使遭受】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "monarch",
+          "gloss": "君主",
+          "first": false,
+          "mark": "monarch【君主】"
+        },
+        {
+          "word": "preside",
+          "gloss": "主持",
+          "first": false,
+          "mark": "preside【主持】"
+        },
+        {
+          "word": "procure",
+          "gloss": "设法获得",
+          "first": false,
+          "mark": "procure【设法获得】"
+        },
+        {
+          "word": "tigress",
+          "gloss": "雌虎",
+          "first": false,
+          "mark": "tigress【雌虎】"
+        },
+        {
+          "word": "utilise",
+          "gloss": "利用",
+          "first": false,
+          "mark": "utilise【利用】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "逐步侵占",
+          "first": false,
+          "mark": "encroach【逐步侵占】"
+        },
+        {
+          "word": "envisage",
+          "gloss": "设想",
+          "first": false,
+          "mark": "envisage【设想】"
+        },
+        {
+          "word": "farmhand",
+          "gloss": "农场雇工",
+          "first": false,
+          "mark": "farmhand【农场雇工】"
+        },
+        {
+          "word": "genocide",
+          "gloss": "种族灭绝",
+          "first": false,
+          "mark": "genocide【种族灭绝】"
+        },
+        {
+          "word": "inscribe",
+          "gloss": "题写",
+          "first": false,
+          "mark": "inscribe【题写】"
+        },
+        {
+          "word": "kerosene",
+          "gloss": "煤油",
+          "first": false,
+          "mark": "kerosene【煤油】"
+        },
+        {
+          "word": "mangrove",
+          "gloss": "红树",
+          "first": false,
+          "mark": "mangrove【红树】"
+        },
+        {
+          "word": "mitigate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "mitigate【减轻】"
+        },
+        {
+          "word": "platypus",
+          "gloss": "鸭嘴兽",
+          "first": false,
+          "mark": "platypus【鸭嘴兽】"
+        },
+        {
+          "word": "secluded",
+          "gloss": "僻静的",
+          "first": false,
+          "mark": "secluded【僻静的】"
+        },
+        {
+          "word": "traverse",
+          "gloss": "横越",
+          "first": false,
+          "mark": "traverse【横越】"
+        },
+        {
+          "word": "vocalist",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "vocalist【歌手】"
+        },
+        {
+          "word": "depletion",
+          "gloss": "消耗",
+          "first": false,
+          "mark": "depletion【消耗】"
+        },
+        {
+          "word": "feudalism",
+          "gloss": "封建制度",
+          "first": false,
+          "mark": "feudalism【封建制度】"
+        },
+        {
+          "word": "microcosm",
+          "gloss": "缩影",
+          "first": false,
+          "mark": "microcosm【缩影】"
+        },
+        {
+          "word": "middleman",
+          "gloss": "中间商",
+          "first": false,
+          "mark": "middleman【中间商】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "反过来",
+          "first": false,
+          "mark": "conversely【反过来】"
+        },
+        {
+          "word": "dissatisfy",
+          "gloss": "使不满意",
+          "first": false,
+          "mark": "dissatisfy【使不满意】"
+        },
+        {
+          "word": "inducement",
+          "gloss": "诱因",
+          "first": false,
+          "mark": "inducement【诱因】"
+        },
+        {
+          "word": "nomination",
+          "gloss": "提名",
+          "first": false,
+          "mark": "nomination【提名】"
+        },
+        {
+          "word": "obtainable",
+          "gloss": "可获得的",
+          "first": false,
+          "mark": "obtainable【可获得的】"
+        },
+        {
+          "word": "permanence",
+          "gloss": "永久性",
+          "first": false,
+          "mark": "permanence【永久性】"
+        },
+        {
+          "word": "relinquish",
+          "gloss": "放弃",
+          "first": false,
+          "mark": "relinquish【放弃】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "hoof",
+      "gloss": "蹄",
+      "first_ch": 2
+    },
+    {
+      "word": "adorn",
+      "gloss": "装饰",
+      "first_ch": 1
+    },
+    {
+      "word": "gaudy",
+      "gloss": "俗艳的",
+      "first_ch": 1
+    },
+    {
+      "word": "opium",
+      "gloss": "鸦片",
+      "first_ch": 1
+    },
+    {
+      "word": "peril",
+      "gloss": "严重危险",
+      "first_ch": 1
+    },
+    {
+      "word": "prose",
+      "gloss": "散文",
+      "first_ch": 1
+    },
+    {
+      "word": "valve",
+      "gloss": "阀",
+      "first_ch": 1
+    },
+    {
+      "word": "advent",
+      "gloss": "出现",
+      "first_ch": 1
+    },
+    {
+      "word": "allude",
+      "gloss": "间接提及",
+      "first_ch": 2
+    },
+    {
+      "word": "compel",
+      "gloss": "迫使",
+      "first_ch": 1
+    },
+    {
+      "word": "consul",
+      "gloss": "领事",
+      "first_ch": 1
+    },
+    {
+      "word": "embryo",
+      "gloss": "胚胎",
+      "first_ch": 1
+    },
+    {
+      "word": "hinder",
+      "gloss": "阻碍",
+      "first_ch": 1
+    },
+    {
+      "word": "lethal",
+      "gloss": "致命的",
+      "first_ch": 1
+    },
+    {
+      "word": "morale",
+      "gloss": "士气",
+      "first_ch": 1
+    },
+    {
+      "word": "outlay",
+      "gloss": "支出",
+      "first_ch": 1
+    },
+    {
+      "word": "outset",
+      "gloss": "开始",
+      "first_ch": 2
+    },
+    {
+      "word": "truant",
+      "gloss": "逃学者",
+      "first_ch": 1
+    },
+    {
+      "word": "eminent",
+      "gloss": "杰出且受尊敬",
+      "first_ch": 1
+    },
+    {
+      "word": "incense",
+      "gloss": "香",
+      "first_ch": 1
+    },
+    {
+      "word": "inflict",
+      "gloss": "使遭受",
+      "first_ch": 1
+    },
+    {
+      "word": "manhole",
+      "gloss": "检修孔",
+      "first_ch": 1
+    },
+    {
+      "word": "monarch",
+      "gloss": "君主",
+      "first_ch": 1
+    },
+    {
+      "word": "panther",
+      "gloss": "黑豹",
+      "first_ch": 1
+    },
+    {
+      "word": "preside",
+      "gloss": "主持",
+      "first_ch": 2
+    },
+    {
+      "word": "procure",
+      "gloss": "设法获得",
+      "first_ch": 1
+    },
+    {
+      "word": "tigress",
+      "gloss": "雌虎",
+      "first_ch": 1
+    },
+    {
+      "word": "utilise",
+      "gloss": "利用",
+      "first_ch": 1
+    },
+    {
+      "word": "adjacent",
+      "gloss": "相邻的",
+      "first_ch": 1
+    },
+    {
+      "word": "encroach",
+      "gloss": "逐步侵占",
+      "first_ch": 1
+    },
+    {
+      "word": "envisage",
+      "gloss": "设想",
+      "first_ch": 1
+    },
+    {
+      "word": "esthetic",
+      "gloss": "审美的",
+      "first_ch": 1
+    },
+    {
+      "word": "farmhand",
+      "gloss": "农场雇工",
+      "first_ch": 2
+    },
+    {
+      "word": "genocide",
+      "gloss": "种族灭绝",
+      "first_ch": 1
+    },
+    {
+      "word": "inscribe",
+      "gloss": "题写",
+      "first_ch": 1
+    },
+    {
+      "word": "kerosene",
+      "gloss": "煤油",
+      "first_ch": 1
+    },
+    {
+      "word": "mangrove",
+      "gloss": "红树",
+      "first_ch": 1
+    },
+    {
+      "word": "mitigate",
+      "gloss": "减轻",
+      "first_ch": 1
+    },
+    {
+      "word": "platypus",
+      "gloss": "鸭嘴兽",
+      "first_ch": 1
+    },
+    {
+      "word": "scornful",
+      "gloss": "轻蔑的",
+      "first_ch": 1
+    },
+    {
+      "word": "secluded",
+      "gloss": "僻静的",
+      "first_ch": 2
+    },
+    {
+      "word": "traverse",
+      "gloss": "横越",
+      "first_ch": 1
+    },
+    {
+      "word": "vocalist",
+      "gloss": "歌手",
+      "first_ch": 1
+    },
+    {
+      "word": "depletion",
+      "gloss": "消耗",
+      "first_ch": 1
+    },
+    {
+      "word": "feudalism",
+      "gloss": "封建制度",
+      "first_ch": 1
+    },
+    {
+      "word": "microcosm",
+      "gloss": "缩影",
+      "first_ch": 1
+    },
+    {
+      "word": "middleman",
+      "gloss": "中间商",
+      "first_ch": 1
+    },
+    {
+      "word": "pertinent",
+      "gloss": "相关的",
+      "first_ch": 1
+    },
+    {
+      "word": "capitalism",
+      "gloss": "资本主义",
+      "first_ch": 2
+    },
+    {
+      "word": "conversely",
+      "gloss": "反过来",
+      "first_ch": 1
+    },
+    {
+      "word": "dissatisfy",
+      "gloss": "使不满意",
+      "first_ch": 1
+    },
+    {
+      "word": "inducement",
+      "gloss": "诱因",
+      "first_ch": 1
+    },
+    {
+      "word": "nomination",
+      "gloss": "提名",
+      "first_ch": 1
+    },
+    {
+      "word": "obtainable",
+      "gloss": "可获得的",
+      "first_ch": 1
+    },
+    {
+      "word": "permanence",
+      "gloss": "永久性",
+      "first_ch": 1
+    },
+    {
+      "word": "regularity",
+      "gloss": "规律性",
+      "first_ch": 1
+    },
+    {
+      "word": "relinquish",
+      "gloss": "放弃",
+      "first_ch": 2
+    }
+  ]
+}

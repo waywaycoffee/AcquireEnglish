@@ -1,0 +1,2180 @@
+{
+  "file": "129_末世_荒原之外.md",
+  "book_id": "fce_core",
+  "book_title": "剑桥 FCE 适配",
+  "novel_title": "荒原之外",
+  "genre": "末世",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": true,
+          "mark": "【fall 落下】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": true,
+          "mark": "【five 五】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": true,
+          "mark": "【food 食物】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": true,
+          "mark": "【hate 憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": true,
+          "mark": "【high 高度】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【hurt 伤害】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": true,
+          "mark": "【paid 受雇的】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": true,
+          "mark": "【suit 套装】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": true,
+          "mark": "【wine 葡萄酒】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": true,
+          "mark": "【lunch 午餐】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": true,
+          "mark": "【paper 纸】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": true,
+          "mark": "【quite 相当】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": true,
+          "mark": "【radio 无线电】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": true,
+          "mark": "【tried 试验过的】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": true,
+          "mark": "【water 水】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": true,
+          "mark": "【works 工程】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": true,
+          "mark": "【worry 担心】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": true,
+          "mark": "【write 书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【afraid 害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": true,
+          "mark": "【answer 答案】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": true,
+          "mark": "【desire 欲望】"
+        },
+        {
+          "word": "forget",
+          "gloss": "忘记",
+          "first": true,
+          "mark": "【forget 忘记】"
+        },
+        {
+          "word": "minute",
+          "gloss": "分",
+          "first": true,
+          "mark": "【minute 分】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": true,
+          "mark": "【needed 需要的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": true,
+          "mark": "【office 办公室】"
+        },
+        {
+          "word": "person",
+          "gloss": "人",
+          "first": true,
+          "mark": "【person 人】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": true,
+          "mark": "【report 报告】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": true,
+          "mark": "【return 回来】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": true,
+          "mark": "【against 反对】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": true,
+          "mark": "【company 公司】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": true,
+          "mark": "【country 国家】"
+        },
+        {
+          "word": "exactly",
+          "gloss": "确切地",
+          "first": true,
+          "mark": "【exactly 确切地】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": true,
+          "mark": "【married 已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": true,
+          "mark": "【million 百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": true,
+          "mark": "【outside 外面】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": true,
+          "mark": "【protect 防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": true,
+          "mark": "【serious 严肃的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": true,
+          "mark": "【supposed 想象上的】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": true,
+          "mark": "【different 不同的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": true,
+          "mark": "【city 城市】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": true,
+          "mark": "【send 发送】"
+        },
+        {
+          "word": "watch",
+          "gloss": "观察",
+          "first": true,
+          "mark": "【watch 观察】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": true,
+          "mark": "【doctor 医生】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": true,
+          "mark": "【stupid 愚蠢的】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": true,
+          "mark": "【playing 游戏】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "minute",
+          "gloss": "分",
+          "first": false,
+          "mark": "minute【分】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "person",
+          "gloss": "人",
+          "first": false,
+          "mark": "person【人】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "exactly",
+          "gloss": "确切地",
+          "first": false,
+          "mark": "exactly【确切地】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "watch",
+          "gloss": "观察",
+          "first": false,
+          "mark": "watch【观察】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "forget",
+          "gloss": "忘记",
+          "first": false,
+          "mark": "forget【忘记】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "person",
+          "gloss": "人",
+          "first": false,
+          "mark": "person【人】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "exactly",
+          "gloss": "确切地",
+          "first": false,
+          "mark": "exactly【确切地】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "watch",
+          "gloss": "观察",
+          "first": false,
+          "mark": "watch【观察】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "forget",
+          "gloss": "忘记",
+          "first": false,
+          "mark": "forget【忘记】"
+        },
+        {
+          "word": "minute",
+          "gloss": "分",
+          "first": false,
+          "mark": "minute【分】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "person",
+          "gloss": "人",
+          "first": false,
+          "mark": "person【人】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "exactly",
+          "gloss": "确切地",
+          "first": false,
+          "mark": "exactly【确切地】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "watch",
+          "gloss": "观察",
+          "first": false,
+          "mark": "watch【观察】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "forget",
+          "gloss": "忘记",
+          "first": false,
+          "mark": "forget【忘记】"
+        },
+        {
+          "word": "minute",
+          "gloss": "分",
+          "first": false,
+          "mark": "minute【分】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "person",
+          "gloss": "人",
+          "first": false,
+          "mark": "person【人】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "watch",
+          "gloss": "观察",
+          "first": false,
+          "mark": "watch【观察】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "forget",
+          "gloss": "忘记",
+          "first": false,
+          "mark": "forget【忘记】"
+        },
+        {
+          "word": "minute",
+          "gloss": "分",
+          "first": false,
+          "mark": "minute【分】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "exactly",
+          "gloss": "确切地",
+          "first": false,
+          "mark": "exactly【确切地】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "watch",
+          "gloss": "观察",
+          "first": false,
+          "mark": "watch【观察】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "forget",
+          "gloss": "忘记",
+          "first": false,
+          "mark": "forget【忘记】"
+        },
+        {
+          "word": "minute",
+          "gloss": "分",
+          "first": false,
+          "mark": "minute【分】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "person",
+          "gloss": "人",
+          "first": false,
+          "mark": "person【人】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "exactly",
+          "gloss": "确切地",
+          "first": false,
+          "mark": "exactly【确切地】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "five",
+          "gloss": "五",
+          "first": false,
+          "mark": "five【五】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "radio",
+          "gloss": "无线电",
+          "first": false,
+          "mark": "radio【无线电】"
+        },
+        {
+          "word": "watch",
+          "gloss": "观察",
+          "first": false,
+          "mark": "watch【观察】"
+        },
+        {
+          "word": "water",
+          "gloss": "水",
+          "first": false,
+          "mark": "water【水】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "forget",
+          "gloss": "忘记",
+          "first": false,
+          "mark": "forget【忘记】"
+        },
+        {
+          "word": "minute",
+          "gloss": "分",
+          "first": false,
+          "mark": "minute【分】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "person",
+          "gloss": "人",
+          "first": false,
+          "mark": "person【人】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "against",
+          "gloss": "反对",
+          "first": false,
+          "mark": "against【反对】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "exactly",
+          "gloss": "确切地",
+          "first": false,
+          "mark": "exactly【确切地】"
+        },
+        {
+          "word": "married",
+          "gloss": "已婚的",
+          "first": false,
+          "mark": "married【已婚的】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "city",
+      "gloss": "城市",
+      "first_ch": 2
+    },
+    {
+      "word": "fall",
+      "gloss": "落下",
+      "first_ch": 1
+    },
+    {
+      "word": "five",
+      "gloss": "五",
+      "first_ch": 1
+    },
+    {
+      "word": "food",
+      "gloss": "食物",
+      "first_ch": 1
+    },
+    {
+      "word": "hate",
+      "gloss": "憎恨",
+      "first_ch": 1
+    },
+    {
+      "word": "high",
+      "gloss": "高度",
+      "first_ch": 1
+    },
+    {
+      "word": "hurt",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "paid",
+      "gloss": "受雇的",
+      "first_ch": 1
+    },
+    {
+      "word": "send",
+      "gloss": "发送",
+      "first_ch": 2
+    },
+    {
+      "word": "suit",
+      "gloss": "套装",
+      "first_ch": 1
+    },
+    {
+      "word": "wine",
+      "gloss": "葡萄酒",
+      "first_ch": 1
+    },
+    {
+      "word": "lunch",
+      "gloss": "午餐",
+      "first_ch": 1
+    },
+    {
+      "word": "paper",
+      "gloss": "纸",
+      "first_ch": 1
+    },
+    {
+      "word": "quite",
+      "gloss": "相当",
+      "first_ch": 1
+    },
+    {
+      "word": "radio",
+      "gloss": "无线电",
+      "first_ch": 1
+    },
+    {
+      "word": "tried",
+      "gloss": "试验过的",
+      "first_ch": 1
+    },
+    {
+      "word": "watch",
+      "gloss": "观察",
+      "first_ch": 2
+    },
+    {
+      "word": "water",
+      "gloss": "水",
+      "first_ch": 1
+    },
+    {
+      "word": "works",
+      "gloss": "工程",
+      "first_ch": 1
+    },
+    {
+      "word": "worry",
+      "gloss": "担心",
+      "first_ch": 1
+    },
+    {
+      "word": "write",
+      "gloss": "书写",
+      "first_ch": 1
+    },
+    {
+      "word": "afraid",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "answer",
+      "gloss": "答案",
+      "first_ch": 1
+    },
+    {
+      "word": "desire",
+      "gloss": "欲望",
+      "first_ch": 1
+    },
+    {
+      "word": "doctor",
+      "gloss": "医生",
+      "first_ch": 2
+    },
+    {
+      "word": "forget",
+      "gloss": "忘记",
+      "first_ch": 1
+    },
+    {
+      "word": "minute",
+      "gloss": "分",
+      "first_ch": 1
+    },
+    {
+      "word": "needed",
+      "gloss": "需要的",
+      "first_ch": 1
+    },
+    {
+      "word": "office",
+      "gloss": "办公室",
+      "first_ch": 1
+    },
+    {
+      "word": "person",
+      "gloss": "人",
+      "first_ch": 1
+    },
+    {
+      "word": "report",
+      "gloss": "报告",
+      "first_ch": 1
+    },
+    {
+      "word": "return",
+      "gloss": "回来",
+      "first_ch": 1
+    },
+    {
+      "word": "stupid",
+      "gloss": "愚蠢的",
+      "first_ch": 2
+    },
+    {
+      "word": "against",
+      "gloss": "反对",
+      "first_ch": 1
+    },
+    {
+      "word": "company",
+      "gloss": "公司",
+      "first_ch": 1
+    },
+    {
+      "word": "country",
+      "gloss": "国家",
+      "first_ch": 1
+    },
+    {
+      "word": "exactly",
+      "gloss": "确切地",
+      "first_ch": 1
+    },
+    {
+      "word": "married",
+      "gloss": "已婚的",
+      "first_ch": 1
+    },
+    {
+      "word": "million",
+      "gloss": "百万",
+      "first_ch": 1
+    },
+    {
+      "word": "outside",
+      "gloss": "外面",
+      "first_ch": 1
+    },
+    {
+      "word": "playing",
+      "gloss": "游戏",
+      "first_ch": 2
+    },
+    {
+      "word": "protect",
+      "gloss": "防卫",
+      "first_ch": 1
+    },
+    {
+      "word": "serious",
+      "gloss": "严肃的",
+      "first_ch": 1
+    },
+    {
+      "word": "supposed",
+      "gloss": "想象上的",
+      "first_ch": 1
+    },
+    {
+      "word": "different",
+      "gloss": "不同的",
+      "first_ch": 1
+    }
+  ]
+}

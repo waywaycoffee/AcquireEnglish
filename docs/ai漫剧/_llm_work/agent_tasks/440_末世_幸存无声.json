@@ -1,0 +1,1663 @@
+{
+  "file": "440_末世_幸存无声.md",
+  "book_id": "nce3_band",
+  "book_title": "新概念三册适配",
+  "novel_title": "幸存无声",
+  "genre": "末世",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": true,
+          "mark": "【book 书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": true,
+          "mark": "【boss 老板】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": true,
+          "mark": "【city 城市】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": true,
+          "mark": "【cold 感冒】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": true,
+          "mark": "【free 自由的】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": true,
+          "mark": "【hate 憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": true,
+          "mark": "【high 高度】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": true,
+          "mark": "【news 新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": true,
+          "mark": "【plan 计划】"
+        },
+        {
+          "word": "save",
+          "gloss": "救球",
+          "first": true,
+          "mark": "【save 救球】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": true,
+          "mark": "【shot 发射】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": true,
+          "mark": "【team 队】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": true,
+          "mark": "【till 直到】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": true,
+          "mark": "【alive 活着的】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": true,
+          "mark": "【dream 梦】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": true,
+          "mark": "【drive 驾车】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": true,
+          "mark": "【sense 感应】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": true,
+          "mark": "【stand 站立】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": true,
+          "mark": "【sweet 甜蜜】"
+        },
+        {
+          "word": "uncle",
+          "gloss": "叔父",
+          "first": true,
+          "mark": "【uncle 叔父】"
+        },
+        {
+          "word": "women",
+          "gloss": "女人",
+          "first": true,
+          "mark": "【women 女人】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": true,
+          "mark": "【murder 谋杀】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": true,
+          "mark": "【office 办公室】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": true,
+          "mark": "【street 街道】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": true,
+          "mark": "【country 国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": true,
+          "mark": "【serious 严肃的】"
+        },
+        {
+          "word": "special",
+          "gloss": "专辑",
+          "first": true,
+          "mark": "【special 专辑】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": true,
+          "mark": "【telling 有效的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": true,
+          "mark": "【supposed 想象上的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "able",
+          "gloss": "能干的",
+          "first": true,
+          "mark": "【able 能干的】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": true,
+          "mark": "【lord 统治者】"
+        },
+        {
+          "word": "cause",
+          "gloss": "原因",
+          "first": true,
+          "mark": "【cause 原因】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": true,
+          "mark": "【asking 请求】"
+        },
+        {
+          "word": "possible",
+          "gloss": "可能的",
+          "first": true,
+          "mark": "【possible 可能的】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "save",
+          "gloss": "救球",
+          "first": false,
+          "mark": "save【救球】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "uncle",
+          "gloss": "叔父",
+          "first": false,
+          "mark": "uncle【叔父】"
+        },
+        {
+          "word": "women",
+          "gloss": "女人",
+          "first": false,
+          "mark": "women【女人】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "special",
+          "gloss": "专辑",
+          "first": false,
+          "mark": "special【专辑】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "able",
+          "gloss": "能干的",
+          "first": false,
+          "mark": "able【能干的】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "save",
+          "gloss": "救球",
+          "first": false,
+          "mark": "save【救球】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "cause",
+          "gloss": "原因",
+          "first": false,
+          "mark": "cause【原因】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "uncle",
+          "gloss": "叔父",
+          "first": false,
+          "mark": "uncle【叔父】"
+        },
+        {
+          "word": "women",
+          "gloss": "女人",
+          "first": false,
+          "mark": "women【女人】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "special",
+          "gloss": "专辑",
+          "first": false,
+          "mark": "special【专辑】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "possible",
+          "gloss": "可能的",
+          "first": false,
+          "mark": "possible【可能的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "able",
+          "gloss": "能干的",
+          "first": false,
+          "mark": "able【能干的】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "cause",
+          "gloss": "原因",
+          "first": false,
+          "mark": "cause【原因】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "uncle",
+          "gloss": "叔父",
+          "first": false,
+          "mark": "uncle【叔父】"
+        },
+        {
+          "word": "women",
+          "gloss": "女人",
+          "first": false,
+          "mark": "women【女人】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "special",
+          "gloss": "专辑",
+          "first": false,
+          "mark": "special【专辑】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "possible",
+          "gloss": "可能的",
+          "first": false,
+          "mark": "possible【可能的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "able",
+          "gloss": "能干的",
+          "first": false,
+          "mark": "able【能干的】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "save",
+          "gloss": "救球",
+          "first": false,
+          "mark": "save【救球】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "cause",
+          "gloss": "原因",
+          "first": false,
+          "mark": "cause【原因】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "uncle",
+          "gloss": "叔父",
+          "first": false,
+          "mark": "uncle【叔父】"
+        },
+        {
+          "word": "women",
+          "gloss": "女人",
+          "first": false,
+          "mark": "women【女人】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "special",
+          "gloss": "专辑",
+          "first": false,
+          "mark": "special【专辑】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "possible",
+          "gloss": "可能的",
+          "first": false,
+          "mark": "possible【可能的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "able",
+          "gloss": "能干的",
+          "first": false,
+          "mark": "able【能干的】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "save",
+          "gloss": "救球",
+          "first": false,
+          "mark": "save【救球】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "cause",
+          "gloss": "原因",
+          "first": false,
+          "mark": "cause【原因】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "uncle",
+          "gloss": "叔父",
+          "first": false,
+          "mark": "uncle【叔父】"
+        },
+        {
+          "word": "women",
+          "gloss": "女人",
+          "first": false,
+          "mark": "women【女人】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "special",
+          "gloss": "专辑",
+          "first": false,
+          "mark": "special【专辑】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "possible",
+          "gloss": "可能的",
+          "first": false,
+          "mark": "possible【可能的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "able",
+          "gloss": "能干的",
+          "first": false,
+          "mark": "able【能干的】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "high",
+          "gloss": "高度",
+          "first": false,
+          "mark": "high【高度】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "save",
+          "gloss": "救球",
+          "first": false,
+          "mark": "save【救球】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "alive",
+          "gloss": "活着的",
+          "first": false,
+          "mark": "alive【活着的】"
+        },
+        {
+          "word": "cause",
+          "gloss": "原因",
+          "first": false,
+          "mark": "cause【原因】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "women",
+          "gloss": "女人",
+          "first": false,
+          "mark": "women【女人】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "possible",
+          "gloss": "可能的",
+          "first": false,
+          "mark": "possible【可能的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "able",
+          "gloss": "能干的",
+          "first": false,
+          "mark": "able【能干的】"
+        },
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "boss",
+          "gloss": "老板",
+          "first": false,
+          "mark": "boss【老板】"
+        },
+        {
+          "word": "city",
+          "gloss": "城市",
+          "first": false,
+          "mark": "city【城市】"
+        },
+        {
+          "word": "cold",
+          "gloss": "感冒",
+          "first": false,
+          "mark": "cold【感冒】"
+        },
+        {
+          "word": "free",
+          "gloss": "自由的",
+          "first": false,
+          "mark": "free【自由的】"
+        },
+        {
+          "word": "hate",
+          "gloss": "憎恨",
+          "first": false,
+          "mark": "hate【憎恨】"
+        },
+        {
+          "word": "lord",
+          "gloss": "统治者",
+          "first": false,
+          "mark": "lord【统治者】"
+        },
+        {
+          "word": "news",
+          "gloss": "新闻",
+          "first": false,
+          "mark": "news【新闻】"
+        },
+        {
+          "word": "plan",
+          "gloss": "计划",
+          "first": false,
+          "mark": "plan【计划】"
+        },
+        {
+          "word": "save",
+          "gloss": "救球",
+          "first": false,
+          "mark": "save【救球】"
+        },
+        {
+          "word": "shot",
+          "gloss": "发射",
+          "first": false,
+          "mark": "shot【发射】"
+        },
+        {
+          "word": "team",
+          "gloss": "队",
+          "first": false,
+          "mark": "team【队】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "cause",
+          "gloss": "原因",
+          "first": false,
+          "mark": "cause【原因】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "sense",
+          "gloss": "感应",
+          "first": false,
+          "mark": "sense【感应】"
+        },
+        {
+          "word": "stand",
+          "gloss": "站立",
+          "first": false,
+          "mark": "stand【站立】"
+        },
+        {
+          "word": "sweet",
+          "gloss": "甜蜜",
+          "first": false,
+          "mark": "sweet【甜蜜】"
+        },
+        {
+          "word": "uncle",
+          "gloss": "叔父",
+          "first": false,
+          "mark": "uncle【叔父】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "murder",
+          "gloss": "谋杀",
+          "first": false,
+          "mark": "murder【谋杀】"
+        },
+        {
+          "word": "office",
+          "gloss": "办公室",
+          "first": false,
+          "mark": "office【办公室】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "country",
+          "gloss": "国家",
+          "first": false,
+          "mark": "country【国家】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "special",
+          "gloss": "专辑",
+          "first": false,
+          "mark": "special【专辑】"
+        },
+        {
+          "word": "possible",
+          "gloss": "可能的",
+          "first": false,
+          "mark": "possible【可能的】"
+        },
+        {
+          "word": "supposed",
+          "gloss": "想象上的",
+          "first": false,
+          "mark": "supposed【想象上的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "able",
+      "gloss": "能干的",
+      "first_ch": 2
+    },
+    {
+      "word": "book",
+      "gloss": "书",
+      "first_ch": 1
+    },
+    {
+      "word": "boss",
+      "gloss": "老板",
+      "first_ch": 1
+    },
+    {
+      "word": "city",
+      "gloss": "城市",
+      "first_ch": 1
+    },
+    {
+      "word": "cold",
+      "gloss": "感冒",
+      "first_ch": 1
+    },
+    {
+      "word": "free",
+      "gloss": "自由的",
+      "first_ch": 1
+    },
+    {
+      "word": "hate",
+      "gloss": "憎恨",
+      "first_ch": 1
+    },
+    {
+      "word": "high",
+      "gloss": "高度",
+      "first_ch": 1
+    },
+    {
+      "word": "lord",
+      "gloss": "统治者",
+      "first_ch": 2
+    },
+    {
+      "word": "news",
+      "gloss": "新闻",
+      "first_ch": 1
+    },
+    {
+      "word": "plan",
+      "gloss": "计划",
+      "first_ch": 1
+    },
+    {
+      "word": "save",
+      "gloss": "救球",
+      "first_ch": 1
+    },
+    {
+      "word": "shot",
+      "gloss": "发射",
+      "first_ch": 1
+    },
+    {
+      "word": "team",
+      "gloss": "队",
+      "first_ch": 1
+    },
+    {
+      "word": "till",
+      "gloss": "直到",
+      "first_ch": 1
+    },
+    {
+      "word": "alive",
+      "gloss": "活着的",
+      "first_ch": 1
+    },
+    {
+      "word": "cause",
+      "gloss": "原因",
+      "first_ch": 2
+    },
+    {
+      "word": "dream",
+      "gloss": "梦",
+      "first_ch": 1
+    },
+    {
+      "word": "drive",
+      "gloss": "驾车",
+      "first_ch": 1
+    },
+    {
+      "word": "sense",
+      "gloss": "感应",
+      "first_ch": 1
+    },
+    {
+      "word": "stand",
+      "gloss": "站立",
+      "first_ch": 1
+    },
+    {
+      "word": "sweet",
+      "gloss": "甜蜜",
+      "first_ch": 1
+    },
+    {
+      "word": "uncle",
+      "gloss": "叔父",
+      "first_ch": 1
+    },
+    {
+      "word": "women",
+      "gloss": "女人",
+      "first_ch": 1
+    },
+    {
+      "word": "asking",
+      "gloss": "请求",
+      "first_ch": 2
+    },
+    {
+      "word": "murder",
+      "gloss": "谋杀",
+      "first_ch": 1
+    },
+    {
+      "word": "office",
+      "gloss": "办公室",
+      "first_ch": 1
+    },
+    {
+      "word": "street",
+      "gloss": "街道",
+      "first_ch": 1
+    },
+    {
+      "word": "country",
+      "gloss": "国家",
+      "first_ch": 1
+    },
+    {
+      "word": "serious",
+      "gloss": "严肃的",
+      "first_ch": 1
+    },
+    {
+      "word": "special",
+      "gloss": "专辑",
+      "first_ch": 1
+    },
+    {
+      "word": "telling",
+      "gloss": "有效的",
+      "first_ch": 1
+    },
+    {
+      "word": "possible",
+      "gloss": "可能的",
+      "first_ch": 2
+    },
+    {
+      "word": "supposed",
+      "gloss": "想象上的",
+      "first_ch": 1
+    }
+  ]
+}

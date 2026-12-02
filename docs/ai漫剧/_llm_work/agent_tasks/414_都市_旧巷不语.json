@@ -1,0 +1,4342 @@
+{
+  "file": "414_都市_旧巷不语.md",
+  "book_id": "lilinji_f0625c53a7930122",
+  "book_title": "2019考博词汇周计划",
+  "novel_title": "旧巷不语",
+  "genre": "都市",
+  "level": "C2",
+  "cap": 80,
+  "target_words": 91,
+  "actual_words": 91,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "noun",
+          "gloss": "名词",
+          "first": true,
+          "mark": "【noun 名词】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": true,
+          "mark": "【role 角色】"
+        },
+        {
+          "word": "sars",
+          "gloss": "非典型肺炎",
+          "first": true,
+          "mark": "【sars 非典型肺炎】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【aloud 大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": true,
+          "mark": "【april 四月】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": true,
+          "mark": "【eagle 鹰】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": true,
+          "mark": "【franc 法郎】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": true,
+          "mark": "【modem 调制解调器】"
+        },
+        {
+          "word": "motel",
+          "gloss": "汽车旅馆",
+          "first": true,
+          "mark": "【motel 汽车旅馆】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": true,
+          "mark": "【naive 天真的】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": true,
+          "mark": "【panda 熊猫】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": true,
+          "mark": "【quite 很】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": true,
+          "mark": "【twice 两次】"
+        },
+        {
+          "word": "wheat",
+          "gloss": "小麦",
+          "first": true,
+          "mark": "【wheat 小麦】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": true,
+          "mark": "【bakery 面包店】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": true,
+          "mark": "【cavity 腔】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": true,
+          "mark": "【corpse 尸体】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": true,
+          "mark": "【dialog 对话】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": true,
+          "mark": "【hockey 曲棍球】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": true,
+          "mark": "【mammal 哺乳动物】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": true,
+          "mark": "【petrol 汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": true,
+          "mark": "【picnic 野餐】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": true,
+          "mark": "【plural 复数】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": true,
+          "mark": "【potato 土豆】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": true,
+          "mark": "【suburb 郊区】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": true,
+          "mark": "【tennis 网球】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": true,
+          "mark": "【thesis 论文】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": true,
+          "mark": "【weapon 武器】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": true,
+          "mark": "【chiefly 主要地】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": true,
+          "mark": "【colonel 陆军上校】"
+        },
+        {
+          "word": "creator",
+          "gloss": "创造者",
+          "first": true,
+          "mark": "【creator 创造者】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": true,
+          "mark": "【dignity 尊严】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": true,
+          "mark": "【england 英格兰】"
+        },
+        {
+          "word": "gunfire",
+          "gloss": "炮火",
+          "first": true,
+          "mark": "【gunfire 炮火】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": true,
+          "mark": "【illness 病】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": true,
+          "mark": "【kingdom 王国】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": true,
+          "mark": "【lawsuit 诉讼】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【luggage 行李】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": true,
+          "mark": "【mansion 大厦】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": true,
+          "mark": "【opinion 意见】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": true,
+          "mark": "【seagull 海鸥】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": true,
+          "mark": "【tonight 今晚】"
+        },
+        {
+          "word": "usually",
+          "gloss": "通常",
+          "first": true,
+          "mark": "【usually 通常】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【aircraft 飞机】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": true,
+          "mark": "【beverage 饮料】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": true,
+          "mark": "【bookcase 书柜】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": true,
+          "mark": "【buddhism 佛教】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": true,
+          "mark": "【cucumber 黄瓜】"
+        },
+        {
+          "word": "driveway",
+          "gloss": "私人车道",
+          "first": true,
+          "mark": "【driveway 私人车道】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": true,
+          "mark": "【elephant 象】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": true,
+          "mark": "【firewood 柴火】"
+        },
+        {
+          "word": "handmade",
+          "gloss": "手工的",
+          "first": true,
+          "mark": "【handmade 手工的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": true,
+          "mark": "【ignorant 无知的】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": true,
+          "mark": "【likewise 同样地】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": true,
+          "mark": "【musician 音乐家】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": true,
+          "mark": "【skillful 熟练的】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": true,
+          "mark": "【softball 垒球】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": true,
+          "mark": "【stocking 长袜】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": true,
+          "mark": "【thursday 星期四】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": true,
+          "mark": "【trousers 裤子】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": true,
+          "mark": "【bacterium 细菌】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": true,
+          "mark": "【celebrity 名人】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": true,
+          "mark": "【emphasize 强调】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": true,
+          "mark": "【everybody 每个人】"
+        },
+        {
+          "word": "laughable",
+          "gloss": "有趣的",
+          "first": true,
+          "mark": "【laughable 有趣的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": true,
+          "mark": "【microwave 微波】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": true,
+          "mark": "【september 九月】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": true,
+          "mark": "【workplace 工作场所】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": true,
+          "mark": "【accordance 一致】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": true,
+          "mark": "【bridegroom 新郎】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": true,
+          "mark": "【contestant 竞争者】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": true,
+          "mark": "【discussion 讨论】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": true,
+          "mark": "【expressway 高速公路】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": true,
+          "mark": "【functional 功能的】"
+        },
+        {
+          "word": "perfection",
+          "gloss": "完善",
+          "first": true,
+          "mark": "【perfection 完善】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": true,
+          "mark": "【politician 政治家】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": true,
+          "mark": "【restaurant 餐馆】"
+        },
+        {
+          "word": "southwards",
+          "gloss": "往南地",
+          "first": true,
+          "mark": "【southwards 往南地】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": true,
+          "mark": "【data 数据】"
+        },
+        {
+          "word": "gland",
+          "gloss": "腺",
+          "first": true,
+          "mark": "【gland 腺】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": true,
+          "mark": "【adverb 副词】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": true,
+          "mark": "【peanut 花生】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": true,
+          "mark": "【wallet 钱包】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": true,
+          "mark": "【however 无论以何种方】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": true,
+          "mark": "【sunrise 日出】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": true,
+          "mark": "【december 十二月】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": true,
+          "mark": "【optimism 乐观】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": true,
+          "mark": "【classroom 教室】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": true,
+          "mark": "【astronomer 天文学家】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": true,
+          "mark": "【prosperous 繁荣的】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "sars",
+          "gloss": "非典型肺炎",
+          "first": false,
+          "mark": "sars【非典型肺炎】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "motel",
+          "gloss": "汽车旅馆",
+          "first": false,
+          "mark": "motel【汽车旅馆】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "wheat",
+          "gloss": "小麦",
+          "first": false,
+          "mark": "wheat【小麦】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "creator",
+          "gloss": "创造者",
+          "first": false,
+          "mark": "creator【创造者】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "gunfire",
+          "gloss": "炮火",
+          "first": false,
+          "mark": "gunfire【炮火】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "usually",
+          "gloss": "通常",
+          "first": false,
+          "mark": "usually【通常】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "handmade",
+          "gloss": "手工的",
+          "first": false,
+          "mark": "handmade【手工的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "laughable",
+          "gloss": "有趣的",
+          "first": false,
+          "mark": "laughable【有趣的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "perfection",
+          "gloss": "完善",
+          "first": false,
+          "mark": "perfection【完善】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "southwards",
+          "gloss": "往南地",
+          "first": false,
+          "mark": "southwards【往南地】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "noun",
+          "gloss": "名词",
+          "first": false,
+          "mark": "noun【名词】"
+        },
+        {
+          "word": "sars",
+          "gloss": "非典型肺炎",
+          "first": false,
+          "mark": "sars【非典型肺炎】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "gland",
+          "gloss": "腺",
+          "first": false,
+          "mark": "gland【腺】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "wheat",
+          "gloss": "小麦",
+          "first": false,
+          "mark": "wheat【小麦】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "creator",
+          "gloss": "创造者",
+          "first": false,
+          "mark": "creator【创造者】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "gunfire",
+          "gloss": "炮火",
+          "first": false,
+          "mark": "gunfire【炮火】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "driveway",
+          "gloss": "私人车道",
+          "first": false,
+          "mark": "driveway【私人车道】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "handmade",
+          "gloss": "手工的",
+          "first": false,
+          "mark": "handmade【手工的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "laughable",
+          "gloss": "有趣的",
+          "first": false,
+          "mark": "laughable【有趣的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "perfection",
+          "gloss": "完善",
+          "first": false,
+          "mark": "perfection【完善】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "noun",
+          "gloss": "名词",
+          "first": false,
+          "mark": "noun【名词】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "gland",
+          "gloss": "腺",
+          "first": false,
+          "mark": "gland【腺】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "motel",
+          "gloss": "汽车旅馆",
+          "first": false,
+          "mark": "motel【汽车旅馆】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "wheat",
+          "gloss": "小麦",
+          "first": false,
+          "mark": "wheat【小麦】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "creator",
+          "gloss": "创造者",
+          "first": false,
+          "mark": "creator【创造者】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "gunfire",
+          "gloss": "炮火",
+          "first": false,
+          "mark": "gunfire【炮火】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "usually",
+          "gloss": "通常",
+          "first": false,
+          "mark": "usually【通常】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "driveway",
+          "gloss": "私人车道",
+          "first": false,
+          "mark": "driveway【私人车道】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "handmade",
+          "gloss": "手工的",
+          "first": false,
+          "mark": "handmade【手工的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "perfection",
+          "gloss": "完善",
+          "first": false,
+          "mark": "perfection【完善】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "southwards",
+          "gloss": "往南地",
+          "first": false,
+          "mark": "southwards【往南地】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "noun",
+          "gloss": "名词",
+          "first": false,
+          "mark": "noun【名词】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "sars",
+          "gloss": "非典型肺炎",
+          "first": false,
+          "mark": "sars【非典型肺炎】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "gland",
+          "gloss": "腺",
+          "first": false,
+          "mark": "gland【腺】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "motel",
+          "gloss": "汽车旅馆",
+          "first": false,
+          "mark": "motel【汽车旅馆】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "wheat",
+          "gloss": "小麦",
+          "first": false,
+          "mark": "wheat【小麦】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "gunfire",
+          "gloss": "炮火",
+          "first": false,
+          "mark": "gunfire【炮火】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "usually",
+          "gloss": "通常",
+          "first": false,
+          "mark": "usually【通常】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "driveway",
+          "gloss": "私人车道",
+          "first": false,
+          "mark": "driveway【私人车道】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "laughable",
+          "gloss": "有趣的",
+          "first": false,
+          "mark": "laughable【有趣的】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "perfection",
+          "gloss": "完善",
+          "first": false,
+          "mark": "perfection【完善】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "southwards",
+          "gloss": "往南地",
+          "first": false,
+          "mark": "southwards【往南地】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "noun",
+          "gloss": "名词",
+          "first": false,
+          "mark": "noun【名词】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "sars",
+          "gloss": "非典型肺炎",
+          "first": false,
+          "mark": "sars【非典型肺炎】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "gland",
+          "gloss": "腺",
+          "first": false,
+          "mark": "gland【腺】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "motel",
+          "gloss": "汽车旅馆",
+          "first": false,
+          "mark": "motel【汽车旅馆】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "wheat",
+          "gloss": "小麦",
+          "first": false,
+          "mark": "wheat【小麦】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "creator",
+          "gloss": "创造者",
+          "first": false,
+          "mark": "creator【创造者】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "gunfire",
+          "gloss": "炮火",
+          "first": false,
+          "mark": "gunfire【炮火】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "usually",
+          "gloss": "通常",
+          "first": false,
+          "mark": "usually【通常】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "driveway",
+          "gloss": "私人车道",
+          "first": false,
+          "mark": "driveway【私人车道】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "handmade",
+          "gloss": "手工的",
+          "first": false,
+          "mark": "handmade【手工的】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "laughable",
+          "gloss": "有趣的",
+          "first": false,
+          "mark": "laughable【有趣的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "perfection",
+          "gloss": "完善",
+          "first": false,
+          "mark": "perfection【完善】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "southwards",
+          "gloss": "往南地",
+          "first": false,
+          "mark": "southwards【往南地】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "noun",
+          "gloss": "名词",
+          "first": false,
+          "mark": "noun【名词】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "sars",
+          "gloss": "非典型肺炎",
+          "first": false,
+          "mark": "sars【非典型肺炎】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "gland",
+          "gloss": "腺",
+          "first": false,
+          "mark": "gland【腺】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "motel",
+          "gloss": "汽车旅馆",
+          "first": false,
+          "mark": "motel【汽车旅馆】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "wheat",
+          "gloss": "小麦",
+          "first": false,
+          "mark": "wheat【小麦】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "thesis",
+          "gloss": "论文",
+          "first": false,
+          "mark": "thesis【论文】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "creator",
+          "gloss": "创造者",
+          "first": false,
+          "mark": "creator【创造者】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "gunfire",
+          "gloss": "炮火",
+          "first": false,
+          "mark": "gunfire【炮火】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "usually",
+          "gloss": "通常",
+          "first": false,
+          "mark": "usually【通常】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "driveway",
+          "gloss": "私人车道",
+          "first": false,
+          "mark": "driveway【私人车道】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "handmade",
+          "gloss": "手工的",
+          "first": false,
+          "mark": "handmade【手工的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "musician",
+          "gloss": "音乐家",
+          "first": false,
+          "mark": "musician【音乐家】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "laughable",
+          "gloss": "有趣的",
+          "first": false,
+          "mark": "laughable【有趣的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "southwards",
+          "gloss": "往南地",
+          "first": false,
+          "mark": "southwards【往南地】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "noun",
+          "gloss": "名词",
+          "first": false,
+          "mark": "noun【名词】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "sars",
+          "gloss": "非典型肺炎",
+          "first": false,
+          "mark": "sars【非典型肺炎】"
+        },
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "eagle",
+          "gloss": "鹰",
+          "first": false,
+          "mark": "eagle【鹰】"
+        },
+        {
+          "word": "gland",
+          "gloss": "腺",
+          "first": false,
+          "mark": "gland【腺】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "motel",
+          "gloss": "汽车旅馆",
+          "first": false,
+          "mark": "motel【汽车旅馆】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "quite",
+          "gloss": "很",
+          "first": false,
+          "mark": "quite【很】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "colonel",
+          "gloss": "陆军上校",
+          "first": false,
+          "mark": "colonel【陆军上校】"
+        },
+        {
+          "word": "creator",
+          "gloss": "创造者",
+          "first": false,
+          "mark": "creator【创造者】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "england",
+          "gloss": "英格兰",
+          "first": false,
+          "mark": "england【英格兰】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "illness",
+          "gloss": "病",
+          "first": false,
+          "mark": "illness【病】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "usually",
+          "gloss": "通常",
+          "first": false,
+          "mark": "usually【通常】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "beverage",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "beverage【饮料】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "december",
+          "gloss": "十二月",
+          "first": false,
+          "mark": "december【十二月】"
+        },
+        {
+          "word": "driveway",
+          "gloss": "私人车道",
+          "first": false,
+          "mark": "driveway【私人车道】"
+        },
+        {
+          "word": "elephant",
+          "gloss": "象",
+          "first": false,
+          "mark": "elephant【象】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "handmade",
+          "gloss": "手工的",
+          "first": false,
+          "mark": "handmade【手工的】"
+        },
+        {
+          "word": "ignorant",
+          "gloss": "无知的",
+          "first": false,
+          "mark": "ignorant【无知的】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "optimism",
+          "gloss": "乐观",
+          "first": false,
+          "mark": "optimism【乐观】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "softball",
+          "gloss": "垒球",
+          "first": false,
+          "mark": "softball【垒球】"
+        },
+        {
+          "word": "stocking",
+          "gloss": "长袜",
+          "first": false,
+          "mark": "stocking【长袜】"
+        },
+        {
+          "word": "thursday",
+          "gloss": "星期四",
+          "first": false,
+          "mark": "thursday【星期四】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "everybody",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everybody【每个人】"
+        },
+        {
+          "word": "laughable",
+          "gloss": "有趣的",
+          "first": false,
+          "mark": "laughable【有趣的】"
+        },
+        {
+          "word": "microwave",
+          "gloss": "微波",
+          "first": false,
+          "mark": "microwave【微波】"
+        },
+        {
+          "word": "september",
+          "gloss": "九月",
+          "first": false,
+          "mark": "september【九月】"
+        },
+        {
+          "word": "workplace",
+          "gloss": "工作场所",
+          "first": false,
+          "mark": "workplace【工作场所】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "contestant【竞争者】"
+        },
+        {
+          "word": "discussion",
+          "gloss": "讨论",
+          "first": false,
+          "mark": "discussion【讨论】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "perfection",
+          "gloss": "完善",
+          "first": false,
+          "mark": "perfection【完善】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "southwards",
+          "gloss": "往南地",
+          "first": false,
+          "mark": "southwards【往南地】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "data",
+      "gloss": "数据",
+      "first_ch": 2
+    },
+    {
+      "word": "noun",
+      "gloss": "名词",
+      "first_ch": 1
+    },
+    {
+      "word": "role",
+      "gloss": "角色",
+      "first_ch": 1
+    },
+    {
+      "word": "sars",
+      "gloss": "非典型肺炎",
+      "first_ch": 1
+    },
+    {
+      "word": "aloud",
+      "gloss": "大声地",
+      "first_ch": 1
+    },
+    {
+      "word": "april",
+      "gloss": "四月",
+      "first_ch": 1
+    },
+    {
+      "word": "eagle",
+      "gloss": "鹰",
+      "first_ch": 1
+    },
+    {
+      "word": "franc",
+      "gloss": "法郎",
+      "first_ch": 1
+    },
+    {
+      "word": "gland",
+      "gloss": "腺",
+      "first_ch": 2
+    },
+    {
+      "word": "modem",
+      "gloss": "调制解调器",
+      "first_ch": 1
+    },
+    {
+      "word": "motel",
+      "gloss": "汽车旅馆",
+      "first_ch": 1
+    },
+    {
+      "word": "naive",
+      "gloss": "天真的",
+      "first_ch": 1
+    },
+    {
+      "word": "panda",
+      "gloss": "熊猫",
+      "first_ch": 1
+    },
+    {
+      "word": "quite",
+      "gloss": "很",
+      "first_ch": 1
+    },
+    {
+      "word": "twice",
+      "gloss": "两次",
+      "first_ch": 1
+    },
+    {
+      "word": "wheat",
+      "gloss": "小麦",
+      "first_ch": 1
+    },
+    {
+      "word": "adverb",
+      "gloss": "副词",
+      "first_ch": 2
+    },
+    {
+      "word": "bakery",
+      "gloss": "面包店",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "cavity",
+      "gloss": "腔",
+      "first_ch": 1
+    },
+    {
+      "word": "corpse",
+      "gloss": "尸体",
+      "first_ch": 1
+    },
+    {
+      "word": "dialog",
+      "gloss": "对话",
+      "first_ch": 1
+    },
+    {
+      "word": "hockey",
+      "gloss": "曲棍球",
+      "first_ch": 1
+    },
+    {
+      "word": "mammal",
+      "gloss": "哺乳动物",
+      "first_ch": 1
+    },
+    {
+      "word": "peanut",
+      "gloss": "花生",
+      "first_ch": 2
+    },
+    {
+      "word": "petrol",
+      "gloss": "汽油",
+      "first_ch": 1
+    },
+    {
+      "word": "picnic",
+      "gloss": "野餐",
+      "first_ch": 1
+    },
+    {
+      "word": "plural",
+      "gloss": "复数",
+      "first_ch": 1
+    },
+    {
+      "word": "potato",
+      "gloss": "土豆",
+      "first_ch": 1
+    },
+    {
+      "word": "suburb",
+      "gloss": "郊区",
+      "first_ch": 1
+    },
+    {
+      "word": "tennis",
+      "gloss": "网球",
+      "first_ch": 1
+    },
+    {
+      "word": "thesis",
+      "gloss": "论文",
+      "first_ch": 1
+    },
+    {
+      "word": "wallet",
+      "gloss": "钱包",
+      "first_ch": 2
+    },
+    {
+      "word": "weapon",
+      "gloss": "武器",
+      "first_ch": 1
+    },
+    {
+      "word": "chiefly",
+      "gloss": "主要地",
+      "first_ch": 1
+    },
+    {
+      "word": "colonel",
+      "gloss": "陆军上校",
+      "first_ch": 1
+    },
+    {
+      "word": "creator",
+      "gloss": "创造者",
+      "first_ch": 1
+    },
+    {
+      "word": "dignity",
+      "gloss": "尊严",
+      "first_ch": 1
+    },
+    {
+      "word": "england",
+      "gloss": "英格兰",
+      "first_ch": 1
+    },
+    {
+      "word": "gunfire",
+      "gloss": "炮火",
+      "first_ch": 1
+    },
+    {
+      "word": "however",
+      "gloss": "无论以何种方",
+      "first_ch": 2
+    },
+    {
+      "word": "illness",
+      "gloss": "病",
+      "first_ch": 1
+    },
+    {
+      "word": "kingdom",
+      "gloss": "王国",
+      "first_ch": 1
+    },
+    {
+      "word": "lawsuit",
+      "gloss": "诉讼",
+      "first_ch": 1
+    },
+    {
+      "word": "luggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "mansion",
+      "gloss": "大厦",
+      "first_ch": 1
+    },
+    {
+      "word": "opinion",
+      "gloss": "意见",
+      "first_ch": 1
+    },
+    {
+      "word": "seagull",
+      "gloss": "海鸥",
+      "first_ch": 1
+    },
+    {
+      "word": "sunrise",
+      "gloss": "日出",
+      "first_ch": 2
+    },
+    {
+      "word": "tonight",
+      "gloss": "今晚",
+      "first_ch": 1
+    },
+    {
+      "word": "usually",
+      "gloss": "通常",
+      "first_ch": 1
+    },
+    {
+      "word": "aircraft",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "beverage",
+      "gloss": "饮料",
+      "first_ch": 1
+    },
+    {
+      "word": "bookcase",
+      "gloss": "书柜",
+      "first_ch": 1
+    },
+    {
+      "word": "buddhism",
+      "gloss": "佛教",
+      "first_ch": 1
+    },
+    {
+      "word": "cucumber",
+      "gloss": "黄瓜",
+      "first_ch": 1
+    },
+    {
+      "word": "december",
+      "gloss": "十二月",
+      "first_ch": 2
+    },
+    {
+      "word": "driveway",
+      "gloss": "私人车道",
+      "first_ch": 1
+    },
+    {
+      "word": "elephant",
+      "gloss": "象",
+      "first_ch": 1
+    },
+    {
+      "word": "firewood",
+      "gloss": "柴火",
+      "first_ch": 1
+    },
+    {
+      "word": "handmade",
+      "gloss": "手工的",
+      "first_ch": 1
+    },
+    {
+      "word": "ignorant",
+      "gloss": "无知的",
+      "first_ch": 1
+    },
+    {
+      "word": "likewise",
+      "gloss": "同样地",
+      "first_ch": 1
+    },
+    {
+      "word": "musician",
+      "gloss": "音乐家",
+      "first_ch": 1
+    },
+    {
+      "word": "optimism",
+      "gloss": "乐观",
+      "first_ch": 2
+    },
+    {
+      "word": "skillful",
+      "gloss": "熟练的",
+      "first_ch": 1
+    },
+    {
+      "word": "softball",
+      "gloss": "垒球",
+      "first_ch": 1
+    },
+    {
+      "word": "stocking",
+      "gloss": "长袜",
+      "first_ch": 1
+    },
+    {
+      "word": "thursday",
+      "gloss": "星期四",
+      "first_ch": 1
+    },
+    {
+      "word": "trousers",
+      "gloss": "裤子",
+      "first_ch": 1
+    },
+    {
+      "word": "bacterium",
+      "gloss": "细菌",
+      "first_ch": 1
+    },
+    {
+      "word": "celebrity",
+      "gloss": "名人",
+      "first_ch": 1
+    },
+    {
+      "word": "classroom",
+      "gloss": "教室",
+      "first_ch": 2
+    },
+    {
+      "word": "emphasize",
+      "gloss": "强调",
+      "first_ch": 1
+    },
+    {
+      "word": "everybody",
+      "gloss": "每个人",
+      "first_ch": 1
+    },
+    {
+      "word": "laughable",
+      "gloss": "有趣的",
+      "first_ch": 1
+    },
+    {
+      "word": "microwave",
+      "gloss": "微波",
+      "first_ch": 1
+    },
+    {
+      "word": "september",
+      "gloss": "九月",
+      "first_ch": 1
+    },
+    {
+      "word": "workplace",
+      "gloss": "工作场所",
+      "first_ch": 1
+    },
+    {
+      "word": "accordance",
+      "gloss": "一致",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomer",
+      "gloss": "天文学家",
+      "first_ch": 2
+    },
+    {
+      "word": "bridegroom",
+      "gloss": "新郎",
+      "first_ch": 1
+    },
+    {
+      "word": "contestant",
+      "gloss": "竞争者",
+      "first_ch": 1
+    },
+    {
+      "word": "discussion",
+      "gloss": "讨论",
+      "first_ch": 1
+    },
+    {
+      "word": "expressway",
+      "gloss": "高速公路",
+      "first_ch": 1
+    },
+    {
+      "word": "functional",
+      "gloss": "功能的",
+      "first_ch": 1
+    },
+    {
+      "word": "perfection",
+      "gloss": "完善",
+      "first_ch": 1
+    },
+    {
+      "word": "politician",
+      "gloss": "政治家",
+      "first_ch": 1
+    },
+    {
+      "word": "prosperous",
+      "gloss": "繁荣的",
+      "first_ch": 2
+    },
+    {
+      "word": "restaurant",
+      "gloss": "餐馆",
+      "first_ch": 1
+    },
+    {
+      "word": "southwards",
+      "gloss": "往南地",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,2744 @@
+{
+  "file": "423_都市_旧巷灯火.md",
+  "book_id": "lilinji_f3a033220e46c6c5",
+  "book_title": "GMAT词汇精选",
+  "novel_title": "旧巷灯火",
+  "genre": "都市",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": true,
+          "mark": "【cliff 悬崖】"
+        },
+        {
+          "word": "lapse",
+          "gloss": "走神",
+          "first": true,
+          "mark": "【lapse 走神】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": true,
+          "mark": "【debris 碎片】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": true,
+          "mark": "【devoid 缺乏的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": true,
+          "mark": "【mythic 神话的】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": true,
+          "mark": "【prepay 预付】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": true,
+          "mark": "【beehive 蜂窝】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": true,
+          "mark": "【bizarre 奇异的】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": true,
+          "mark": "【calcium 钙】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": true,
+          "mark": "【certify 证明】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": true,
+          "mark": "【density 密度】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": true,
+          "mark": "【drought 干旱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": true,
+          "mark": "【evident 明显的】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": true,
+          "mark": "【isotope 同位素】"
+        },
+        {
+          "word": "lobster",
+          "gloss": "龙虾",
+          "first": true,
+          "mark": "【lobster 龙虾】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": true,
+          "mark": "【malaria 疟疾】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": true,
+          "mark": "【postage 邮资】"
+        },
+        {
+          "word": "predate",
+          "gloss": "在日期上早于",
+          "first": true,
+          "mark": "【predate 在日期上早于】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": true,
+          "mark": "【alluvial 冲积的】"
+        },
+        {
+          "word": "ancestry",
+          "gloss": "祖先",
+          "first": true,
+          "mark": "【ancestry 祖先】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": true,
+          "mark": "【creative 创造性的】"
+        },
+        {
+          "word": "cupidity",
+          "gloss": "贪心",
+          "first": true,
+          "mark": "【cupidity 贪心】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": true,
+          "mark": "【electron 电子】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "蚕食",
+          "first": true,
+          "mark": "【encroach 蚕食】"
+        },
+        {
+          "word": "figurine",
+          "gloss": "小雕像",
+          "first": true,
+          "mark": "【figurine 小雕像】"
+        },
+        {
+          "word": "galactic",
+          "gloss": "银河的",
+          "first": true,
+          "mark": "【galactic 银河的】"
+        },
+        {
+          "word": "hedgehog",
+          "gloss": "刺猬",
+          "first": true,
+          "mark": "【hedgehog 刺猬】"
+        },
+        {
+          "word": "migraine",
+          "gloss": "偏头痛",
+          "first": true,
+          "mark": "【migraine 偏头痛】"
+        },
+        {
+          "word": "morphine",
+          "gloss": "吗啡",
+          "first": true,
+          "mark": "【morphine 吗啡】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": true,
+          "mark": "【nitrogen 氮】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": true,
+          "mark": "【overview 综述】"
+        },
+        {
+          "word": "acquiesce",
+          "gloss": "默许",
+          "first": true,
+          "mark": "【acquiesce 默许】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": true,
+          "mark": "【aftermath 后果】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": true,
+          "mark": "【astronomy 天文学】"
+        },
+        {
+          "word": "epicenter",
+          "gloss": "震中",
+          "first": true,
+          "mark": "【epicenter 震中】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": true,
+          "mark": "【exonerate 使免罪】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": true,
+          "mark": "【hierarchy 层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": true,
+          "mark": "【hurricane 飓风】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": true,
+          "mark": "【inability 无能力】"
+        },
+        {
+          "word": "parasitic",
+          "gloss": "寄生的",
+          "first": true,
+          "mark": "【parasitic 寄生的】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": true,
+          "mark": "【peninsula 半岛】"
+        },
+        {
+          "word": "pneumonic",
+          "gloss": "肺的",
+          "first": true,
+          "mark": "【pneumonic 肺的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": true,
+          "mark": "【arithmetic 算术】"
+        },
+        {
+          "word": "compassion",
+          "gloss": "同情",
+          "first": true,
+          "mark": "【compassion 同情】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": true,
+          "mark": "【conscience 道德心】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": true,
+          "mark": "【dissimilar 不同的】"
+        },
+        {
+          "word": "gregarious",
+          "gloss": "社交的",
+          "first": true,
+          "mark": "【gregarious 社交的】"
+        },
+        {
+          "word": "intestinal",
+          "gloss": "肠的",
+          "first": true,
+          "mark": "【intestinal 肠的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": true,
+          "mark": "【odor 气味】"
+        },
+        {
+          "word": "aviator",
+          "gloss": "飞行员",
+          "first": true,
+          "mark": "【aviator 飞行员】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": true,
+          "mark": "【fragile 脆的】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": true,
+          "mark": "【antibody 抗体】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": true,
+          "mark": "【insomnia 失眠症】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": true,
+          "mark": "【captivate 迷住】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": true,
+          "mark": "【plaintiff 原告】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": true,
+          "mark": "【memorandum 备忘录】"
+        },
+        {
+          "word": "lapse",
+          "gloss": "走神",
+          "first": false,
+          "mark": "lapse【走神】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "lobster",
+          "gloss": "龙虾",
+          "first": false,
+          "mark": "lobster【龙虾】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "predate",
+          "gloss": "在日期上早于",
+          "first": false,
+          "mark": "predate【在日期上早于】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "ancestry",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "ancestry【祖先】"
+        },
+        {
+          "word": "cupidity",
+          "gloss": "贪心",
+          "first": false,
+          "mark": "cupidity【贪心】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "蚕食",
+          "first": false,
+          "mark": "encroach【蚕食】"
+        },
+        {
+          "word": "figurine",
+          "gloss": "小雕像",
+          "first": false,
+          "mark": "figurine【小雕像】"
+        },
+        {
+          "word": "galactic",
+          "gloss": "银河的",
+          "first": false,
+          "mark": "galactic【银河的】"
+        },
+        {
+          "word": "hedgehog",
+          "gloss": "刺猬",
+          "first": false,
+          "mark": "hedgehog【刺猬】"
+        },
+        {
+          "word": "morphine",
+          "gloss": "吗啡",
+          "first": false,
+          "mark": "morphine【吗啡】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "acquiesce",
+          "gloss": "默许",
+          "first": false,
+          "mark": "acquiesce【默许】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "parasitic",
+          "gloss": "寄生的",
+          "first": false,
+          "mark": "parasitic【寄生的】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "compassion",
+          "gloss": "同情",
+          "first": false,
+          "mark": "compassion【同情】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "gregarious",
+          "gloss": "社交的",
+          "first": false,
+          "mark": "gregarious【社交的】"
+        },
+        {
+          "word": "intestinal",
+          "gloss": "肠的",
+          "first": false,
+          "mark": "intestinal【肠的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "aviator",
+          "gloss": "飞行员",
+          "first": false,
+          "mark": "aviator【飞行员】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "predate",
+          "gloss": "在日期上早于",
+          "first": false,
+          "mark": "predate【在日期上早于】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "ancestry",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "ancestry【祖先】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "蚕食",
+          "first": false,
+          "mark": "encroach【蚕食】"
+        },
+        {
+          "word": "figurine",
+          "gloss": "小雕像",
+          "first": false,
+          "mark": "figurine【小雕像】"
+        },
+        {
+          "word": "galactic",
+          "gloss": "银河的",
+          "first": false,
+          "mark": "galactic【银河的】"
+        },
+        {
+          "word": "hedgehog",
+          "gloss": "刺猬",
+          "first": false,
+          "mark": "hedgehog【刺猬】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "migraine",
+          "gloss": "偏头痛",
+          "first": false,
+          "mark": "migraine【偏头痛】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "acquiesce",
+          "gloss": "默许",
+          "first": false,
+          "mark": "acquiesce【默许】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "epicenter",
+          "gloss": "震中",
+          "first": false,
+          "mark": "epicenter【震中】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "parasitic",
+          "gloss": "寄生的",
+          "first": false,
+          "mark": "parasitic【寄生的】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "pneumonic",
+          "gloss": "肺的",
+          "first": false,
+          "mark": "pneumonic【肺的】"
+        },
+        {
+          "word": "compassion",
+          "gloss": "同情",
+          "first": false,
+          "mark": "compassion【同情】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "gregarious",
+          "gloss": "社交的",
+          "first": false,
+          "mark": "gregarious【社交的】"
+        },
+        {
+          "word": "intestinal",
+          "gloss": "肠的",
+          "first": false,
+          "mark": "intestinal【肠的】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "lapse",
+          "gloss": "走神",
+          "first": false,
+          "mark": "lapse【走神】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "aviator",
+          "gloss": "飞行员",
+          "first": false,
+          "mark": "aviator【飞行员】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "lobster",
+          "gloss": "龙虾",
+          "first": false,
+          "mark": "lobster【龙虾】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "predate",
+          "gloss": "在日期上早于",
+          "first": false,
+          "mark": "predate【在日期上早于】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "ancestry",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "ancestry【祖先】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupidity",
+          "gloss": "贪心",
+          "first": false,
+          "mark": "cupidity【贪心】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "蚕食",
+          "first": false,
+          "mark": "encroach【蚕食】"
+        },
+        {
+          "word": "figurine",
+          "gloss": "小雕像",
+          "first": false,
+          "mark": "figurine【小雕像】"
+        },
+        {
+          "word": "galactic",
+          "gloss": "银河的",
+          "first": false,
+          "mark": "galactic【银河的】"
+        },
+        {
+          "word": "hedgehog",
+          "gloss": "刺猬",
+          "first": false,
+          "mark": "hedgehog【刺猬】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "migraine",
+          "gloss": "偏头痛",
+          "first": false,
+          "mark": "migraine【偏头痛】"
+        },
+        {
+          "word": "morphine",
+          "gloss": "吗啡",
+          "first": false,
+          "mark": "morphine【吗啡】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "acquiesce",
+          "gloss": "默许",
+          "first": false,
+          "mark": "acquiesce【默许】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "epicenter",
+          "gloss": "震中",
+          "first": false,
+          "mark": "epicenter【震中】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "parasitic",
+          "gloss": "寄生的",
+          "first": false,
+          "mark": "parasitic【寄生的】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "pneumonic",
+          "gloss": "肺的",
+          "first": false,
+          "mark": "pneumonic【肺的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "gregarious",
+          "gloss": "社交的",
+          "first": false,
+          "mark": "gregarious【社交的】"
+        },
+        {
+          "word": "intestinal",
+          "gloss": "肠的",
+          "first": false,
+          "mark": "intestinal【肠的】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "lapse",
+          "gloss": "走神",
+          "first": false,
+          "mark": "lapse【走神】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "aviator",
+          "gloss": "飞行员",
+          "first": false,
+          "mark": "aviator【飞行员】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "lobster",
+          "gloss": "龙虾",
+          "first": false,
+          "mark": "lobster【龙虾】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "predate",
+          "gloss": "在日期上早于",
+          "first": false,
+          "mark": "predate【在日期上早于】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "ancestry",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "ancestry【祖先】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupidity",
+          "gloss": "贪心",
+          "first": false,
+          "mark": "cupidity【贪心】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "figurine",
+          "gloss": "小雕像",
+          "first": false,
+          "mark": "figurine【小雕像】"
+        },
+        {
+          "word": "galactic",
+          "gloss": "银河的",
+          "first": false,
+          "mark": "galactic【银河的】"
+        },
+        {
+          "word": "hedgehog",
+          "gloss": "刺猬",
+          "first": false,
+          "mark": "hedgehog【刺猬】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "migraine",
+          "gloss": "偏头痛",
+          "first": false,
+          "mark": "migraine【偏头痛】"
+        },
+        {
+          "word": "morphine",
+          "gloss": "吗啡",
+          "first": false,
+          "mark": "morphine【吗啡】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "acquiesce",
+          "gloss": "默许",
+          "first": false,
+          "mark": "acquiesce【默许】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "epicenter",
+          "gloss": "震中",
+          "first": false,
+          "mark": "epicenter【震中】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "parasitic",
+          "gloss": "寄生的",
+          "first": false,
+          "mark": "parasitic【寄生的】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "pneumonic",
+          "gloss": "肺的",
+          "first": false,
+          "mark": "pneumonic【肺的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "compassion",
+          "gloss": "同情",
+          "first": false,
+          "mark": "compassion【同情】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "gregarious",
+          "gloss": "社交的",
+          "first": false,
+          "mark": "gregarious【社交的】"
+        },
+        {
+          "word": "intestinal",
+          "gloss": "肠的",
+          "first": false,
+          "mark": "intestinal【肠的】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "lapse",
+          "gloss": "走神",
+          "first": false,
+          "mark": "lapse【走神】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "aviator",
+          "gloss": "飞行员",
+          "first": false,
+          "mark": "aviator【飞行员】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "lobster",
+          "gloss": "龙虾",
+          "first": false,
+          "mark": "lobster【龙虾】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "ancestry",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "ancestry【祖先】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupidity",
+          "gloss": "贪心",
+          "first": false,
+          "mark": "cupidity【贪心】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "蚕食",
+          "first": false,
+          "mark": "encroach【蚕食】"
+        },
+        {
+          "word": "galactic",
+          "gloss": "银河的",
+          "first": false,
+          "mark": "galactic【银河的】"
+        },
+        {
+          "word": "hedgehog",
+          "gloss": "刺猬",
+          "first": false,
+          "mark": "hedgehog【刺猬】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "migraine",
+          "gloss": "偏头痛",
+          "first": false,
+          "mark": "migraine【偏头痛】"
+        },
+        {
+          "word": "morphine",
+          "gloss": "吗啡",
+          "first": false,
+          "mark": "morphine【吗啡】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "epicenter",
+          "gloss": "震中",
+          "first": false,
+          "mark": "epicenter【震中】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "parasitic",
+          "gloss": "寄生的",
+          "first": false,
+          "mark": "parasitic【寄生的】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "pneumonic",
+          "gloss": "肺的",
+          "first": false,
+          "mark": "pneumonic【肺的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "compassion",
+          "gloss": "同情",
+          "first": false,
+          "mark": "compassion【同情】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "gregarious",
+          "gloss": "社交的",
+          "first": false,
+          "mark": "gregarious【社交的】"
+        },
+        {
+          "word": "intestinal",
+          "gloss": "肠的",
+          "first": false,
+          "mark": "intestinal【肠的】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "lapse",
+          "gloss": "走神",
+          "first": false,
+          "mark": "lapse【走神】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "aviator",
+          "gloss": "飞行员",
+          "first": false,
+          "mark": "aviator【飞行员】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "lobster",
+          "gloss": "龙虾",
+          "first": false,
+          "mark": "lobster【龙虾】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "predate",
+          "gloss": "在日期上早于",
+          "first": false,
+          "mark": "predate【在日期上早于】"
+        },
+        {
+          "word": "ancestry",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "ancestry【祖先】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupidity",
+          "gloss": "贪心",
+          "first": false,
+          "mark": "cupidity【贪心】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "蚕食",
+          "first": false,
+          "mark": "encroach【蚕食】"
+        },
+        {
+          "word": "figurine",
+          "gloss": "小雕像",
+          "first": false,
+          "mark": "figurine【小雕像】"
+        },
+        {
+          "word": "hedgehog",
+          "gloss": "刺猬",
+          "first": false,
+          "mark": "hedgehog【刺猬】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "migraine",
+          "gloss": "偏头痛",
+          "first": false,
+          "mark": "migraine【偏头痛】"
+        },
+        {
+          "word": "morphine",
+          "gloss": "吗啡",
+          "first": false,
+          "mark": "morphine【吗啡】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "acquiesce",
+          "gloss": "默许",
+          "first": false,
+          "mark": "acquiesce【默许】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "epicenter",
+          "gloss": "震中",
+          "first": false,
+          "mark": "epicenter【震中】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "pneumonic",
+          "gloss": "肺的",
+          "first": false,
+          "mark": "pneumonic【肺的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "compassion",
+          "gloss": "同情",
+          "first": false,
+          "mark": "compassion【同情】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "intestinal",
+          "gloss": "肠的",
+          "first": false,
+          "mark": "intestinal【肠的】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "lapse",
+          "gloss": "走神",
+          "first": false,
+          "mark": "lapse【走神】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "aviator",
+          "gloss": "飞行员",
+          "first": false,
+          "mark": "aviator【飞行员】"
+        },
+        {
+          "word": "beehive",
+          "gloss": "蜂窝",
+          "first": false,
+          "mark": "beehive【蜂窝】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "lobster",
+          "gloss": "龙虾",
+          "first": false,
+          "mark": "lobster【龙虾】"
+        },
+        {
+          "word": "malaria",
+          "gloss": "疟疾",
+          "first": false,
+          "mark": "malaria【疟疾】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "predate",
+          "gloss": "在日期上早于",
+          "first": false,
+          "mark": "predate【在日期上早于】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "antibody",
+          "gloss": "抗体",
+          "first": false,
+          "mark": "antibody【抗体】"
+        },
+        {
+          "word": "creative",
+          "gloss": "创造性的",
+          "first": false,
+          "mark": "creative【创造性的】"
+        },
+        {
+          "word": "cupidity",
+          "gloss": "贪心",
+          "first": false,
+          "mark": "cupidity【贪心】"
+        },
+        {
+          "word": "electron",
+          "gloss": "电子",
+          "first": false,
+          "mark": "electron【电子】"
+        },
+        {
+          "word": "encroach",
+          "gloss": "蚕食",
+          "first": false,
+          "mark": "encroach【蚕食】"
+        },
+        {
+          "word": "figurine",
+          "gloss": "小雕像",
+          "first": false,
+          "mark": "figurine【小雕像】"
+        },
+        {
+          "word": "galactic",
+          "gloss": "银河的",
+          "first": false,
+          "mark": "galactic【银河的】"
+        },
+        {
+          "word": "insomnia",
+          "gloss": "失眠症",
+          "first": false,
+          "mark": "insomnia【失眠症】"
+        },
+        {
+          "word": "migraine",
+          "gloss": "偏头痛",
+          "first": false,
+          "mark": "migraine【偏头痛】"
+        },
+        {
+          "word": "morphine",
+          "gloss": "吗啡",
+          "first": false,
+          "mark": "morphine【吗啡】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "overview",
+          "gloss": "综述",
+          "first": false,
+          "mark": "overview【综述】"
+        },
+        {
+          "word": "acquiesce",
+          "gloss": "默许",
+          "first": false,
+          "mark": "acquiesce【默许】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "epicenter",
+          "gloss": "震中",
+          "first": false,
+          "mark": "epicenter【震中】"
+        },
+        {
+          "word": "exonerate",
+          "gloss": "使免罪",
+          "first": false,
+          "mark": "exonerate【使免罪】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "inability",
+          "gloss": "无能力",
+          "first": false,
+          "mark": "inability【无能力】"
+        },
+        {
+          "word": "parasitic",
+          "gloss": "寄生的",
+          "first": false,
+          "mark": "parasitic【寄生的】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "pneumonic",
+          "gloss": "肺的",
+          "first": false,
+          "mark": "pneumonic【肺的】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "compassion",
+          "gloss": "同情",
+          "first": false,
+          "mark": "compassion【同情】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "dissimilar",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "dissimilar【不同的】"
+        },
+        {
+          "word": "gregarious",
+          "gloss": "社交的",
+          "first": false,
+          "mark": "gregarious【社交的】"
+        },
+        {
+          "word": "memorandum",
+          "gloss": "备忘录",
+          "first": false,
+          "mark": "memorandum【备忘录】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "odor",
+      "gloss": "气味",
+      "first_ch": 2
+    },
+    {
+      "word": "cliff",
+      "gloss": "悬崖",
+      "first_ch": 1
+    },
+    {
+      "word": "lapse",
+      "gloss": "走神",
+      "first_ch": 1
+    },
+    {
+      "word": "debris",
+      "gloss": "碎片",
+      "first_ch": 1
+    },
+    {
+      "word": "devoid",
+      "gloss": "缺乏的",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 1
+    },
+    {
+      "word": "mythic",
+      "gloss": "神话的",
+      "first_ch": 1
+    },
+    {
+      "word": "prepay",
+      "gloss": "预付",
+      "first_ch": 1
+    },
+    {
+      "word": "aviator",
+      "gloss": "飞行员",
+      "first_ch": 2
+    },
+    {
+      "word": "beehive",
+      "gloss": "蜂窝",
+      "first_ch": 1
+    },
+    {
+      "word": "bizarre",
+      "gloss": "奇异的",
+      "first_ch": 1
+    },
+    {
+      "word": "calcium",
+      "gloss": "钙",
+      "first_ch": 1
+    },
+    {
+      "word": "certify",
+      "gloss": "证明",
+      "first_ch": 1
+    },
+    {
+      "word": "density",
+      "gloss": "密度",
+      "first_ch": 1
+    },
+    {
+      "word": "drought",
+      "gloss": "干旱",
+      "first_ch": 1
+    },
+    {
+      "word": "evident",
+      "gloss": "明显的",
+      "first_ch": 1
+    },
+    {
+      "word": "fragile",
+      "gloss": "脆的",
+      "first_ch": 2
+    },
+    {
+      "word": "isotope",
+      "gloss": "同位素",
+      "first_ch": 1
+    },
+    {
+      "word": "lobster",
+      "gloss": "龙虾",
+      "first_ch": 1
+    },
+    {
+      "word": "malaria",
+      "gloss": "疟疾",
+      "first_ch": 1
+    },
+    {
+      "word": "postage",
+      "gloss": "邮资",
+      "first_ch": 1
+    },
+    {
+      "word": "predate",
+      "gloss": "在日期上早于",
+      "first_ch": 1
+    },
+    {
+      "word": "alluvial",
+      "gloss": "冲积的",
+      "first_ch": 1
+    },
+    {
+      "word": "ancestry",
+      "gloss": "祖先",
+      "first_ch": 1
+    },
+    {
+      "word": "antibody",
+      "gloss": "抗体",
+      "first_ch": 2
+    },
+    {
+      "word": "creative",
+      "gloss": "创造性的",
+      "first_ch": 1
+    },
+    {
+      "word": "cupidity",
+      "gloss": "贪心",
+      "first_ch": 1
+    },
+    {
+      "word": "electron",
+      "gloss": "电子",
+      "first_ch": 1
+    },
+    {
+      "word": "encroach",
+      "gloss": "蚕食",
+      "first_ch": 1
+    },
+    {
+      "word": "figurine",
+      "gloss": "小雕像",
+      "first_ch": 1
+    },
+    {
+      "word": "galactic",
+      "gloss": "银河的",
+      "first_ch": 1
+    },
+    {
+      "word": "hedgehog",
+      "gloss": "刺猬",
+      "first_ch": 1
+    },
+    {
+      "word": "insomnia",
+      "gloss": "失眠症",
+      "first_ch": 2
+    },
+    {
+      "word": "migraine",
+      "gloss": "偏头痛",
+      "first_ch": 1
+    },
+    {
+      "word": "morphine",
+      "gloss": "吗啡",
+      "first_ch": 1
+    },
+    {
+      "word": "nitrogen",
+      "gloss": "氮",
+      "first_ch": 1
+    },
+    {
+      "word": "overview",
+      "gloss": "综述",
+      "first_ch": 1
+    },
+    {
+      "word": "acquiesce",
+      "gloss": "默许",
+      "first_ch": 1
+    },
+    {
+      "word": "aftermath",
+      "gloss": "后果",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomy",
+      "gloss": "天文学",
+      "first_ch": 1
+    },
+    {
+      "word": "captivate",
+      "gloss": "迷住",
+      "first_ch": 2
+    },
+    {
+      "word": "epicenter",
+      "gloss": "震中",
+      "first_ch": 1
+    },
+    {
+      "word": "exonerate",
+      "gloss": "使免罪",
+      "first_ch": 1
+    },
+    {
+      "word": "hierarchy",
+      "gloss": "层级",
+      "first_ch": 1
+    },
+    {
+      "word": "hurricane",
+      "gloss": "飓风",
+      "first_ch": 1
+    },
+    {
+      "word": "inability",
+      "gloss": "无能力",
+      "first_ch": 1
+    },
+    {
+      "word": "parasitic",
+      "gloss": "寄生的",
+      "first_ch": 1
+    },
+    {
+      "word": "peninsula",
+      "gloss": "半岛",
+      "first_ch": 1
+    },
+    {
+      "word": "plaintiff",
+      "gloss": "原告",
+      "first_ch": 2
+    },
+    {
+      "word": "pneumonic",
+      "gloss": "肺的",
+      "first_ch": 1
+    },
+    {
+      "word": "arithmetic",
+      "gloss": "算术",
+      "first_ch": 1
+    },
+    {
+      "word": "compassion",
+      "gloss": "同情",
+      "first_ch": 1
+    },
+    {
+      "word": "conscience",
+      "gloss": "道德心",
+      "first_ch": 1
+    },
+    {
+      "word": "dissimilar",
+      "gloss": "不同的",
+      "first_ch": 1
+    },
+    {
+      "word": "gregarious",
+      "gloss": "社交的",
+      "first_ch": 1
+    },
+    {
+      "word": "intestinal",
+      "gloss": "肠的",
+      "first_ch": 1
+    },
+    {
+      "word": "memorandum",
+      "gloss": "备忘录",
+      "first_ch": 2
+    }
+  ]
+}

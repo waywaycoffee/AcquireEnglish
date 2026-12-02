@@ -1,0 +1,2180 @@
+{
+  "file": "445_重生_重来的选择.md",
+  "book_id": "nce4_band",
+  "book_title": "新概念四册适配",
+  "novel_title": "重来的选择",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fool",
+          "gloss": "愚人",
+          "first": true,
+          "mark": "【fool 愚人】"
+        },
+        {
+          "word": "lead",
+          "gloss": "铅",
+          "first": true,
+          "mark": "【lead 铅】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": true,
+          "mark": "【ride 骑马】"
+        },
+        {
+          "word": "ring",
+          "gloss": "环",
+          "first": true,
+          "mark": "【ring 环】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": true,
+          "mark": "【wear 穿着】"
+        },
+        {
+          "word": "agree",
+          "gloss": "同意",
+          "first": true,
+          "mark": "【agree 同意】"
+        },
+        {
+          "word": "brain",
+          "gloss": "脑",
+          "first": true,
+          "mark": "【brain 脑】"
+        },
+        {
+          "word": "floor",
+          "gloss": "地板",
+          "first": true,
+          "mark": "【floor 地板】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": true,
+          "mark": "【horse 马】"
+        },
+        {
+          "word": "idiot",
+          "gloss": "白痴",
+          "first": true,
+          "mark": "【idiot 白痴】"
+        },
+        {
+          "word": "marry",
+          "gloss": "与",
+          "first": true,
+          "mark": "【marry 与】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": true,
+          "mark": "【month 月】"
+        },
+        {
+          "word": "peace",
+          "gloss": "和平",
+          "first": true,
+          "mark": "【peace 和平】"
+        },
+        {
+          "word": "space",
+          "gloss": "位置",
+          "first": true,
+          "mark": "【space 位置】"
+        },
+        {
+          "word": "stick",
+          "gloss": "棍",
+          "first": true,
+          "mark": "【stick 棍】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": true,
+          "mark": "【tired 疲累的】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": true,
+          "mark": "【works 工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": true,
+          "mark": "【worse 更坏的事】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": true,
+          "mark": "【across 越过】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": true,
+          "mark": "【attack 攻击】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": true,
+          "mark": "【charge 指控】"
+        },
+        {
+          "word": "middle",
+          "gloss": "中央",
+          "first": true,
+          "mark": "【middle 中央】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": true,
+          "mark": "【report 报告】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": true,
+          "mark": "【system 系统】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": true,
+          "mark": "【america 美洲】"
+        },
+        {
+          "word": "forward",
+          "gloss": "向前的",
+          "first": true,
+          "mark": "【forward 向前的】"
+        },
+        {
+          "word": "general",
+          "gloss": "一般",
+          "first": true,
+          "mark": "【general 一般】"
+        },
+        {
+          "word": "present",
+          "gloss": "现在",
+          "first": true,
+          "mark": "【present 现在】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": true,
+          "mark": "【sitting 入席】"
+        },
+        {
+          "word": "station",
+          "gloss": "车站",
+          "first": true,
+          "mark": "【station 车站】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": true,
+          "mark": "【wearing 穿用的】"
+        },
+        {
+          "word": "whether",
+          "gloss": "是否",
+          "first": true,
+          "mark": "【whether 是否】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": true,
+          "mark": "【birthday 生日】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": true,
+          "mark": "【building 建筑物】"
+        },
+        {
+          "word": "fighting",
+          "gloss": "战斗的",
+          "first": true,
+          "mark": "【fighting 战斗的】"
+        },
+        {
+          "word": "standing",
+          "gloss": "起立",
+          "first": true,
+          "mark": "【standing 起立】"
+        },
+        {
+          "word": "terrible",
+          "gloss": "可怕的",
+          "first": true,
+          "mark": "【terrible 可怕的】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": true,
+          "mark": "【happening 事件】"
+        },
+        {
+          "word": "definitely",
+          "gloss": "明确无疑地",
+          "first": true,
+          "mark": "【definitely 明确无疑地】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "blow",
+          "gloss": "吹",
+          "first": true,
+          "mark": "【blow 吹】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": true,
+          "mark": "【eight 八】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": true,
+          "mark": "【state 州】"
+        },
+        {
+          "word": "except",
+          "gloss": "除",
+          "first": true,
+          "mark": "【except 除】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "很快地",
+          "first": true,
+          "mark": "【quickly 很快地】"
+        },
+        {
+          "word": "personal",
+          "gloss": "私人的",
+          "first": true,
+          "mark": "【personal 私人的】"
+        },
+        {
+          "word": "lead",
+          "gloss": "铅",
+          "first": false,
+          "mark": "lead【铅】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "ring",
+          "gloss": "环",
+          "first": false,
+          "mark": "ring【环】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "agree",
+          "gloss": "同意",
+          "first": false,
+          "mark": "agree【同意】"
+        },
+        {
+          "word": "brain",
+          "gloss": "脑",
+          "first": false,
+          "mark": "brain【脑】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "idiot",
+          "gloss": "白痴",
+          "first": false,
+          "mark": "idiot【白痴】"
+        },
+        {
+          "word": "marry",
+          "gloss": "与",
+          "first": false,
+          "mark": "marry【与】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "peace",
+          "gloss": "和平",
+          "first": false,
+          "mark": "peace【和平】"
+        },
+        {
+          "word": "space",
+          "gloss": "位置",
+          "first": false,
+          "mark": "space【位置】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "forward",
+          "gloss": "向前的",
+          "first": false,
+          "mark": "forward【向前的】"
+        },
+        {
+          "word": "general",
+          "gloss": "一般",
+          "first": false,
+          "mark": "general【一般】"
+        },
+        {
+          "word": "present",
+          "gloss": "现在",
+          "first": false,
+          "mark": "present【现在】"
+        },
+        {
+          "word": "station",
+          "gloss": "车站",
+          "first": false,
+          "mark": "station【车站】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "whether",
+          "gloss": "是否",
+          "first": false,
+          "mark": "whether【是否】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        },
+        {
+          "word": "fighting",
+          "gloss": "战斗的",
+          "first": false,
+          "mark": "fighting【战斗的】"
+        },
+        {
+          "word": "terrible",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "terrible【可怕的】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "definitely",
+          "gloss": "明确无疑地",
+          "first": false,
+          "mark": "definitely【明确无疑地】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "blow",
+          "gloss": "吹",
+          "first": false,
+          "mark": "blow【吹】"
+        },
+        {
+          "word": "fool",
+          "gloss": "愚人",
+          "first": false,
+          "mark": "fool【愚人】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "ring",
+          "gloss": "环",
+          "first": false,
+          "mark": "ring【环】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "agree",
+          "gloss": "同意",
+          "first": false,
+          "mark": "agree【同意】"
+        },
+        {
+          "word": "brain",
+          "gloss": "脑",
+          "first": false,
+          "mark": "brain【脑】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "floor",
+          "gloss": "地板",
+          "first": false,
+          "mark": "floor【地板】"
+        },
+        {
+          "word": "idiot",
+          "gloss": "白痴",
+          "first": false,
+          "mark": "idiot【白痴】"
+        },
+        {
+          "word": "marry",
+          "gloss": "与",
+          "first": false,
+          "mark": "marry【与】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "peace",
+          "gloss": "和平",
+          "first": false,
+          "mark": "peace【和平】"
+        },
+        {
+          "word": "space",
+          "gloss": "位置",
+          "first": false,
+          "mark": "space【位置】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "stick",
+          "gloss": "棍",
+          "first": false,
+          "mark": "stick【棍】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "except",
+          "gloss": "除",
+          "first": false,
+          "mark": "except【除】"
+        },
+        {
+          "word": "middle",
+          "gloss": "中央",
+          "first": false,
+          "mark": "middle【中央】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "forward",
+          "gloss": "向前的",
+          "first": false,
+          "mark": "forward【向前的】"
+        },
+        {
+          "word": "general",
+          "gloss": "一般",
+          "first": false,
+          "mark": "general【一般】"
+        },
+        {
+          "word": "present",
+          "gloss": "现在",
+          "first": false,
+          "mark": "present【现在】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "很快地",
+          "first": false,
+          "mark": "quickly【很快地】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "whether",
+          "gloss": "是否",
+          "first": false,
+          "mark": "whether【是否】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        },
+        {
+          "word": "fighting",
+          "gloss": "战斗的",
+          "first": false,
+          "mark": "fighting【战斗的】"
+        },
+        {
+          "word": "personal",
+          "gloss": "私人的",
+          "first": false,
+          "mark": "personal【私人的】"
+        },
+        {
+          "word": "standing",
+          "gloss": "起立",
+          "first": false,
+          "mark": "standing【起立】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "definitely",
+          "gloss": "明确无疑地",
+          "first": false,
+          "mark": "definitely【明确无疑地】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "blow",
+          "gloss": "吹",
+          "first": false,
+          "mark": "blow【吹】"
+        },
+        {
+          "word": "fool",
+          "gloss": "愚人",
+          "first": false,
+          "mark": "fool【愚人】"
+        },
+        {
+          "word": "lead",
+          "gloss": "铅",
+          "first": false,
+          "mark": "lead【铅】"
+        },
+        {
+          "word": "ring",
+          "gloss": "环",
+          "first": false,
+          "mark": "ring【环】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "agree",
+          "gloss": "同意",
+          "first": false,
+          "mark": "agree【同意】"
+        },
+        {
+          "word": "brain",
+          "gloss": "脑",
+          "first": false,
+          "mark": "brain【脑】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "floor",
+          "gloss": "地板",
+          "first": false,
+          "mark": "floor【地板】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "marry",
+          "gloss": "与",
+          "first": false,
+          "mark": "marry【与】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "peace",
+          "gloss": "和平",
+          "first": false,
+          "mark": "peace【和平】"
+        },
+        {
+          "word": "space",
+          "gloss": "位置",
+          "first": false,
+          "mark": "space【位置】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "stick",
+          "gloss": "棍",
+          "first": false,
+          "mark": "stick【棍】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "except",
+          "gloss": "除",
+          "first": false,
+          "mark": "except【除】"
+        },
+        {
+          "word": "middle",
+          "gloss": "中央",
+          "first": false,
+          "mark": "middle【中央】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "forward",
+          "gloss": "向前的",
+          "first": false,
+          "mark": "forward【向前的】"
+        },
+        {
+          "word": "general",
+          "gloss": "一般",
+          "first": false,
+          "mark": "general【一般】"
+        },
+        {
+          "word": "present",
+          "gloss": "现在",
+          "first": false,
+          "mark": "present【现在】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "很快地",
+          "first": false,
+          "mark": "quickly【很快地】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "station",
+          "gloss": "车站",
+          "first": false,
+          "mark": "station【车站】"
+        },
+        {
+          "word": "whether",
+          "gloss": "是否",
+          "first": false,
+          "mark": "whether【是否】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        },
+        {
+          "word": "fighting",
+          "gloss": "战斗的",
+          "first": false,
+          "mark": "fighting【战斗的】"
+        },
+        {
+          "word": "personal",
+          "gloss": "私人的",
+          "first": false,
+          "mark": "personal【私人的】"
+        },
+        {
+          "word": "standing",
+          "gloss": "起立",
+          "first": false,
+          "mark": "standing【起立】"
+        },
+        {
+          "word": "terrible",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "terrible【可怕的】"
+        },
+        {
+          "word": "definitely",
+          "gloss": "明确无疑地",
+          "first": false,
+          "mark": "definitely【明确无疑地】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "blow",
+          "gloss": "吹",
+          "first": false,
+          "mark": "blow【吹】"
+        },
+        {
+          "word": "fool",
+          "gloss": "愚人",
+          "first": false,
+          "mark": "fool【愚人】"
+        },
+        {
+          "word": "lead",
+          "gloss": "铅",
+          "first": false,
+          "mark": "lead【铅】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "agree",
+          "gloss": "同意",
+          "first": false,
+          "mark": "agree【同意】"
+        },
+        {
+          "word": "brain",
+          "gloss": "脑",
+          "first": false,
+          "mark": "brain【脑】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "floor",
+          "gloss": "地板",
+          "first": false,
+          "mark": "floor【地板】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "idiot",
+          "gloss": "白痴",
+          "first": false,
+          "mark": "idiot【白痴】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "peace",
+          "gloss": "和平",
+          "first": false,
+          "mark": "peace【和平】"
+        },
+        {
+          "word": "space",
+          "gloss": "位置",
+          "first": false,
+          "mark": "space【位置】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "stick",
+          "gloss": "棍",
+          "first": false,
+          "mark": "stick【棍】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "except",
+          "gloss": "除",
+          "first": false,
+          "mark": "except【除】"
+        },
+        {
+          "word": "middle",
+          "gloss": "中央",
+          "first": false,
+          "mark": "middle【中央】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "forward",
+          "gloss": "向前的",
+          "first": false,
+          "mark": "forward【向前的】"
+        },
+        {
+          "word": "general",
+          "gloss": "一般",
+          "first": false,
+          "mark": "general【一般】"
+        },
+        {
+          "word": "present",
+          "gloss": "现在",
+          "first": false,
+          "mark": "present【现在】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "很快地",
+          "first": false,
+          "mark": "quickly【很快地】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "station",
+          "gloss": "车站",
+          "first": false,
+          "mark": "station【车站】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        },
+        {
+          "word": "fighting",
+          "gloss": "战斗的",
+          "first": false,
+          "mark": "fighting【战斗的】"
+        },
+        {
+          "word": "personal",
+          "gloss": "私人的",
+          "first": false,
+          "mark": "personal【私人的】"
+        },
+        {
+          "word": "standing",
+          "gloss": "起立",
+          "first": false,
+          "mark": "standing【起立】"
+        },
+        {
+          "word": "terrible",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "terrible【可怕的】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "blow",
+          "gloss": "吹",
+          "first": false,
+          "mark": "blow【吹】"
+        },
+        {
+          "word": "fool",
+          "gloss": "愚人",
+          "first": false,
+          "mark": "fool【愚人】"
+        },
+        {
+          "word": "lead",
+          "gloss": "铅",
+          "first": false,
+          "mark": "lead【铅】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "ring",
+          "gloss": "环",
+          "first": false,
+          "mark": "ring【环】"
+        },
+        {
+          "word": "agree",
+          "gloss": "同意",
+          "first": false,
+          "mark": "agree【同意】"
+        },
+        {
+          "word": "brain",
+          "gloss": "脑",
+          "first": false,
+          "mark": "brain【脑】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "floor",
+          "gloss": "地板",
+          "first": false,
+          "mark": "floor【地板】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "idiot",
+          "gloss": "白痴",
+          "first": false,
+          "mark": "idiot【白痴】"
+        },
+        {
+          "word": "marry",
+          "gloss": "与",
+          "first": false,
+          "mark": "marry【与】"
+        },
+        {
+          "word": "peace",
+          "gloss": "和平",
+          "first": false,
+          "mark": "peace【和平】"
+        },
+        {
+          "word": "space",
+          "gloss": "位置",
+          "first": false,
+          "mark": "space【位置】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "stick",
+          "gloss": "棍",
+          "first": false,
+          "mark": "stick【棍】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "except",
+          "gloss": "除",
+          "first": false,
+          "mark": "except【除】"
+        },
+        {
+          "word": "middle",
+          "gloss": "中央",
+          "first": false,
+          "mark": "middle【中央】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "general",
+          "gloss": "一般",
+          "first": false,
+          "mark": "general【一般】"
+        },
+        {
+          "word": "present",
+          "gloss": "现在",
+          "first": false,
+          "mark": "present【现在】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "很快地",
+          "first": false,
+          "mark": "quickly【很快地】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "station",
+          "gloss": "车站",
+          "first": false,
+          "mark": "station【车站】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "whether",
+          "gloss": "是否",
+          "first": false,
+          "mark": "whether【是否】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        },
+        {
+          "word": "fighting",
+          "gloss": "战斗的",
+          "first": false,
+          "mark": "fighting【战斗的】"
+        },
+        {
+          "word": "personal",
+          "gloss": "私人的",
+          "first": false,
+          "mark": "personal【私人的】"
+        },
+        {
+          "word": "standing",
+          "gloss": "起立",
+          "first": false,
+          "mark": "standing【起立】"
+        },
+        {
+          "word": "terrible",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "terrible【可怕的】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "definitely",
+          "gloss": "明确无疑地",
+          "first": false,
+          "mark": "definitely【明确无疑地】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "blow",
+          "gloss": "吹",
+          "first": false,
+          "mark": "blow【吹】"
+        },
+        {
+          "word": "fool",
+          "gloss": "愚人",
+          "first": false,
+          "mark": "fool【愚人】"
+        },
+        {
+          "word": "lead",
+          "gloss": "铅",
+          "first": false,
+          "mark": "lead【铅】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "ring",
+          "gloss": "环",
+          "first": false,
+          "mark": "ring【环】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "brain",
+          "gloss": "脑",
+          "first": false,
+          "mark": "brain【脑】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "floor",
+          "gloss": "地板",
+          "first": false,
+          "mark": "floor【地板】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "idiot",
+          "gloss": "白痴",
+          "first": false,
+          "mark": "idiot【白痴】"
+        },
+        {
+          "word": "marry",
+          "gloss": "与",
+          "first": false,
+          "mark": "marry【与】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "space",
+          "gloss": "位置",
+          "first": false,
+          "mark": "space【位置】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "stick",
+          "gloss": "棍",
+          "first": false,
+          "mark": "stick【棍】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "charge",
+          "gloss": "指控",
+          "first": false,
+          "mark": "charge【指控】"
+        },
+        {
+          "word": "except",
+          "gloss": "除",
+          "first": false,
+          "mark": "except【除】"
+        },
+        {
+          "word": "middle",
+          "gloss": "中央",
+          "first": false,
+          "mark": "middle【中央】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "forward",
+          "gloss": "向前的",
+          "first": false,
+          "mark": "forward【向前的】"
+        },
+        {
+          "word": "present",
+          "gloss": "现在",
+          "first": false,
+          "mark": "present【现在】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "很快地",
+          "first": false,
+          "mark": "quickly【很快地】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "station",
+          "gloss": "车站",
+          "first": false,
+          "mark": "station【车站】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "whether",
+          "gloss": "是否",
+          "first": false,
+          "mark": "whether【是否】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        },
+        {
+          "word": "fighting",
+          "gloss": "战斗的",
+          "first": false,
+          "mark": "fighting【战斗的】"
+        },
+        {
+          "word": "personal",
+          "gloss": "私人的",
+          "first": false,
+          "mark": "personal【私人的】"
+        },
+        {
+          "word": "standing",
+          "gloss": "起立",
+          "first": false,
+          "mark": "standing【起立】"
+        },
+        {
+          "word": "terrible",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "terrible【可怕的】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "definitely",
+          "gloss": "明确无疑地",
+          "first": false,
+          "mark": "definitely【明确无疑地】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "blow",
+          "gloss": "吹",
+          "first": false,
+          "mark": "blow【吹】"
+        },
+        {
+          "word": "fool",
+          "gloss": "愚人",
+          "first": false,
+          "mark": "fool【愚人】"
+        },
+        {
+          "word": "lead",
+          "gloss": "铅",
+          "first": false,
+          "mark": "lead【铅】"
+        },
+        {
+          "word": "ride",
+          "gloss": "骑马",
+          "first": false,
+          "mark": "ride【骑马】"
+        },
+        {
+          "word": "ring",
+          "gloss": "环",
+          "first": false,
+          "mark": "ring【环】"
+        },
+        {
+          "word": "wear",
+          "gloss": "穿着",
+          "first": false,
+          "mark": "wear【穿着】"
+        },
+        {
+          "word": "agree",
+          "gloss": "同意",
+          "first": false,
+          "mark": "agree【同意】"
+        },
+        {
+          "word": "eight",
+          "gloss": "八",
+          "first": false,
+          "mark": "eight【八】"
+        },
+        {
+          "word": "floor",
+          "gloss": "地板",
+          "first": false,
+          "mark": "floor【地板】"
+        },
+        {
+          "word": "horse",
+          "gloss": "马",
+          "first": false,
+          "mark": "horse【马】"
+        },
+        {
+          "word": "idiot",
+          "gloss": "白痴",
+          "first": false,
+          "mark": "idiot【白痴】"
+        },
+        {
+          "word": "marry",
+          "gloss": "与",
+          "first": false,
+          "mark": "marry【与】"
+        },
+        {
+          "word": "month",
+          "gloss": "月",
+          "first": false,
+          "mark": "month【月】"
+        },
+        {
+          "word": "peace",
+          "gloss": "和平",
+          "first": false,
+          "mark": "peace【和平】"
+        },
+        {
+          "word": "state",
+          "gloss": "州",
+          "first": false,
+          "mark": "state【州】"
+        },
+        {
+          "word": "stick",
+          "gloss": "棍",
+          "first": false,
+          "mark": "stick【棍】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "except",
+          "gloss": "除",
+          "first": false,
+          "mark": "except【除】"
+        },
+        {
+          "word": "middle",
+          "gloss": "中央",
+          "first": false,
+          "mark": "middle【中央】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "america",
+          "gloss": "美洲",
+          "first": false,
+          "mark": "america【美洲】"
+        },
+        {
+          "word": "forward",
+          "gloss": "向前的",
+          "first": false,
+          "mark": "forward【向前的】"
+        },
+        {
+          "word": "general",
+          "gloss": "一般",
+          "first": false,
+          "mark": "general【一般】"
+        },
+        {
+          "word": "quickly",
+          "gloss": "很快地",
+          "first": false,
+          "mark": "quickly【很快地】"
+        },
+        {
+          "word": "sitting",
+          "gloss": "入席",
+          "first": false,
+          "mark": "sitting【入席】"
+        },
+        {
+          "word": "station",
+          "gloss": "车站",
+          "first": false,
+          "mark": "station【车站】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "whether",
+          "gloss": "是否",
+          "first": false,
+          "mark": "whether【是否】"
+        },
+        {
+          "word": "birthday",
+          "gloss": "生日",
+          "first": false,
+          "mark": "birthday【生日】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        },
+        {
+          "word": "personal",
+          "gloss": "私人的",
+          "first": false,
+          "mark": "personal【私人的】"
+        },
+        {
+          "word": "standing",
+          "gloss": "起立",
+          "first": false,
+          "mark": "standing【起立】"
+        },
+        {
+          "word": "terrible",
+          "gloss": "可怕的",
+          "first": false,
+          "mark": "terrible【可怕的】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "definitely",
+          "gloss": "明确无疑地",
+          "first": false,
+          "mark": "definitely【明确无疑地】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "blow",
+      "gloss": "吹",
+      "first_ch": 2
+    },
+    {
+      "word": "fool",
+      "gloss": "愚人",
+      "first_ch": 1
+    },
+    {
+      "word": "lead",
+      "gloss": "铅",
+      "first_ch": 1
+    },
+    {
+      "word": "ride",
+      "gloss": "骑马",
+      "first_ch": 1
+    },
+    {
+      "word": "ring",
+      "gloss": "环",
+      "first_ch": 1
+    },
+    {
+      "word": "wear",
+      "gloss": "穿着",
+      "first_ch": 1
+    },
+    {
+      "word": "agree",
+      "gloss": "同意",
+      "first_ch": 1
+    },
+    {
+      "word": "brain",
+      "gloss": "脑",
+      "first_ch": 1
+    },
+    {
+      "word": "eight",
+      "gloss": "八",
+      "first_ch": 2
+    },
+    {
+      "word": "floor",
+      "gloss": "地板",
+      "first_ch": 1
+    },
+    {
+      "word": "horse",
+      "gloss": "马",
+      "first_ch": 1
+    },
+    {
+      "word": "idiot",
+      "gloss": "白痴",
+      "first_ch": 1
+    },
+    {
+      "word": "marry",
+      "gloss": "与",
+      "first_ch": 1
+    },
+    {
+      "word": "month",
+      "gloss": "月",
+      "first_ch": 1
+    },
+    {
+      "word": "peace",
+      "gloss": "和平",
+      "first_ch": 1
+    },
+    {
+      "word": "space",
+      "gloss": "位置",
+      "first_ch": 1
+    },
+    {
+      "word": "state",
+      "gloss": "州",
+      "first_ch": 2
+    },
+    {
+      "word": "stick",
+      "gloss": "棍",
+      "first_ch": 1
+    },
+    {
+      "word": "tired",
+      "gloss": "疲累的",
+      "first_ch": 1
+    },
+    {
+      "word": "works",
+      "gloss": "工程",
+      "first_ch": 1
+    },
+    {
+      "word": "worse",
+      "gloss": "更坏的事",
+      "first_ch": 1
+    },
+    {
+      "word": "across",
+      "gloss": "越过",
+      "first_ch": 1
+    },
+    {
+      "word": "attack",
+      "gloss": "攻击",
+      "first_ch": 1
+    },
+    {
+      "word": "charge",
+      "gloss": "指控",
+      "first_ch": 1
+    },
+    {
+      "word": "except",
+      "gloss": "除",
+      "first_ch": 2
+    },
+    {
+      "word": "middle",
+      "gloss": "中央",
+      "first_ch": 1
+    },
+    {
+      "word": "report",
+      "gloss": "报告",
+      "first_ch": 1
+    },
+    {
+      "word": "system",
+      "gloss": "系统",
+      "first_ch": 1
+    },
+    {
+      "word": "america",
+      "gloss": "美洲",
+      "first_ch": 1
+    },
+    {
+      "word": "forward",
+      "gloss": "向前的",
+      "first_ch": 1
+    },
+    {
+      "word": "general",
+      "gloss": "一般",
+      "first_ch": 1
+    },
+    {
+      "word": "present",
+      "gloss": "现在",
+      "first_ch": 1
+    },
+    {
+      "word": "quickly",
+      "gloss": "很快地",
+      "first_ch": 2
+    },
+    {
+      "word": "sitting",
+      "gloss": "入席",
+      "first_ch": 1
+    },
+    {
+      "word": "station",
+      "gloss": "车站",
+      "first_ch": 1
+    },
+    {
+      "word": "wearing",
+      "gloss": "穿用的",
+      "first_ch": 1
+    },
+    {
+      "word": "whether",
+      "gloss": "是否",
+      "first_ch": 1
+    },
+    {
+      "word": "birthday",
+      "gloss": "生日",
+      "first_ch": 1
+    },
+    {
+      "word": "building",
+      "gloss": "建筑物",
+      "first_ch": 1
+    },
+    {
+      "word": "fighting",
+      "gloss": "战斗的",
+      "first_ch": 1
+    },
+    {
+      "word": "personal",
+      "gloss": "私人的",
+      "first_ch": 2
+    },
+    {
+      "word": "standing",
+      "gloss": "起立",
+      "first_ch": 1
+    },
+    {
+      "word": "terrible",
+      "gloss": "可怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "happening",
+      "gloss": "事件",
+      "first_ch": 1
+    },
+    {
+      "word": "definitely",
+      "gloss": "明确无疑地",
+      "first_ch": 1
+    }
+  ]
+}

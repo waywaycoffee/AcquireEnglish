@@ -1,0 +1,2744 @@
+{
+  "file": "421_修仙_药园不熄.md",
+  "book_id": "lilinji_f3a033220e46c6c5",
+  "book_title": "GMAT词汇精选",
+  "novel_title": "药园不熄",
+  "genre": "修仙",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "moth",
+          "gloss": "蛾",
+          "first": true,
+          "mark": "【moth 蛾】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": true,
+          "mark": "【amass 积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": true,
+          "mark": "【anole 变色龙】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": true,
+          "mark": "【comet 彗星】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": true,
+          "mark": "【delta 三角洲】"
+        },
+        {
+          "word": "dough",
+          "gloss": "生面团",
+          "first": true,
+          "mark": "【dough 生面团】"
+        },
+        {
+          "word": "elude",
+          "gloss": "逃避",
+          "first": true,
+          "mark": "【elude 逃避】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": true,
+          "mark": "【modem 调制解调器】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": true,
+          "mark": "【canary 金丝雀】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": true,
+          "mark": "【cosmic 宇宙的】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": true,
+          "mark": "【effigy 雕像】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": true,
+          "mark": "【ironic 讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": true,
+          "mark": "【lactic 乳的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": true,
+          "mark": "【nebula 星云】"
+        },
+        {
+          "word": "caribou",
+          "gloss": "北美驯鹿",
+          "first": true,
+          "mark": "【caribou 北美驯鹿】"
+        },
+        {
+          "word": "crustal",
+          "gloss": "壳的",
+          "first": true,
+          "mark": "【crustal 壳的】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": true,
+          "mark": "【despise 轻视】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": true,
+          "mark": "【ethanol 乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": true,
+          "mark": "【excrete 排泄】"
+        },
+        {
+          "word": "glucose",
+          "gloss": "葡萄糖",
+          "first": true,
+          "mark": "【glucose 葡萄糖】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": true,
+          "mark": "【habitat 栖息地】"
+        },
+        {
+          "word": "insulin",
+          "gloss": "胰岛素",
+          "first": true,
+          "mark": "【insulin 胰岛素】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": true,
+          "mark": "【leopard 豹】"
+        },
+        {
+          "word": "measles",
+          "gloss": "麻疹",
+          "first": true,
+          "mark": "【measles 麻疹】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": true,
+          "mark": "【methane 甲烷】"
+        },
+        {
+          "word": "plywood",
+          "gloss": "夹板",
+          "first": true,
+          "mark": "【plywood 夹板】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": true,
+          "mark": "【accuracy 精确度】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": true,
+          "mark": "【adjacent 邻近的】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": true,
+          "mark": "【autonomy 自治】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【brochure 手册】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": true,
+          "mark": "【envision 想象】"
+        },
+        {
+          "word": "foraging",
+          "gloss": "觅食",
+          "first": true,
+          "mark": "【foraging 觅食】"
+        },
+        {
+          "word": "pantheon",
+          "gloss": "万神殿",
+          "first": true,
+          "mark": "【pantheon 万神殿】"
+        },
+        {
+          "word": "porpoise",
+          "gloss": "海豚",
+          "first": true,
+          "mark": "【porpoise 海豚】"
+        },
+        {
+          "word": "ballistic",
+          "gloss": "弹道的",
+          "first": true,
+          "mark": "【ballistic 弹道的】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": true,
+          "mark": "【dimension 方面】"
+        },
+        {
+          "word": "fundraise",
+          "gloss": "募捐",
+          "first": true,
+          "mark": "【fundraise 募捐】"
+        },
+        {
+          "word": "herbivore",
+          "gloss": "食草动物",
+          "first": true,
+          "mark": "【herbivore 食草动物】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": true,
+          "mark": "【hostility 敌意】"
+        },
+        {
+          "word": "imbalance",
+          "gloss": "不平衡",
+          "first": true,
+          "mark": "【imbalance 不平衡】"
+        },
+        {
+          "word": "incursion",
+          "gloss": "入侵",
+          "first": true,
+          "mark": "【incursion 入侵】"
+        },
+        {
+          "word": "magnesium",
+          "gloss": "镁",
+          "first": true,
+          "mark": "【magnesium 镁】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": true,
+          "mark": "【pesticide 杀虫剂】"
+        },
+        {
+          "word": "biomedical",
+          "gloss": "生物医学的",
+          "first": true,
+          "mark": "【biomedical 生物医学的】"
+        },
+        {
+          "word": "chronology",
+          "gloss": "年表",
+          "first": true,
+          "mark": "【chronology 年表】"
+        },
+        {
+          "word": "conceptual",
+          "gloss": "概念上的",
+          "first": true,
+          "mark": "【conceptual 概念上的】"
+        },
+        {
+          "word": "nucleotide",
+          "gloss": "核苷",
+          "first": true,
+          "mark": "【nucleotide 核苷】"
+        },
+        {
+          "word": "outpatient",
+          "gloss": "门诊病人",
+          "first": true,
+          "mark": "【outpatient 门诊病人】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": true,
+          "mark": "【precedence 优先】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": true,
+          "mark": "【alga 水藻】"
+        },
+        {
+          "word": "fetal",
+          "gloss": "胎的",
+          "first": true,
+          "mark": "【fetal 胎的】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": true,
+          "mark": "【ascribe 归因于】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": true,
+          "mark": "【inhibit 抑制】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": true,
+          "mark": "【appetite 食欲】"
+        },
+        {
+          "word": "cursorial",
+          "gloss": "适于行走的",
+          "first": true,
+          "mark": "【cursorial 适于行走的】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": true,
+          "mark": "【patriotic 爱国的】"
+        },
+        {
+          "word": "preeminent",
+          "gloss": "卓越的",
+          "first": true,
+          "mark": "【preeminent 卓越的】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "dough",
+          "gloss": "生面团",
+          "first": false,
+          "mark": "dough【生面团】"
+        },
+        {
+          "word": "elude",
+          "gloss": "逃避",
+          "first": false,
+          "mark": "elude【逃避】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "crustal",
+          "gloss": "壳的",
+          "first": false,
+          "mark": "crustal【壳的】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "glucose",
+          "gloss": "葡萄糖",
+          "first": false,
+          "mark": "glucose【葡萄糖】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "measles",
+          "gloss": "麻疹",
+          "first": false,
+          "mark": "measles【麻疹】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "plywood",
+          "gloss": "夹板",
+          "first": false,
+          "mark": "plywood【夹板】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "foraging",
+          "gloss": "觅食",
+          "first": false,
+          "mark": "foraging【觅食】"
+        },
+        {
+          "word": "pantheon",
+          "gloss": "万神殿",
+          "first": false,
+          "mark": "pantheon【万神殿】"
+        },
+        {
+          "word": "porpoise",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "porpoise【海豚】"
+        },
+        {
+          "word": "ballistic",
+          "gloss": "弹道的",
+          "first": false,
+          "mark": "ballistic【弹道的】"
+        },
+        {
+          "word": "fundraise",
+          "gloss": "募捐",
+          "first": false,
+          "mark": "fundraise【募捐】"
+        },
+        {
+          "word": "herbivore",
+          "gloss": "食草动物",
+          "first": false,
+          "mark": "herbivore【食草动物】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "imbalance",
+          "gloss": "不平衡",
+          "first": false,
+          "mark": "imbalance【不平衡】"
+        },
+        {
+          "word": "incursion",
+          "gloss": "入侵",
+          "first": false,
+          "mark": "incursion【入侵】"
+        },
+        {
+          "word": "magnesium",
+          "gloss": "镁",
+          "first": false,
+          "mark": "magnesium【镁】"
+        },
+        {
+          "word": "biomedical",
+          "gloss": "生物医学的",
+          "first": false,
+          "mark": "biomedical【生物医学的】"
+        },
+        {
+          "word": "chronology",
+          "gloss": "年表",
+          "first": false,
+          "mark": "chronology【年表】"
+        },
+        {
+          "word": "conceptual",
+          "gloss": "概念上的",
+          "first": false,
+          "mark": "conceptual【概念上的】"
+        },
+        {
+          "word": "nucleotide",
+          "gloss": "核苷",
+          "first": false,
+          "mark": "nucleotide【核苷】"
+        },
+        {
+          "word": "outpatient",
+          "gloss": "门诊病人",
+          "first": false,
+          "mark": "outpatient【门诊病人】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "moth",
+          "gloss": "蛾",
+          "first": false,
+          "mark": "moth【蛾】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "dough",
+          "gloss": "生面团",
+          "first": false,
+          "mark": "dough【生面团】"
+        },
+        {
+          "word": "elude",
+          "gloss": "逃避",
+          "first": false,
+          "mark": "elude【逃避】"
+        },
+        {
+          "word": "fetal",
+          "gloss": "胎的",
+          "first": false,
+          "mark": "fetal【胎的】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "caribou",
+          "gloss": "北美驯鹿",
+          "first": false,
+          "mark": "caribou【北美驯鹿】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "glucose",
+          "gloss": "葡萄糖",
+          "first": false,
+          "mark": "glucose【葡萄糖】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "insulin",
+          "gloss": "胰岛素",
+          "first": false,
+          "mark": "insulin【胰岛素】"
+        },
+        {
+          "word": "measles",
+          "gloss": "麻疹",
+          "first": false,
+          "mark": "measles【麻疹】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "plywood",
+          "gloss": "夹板",
+          "first": false,
+          "mark": "plywood【夹板】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "foraging",
+          "gloss": "觅食",
+          "first": false,
+          "mark": "foraging【觅食】"
+        },
+        {
+          "word": "pantheon",
+          "gloss": "万神殿",
+          "first": false,
+          "mark": "pantheon【万神殿】"
+        },
+        {
+          "word": "porpoise",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "porpoise【海豚】"
+        },
+        {
+          "word": "ballistic",
+          "gloss": "弹道的",
+          "first": false,
+          "mark": "ballistic【弹道的】"
+        },
+        {
+          "word": "cursorial",
+          "gloss": "适于行走的",
+          "first": false,
+          "mark": "cursorial【适于行走的】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "herbivore",
+          "gloss": "食草动物",
+          "first": false,
+          "mark": "herbivore【食草动物】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "imbalance",
+          "gloss": "不平衡",
+          "first": false,
+          "mark": "imbalance【不平衡】"
+        },
+        {
+          "word": "incursion",
+          "gloss": "入侵",
+          "first": false,
+          "mark": "incursion【入侵】"
+        },
+        {
+          "word": "magnesium",
+          "gloss": "镁",
+          "first": false,
+          "mark": "magnesium【镁】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "chronology",
+          "gloss": "年表",
+          "first": false,
+          "mark": "chronology【年表】"
+        },
+        {
+          "word": "conceptual",
+          "gloss": "概念上的",
+          "first": false,
+          "mark": "conceptual【概念上的】"
+        },
+        {
+          "word": "nucleotide",
+          "gloss": "核苷",
+          "first": false,
+          "mark": "nucleotide【核苷】"
+        },
+        {
+          "word": "outpatient",
+          "gloss": "门诊病人",
+          "first": false,
+          "mark": "outpatient【门诊病人】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        },
+        {
+          "word": "preeminent",
+          "gloss": "卓越的",
+          "first": false,
+          "mark": "preeminent【卓越的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "moth",
+          "gloss": "蛾",
+          "first": false,
+          "mark": "moth【蛾】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "dough",
+          "gloss": "生面团",
+          "first": false,
+          "mark": "dough【生面团】"
+        },
+        {
+          "word": "elude",
+          "gloss": "逃避",
+          "first": false,
+          "mark": "elude【逃避】"
+        },
+        {
+          "word": "fetal",
+          "gloss": "胎的",
+          "first": false,
+          "mark": "fetal【胎的】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "caribou",
+          "gloss": "北美驯鹿",
+          "first": false,
+          "mark": "caribou【北美驯鹿】"
+        },
+        {
+          "word": "crustal",
+          "gloss": "壳的",
+          "first": false,
+          "mark": "crustal【壳的】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "glucose",
+          "gloss": "葡萄糖",
+          "first": false,
+          "mark": "glucose【葡萄糖】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "insulin",
+          "gloss": "胰岛素",
+          "first": false,
+          "mark": "insulin【胰岛素】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "plywood",
+          "gloss": "夹板",
+          "first": false,
+          "mark": "plywood【夹板】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "foraging",
+          "gloss": "觅食",
+          "first": false,
+          "mark": "foraging【觅食】"
+        },
+        {
+          "word": "pantheon",
+          "gloss": "万神殿",
+          "first": false,
+          "mark": "pantheon【万神殿】"
+        },
+        {
+          "word": "porpoise",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "porpoise【海豚】"
+        },
+        {
+          "word": "ballistic",
+          "gloss": "弹道的",
+          "first": false,
+          "mark": "ballistic【弹道的】"
+        },
+        {
+          "word": "cursorial",
+          "gloss": "适于行走的",
+          "first": false,
+          "mark": "cursorial【适于行走的】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "fundraise",
+          "gloss": "募捐",
+          "first": false,
+          "mark": "fundraise【募捐】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "imbalance",
+          "gloss": "不平衡",
+          "first": false,
+          "mark": "imbalance【不平衡】"
+        },
+        {
+          "word": "incursion",
+          "gloss": "入侵",
+          "first": false,
+          "mark": "incursion【入侵】"
+        },
+        {
+          "word": "magnesium",
+          "gloss": "镁",
+          "first": false,
+          "mark": "magnesium【镁】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "biomedical",
+          "gloss": "生物医学的",
+          "first": false,
+          "mark": "biomedical【生物医学的】"
+        },
+        {
+          "word": "conceptual",
+          "gloss": "概念上的",
+          "first": false,
+          "mark": "conceptual【概念上的】"
+        },
+        {
+          "word": "nucleotide",
+          "gloss": "核苷",
+          "first": false,
+          "mark": "nucleotide【核苷】"
+        },
+        {
+          "word": "outpatient",
+          "gloss": "门诊病人",
+          "first": false,
+          "mark": "outpatient【门诊病人】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        },
+        {
+          "word": "preeminent",
+          "gloss": "卓越的",
+          "first": false,
+          "mark": "preeminent【卓越的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "moth",
+          "gloss": "蛾",
+          "first": false,
+          "mark": "moth【蛾】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "dough",
+          "gloss": "生面团",
+          "first": false,
+          "mark": "dough【生面团】"
+        },
+        {
+          "word": "elude",
+          "gloss": "逃避",
+          "first": false,
+          "mark": "elude【逃避】"
+        },
+        {
+          "word": "fetal",
+          "gloss": "胎的",
+          "first": false,
+          "mark": "fetal【胎的】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "caribou",
+          "gloss": "北美驯鹿",
+          "first": false,
+          "mark": "caribou【北美驯鹿】"
+        },
+        {
+          "word": "crustal",
+          "gloss": "壳的",
+          "first": false,
+          "mark": "crustal【壳的】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "glucose",
+          "gloss": "葡萄糖",
+          "first": false,
+          "mark": "glucose【葡萄糖】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "insulin",
+          "gloss": "胰岛素",
+          "first": false,
+          "mark": "insulin【胰岛素】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "measles",
+          "gloss": "麻疹",
+          "first": false,
+          "mark": "measles【麻疹】"
+        },
+        {
+          "word": "plywood",
+          "gloss": "夹板",
+          "first": false,
+          "mark": "plywood【夹板】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "pantheon",
+          "gloss": "万神殿",
+          "first": false,
+          "mark": "pantheon【万神殿】"
+        },
+        {
+          "word": "porpoise",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "porpoise【海豚】"
+        },
+        {
+          "word": "ballistic",
+          "gloss": "弹道的",
+          "first": false,
+          "mark": "ballistic【弹道的】"
+        },
+        {
+          "word": "cursorial",
+          "gloss": "适于行走的",
+          "first": false,
+          "mark": "cursorial【适于行走的】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "fundraise",
+          "gloss": "募捐",
+          "first": false,
+          "mark": "fundraise【募捐】"
+        },
+        {
+          "word": "herbivore",
+          "gloss": "食草动物",
+          "first": false,
+          "mark": "herbivore【食草动物】"
+        },
+        {
+          "word": "imbalance",
+          "gloss": "不平衡",
+          "first": false,
+          "mark": "imbalance【不平衡】"
+        },
+        {
+          "word": "incursion",
+          "gloss": "入侵",
+          "first": false,
+          "mark": "incursion【入侵】"
+        },
+        {
+          "word": "magnesium",
+          "gloss": "镁",
+          "first": false,
+          "mark": "magnesium【镁】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "biomedical",
+          "gloss": "生物医学的",
+          "first": false,
+          "mark": "biomedical【生物医学的】"
+        },
+        {
+          "word": "chronology",
+          "gloss": "年表",
+          "first": false,
+          "mark": "chronology【年表】"
+        },
+        {
+          "word": "nucleotide",
+          "gloss": "核苷",
+          "first": false,
+          "mark": "nucleotide【核苷】"
+        },
+        {
+          "word": "outpatient",
+          "gloss": "门诊病人",
+          "first": false,
+          "mark": "outpatient【门诊病人】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        },
+        {
+          "word": "preeminent",
+          "gloss": "卓越的",
+          "first": false,
+          "mark": "preeminent【卓越的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "moth",
+          "gloss": "蛾",
+          "first": false,
+          "mark": "moth【蛾】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "dough",
+          "gloss": "生面团",
+          "first": false,
+          "mark": "dough【生面团】"
+        },
+        {
+          "word": "elude",
+          "gloss": "逃避",
+          "first": false,
+          "mark": "elude【逃避】"
+        },
+        {
+          "word": "fetal",
+          "gloss": "胎的",
+          "first": false,
+          "mark": "fetal【胎的】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "caribou",
+          "gloss": "北美驯鹿",
+          "first": false,
+          "mark": "caribou【北美驯鹿】"
+        },
+        {
+          "word": "crustal",
+          "gloss": "壳的",
+          "first": false,
+          "mark": "crustal【壳的】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "glucose",
+          "gloss": "葡萄糖",
+          "first": false,
+          "mark": "glucose【葡萄糖】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "insulin",
+          "gloss": "胰岛素",
+          "first": false,
+          "mark": "insulin【胰岛素】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "measles",
+          "gloss": "麻疹",
+          "first": false,
+          "mark": "measles【麻疹】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "foraging",
+          "gloss": "觅食",
+          "first": false,
+          "mark": "foraging【觅食】"
+        },
+        {
+          "word": "porpoise",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "porpoise【海豚】"
+        },
+        {
+          "word": "ballistic",
+          "gloss": "弹道的",
+          "first": false,
+          "mark": "ballistic【弹道的】"
+        },
+        {
+          "word": "cursorial",
+          "gloss": "适于行走的",
+          "first": false,
+          "mark": "cursorial【适于行走的】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "fundraise",
+          "gloss": "募捐",
+          "first": false,
+          "mark": "fundraise【募捐】"
+        },
+        {
+          "word": "herbivore",
+          "gloss": "食草动物",
+          "first": false,
+          "mark": "herbivore【食草动物】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "incursion",
+          "gloss": "入侵",
+          "first": false,
+          "mark": "incursion【入侵】"
+        },
+        {
+          "word": "magnesium",
+          "gloss": "镁",
+          "first": false,
+          "mark": "magnesium【镁】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "biomedical",
+          "gloss": "生物医学的",
+          "first": false,
+          "mark": "biomedical【生物医学的】"
+        },
+        {
+          "word": "chronology",
+          "gloss": "年表",
+          "first": false,
+          "mark": "chronology【年表】"
+        },
+        {
+          "word": "conceptual",
+          "gloss": "概念上的",
+          "first": false,
+          "mark": "conceptual【概念上的】"
+        },
+        {
+          "word": "outpatient",
+          "gloss": "门诊病人",
+          "first": false,
+          "mark": "outpatient【门诊病人】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        },
+        {
+          "word": "preeminent",
+          "gloss": "卓越的",
+          "first": false,
+          "mark": "preeminent【卓越的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "moth",
+          "gloss": "蛾",
+          "first": false,
+          "mark": "moth【蛾】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "elude",
+          "gloss": "逃避",
+          "first": false,
+          "mark": "elude【逃避】"
+        },
+        {
+          "word": "fetal",
+          "gloss": "胎的",
+          "first": false,
+          "mark": "fetal【胎的】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "caribou",
+          "gloss": "北美驯鹿",
+          "first": false,
+          "mark": "caribou【北美驯鹿】"
+        },
+        {
+          "word": "crustal",
+          "gloss": "壳的",
+          "first": false,
+          "mark": "crustal【壳的】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "insulin",
+          "gloss": "胰岛素",
+          "first": false,
+          "mark": "insulin【胰岛素】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "measles",
+          "gloss": "麻疹",
+          "first": false,
+          "mark": "measles【麻疹】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "plywood",
+          "gloss": "夹板",
+          "first": false,
+          "mark": "plywood【夹板】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "foraging",
+          "gloss": "觅食",
+          "first": false,
+          "mark": "foraging【觅食】"
+        },
+        {
+          "word": "pantheon",
+          "gloss": "万神殿",
+          "first": false,
+          "mark": "pantheon【万神殿】"
+        },
+        {
+          "word": "ballistic",
+          "gloss": "弹道的",
+          "first": false,
+          "mark": "ballistic【弹道的】"
+        },
+        {
+          "word": "cursorial",
+          "gloss": "适于行走的",
+          "first": false,
+          "mark": "cursorial【适于行走的】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "fundraise",
+          "gloss": "募捐",
+          "first": false,
+          "mark": "fundraise【募捐】"
+        },
+        {
+          "word": "herbivore",
+          "gloss": "食草动物",
+          "first": false,
+          "mark": "herbivore【食草动物】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "imbalance",
+          "gloss": "不平衡",
+          "first": false,
+          "mark": "imbalance【不平衡】"
+        },
+        {
+          "word": "magnesium",
+          "gloss": "镁",
+          "first": false,
+          "mark": "magnesium【镁】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "biomedical",
+          "gloss": "生物医学的",
+          "first": false,
+          "mark": "biomedical【生物医学的】"
+        },
+        {
+          "word": "chronology",
+          "gloss": "年表",
+          "first": false,
+          "mark": "chronology【年表】"
+        },
+        {
+          "word": "conceptual",
+          "gloss": "概念上的",
+          "first": false,
+          "mark": "conceptual【概念上的】"
+        },
+        {
+          "word": "nucleotide",
+          "gloss": "核苷",
+          "first": false,
+          "mark": "nucleotide【核苷】"
+        },
+        {
+          "word": "precedence",
+          "gloss": "优先",
+          "first": false,
+          "mark": "precedence【优先】"
+        },
+        {
+          "word": "preeminent",
+          "gloss": "卓越的",
+          "first": false,
+          "mark": "preeminent【卓越的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "moth",
+          "gloss": "蛾",
+          "first": false,
+          "mark": "moth【蛾】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "dough",
+          "gloss": "生面团",
+          "first": false,
+          "mark": "dough【生面团】"
+        },
+        {
+          "word": "fetal",
+          "gloss": "胎的",
+          "first": false,
+          "mark": "fetal【胎的】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "caribou",
+          "gloss": "北美驯鹿",
+          "first": false,
+          "mark": "caribou【北美驯鹿】"
+        },
+        {
+          "word": "crustal",
+          "gloss": "壳的",
+          "first": false,
+          "mark": "crustal【壳的】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "glucose",
+          "gloss": "葡萄糖",
+          "first": false,
+          "mark": "glucose【葡萄糖】"
+        },
+        {
+          "word": "inhibit",
+          "gloss": "抑制",
+          "first": false,
+          "mark": "inhibit【抑制】"
+        },
+        {
+          "word": "insulin",
+          "gloss": "胰岛素",
+          "first": false,
+          "mark": "insulin【胰岛素】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "measles",
+          "gloss": "麻疹",
+          "first": false,
+          "mark": "measles【麻疹】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "plywood",
+          "gloss": "夹板",
+          "first": false,
+          "mark": "plywood【夹板】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "envision",
+          "gloss": "想象",
+          "first": false,
+          "mark": "envision【想象】"
+        },
+        {
+          "word": "foraging",
+          "gloss": "觅食",
+          "first": false,
+          "mark": "foraging【觅食】"
+        },
+        {
+          "word": "pantheon",
+          "gloss": "万神殿",
+          "first": false,
+          "mark": "pantheon【万神殿】"
+        },
+        {
+          "word": "porpoise",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "porpoise【海豚】"
+        },
+        {
+          "word": "cursorial",
+          "gloss": "适于行走的",
+          "first": false,
+          "mark": "cursorial【适于行走的】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "fundraise",
+          "gloss": "募捐",
+          "first": false,
+          "mark": "fundraise【募捐】"
+        },
+        {
+          "word": "herbivore",
+          "gloss": "食草动物",
+          "first": false,
+          "mark": "herbivore【食草动物】"
+        },
+        {
+          "word": "hostility",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "hostility【敌意】"
+        },
+        {
+          "word": "imbalance",
+          "gloss": "不平衡",
+          "first": false,
+          "mark": "imbalance【不平衡】"
+        },
+        {
+          "word": "incursion",
+          "gloss": "入侵",
+          "first": false,
+          "mark": "incursion【入侵】"
+        },
+        {
+          "word": "patriotic",
+          "gloss": "爱国的",
+          "first": false,
+          "mark": "patriotic【爱国的】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "biomedical",
+          "gloss": "生物医学的",
+          "first": false,
+          "mark": "biomedical【生物医学的】"
+        },
+        {
+          "word": "chronology",
+          "gloss": "年表",
+          "first": false,
+          "mark": "chronology【年表】"
+        },
+        {
+          "word": "conceptual",
+          "gloss": "概念上的",
+          "first": false,
+          "mark": "conceptual【概念上的】"
+        },
+        {
+          "word": "nucleotide",
+          "gloss": "核苷",
+          "first": false,
+          "mark": "nucleotide【核苷】"
+        },
+        {
+          "word": "outpatient",
+          "gloss": "门诊病人",
+          "first": false,
+          "mark": "outpatient【门诊病人】"
+        },
+        {
+          "word": "preeminent",
+          "gloss": "卓越的",
+          "first": false,
+          "mark": "preeminent【卓越的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "alga",
+      "gloss": "水藻",
+      "first_ch": 2
+    },
+    {
+      "word": "moth",
+      "gloss": "蛾",
+      "first_ch": 1
+    },
+    {
+      "word": "amass",
+      "gloss": "积聚",
+      "first_ch": 1
+    },
+    {
+      "word": "anole",
+      "gloss": "变色龙",
+      "first_ch": 1
+    },
+    {
+      "word": "comet",
+      "gloss": "彗星",
+      "first_ch": 1
+    },
+    {
+      "word": "delta",
+      "gloss": "三角洲",
+      "first_ch": 1
+    },
+    {
+      "word": "dough",
+      "gloss": "生面团",
+      "first_ch": 1
+    },
+    {
+      "word": "elude",
+      "gloss": "逃避",
+      "first_ch": 1
+    },
+    {
+      "word": "fetal",
+      "gloss": "胎的",
+      "first_ch": 2
+    },
+    {
+      "word": "modem",
+      "gloss": "调制解调器",
+      "first_ch": 1
+    },
+    {
+      "word": "canary",
+      "gloss": "金丝雀",
+      "first_ch": 1
+    },
+    {
+      "word": "cosmic",
+      "gloss": "宇宙的",
+      "first_ch": 1
+    },
+    {
+      "word": "effigy",
+      "gloss": "雕像",
+      "first_ch": 1
+    },
+    {
+      "word": "ironic",
+      "gloss": "讽刺的",
+      "first_ch": 1
+    },
+    {
+      "word": "lactic",
+      "gloss": "乳的",
+      "first_ch": 1
+    },
+    {
+      "word": "nebula",
+      "gloss": "星云",
+      "first_ch": 1
+    },
+    {
+      "word": "ascribe",
+      "gloss": "归因于",
+      "first_ch": 2
+    },
+    {
+      "word": "caribou",
+      "gloss": "北美驯鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "crustal",
+      "gloss": "壳的",
+      "first_ch": 1
+    },
+    {
+      "word": "despise",
+      "gloss": "轻视",
+      "first_ch": 1
+    },
+    {
+      "word": "ethanol",
+      "gloss": "乙醇",
+      "first_ch": 1
+    },
+    {
+      "word": "excrete",
+      "gloss": "排泄",
+      "first_ch": 1
+    },
+    {
+      "word": "glucose",
+      "gloss": "葡萄糖",
+      "first_ch": 1
+    },
+    {
+      "word": "habitat",
+      "gloss": "栖息地",
+      "first_ch": 1
+    },
+    {
+      "word": "inhibit",
+      "gloss": "抑制",
+      "first_ch": 2
+    },
+    {
+      "word": "insulin",
+      "gloss": "胰岛素",
+      "first_ch": 1
+    },
+    {
+      "word": "leopard",
+      "gloss": "豹",
+      "first_ch": 1
+    },
+    {
+      "word": "measles",
+      "gloss": "麻疹",
+      "first_ch": 1
+    },
+    {
+      "word": "methane",
+      "gloss": "甲烷",
+      "first_ch": 1
+    },
+    {
+      "word": "plywood",
+      "gloss": "夹板",
+      "first_ch": 1
+    },
+    {
+      "word": "accuracy",
+      "gloss": "精确度",
+      "first_ch": 1
+    },
+    {
+      "word": "adjacent",
+      "gloss": "邻近的",
+      "first_ch": 1
+    },
+    {
+      "word": "appetite",
+      "gloss": "食欲",
+      "first_ch": 2
+    },
+    {
+      "word": "autonomy",
+      "gloss": "自治",
+      "first_ch": 1
+    },
+    {
+      "word": "brochure",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "envision",
+      "gloss": "想象",
+      "first_ch": 1
+    },
+    {
+      "word": "foraging",
+      "gloss": "觅食",
+      "first_ch": 1
+    },
+    {
+      "word": "pantheon",
+      "gloss": "万神殿",
+      "first_ch": 1
+    },
+    {
+      "word": "porpoise",
+      "gloss": "海豚",
+      "first_ch": 1
+    },
+    {
+      "word": "ballistic",
+      "gloss": "弹道的",
+      "first_ch": 1
+    },
+    {
+      "word": "cursorial",
+      "gloss": "适于行走的",
+      "first_ch": 2
+    },
+    {
+      "word": "dimension",
+      "gloss": "方面",
+      "first_ch": 1
+    },
+    {
+      "word": "fundraise",
+      "gloss": "募捐",
+      "first_ch": 1
+    },
+    {
+      "word": "herbivore",
+      "gloss": "食草动物",
+      "first_ch": 1
+    },
+    {
+      "word": "hostility",
+      "gloss": "敌意",
+      "first_ch": 1
+    },
+    {
+      "word": "imbalance",
+      "gloss": "不平衡",
+      "first_ch": 1
+    },
+    {
+      "word": "incursion",
+      "gloss": "入侵",
+      "first_ch": 1
+    },
+    {
+      "word": "magnesium",
+      "gloss": "镁",
+      "first_ch": 1
+    },
+    {
+      "word": "patriotic",
+      "gloss": "爱国的",
+      "first_ch": 2
+    },
+    {
+      "word": "pesticide",
+      "gloss": "杀虫剂",
+      "first_ch": 1
+    },
+    {
+      "word": "biomedical",
+      "gloss": "生物医学的",
+      "first_ch": 1
+    },
+    {
+      "word": "chronology",
+      "gloss": "年表",
+      "first_ch": 1
+    },
+    {
+      "word": "conceptual",
+      "gloss": "概念上的",
+      "first_ch": 1
+    },
+    {
+      "word": "nucleotide",
+      "gloss": "核苷",
+      "first_ch": 1
+    },
+    {
+      "word": "outpatient",
+      "gloss": "门诊病人",
+      "first_ch": 1
+    },
+    {
+      "word": "precedence",
+      "gloss": "优先",
+      "first_ch": 1
+    },
+    {
+      "word": "preeminent",
+      "gloss": "卓越的",
+      "first_ch": 2
+    }
+  ]
+}

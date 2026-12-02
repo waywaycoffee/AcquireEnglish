@@ -1,0 +1,2180 @@
+{
+  "file": "275_末世_余晖不熄.md",
+  "book_id": "lilinji_6e78ff422d9768fd",
+  "book_title": "黄皮书六级大纲词汇背诵宝典",
+  "novel_title": "余晖不熄",
+  "genre": "末世",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": true,
+          "mark": "【gene 基因】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": true,
+          "mark": "【herb 香草】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": true,
+          "mark": "【arena 舞台】"
+        },
+        {
+          "word": "odour",
+          "gloss": "气味",
+          "first": true,
+          "mark": "【odour 气味】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": true,
+          "mark": "【owner 所有者】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": true,
+          "mark": "【brandy 白兰地酒】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": true,
+          "mark": "【choosy 好挑剔的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【injure 伤害】"
+        },
+        {
+          "word": "nudity",
+          "gloss": "裸露",
+          "first": true,
+          "mark": "【nudity 裸露】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": true,
+          "mark": "【comrade 同志】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": true,
+          "mark": "【confuse 使混乱】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": true,
+          "mark": "【dignity 尊严】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": true,
+          "mark": "【entrust 委托】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": true,
+          "mark": "【eternal 永恒的】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": true,
+          "mark": "【iceberg 冰山】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": true,
+          "mark": "【mislead 误导】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": true,
+          "mark": "【accustom 使习惯于】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": true,
+          "mark": "【arrogant 自大的】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": true,
+          "mark": "【cemetery 墓地】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": true,
+          "mark": "【friction 摩擦】"
+        },
+        {
+          "word": "immunise",
+          "gloss": "使某人免疫",
+          "first": true,
+          "mark": "【immunise 使某人免疫】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": true,
+          "mark": "【budgetary 预算的】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": true,
+          "mark": "【columnist 专栏作家】"
+        },
+        {
+          "word": "deducible",
+          "gloss": "可推论的",
+          "first": true,
+          "mark": "【deducible 可推论的】"
+        },
+        {
+          "word": "depiction",
+          "gloss": "描写",
+          "first": true,
+          "mark": "【depiction 描写】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": true,
+          "mark": "【detective 侦探】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": true,
+          "mark": "【emphasize 强调】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": true,
+          "mark": "【fortnight 两星期】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": true,
+          "mark": "【inspector 检查员】"
+        },
+        {
+          "word": "multitude",
+          "gloss": "群众",
+          "first": true,
+          "mark": "【multitude 群众】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": true,
+          "mark": "【affordable 负担得起的】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": true,
+          "mark": "【bankruptcy 破产】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": true,
+          "mark": "【biographer 传记作者】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": true,
+          "mark": "【capitalism 资本主义】"
+        },
+        {
+          "word": "cumulative",
+          "gloss": "累积的",
+          "first": true,
+          "mark": "【cumulative 累积的】"
+        },
+        {
+          "word": "domination",
+          "gloss": "控制",
+          "first": true,
+          "mark": "【domination 控制】"
+        },
+        {
+          "word": "electorate",
+          "gloss": "选民",
+          "first": true,
+          "mark": "【electorate 选民】"
+        },
+        {
+          "word": "fertiliser",
+          "gloss": "化肥",
+          "first": true,
+          "mark": "【fertiliser 化肥】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": true,
+          "mark": "【legislator 立法者】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": true,
+          "mark": "【gaol 监狱】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": true,
+          "mark": "【corpse 尸体】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": true,
+          "mark": "【hostage 人质】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": true,
+          "mark": "【astronomy 天文学】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": true,
+          "mark": "【guideline 指导方针】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": true,
+          "mark": "【discourage 阻止】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "odour",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odour【气味】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "nudity",
+          "gloss": "裸露",
+          "first": false,
+          "mark": "nudity【裸露】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "immunise",
+          "gloss": "使某人免疫",
+          "first": false,
+          "mark": "immunise【使某人免疫】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "deducible",
+          "gloss": "可推论的",
+          "first": false,
+          "mark": "deducible【可推论的】"
+        },
+        {
+          "word": "depiction",
+          "gloss": "描写",
+          "first": false,
+          "mark": "depiction【描写】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "multitude",
+          "gloss": "群众",
+          "first": false,
+          "mark": "multitude【群众】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "cumulative",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "cumulative【累积的】"
+        },
+        {
+          "word": "electorate",
+          "gloss": "选民",
+          "first": false,
+          "mark": "electorate【选民】"
+        },
+        {
+          "word": "fertiliser",
+          "gloss": "化肥",
+          "first": false,
+          "mark": "fertiliser【化肥】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "odour",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odour【气味】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "immunise",
+          "gloss": "使某人免疫",
+          "first": false,
+          "mark": "immunise【使某人免疫】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "deducible",
+          "gloss": "可推论的",
+          "first": false,
+          "mark": "deducible【可推论的】"
+        },
+        {
+          "word": "depiction",
+          "gloss": "描写",
+          "first": false,
+          "mark": "depiction【描写】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "cumulative",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "cumulative【累积的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "domination",
+          "gloss": "控制",
+          "first": false,
+          "mark": "domination【控制】"
+        },
+        {
+          "word": "fertiliser",
+          "gloss": "化肥",
+          "first": false,
+          "mark": "fertiliser【化肥】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "odour",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odour【气味】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "nudity",
+          "gloss": "裸露",
+          "first": false,
+          "mark": "nudity【裸露】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "immunise",
+          "gloss": "使某人免疫",
+          "first": false,
+          "mark": "immunise【使某人免疫】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "depiction",
+          "gloss": "描写",
+          "first": false,
+          "mark": "depiction【描写】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "multitude",
+          "gloss": "群众",
+          "first": false,
+          "mark": "multitude【群众】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "cumulative",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "cumulative【累积的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "domination",
+          "gloss": "控制",
+          "first": false,
+          "mark": "domination【控制】"
+        },
+        {
+          "word": "electorate",
+          "gloss": "选民",
+          "first": false,
+          "mark": "electorate【选民】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "nudity",
+          "gloss": "裸露",
+          "first": false,
+          "mark": "nudity【裸露】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "immunise",
+          "gloss": "使某人免疫",
+          "first": false,
+          "mark": "immunise【使某人免疫】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "deducible",
+          "gloss": "可推论的",
+          "first": false,
+          "mark": "deducible【可推论的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "multitude",
+          "gloss": "群众",
+          "first": false,
+          "mark": "multitude【群众】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "cumulative",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "cumulative【累积的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "domination",
+          "gloss": "控制",
+          "first": false,
+          "mark": "domination【控制】"
+        },
+        {
+          "word": "electorate",
+          "gloss": "选民",
+          "first": false,
+          "mark": "electorate【选民】"
+        },
+        {
+          "word": "fertiliser",
+          "gloss": "化肥",
+          "first": false,
+          "mark": "fertiliser【化肥】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "odour",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odour【气味】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "nudity",
+          "gloss": "裸露",
+          "first": false,
+          "mark": "nudity【裸露】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "immunise",
+          "gloss": "使某人免疫",
+          "first": false,
+          "mark": "immunise【使某人免疫】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "deducible",
+          "gloss": "可推论的",
+          "first": false,
+          "mark": "deducible【可推论的】"
+        },
+        {
+          "word": "depiction",
+          "gloss": "描写",
+          "first": false,
+          "mark": "depiction【描写】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "multitude",
+          "gloss": "群众",
+          "first": false,
+          "mark": "multitude【群众】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "cumulative",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "cumulative【累积的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "domination",
+          "gloss": "控制",
+          "first": false,
+          "mark": "domination【控制】"
+        },
+        {
+          "word": "electorate",
+          "gloss": "选民",
+          "first": false,
+          "mark": "electorate【选民】"
+        },
+        {
+          "word": "fertiliser",
+          "gloss": "化肥",
+          "first": false,
+          "mark": "fertiliser【化肥】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "odour",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odour【气味】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "nudity",
+          "gloss": "裸露",
+          "first": false,
+          "mark": "nudity【裸露】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "eternal",
+          "gloss": "永恒的",
+          "first": false,
+          "mark": "eternal【永恒的】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "immunise",
+          "gloss": "使某人免疫",
+          "first": false,
+          "mark": "immunise【使某人免疫】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "deducible",
+          "gloss": "可推论的",
+          "first": false,
+          "mark": "deducible【可推论的】"
+        },
+        {
+          "word": "depiction",
+          "gloss": "描写",
+          "first": false,
+          "mark": "depiction【描写】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "multitude",
+          "gloss": "群众",
+          "first": false,
+          "mark": "multitude【群众】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "cumulative",
+          "gloss": "累积的",
+          "first": false,
+          "mark": "cumulative【累积的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "domination",
+          "gloss": "控制",
+          "first": false,
+          "mark": "domination【控制】"
+        },
+        {
+          "word": "electorate",
+          "gloss": "选民",
+          "first": false,
+          "mark": "electorate【选民】"
+        },
+        {
+          "word": "fertiliser",
+          "gloss": "化肥",
+          "first": false,
+          "mark": "fertiliser【化肥】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "gaol",
+          "gloss": "监狱",
+          "first": false,
+          "mark": "gaol【监狱】"
+        },
+        {
+          "word": "gene",
+          "gloss": "基因",
+          "first": false,
+          "mark": "gene【基因】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "odour",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odour【气味】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "nudity",
+          "gloss": "裸露",
+          "first": false,
+          "mark": "nudity【裸露】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "dignity",
+          "gloss": "尊严",
+          "first": false,
+          "mark": "dignity【尊严】"
+        },
+        {
+          "word": "entrust",
+          "gloss": "委托",
+          "first": false,
+          "mark": "entrust【委托】"
+        },
+        {
+          "word": "hostage",
+          "gloss": "人质",
+          "first": false,
+          "mark": "hostage【人质】"
+        },
+        {
+          "word": "iceberg",
+          "gloss": "冰山",
+          "first": false,
+          "mark": "iceberg【冰山】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "cemetery",
+          "gloss": "墓地",
+          "first": false,
+          "mark": "cemetery【墓地】"
+        },
+        {
+          "word": "friction",
+          "gloss": "摩擦",
+          "first": false,
+          "mark": "friction【摩擦】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "deducible",
+          "gloss": "可推论的",
+          "first": false,
+          "mark": "deducible【可推论的】"
+        },
+        {
+          "word": "depiction",
+          "gloss": "描写",
+          "first": false,
+          "mark": "depiction【描写】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "guideline",
+          "gloss": "指导方针",
+          "first": false,
+          "mark": "guideline【指导方针】"
+        },
+        {
+          "word": "inspector",
+          "gloss": "检查员",
+          "first": false,
+          "mark": "inspector【检查员】"
+        },
+        {
+          "word": "multitude",
+          "gloss": "群众",
+          "first": false,
+          "mark": "multitude【群众】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "capitalism",
+          "gloss": "资本主义",
+          "first": false,
+          "mark": "capitalism【资本主义】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "domination",
+          "gloss": "控制",
+          "first": false,
+          "mark": "domination【控制】"
+        },
+        {
+          "word": "electorate",
+          "gloss": "选民",
+          "first": false,
+          "mark": "electorate【选民】"
+        },
+        {
+          "word": "fertiliser",
+          "gloss": "化肥",
+          "first": false,
+          "mark": "fertiliser【化肥】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "gaol",
+      "gloss": "监狱",
+      "first_ch": 2
+    },
+    {
+      "word": "gene",
+      "gloss": "基因",
+      "first_ch": 1
+    },
+    {
+      "word": "herb",
+      "gloss": "香草",
+      "first_ch": 1
+    },
+    {
+      "word": "arena",
+      "gloss": "舞台",
+      "first_ch": 1
+    },
+    {
+      "word": "odour",
+      "gloss": "气味",
+      "first_ch": 1
+    },
+    {
+      "word": "owner",
+      "gloss": "所有者",
+      "first_ch": 1
+    },
+    {
+      "word": "brandy",
+      "gloss": "白兰地酒",
+      "first_ch": 1
+    },
+    {
+      "word": "choosy",
+      "gloss": "好挑剔的",
+      "first_ch": 1
+    },
+    {
+      "word": "corpse",
+      "gloss": "尸体",
+      "first_ch": 2
+    },
+    {
+      "word": "injure",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "nudity",
+      "gloss": "裸露",
+      "first_ch": 1
+    },
+    {
+      "word": "comrade",
+      "gloss": "同志",
+      "first_ch": 1
+    },
+    {
+      "word": "confuse",
+      "gloss": "使混乱",
+      "first_ch": 1
+    },
+    {
+      "word": "dignity",
+      "gloss": "尊严",
+      "first_ch": 1
+    },
+    {
+      "word": "entrust",
+      "gloss": "委托",
+      "first_ch": 1
+    },
+    {
+      "word": "eternal",
+      "gloss": "永恒的",
+      "first_ch": 1
+    },
+    {
+      "word": "hostage",
+      "gloss": "人质",
+      "first_ch": 2
+    },
+    {
+      "word": "iceberg",
+      "gloss": "冰山",
+      "first_ch": 1
+    },
+    {
+      "word": "mislead",
+      "gloss": "误导",
+      "first_ch": 1
+    },
+    {
+      "word": "accustom",
+      "gloss": "使习惯于",
+      "first_ch": 1
+    },
+    {
+      "word": "arrogant",
+      "gloss": "自大的",
+      "first_ch": 1
+    },
+    {
+      "word": "cemetery",
+      "gloss": "墓地",
+      "first_ch": 1
+    },
+    {
+      "word": "friction",
+      "gloss": "摩擦",
+      "first_ch": 1
+    },
+    {
+      "word": "immunise",
+      "gloss": "使某人免疫",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomy",
+      "gloss": "天文学",
+      "first_ch": 2
+    },
+    {
+      "word": "budgetary",
+      "gloss": "预算的",
+      "first_ch": 1
+    },
+    {
+      "word": "columnist",
+      "gloss": "专栏作家",
+      "first_ch": 1
+    },
+    {
+      "word": "deducible",
+      "gloss": "可推论的",
+      "first_ch": 1
+    },
+    {
+      "word": "depiction",
+      "gloss": "描写",
+      "first_ch": 1
+    },
+    {
+      "word": "detective",
+      "gloss": "侦探",
+      "first_ch": 1
+    },
+    {
+      "word": "emphasize",
+      "gloss": "强调",
+      "first_ch": 1
+    },
+    {
+      "word": "fortnight",
+      "gloss": "两星期",
+      "first_ch": 1
+    },
+    {
+      "word": "guideline",
+      "gloss": "指导方针",
+      "first_ch": 2
+    },
+    {
+      "word": "inspector",
+      "gloss": "检查员",
+      "first_ch": 1
+    },
+    {
+      "word": "multitude",
+      "gloss": "群众",
+      "first_ch": 1
+    },
+    {
+      "word": "affordable",
+      "gloss": "负担得起的",
+      "first_ch": 1
+    },
+    {
+      "word": "bankruptcy",
+      "gloss": "破产",
+      "first_ch": 1
+    },
+    {
+      "word": "biographer",
+      "gloss": "传记作者",
+      "first_ch": 1
+    },
+    {
+      "word": "capitalism",
+      "gloss": "资本主义",
+      "first_ch": 1
+    },
+    {
+      "word": "cumulative",
+      "gloss": "累积的",
+      "first_ch": 1
+    },
+    {
+      "word": "discourage",
+      "gloss": "阻止",
+      "first_ch": 2
+    },
+    {
+      "word": "domination",
+      "gloss": "控制",
+      "first_ch": 1
+    },
+    {
+      "word": "electorate",
+      "gloss": "选民",
+      "first_ch": 1
+    },
+    {
+      "word": "fertiliser",
+      "gloss": "化肥",
+      "first_ch": 1
+    },
+    {
+      "word": "legislator",
+      "gloss": "立法者",
+      "first_ch": 1
+    }
+  ]
+}

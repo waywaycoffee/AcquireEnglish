@@ -1,0 +1,2180 @@
+{
+  "file": "371_穿越_异乡有信.md",
+  "book_id": "lilinji_d1945cdd2b446471",
+  "book_title": "猴哥托福词频蓝宝书",
+  "novel_title": "异乡有信",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": true,
+          "mark": "【fiber 纤维】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": true,
+          "mark": "【shrub 灌木】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": true,
+          "mark": "【toxic 有毒的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": true,
+          "mark": "【aurora 极光】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": true,
+          "mark": "【helium 氦】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": true,
+          "mark": "【nebula 星云】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": true,
+          "mark": "【pigeon 鸽子】"
+        },
+        {
+          "word": "droplet",
+          "gloss": "小滴",
+          "first": true,
+          "mark": "【droplet 小滴】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": true,
+          "mark": "【dweller 居民】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": true,
+          "mark": "【equator 赤道】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": true,
+          "mark": "【erosion 侵蚀】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": true,
+          "mark": "【isotope 同位素】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": true,
+          "mark": "【methane 甲烷】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": true,
+          "mark": "【mislead 误导】"
+        },
+        {
+          "word": "roughly",
+          "gloss": "粗糙地",
+          "first": true,
+          "mark": "【roughly 粗糙地】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": true,
+          "mark": "【seminar 讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": true,
+          "mark": "【stretch 伸展】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": true,
+          "mark": "【totally 完全地】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": true,
+          "mark": "【actually 实际上】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": true,
+          "mark": "【bacteria 细菌】"
+        },
+        {
+          "word": "plankton",
+          "gloss": "浮游生物",
+          "first": true,
+          "mark": "【plankton 浮游生物】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": true,
+          "mark": "【strategy 战略】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": true,
+          "mark": "【ancestral 祖先的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": true,
+          "mark": "【antarctic 南极的】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": true,
+          "mark": "【basically 主要地】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": true,
+          "mark": "【container 集装箱】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": true,
+          "mark": "【correctly 正确地】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": true,
+          "mark": "【crocodile 鳄鱼】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": true,
+          "mark": "【peninsula 半岛】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": true,
+          "mark": "【petroleum 石油】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": true,
+          "mark": "【reservoir 水库】"
+        },
+        {
+          "word": "sandstone",
+          "gloss": "砂岩",
+          "first": true,
+          "mark": "【sandstone 砂岩】"
+        },
+        {
+          "word": "symbiotic",
+          "gloss": "共生的",
+          "first": true,
+          "mark": "【symbiotic 共生的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": true,
+          "mark": "【discourage 阻止】"
+        },
+        {
+          "word": "floodplain",
+          "gloss": "泛滥平原",
+          "first": true,
+          "mark": "【floodplain 泛滥平原】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": true,
+          "mark": "【hypothesis 假设】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": true,
+          "mark": "【politician 政治家】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": true,
+          "mark": "【sufficient 足够的】"
+        },
+        {
+          "word": "timberline",
+          "gloss": "树带界线",
+          "first": true,
+          "mark": "【timberline 树带界线】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": true,
+          "mark": "【cargo 货物】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": true,
+          "mark": "【widely 广泛地】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": true,
+          "mark": "【peasant 农民】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": true,
+          "mark": "【sediment 沉积】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": true,
+          "mark": "【exception 例外】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": true,
+          "mark": "【hemisphere 半球】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "plankton",
+          "gloss": "浮游生物",
+          "first": false,
+          "mark": "plankton【浮游生物】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "sandstone",
+          "gloss": "砂岩",
+          "first": false,
+          "mark": "sandstone【砂岩】"
+        },
+        {
+          "word": "symbiotic",
+          "gloss": "共生的",
+          "first": false,
+          "mark": "symbiotic【共生的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "floodplain",
+          "gloss": "泛滥平原",
+          "first": false,
+          "mark": "floodplain【泛滥平原】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "timberline",
+          "gloss": "树带界线",
+          "first": false,
+          "mark": "timberline【树带界线】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "droplet",
+          "gloss": "小滴",
+          "first": false,
+          "mark": "droplet【小滴】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "roughly",
+          "gloss": "粗糙地",
+          "first": false,
+          "mark": "roughly【粗糙地】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "plankton",
+          "gloss": "浮游生物",
+          "first": false,
+          "mark": "plankton【浮游生物】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "sandstone",
+          "gloss": "砂岩",
+          "first": false,
+          "mark": "sandstone【砂岩】"
+        },
+        {
+          "word": "symbiotic",
+          "gloss": "共生的",
+          "first": false,
+          "mark": "symbiotic【共生的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "floodplain",
+          "gloss": "泛滥平原",
+          "first": false,
+          "mark": "floodplain【泛滥平原】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "timberline",
+          "gloss": "树带界线",
+          "first": false,
+          "mark": "timberline【树带界线】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "droplet",
+          "gloss": "小滴",
+          "first": false,
+          "mark": "droplet【小滴】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "roughly",
+          "gloss": "粗糙地",
+          "first": false,
+          "mark": "roughly【粗糙地】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "plankton",
+          "gloss": "浮游生物",
+          "first": false,
+          "mark": "plankton【浮游生物】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "sandstone",
+          "gloss": "砂岩",
+          "first": false,
+          "mark": "sandstone【砂岩】"
+        },
+        {
+          "word": "symbiotic",
+          "gloss": "共生的",
+          "first": false,
+          "mark": "symbiotic【共生的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "floodplain",
+          "gloss": "泛滥平原",
+          "first": false,
+          "mark": "floodplain【泛滥平原】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "timberline",
+          "gloss": "树带界线",
+          "first": false,
+          "mark": "timberline【树带界线】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "droplet",
+          "gloss": "小滴",
+          "first": false,
+          "mark": "droplet【小滴】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "roughly",
+          "gloss": "粗糙地",
+          "first": false,
+          "mark": "roughly【粗糙地】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "plankton",
+          "gloss": "浮游生物",
+          "first": false,
+          "mark": "plankton【浮游生物】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "symbiotic",
+          "gloss": "共生的",
+          "first": false,
+          "mark": "symbiotic【共生的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "floodplain",
+          "gloss": "泛滥平原",
+          "first": false,
+          "mark": "floodplain【泛滥平原】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "droplet",
+          "gloss": "小滴",
+          "first": false,
+          "mark": "droplet【小滴】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "roughly",
+          "gloss": "粗糙地",
+          "first": false,
+          "mark": "roughly【粗糙地】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "plankton",
+          "gloss": "浮游生物",
+          "first": false,
+          "mark": "plankton【浮游生物】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "sandstone",
+          "gloss": "砂岩",
+          "first": false,
+          "mark": "sandstone【砂岩】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "floodplain",
+          "gloss": "泛滥平原",
+          "first": false,
+          "mark": "floodplain【泛滥平原】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "timberline",
+          "gloss": "树带界线",
+          "first": false,
+          "mark": "timberline【树带界线】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "droplet",
+          "gloss": "小滴",
+          "first": false,
+          "mark": "droplet【小滴】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "roughly",
+          "gloss": "粗糙地",
+          "first": false,
+          "mark": "roughly【粗糙地】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "plankton",
+          "gloss": "浮游生物",
+          "first": false,
+          "mark": "plankton【浮游生物】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "sandstone",
+          "gloss": "砂岩",
+          "first": false,
+          "mark": "sandstone【砂岩】"
+        },
+        {
+          "word": "symbiotic",
+          "gloss": "共生的",
+          "first": false,
+          "mark": "symbiotic【共生的】"
+        },
+        {
+          "word": "floodplain",
+          "gloss": "泛滥平原",
+          "first": false,
+          "mark": "floodplain【泛滥平原】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "timberline",
+          "gloss": "树带界线",
+          "first": false,
+          "mark": "timberline【树带界线】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "toxic",
+          "gloss": "有毒的",
+          "first": false,
+          "mark": "toxic【有毒的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "widely",
+          "gloss": "广泛地",
+          "first": false,
+          "mark": "widely【广泛地】"
+        },
+        {
+          "word": "droplet",
+          "gloss": "小滴",
+          "first": false,
+          "mark": "droplet【小滴】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "equator",
+          "gloss": "赤道",
+          "first": false,
+          "mark": "equator【赤道】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "isotope",
+          "gloss": "同位素",
+          "first": false,
+          "mark": "isotope【同位素】"
+        },
+        {
+          "word": "methane",
+          "gloss": "甲烷",
+          "first": false,
+          "mark": "methane【甲烷】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "roughly",
+          "gloss": "粗糙地",
+          "first": false,
+          "mark": "roughly【粗糙地】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "totally",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "totally【完全地】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "sediment",
+          "gloss": "沉积",
+          "first": false,
+          "mark": "sediment【沉积】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "ancestral",
+          "gloss": "祖先的",
+          "first": false,
+          "mark": "ancestral【祖先的】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "container",
+          "gloss": "集装箱",
+          "first": false,
+          "mark": "container【集装箱】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "peninsula",
+          "gloss": "半岛",
+          "first": false,
+          "mark": "peninsula【半岛】"
+        },
+        {
+          "word": "petroleum",
+          "gloss": "石油",
+          "first": false,
+          "mark": "petroleum【石油】"
+        },
+        {
+          "word": "reservoir",
+          "gloss": "水库",
+          "first": false,
+          "mark": "reservoir【水库】"
+        },
+        {
+          "word": "sandstone",
+          "gloss": "砂岩",
+          "first": false,
+          "mark": "sandstone【砂岩】"
+        },
+        {
+          "word": "symbiotic",
+          "gloss": "共生的",
+          "first": false,
+          "mark": "symbiotic【共生的】"
+        },
+        {
+          "word": "discourage",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "discourage【阻止】"
+        },
+        {
+          "word": "hemisphere",
+          "gloss": "半球",
+          "first": false,
+          "mark": "hemisphere【半球】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        },
+        {
+          "word": "timberline",
+          "gloss": "树带界线",
+          "first": false,
+          "mark": "timberline【树带界线】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cargo",
+      "gloss": "货物",
+      "first_ch": 2
+    },
+    {
+      "word": "fiber",
+      "gloss": "纤维",
+      "first_ch": 1
+    },
+    {
+      "word": "shrub",
+      "gloss": "灌木",
+      "first_ch": 1
+    },
+    {
+      "word": "toxic",
+      "gloss": "有毒的",
+      "first_ch": 1
+    },
+    {
+      "word": "aurora",
+      "gloss": "极光",
+      "first_ch": 1
+    },
+    {
+      "word": "helium",
+      "gloss": "氦",
+      "first_ch": 1
+    },
+    {
+      "word": "nebula",
+      "gloss": "星云",
+      "first_ch": 1
+    },
+    {
+      "word": "pigeon",
+      "gloss": "鸽子",
+      "first_ch": 1
+    },
+    {
+      "word": "widely",
+      "gloss": "广泛地",
+      "first_ch": 2
+    },
+    {
+      "word": "droplet",
+      "gloss": "小滴",
+      "first_ch": 1
+    },
+    {
+      "word": "dweller",
+      "gloss": "居民",
+      "first_ch": 1
+    },
+    {
+      "word": "equator",
+      "gloss": "赤道",
+      "first_ch": 1
+    },
+    {
+      "word": "erosion",
+      "gloss": "侵蚀",
+      "first_ch": 1
+    },
+    {
+      "word": "isotope",
+      "gloss": "同位素",
+      "first_ch": 1
+    },
+    {
+      "word": "methane",
+      "gloss": "甲烷",
+      "first_ch": 1
+    },
+    {
+      "word": "mislead",
+      "gloss": "误导",
+      "first_ch": 1
+    },
+    {
+      "word": "peasant",
+      "gloss": "农民",
+      "first_ch": 2
+    },
+    {
+      "word": "roughly",
+      "gloss": "粗糙地",
+      "first_ch": 1
+    },
+    {
+      "word": "seminar",
+      "gloss": "讨论会",
+      "first_ch": 1
+    },
+    {
+      "word": "stretch",
+      "gloss": "伸展",
+      "first_ch": 1
+    },
+    {
+      "word": "totally",
+      "gloss": "完全地",
+      "first_ch": 1
+    },
+    {
+      "word": "actually",
+      "gloss": "实际上",
+      "first_ch": 1
+    },
+    {
+      "word": "bacteria",
+      "gloss": "细菌",
+      "first_ch": 1
+    },
+    {
+      "word": "plankton",
+      "gloss": "浮游生物",
+      "first_ch": 1
+    },
+    {
+      "word": "sediment",
+      "gloss": "沉积",
+      "first_ch": 2
+    },
+    {
+      "word": "strategy",
+      "gloss": "战略",
+      "first_ch": 1
+    },
+    {
+      "word": "ancestral",
+      "gloss": "祖先的",
+      "first_ch": 1
+    },
+    {
+      "word": "antarctic",
+      "gloss": "南极的",
+      "first_ch": 1
+    },
+    {
+      "word": "basically",
+      "gloss": "主要地",
+      "first_ch": 1
+    },
+    {
+      "word": "container",
+      "gloss": "集装箱",
+      "first_ch": 1
+    },
+    {
+      "word": "correctly",
+      "gloss": "正确地",
+      "first_ch": 1
+    },
+    {
+      "word": "crocodile",
+      "gloss": "鳄鱼",
+      "first_ch": 1
+    },
+    {
+      "word": "exception",
+      "gloss": "例外",
+      "first_ch": 2
+    },
+    {
+      "word": "peninsula",
+      "gloss": "半岛",
+      "first_ch": 1
+    },
+    {
+      "word": "petroleum",
+      "gloss": "石油",
+      "first_ch": 1
+    },
+    {
+      "word": "reservoir",
+      "gloss": "水库",
+      "first_ch": 1
+    },
+    {
+      "word": "sandstone",
+      "gloss": "砂岩",
+      "first_ch": 1
+    },
+    {
+      "word": "symbiotic",
+      "gloss": "共生的",
+      "first_ch": 1
+    },
+    {
+      "word": "discourage",
+      "gloss": "阻止",
+      "first_ch": 1
+    },
+    {
+      "word": "floodplain",
+      "gloss": "泛滥平原",
+      "first_ch": 1
+    },
+    {
+      "word": "hemisphere",
+      "gloss": "半球",
+      "first_ch": 2
+    },
+    {
+      "word": "hypothesis",
+      "gloss": "假设",
+      "first_ch": 1
+    },
+    {
+      "word": "politician",
+      "gloss": "政治家",
+      "first_ch": 1
+    },
+    {
+      "word": "sufficient",
+      "gloss": "足够的",
+      "first_ch": 1
+    },
+    {
+      "word": "timberline",
+      "gloss": "树带界线",
+      "first_ch": 1
+    }
+  ]
+}

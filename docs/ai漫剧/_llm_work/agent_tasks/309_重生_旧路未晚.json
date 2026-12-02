@@ -1,0 +1,2180 @@
+{
+  "file": "309_重生_旧路未晚.md",
+  "book_id": "lilinji_97ac867933839f29",
+  "book_title": "2016雅思词汇胜经",
+  "novel_title": "旧路未晚",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": true,
+          "mark": "【legacy 遗赠】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": true,
+          "mark": "【meadow 草地】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": true,
+          "mark": "【bizarre 奇异的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": true,
+          "mark": "【conceal 隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": true,
+          "mark": "【confuse 使混乱】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": true,
+          "mark": "【dynasty 王朝】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": true,
+          "mark": "【edition 版本】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": true,
+          "mark": "【factual 事实的】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": true,
+          "mark": "【habitat 栖息地】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": true,
+          "mark": "【hectare 公顷】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": true,
+          "mark": "【mileage 英里数】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": true,
+          "mark": "【obesity 肥大】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": true,
+          "mark": "【accuracy 精确度】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": true,
+          "mark": "【basement 地下室】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": true,
+          "mark": "【classify 分类】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": true,
+          "mark": "【definite 一定的】"
+        },
+        {
+          "word": "deviance",
+          "gloss": "异常",
+          "first": true,
+          "mark": "【deviance 异常】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": true,
+          "mark": "【distract 转移】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": true,
+          "mark": "【likewise 同样地】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": true,
+          "mark": "【semester 学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": true,
+          "mark": "【strategy 战略】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": true,
+          "mark": "【subtract 减去】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": true,
+          "mark": "【alleviate 减轻】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": true,
+          "mark": "【colleague 同事】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": true,
+          "mark": "【dimension 方面】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": true,
+          "mark": "【fortnight 两星期】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": true,
+          "mark": "【pesticide 杀虫剂】"
+        },
+        {
+          "word": "regarding",
+          "gloss": "关于",
+          "first": true,
+          "mark": "【regarding 关于】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": true,
+          "mark": "【youngster 年轻人】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": true,
+          "mark": "【hesitation 犹豫】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": true,
+          "mark": "【hypothesis 假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": true,
+          "mark": "【inspection 视察】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": true,
+          "mark": "【mainstream 主流】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": true,
+          "mark": "【navigation 航行】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【permission 允许】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": true,
+          "mark": "【stationery 文具】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": true,
+          "mark": "【sufficient 足够的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": true,
+          "mark": "【atom 原子】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": true,
+          "mark": "【density 密度】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": true,
+          "mark": "【pastime 娱乐】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": true,
+          "mark": "【ministry 部门】"
+        },
+        {
+          "word": "onslaught",
+          "gloss": "猛攻",
+          "first": true,
+          "mark": "【onslaught 猛攻】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": true,
+          "mark": "【managerial 管理的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "deviance",
+          "gloss": "异常",
+          "first": false,
+          "mark": "deviance【异常】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "regarding",
+          "gloss": "关于",
+          "first": false,
+          "mark": "regarding【关于】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "deviance",
+          "gloss": "异常",
+          "first": false,
+          "mark": "deviance【异常】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "onslaught",
+          "gloss": "猛攻",
+          "first": false,
+          "mark": "onslaught【猛攻】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "deviance",
+          "gloss": "异常",
+          "first": false,
+          "mark": "deviance【异常】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "onslaught",
+          "gloss": "猛攻",
+          "first": false,
+          "mark": "onslaught【猛攻】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "regarding",
+          "gloss": "关于",
+          "first": false,
+          "mark": "regarding【关于】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "deviance",
+          "gloss": "异常",
+          "first": false,
+          "mark": "deviance【异常】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "onslaught",
+          "gloss": "猛攻",
+          "first": false,
+          "mark": "onslaught【猛攻】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "regarding",
+          "gloss": "关于",
+          "first": false,
+          "mark": "regarding【关于】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "onslaught",
+          "gloss": "猛攻",
+          "first": false,
+          "mark": "onslaught【猛攻】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "regarding",
+          "gloss": "关于",
+          "first": false,
+          "mark": "regarding【关于】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "deviance",
+          "gloss": "异常",
+          "first": false,
+          "mark": "deviance【异常】"
+        },
+        {
+          "word": "likewise",
+          "gloss": "同样地",
+          "first": false,
+          "mark": "likewise【同样地】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "onslaught",
+          "gloss": "猛攻",
+          "first": false,
+          "mark": "onslaught【猛攻】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "regarding",
+          "gloss": "关于",
+          "first": false,
+          "mark": "regarding【关于】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "edition",
+          "gloss": "版本",
+          "first": false,
+          "mark": "edition【版本】"
+        },
+        {
+          "word": "factual",
+          "gloss": "事实的",
+          "first": false,
+          "mark": "factual【事实的】"
+        },
+        {
+          "word": "habitat",
+          "gloss": "栖息地",
+          "first": false,
+          "mark": "habitat【栖息地】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "mileage",
+          "gloss": "英里数",
+          "first": false,
+          "mark": "mileage【英里数】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "deviance",
+          "gloss": "异常",
+          "first": false,
+          "mark": "deviance【异常】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "semester",
+          "gloss": "学期",
+          "first": false,
+          "mark": "semester【学期】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "onslaught",
+          "gloss": "猛攻",
+          "first": false,
+          "mark": "onslaught【猛攻】"
+        },
+        {
+          "word": "pesticide",
+          "gloss": "杀虫剂",
+          "first": false,
+          "mark": "pesticide【杀虫剂】"
+        },
+        {
+          "word": "regarding",
+          "gloss": "关于",
+          "first": false,
+          "mark": "regarding【关于】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "hesitation",
+          "gloss": "犹豫",
+          "first": false,
+          "mark": "hesitation【犹豫】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "navigation",
+          "gloss": "航行",
+          "first": false,
+          "mark": "navigation【航行】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "stationery",
+          "gloss": "文具",
+          "first": false,
+          "mark": "stationery【文具】"
+        },
+        {
+          "word": "sufficient",
+          "gloss": "足够的",
+          "first": false,
+          "mark": "sufficient【足够的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "atom",
+      "gloss": "原子",
+      "first_ch": 2
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "legacy",
+      "gloss": "遗赠",
+      "first_ch": 1
+    },
+    {
+      "word": "meadow",
+      "gloss": "草地",
+      "first_ch": 1
+    },
+    {
+      "word": "bizarre",
+      "gloss": "奇异的",
+      "first_ch": 1
+    },
+    {
+      "word": "conceal",
+      "gloss": "隐藏",
+      "first_ch": 1
+    },
+    {
+      "word": "confuse",
+      "gloss": "使混乱",
+      "first_ch": 1
+    },
+    {
+      "word": "density",
+      "gloss": "密度",
+      "first_ch": 2
+    },
+    {
+      "word": "dynasty",
+      "gloss": "王朝",
+      "first_ch": 1
+    },
+    {
+      "word": "edition",
+      "gloss": "版本",
+      "first_ch": 1
+    },
+    {
+      "word": "factual",
+      "gloss": "事实的",
+      "first_ch": 1
+    },
+    {
+      "word": "habitat",
+      "gloss": "栖息地",
+      "first_ch": 1
+    },
+    {
+      "word": "hectare",
+      "gloss": "公顷",
+      "first_ch": 1
+    },
+    {
+      "word": "mileage",
+      "gloss": "英里数",
+      "first_ch": 1
+    },
+    {
+      "word": "obesity",
+      "gloss": "肥大",
+      "first_ch": 1
+    },
+    {
+      "word": "pastime",
+      "gloss": "娱乐",
+      "first_ch": 2
+    },
+    {
+      "word": "accuracy",
+      "gloss": "精确度",
+      "first_ch": 1
+    },
+    {
+      "word": "basement",
+      "gloss": "地下室",
+      "first_ch": 1
+    },
+    {
+      "word": "classify",
+      "gloss": "分类",
+      "first_ch": 1
+    },
+    {
+      "word": "definite",
+      "gloss": "一定的",
+      "first_ch": 1
+    },
+    {
+      "word": "deviance",
+      "gloss": "异常",
+      "first_ch": 1
+    },
+    {
+      "word": "distract",
+      "gloss": "转移",
+      "first_ch": 1
+    },
+    {
+      "word": "likewise",
+      "gloss": "同样地",
+      "first_ch": 1
+    },
+    {
+      "word": "ministry",
+      "gloss": "部门",
+      "first_ch": 2
+    },
+    {
+      "word": "semester",
+      "gloss": "学期",
+      "first_ch": 1
+    },
+    {
+      "word": "strategy",
+      "gloss": "战略",
+      "first_ch": 1
+    },
+    {
+      "word": "subtract",
+      "gloss": "减去",
+      "first_ch": 1
+    },
+    {
+      "word": "alleviate",
+      "gloss": "减轻",
+      "first_ch": 1
+    },
+    {
+      "word": "colleague",
+      "gloss": "同事",
+      "first_ch": 1
+    },
+    {
+      "word": "dimension",
+      "gloss": "方面",
+      "first_ch": 1
+    },
+    {
+      "word": "fortnight",
+      "gloss": "两星期",
+      "first_ch": 1
+    },
+    {
+      "word": "onslaught",
+      "gloss": "猛攻",
+      "first_ch": 2
+    },
+    {
+      "word": "pesticide",
+      "gloss": "杀虫剂",
+      "first_ch": 1
+    },
+    {
+      "word": "regarding",
+      "gloss": "关于",
+      "first_ch": 1
+    },
+    {
+      "word": "youngster",
+      "gloss": "年轻人",
+      "first_ch": 1
+    },
+    {
+      "word": "hesitation",
+      "gloss": "犹豫",
+      "first_ch": 1
+    },
+    {
+      "word": "hypothesis",
+      "gloss": "假设",
+      "first_ch": 1
+    },
+    {
+      "word": "inspection",
+      "gloss": "视察",
+      "first_ch": 1
+    },
+    {
+      "word": "mainstream",
+      "gloss": "主流",
+      "first_ch": 1
+    },
+    {
+      "word": "managerial",
+      "gloss": "管理的",
+      "first_ch": 2
+    },
+    {
+      "word": "navigation",
+      "gloss": "航行",
+      "first_ch": 1
+    },
+    {
+      "word": "permission",
+      "gloss": "允许",
+      "first_ch": 1
+    },
+    {
+      "word": "stationery",
+      "gloss": "文具",
+      "first_ch": 1
+    },
+    {
+      "word": "sufficient",
+      "gloss": "足够的",
+      "first_ch": 1
+    }
+  ]
+}

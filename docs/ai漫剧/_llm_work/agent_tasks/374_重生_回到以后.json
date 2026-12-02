@@ -1,0 +1,2180 @@
+{
+  "file": "374_重生_回到以后.md",
+  "book_id": "lilinji_d1945cdd2b446471",
+  "book_title": "猴哥托福词频蓝宝书",
+  "novel_title": "回到以后",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fern",
+          "gloss": "蕨",
+          "first": true,
+          "mark": "【fern 蕨】"
+        },
+        {
+          "word": "hind",
+          "gloss": "雌鹿",
+          "first": true,
+          "mark": "【hind 雌鹿】"
+        },
+        {
+          "word": "acorn",
+          "gloss": "橡子",
+          "first": true,
+          "mark": "【acorn 橡子】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": true,
+          "mark": "【cliff 悬崖】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": true,
+          "mark": "【comet 彗星】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": true,
+          "mark": "【modem 调制解调器】"
+        },
+        {
+          "word": "spore",
+          "gloss": "孢子",
+          "first": true,
+          "mark": "【spore 孢子】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": true,
+          "mark": "【retain 保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": true,
+          "mark": "【seldom 很少】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": true,
+          "mark": "【timber 木材】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": true,
+          "mark": "【weapon 武器】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": true,
+          "mark": "【calorie 卡路里】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": true,
+          "mark": "【dioxide 二氧化物】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": true,
+          "mark": "【furnace 火炉】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": true,
+          "mark": "【invader 侵略者】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": true,
+          "mark": "【portray 描绘】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": true,
+          "mark": "【prairie 大草原】"
+        },
+        {
+          "word": "tightly",
+          "gloss": "紧紧地",
+          "first": true,
+          "mark": "【tightly 紧紧地】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": true,
+          "mark": "【adaptive 适应的】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": true,
+          "mark": "【nitrogen 氮】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": true,
+          "mark": "【parasite 寄生虫】"
+        },
+        {
+          "word": "silicate",
+          "gloss": "硅酸盐",
+          "first": true,
+          "mark": "【silicate 硅酸盐】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": true,
+          "mark": "【abundance 充裕】"
+        },
+        {
+          "word": "ecologist",
+          "gloss": "生态学者",
+          "first": true,
+          "mark": "【ecologist 生态学者】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": true,
+          "mark": "【ecosystem 生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": true,
+          "mark": "【emphasize 强调】"
+        },
+        {
+          "word": "grassland",
+          "gloss": "草原",
+          "first": true,
+          "mark": "【grassland 草原】"
+        },
+        {
+          "word": "migratory",
+          "gloss": "迁移的",
+          "first": true,
+          "mark": "【migratory 迁移的】"
+        },
+        {
+          "word": "precisely",
+          "gloss": "精确地",
+          "first": true,
+          "mark": "【precisely 精确地】"
+        },
+        {
+          "word": "steamboat",
+          "gloss": "汽船",
+          "first": true,
+          "mark": "【steamboat 汽船】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": true,
+          "mark": "【additional 附加的】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": true,
+          "mark": "【competitor 竞争者】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": true,
+          "mark": "【functional 功能的】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": true,
+          "mark": "【prosperity 繁荣】"
+        },
+        {
+          "word": "researcher",
+          "gloss": "研究员",
+          "first": true,
+          "mark": "【researcher 研究员】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": true,
+          "mark": "【subsequent 后来的】"
+        },
+        {
+          "word": "wavelength",
+          "gloss": "波长",
+          "first": true,
+          "mark": "【wavelength 波长】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": true,
+          "mark": "【coke 可口可乐】"
+        },
+        {
+          "word": "tulip",
+          "gloss": "郁金香",
+          "first": true,
+          "mark": "【tulip 郁金香】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": true,
+          "mark": "【concise 简明的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": true,
+          "mark": "【moreover 而且】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": true,
+          "mark": "【frequency 频率】"
+        },
+        {
+          "word": "millimeter",
+          "gloss": "毫米",
+          "first": true,
+          "mark": "【millimeter 毫米】"
+        },
+        {
+          "word": "hind",
+          "gloss": "雌鹿",
+          "first": false,
+          "mark": "hind【雌鹿】"
+        },
+        {
+          "word": "acorn",
+          "gloss": "橡子",
+          "first": false,
+          "mark": "acorn【橡子】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "spore",
+          "gloss": "孢子",
+          "first": false,
+          "mark": "spore【孢子】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "tightly",
+          "gloss": "紧紧地",
+          "first": false,
+          "mark": "tightly【紧紧地】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "silicate",
+          "gloss": "硅酸盐",
+          "first": false,
+          "mark": "silicate【硅酸盐】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "ecologist",
+          "gloss": "生态学者",
+          "first": false,
+          "mark": "ecologist【生态学者】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "migratory",
+          "gloss": "迁移的",
+          "first": false,
+          "mark": "migratory【迁移的】"
+        },
+        {
+          "word": "precisely",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "precisely【精确地】"
+        },
+        {
+          "word": "steamboat",
+          "gloss": "汽船",
+          "first": false,
+          "mark": "steamboat【汽船】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "researcher",
+          "gloss": "研究员",
+          "first": false,
+          "mark": "researcher【研究员】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        },
+        {
+          "word": "wavelength",
+          "gloss": "波长",
+          "first": false,
+          "mark": "wavelength【波长】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "fern",
+          "gloss": "蕨",
+          "first": false,
+          "mark": "fern【蕨】"
+        },
+        {
+          "word": "acorn",
+          "gloss": "橡子",
+          "first": false,
+          "mark": "acorn【橡子】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "spore",
+          "gloss": "孢子",
+          "first": false,
+          "mark": "spore【孢子】"
+        },
+        {
+          "word": "tulip",
+          "gloss": "郁金香",
+          "first": false,
+          "mark": "tulip【郁金香】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "tightly",
+          "gloss": "紧紧地",
+          "first": false,
+          "mark": "tightly【紧紧地】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "silicate",
+          "gloss": "硅酸盐",
+          "first": false,
+          "mark": "silicate【硅酸盐】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "ecologist",
+          "gloss": "生态学者",
+          "first": false,
+          "mark": "ecologist【生态学者】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "grassland",
+          "gloss": "草原",
+          "first": false,
+          "mark": "grassland【草原】"
+        },
+        {
+          "word": "precisely",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "precisely【精确地】"
+        },
+        {
+          "word": "steamboat",
+          "gloss": "汽船",
+          "first": false,
+          "mark": "steamboat【汽船】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "millimeter",
+          "gloss": "毫米",
+          "first": false,
+          "mark": "millimeter【毫米】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        },
+        {
+          "word": "wavelength",
+          "gloss": "波长",
+          "first": false,
+          "mark": "wavelength【波长】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "fern",
+          "gloss": "蕨",
+          "first": false,
+          "mark": "fern【蕨】"
+        },
+        {
+          "word": "hind",
+          "gloss": "雌鹿",
+          "first": false,
+          "mark": "hind【雌鹿】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "spore",
+          "gloss": "孢子",
+          "first": false,
+          "mark": "spore【孢子】"
+        },
+        {
+          "word": "tulip",
+          "gloss": "郁金香",
+          "first": false,
+          "mark": "tulip【郁金香】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "tightly",
+          "gloss": "紧紧地",
+          "first": false,
+          "mark": "tightly【紧紧地】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "ecologist",
+          "gloss": "生态学者",
+          "first": false,
+          "mark": "ecologist【生态学者】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "grassland",
+          "gloss": "草原",
+          "first": false,
+          "mark": "grassland【草原】"
+        },
+        {
+          "word": "migratory",
+          "gloss": "迁移的",
+          "first": false,
+          "mark": "migratory【迁移的】"
+        },
+        {
+          "word": "steamboat",
+          "gloss": "汽船",
+          "first": false,
+          "mark": "steamboat【汽船】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "millimeter",
+          "gloss": "毫米",
+          "first": false,
+          "mark": "millimeter【毫米】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "researcher",
+          "gloss": "研究员",
+          "first": false,
+          "mark": "researcher【研究员】"
+        },
+        {
+          "word": "wavelength",
+          "gloss": "波长",
+          "first": false,
+          "mark": "wavelength【波长】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "fern",
+          "gloss": "蕨",
+          "first": false,
+          "mark": "fern【蕨】"
+        },
+        {
+          "word": "hind",
+          "gloss": "雌鹿",
+          "first": false,
+          "mark": "hind【雌鹿】"
+        },
+        {
+          "word": "acorn",
+          "gloss": "橡子",
+          "first": false,
+          "mark": "acorn【橡子】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "spore",
+          "gloss": "孢子",
+          "first": false,
+          "mark": "spore【孢子】"
+        },
+        {
+          "word": "tulip",
+          "gloss": "郁金香",
+          "first": false,
+          "mark": "tulip【郁金香】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "tightly",
+          "gloss": "紧紧地",
+          "first": false,
+          "mark": "tightly【紧紧地】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "silicate",
+          "gloss": "硅酸盐",
+          "first": false,
+          "mark": "silicate【硅酸盐】"
+        },
+        {
+          "word": "ecologist",
+          "gloss": "生态学者",
+          "first": false,
+          "mark": "ecologist【生态学者】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "grassland",
+          "gloss": "草原",
+          "first": false,
+          "mark": "grassland【草原】"
+        },
+        {
+          "word": "migratory",
+          "gloss": "迁移的",
+          "first": false,
+          "mark": "migratory【迁移的】"
+        },
+        {
+          "word": "precisely",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "precisely【精确地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "millimeter",
+          "gloss": "毫米",
+          "first": false,
+          "mark": "millimeter【毫米】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "researcher",
+          "gloss": "研究员",
+          "first": false,
+          "mark": "researcher【研究员】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "fern",
+          "gloss": "蕨",
+          "first": false,
+          "mark": "fern【蕨】"
+        },
+        {
+          "word": "hind",
+          "gloss": "雌鹿",
+          "first": false,
+          "mark": "hind【雌鹿】"
+        },
+        {
+          "word": "acorn",
+          "gloss": "橡子",
+          "first": false,
+          "mark": "acorn【橡子】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "spore",
+          "gloss": "孢子",
+          "first": false,
+          "mark": "spore【孢子】"
+        },
+        {
+          "word": "tulip",
+          "gloss": "郁金香",
+          "first": false,
+          "mark": "tulip【郁金香】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "tightly",
+          "gloss": "紧紧地",
+          "first": false,
+          "mark": "tightly【紧紧地】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "silicate",
+          "gloss": "硅酸盐",
+          "first": false,
+          "mark": "silicate【硅酸盐】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "grassland",
+          "gloss": "草原",
+          "first": false,
+          "mark": "grassland【草原】"
+        },
+        {
+          "word": "migratory",
+          "gloss": "迁移的",
+          "first": false,
+          "mark": "migratory【迁移的】"
+        },
+        {
+          "word": "precisely",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "precisely【精确地】"
+        },
+        {
+          "word": "steamboat",
+          "gloss": "汽船",
+          "first": false,
+          "mark": "steamboat【汽船】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "millimeter",
+          "gloss": "毫米",
+          "first": false,
+          "mark": "millimeter【毫米】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "researcher",
+          "gloss": "研究员",
+          "first": false,
+          "mark": "researcher【研究员】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        },
+        {
+          "word": "wavelength",
+          "gloss": "波长",
+          "first": false,
+          "mark": "wavelength【波长】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "fern",
+          "gloss": "蕨",
+          "first": false,
+          "mark": "fern【蕨】"
+        },
+        {
+          "word": "hind",
+          "gloss": "雌鹿",
+          "first": false,
+          "mark": "hind【雌鹿】"
+        },
+        {
+          "word": "acorn",
+          "gloss": "橡子",
+          "first": false,
+          "mark": "acorn【橡子】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "spore",
+          "gloss": "孢子",
+          "first": false,
+          "mark": "spore【孢子】"
+        },
+        {
+          "word": "tulip",
+          "gloss": "郁金香",
+          "first": false,
+          "mark": "tulip【郁金香】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "silicate",
+          "gloss": "硅酸盐",
+          "first": false,
+          "mark": "silicate【硅酸盐】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "ecologist",
+          "gloss": "生态学者",
+          "first": false,
+          "mark": "ecologist【生态学者】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "grassland",
+          "gloss": "草原",
+          "first": false,
+          "mark": "grassland【草原】"
+        },
+        {
+          "word": "migratory",
+          "gloss": "迁移的",
+          "first": false,
+          "mark": "migratory【迁移的】"
+        },
+        {
+          "word": "precisely",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "precisely【精确地】"
+        },
+        {
+          "word": "steamboat",
+          "gloss": "汽船",
+          "first": false,
+          "mark": "steamboat【汽船】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "millimeter",
+          "gloss": "毫米",
+          "first": false,
+          "mark": "millimeter【毫米】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "researcher",
+          "gloss": "研究员",
+          "first": false,
+          "mark": "researcher【研究员】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        },
+        {
+          "word": "wavelength",
+          "gloss": "波长",
+          "first": false,
+          "mark": "wavelength【波长】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "coke",
+          "gloss": "可口可乐",
+          "first": false,
+          "mark": "coke【可口可乐】"
+        },
+        {
+          "word": "fern",
+          "gloss": "蕨",
+          "first": false,
+          "mark": "fern【蕨】"
+        },
+        {
+          "word": "hind",
+          "gloss": "雌鹿",
+          "first": false,
+          "mark": "hind【雌鹿】"
+        },
+        {
+          "word": "acorn",
+          "gloss": "橡子",
+          "first": false,
+          "mark": "acorn【橡子】"
+        },
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "comet",
+          "gloss": "彗星",
+          "first": false,
+          "mark": "comet【彗星】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "tulip",
+          "gloss": "郁金香",
+          "first": false,
+          "mark": "tulip【郁金香】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "dioxide",
+          "gloss": "二氧化物",
+          "first": false,
+          "mark": "dioxide【二氧化物】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "portray",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "portray【描绘】"
+        },
+        {
+          "word": "prairie",
+          "gloss": "大草原",
+          "first": false,
+          "mark": "prairie【大草原】"
+        },
+        {
+          "word": "tightly",
+          "gloss": "紧紧地",
+          "first": false,
+          "mark": "tightly【紧紧地】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "parasite",
+          "gloss": "寄生虫",
+          "first": false,
+          "mark": "parasite【寄生虫】"
+        },
+        {
+          "word": "silicate",
+          "gloss": "硅酸盐",
+          "first": false,
+          "mark": "silicate【硅酸盐】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "ecologist",
+          "gloss": "生态学者",
+          "first": false,
+          "mark": "ecologist【生态学者】"
+        },
+        {
+          "word": "ecosystem",
+          "gloss": "生态系统",
+          "first": false,
+          "mark": "ecosystem【生态系统】"
+        },
+        {
+          "word": "frequency",
+          "gloss": "频率",
+          "first": false,
+          "mark": "frequency【频率】"
+        },
+        {
+          "word": "grassland",
+          "gloss": "草原",
+          "first": false,
+          "mark": "grassland【草原】"
+        },
+        {
+          "word": "migratory",
+          "gloss": "迁移的",
+          "first": false,
+          "mark": "migratory【迁移的】"
+        },
+        {
+          "word": "precisely",
+          "gloss": "精确地",
+          "first": false,
+          "mark": "precisely【精确地】"
+        },
+        {
+          "word": "steamboat",
+          "gloss": "汽船",
+          "first": false,
+          "mark": "steamboat【汽船】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "millimeter",
+          "gloss": "毫米",
+          "first": false,
+          "mark": "millimeter【毫米】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        },
+        {
+          "word": "researcher",
+          "gloss": "研究员",
+          "first": false,
+          "mark": "researcher【研究员】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        },
+        {
+          "word": "wavelength",
+          "gloss": "波长",
+          "first": false,
+          "mark": "wavelength【波长】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "coke",
+      "gloss": "可口可乐",
+      "first_ch": 2
+    },
+    {
+      "word": "fern",
+      "gloss": "蕨",
+      "first_ch": 1
+    },
+    {
+      "word": "hind",
+      "gloss": "雌鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "acorn",
+      "gloss": "橡子",
+      "first_ch": 1
+    },
+    {
+      "word": "cliff",
+      "gloss": "悬崖",
+      "first_ch": 1
+    },
+    {
+      "word": "comet",
+      "gloss": "彗星",
+      "first_ch": 1
+    },
+    {
+      "word": "modem",
+      "gloss": "调制解调器",
+      "first_ch": 1
+    },
+    {
+      "word": "spore",
+      "gloss": "孢子",
+      "first_ch": 1
+    },
+    {
+      "word": "tulip",
+      "gloss": "郁金香",
+      "first_ch": 2
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "retain",
+      "gloss": "保持",
+      "first_ch": 1
+    },
+    {
+      "word": "seldom",
+      "gloss": "很少",
+      "first_ch": 1
+    },
+    {
+      "word": "timber",
+      "gloss": "木材",
+      "first_ch": 1
+    },
+    {
+      "word": "weapon",
+      "gloss": "武器",
+      "first_ch": 1
+    },
+    {
+      "word": "calorie",
+      "gloss": "卡路里",
+      "first_ch": 1
+    },
+    {
+      "word": "concise",
+      "gloss": "简明的",
+      "first_ch": 2
+    },
+    {
+      "word": "dioxide",
+      "gloss": "二氧化物",
+      "first_ch": 1
+    },
+    {
+      "word": "furnace",
+      "gloss": "火炉",
+      "first_ch": 1
+    },
+    {
+      "word": "invader",
+      "gloss": "侵略者",
+      "first_ch": 1
+    },
+    {
+      "word": "portray",
+      "gloss": "描绘",
+      "first_ch": 1
+    },
+    {
+      "word": "prairie",
+      "gloss": "大草原",
+      "first_ch": 1
+    },
+    {
+      "word": "tightly",
+      "gloss": "紧紧地",
+      "first_ch": 1
+    },
+    {
+      "word": "adaptive",
+      "gloss": "适应的",
+      "first_ch": 1
+    },
+    {
+      "word": "moreover",
+      "gloss": "而且",
+      "first_ch": 2
+    },
+    {
+      "word": "nitrogen",
+      "gloss": "氮",
+      "first_ch": 1
+    },
+    {
+      "word": "parasite",
+      "gloss": "寄生虫",
+      "first_ch": 1
+    },
+    {
+      "word": "silicate",
+      "gloss": "硅酸盐",
+      "first_ch": 1
+    },
+    {
+      "word": "abundance",
+      "gloss": "充裕",
+      "first_ch": 1
+    },
+    {
+      "word": "ecologist",
+      "gloss": "生态学者",
+      "first_ch": 1
+    },
+    {
+      "word": "ecosystem",
+      "gloss": "生态系统",
+      "first_ch": 1
+    },
+    {
+      "word": "emphasize",
+      "gloss": "强调",
+      "first_ch": 1
+    },
+    {
+      "word": "frequency",
+      "gloss": "频率",
+      "first_ch": 2
+    },
+    {
+      "word": "grassland",
+      "gloss": "草原",
+      "first_ch": 1
+    },
+    {
+      "word": "migratory",
+      "gloss": "迁移的",
+      "first_ch": 1
+    },
+    {
+      "word": "precisely",
+      "gloss": "精确地",
+      "first_ch": 1
+    },
+    {
+      "word": "steamboat",
+      "gloss": "汽船",
+      "first_ch": 1
+    },
+    {
+      "word": "additional",
+      "gloss": "附加的",
+      "first_ch": 1
+    },
+    {
+      "word": "competitor",
+      "gloss": "竞争者",
+      "first_ch": 1
+    },
+    {
+      "word": "functional",
+      "gloss": "功能的",
+      "first_ch": 1
+    },
+    {
+      "word": "millimeter",
+      "gloss": "毫米",
+      "first_ch": 2
+    },
+    {
+      "word": "prosperity",
+      "gloss": "繁荣",
+      "first_ch": 1
+    },
+    {
+      "word": "researcher",
+      "gloss": "研究员",
+      "first_ch": 1
+    },
+    {
+      "word": "subsequent",
+      "gloss": "后来的",
+      "first_ch": 1
+    },
+    {
+      "word": "wavelength",
+      "gloss": "波长",
+      "first_ch": 1
+    }
+  ]
+}

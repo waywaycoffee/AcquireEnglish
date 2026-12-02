@@ -1,0 +1,2180 @@
+{
+  "file": "461_末世_水源第七日.md",
+  "book_id": "word_atlas_b2",
+  "book_title": "情景插画词书 · B2",
+  "novel_title": "水源第七日",
+  "genre": "末世",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "logo",
+          "gloss": "标识",
+          "first": true,
+          "mark": "【logo 标识】"
+        },
+        {
+          "word": "pave",
+          "gloss": "铺设路面",
+          "first": true,
+          "mark": "【pave 铺设路面】"
+        },
+        {
+          "word": "tomb",
+          "gloss": "坟墓",
+          "first": true,
+          "mark": "【tomb 坟墓】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": true,
+          "mark": "【naive 天真的】"
+        },
+        {
+          "word": "ozone",
+          "gloss": "臭氧",
+          "first": true,
+          "mark": "【ozone 臭氧】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": true,
+          "mark": "【radar 雷达】"
+        },
+        {
+          "word": "sword",
+          "gloss": "剑",
+          "first": true,
+          "mark": "【sword 剑】"
+        },
+        {
+          "word": "yacht",
+          "gloss": "游艇",
+          "first": true,
+          "mark": "【yacht 游艇】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": true,
+          "mark": "【beetle 甲虫】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": true,
+          "mark": "【dental 牙齿的】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": true,
+          "mark": "【ensure 确保】"
+        },
+        {
+          "word": "oppose",
+          "gloss": "反对",
+          "first": true,
+          "mark": "【oppose 反对】"
+        },
+        {
+          "word": "pistol",
+          "gloss": "手枪",
+          "first": true,
+          "mark": "【pistol 手枪】"
+        },
+        {
+          "word": "sewage",
+          "gloss": "污水",
+          "first": true,
+          "mark": "【sewage 污水】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": true,
+          "mark": "【tenant 房客】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": true,
+          "mark": "【calcium 钙】"
+        },
+        {
+          "word": "dialect",
+          "gloss": "方言",
+          "first": true,
+          "mark": "【dialect 方言】"
+        },
+        {
+          "word": "enquire",
+          "gloss": "询问",
+          "first": true,
+          "mark": "【enquire 询问】"
+        },
+        {
+          "word": "tornado",
+          "gloss": "龙卷风",
+          "first": true,
+          "mark": "【tornado 龙卷风】"
+        },
+        {
+          "word": "warrior",
+          "gloss": "战士",
+          "first": true,
+          "mark": "【warrior 战士】"
+        },
+        {
+          "word": "abundant",
+          "gloss": "丰富的",
+          "first": true,
+          "mark": "【abundant 丰富的】"
+        },
+        {
+          "word": "clarinet",
+          "gloss": "单簧管",
+          "first": true,
+          "mark": "【clarinet 单簧管】"
+        },
+        {
+          "word": "lifeboat",
+          "gloss": "救生艇",
+          "first": true,
+          "mark": "【lifeboat 救生艇】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": true,
+          "mark": "【moreover 而且】"
+        },
+        {
+          "word": "rehearse",
+          "gloss": "排练",
+          "first": true,
+          "mark": "【rehearse 排练】"
+        },
+        {
+          "word": "urgently",
+          "gloss": "紧急地",
+          "first": true,
+          "mark": "【urgently 紧急地】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": true,
+          "mark": "【astronomy 天文学】"
+        },
+        {
+          "word": "cosmetics",
+          "gloss": "化妆品",
+          "first": true,
+          "mark": "【cosmetics 化妆品】"
+        },
+        {
+          "word": "hitchhike",
+          "gloss": "搭便车旅行",
+          "first": true,
+          "mark": "【hitchhike 搭便车旅行】"
+        },
+        {
+          "word": "ignorance",
+          "gloss": "无知",
+          "first": true,
+          "mark": "【ignorance 无知】"
+        },
+        {
+          "word": "inflation",
+          "gloss": "通货膨胀",
+          "first": true,
+          "mark": "【inflation 通货膨胀】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": true,
+          "mark": "【socialism 社会主义】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": true,
+          "mark": "【spectator 观众】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": true,
+          "mark": "【bankruptcy 破产】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "参赛者",
+          "first": true,
+          "mark": "【contestant 参赛者】"
+        },
+        {
+          "word": "horizontal",
+          "gloss": "水平的",
+          "first": true,
+          "mark": "【horizontal 水平的】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": true,
+          "mark": "【prosperous 繁荣的】"
+        },
+        {
+          "word": "supposedly",
+          "gloss": "据说",
+          "first": true,
+          "mark": "【supposedly 据说】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "诱惑",
+          "first": true,
+          "mark": "【temptation 诱惑】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "emit",
+          "gloss": "排放",
+          "first": true,
+          "mark": "【emit 排放】"
+        },
+        {
+          "word": "trait",
+          "gloss": "特征",
+          "first": true,
+          "mark": "【trait 特征】"
+        },
+        {
+          "word": "teller",
+          "gloss": "银行柜员",
+          "first": true,
+          "mark": "【teller 银行柜员】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "准确性",
+          "first": true,
+          "mark": "【accuracy 准确性】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感激",
+          "first": true,
+          "mark": "【gratitude 感激】"
+        },
+        {
+          "word": "evaluation",
+          "gloss": "评估",
+          "first": true,
+          "mark": "【evaluation 评估】"
+        },
+        {
+          "word": "pave",
+          "gloss": "铺设路面",
+          "first": false,
+          "mark": "pave【铺设路面】"
+        },
+        {
+          "word": "tomb",
+          "gloss": "坟墓",
+          "first": false,
+          "mark": "tomb【坟墓】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "ozone",
+          "gloss": "臭氧",
+          "first": false,
+          "mark": "ozone【臭氧】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "sword",
+          "gloss": "剑",
+          "first": false,
+          "mark": "sword【剑】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "oppose",
+          "gloss": "反对",
+          "first": false,
+          "mark": "oppose【反对】"
+        },
+        {
+          "word": "pistol",
+          "gloss": "手枪",
+          "first": false,
+          "mark": "pistol【手枪】"
+        },
+        {
+          "word": "sewage",
+          "gloss": "污水",
+          "first": false,
+          "mark": "sewage【污水】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "dialect",
+          "gloss": "方言",
+          "first": false,
+          "mark": "dialect【方言】"
+        },
+        {
+          "word": "enquire",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquire【询问】"
+        },
+        {
+          "word": "tornado",
+          "gloss": "龙卷风",
+          "first": false,
+          "mark": "tornado【龙卷风】"
+        },
+        {
+          "word": "warrior",
+          "gloss": "战士",
+          "first": false,
+          "mark": "warrior【战士】"
+        },
+        {
+          "word": "abundant",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "abundant【丰富的】"
+        },
+        {
+          "word": "lifeboat",
+          "gloss": "救生艇",
+          "first": false,
+          "mark": "lifeboat【救生艇】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "rehearse",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearse【排练】"
+        },
+        {
+          "word": "urgently",
+          "gloss": "紧急地",
+          "first": false,
+          "mark": "urgently【紧急地】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "cosmetics",
+          "gloss": "化妆品",
+          "first": false,
+          "mark": "cosmetics【化妆品】"
+        },
+        {
+          "word": "ignorance",
+          "gloss": "无知",
+          "first": false,
+          "mark": "ignorance【无知】"
+        },
+        {
+          "word": "inflation",
+          "gloss": "通货膨胀",
+          "first": false,
+          "mark": "inflation【通货膨胀】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "参赛者",
+          "first": false,
+          "mark": "contestant【参赛者】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "supposedly",
+          "gloss": "据说",
+          "first": false,
+          "mark": "supposedly【据说】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "诱惑",
+          "first": false,
+          "mark": "temptation【诱惑】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "emit",
+          "gloss": "排放",
+          "first": false,
+          "mark": "emit【排放】"
+        },
+        {
+          "word": "logo",
+          "gloss": "标识",
+          "first": false,
+          "mark": "logo【标识】"
+        },
+        {
+          "word": "tomb",
+          "gloss": "坟墓",
+          "first": false,
+          "mark": "tomb【坟墓】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "ozone",
+          "gloss": "臭氧",
+          "first": false,
+          "mark": "ozone【臭氧】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "sword",
+          "gloss": "剑",
+          "first": false,
+          "mark": "sword【剑】"
+        },
+        {
+          "word": "trait",
+          "gloss": "特征",
+          "first": false,
+          "mark": "trait【特征】"
+        },
+        {
+          "word": "yacht",
+          "gloss": "游艇",
+          "first": false,
+          "mark": "yacht【游艇】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "oppose",
+          "gloss": "反对",
+          "first": false,
+          "mark": "oppose【反对】"
+        },
+        {
+          "word": "pistol",
+          "gloss": "手枪",
+          "first": false,
+          "mark": "pistol【手枪】"
+        },
+        {
+          "word": "sewage",
+          "gloss": "污水",
+          "first": false,
+          "mark": "sewage【污水】"
+        },
+        {
+          "word": "teller",
+          "gloss": "银行柜员",
+          "first": false,
+          "mark": "teller【银行柜员】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "dialect",
+          "gloss": "方言",
+          "first": false,
+          "mark": "dialect【方言】"
+        },
+        {
+          "word": "enquire",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquire【询问】"
+        },
+        {
+          "word": "tornado",
+          "gloss": "龙卷风",
+          "first": false,
+          "mark": "tornado【龙卷风】"
+        },
+        {
+          "word": "warrior",
+          "gloss": "战士",
+          "first": false,
+          "mark": "warrior【战士】"
+        },
+        {
+          "word": "abundant",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "abundant【丰富的】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "准确性",
+          "first": false,
+          "mark": "accuracy【准确性】"
+        },
+        {
+          "word": "clarinet",
+          "gloss": "单簧管",
+          "first": false,
+          "mark": "clarinet【单簧管】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "rehearse",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearse【排练】"
+        },
+        {
+          "word": "urgently",
+          "gloss": "紧急地",
+          "first": false,
+          "mark": "urgently【紧急地】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "cosmetics",
+          "gloss": "化妆品",
+          "first": false,
+          "mark": "cosmetics【化妆品】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感激",
+          "first": false,
+          "mark": "gratitude【感激】"
+        },
+        {
+          "word": "hitchhike",
+          "gloss": "搭便车旅行",
+          "first": false,
+          "mark": "hitchhike【搭便车旅行】"
+        },
+        {
+          "word": "inflation",
+          "gloss": "通货膨胀",
+          "first": false,
+          "mark": "inflation【通货膨胀】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "参赛者",
+          "first": false,
+          "mark": "contestant【参赛者】"
+        },
+        {
+          "word": "evaluation",
+          "gloss": "评估",
+          "first": false,
+          "mark": "evaluation【评估】"
+        },
+        {
+          "word": "horizontal",
+          "gloss": "水平的",
+          "first": false,
+          "mark": "horizontal【水平的】"
+        },
+        {
+          "word": "supposedly",
+          "gloss": "据说",
+          "first": false,
+          "mark": "supposedly【据说】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "诱惑",
+          "first": false,
+          "mark": "temptation【诱惑】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "emit",
+          "gloss": "排放",
+          "first": false,
+          "mark": "emit【排放】"
+        },
+        {
+          "word": "logo",
+          "gloss": "标识",
+          "first": false,
+          "mark": "logo【标识】"
+        },
+        {
+          "word": "pave",
+          "gloss": "铺设路面",
+          "first": false,
+          "mark": "pave【铺设路面】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "ozone",
+          "gloss": "臭氧",
+          "first": false,
+          "mark": "ozone【臭氧】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "sword",
+          "gloss": "剑",
+          "first": false,
+          "mark": "sword【剑】"
+        },
+        {
+          "word": "trait",
+          "gloss": "特征",
+          "first": false,
+          "mark": "trait【特征】"
+        },
+        {
+          "word": "yacht",
+          "gloss": "游艇",
+          "first": false,
+          "mark": "yacht【游艇】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "oppose",
+          "gloss": "反对",
+          "first": false,
+          "mark": "oppose【反对】"
+        },
+        {
+          "word": "pistol",
+          "gloss": "手枪",
+          "first": false,
+          "mark": "pistol【手枪】"
+        },
+        {
+          "word": "sewage",
+          "gloss": "污水",
+          "first": false,
+          "mark": "sewage【污水】"
+        },
+        {
+          "word": "teller",
+          "gloss": "银行柜员",
+          "first": false,
+          "mark": "teller【银行柜员】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "enquire",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquire【询问】"
+        },
+        {
+          "word": "tornado",
+          "gloss": "龙卷风",
+          "first": false,
+          "mark": "tornado【龙卷风】"
+        },
+        {
+          "word": "warrior",
+          "gloss": "战士",
+          "first": false,
+          "mark": "warrior【战士】"
+        },
+        {
+          "word": "abundant",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "abundant【丰富的】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "准确性",
+          "first": false,
+          "mark": "accuracy【准确性】"
+        },
+        {
+          "word": "clarinet",
+          "gloss": "单簧管",
+          "first": false,
+          "mark": "clarinet【单簧管】"
+        },
+        {
+          "word": "lifeboat",
+          "gloss": "救生艇",
+          "first": false,
+          "mark": "lifeboat【救生艇】"
+        },
+        {
+          "word": "rehearse",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearse【排练】"
+        },
+        {
+          "word": "urgently",
+          "gloss": "紧急地",
+          "first": false,
+          "mark": "urgently【紧急地】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "cosmetics",
+          "gloss": "化妆品",
+          "first": false,
+          "mark": "cosmetics【化妆品】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感激",
+          "first": false,
+          "mark": "gratitude【感激】"
+        },
+        {
+          "word": "hitchhike",
+          "gloss": "搭便车旅行",
+          "first": false,
+          "mark": "hitchhike【搭便车旅行】"
+        },
+        {
+          "word": "ignorance",
+          "gloss": "无知",
+          "first": false,
+          "mark": "ignorance【无知】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "参赛者",
+          "first": false,
+          "mark": "contestant【参赛者】"
+        },
+        {
+          "word": "evaluation",
+          "gloss": "评估",
+          "first": false,
+          "mark": "evaluation【评估】"
+        },
+        {
+          "word": "horizontal",
+          "gloss": "水平的",
+          "first": false,
+          "mark": "horizontal【水平的】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "诱惑",
+          "first": false,
+          "mark": "temptation【诱惑】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "emit",
+          "gloss": "排放",
+          "first": false,
+          "mark": "emit【排放】"
+        },
+        {
+          "word": "logo",
+          "gloss": "标识",
+          "first": false,
+          "mark": "logo【标识】"
+        },
+        {
+          "word": "pave",
+          "gloss": "铺设路面",
+          "first": false,
+          "mark": "pave【铺设路面】"
+        },
+        {
+          "word": "tomb",
+          "gloss": "坟墓",
+          "first": false,
+          "mark": "tomb【坟墓】"
+        },
+        {
+          "word": "ozone",
+          "gloss": "臭氧",
+          "first": false,
+          "mark": "ozone【臭氧】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "sword",
+          "gloss": "剑",
+          "first": false,
+          "mark": "sword【剑】"
+        },
+        {
+          "word": "trait",
+          "gloss": "特征",
+          "first": false,
+          "mark": "trait【特征】"
+        },
+        {
+          "word": "yacht",
+          "gloss": "游艇",
+          "first": false,
+          "mark": "yacht【游艇】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "oppose",
+          "gloss": "反对",
+          "first": false,
+          "mark": "oppose【反对】"
+        },
+        {
+          "word": "pistol",
+          "gloss": "手枪",
+          "first": false,
+          "mark": "pistol【手枪】"
+        },
+        {
+          "word": "sewage",
+          "gloss": "污水",
+          "first": false,
+          "mark": "sewage【污水】"
+        },
+        {
+          "word": "teller",
+          "gloss": "银行柜员",
+          "first": false,
+          "mark": "teller【银行柜员】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "dialect",
+          "gloss": "方言",
+          "first": false,
+          "mark": "dialect【方言】"
+        },
+        {
+          "word": "tornado",
+          "gloss": "龙卷风",
+          "first": false,
+          "mark": "tornado【龙卷风】"
+        },
+        {
+          "word": "warrior",
+          "gloss": "战士",
+          "first": false,
+          "mark": "warrior【战士】"
+        },
+        {
+          "word": "abundant",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "abundant【丰富的】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "准确性",
+          "first": false,
+          "mark": "accuracy【准确性】"
+        },
+        {
+          "word": "clarinet",
+          "gloss": "单簧管",
+          "first": false,
+          "mark": "clarinet【单簧管】"
+        },
+        {
+          "word": "lifeboat",
+          "gloss": "救生艇",
+          "first": false,
+          "mark": "lifeboat【救生艇】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "urgently",
+          "gloss": "紧急地",
+          "first": false,
+          "mark": "urgently【紧急地】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "cosmetics",
+          "gloss": "化妆品",
+          "first": false,
+          "mark": "cosmetics【化妆品】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感激",
+          "first": false,
+          "mark": "gratitude【感激】"
+        },
+        {
+          "word": "hitchhike",
+          "gloss": "搭便车旅行",
+          "first": false,
+          "mark": "hitchhike【搭便车旅行】"
+        },
+        {
+          "word": "ignorance",
+          "gloss": "无知",
+          "first": false,
+          "mark": "ignorance【无知】"
+        },
+        {
+          "word": "inflation",
+          "gloss": "通货膨胀",
+          "first": false,
+          "mark": "inflation【通货膨胀】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "参赛者",
+          "first": false,
+          "mark": "contestant【参赛者】"
+        },
+        {
+          "word": "evaluation",
+          "gloss": "评估",
+          "first": false,
+          "mark": "evaluation【评估】"
+        },
+        {
+          "word": "horizontal",
+          "gloss": "水平的",
+          "first": false,
+          "mark": "horizontal【水平的】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "supposedly",
+          "gloss": "据说",
+          "first": false,
+          "mark": "supposedly【据说】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "emit",
+          "gloss": "排放",
+          "first": false,
+          "mark": "emit【排放】"
+        },
+        {
+          "word": "logo",
+          "gloss": "标识",
+          "first": false,
+          "mark": "logo【标识】"
+        },
+        {
+          "word": "pave",
+          "gloss": "铺设路面",
+          "first": false,
+          "mark": "pave【铺设路面】"
+        },
+        {
+          "word": "tomb",
+          "gloss": "坟墓",
+          "first": false,
+          "mark": "tomb【坟墓】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "sword",
+          "gloss": "剑",
+          "first": false,
+          "mark": "sword【剑】"
+        },
+        {
+          "word": "trait",
+          "gloss": "特征",
+          "first": false,
+          "mark": "trait【特征】"
+        },
+        {
+          "word": "yacht",
+          "gloss": "游艇",
+          "first": false,
+          "mark": "yacht【游艇】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "pistol",
+          "gloss": "手枪",
+          "first": false,
+          "mark": "pistol【手枪】"
+        },
+        {
+          "word": "sewage",
+          "gloss": "污水",
+          "first": false,
+          "mark": "sewage【污水】"
+        },
+        {
+          "word": "teller",
+          "gloss": "银行柜员",
+          "first": false,
+          "mark": "teller【银行柜员】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "dialect",
+          "gloss": "方言",
+          "first": false,
+          "mark": "dialect【方言】"
+        },
+        {
+          "word": "enquire",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquire【询问】"
+        },
+        {
+          "word": "warrior",
+          "gloss": "战士",
+          "first": false,
+          "mark": "warrior【战士】"
+        },
+        {
+          "word": "abundant",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "abundant【丰富的】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "准确性",
+          "first": false,
+          "mark": "accuracy【准确性】"
+        },
+        {
+          "word": "clarinet",
+          "gloss": "单簧管",
+          "first": false,
+          "mark": "clarinet【单簧管】"
+        },
+        {
+          "word": "lifeboat",
+          "gloss": "救生艇",
+          "first": false,
+          "mark": "lifeboat【救生艇】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "rehearse",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearse【排练】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "cosmetics",
+          "gloss": "化妆品",
+          "first": false,
+          "mark": "cosmetics【化妆品】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感激",
+          "first": false,
+          "mark": "gratitude【感激】"
+        },
+        {
+          "word": "hitchhike",
+          "gloss": "搭便车旅行",
+          "first": false,
+          "mark": "hitchhike【搭便车旅行】"
+        },
+        {
+          "word": "ignorance",
+          "gloss": "无知",
+          "first": false,
+          "mark": "ignorance【无知】"
+        },
+        {
+          "word": "inflation",
+          "gloss": "通货膨胀",
+          "first": false,
+          "mark": "inflation【通货膨胀】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "参赛者",
+          "first": false,
+          "mark": "contestant【参赛者】"
+        },
+        {
+          "word": "evaluation",
+          "gloss": "评估",
+          "first": false,
+          "mark": "evaluation【评估】"
+        },
+        {
+          "word": "horizontal",
+          "gloss": "水平的",
+          "first": false,
+          "mark": "horizontal【水平的】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "supposedly",
+          "gloss": "据说",
+          "first": false,
+          "mark": "supposedly【据说】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "诱惑",
+          "first": false,
+          "mark": "temptation【诱惑】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "emit",
+          "gloss": "排放",
+          "first": false,
+          "mark": "emit【排放】"
+        },
+        {
+          "word": "logo",
+          "gloss": "标识",
+          "first": false,
+          "mark": "logo【标识】"
+        },
+        {
+          "word": "pave",
+          "gloss": "铺设路面",
+          "first": false,
+          "mark": "pave【铺设路面】"
+        },
+        {
+          "word": "tomb",
+          "gloss": "坟墓",
+          "first": false,
+          "mark": "tomb【坟墓】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "ozone",
+          "gloss": "臭氧",
+          "first": false,
+          "mark": "ozone【臭氧】"
+        },
+        {
+          "word": "sword",
+          "gloss": "剑",
+          "first": false,
+          "mark": "sword【剑】"
+        },
+        {
+          "word": "trait",
+          "gloss": "特征",
+          "first": false,
+          "mark": "trait【特征】"
+        },
+        {
+          "word": "yacht",
+          "gloss": "游艇",
+          "first": false,
+          "mark": "yacht【游艇】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "oppose",
+          "gloss": "反对",
+          "first": false,
+          "mark": "oppose【反对】"
+        },
+        {
+          "word": "sewage",
+          "gloss": "污水",
+          "first": false,
+          "mark": "sewage【污水】"
+        },
+        {
+          "word": "teller",
+          "gloss": "银行柜员",
+          "first": false,
+          "mark": "teller【银行柜员】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "dialect",
+          "gloss": "方言",
+          "first": false,
+          "mark": "dialect【方言】"
+        },
+        {
+          "word": "enquire",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquire【询问】"
+        },
+        {
+          "word": "tornado",
+          "gloss": "龙卷风",
+          "first": false,
+          "mark": "tornado【龙卷风】"
+        },
+        {
+          "word": "abundant",
+          "gloss": "丰富的",
+          "first": false,
+          "mark": "abundant【丰富的】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "准确性",
+          "first": false,
+          "mark": "accuracy【准确性】"
+        },
+        {
+          "word": "clarinet",
+          "gloss": "单簧管",
+          "first": false,
+          "mark": "clarinet【单簧管】"
+        },
+        {
+          "word": "lifeboat",
+          "gloss": "救生艇",
+          "first": false,
+          "mark": "lifeboat【救生艇】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "rehearse",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearse【排练】"
+        },
+        {
+          "word": "urgently",
+          "gloss": "紧急地",
+          "first": false,
+          "mark": "urgently【紧急地】"
+        },
+        {
+          "word": "cosmetics",
+          "gloss": "化妆品",
+          "first": false,
+          "mark": "cosmetics【化妆品】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感激",
+          "first": false,
+          "mark": "gratitude【感激】"
+        },
+        {
+          "word": "hitchhike",
+          "gloss": "搭便车旅行",
+          "first": false,
+          "mark": "hitchhike【搭便车旅行】"
+        },
+        {
+          "word": "ignorance",
+          "gloss": "无知",
+          "first": false,
+          "mark": "ignorance【无知】"
+        },
+        {
+          "word": "inflation",
+          "gloss": "通货膨胀",
+          "first": false,
+          "mark": "inflation【通货膨胀】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "contestant",
+          "gloss": "参赛者",
+          "first": false,
+          "mark": "contestant【参赛者】"
+        },
+        {
+          "word": "evaluation",
+          "gloss": "评估",
+          "first": false,
+          "mark": "evaluation【评估】"
+        },
+        {
+          "word": "horizontal",
+          "gloss": "水平的",
+          "first": false,
+          "mark": "horizontal【水平的】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "supposedly",
+          "gloss": "据说",
+          "first": false,
+          "mark": "supposedly【据说】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "诱惑",
+          "first": false,
+          "mark": "temptation【诱惑】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "emit",
+          "gloss": "排放",
+          "first": false,
+          "mark": "emit【排放】"
+        },
+        {
+          "word": "logo",
+          "gloss": "标识",
+          "first": false,
+          "mark": "logo【标识】"
+        },
+        {
+          "word": "pave",
+          "gloss": "铺设路面",
+          "first": false,
+          "mark": "pave【铺设路面】"
+        },
+        {
+          "word": "tomb",
+          "gloss": "坟墓",
+          "first": false,
+          "mark": "tomb【坟墓】"
+        },
+        {
+          "word": "naive",
+          "gloss": "天真的",
+          "first": false,
+          "mark": "naive【天真的】"
+        },
+        {
+          "word": "ozone",
+          "gloss": "臭氧",
+          "first": false,
+          "mark": "ozone【臭氧】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "trait",
+          "gloss": "特征",
+          "first": false,
+          "mark": "trait【特征】"
+        },
+        {
+          "word": "yacht",
+          "gloss": "游艇",
+          "first": false,
+          "mark": "yacht【游艇】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "oppose",
+          "gloss": "反对",
+          "first": false,
+          "mark": "oppose【反对】"
+        },
+        {
+          "word": "pistol",
+          "gloss": "手枪",
+          "first": false,
+          "mark": "pistol【手枪】"
+        },
+        {
+          "word": "teller",
+          "gloss": "银行柜员",
+          "first": false,
+          "mark": "teller【银行柜员】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "calcium",
+          "gloss": "钙",
+          "first": false,
+          "mark": "calcium【钙】"
+        },
+        {
+          "word": "dialect",
+          "gloss": "方言",
+          "first": false,
+          "mark": "dialect【方言】"
+        },
+        {
+          "word": "enquire",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquire【询问】"
+        },
+        {
+          "word": "tornado",
+          "gloss": "龙卷风",
+          "first": false,
+          "mark": "tornado【龙卷风】"
+        },
+        {
+          "word": "warrior",
+          "gloss": "战士",
+          "first": false,
+          "mark": "warrior【战士】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "准确性",
+          "first": false,
+          "mark": "accuracy【准确性】"
+        },
+        {
+          "word": "clarinet",
+          "gloss": "单簧管",
+          "first": false,
+          "mark": "clarinet【单簧管】"
+        },
+        {
+          "word": "lifeboat",
+          "gloss": "救生艇",
+          "first": false,
+          "mark": "lifeboat【救生艇】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "rehearse",
+          "gloss": "排练",
+          "first": false,
+          "mark": "rehearse【排练】"
+        },
+        {
+          "word": "urgently",
+          "gloss": "紧急地",
+          "first": false,
+          "mark": "urgently【紧急地】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "gratitude",
+          "gloss": "感激",
+          "first": false,
+          "mark": "gratitude【感激】"
+        },
+        {
+          "word": "hitchhike",
+          "gloss": "搭便车旅行",
+          "first": false,
+          "mark": "hitchhike【搭便车旅行】"
+        },
+        {
+          "word": "ignorance",
+          "gloss": "无知",
+          "first": false,
+          "mark": "ignorance【无知】"
+        },
+        {
+          "word": "inflation",
+          "gloss": "通货膨胀",
+          "first": false,
+          "mark": "inflation【通货膨胀】"
+        },
+        {
+          "word": "socialism",
+          "gloss": "社会主义",
+          "first": false,
+          "mark": "socialism【社会主义】"
+        },
+        {
+          "word": "spectator",
+          "gloss": "观众",
+          "first": false,
+          "mark": "spectator【观众】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "evaluation",
+          "gloss": "评估",
+          "first": false,
+          "mark": "evaluation【评估】"
+        },
+        {
+          "word": "horizontal",
+          "gloss": "水平的",
+          "first": false,
+          "mark": "horizontal【水平的】"
+        },
+        {
+          "word": "prosperous",
+          "gloss": "繁荣的",
+          "first": false,
+          "mark": "prosperous【繁荣的】"
+        },
+        {
+          "word": "supposedly",
+          "gloss": "据说",
+          "first": false,
+          "mark": "supposedly【据说】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "诱惑",
+          "first": false,
+          "mark": "temptation【诱惑】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "emit",
+      "gloss": "排放",
+      "first_ch": 2
+    },
+    {
+      "word": "logo",
+      "gloss": "标识",
+      "first_ch": 1
+    },
+    {
+      "word": "pave",
+      "gloss": "铺设路面",
+      "first_ch": 1
+    },
+    {
+      "word": "tomb",
+      "gloss": "坟墓",
+      "first_ch": 1
+    },
+    {
+      "word": "naive",
+      "gloss": "天真的",
+      "first_ch": 1
+    },
+    {
+      "word": "ozone",
+      "gloss": "臭氧",
+      "first_ch": 1
+    },
+    {
+      "word": "radar",
+      "gloss": "雷达",
+      "first_ch": 1
+    },
+    {
+      "word": "sword",
+      "gloss": "剑",
+      "first_ch": 1
+    },
+    {
+      "word": "trait",
+      "gloss": "特征",
+      "first_ch": 2
+    },
+    {
+      "word": "yacht",
+      "gloss": "游艇",
+      "first_ch": 1
+    },
+    {
+      "word": "beetle",
+      "gloss": "甲虫",
+      "first_ch": 1
+    },
+    {
+      "word": "dental",
+      "gloss": "牙齿的",
+      "first_ch": 1
+    },
+    {
+      "word": "ensure",
+      "gloss": "确保",
+      "first_ch": 1
+    },
+    {
+      "word": "oppose",
+      "gloss": "反对",
+      "first_ch": 1
+    },
+    {
+      "word": "pistol",
+      "gloss": "手枪",
+      "first_ch": 1
+    },
+    {
+      "word": "sewage",
+      "gloss": "污水",
+      "first_ch": 1
+    },
+    {
+      "word": "teller",
+      "gloss": "银行柜员",
+      "first_ch": 2
+    },
+    {
+      "word": "tenant",
+      "gloss": "房客",
+      "first_ch": 1
+    },
+    {
+      "word": "calcium",
+      "gloss": "钙",
+      "first_ch": 1
+    },
+    {
+      "word": "dialect",
+      "gloss": "方言",
+      "first_ch": 1
+    },
+    {
+      "word": "enquire",
+      "gloss": "询问",
+      "first_ch": 1
+    },
+    {
+      "word": "tornado",
+      "gloss": "龙卷风",
+      "first_ch": 1
+    },
+    {
+      "word": "warrior",
+      "gloss": "战士",
+      "first_ch": 1
+    },
+    {
+      "word": "abundant",
+      "gloss": "丰富的",
+      "first_ch": 1
+    },
+    {
+      "word": "accuracy",
+      "gloss": "准确性",
+      "first_ch": 2
+    },
+    {
+      "word": "clarinet",
+      "gloss": "单簧管",
+      "first_ch": 1
+    },
+    {
+      "word": "lifeboat",
+      "gloss": "救生艇",
+      "first_ch": 1
+    },
+    {
+      "word": "moreover",
+      "gloss": "而且",
+      "first_ch": 1
+    },
+    {
+      "word": "rehearse",
+      "gloss": "排练",
+      "first_ch": 1
+    },
+    {
+      "word": "urgently",
+      "gloss": "紧急地",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomy",
+      "gloss": "天文学",
+      "first_ch": 1
+    },
+    {
+      "word": "cosmetics",
+      "gloss": "化妆品",
+      "first_ch": 1
+    },
+    {
+      "word": "gratitude",
+      "gloss": "感激",
+      "first_ch": 2
+    },
+    {
+      "word": "hitchhike",
+      "gloss": "搭便车旅行",
+      "first_ch": 1
+    },
+    {
+      "word": "ignorance",
+      "gloss": "无知",
+      "first_ch": 1
+    },
+    {
+      "word": "inflation",
+      "gloss": "通货膨胀",
+      "first_ch": 1
+    },
+    {
+      "word": "socialism",
+      "gloss": "社会主义",
+      "first_ch": 1
+    },
+    {
+      "word": "spectator",
+      "gloss": "观众",
+      "first_ch": 1
+    },
+    {
+      "word": "bankruptcy",
+      "gloss": "破产",
+      "first_ch": 1
+    },
+    {
+      "word": "contestant",
+      "gloss": "参赛者",
+      "first_ch": 1
+    },
+    {
+      "word": "evaluation",
+      "gloss": "评估",
+      "first_ch": 2
+    },
+    {
+      "word": "horizontal",
+      "gloss": "水平的",
+      "first_ch": 1
+    },
+    {
+      "word": "prosperous",
+      "gloss": "繁荣的",
+      "first_ch": 1
+    },
+    {
+      "word": "supposedly",
+      "gloss": "据说",
+      "first_ch": 1
+    },
+    {
+      "word": "temptation",
+      "gloss": "诱惑",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,2180 @@
+{
+  "file": "459_穿越_渡口有信.md",
+  "book_id": "word_atlas_b2",
+  "book_title": "情景插画词书 · B2",
+  "novel_title": "渡口有信",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": true,
+          "mark": "【data 数据】"
+        },
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": true,
+          "mark": "【fort 堡垒】"
+        },
+        {
+          "word": "moped",
+          "gloss": "轻便摩托车",
+          "first": true,
+          "mark": "【moped 轻便摩托车】"
+        },
+        {
+          "word": "motto",
+          "gloss": "座右铭",
+          "first": true,
+          "mark": "【motto 座右铭】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": true,
+          "mark": "【shrub 灌木】"
+        },
+        {
+          "word": "siren",
+          "gloss": "警报器",
+          "first": true,
+          "mark": "【siren 警报器】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": true,
+          "mark": "【devote 投入】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": true,
+          "mark": "【hurrah 好哇】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": true,
+          "mark": "【novice 新手】"
+        },
+        {
+          "word": "resume",
+          "gloss": "重新开始",
+          "first": true,
+          "mark": "【resume 重新开始】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": true,
+          "mark": "【trader 商人】"
+        },
+        {
+          "word": "acrobat",
+          "gloss": "杂技演员",
+          "first": true,
+          "mark": "【acrobat 杂技演员】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": true,
+          "mark": "【archery 射箭】"
+        },
+        {
+          "word": "enlarge",
+          "gloss": "扩大",
+          "first": true,
+          "mark": "【enlarge 扩大】"
+        },
+        {
+          "word": "goddess",
+          "gloss": "女神",
+          "first": true,
+          "mark": "【goddess 女神】"
+        },
+        {
+          "word": "immoral",
+          "gloss": "不道德的",
+          "first": true,
+          "mark": "【immoral 不道德的】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥胖症",
+          "first": true,
+          "mark": "【obesity 肥胖症】"
+        },
+        {
+          "word": "octopus",
+          "gloss": "章鱼",
+          "first": true,
+          "mark": "【octopus 章鱼】"
+        },
+        {
+          "word": "proverb",
+          "gloss": "谚语",
+          "first": true,
+          "mark": "【proverb 谚语】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": true,
+          "mark": "【wording 措辞】"
+        },
+        {
+          "word": "activate",
+          "gloss": "激活",
+          "first": true,
+          "mark": "【activate 激活】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使十分惊讶",
+          "first": true,
+          "mark": "【astonish 使十分惊讶】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": true,
+          "mark": "【bungalow 平房】"
+        },
+        {
+          "word": "commerce",
+          "gloss": "商业",
+          "first": true,
+          "mark": "【commerce 商业】"
+        },
+        {
+          "word": "homestay",
+          "gloss": "在当地家庭寄",
+          "first": true,
+          "mark": "【homestay 在当地家庭寄】"
+        },
+        {
+          "word": "imprison",
+          "gloss": "监禁",
+          "first": true,
+          "mark": "【imprison 监禁】"
+        },
+        {
+          "word": "symphony",
+          "gloss": "交响曲",
+          "first": true,
+          "mark": "【symphony 交响曲】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": true,
+          "mark": "【taxpayer 纳税人】"
+        },
+        {
+          "word": "houseboat",
+          "gloss": "居住船",
+          "first": true,
+          "mark": "【houseboat 居住船】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": true,
+          "mark": "【outskirts 市郊】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": true,
+          "mark": "【pollutant 污染物】"
+        },
+        {
+          "word": "scorching",
+          "gloss": "酷热的",
+          "first": true,
+          "mark": "【scorching 酷热的】"
+        },
+        {
+          "word": "suffering",
+          "gloss": "痛苦",
+          "first": true,
+          "mark": "【suffering 痛苦】"
+        },
+        {
+          "word": "beneficial",
+          "gloss": "有益的",
+          "first": true,
+          "mark": "【beneficial 有益的】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": true,
+          "mark": "【expressway 高速公路】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "检查",
+          "first": true,
+          "mark": "【inspection 检查】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": true,
+          "mark": "【microscope 显微镜】"
+        },
+        {
+          "word": "persuasive",
+          "gloss": "有说服力的",
+          "first": true,
+          "mark": "【persuasive 有说服力的】"
+        },
+        {
+          "word": "upbringing",
+          "gloss": "抚育",
+          "first": true,
+          "mark": "【upbringing 抚育】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "clay",
+          "gloss": "黏土",
+          "first": true,
+          "mark": "【clay 黏土】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": true,
+          "mark": "【exceed 超过】"
+        },
+        {
+          "word": "feeding",
+          "gloss": "喂养",
+          "first": true,
+          "mark": "【feeding 喂养】"
+        },
+        {
+          "word": "alliance",
+          "gloss": "联盟",
+          "first": true,
+          "mark": "【alliance 联盟】"
+        },
+        {
+          "word": "affection",
+          "gloss": "喜爱",
+          "first": true,
+          "mark": "【affection 喜爱】"
+        },
+        {
+          "word": "extinction",
+          "gloss": "灭绝",
+          "first": true,
+          "mark": "【extinction 灭绝】"
+        },
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "moped",
+          "gloss": "轻便摩托车",
+          "first": false,
+          "mark": "moped【轻便摩托车】"
+        },
+        {
+          "word": "motto",
+          "gloss": "座右铭",
+          "first": false,
+          "mark": "motto【座右铭】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "siren",
+          "gloss": "警报器",
+          "first": false,
+          "mark": "siren【警报器】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "resume",
+          "gloss": "重新开始",
+          "first": false,
+          "mark": "resume【重新开始】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "acrobat",
+          "gloss": "杂技演员",
+          "first": false,
+          "mark": "acrobat【杂技演员】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "enlarge",
+          "gloss": "扩大",
+          "first": false,
+          "mark": "enlarge【扩大】"
+        },
+        {
+          "word": "immoral",
+          "gloss": "不道德的",
+          "first": false,
+          "mark": "immoral【不道德的】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥胖症",
+          "first": false,
+          "mark": "obesity【肥胖症】"
+        },
+        {
+          "word": "octopus",
+          "gloss": "章鱼",
+          "first": false,
+          "mark": "octopus【章鱼】"
+        },
+        {
+          "word": "proverb",
+          "gloss": "谚语",
+          "first": false,
+          "mark": "proverb【谚语】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        },
+        {
+          "word": "activate",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activate【激活】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "commerce",
+          "gloss": "商业",
+          "first": false,
+          "mark": "commerce【商业】"
+        },
+        {
+          "word": "homestay",
+          "gloss": "在当地家庭寄",
+          "first": false,
+          "mark": "homestay【在当地家庭寄】"
+        },
+        {
+          "word": "imprison",
+          "gloss": "监禁",
+          "first": false,
+          "mark": "imprison【监禁】"
+        },
+        {
+          "word": "symphony",
+          "gloss": "交响曲",
+          "first": false,
+          "mark": "symphony【交响曲】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "scorching",
+          "gloss": "酷热的",
+          "first": false,
+          "mark": "scorching【酷热的】"
+        },
+        {
+          "word": "suffering",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "suffering【痛苦】"
+        },
+        {
+          "word": "beneficial",
+          "gloss": "有益的",
+          "first": false,
+          "mark": "beneficial【有益的】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "persuasive",
+          "gloss": "有说服力的",
+          "first": false,
+          "mark": "persuasive【有说服力的】"
+        },
+        {
+          "word": "upbringing",
+          "gloss": "抚育",
+          "first": false,
+          "mark": "upbringing【抚育】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "clay",
+          "gloss": "黏土",
+          "first": false,
+          "mark": "clay【黏土】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "moped",
+          "gloss": "轻便摩托车",
+          "first": false,
+          "mark": "moped【轻便摩托车】"
+        },
+        {
+          "word": "motto",
+          "gloss": "座右铭",
+          "first": false,
+          "mark": "motto【座右铭】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "siren",
+          "gloss": "警报器",
+          "first": false,
+          "mark": "siren【警报器】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "resume",
+          "gloss": "重新开始",
+          "first": false,
+          "mark": "resume【重新开始】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "acrobat",
+          "gloss": "杂技演员",
+          "first": false,
+          "mark": "acrobat【杂技演员】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "enlarge",
+          "gloss": "扩大",
+          "first": false,
+          "mark": "enlarge【扩大】"
+        },
+        {
+          "word": "feeding",
+          "gloss": "喂养",
+          "first": false,
+          "mark": "feeding【喂养】"
+        },
+        {
+          "word": "goddess",
+          "gloss": "女神",
+          "first": false,
+          "mark": "goddess【女神】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥胖症",
+          "first": false,
+          "mark": "obesity【肥胖症】"
+        },
+        {
+          "word": "octopus",
+          "gloss": "章鱼",
+          "first": false,
+          "mark": "octopus【章鱼】"
+        },
+        {
+          "word": "proverb",
+          "gloss": "谚语",
+          "first": false,
+          "mark": "proverb【谚语】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        },
+        {
+          "word": "activate",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activate【激活】"
+        },
+        {
+          "word": "alliance",
+          "gloss": "联盟",
+          "first": false,
+          "mark": "alliance【联盟】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使十分惊讶",
+          "first": false,
+          "mark": "astonish【使十分惊讶】"
+        },
+        {
+          "word": "commerce",
+          "gloss": "商业",
+          "first": false,
+          "mark": "commerce【商业】"
+        },
+        {
+          "word": "homestay",
+          "gloss": "在当地家庭寄",
+          "first": false,
+          "mark": "homestay【在当地家庭寄】"
+        },
+        {
+          "word": "imprison",
+          "gloss": "监禁",
+          "first": false,
+          "mark": "imprison【监禁】"
+        },
+        {
+          "word": "symphony",
+          "gloss": "交响曲",
+          "first": false,
+          "mark": "symphony【交响曲】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "affection",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "affection【喜爱】"
+        },
+        {
+          "word": "houseboat",
+          "gloss": "居住船",
+          "first": false,
+          "mark": "houseboat【居住船】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "scorching",
+          "gloss": "酷热的",
+          "first": false,
+          "mark": "scorching【酷热的】"
+        },
+        {
+          "word": "suffering",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "suffering【痛苦】"
+        },
+        {
+          "word": "beneficial",
+          "gloss": "有益的",
+          "first": false,
+          "mark": "beneficial【有益的】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "extinction",
+          "gloss": "灭绝",
+          "first": false,
+          "mark": "extinction【灭绝】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "检查",
+          "first": false,
+          "mark": "inspection【检查】"
+        },
+        {
+          "word": "persuasive",
+          "gloss": "有说服力的",
+          "first": false,
+          "mark": "persuasive【有说服力的】"
+        },
+        {
+          "word": "upbringing",
+          "gloss": "抚育",
+          "first": false,
+          "mark": "upbringing【抚育】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "clay",
+          "gloss": "黏土",
+          "first": false,
+          "mark": "clay【黏土】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "motto",
+          "gloss": "座右铭",
+          "first": false,
+          "mark": "motto【座右铭】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "siren",
+          "gloss": "警报器",
+          "first": false,
+          "mark": "siren【警报器】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "acrobat",
+          "gloss": "杂技演员",
+          "first": false,
+          "mark": "acrobat【杂技演员】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "enlarge",
+          "gloss": "扩大",
+          "first": false,
+          "mark": "enlarge【扩大】"
+        },
+        {
+          "word": "feeding",
+          "gloss": "喂养",
+          "first": false,
+          "mark": "feeding【喂养】"
+        },
+        {
+          "word": "goddess",
+          "gloss": "女神",
+          "first": false,
+          "mark": "goddess【女神】"
+        },
+        {
+          "word": "immoral",
+          "gloss": "不道德的",
+          "first": false,
+          "mark": "immoral【不道德的】"
+        },
+        {
+          "word": "octopus",
+          "gloss": "章鱼",
+          "first": false,
+          "mark": "octopus【章鱼】"
+        },
+        {
+          "word": "proverb",
+          "gloss": "谚语",
+          "first": false,
+          "mark": "proverb【谚语】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        },
+        {
+          "word": "activate",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activate【激活】"
+        },
+        {
+          "word": "alliance",
+          "gloss": "联盟",
+          "first": false,
+          "mark": "alliance【联盟】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使十分惊讶",
+          "first": false,
+          "mark": "astonish【使十分惊讶】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "homestay",
+          "gloss": "在当地家庭寄",
+          "first": false,
+          "mark": "homestay【在当地家庭寄】"
+        },
+        {
+          "word": "imprison",
+          "gloss": "监禁",
+          "first": false,
+          "mark": "imprison【监禁】"
+        },
+        {
+          "word": "symphony",
+          "gloss": "交响曲",
+          "first": false,
+          "mark": "symphony【交响曲】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "affection",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "affection【喜爱】"
+        },
+        {
+          "word": "houseboat",
+          "gloss": "居住船",
+          "first": false,
+          "mark": "houseboat【居住船】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "scorching",
+          "gloss": "酷热的",
+          "first": false,
+          "mark": "scorching【酷热的】"
+        },
+        {
+          "word": "suffering",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "suffering【痛苦】"
+        },
+        {
+          "word": "beneficial",
+          "gloss": "有益的",
+          "first": false,
+          "mark": "beneficial【有益的】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "extinction",
+          "gloss": "灭绝",
+          "first": false,
+          "mark": "extinction【灭绝】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "检查",
+          "first": false,
+          "mark": "inspection【检查】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "upbringing",
+          "gloss": "抚育",
+          "first": false,
+          "mark": "upbringing【抚育】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "clay",
+          "gloss": "黏土",
+          "first": false,
+          "mark": "clay【黏土】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "moped",
+          "gloss": "轻便摩托车",
+          "first": false,
+          "mark": "moped【轻便摩托车】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "siren",
+          "gloss": "警报器",
+          "first": false,
+          "mark": "siren【警报器】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "resume",
+          "gloss": "重新开始",
+          "first": false,
+          "mark": "resume【重新开始】"
+        },
+        {
+          "word": "acrobat",
+          "gloss": "杂技演员",
+          "first": false,
+          "mark": "acrobat【杂技演员】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "enlarge",
+          "gloss": "扩大",
+          "first": false,
+          "mark": "enlarge【扩大】"
+        },
+        {
+          "word": "feeding",
+          "gloss": "喂养",
+          "first": false,
+          "mark": "feeding【喂养】"
+        },
+        {
+          "word": "goddess",
+          "gloss": "女神",
+          "first": false,
+          "mark": "goddess【女神】"
+        },
+        {
+          "word": "immoral",
+          "gloss": "不道德的",
+          "first": false,
+          "mark": "immoral【不道德的】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥胖症",
+          "first": false,
+          "mark": "obesity【肥胖症】"
+        },
+        {
+          "word": "proverb",
+          "gloss": "谚语",
+          "first": false,
+          "mark": "proverb【谚语】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        },
+        {
+          "word": "activate",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activate【激活】"
+        },
+        {
+          "word": "alliance",
+          "gloss": "联盟",
+          "first": false,
+          "mark": "alliance【联盟】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使十分惊讶",
+          "first": false,
+          "mark": "astonish【使十分惊讶】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "commerce",
+          "gloss": "商业",
+          "first": false,
+          "mark": "commerce【商业】"
+        },
+        {
+          "word": "imprison",
+          "gloss": "监禁",
+          "first": false,
+          "mark": "imprison【监禁】"
+        },
+        {
+          "word": "symphony",
+          "gloss": "交响曲",
+          "first": false,
+          "mark": "symphony【交响曲】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "affection",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "affection【喜爱】"
+        },
+        {
+          "word": "houseboat",
+          "gloss": "居住船",
+          "first": false,
+          "mark": "houseboat【居住船】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "suffering",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "suffering【痛苦】"
+        },
+        {
+          "word": "beneficial",
+          "gloss": "有益的",
+          "first": false,
+          "mark": "beneficial【有益的】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "extinction",
+          "gloss": "灭绝",
+          "first": false,
+          "mark": "extinction【灭绝】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "检查",
+          "first": false,
+          "mark": "inspection【检查】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "persuasive",
+          "gloss": "有说服力的",
+          "first": false,
+          "mark": "persuasive【有说服力的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "clay",
+          "gloss": "黏土",
+          "first": false,
+          "mark": "clay【黏土】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "moped",
+          "gloss": "轻便摩托车",
+          "first": false,
+          "mark": "moped【轻便摩托车】"
+        },
+        {
+          "word": "motto",
+          "gloss": "座右铭",
+          "first": false,
+          "mark": "motto【座右铭】"
+        },
+        {
+          "word": "siren",
+          "gloss": "警报器",
+          "first": false,
+          "mark": "siren【警报器】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "resume",
+          "gloss": "重新开始",
+          "first": false,
+          "mark": "resume【重新开始】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "enlarge",
+          "gloss": "扩大",
+          "first": false,
+          "mark": "enlarge【扩大】"
+        },
+        {
+          "word": "feeding",
+          "gloss": "喂养",
+          "first": false,
+          "mark": "feeding【喂养】"
+        },
+        {
+          "word": "goddess",
+          "gloss": "女神",
+          "first": false,
+          "mark": "goddess【女神】"
+        },
+        {
+          "word": "immoral",
+          "gloss": "不道德的",
+          "first": false,
+          "mark": "immoral【不道德的】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥胖症",
+          "first": false,
+          "mark": "obesity【肥胖症】"
+        },
+        {
+          "word": "octopus",
+          "gloss": "章鱼",
+          "first": false,
+          "mark": "octopus【章鱼】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        },
+        {
+          "word": "activate",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activate【激活】"
+        },
+        {
+          "word": "alliance",
+          "gloss": "联盟",
+          "first": false,
+          "mark": "alliance【联盟】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使十分惊讶",
+          "first": false,
+          "mark": "astonish【使十分惊讶】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "commerce",
+          "gloss": "商业",
+          "first": false,
+          "mark": "commerce【商业】"
+        },
+        {
+          "word": "homestay",
+          "gloss": "在当地家庭寄",
+          "first": false,
+          "mark": "homestay【在当地家庭寄】"
+        },
+        {
+          "word": "symphony",
+          "gloss": "交响曲",
+          "first": false,
+          "mark": "symphony【交响曲】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "affection",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "affection【喜爱】"
+        },
+        {
+          "word": "houseboat",
+          "gloss": "居住船",
+          "first": false,
+          "mark": "houseboat【居住船】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "scorching",
+          "gloss": "酷热的",
+          "first": false,
+          "mark": "scorching【酷热的】"
+        },
+        {
+          "word": "beneficial",
+          "gloss": "有益的",
+          "first": false,
+          "mark": "beneficial【有益的】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "extinction",
+          "gloss": "灭绝",
+          "first": false,
+          "mark": "extinction【灭绝】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "检查",
+          "first": false,
+          "mark": "inspection【检查】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "persuasive",
+          "gloss": "有说服力的",
+          "first": false,
+          "mark": "persuasive【有说服力的】"
+        },
+        {
+          "word": "upbringing",
+          "gloss": "抚育",
+          "first": false,
+          "mark": "upbringing【抚育】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "clay",
+          "gloss": "黏土",
+          "first": false,
+          "mark": "clay【黏土】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "moped",
+          "gloss": "轻便摩托车",
+          "first": false,
+          "mark": "moped【轻便摩托车】"
+        },
+        {
+          "word": "motto",
+          "gloss": "座右铭",
+          "first": false,
+          "mark": "motto【座右铭】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "resume",
+          "gloss": "重新开始",
+          "first": false,
+          "mark": "resume【重新开始】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "acrobat",
+          "gloss": "杂技演员",
+          "first": false,
+          "mark": "acrobat【杂技演员】"
+        },
+        {
+          "word": "enlarge",
+          "gloss": "扩大",
+          "first": false,
+          "mark": "enlarge【扩大】"
+        },
+        {
+          "word": "feeding",
+          "gloss": "喂养",
+          "first": false,
+          "mark": "feeding【喂养】"
+        },
+        {
+          "word": "goddess",
+          "gloss": "女神",
+          "first": false,
+          "mark": "goddess【女神】"
+        },
+        {
+          "word": "immoral",
+          "gloss": "不道德的",
+          "first": false,
+          "mark": "immoral【不道德的】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥胖症",
+          "first": false,
+          "mark": "obesity【肥胖症】"
+        },
+        {
+          "word": "octopus",
+          "gloss": "章鱼",
+          "first": false,
+          "mark": "octopus【章鱼】"
+        },
+        {
+          "word": "proverb",
+          "gloss": "谚语",
+          "first": false,
+          "mark": "proverb【谚语】"
+        },
+        {
+          "word": "activate",
+          "gloss": "激活",
+          "first": false,
+          "mark": "activate【激活】"
+        },
+        {
+          "word": "alliance",
+          "gloss": "联盟",
+          "first": false,
+          "mark": "alliance【联盟】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使十分惊讶",
+          "first": false,
+          "mark": "astonish【使十分惊讶】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "commerce",
+          "gloss": "商业",
+          "first": false,
+          "mark": "commerce【商业】"
+        },
+        {
+          "word": "homestay",
+          "gloss": "在当地家庭寄",
+          "first": false,
+          "mark": "homestay【在当地家庭寄】"
+        },
+        {
+          "word": "imprison",
+          "gloss": "监禁",
+          "first": false,
+          "mark": "imprison【监禁】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "affection",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "affection【喜爱】"
+        },
+        {
+          "word": "houseboat",
+          "gloss": "居住船",
+          "first": false,
+          "mark": "houseboat【居住船】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "scorching",
+          "gloss": "酷热的",
+          "first": false,
+          "mark": "scorching【酷热的】"
+        },
+        {
+          "word": "suffering",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "suffering【痛苦】"
+        },
+        {
+          "word": "expressway",
+          "gloss": "高速公路",
+          "first": false,
+          "mark": "expressway【高速公路】"
+        },
+        {
+          "word": "extinction",
+          "gloss": "灭绝",
+          "first": false,
+          "mark": "extinction【灭绝】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "检查",
+          "first": false,
+          "mark": "inspection【检查】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "persuasive",
+          "gloss": "有说服力的",
+          "first": false,
+          "mark": "persuasive【有说服力的】"
+        },
+        {
+          "word": "upbringing",
+          "gloss": "抚育",
+          "first": false,
+          "mark": "upbringing【抚育】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "clay",
+          "gloss": "黏土",
+          "first": false,
+          "mark": "clay【黏土】"
+        },
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "moped",
+          "gloss": "轻便摩托车",
+          "first": false,
+          "mark": "moped【轻便摩托车】"
+        },
+        {
+          "word": "motto",
+          "gloss": "座右铭",
+          "first": false,
+          "mark": "motto【座右铭】"
+        },
+        {
+          "word": "shrub",
+          "gloss": "灌木",
+          "first": false,
+          "mark": "shrub【灌木】"
+        },
+        {
+          "word": "siren",
+          "gloss": "警报器",
+          "first": false,
+          "mark": "siren【警报器】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "resume",
+          "gloss": "重新开始",
+          "first": false,
+          "mark": "resume【重新开始】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "acrobat",
+          "gloss": "杂技演员",
+          "first": false,
+          "mark": "acrobat【杂技演员】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "feeding",
+          "gloss": "喂养",
+          "first": false,
+          "mark": "feeding【喂养】"
+        },
+        {
+          "word": "goddess",
+          "gloss": "女神",
+          "first": false,
+          "mark": "goddess【女神】"
+        },
+        {
+          "word": "immoral",
+          "gloss": "不道德的",
+          "first": false,
+          "mark": "immoral【不道德的】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥胖症",
+          "first": false,
+          "mark": "obesity【肥胖症】"
+        },
+        {
+          "word": "octopus",
+          "gloss": "章鱼",
+          "first": false,
+          "mark": "octopus【章鱼】"
+        },
+        {
+          "word": "proverb",
+          "gloss": "谚语",
+          "first": false,
+          "mark": "proverb【谚语】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        },
+        {
+          "word": "alliance",
+          "gloss": "联盟",
+          "first": false,
+          "mark": "alliance【联盟】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使十分惊讶",
+          "first": false,
+          "mark": "astonish【使十分惊讶】"
+        },
+        {
+          "word": "bungalow",
+          "gloss": "平房",
+          "first": false,
+          "mark": "bungalow【平房】"
+        },
+        {
+          "word": "commerce",
+          "gloss": "商业",
+          "first": false,
+          "mark": "commerce【商业】"
+        },
+        {
+          "word": "homestay",
+          "gloss": "在当地家庭寄",
+          "first": false,
+          "mark": "homestay【在当地家庭寄】"
+        },
+        {
+          "word": "imprison",
+          "gloss": "监禁",
+          "first": false,
+          "mark": "imprison【监禁】"
+        },
+        {
+          "word": "symphony",
+          "gloss": "交响曲",
+          "first": false,
+          "mark": "symphony【交响曲】"
+        },
+        {
+          "word": "affection",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "affection【喜爱】"
+        },
+        {
+          "word": "houseboat",
+          "gloss": "居住船",
+          "first": false,
+          "mark": "houseboat【居住船】"
+        },
+        {
+          "word": "outskirts",
+          "gloss": "市郊",
+          "first": false,
+          "mark": "outskirts【市郊】"
+        },
+        {
+          "word": "pollutant",
+          "gloss": "污染物",
+          "first": false,
+          "mark": "pollutant【污染物】"
+        },
+        {
+          "word": "scorching",
+          "gloss": "酷热的",
+          "first": false,
+          "mark": "scorching【酷热的】"
+        },
+        {
+          "word": "suffering",
+          "gloss": "痛苦",
+          "first": false,
+          "mark": "suffering【痛苦】"
+        },
+        {
+          "word": "beneficial",
+          "gloss": "有益的",
+          "first": false,
+          "mark": "beneficial【有益的】"
+        },
+        {
+          "word": "extinction",
+          "gloss": "灭绝",
+          "first": false,
+          "mark": "extinction【灭绝】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "检查",
+          "first": false,
+          "mark": "inspection【检查】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "persuasive",
+          "gloss": "有说服力的",
+          "first": false,
+          "mark": "persuasive【有说服力的】"
+        },
+        {
+          "word": "upbringing",
+          "gloss": "抚育",
+          "first": false,
+          "mark": "upbringing【抚育】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "clay",
+      "gloss": "黏土",
+      "first_ch": 2
+    },
+    {
+      "word": "data",
+      "gloss": "数据",
+      "first_ch": 1
+    },
+    {
+      "word": "fort",
+      "gloss": "堡垒",
+      "first_ch": 1
+    },
+    {
+      "word": "moped",
+      "gloss": "轻便摩托车",
+      "first_ch": 1
+    },
+    {
+      "word": "motto",
+      "gloss": "座右铭",
+      "first_ch": 1
+    },
+    {
+      "word": "shrub",
+      "gloss": "灌木",
+      "first_ch": 1
+    },
+    {
+      "word": "siren",
+      "gloss": "警报器",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "投入",
+      "first_ch": 1
+    },
+    {
+      "word": "exceed",
+      "gloss": "超过",
+      "first_ch": 2
+    },
+    {
+      "word": "hurrah",
+      "gloss": "好哇",
+      "first_ch": 1
+    },
+    {
+      "word": "novice",
+      "gloss": "新手",
+      "first_ch": 1
+    },
+    {
+      "word": "resume",
+      "gloss": "重新开始",
+      "first_ch": 1
+    },
+    {
+      "word": "trader",
+      "gloss": "商人",
+      "first_ch": 1
+    },
+    {
+      "word": "acrobat",
+      "gloss": "杂技演员",
+      "first_ch": 1
+    },
+    {
+      "word": "archery",
+      "gloss": "射箭",
+      "first_ch": 1
+    },
+    {
+      "word": "enlarge",
+      "gloss": "扩大",
+      "first_ch": 1
+    },
+    {
+      "word": "feeding",
+      "gloss": "喂养",
+      "first_ch": 2
+    },
+    {
+      "word": "goddess",
+      "gloss": "女神",
+      "first_ch": 1
+    },
+    {
+      "word": "immoral",
+      "gloss": "不道德的",
+      "first_ch": 1
+    },
+    {
+      "word": "obesity",
+      "gloss": "肥胖症",
+      "first_ch": 1
+    },
+    {
+      "word": "octopus",
+      "gloss": "章鱼",
+      "first_ch": 1
+    },
+    {
+      "word": "proverb",
+      "gloss": "谚语",
+      "first_ch": 1
+    },
+    {
+      "word": "wording",
+      "gloss": "措辞",
+      "first_ch": 1
+    },
+    {
+      "word": "activate",
+      "gloss": "激活",
+      "first_ch": 1
+    },
+    {
+      "word": "alliance",
+      "gloss": "联盟",
+      "first_ch": 2
+    },
+    {
+      "word": "astonish",
+      "gloss": "使十分惊讶",
+      "first_ch": 1
+    },
+    {
+      "word": "bungalow",
+      "gloss": "平房",
+      "first_ch": 1
+    },
+    {
+      "word": "commerce",
+      "gloss": "商业",
+      "first_ch": 1
+    },
+    {
+      "word": "homestay",
+      "gloss": "在当地家庭寄",
+      "first_ch": 1
+    },
+    {
+      "word": "imprison",
+      "gloss": "监禁",
+      "first_ch": 1
+    },
+    {
+      "word": "symphony",
+      "gloss": "交响曲",
+      "first_ch": 1
+    },
+    {
+      "word": "taxpayer",
+      "gloss": "纳税人",
+      "first_ch": 1
+    },
+    {
+      "word": "affection",
+      "gloss": "喜爱",
+      "first_ch": 2
+    },
+    {
+      "word": "houseboat",
+      "gloss": "居住船",
+      "first_ch": 1
+    },
+    {
+      "word": "outskirts",
+      "gloss": "市郊",
+      "first_ch": 1
+    },
+    {
+      "word": "pollutant",
+      "gloss": "污染物",
+      "first_ch": 1
+    },
+    {
+      "word": "scorching",
+      "gloss": "酷热的",
+      "first_ch": 1
+    },
+    {
+      "word": "suffering",
+      "gloss": "痛苦",
+      "first_ch": 1
+    },
+    {
+      "word": "beneficial",
+      "gloss": "有益的",
+      "first_ch": 1
+    },
+    {
+      "word": "expressway",
+      "gloss": "高速公路",
+      "first_ch": 1
+    },
+    {
+      "word": "extinction",
+      "gloss": "灭绝",
+      "first_ch": 2
+    },
+    {
+      "word": "inspection",
+      "gloss": "检查",
+      "first_ch": 1
+    },
+    {
+      "word": "microscope",
+      "gloss": "显微镜",
+      "first_ch": 1
+    },
+    {
+      "word": "persuasive",
+      "gloss": "有说服力的",
+      "first_ch": 1
+    },
+    {
+      "word": "upbringing",
+      "gloss": "抚育",
+      "first_ch": 1
+    }
+  ]
+}

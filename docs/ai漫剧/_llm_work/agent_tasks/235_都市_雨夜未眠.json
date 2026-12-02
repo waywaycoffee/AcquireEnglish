@@ -1,0 +1,1099 @@
+{
+  "file": "235_都市_雨夜未眠.md",
+  "book_id": "lilinji_44c7c1b1326d60f2",
+  "book_title": "5·3中考英语核心词汇",
+  "novel_title": "雨夜未眠",
+  "genre": "都市",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": true,
+          "mark": "【delete 删除】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": true,
+          "mark": "【easily 容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": true,
+          "mark": "【ending 结局】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": true,
+          "mark": "【friday 星期五】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": true,
+          "mark": "【biscuit 小点心】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": true,
+          "mark": "【britain 英国】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": true,
+          "mark": "【grammar 语法】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": true,
+          "mark": "【handbag 手提包】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": true,
+          "mark": "【customer 顾客】"
+        },
+        {
+          "word": "homeland",
+          "gloss": "祖国",
+          "first": true,
+          "mark": "【homeland 祖国】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": true,
+          "mark": "【badminton 羽毛球】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": true,
+          "mark": "【carefully 小心地】"
+        },
+        {
+          "word": "disbelief",
+          "gloss": "怀疑",
+          "first": true,
+          "mark": "【disbelief 怀疑】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": true,
+          "mark": "【expensive 昂贵的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimetre 厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": true,
+          "mark": "【chopsticks 筷子】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": true,
+          "mark": "【flashlight 手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【aloud 大声地】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": true,
+          "mark": "【germany 德国】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": true,
+          "mark": "【correctly 正确地】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "homeland",
+          "gloss": "祖国",
+          "first": false,
+          "mark": "homeland【祖国】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "homeland",
+          "gloss": "祖国",
+          "first": false,
+          "mark": "homeland【祖国】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "disbelief",
+          "gloss": "怀疑",
+          "first": false,
+          "mark": "disbelief【怀疑】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "homeland",
+          "gloss": "祖国",
+          "first": false,
+          "mark": "homeland【祖国】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "disbelief",
+          "gloss": "怀疑",
+          "first": false,
+          "mark": "disbelief【怀疑】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "disbelief",
+          "gloss": "怀疑",
+          "first": false,
+          "mark": "disbelief【怀疑】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "homeland",
+          "gloss": "祖国",
+          "first": false,
+          "mark": "homeland【祖国】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "disbelief",
+          "gloss": "怀疑",
+          "first": false,
+          "mark": "disbelief【怀疑】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "britain",
+          "gloss": "英国",
+          "first": false,
+          "mark": "britain【英国】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "homeland",
+          "gloss": "祖国",
+          "first": false,
+          "mark": "homeland【祖国】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "disbelief",
+          "gloss": "怀疑",
+          "first": false,
+          "mark": "disbelief【怀疑】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "aloud",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "aloud【大声地】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "germany",
+          "gloss": "德国",
+          "first": false,
+          "mark": "germany【德国】"
+        },
+        {
+          "word": "grammar",
+          "gloss": "语法",
+          "first": false,
+          "mark": "grammar【语法】"
+        },
+        {
+          "word": "handbag",
+          "gloss": "手提包",
+          "first": false,
+          "mark": "handbag【手提包】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "homeland",
+          "gloss": "祖国",
+          "first": false,
+          "mark": "homeland【祖国】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "correctly",
+          "gloss": "正确地",
+          "first": false,
+          "mark": "correctly【正确地】"
+        },
+        {
+          "word": "disbelief",
+          "gloss": "怀疑",
+          "first": false,
+          "mark": "disbelief【怀疑】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "aloud",
+      "gloss": "大声地",
+      "first_ch": 2
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "delete",
+      "gloss": "删除",
+      "first_ch": 1
+    },
+    {
+      "word": "easily",
+      "gloss": "容易地",
+      "first_ch": 1
+    },
+    {
+      "word": "ending",
+      "gloss": "结局",
+      "first_ch": 1
+    },
+    {
+      "word": "friday",
+      "gloss": "星期五",
+      "first_ch": 1
+    },
+    {
+      "word": "biscuit",
+      "gloss": "小点心",
+      "first_ch": 1
+    },
+    {
+      "word": "britain",
+      "gloss": "英国",
+      "first_ch": 1
+    },
+    {
+      "word": "germany",
+      "gloss": "德国",
+      "first_ch": 2
+    },
+    {
+      "word": "grammar",
+      "gloss": "语法",
+      "first_ch": 1
+    },
+    {
+      "word": "handbag",
+      "gloss": "手提包",
+      "first_ch": 1
+    },
+    {
+      "word": "customer",
+      "gloss": "顾客",
+      "first_ch": 1
+    },
+    {
+      "word": "homeland",
+      "gloss": "祖国",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "badminton",
+      "gloss": "羽毛球",
+      "first_ch": 1
+    },
+    {
+      "word": "carefully",
+      "gloss": "小心地",
+      "first_ch": 1
+    },
+    {
+      "word": "correctly",
+      "gloss": "正确地",
+      "first_ch": 2
+    },
+    {
+      "word": "disbelief",
+      "gloss": "怀疑",
+      "first_ch": 1
+    },
+    {
+      "word": "expensive",
+      "gloss": "昂贵的",
+      "first_ch": 1
+    },
+    {
+      "word": "centimetre",
+      "gloss": "厘米",
+      "first_ch": 1
+    },
+    {
+      "word": "chopsticks",
+      "gloss": "筷子",
+      "first_ch": 1
+    },
+    {
+      "word": "flashlight",
+      "gloss": "手电筒",
+      "first_ch": 1
+    }
+  ]
+}

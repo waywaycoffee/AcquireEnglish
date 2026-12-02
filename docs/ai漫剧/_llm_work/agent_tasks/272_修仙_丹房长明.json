@@ -1,0 +1,2180 @@
+{
+  "file": "272_修仙_丹房长明.md",
+  "book_id": "lilinji_6e78ff422d9768fd",
+  "book_title": "黄皮书六级大纲词汇背诵宝典",
+  "novel_title": "丹房长明",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": true,
+          "mark": "【fibre 纤维】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": true,
+          "mark": "【delete 删除】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": true,
+          "mark": "【biology 生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": true,
+          "mark": "【butcher 屠夫】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": true,
+          "mark": "【concise 简明的】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": true,
+          "mark": "【deprive 使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": true,
+          "mark": "【enquiry 询问】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": true,
+          "mark": "【furnace 火炉】"
+        },
+        {
+          "word": "heiress",
+          "gloss": "女继承人",
+          "first": true,
+          "mark": "【heiress 女继承人】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": true,
+          "mark": "【lawsuit 诉讼】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": true,
+          "mark": "【obesity 肥大】"
+        },
+        {
+          "word": "orbital",
+          "gloss": "轨道的",
+          "first": true,
+          "mark": "【orbital 轨道的】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": true,
+          "mark": "【adaptive 适应的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": true,
+          "mark": "【armament 武器】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": true,
+          "mark": "【autonomy 自治】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": true,
+          "mark": "【diabetes 糖尿病】"
+        },
+        {
+          "word": "elegance",
+          "gloss": "典雅",
+          "first": true,
+          "mark": "【elegance 典雅】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": true,
+          "mark": "【employer 雇主】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": true,
+          "mark": "【fragrant 芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": true,
+          "mark": "【graceful 优雅的】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": true,
+          "mark": "【nitrogen 氮】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": true,
+          "mark": "【alleviate 减轻】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": true,
+          "mark": "【cathedral 大教堂】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": true,
+          "mark": "【clearance 清除】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": true,
+          "mark": "【communism 共产主义】"
+        },
+        {
+          "word": "cowardice",
+          "gloss": "怯懦",
+          "first": true,
+          "mark": "【cowardice 怯懦】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": true,
+          "mark": "【dimension 方面】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": true,
+          "mark": "【dismissal 解雇】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": true,
+          "mark": "【exception 例外】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": true,
+          "mark": "【hierarchy 层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": true,
+          "mark": "【hurricane 飓风】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": true,
+          "mark": "【intrinsic 本质的】"
+        },
+        {
+          "word": "momentous",
+          "gloss": "重要的",
+          "first": true,
+          "mark": "【momentous 重要的】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": true,
+          "mark": "【behavioral 行为的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimetre 厘米】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": true,
+          "mark": "【curriculum 课程】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": true,
+          "mark": "【illiteracy 文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": true,
+          "mark": "【inhabitant 居民】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": true,
+          "mark": "【mainstream 主流】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": true,
+          "mark": "【brink 边缘】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": true,
+          "mark": "【erosion 侵蚀】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": true,
+          "mark": "【assassin 刺客】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": true,
+          "mark": "【abolition 废除】"
+        },
+        {
+          "word": "downwards",
+          "gloss": "向下",
+          "first": true,
+          "mark": "【downwards 向下】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": true,
+          "mark": "【conscience 道德心】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "heiress",
+          "gloss": "女继承人",
+          "first": false,
+          "mark": "heiress【女继承人】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "orbital",
+          "gloss": "轨道的",
+          "first": false,
+          "mark": "orbital【轨道的】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "elegance",
+          "gloss": "典雅",
+          "first": false,
+          "mark": "elegance【典雅】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "cowardice",
+          "gloss": "怯懦",
+          "first": false,
+          "mark": "cowardice【怯懦】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "momentous",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "momentous【重要的】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "orbital",
+          "gloss": "轨道的",
+          "first": false,
+          "mark": "orbital【轨道的】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "elegance",
+          "gloss": "典雅",
+          "first": false,
+          "mark": "elegance【典雅】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "cowardice",
+          "gloss": "怯懦",
+          "first": false,
+          "mark": "cowardice【怯懦】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "downwards",
+          "gloss": "向下",
+          "first": false,
+          "mark": "downwards【向下】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "momentous",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "momentous【重要的】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "heiress",
+          "gloss": "女继承人",
+          "first": false,
+          "mark": "heiress【女继承人】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "orbital",
+          "gloss": "轨道的",
+          "first": false,
+          "mark": "orbital【轨道的】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "cowardice",
+          "gloss": "怯懦",
+          "first": false,
+          "mark": "cowardice【怯懦】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "downwards",
+          "gloss": "向下",
+          "first": false,
+          "mark": "downwards【向下】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "momentous",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "momentous【重要的】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "heiress",
+          "gloss": "女继承人",
+          "first": false,
+          "mark": "heiress【女继承人】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "orbital",
+          "gloss": "轨道的",
+          "first": false,
+          "mark": "orbital【轨道的】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "elegance",
+          "gloss": "典雅",
+          "first": false,
+          "mark": "elegance【典雅】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "cowardice",
+          "gloss": "怯懦",
+          "first": false,
+          "mark": "cowardice【怯懦】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "downwards",
+          "gloss": "向下",
+          "first": false,
+          "mark": "downwards【向下】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "momentous",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "momentous【重要的】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "heiress",
+          "gloss": "女继承人",
+          "first": false,
+          "mark": "heiress【女继承人】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "elegance",
+          "gloss": "典雅",
+          "first": false,
+          "mark": "elegance【典雅】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "downwards",
+          "gloss": "向下",
+          "first": false,
+          "mark": "downwards【向下】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "heiress",
+          "gloss": "女继承人",
+          "first": false,
+          "mark": "heiress【女继承人】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "orbital",
+          "gloss": "轨道的",
+          "first": false,
+          "mark": "orbital【轨道的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "elegance",
+          "gloss": "典雅",
+          "first": false,
+          "mark": "elegance【典雅】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "nitrogen",
+          "gloss": "氮",
+          "first": false,
+          "mark": "nitrogen【氮】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "cowardice",
+          "gloss": "怯懦",
+          "first": false,
+          "mark": "cowardice【怯懦】"
+        },
+        {
+          "word": "dismissal",
+          "gloss": "解雇",
+          "first": false,
+          "mark": "dismissal【解雇】"
+        },
+        {
+          "word": "downwards",
+          "gloss": "向下",
+          "first": false,
+          "mark": "downwards【向下】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "momentous",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "momentous【重要的】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "brink",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "brink【边缘】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fibre【纤维】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "butcher",
+          "gloss": "屠夫",
+          "first": false,
+          "mark": "butcher【屠夫】"
+        },
+        {
+          "word": "concise",
+          "gloss": "简明的",
+          "first": false,
+          "mark": "concise【简明的】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "erosion",
+          "gloss": "侵蚀",
+          "first": false,
+          "mark": "erosion【侵蚀】"
+        },
+        {
+          "word": "furnace",
+          "gloss": "火炉",
+          "first": false,
+          "mark": "furnace【火炉】"
+        },
+        {
+          "word": "heiress",
+          "gloss": "女继承人",
+          "first": false,
+          "mark": "heiress【女继承人】"
+        },
+        {
+          "word": "lawsuit",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "lawsuit【诉讼】"
+        },
+        {
+          "word": "obesity",
+          "gloss": "肥大",
+          "first": false,
+          "mark": "obesity【肥大】"
+        },
+        {
+          "word": "orbital",
+          "gloss": "轨道的",
+          "first": false,
+          "mark": "orbital【轨道的】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "diabetes",
+          "gloss": "糖尿病",
+          "first": false,
+          "mark": "diabetes【糖尿病】"
+        },
+        {
+          "word": "elegance",
+          "gloss": "典雅",
+          "first": false,
+          "mark": "elegance【典雅】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "fragrant",
+          "gloss": "芳香的",
+          "first": false,
+          "mark": "fragrant【芳香的】"
+        },
+        {
+          "word": "graceful",
+          "gloss": "优雅的",
+          "first": false,
+          "mark": "graceful【优雅的】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "clearance",
+          "gloss": "清除",
+          "first": false,
+          "mark": "clearance【清除】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "cowardice",
+          "gloss": "怯懦",
+          "first": false,
+          "mark": "cowardice【怯懦】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "downwards",
+          "gloss": "向下",
+          "first": false,
+          "mark": "downwards【向下】"
+        },
+        {
+          "word": "exception",
+          "gloss": "例外",
+          "first": false,
+          "mark": "exception【例外】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "intrinsic",
+          "gloss": "本质的",
+          "first": false,
+          "mark": "intrinsic【本质的】"
+        },
+        {
+          "word": "momentous",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "momentous【重要的】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "illiteracy",
+          "gloss": "文盲",
+          "first": false,
+          "mark": "illiteracy【文盲】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "brink",
+      "gloss": "边缘",
+      "first_ch": 2
+    },
+    {
+      "word": "fibre",
+      "gloss": "纤维",
+      "first_ch": 1
+    },
+    {
+      "word": "delete",
+      "gloss": "删除",
+      "first_ch": 1
+    },
+    {
+      "word": "biology",
+      "gloss": "生物",
+      "first_ch": 1
+    },
+    {
+      "word": "butcher",
+      "gloss": "屠夫",
+      "first_ch": 1
+    },
+    {
+      "word": "concise",
+      "gloss": "简明的",
+      "first_ch": 1
+    },
+    {
+      "word": "deprive",
+      "gloss": "使丧失",
+      "first_ch": 1
+    },
+    {
+      "word": "enquiry",
+      "gloss": "询问",
+      "first_ch": 1
+    },
+    {
+      "word": "erosion",
+      "gloss": "侵蚀",
+      "first_ch": 2
+    },
+    {
+      "word": "furnace",
+      "gloss": "火炉",
+      "first_ch": 1
+    },
+    {
+      "word": "heiress",
+      "gloss": "女继承人",
+      "first_ch": 1
+    },
+    {
+      "word": "lawsuit",
+      "gloss": "诉讼",
+      "first_ch": 1
+    },
+    {
+      "word": "obesity",
+      "gloss": "肥大",
+      "first_ch": 1
+    },
+    {
+      "word": "orbital",
+      "gloss": "轨道的",
+      "first_ch": 1
+    },
+    {
+      "word": "adaptive",
+      "gloss": "适应的",
+      "first_ch": 1
+    },
+    {
+      "word": "armament",
+      "gloss": "武器",
+      "first_ch": 1
+    },
+    {
+      "word": "assassin",
+      "gloss": "刺客",
+      "first_ch": 2
+    },
+    {
+      "word": "autonomy",
+      "gloss": "自治",
+      "first_ch": 1
+    },
+    {
+      "word": "diabetes",
+      "gloss": "糖尿病",
+      "first_ch": 1
+    },
+    {
+      "word": "elegance",
+      "gloss": "典雅",
+      "first_ch": 1
+    },
+    {
+      "word": "employer",
+      "gloss": "雇主",
+      "first_ch": 1
+    },
+    {
+      "word": "fragrant",
+      "gloss": "芳香的",
+      "first_ch": 1
+    },
+    {
+      "word": "graceful",
+      "gloss": "优雅的",
+      "first_ch": 1
+    },
+    {
+      "word": "nitrogen",
+      "gloss": "氮",
+      "first_ch": 1
+    },
+    {
+      "word": "abolition",
+      "gloss": "废除",
+      "first_ch": 2
+    },
+    {
+      "word": "alleviate",
+      "gloss": "减轻",
+      "first_ch": 1
+    },
+    {
+      "word": "cathedral",
+      "gloss": "大教堂",
+      "first_ch": 1
+    },
+    {
+      "word": "clearance",
+      "gloss": "清除",
+      "first_ch": 1
+    },
+    {
+      "word": "communism",
+      "gloss": "共产主义",
+      "first_ch": 1
+    },
+    {
+      "word": "cowardice",
+      "gloss": "怯懦",
+      "first_ch": 1
+    },
+    {
+      "word": "dimension",
+      "gloss": "方面",
+      "first_ch": 1
+    },
+    {
+      "word": "dismissal",
+      "gloss": "解雇",
+      "first_ch": 1
+    },
+    {
+      "word": "downwards",
+      "gloss": "向下",
+      "first_ch": 2
+    },
+    {
+      "word": "exception",
+      "gloss": "例外",
+      "first_ch": 1
+    },
+    {
+      "word": "hierarchy",
+      "gloss": "层级",
+      "first_ch": 1
+    },
+    {
+      "word": "hurricane",
+      "gloss": "飓风",
+      "first_ch": 1
+    },
+    {
+      "word": "intrinsic",
+      "gloss": "本质的",
+      "first_ch": 1
+    },
+    {
+      "word": "momentous",
+      "gloss": "重要的",
+      "first_ch": 1
+    },
+    {
+      "word": "behavioral",
+      "gloss": "行为的",
+      "first_ch": 1
+    },
+    {
+      "word": "centimetre",
+      "gloss": "厘米",
+      "first_ch": 1
+    },
+    {
+      "word": "conscience",
+      "gloss": "道德心",
+      "first_ch": 2
+    },
+    {
+      "word": "curriculum",
+      "gloss": "课程",
+      "first_ch": 1
+    },
+    {
+      "word": "illiteracy",
+      "gloss": "文盲",
+      "first_ch": 1
+    },
+    {
+      "word": "inhabitant",
+      "gloss": "居民",
+      "first_ch": 1
+    },
+    {
+      "word": "mainstream",
+      "gloss": "主流",
+      "first_ch": 1
+    }
+  ]
+}

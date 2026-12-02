@@ -1,0 +1,2180 @@
+{
+  "file": "163_末世_荒原守望.md",
+  "book_id": "lilinji_0637cae09701bcfa",
+  "book_title": "郭崇兴考研精读版",
+  "novel_title": "荒原守望",
+  "genre": "末世",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": true,
+          "mark": "【meat 肉】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": true,
+          "mark": "【poet 诗人】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": true,
+          "mark": "【role 角色】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": true,
+          "mark": "【sofa 沙发】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": true,
+          "mark": "【depth 深度】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": true,
+          "mark": "【hence 因此】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": true,
+          "mark": "【panda 熊猫】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": true,
+          "mark": "【labour 工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": true,
+          "mark": "【lawyer 律师】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": true,
+          "mark": "【potato 土豆】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": true,
+          "mark": "【seldom 很少】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": true,
+          "mark": "【tomato 番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": true,
+          "mark": "【weapon 武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": true,
+          "mark": "【window 窗】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": true,
+          "mark": "【biscuit 小点心】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": true,
+          "mark": "【chimney 烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": true,
+          "mark": "【confine 界限】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": true,
+          "mark": "【oneself 自己】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": true,
+          "mark": "【student 学生】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": true,
+          "mark": "【anything 任何事】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": true,
+          "mark": "【customer 顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": true,
+          "mark": "【database 数据库】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": true,
+          "mark": "【hospital 医院】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": true,
+          "mark": "【majority 多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": true,
+          "mark": "【moreover 而且】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": true,
+          "mark": "【textbook 教科书】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": true,
+          "mark": "【colleague 同事】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": true,
+          "mark": "【communism 共产主义】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": true,
+          "mark": "【emphasize 强调】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": true,
+          "mark": "【expensive 昂贵的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": true,
+          "mark": "【foreigner 外地人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": true,
+          "mark": "【neighbour 邻居】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": true,
+          "mark": "【afterwards 后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": true,
+          "mark": "【disappoint 使失望】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": true,
+          "mark": "【eventually 最后】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": true,
+          "mark": "【respective 分别的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": true,
+          "mark": "【cafe 咖啡馆】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": true,
+          "mark": "【soccer 英式足球】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": true,
+          "mark": "【realise 实现】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": true,
+          "mark": "【reporter 记者】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": true,
+          "mark": "【physician 医师】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "oneself",
+          "gloss": "自己",
+          "first": false,
+          "mark": "oneself【自己】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "moreover",
+          "gloss": "而且",
+          "first": false,
+          "mark": "moreover【而且】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "neighbour",
+          "gloss": "邻居",
+          "first": false,
+          "mark": "neighbour【邻居】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cafe",
+          "gloss": "咖啡馆",
+          "first": false,
+          "mark": "cafe【咖啡馆】"
+        },
+        {
+          "word": "meat",
+          "gloss": "肉",
+          "first": false,
+          "mark": "meat【肉】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "sofa",
+          "gloss": "沙发",
+          "first": false,
+          "mark": "sofa【沙发】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深度",
+          "first": false,
+          "mark": "depth【深度】"
+        },
+        {
+          "word": "hence",
+          "gloss": "因此",
+          "first": false,
+          "mark": "hence【因此】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "realise",
+          "gloss": "实现",
+          "first": false,
+          "mark": "realise【实现】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        },
+        {
+          "word": "majority",
+          "gloss": "多数",
+          "first": false,
+          "mark": "majority【多数】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "communism",
+          "gloss": "共产主义",
+          "first": false,
+          "mark": "communism【共产主义】"
+        },
+        {
+          "word": "emphasize",
+          "gloss": "强调",
+          "first": false,
+          "mark": "emphasize【强调】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "foreigner",
+          "gloss": "外地人",
+          "first": false,
+          "mark": "foreigner【外地人】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "afterwards",
+          "gloss": "后来",
+          "first": false,
+          "mark": "afterwards【后来】"
+        },
+        {
+          "word": "disappoint",
+          "gloss": "使失望",
+          "first": false,
+          "mark": "disappoint【使失望】"
+        },
+        {
+          "word": "eventually",
+          "gloss": "最后",
+          "first": false,
+          "mark": "eventually【最后】"
+        },
+        {
+          "word": "respective",
+          "gloss": "分别的",
+          "first": false,
+          "mark": "respective【分别的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cafe",
+      "gloss": "咖啡馆",
+      "first_ch": 2
+    },
+    {
+      "word": "meat",
+      "gloss": "肉",
+      "first_ch": 1
+    },
+    {
+      "word": "poet",
+      "gloss": "诗人",
+      "first_ch": 1
+    },
+    {
+      "word": "role",
+      "gloss": "角色",
+      "first_ch": 1
+    },
+    {
+      "word": "sofa",
+      "gloss": "沙发",
+      "first_ch": 1
+    },
+    {
+      "word": "depth",
+      "gloss": "深度",
+      "first_ch": 1
+    },
+    {
+      "word": "hence",
+      "gloss": "因此",
+      "first_ch": 1
+    },
+    {
+      "word": "panda",
+      "gloss": "熊猫",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 2
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 1
+    },
+    {
+      "word": "labour",
+      "gloss": "工党",
+      "first_ch": 1
+    },
+    {
+      "word": "lawyer",
+      "gloss": "律师",
+      "first_ch": 1
+    },
+    {
+      "word": "potato",
+      "gloss": "土豆",
+      "first_ch": 1
+    },
+    {
+      "word": "seldom",
+      "gloss": "很少",
+      "first_ch": 1
+    },
+    {
+      "word": "soccer",
+      "gloss": "英式足球",
+      "first_ch": 2
+    },
+    {
+      "word": "tomato",
+      "gloss": "番茄",
+      "first_ch": 1
+    },
+    {
+      "word": "weapon",
+      "gloss": "武器",
+      "first_ch": 1
+    },
+    {
+      "word": "window",
+      "gloss": "窗",
+      "first_ch": 1
+    },
+    {
+      "word": "biscuit",
+      "gloss": "小点心",
+      "first_ch": 1
+    },
+    {
+      "word": "chimney",
+      "gloss": "烟囱",
+      "first_ch": 1
+    },
+    {
+      "word": "confine",
+      "gloss": "界限",
+      "first_ch": 1
+    },
+    {
+      "word": "oneself",
+      "gloss": "自己",
+      "first_ch": 1
+    },
+    {
+      "word": "realise",
+      "gloss": "实现",
+      "first_ch": 2
+    },
+    {
+      "word": "student",
+      "gloss": "学生",
+      "first_ch": 1
+    },
+    {
+      "word": "anything",
+      "gloss": "任何事",
+      "first_ch": 1
+    },
+    {
+      "word": "customer",
+      "gloss": "顾客",
+      "first_ch": 1
+    },
+    {
+      "word": "database",
+      "gloss": "数据库",
+      "first_ch": 1
+    },
+    {
+      "word": "hospital",
+      "gloss": "医院",
+      "first_ch": 1
+    },
+    {
+      "word": "majority",
+      "gloss": "多数",
+      "first_ch": 1
+    },
+    {
+      "word": "moreover",
+      "gloss": "而且",
+      "first_ch": 1
+    },
+    {
+      "word": "reporter",
+      "gloss": "记者",
+      "first_ch": 2
+    },
+    {
+      "word": "textbook",
+      "gloss": "教科书",
+      "first_ch": 1
+    },
+    {
+      "word": "colleague",
+      "gloss": "同事",
+      "first_ch": 1
+    },
+    {
+      "word": "communism",
+      "gloss": "共产主义",
+      "first_ch": 1
+    },
+    {
+      "word": "emphasize",
+      "gloss": "强调",
+      "first_ch": 1
+    },
+    {
+      "word": "expensive",
+      "gloss": "昂贵的",
+      "first_ch": 1
+    },
+    {
+      "word": "foreigner",
+      "gloss": "外地人",
+      "first_ch": 1
+    },
+    {
+      "word": "neighbour",
+      "gloss": "邻居",
+      "first_ch": 1
+    },
+    {
+      "word": "physician",
+      "gloss": "医师",
+      "first_ch": 2
+    },
+    {
+      "word": "afterwards",
+      "gloss": "后来",
+      "first_ch": 1
+    },
+    {
+      "word": "disappoint",
+      "gloss": "使失望",
+      "first_ch": 1
+    },
+    {
+      "word": "eventually",
+      "gloss": "最后",
+      "first_ch": 1
+    },
+    {
+      "word": "respective",
+      "gloss": "分别的",
+      "first_ch": 1
+    }
+  ]
+}

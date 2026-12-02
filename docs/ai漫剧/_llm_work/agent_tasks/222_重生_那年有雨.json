@@ -1,0 +1,2180 @@
+{
+  "file": "222_重生_那年有雨.md",
+  "book_id": "lilinji_408a7f2f7f9a91b6",
+  "book_title": "中科院研究生硕士博士词汇速记",
+  "novel_title": "那年有雨",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "arson",
+          "gloss": "纵火",
+          "first": true,
+          "mark": "【arson 纵火】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": true,
+          "mark": "【chaos 混沌】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": true,
+          "mark": "【asthma 哮喘】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": true,
+          "mark": "【barium 钡】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": true,
+          "mark": "【buddha 佛陀】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": true,
+          "mark": "【clause 条款】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": true,
+          "mark": "【ailment 小病】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": true,
+          "mark": "【airmail 航空邮件】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": true,
+          "mark": "【ammonia 氨】"
+        },
+        {
+          "word": "antigen",
+          "gloss": "抗原",
+          "first": true,
+          "mark": "【antigen 抗原】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": true,
+          "mark": "【booklet 小册子】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": true,
+          "mark": "【bouquet 花束】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": true,
+          "mark": "【burglar 夜贼】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": true,
+          "mark": "【chiefly 主要地】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": true,
+          "mark": "【accurate 精确的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": true,
+          "mark": "【actually 实际上】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": true,
+          "mark": "【armament 武器】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": true,
+          "mark": "【abundance 充裕】"
+        },
+        {
+          "word": "admissive",
+          "gloss": "许可入场的",
+          "first": true,
+          "mark": "【admissive 许可入场的】"
+        },
+        {
+          "word": "adversary",
+          "gloss": "对手",
+          "first": true,
+          "mark": "【adversary 对手】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": true,
+          "mark": "【aftermath 后果】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": true,
+          "mark": "【alleviate 减轻】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": true,
+          "mark": "【apologise 道歉】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": true,
+          "mark": "【architect 建筑师】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": true,
+          "mark": "【bacterium 细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": true,
+          "mark": "【ballpoint 圆珠笔】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": true,
+          "mark": "【basically 主要地】"
+        },
+        {
+          "word": "byproduct",
+          "gloss": "副产品",
+          "first": true,
+          "mark": "【byproduct 副产品】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": true,
+          "mark": "【captivate 迷住】"
+        },
+        {
+          "word": "ceaseless",
+          "gloss": "不断的",
+          "first": true,
+          "mark": "【ceaseless 不断的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": true,
+          "mark": "【biographer 传记作者】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": true,
+          "mark": "【bridegroom 新郎】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": true,
+          "mark": "【calculator 计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimeter 厘米】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": true,
+          "mark": "【chimpanzee 黑猩猩】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": true,
+          "mark": "【amass 积聚】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "bionics",
+          "gloss": "仿生学",
+          "first": true,
+          "mark": "【bionics 仿生学】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": true,
+          "mark": "【autonomy 自治】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": true,
+          "mark": "【astronomy 天文学】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "antigen",
+          "gloss": "抗原",
+          "first": false,
+          "mark": "antigen【抗原】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "admissive",
+          "gloss": "许可入场的",
+          "first": false,
+          "mark": "admissive【许可入场的】"
+        },
+        {
+          "word": "adversary",
+          "gloss": "对手",
+          "first": false,
+          "mark": "adversary【对手】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "byproduct",
+          "gloss": "副产品",
+          "first": false,
+          "mark": "byproduct【副产品】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "ceaseless",
+          "gloss": "不断的",
+          "first": false,
+          "mark": "ceaseless【不断的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "arson",
+          "gloss": "纵火",
+          "first": false,
+          "mark": "arson【纵火】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "antigen",
+          "gloss": "抗原",
+          "first": false,
+          "mark": "antigen【抗原】"
+        },
+        {
+          "word": "bionics",
+          "gloss": "仿生学",
+          "first": false,
+          "mark": "bionics【仿生学】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "adversary",
+          "gloss": "对手",
+          "first": false,
+          "mark": "adversary【对手】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "byproduct",
+          "gloss": "副产品",
+          "first": false,
+          "mark": "byproduct【副产品】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "ceaseless",
+          "gloss": "不断的",
+          "first": false,
+          "mark": "ceaseless【不断的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "arson",
+          "gloss": "纵火",
+          "first": false,
+          "mark": "arson【纵火】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "antigen",
+          "gloss": "抗原",
+          "first": false,
+          "mark": "antigen【抗原】"
+        },
+        {
+          "word": "bionics",
+          "gloss": "仿生学",
+          "first": false,
+          "mark": "bionics【仿生学】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "admissive",
+          "gloss": "许可入场的",
+          "first": false,
+          "mark": "admissive【许可入场的】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "byproduct",
+          "gloss": "副产品",
+          "first": false,
+          "mark": "byproduct【副产品】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "ceaseless",
+          "gloss": "不断的",
+          "first": false,
+          "mark": "ceaseless【不断的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "arson",
+          "gloss": "纵火",
+          "first": false,
+          "mark": "arson【纵火】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "antigen",
+          "gloss": "抗原",
+          "first": false,
+          "mark": "antigen【抗原】"
+        },
+        {
+          "word": "bionics",
+          "gloss": "仿生学",
+          "first": false,
+          "mark": "bionics【仿生学】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "admissive",
+          "gloss": "许可入场的",
+          "first": false,
+          "mark": "admissive【许可入场的】"
+        },
+        {
+          "word": "adversary",
+          "gloss": "对手",
+          "first": false,
+          "mark": "adversary【对手】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "ceaseless",
+          "gloss": "不断的",
+          "first": false,
+          "mark": "ceaseless【不断的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "arson",
+          "gloss": "纵火",
+          "first": false,
+          "mark": "arson【纵火】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "antigen",
+          "gloss": "抗原",
+          "first": false,
+          "mark": "antigen【抗原】"
+        },
+        {
+          "word": "bionics",
+          "gloss": "仿生学",
+          "first": false,
+          "mark": "bionics【仿生学】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "admissive",
+          "gloss": "许可入场的",
+          "first": false,
+          "mark": "admissive【许可入场的】"
+        },
+        {
+          "word": "adversary",
+          "gloss": "对手",
+          "first": false,
+          "mark": "adversary【对手】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "byproduct",
+          "gloss": "副产品",
+          "first": false,
+          "mark": "byproduct【副产品】"
+        },
+        {
+          "word": "ceaseless",
+          "gloss": "不断的",
+          "first": false,
+          "mark": "ceaseless【不断的】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "arson",
+          "gloss": "纵火",
+          "first": false,
+          "mark": "arson【纵火】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "antigen",
+          "gloss": "抗原",
+          "first": false,
+          "mark": "antigen【抗原】"
+        },
+        {
+          "word": "bionics",
+          "gloss": "仿生学",
+          "first": false,
+          "mark": "bionics【仿生学】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "admissive",
+          "gloss": "许可入场的",
+          "first": false,
+          "mark": "admissive【许可入场的】"
+        },
+        {
+          "word": "adversary",
+          "gloss": "对手",
+          "first": false,
+          "mark": "adversary【对手】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "byproduct",
+          "gloss": "副产品",
+          "first": false,
+          "mark": "byproduct【副产品】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "biographer",
+          "gloss": "传记作者",
+          "first": false,
+          "mark": "biographer【传记作者】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "arson",
+          "gloss": "纵火",
+          "first": false,
+          "mark": "arson【纵火】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "ammonia",
+          "gloss": "氨",
+          "first": false,
+          "mark": "ammonia【氨】"
+        },
+        {
+          "word": "bionics",
+          "gloss": "仿生学",
+          "first": false,
+          "mark": "bionics【仿生学】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "bouquet",
+          "gloss": "花束",
+          "first": false,
+          "mark": "bouquet【花束】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "admissive",
+          "gloss": "许可入场的",
+          "first": false,
+          "mark": "admissive【许可入场的】"
+        },
+        {
+          "word": "adversary",
+          "gloss": "对手",
+          "first": false,
+          "mark": "adversary【对手】"
+        },
+        {
+          "word": "aftermath",
+          "gloss": "后果",
+          "first": false,
+          "mark": "aftermath【后果】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "apologise",
+          "gloss": "道歉",
+          "first": false,
+          "mark": "apologise【道歉】"
+        },
+        {
+          "word": "astronomy",
+          "gloss": "天文学",
+          "first": false,
+          "mark": "astronomy【天文学】"
+        },
+        {
+          "word": "bacterium",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacterium【细菌】"
+        },
+        {
+          "word": "ballpoint",
+          "gloss": "圆珠笔",
+          "first": false,
+          "mark": "ballpoint【圆珠笔】"
+        },
+        {
+          "word": "basically",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "basically【主要地】"
+        },
+        {
+          "word": "byproduct",
+          "gloss": "副产品",
+          "first": false,
+          "mark": "byproduct【副产品】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "ceaseless",
+          "gloss": "不断的",
+          "first": false,
+          "mark": "ceaseless【不断的】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "amass",
+      "gloss": "积聚",
+      "first_ch": 2
+    },
+    {
+      "word": "arson",
+      "gloss": "纵火",
+      "first_ch": 1
+    },
+    {
+      "word": "chaos",
+      "gloss": "混沌",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "asthma",
+      "gloss": "哮喘",
+      "first_ch": 1
+    },
+    {
+      "word": "barium",
+      "gloss": "钡",
+      "first_ch": 1
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "buddha",
+      "gloss": "佛陀",
+      "first_ch": 1
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 2
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "clause",
+      "gloss": "条款",
+      "first_ch": 1
+    },
+    {
+      "word": "ailment",
+      "gloss": "小病",
+      "first_ch": 1
+    },
+    {
+      "word": "airmail",
+      "gloss": "航空邮件",
+      "first_ch": 1
+    },
+    {
+      "word": "ammonia",
+      "gloss": "氨",
+      "first_ch": 1
+    },
+    {
+      "word": "antigen",
+      "gloss": "抗原",
+      "first_ch": 1
+    },
+    {
+      "word": "bionics",
+      "gloss": "仿生学",
+      "first_ch": 2
+    },
+    {
+      "word": "booklet",
+      "gloss": "小册子",
+      "first_ch": 1
+    },
+    {
+      "word": "bouquet",
+      "gloss": "花束",
+      "first_ch": 1
+    },
+    {
+      "word": "burglar",
+      "gloss": "夜贼",
+      "first_ch": 1
+    },
+    {
+      "word": "chiefly",
+      "gloss": "主要地",
+      "first_ch": 1
+    },
+    {
+      "word": "accurate",
+      "gloss": "精确的",
+      "first_ch": 1
+    },
+    {
+      "word": "actually",
+      "gloss": "实际上",
+      "first_ch": 1
+    },
+    {
+      "word": "armament",
+      "gloss": "武器",
+      "first_ch": 1
+    },
+    {
+      "word": "autonomy",
+      "gloss": "自治",
+      "first_ch": 2
+    },
+    {
+      "word": "abundance",
+      "gloss": "充裕",
+      "first_ch": 1
+    },
+    {
+      "word": "admissive",
+      "gloss": "许可入场的",
+      "first_ch": 1
+    },
+    {
+      "word": "adversary",
+      "gloss": "对手",
+      "first_ch": 1
+    },
+    {
+      "word": "aftermath",
+      "gloss": "后果",
+      "first_ch": 1
+    },
+    {
+      "word": "alleviate",
+      "gloss": "减轻",
+      "first_ch": 1
+    },
+    {
+      "word": "apologise",
+      "gloss": "道歉",
+      "first_ch": 1
+    },
+    {
+      "word": "architect",
+      "gloss": "建筑师",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomy",
+      "gloss": "天文学",
+      "first_ch": 2
+    },
+    {
+      "word": "bacterium",
+      "gloss": "细菌",
+      "first_ch": 1
+    },
+    {
+      "word": "ballpoint",
+      "gloss": "圆珠笔",
+      "first_ch": 1
+    },
+    {
+      "word": "basically",
+      "gloss": "主要地",
+      "first_ch": 1
+    },
+    {
+      "word": "byproduct",
+      "gloss": "副产品",
+      "first_ch": 1
+    },
+    {
+      "word": "captivate",
+      "gloss": "迷住",
+      "first_ch": 1
+    },
+    {
+      "word": "ceaseless",
+      "gloss": "不断的",
+      "first_ch": 1
+    },
+    {
+      "word": "biographer",
+      "gloss": "传记作者",
+      "first_ch": 1
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 2
+    },
+    {
+      "word": "bridegroom",
+      "gloss": "新郎",
+      "first_ch": 1
+    },
+    {
+      "word": "calculator",
+      "gloss": "计算器",
+      "first_ch": 1
+    },
+    {
+      "word": "centimeter",
+      "gloss": "厘米",
+      "first_ch": 1
+    },
+    {
+      "word": "chimpanzee",
+      "gloss": "黑猩猩",
+      "first_ch": 1
+    }
+  ]
+}

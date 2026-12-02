@@ -1,0 +1,1663 @@
+{
+  "file": "439_穿越_灯下再书.md",
+  "book_id": "nce3_band",
+  "book_title": "新概念三册适配",
+  "novel_title": "灯下再书",
+  "genre": "穿越",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": true,
+          "mark": "【fact 事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": true,
+          "mark": "【fast 快速的】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": true,
+          "mark": "【full 全部】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": true,
+          "mark": "【king 国王】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": true,
+          "mark": "【luck 运气】"
+        },
+        {
+          "word": "safe",
+          "gloss": "保险箱",
+          "first": true,
+          "mark": "【safe 保险箱】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": true,
+          "mark": "【send 发送】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": true,
+          "mark": "【whoa 惊叹声】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": true,
+          "mark": "【along 平行地】"
+        },
+        {
+          "word": "black",
+          "gloss": "黑色",
+          "first": true,
+          "mark": "【black 黑色】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": true,
+          "mark": "【blood 血】"
+        },
+        {
+          "word": "break",
+          "gloss": "休息",
+          "first": true,
+          "mark": "【break 休息】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": true,
+          "mark": "【earth 地球】"
+        },
+        {
+          "word": "front",
+          "gloss": "前面",
+          "first": true,
+          "mark": "【front 前面】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": true,
+          "mark": "【known 已知的】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": true,
+          "mark": "【light 光】"
+        },
+        {
+          "word": "small",
+          "gloss": "小的",
+          "first": true,
+          "mark": "【small 小的】"
+        },
+        {
+          "word": "sound",
+          "gloss": "声音",
+          "first": true,
+          "mark": "【sound 声音】"
+        },
+        {
+          "word": "speak",
+          "gloss": "说",
+          "first": true,
+          "mark": "【speak 说】"
+        },
+        {
+          "word": "trust",
+          "gloss": "信任",
+          "first": true,
+          "mark": "【trust 信任】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": true,
+          "mark": "【voice 声音】"
+        },
+        {
+          "word": "living",
+          "gloss": "生活",
+          "first": true,
+          "mark": "【living 生活】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【scared 害怕的】"
+        },
+        {
+          "word": "sister",
+          "gloss": "姐妹",
+          "first": true,
+          "mark": "【sister 姐妹】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": true,
+          "mark": "【meeting 会议】"
+        },
+        {
+          "word": "perhaps",
+          "gloss": "也许",
+          "first": true,
+          "mark": "【perhaps 也许】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": true,
+          "mark": "【playing 游戏】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": true,
+          "mark": "【running 赛跑】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": true,
+          "mark": "【hospital 医院】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": true,
+          "mark": "【cool 凉爽】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": true,
+          "mark": "【side 旁边】"
+        },
+        {
+          "word": "human",
+          "gloss": "人",
+          "first": true,
+          "mark": "【human 人】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": true,
+          "mark": "【follow 跟随】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": true,
+          "mark": "【welcome 欢迎】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "safe",
+          "gloss": "保险箱",
+          "first": false,
+          "mark": "safe【保险箱】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "black",
+          "gloss": "黑色",
+          "first": false,
+          "mark": "black【黑色】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "break",
+          "gloss": "休息",
+          "first": false,
+          "mark": "break【休息】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "front",
+          "gloss": "前面",
+          "first": false,
+          "mark": "front【前面】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "small",
+          "gloss": "小的",
+          "first": false,
+          "mark": "small【小的】"
+        },
+        {
+          "word": "sound",
+          "gloss": "声音",
+          "first": false,
+          "mark": "sound【声音】"
+        },
+        {
+          "word": "speak",
+          "gloss": "说",
+          "first": false,
+          "mark": "speak【说】"
+        },
+        {
+          "word": "trust",
+          "gloss": "信任",
+          "first": false,
+          "mark": "trust【信任】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "sister",
+          "gloss": "姐妹",
+          "first": false,
+          "mark": "sister【姐妹】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "perhaps",
+          "gloss": "也许",
+          "first": false,
+          "mark": "perhaps【也许】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "safe",
+          "gloss": "保险箱",
+          "first": false,
+          "mark": "safe【保险箱】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "black",
+          "gloss": "黑色",
+          "first": false,
+          "mark": "black【黑色】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "break",
+          "gloss": "休息",
+          "first": false,
+          "mark": "break【休息】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "front",
+          "gloss": "前面",
+          "first": false,
+          "mark": "front【前面】"
+        },
+        {
+          "word": "human",
+          "gloss": "人",
+          "first": false,
+          "mark": "human【人】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "small",
+          "gloss": "小的",
+          "first": false,
+          "mark": "small【小的】"
+        },
+        {
+          "word": "sound",
+          "gloss": "声音",
+          "first": false,
+          "mark": "sound【声音】"
+        },
+        {
+          "word": "speak",
+          "gloss": "说",
+          "first": false,
+          "mark": "speak【说】"
+        },
+        {
+          "word": "trust",
+          "gloss": "信任",
+          "first": false,
+          "mark": "trust【信任】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "living",
+          "gloss": "生活",
+          "first": false,
+          "mark": "living【生活】"
+        },
+        {
+          "word": "sister",
+          "gloss": "姐妹",
+          "first": false,
+          "mark": "sister【姐妹】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "perhaps",
+          "gloss": "也许",
+          "first": false,
+          "mark": "perhaps【也许】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "safe",
+          "gloss": "保险箱",
+          "first": false,
+          "mark": "safe【保险箱】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "break",
+          "gloss": "休息",
+          "first": false,
+          "mark": "break【休息】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "front",
+          "gloss": "前面",
+          "first": false,
+          "mark": "front【前面】"
+        },
+        {
+          "word": "human",
+          "gloss": "人",
+          "first": false,
+          "mark": "human【人】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "sound",
+          "gloss": "声音",
+          "first": false,
+          "mark": "sound【声音】"
+        },
+        {
+          "word": "speak",
+          "gloss": "说",
+          "first": false,
+          "mark": "speak【说】"
+        },
+        {
+          "word": "trust",
+          "gloss": "信任",
+          "first": false,
+          "mark": "trust【信任】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "living",
+          "gloss": "生活",
+          "first": false,
+          "mark": "living【生活】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "perhaps",
+          "gloss": "也许",
+          "first": false,
+          "mark": "perhaps【也许】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "safe",
+          "gloss": "保险箱",
+          "first": false,
+          "mark": "safe【保险箱】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "black",
+          "gloss": "黑色",
+          "first": false,
+          "mark": "black【黑色】"
+        },
+        {
+          "word": "break",
+          "gloss": "休息",
+          "first": false,
+          "mark": "break【休息】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "front",
+          "gloss": "前面",
+          "first": false,
+          "mark": "front【前面】"
+        },
+        {
+          "word": "human",
+          "gloss": "人",
+          "first": false,
+          "mark": "human【人】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "small",
+          "gloss": "小的",
+          "first": false,
+          "mark": "small【小的】"
+        },
+        {
+          "word": "speak",
+          "gloss": "说",
+          "first": false,
+          "mark": "speak【说】"
+        },
+        {
+          "word": "trust",
+          "gloss": "信任",
+          "first": false,
+          "mark": "trust【信任】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "living",
+          "gloss": "生活",
+          "first": false,
+          "mark": "living【生活】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "sister",
+          "gloss": "姐妹",
+          "first": false,
+          "mark": "sister【姐妹】"
+        },
+        {
+          "word": "perhaps",
+          "gloss": "也许",
+          "first": false,
+          "mark": "perhaps【也许】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "safe",
+          "gloss": "保险箱",
+          "first": false,
+          "mark": "safe【保险箱】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "black",
+          "gloss": "黑色",
+          "first": false,
+          "mark": "black【黑色】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "front",
+          "gloss": "前面",
+          "first": false,
+          "mark": "front【前面】"
+        },
+        {
+          "word": "human",
+          "gloss": "人",
+          "first": false,
+          "mark": "human【人】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "small",
+          "gloss": "小的",
+          "first": false,
+          "mark": "small【小的】"
+        },
+        {
+          "word": "sound",
+          "gloss": "声音",
+          "first": false,
+          "mark": "sound【声音】"
+        },
+        {
+          "word": "trust",
+          "gloss": "信任",
+          "first": false,
+          "mark": "trust【信任】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "living",
+          "gloss": "生活",
+          "first": false,
+          "mark": "living【生活】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "sister",
+          "gloss": "姐妹",
+          "first": false,
+          "mark": "sister【姐妹】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "black",
+          "gloss": "黑色",
+          "first": false,
+          "mark": "black【黑色】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "break",
+          "gloss": "休息",
+          "first": false,
+          "mark": "break【休息】"
+        },
+        {
+          "word": "front",
+          "gloss": "前面",
+          "first": false,
+          "mark": "front【前面】"
+        },
+        {
+          "word": "human",
+          "gloss": "人",
+          "first": false,
+          "mark": "human【人】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "small",
+          "gloss": "小的",
+          "first": false,
+          "mark": "small【小的】"
+        },
+        {
+          "word": "sound",
+          "gloss": "声音",
+          "first": false,
+          "mark": "sound【声音】"
+        },
+        {
+          "word": "speak",
+          "gloss": "说",
+          "first": false,
+          "mark": "speak【说】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "living",
+          "gloss": "生活",
+          "first": false,
+          "mark": "living【生活】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "sister",
+          "gloss": "姐妹",
+          "first": false,
+          "mark": "sister【姐妹】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "perhaps",
+          "gloss": "也许",
+          "first": false,
+          "mark": "perhaps【也许】"
+        },
+        {
+          "word": "running",
+          "gloss": "赛跑",
+          "first": false,
+          "mark": "running【赛跑】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cool",
+          "gloss": "凉爽",
+          "first": false,
+          "mark": "cool【凉爽】"
+        },
+        {
+          "word": "fact",
+          "gloss": "事实",
+          "first": false,
+          "mark": "fact【事实】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "luck",
+          "gloss": "运气",
+          "first": false,
+          "mark": "luck【运气】"
+        },
+        {
+          "word": "safe",
+          "gloss": "保险箱",
+          "first": false,
+          "mark": "safe【保险箱】"
+        },
+        {
+          "word": "side",
+          "gloss": "旁边",
+          "first": false,
+          "mark": "side【旁边】"
+        },
+        {
+          "word": "whoa",
+          "gloss": "惊叹声",
+          "first": false,
+          "mark": "whoa【惊叹声】"
+        },
+        {
+          "word": "along",
+          "gloss": "平行地",
+          "first": false,
+          "mark": "along【平行地】"
+        },
+        {
+          "word": "black",
+          "gloss": "黑色",
+          "first": false,
+          "mark": "black【黑色】"
+        },
+        {
+          "word": "blood",
+          "gloss": "血",
+          "first": false,
+          "mark": "blood【血】"
+        },
+        {
+          "word": "break",
+          "gloss": "休息",
+          "first": false,
+          "mark": "break【休息】"
+        },
+        {
+          "word": "earth",
+          "gloss": "地球",
+          "first": false,
+          "mark": "earth【地球】"
+        },
+        {
+          "word": "human",
+          "gloss": "人",
+          "first": false,
+          "mark": "human【人】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "light",
+          "gloss": "光",
+          "first": false,
+          "mark": "light【光】"
+        },
+        {
+          "word": "small",
+          "gloss": "小的",
+          "first": false,
+          "mark": "small【小的】"
+        },
+        {
+          "word": "sound",
+          "gloss": "声音",
+          "first": false,
+          "mark": "sound【声音】"
+        },
+        {
+          "word": "speak",
+          "gloss": "说",
+          "first": false,
+          "mark": "speak【说】"
+        },
+        {
+          "word": "trust",
+          "gloss": "信任",
+          "first": false,
+          "mark": "trust【信任】"
+        },
+        {
+          "word": "follow",
+          "gloss": "跟随",
+          "first": false,
+          "mark": "follow【跟随】"
+        },
+        {
+          "word": "living",
+          "gloss": "生活",
+          "first": false,
+          "mark": "living【生活】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "sister",
+          "gloss": "姐妹",
+          "first": false,
+          "mark": "sister【姐妹】"
+        },
+        {
+          "word": "meeting",
+          "gloss": "会议",
+          "first": false,
+          "mark": "meeting【会议】"
+        },
+        {
+          "word": "perhaps",
+          "gloss": "也许",
+          "first": false,
+          "mark": "perhaps【也许】"
+        },
+        {
+          "word": "playing",
+          "gloss": "游戏",
+          "first": false,
+          "mark": "playing【游戏】"
+        },
+        {
+          "word": "welcome",
+          "gloss": "欢迎",
+          "first": false,
+          "mark": "welcome【欢迎】"
+        },
+        {
+          "word": "hospital",
+          "gloss": "医院",
+          "first": false,
+          "mark": "hospital【医院】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cool",
+      "gloss": "凉爽",
+      "first_ch": 2
+    },
+    {
+      "word": "fact",
+      "gloss": "事实",
+      "first_ch": 1
+    },
+    {
+      "word": "fast",
+      "gloss": "快速的",
+      "first_ch": 1
+    },
+    {
+      "word": "full",
+      "gloss": "全部",
+      "first_ch": 1
+    },
+    {
+      "word": "king",
+      "gloss": "国王",
+      "first_ch": 1
+    },
+    {
+      "word": "luck",
+      "gloss": "运气",
+      "first_ch": 1
+    },
+    {
+      "word": "safe",
+      "gloss": "保险箱",
+      "first_ch": 1
+    },
+    {
+      "word": "send",
+      "gloss": "发送",
+      "first_ch": 1
+    },
+    {
+      "word": "side",
+      "gloss": "旁边",
+      "first_ch": 2
+    },
+    {
+      "word": "whoa",
+      "gloss": "惊叹声",
+      "first_ch": 1
+    },
+    {
+      "word": "along",
+      "gloss": "平行地",
+      "first_ch": 1
+    },
+    {
+      "word": "black",
+      "gloss": "黑色",
+      "first_ch": 1
+    },
+    {
+      "word": "blood",
+      "gloss": "血",
+      "first_ch": 1
+    },
+    {
+      "word": "break",
+      "gloss": "休息",
+      "first_ch": 1
+    },
+    {
+      "word": "earth",
+      "gloss": "地球",
+      "first_ch": 1
+    },
+    {
+      "word": "front",
+      "gloss": "前面",
+      "first_ch": 1
+    },
+    {
+      "word": "human",
+      "gloss": "人",
+      "first_ch": 2
+    },
+    {
+      "word": "known",
+      "gloss": "已知的",
+      "first_ch": 1
+    },
+    {
+      "word": "light",
+      "gloss": "光",
+      "first_ch": 1
+    },
+    {
+      "word": "small",
+      "gloss": "小的",
+      "first_ch": 1
+    },
+    {
+      "word": "sound",
+      "gloss": "声音",
+      "first_ch": 1
+    },
+    {
+      "word": "speak",
+      "gloss": "说",
+      "first_ch": 1
+    },
+    {
+      "word": "trust",
+      "gloss": "信任",
+      "first_ch": 1
+    },
+    {
+      "word": "voice",
+      "gloss": "声音",
+      "first_ch": 1
+    },
+    {
+      "word": "follow",
+      "gloss": "跟随",
+      "first_ch": 2
+    },
+    {
+      "word": "living",
+      "gloss": "生活",
+      "first_ch": 1
+    },
+    {
+      "word": "scared",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "sister",
+      "gloss": "姐妹",
+      "first_ch": 1
+    },
+    {
+      "word": "meeting",
+      "gloss": "会议",
+      "first_ch": 1
+    },
+    {
+      "word": "perhaps",
+      "gloss": "也许",
+      "first_ch": 1
+    },
+    {
+      "word": "playing",
+      "gloss": "游戏",
+      "first_ch": 1
+    },
+    {
+      "word": "running",
+      "gloss": "赛跑",
+      "first_ch": 1
+    },
+    {
+      "word": "welcome",
+      "gloss": "欢迎",
+      "first_ch": 2
+    },
+    {
+      "word": "hospital",
+      "gloss": "医院",
+      "first_ch": 1
+    }
+  ]
+}

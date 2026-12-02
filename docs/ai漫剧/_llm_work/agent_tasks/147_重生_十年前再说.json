@@ -1,0 +1,582 @@
+{
+  "file": "147_重生_十年前再说.md",
+  "book_id": "junior_high_core",
+  "book_title": "初中核心",
+  "novel_title": "十年前再说",
+  "genre": "重生",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": true,
+          "mark": "【food 食物】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": true,
+          "mark": "【help 帮忙】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": true,
+          "mark": "【drink 饮料】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": true,
+          "mark": "【great 大的】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": true,
+          "mark": "【leave 许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": true,
+          "mark": "【phone 电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": true,
+          "mark": "【thank 谢意】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": true,
+          "mark": "【happen 发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": true,
+          "mark": "【please 请】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": true,
+          "mark": "【fire 火】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": true,
+          "mark": "【dinner 晚餐】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "thank",
+          "gloss": "谢意",
+          "first": false,
+          "mark": "thank【谢意】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "fire",
+          "gloss": "火",
+          "first": false,
+          "mark": "fire【火】"
+        },
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "help",
+          "gloss": "帮忙",
+          "first": false,
+          "mark": "help【帮忙】"
+        },
+        {
+          "word": "drink",
+          "gloss": "饮料",
+          "first": false,
+          "mark": "drink【饮料】"
+        },
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "leave",
+          "gloss": "许可",
+          "first": false,
+          "mark": "leave【许可】"
+        },
+        {
+          "word": "phone",
+          "gloss": "电话",
+          "first": false,
+          "mark": "phone【电话】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "happen",
+          "gloss": "发生",
+          "first": false,
+          "mark": "happen【发生】"
+        },
+        {
+          "word": "please",
+          "gloss": "请",
+          "first": false,
+          "mark": "please【请】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "fire",
+      "gloss": "火",
+      "first_ch": 2
+    },
+    {
+      "word": "food",
+      "gloss": "食物",
+      "first_ch": 1
+    },
+    {
+      "word": "help",
+      "gloss": "帮忙",
+      "first_ch": 1
+    },
+    {
+      "word": "drink",
+      "gloss": "饮料",
+      "first_ch": 1
+    },
+    {
+      "word": "great",
+      "gloss": "大的",
+      "first_ch": 1
+    },
+    {
+      "word": "leave",
+      "gloss": "许可",
+      "first_ch": 1
+    },
+    {
+      "word": "phone",
+      "gloss": "电话",
+      "first_ch": 1
+    },
+    {
+      "word": "thank",
+      "gloss": "谢意",
+      "first_ch": 1
+    },
+    {
+      "word": "dinner",
+      "gloss": "晚餐",
+      "first_ch": 2
+    },
+    {
+      "word": "happen",
+      "gloss": "发生",
+      "first_ch": 1
+    },
+    {
+      "word": "please",
+      "gloss": "请",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,582 @@
+{
+  "file": "122_修仙_石阶之上.md",
+  "book_id": "curriculum_k12",
+  "book_title": "义务教育课标适配",
+  "novel_title": "石阶之上",
+  "genre": "修仙",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": true,
+          "mark": "【from 从】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": true,
+          "mark": "【good 善行】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": true,
+          "mark": "【look 一看】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": true,
+          "mark": "【lost 失去的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": true,
+          "mark": "【stay 停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": true,
+          "mark": "【stop 停止】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": true,
+          "mark": "【work 工作】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": true,
+          "mark": "【going 去】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": true,
+          "mark": "【police 警察】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": true,
+          "mark": "【come 过来】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": true,
+          "mark": "【found 建立】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "work",
+          "gloss": "工作",
+          "first": false,
+          "mark": "work【工作】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "come",
+          "gloss": "过来",
+          "first": false,
+          "mark": "come【过来】"
+        },
+        {
+          "word": "from",
+          "gloss": "从",
+          "first": false,
+          "mark": "from【从】"
+        },
+        {
+          "word": "good",
+          "gloss": "善行",
+          "first": false,
+          "mark": "good【善行】"
+        },
+        {
+          "word": "look",
+          "gloss": "一看",
+          "first": false,
+          "mark": "look【一看】"
+        },
+        {
+          "word": "lost",
+          "gloss": "失去的",
+          "first": false,
+          "mark": "lost【失去的】"
+        },
+        {
+          "word": "stay",
+          "gloss": "停留",
+          "first": false,
+          "mark": "stay【停留】"
+        },
+        {
+          "word": "stop",
+          "gloss": "停止",
+          "first": false,
+          "mark": "stop【停止】"
+        },
+        {
+          "word": "found",
+          "gloss": "建立",
+          "first": false,
+          "mark": "found【建立】"
+        },
+        {
+          "word": "going",
+          "gloss": "去",
+          "first": false,
+          "mark": "going【去】"
+        },
+        {
+          "word": "police",
+          "gloss": "警察",
+          "first": false,
+          "mark": "police【警察】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "come",
+      "gloss": "过来",
+      "first_ch": 2
+    },
+    {
+      "word": "from",
+      "gloss": "从",
+      "first_ch": 1
+    },
+    {
+      "word": "good",
+      "gloss": "善行",
+      "first_ch": 1
+    },
+    {
+      "word": "look",
+      "gloss": "一看",
+      "first_ch": 1
+    },
+    {
+      "word": "lost",
+      "gloss": "失去的",
+      "first_ch": 1
+    },
+    {
+      "word": "stay",
+      "gloss": "停留",
+      "first_ch": 1
+    },
+    {
+      "word": "stop",
+      "gloss": "停止",
+      "first_ch": 1
+    },
+    {
+      "word": "work",
+      "gloss": "工作",
+      "first_ch": 1
+    },
+    {
+      "word": "found",
+      "gloss": "建立",
+      "first_ch": 2
+    },
+    {
+      "word": "going",
+      "gloss": "去",
+      "first_ch": 1
+    },
+    {
+      "word": "police",
+      "gloss": "警察",
+      "first_ch": 1
+    }
+  ]
+}

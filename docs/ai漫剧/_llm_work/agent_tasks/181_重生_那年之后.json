@@ -1,0 +1,2180 @@
+{
+  "file": "181_重生_那年之后.md",
+  "book_id": "lilinji_190655d4fb16db9f",
+  "book_title": "BEC词汇乱序版",
+  "novel_title": "那年之后",
+  "genre": "重生",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": true,
+          "mark": "【buyout 全部买下】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "lessee",
+          "gloss": "承租人",
+          "first": true,
+          "mark": "【lessee 承租人】"
+        },
+        {
+          "word": "rework",
+          "gloss": "重做",
+          "first": true,
+          "mark": "【rework 重做】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": true,
+          "mark": "【ailment 小病】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": true,
+          "mark": "【booklet 小册子】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": true,
+          "mark": "【deprive 使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": true,
+          "mark": "【enquiry 询问】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【luggage 行李】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": true,
+          "mark": "【skilful 灵巧的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": true,
+          "mark": "【adjacent 邻近的】"
+        },
+        {
+          "word": "bailment",
+          "gloss": "财产寄托",
+          "first": true,
+          "mark": "【bailment 财产寄托】"
+        },
+        {
+          "word": "creditor",
+          "gloss": "债权人",
+          "first": true,
+          "mark": "【creditor 债权人】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": true,
+          "mark": "【currency 货币】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": true,
+          "mark": "【definite 一定的】"
+        },
+        {
+          "word": "labourer",
+          "gloss": "劳动者",
+          "first": true,
+          "mark": "【labourer 劳动者】"
+        },
+        {
+          "word": "reinsure",
+          "gloss": "再保险",
+          "first": true,
+          "mark": "【reinsure 再保险】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": true,
+          "mark": "【software 软件】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": true,
+          "mark": "【subtract 减去】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": true,
+          "mark": "【dimension 方面】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": true,
+          "mark": "【diversity 多样性】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": true,
+          "mark": "【geography 地理】"
+        },
+        {
+          "word": "including",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【including 包含】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": true,
+          "mark": "【inclusive 包括的】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": true,
+          "mark": "【plaintiff 原告】"
+        },
+        {
+          "word": "refurbish",
+          "gloss": "刷新",
+          "first": true,
+          "mark": "【refurbish 刷新】"
+        },
+        {
+          "word": "spillover",
+          "gloss": "溢出",
+          "first": true,
+          "mark": "【spillover 溢出】"
+        },
+        {
+          "word": "timescale",
+          "gloss": "时间量程",
+          "first": true,
+          "mark": "【timescale 时间量程】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": true,
+          "mark": "【accentuate 强调】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimeter 厘米】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": true,
+          "mark": "【curriculum 课程】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": true,
+          "mark": "【inhabitant 居民】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": true,
+          "mark": "【litigation 诉讼】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": true,
+          "mark": "【microscope 显微镜】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": true,
+          "mark": "【scientific 科学的】"
+        },
+        {
+          "word": "stagnation",
+          "gloss": "停滞",
+          "first": true,
+          "mark": "【stagnation 停滞】"
+        },
+        {
+          "word": "business school",
+          "gloss": "工商学院",
+          "first": true,
+          "mark": "【business school 工商学院】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": true,
+          "mark": "【owner 所有者】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": true,
+          "mark": "【alcohol 酒精】"
+        },
+        {
+          "word": "counting",
+          "gloss": "计算",
+          "first": true,
+          "mark": "【counting 计算】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": true,
+          "mark": "【backwards 倒】"
+        },
+        {
+          "word": "showpiece",
+          "gloss": "展出品",
+          "first": true,
+          "mark": "【showpiece 展出品】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": true,
+          "mark": "【managerial 管理的】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "lessee",
+          "gloss": "承租人",
+          "first": false,
+          "mark": "lessee【承租人】"
+        },
+        {
+          "word": "rework",
+          "gloss": "重做",
+          "first": false,
+          "mark": "rework【重做】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "bailment",
+          "gloss": "财产寄托",
+          "first": false,
+          "mark": "bailment【财产寄托】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "labourer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "labourer【劳动者】"
+        },
+        {
+          "word": "reinsure",
+          "gloss": "再保险",
+          "first": false,
+          "mark": "reinsure【再保险】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "including",
+          "gloss": "包含",
+          "first": false,
+          "mark": "including【包含】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "refurbish",
+          "gloss": "刷新",
+          "first": false,
+          "mark": "refurbish【刷新】"
+        },
+        {
+          "word": "timescale",
+          "gloss": "时间量程",
+          "first": false,
+          "mark": "timescale【时间量程】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "stagnation",
+          "gloss": "停滞",
+          "first": false,
+          "mark": "stagnation【停滞】"
+        },
+        {
+          "word": "business school",
+          "gloss": "工商学院",
+          "first": false,
+          "mark": "business school【工商学院】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "lessee",
+          "gloss": "承租人",
+          "first": false,
+          "mark": "lessee【承租人】"
+        },
+        {
+          "word": "rework",
+          "gloss": "重做",
+          "first": false,
+          "mark": "rework【重做】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "bailment",
+          "gloss": "财产寄托",
+          "first": false,
+          "mark": "bailment【财产寄托】"
+        },
+        {
+          "word": "counting",
+          "gloss": "计算",
+          "first": false,
+          "mark": "counting【计算】"
+        },
+        {
+          "word": "creditor",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "creditor【债权人】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "labourer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "labourer【劳动者】"
+        },
+        {
+          "word": "reinsure",
+          "gloss": "再保险",
+          "first": false,
+          "mark": "reinsure【再保险】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "including",
+          "gloss": "包含",
+          "first": false,
+          "mark": "including【包含】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "refurbish",
+          "gloss": "刷新",
+          "first": false,
+          "mark": "refurbish【刷新】"
+        },
+        {
+          "word": "showpiece",
+          "gloss": "展出品",
+          "first": false,
+          "mark": "showpiece【展出品】"
+        },
+        {
+          "word": "spillover",
+          "gloss": "溢出",
+          "first": false,
+          "mark": "spillover【溢出】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "stagnation",
+          "gloss": "停滞",
+          "first": false,
+          "mark": "stagnation【停滞】"
+        },
+        {
+          "word": "business school",
+          "gloss": "工商学院",
+          "first": false,
+          "mark": "business school【工商学院】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "lessee",
+          "gloss": "承租人",
+          "first": false,
+          "mark": "lessee【承租人】"
+        },
+        {
+          "word": "rework",
+          "gloss": "重做",
+          "first": false,
+          "mark": "rework【重做】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "bailment",
+          "gloss": "财产寄托",
+          "first": false,
+          "mark": "bailment【财产寄托】"
+        },
+        {
+          "word": "counting",
+          "gloss": "计算",
+          "first": false,
+          "mark": "counting【计算】"
+        },
+        {
+          "word": "creditor",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "creditor【债权人】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "labourer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "labourer【劳动者】"
+        },
+        {
+          "word": "reinsure",
+          "gloss": "再保险",
+          "first": false,
+          "mark": "reinsure【再保险】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "including",
+          "gloss": "包含",
+          "first": false,
+          "mark": "including【包含】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "refurbish",
+          "gloss": "刷新",
+          "first": false,
+          "mark": "refurbish【刷新】"
+        },
+        {
+          "word": "showpiece",
+          "gloss": "展出品",
+          "first": false,
+          "mark": "showpiece【展出品】"
+        },
+        {
+          "word": "spillover",
+          "gloss": "溢出",
+          "first": false,
+          "mark": "spillover【溢出】"
+        },
+        {
+          "word": "timescale",
+          "gloss": "时间量程",
+          "first": false,
+          "mark": "timescale【时间量程】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "business school",
+          "gloss": "工商学院",
+          "first": false,
+          "mark": "business school【工商学院】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "lessee",
+          "gloss": "承租人",
+          "first": false,
+          "mark": "lessee【承租人】"
+        },
+        {
+          "word": "rework",
+          "gloss": "重做",
+          "first": false,
+          "mark": "rework【重做】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "bailment",
+          "gloss": "财产寄托",
+          "first": false,
+          "mark": "bailment【财产寄托】"
+        },
+        {
+          "word": "counting",
+          "gloss": "计算",
+          "first": false,
+          "mark": "counting【计算】"
+        },
+        {
+          "word": "creditor",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "creditor【债权人】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "reinsure",
+          "gloss": "再保险",
+          "first": false,
+          "mark": "reinsure【再保险】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "refurbish",
+          "gloss": "刷新",
+          "first": false,
+          "mark": "refurbish【刷新】"
+        },
+        {
+          "word": "showpiece",
+          "gloss": "展出品",
+          "first": false,
+          "mark": "showpiece【展出品】"
+        },
+        {
+          "word": "spillover",
+          "gloss": "溢出",
+          "first": false,
+          "mark": "spillover【溢出】"
+        },
+        {
+          "word": "timescale",
+          "gloss": "时间量程",
+          "first": false,
+          "mark": "timescale【时间量程】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "stagnation",
+          "gloss": "停滞",
+          "first": false,
+          "mark": "stagnation【停滞】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "rework",
+          "gloss": "重做",
+          "first": false,
+          "mark": "rework【重做】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "bailment",
+          "gloss": "财产寄托",
+          "first": false,
+          "mark": "bailment【财产寄托】"
+        },
+        {
+          "word": "counting",
+          "gloss": "计算",
+          "first": false,
+          "mark": "counting【计算】"
+        },
+        {
+          "word": "creditor",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "creditor【债权人】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "labourer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "labourer【劳动者】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "including",
+          "gloss": "包含",
+          "first": false,
+          "mark": "including【包含】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "refurbish",
+          "gloss": "刷新",
+          "first": false,
+          "mark": "refurbish【刷新】"
+        },
+        {
+          "word": "showpiece",
+          "gloss": "展出品",
+          "first": false,
+          "mark": "showpiece【展出品】"
+        },
+        {
+          "word": "spillover",
+          "gloss": "溢出",
+          "first": false,
+          "mark": "spillover【溢出】"
+        },
+        {
+          "word": "timescale",
+          "gloss": "时间量程",
+          "first": false,
+          "mark": "timescale【时间量程】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "stagnation",
+          "gloss": "停滞",
+          "first": false,
+          "mark": "stagnation【停滞】"
+        },
+        {
+          "word": "business school",
+          "gloss": "工商学院",
+          "first": false,
+          "mark": "business school【工商学院】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "lessee",
+          "gloss": "承租人",
+          "first": false,
+          "mark": "lessee【承租人】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "bailment",
+          "gloss": "财产寄托",
+          "first": false,
+          "mark": "bailment【财产寄托】"
+        },
+        {
+          "word": "counting",
+          "gloss": "计算",
+          "first": false,
+          "mark": "counting【计算】"
+        },
+        {
+          "word": "creditor",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "creditor【债权人】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "labourer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "labourer【劳动者】"
+        },
+        {
+          "word": "reinsure",
+          "gloss": "再保险",
+          "first": false,
+          "mark": "reinsure【再保险】"
+        },
+        {
+          "word": "subtract",
+          "gloss": "减去",
+          "first": false,
+          "mark": "subtract【减去】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "including",
+          "gloss": "包含",
+          "first": false,
+          "mark": "including【包含】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "refurbish",
+          "gloss": "刷新",
+          "first": false,
+          "mark": "refurbish【刷新】"
+        },
+        {
+          "word": "showpiece",
+          "gloss": "展出品",
+          "first": false,
+          "mark": "showpiece【展出品】"
+        },
+        {
+          "word": "spillover",
+          "gloss": "溢出",
+          "first": false,
+          "mark": "spillover【溢出】"
+        },
+        {
+          "word": "timescale",
+          "gloss": "时间量程",
+          "first": false,
+          "mark": "timescale【时间量程】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "litigation",
+          "gloss": "诉讼",
+          "first": false,
+          "mark": "litigation【诉讼】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "stagnation",
+          "gloss": "停滞",
+          "first": false,
+          "mark": "stagnation【停滞】"
+        },
+        {
+          "word": "business school",
+          "gloss": "工商学院",
+          "first": false,
+          "mark": "business school【工商学院】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "lessee",
+          "gloss": "承租人",
+          "first": false,
+          "mark": "lessee【承租人】"
+        },
+        {
+          "word": "rework",
+          "gloss": "重做",
+          "first": false,
+          "mark": "rework【重做】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "deprive",
+          "gloss": "使丧失",
+          "first": false,
+          "mark": "deprive【使丧失】"
+        },
+        {
+          "word": "enquiry",
+          "gloss": "询问",
+          "first": false,
+          "mark": "enquiry【询问】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "skilful",
+          "gloss": "灵巧的",
+          "first": false,
+          "mark": "skilful【灵巧的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "counting",
+          "gloss": "计算",
+          "first": false,
+          "mark": "counting【计算】"
+        },
+        {
+          "word": "creditor",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "creditor【债权人】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "labourer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "labourer【劳动者】"
+        },
+        {
+          "word": "reinsure",
+          "gloss": "再保险",
+          "first": false,
+          "mark": "reinsure【再保险】"
+        },
+        {
+          "word": "software",
+          "gloss": "软件",
+          "first": false,
+          "mark": "software【软件】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "倒",
+          "first": false,
+          "mark": "backwards【倒】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "including",
+          "gloss": "包含",
+          "first": false,
+          "mark": "including【包含】"
+        },
+        {
+          "word": "inclusive",
+          "gloss": "包括的",
+          "first": false,
+          "mark": "inclusive【包括的】"
+        },
+        {
+          "word": "plaintiff",
+          "gloss": "原告",
+          "first": false,
+          "mark": "plaintiff【原告】"
+        },
+        {
+          "word": "showpiece",
+          "gloss": "展出品",
+          "first": false,
+          "mark": "showpiece【展出品】"
+        },
+        {
+          "word": "spillover",
+          "gloss": "溢出",
+          "first": false,
+          "mark": "spillover【溢出】"
+        },
+        {
+          "word": "timescale",
+          "gloss": "时间量程",
+          "first": false,
+          "mark": "timescale【时间量程】"
+        },
+        {
+          "word": "accentuate",
+          "gloss": "强调",
+          "first": false,
+          "mark": "accentuate【强调】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "curriculum",
+          "gloss": "课程",
+          "first": false,
+          "mark": "curriculum【课程】"
+        },
+        {
+          "word": "inhabitant",
+          "gloss": "居民",
+          "first": false,
+          "mark": "inhabitant【居民】"
+        },
+        {
+          "word": "managerial",
+          "gloss": "管理的",
+          "first": false,
+          "mark": "managerial【管理的】"
+        },
+        {
+          "word": "microscope",
+          "gloss": "显微镜",
+          "first": false,
+          "mark": "microscope【显微镜】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "stagnation",
+          "gloss": "停滞",
+          "first": false,
+          "mark": "stagnation【停滞】"
+        },
+        {
+          "word": "business school",
+          "gloss": "工商学院",
+          "first": false,
+          "mark": "business school【工商学院】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "owner",
+      "gloss": "所有者",
+      "first_ch": 2
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "buyout",
+      "gloss": "全部买下",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "lessee",
+      "gloss": "承租人",
+      "first_ch": 1
+    },
+    {
+      "word": "rework",
+      "gloss": "重做",
+      "first_ch": 1
+    },
+    {
+      "word": "ailment",
+      "gloss": "小病",
+      "first_ch": 1
+    },
+    {
+      "word": "alcohol",
+      "gloss": "酒精",
+      "first_ch": 2
+    },
+    {
+      "word": "booklet",
+      "gloss": "小册子",
+      "first_ch": 1
+    },
+    {
+      "word": "deprive",
+      "gloss": "使丧失",
+      "first_ch": 1
+    },
+    {
+      "word": "enquiry",
+      "gloss": "询问",
+      "first_ch": 1
+    },
+    {
+      "word": "luggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "skilful",
+      "gloss": "灵巧的",
+      "first_ch": 1
+    },
+    {
+      "word": "adjacent",
+      "gloss": "邻近的",
+      "first_ch": 1
+    },
+    {
+      "word": "bailment",
+      "gloss": "财产寄托",
+      "first_ch": 1
+    },
+    {
+      "word": "counting",
+      "gloss": "计算",
+      "first_ch": 2
+    },
+    {
+      "word": "creditor",
+      "gloss": "债权人",
+      "first_ch": 1
+    },
+    {
+      "word": "currency",
+      "gloss": "货币",
+      "first_ch": 1
+    },
+    {
+      "word": "definite",
+      "gloss": "一定的",
+      "first_ch": 1
+    },
+    {
+      "word": "labourer",
+      "gloss": "劳动者",
+      "first_ch": 1
+    },
+    {
+      "word": "reinsure",
+      "gloss": "再保险",
+      "first_ch": 1
+    },
+    {
+      "word": "software",
+      "gloss": "软件",
+      "first_ch": 1
+    },
+    {
+      "word": "subtract",
+      "gloss": "减去",
+      "first_ch": 1
+    },
+    {
+      "word": "backwards",
+      "gloss": "倒",
+      "first_ch": 2
+    },
+    {
+      "word": "dimension",
+      "gloss": "方面",
+      "first_ch": 1
+    },
+    {
+      "word": "diversity",
+      "gloss": "多样性",
+      "first_ch": 1
+    },
+    {
+      "word": "geography",
+      "gloss": "地理",
+      "first_ch": 1
+    },
+    {
+      "word": "including",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "inclusive",
+      "gloss": "包括的",
+      "first_ch": 1
+    },
+    {
+      "word": "plaintiff",
+      "gloss": "原告",
+      "first_ch": 1
+    },
+    {
+      "word": "refurbish",
+      "gloss": "刷新",
+      "first_ch": 1
+    },
+    {
+      "word": "showpiece",
+      "gloss": "展出品",
+      "first_ch": 2
+    },
+    {
+      "word": "spillover",
+      "gloss": "溢出",
+      "first_ch": 1
+    },
+    {
+      "word": "timescale",
+      "gloss": "时间量程",
+      "first_ch": 1
+    },
+    {
+      "word": "accentuate",
+      "gloss": "强调",
+      "first_ch": 1
+    },
+    {
+      "word": "centimeter",
+      "gloss": "厘米",
+      "first_ch": 1
+    },
+    {
+      "word": "curriculum",
+      "gloss": "课程",
+      "first_ch": 1
+    },
+    {
+      "word": "inhabitant",
+      "gloss": "居民",
+      "first_ch": 1
+    },
+    {
+      "word": "litigation",
+      "gloss": "诉讼",
+      "first_ch": 1
+    },
+    {
+      "word": "managerial",
+      "gloss": "管理的",
+      "first_ch": 2
+    },
+    {
+      "word": "microscope",
+      "gloss": "显微镜",
+      "first_ch": 1
+    },
+    {
+      "word": "scientific",
+      "gloss": "科学的",
+      "first_ch": 1
+    },
+    {
+      "word": "stagnation",
+      "gloss": "停滞",
+      "first_ch": 1
+    },
+    {
+      "word": "business school",
+      "gloss": "工商学院",
+      "first_ch": 1
+    }
+  ]
+}

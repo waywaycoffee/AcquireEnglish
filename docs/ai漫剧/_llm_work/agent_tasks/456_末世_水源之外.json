@@ -1,0 +1,2180 @@
+{
+  "file": "456_末世_水源之外.md",
+  "book_id": "word_atlas",
+  "book_title": "爱快情景插画词书",
+  "novel_title": "水源之外",
+  "genre": "末世",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": true,
+          "mark": "【king 国王】"
+        },
+        {
+          "word": "tall",
+          "gloss": "高的",
+          "first": true,
+          "mark": "【tall 高的】"
+        },
+        {
+          "word": "wife",
+          "gloss": "妻子",
+          "first": true,
+          "mark": "【wife 妻子】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": true,
+          "mark": "【mayor 市长】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": true,
+          "mark": "【noise 噪音】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": true,
+          "mark": "【rainy 下雨的】"
+        },
+        {
+          "word": "spain",
+          "gloss": "西班牙",
+          "first": true,
+          "mark": "【spain 西班牙】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": true,
+          "mark": "【gramme 克】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": true,
+          "mark": "【museum 博物馆】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": true,
+          "mark": "【slogan 口号】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": true,
+          "mark": "【worker 工人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休息日",
+          "first": true,
+          "mark": "【day off 休息日】"
+        },
+        {
+          "word": "excited",
+          "gloss": "兴奋的",
+          "first": true,
+          "mark": "【excited 兴奋的】"
+        },
+        {
+          "word": "jogging",
+          "gloss": "慢跑",
+          "first": true,
+          "mark": "【jogging 慢跑】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": true,
+          "mark": "【opinion 意见】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": true,
+          "mark": "【painter 画家】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": true,
+          "mark": "【percent 百分之】"
+        },
+        {
+          "word": "postman",
+          "gloss": "男邮递员",
+          "first": true,
+          "mark": "【postman 男邮递员】"
+        },
+        {
+          "word": "village",
+          "gloss": "村庄",
+          "first": true,
+          "mark": "【village 村庄】"
+        },
+        {
+          "word": "walking",
+          "gloss": "步行",
+          "first": true,
+          "mark": "【walking 步行】"
+        },
+        {
+          "word": "announce",
+          "gloss": "宣布",
+          "first": true,
+          "mark": "【announce 宣布】"
+        },
+        {
+          "word": "computer",
+          "gloss": "计算机",
+          "first": true,
+          "mark": "【computer 计算机】"
+        },
+        {
+          "word": "decision",
+          "gloss": "决定",
+          "first": true,
+          "mark": "【decision 决定】"
+        },
+        {
+          "word": "discover",
+          "gloss": "发现",
+          "first": true,
+          "mark": "【discover 发现】"
+        },
+        {
+          "word": "everyone",
+          "gloss": "每个人",
+          "first": true,
+          "mark": "【everyone 每个人】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": true,
+          "mark": "【hometown 家乡】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": true,
+          "mark": "【postcard 明信片】"
+        },
+        {
+          "word": "swimming",
+          "gloss": "游泳",
+          "first": true,
+          "mark": "【swimming 游泳】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": true,
+          "mark": "【taxpayer 纳税人】"
+        },
+        {
+          "word": "windmill",
+          "gloss": "风车",
+          "first": true,
+          "mark": "【windmill 风车】"
+        },
+        {
+          "word": "beautiful",
+          "gloss": "美丽的",
+          "first": true,
+          "mark": "【beautiful 美丽的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": true,
+          "mark": "【classroom 教室】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "frightened",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【frightened 害怕的】"
+        },
+        {
+          "word": "percentage",
+          "gloss": "百分比",
+          "first": true,
+          "mark": "【percentage 百分比】"
+        },
+        {
+          "word": "protection",
+          "gloss": "保护",
+          "first": true,
+          "mark": "【protection 保护】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": true,
+          "mark": "【fort 堡垒】"
+        },
+        {
+          "word": "sugar",
+          "gloss": "糖",
+          "first": true,
+          "mark": "【sugar 糖】"
+        },
+        {
+          "word": "dancing",
+          "gloss": "跳舞",
+          "first": true,
+          "mark": "【dancing 跳舞】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": true,
+          "mark": "【student 学生】"
+        },
+        {
+          "word": "homepage",
+          "gloss": "网站主页",
+          "first": true,
+          "mark": "【homepage 网站主页】"
+        },
+        {
+          "word": "newspaper",
+          "gloss": "报纸",
+          "first": true,
+          "mark": "【newspaper 报纸】"
+        },
+        {
+          "word": "tall",
+          "gloss": "高的",
+          "first": false,
+          "mark": "tall【高的】"
+        },
+        {
+          "word": "wife",
+          "gloss": "妻子",
+          "first": false,
+          "mark": "wife【妻子】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "spain",
+          "gloss": "西班牙",
+          "first": false,
+          "mark": "spain【西班牙】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "excited",
+          "gloss": "兴奋的",
+          "first": false,
+          "mark": "excited【兴奋的】"
+        },
+        {
+          "word": "jogging",
+          "gloss": "慢跑",
+          "first": false,
+          "mark": "jogging【慢跑】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        },
+        {
+          "word": "postman",
+          "gloss": "男邮递员",
+          "first": false,
+          "mark": "postman【男邮递员】"
+        },
+        {
+          "word": "walking",
+          "gloss": "步行",
+          "first": false,
+          "mark": "walking【步行】"
+        },
+        {
+          "word": "announce",
+          "gloss": "宣布",
+          "first": false,
+          "mark": "announce【宣布】"
+        },
+        {
+          "word": "computer",
+          "gloss": "计算机",
+          "first": false,
+          "mark": "computer【计算机】"
+        },
+        {
+          "word": "decision",
+          "gloss": "决定",
+          "first": false,
+          "mark": "decision【决定】"
+        },
+        {
+          "word": "discover",
+          "gloss": "发现",
+          "first": false,
+          "mark": "discover【发现】"
+        },
+        {
+          "word": "everyone",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everyone【每个人】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "swimming",
+          "gloss": "游泳",
+          "first": false,
+          "mark": "swimming【游泳】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "windmill",
+          "gloss": "风车",
+          "first": false,
+          "mark": "windmill【风车】"
+        },
+        {
+          "word": "beautiful",
+          "gloss": "美丽的",
+          "first": false,
+          "mark": "beautiful【美丽的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "frightened",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "frightened【害怕的】"
+        },
+        {
+          "word": "percentage",
+          "gloss": "百分比",
+          "first": false,
+          "mark": "percentage【百分比】"
+        },
+        {
+          "word": "protection",
+          "gloss": "保护",
+          "first": false,
+          "mark": "protection【保护】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "wife",
+          "gloss": "妻子",
+          "first": false,
+          "mark": "wife【妻子】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "spain",
+          "gloss": "西班牙",
+          "first": false,
+          "mark": "spain【西班牙】"
+        },
+        {
+          "word": "sugar",
+          "gloss": "糖",
+          "first": false,
+          "mark": "sugar【糖】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "dancing",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dancing【跳舞】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休息日",
+          "first": false,
+          "mark": "day off【休息日】"
+        },
+        {
+          "word": "jogging",
+          "gloss": "慢跑",
+          "first": false,
+          "mark": "jogging【慢跑】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        },
+        {
+          "word": "postman",
+          "gloss": "男邮递员",
+          "first": false,
+          "mark": "postman【男邮递员】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "village",
+          "gloss": "村庄",
+          "first": false,
+          "mark": "village【村庄】"
+        },
+        {
+          "word": "announce",
+          "gloss": "宣布",
+          "first": false,
+          "mark": "announce【宣布】"
+        },
+        {
+          "word": "computer",
+          "gloss": "计算机",
+          "first": false,
+          "mark": "computer【计算机】"
+        },
+        {
+          "word": "decision",
+          "gloss": "决定",
+          "first": false,
+          "mark": "decision【决定】"
+        },
+        {
+          "word": "discover",
+          "gloss": "发现",
+          "first": false,
+          "mark": "discover【发现】"
+        },
+        {
+          "word": "everyone",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everyone【每个人】"
+        },
+        {
+          "word": "homepage",
+          "gloss": "网站主页",
+          "first": false,
+          "mark": "homepage【网站主页】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "swimming",
+          "gloss": "游泳",
+          "first": false,
+          "mark": "swimming【游泳】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "windmill",
+          "gloss": "风车",
+          "first": false,
+          "mark": "windmill【风车】"
+        },
+        {
+          "word": "beautiful",
+          "gloss": "美丽的",
+          "first": false,
+          "mark": "beautiful【美丽的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "newspaper",
+          "gloss": "报纸",
+          "first": false,
+          "mark": "newspaper【报纸】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "percentage",
+          "gloss": "百分比",
+          "first": false,
+          "mark": "percentage【百分比】"
+        },
+        {
+          "word": "protection",
+          "gloss": "保护",
+          "first": false,
+          "mark": "protection【保护】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "tall",
+          "gloss": "高的",
+          "first": false,
+          "mark": "tall【高的】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "spain",
+          "gloss": "西班牙",
+          "first": false,
+          "mark": "spain【西班牙】"
+        },
+        {
+          "word": "sugar",
+          "gloss": "糖",
+          "first": false,
+          "mark": "sugar【糖】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "dancing",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dancing【跳舞】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休息日",
+          "first": false,
+          "mark": "day off【休息日】"
+        },
+        {
+          "word": "excited",
+          "gloss": "兴奋的",
+          "first": false,
+          "mark": "excited【兴奋的】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        },
+        {
+          "word": "postman",
+          "gloss": "男邮递员",
+          "first": false,
+          "mark": "postman【男邮递员】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "village",
+          "gloss": "村庄",
+          "first": false,
+          "mark": "village【村庄】"
+        },
+        {
+          "word": "walking",
+          "gloss": "步行",
+          "first": false,
+          "mark": "walking【步行】"
+        },
+        {
+          "word": "computer",
+          "gloss": "计算机",
+          "first": false,
+          "mark": "computer【计算机】"
+        },
+        {
+          "word": "decision",
+          "gloss": "决定",
+          "first": false,
+          "mark": "decision【决定】"
+        },
+        {
+          "word": "discover",
+          "gloss": "发现",
+          "first": false,
+          "mark": "discover【发现】"
+        },
+        {
+          "word": "everyone",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everyone【每个人】"
+        },
+        {
+          "word": "homepage",
+          "gloss": "网站主页",
+          "first": false,
+          "mark": "homepage【网站主页】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "windmill",
+          "gloss": "风车",
+          "first": false,
+          "mark": "windmill【风车】"
+        },
+        {
+          "word": "beautiful",
+          "gloss": "美丽的",
+          "first": false,
+          "mark": "beautiful【美丽的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "newspaper",
+          "gloss": "报纸",
+          "first": false,
+          "mark": "newspaper【报纸】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "frightened",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "frightened【害怕的】"
+        },
+        {
+          "word": "protection",
+          "gloss": "保护",
+          "first": false,
+          "mark": "protection【保护】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "tall",
+          "gloss": "高的",
+          "first": false,
+          "mark": "tall【高的】"
+        },
+        {
+          "word": "wife",
+          "gloss": "妻子",
+          "first": false,
+          "mark": "wife【妻子】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "spain",
+          "gloss": "西班牙",
+          "first": false,
+          "mark": "spain【西班牙】"
+        },
+        {
+          "word": "sugar",
+          "gloss": "糖",
+          "first": false,
+          "mark": "sugar【糖】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "dancing",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dancing【跳舞】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休息日",
+          "first": false,
+          "mark": "day off【休息日】"
+        },
+        {
+          "word": "excited",
+          "gloss": "兴奋的",
+          "first": false,
+          "mark": "excited【兴奋的】"
+        },
+        {
+          "word": "jogging",
+          "gloss": "慢跑",
+          "first": false,
+          "mark": "jogging【慢跑】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        },
+        {
+          "word": "postman",
+          "gloss": "男邮递员",
+          "first": false,
+          "mark": "postman【男邮递员】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "village",
+          "gloss": "村庄",
+          "first": false,
+          "mark": "village【村庄】"
+        },
+        {
+          "word": "walking",
+          "gloss": "步行",
+          "first": false,
+          "mark": "walking【步行】"
+        },
+        {
+          "word": "announce",
+          "gloss": "宣布",
+          "first": false,
+          "mark": "announce【宣布】"
+        },
+        {
+          "word": "decision",
+          "gloss": "决定",
+          "first": false,
+          "mark": "decision【决定】"
+        },
+        {
+          "word": "discover",
+          "gloss": "发现",
+          "first": false,
+          "mark": "discover【发现】"
+        },
+        {
+          "word": "everyone",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everyone【每个人】"
+        },
+        {
+          "word": "homepage",
+          "gloss": "网站主页",
+          "first": false,
+          "mark": "homepage【网站主页】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "swimming",
+          "gloss": "游泳",
+          "first": false,
+          "mark": "swimming【游泳】"
+        },
+        {
+          "word": "windmill",
+          "gloss": "风车",
+          "first": false,
+          "mark": "windmill【风车】"
+        },
+        {
+          "word": "beautiful",
+          "gloss": "美丽的",
+          "first": false,
+          "mark": "beautiful【美丽的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "newspaper",
+          "gloss": "报纸",
+          "first": false,
+          "mark": "newspaper【报纸】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "frightened",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "frightened【害怕的】"
+        },
+        {
+          "word": "percentage",
+          "gloss": "百分比",
+          "first": false,
+          "mark": "percentage【百分比】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "tall",
+          "gloss": "高的",
+          "first": false,
+          "mark": "tall【高的】"
+        },
+        {
+          "word": "wife",
+          "gloss": "妻子",
+          "first": false,
+          "mark": "wife【妻子】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "spain",
+          "gloss": "西班牙",
+          "first": false,
+          "mark": "spain【西班牙】"
+        },
+        {
+          "word": "sugar",
+          "gloss": "糖",
+          "first": false,
+          "mark": "sugar【糖】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "dancing",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dancing【跳舞】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休息日",
+          "first": false,
+          "mark": "day off【休息日】"
+        },
+        {
+          "word": "excited",
+          "gloss": "兴奋的",
+          "first": false,
+          "mark": "excited【兴奋的】"
+        },
+        {
+          "word": "jogging",
+          "gloss": "慢跑",
+          "first": false,
+          "mark": "jogging【慢跑】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        },
+        {
+          "word": "postman",
+          "gloss": "男邮递员",
+          "first": false,
+          "mark": "postman【男邮递员】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "village",
+          "gloss": "村庄",
+          "first": false,
+          "mark": "village【村庄】"
+        },
+        {
+          "word": "walking",
+          "gloss": "步行",
+          "first": false,
+          "mark": "walking【步行】"
+        },
+        {
+          "word": "announce",
+          "gloss": "宣布",
+          "first": false,
+          "mark": "announce【宣布】"
+        },
+        {
+          "word": "computer",
+          "gloss": "计算机",
+          "first": false,
+          "mark": "computer【计算机】"
+        },
+        {
+          "word": "discover",
+          "gloss": "发现",
+          "first": false,
+          "mark": "discover【发现】"
+        },
+        {
+          "word": "everyone",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everyone【每个人】"
+        },
+        {
+          "word": "homepage",
+          "gloss": "网站主页",
+          "first": false,
+          "mark": "homepage【网站主页】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "swimming",
+          "gloss": "游泳",
+          "first": false,
+          "mark": "swimming【游泳】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "beautiful",
+          "gloss": "美丽的",
+          "first": false,
+          "mark": "beautiful【美丽的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "newspaper",
+          "gloss": "报纸",
+          "first": false,
+          "mark": "newspaper【报纸】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "frightened",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "frightened【害怕的】"
+        },
+        {
+          "word": "percentage",
+          "gloss": "百分比",
+          "first": false,
+          "mark": "percentage【百分比】"
+        },
+        {
+          "word": "protection",
+          "gloss": "保护",
+          "first": false,
+          "mark": "protection【保护】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "tall",
+          "gloss": "高的",
+          "first": false,
+          "mark": "tall【高的】"
+        },
+        {
+          "word": "wife",
+          "gloss": "妻子",
+          "first": false,
+          "mark": "wife【妻子】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "spain",
+          "gloss": "西班牙",
+          "first": false,
+          "mark": "spain【西班牙】"
+        },
+        {
+          "word": "sugar",
+          "gloss": "糖",
+          "first": false,
+          "mark": "sugar【糖】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "dancing",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dancing【跳舞】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休息日",
+          "first": false,
+          "mark": "day off【休息日】"
+        },
+        {
+          "word": "excited",
+          "gloss": "兴奋的",
+          "first": false,
+          "mark": "excited【兴奋的】"
+        },
+        {
+          "word": "jogging",
+          "gloss": "慢跑",
+          "first": false,
+          "mark": "jogging【慢跑】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "postman",
+          "gloss": "男邮递员",
+          "first": false,
+          "mark": "postman【男邮递员】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "village",
+          "gloss": "村庄",
+          "first": false,
+          "mark": "village【村庄】"
+        },
+        {
+          "word": "walking",
+          "gloss": "步行",
+          "first": false,
+          "mark": "walking【步行】"
+        },
+        {
+          "word": "announce",
+          "gloss": "宣布",
+          "first": false,
+          "mark": "announce【宣布】"
+        },
+        {
+          "word": "computer",
+          "gloss": "计算机",
+          "first": false,
+          "mark": "computer【计算机】"
+        },
+        {
+          "word": "decision",
+          "gloss": "决定",
+          "first": false,
+          "mark": "decision【决定】"
+        },
+        {
+          "word": "everyone",
+          "gloss": "每个人",
+          "first": false,
+          "mark": "everyone【每个人】"
+        },
+        {
+          "word": "homepage",
+          "gloss": "网站主页",
+          "first": false,
+          "mark": "homepage【网站主页】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "swimming",
+          "gloss": "游泳",
+          "first": false,
+          "mark": "swimming【游泳】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "windmill",
+          "gloss": "风车",
+          "first": false,
+          "mark": "windmill【风车】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "newspaper",
+          "gloss": "报纸",
+          "first": false,
+          "mark": "newspaper【报纸】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "frightened",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "frightened【害怕的】"
+        },
+        {
+          "word": "percentage",
+          "gloss": "百分比",
+          "first": false,
+          "mark": "percentage【百分比】"
+        },
+        {
+          "word": "protection",
+          "gloss": "保护",
+          "first": false,
+          "mark": "protection【保护】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "fort",
+          "gloss": "堡垒",
+          "first": false,
+          "mark": "fort【堡垒】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "tall",
+          "gloss": "高的",
+          "first": false,
+          "mark": "tall【高的】"
+        },
+        {
+          "word": "wife",
+          "gloss": "妻子",
+          "first": false,
+          "mark": "wife【妻子】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "rainy",
+          "gloss": "下雨的",
+          "first": false,
+          "mark": "rainy【下雨的】"
+        },
+        {
+          "word": "sugar",
+          "gloss": "糖",
+          "first": false,
+          "mark": "sugar【糖】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "dancing",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dancing【跳舞】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休息日",
+          "first": false,
+          "mark": "day off【休息日】"
+        },
+        {
+          "word": "excited",
+          "gloss": "兴奋的",
+          "first": false,
+          "mark": "excited【兴奋的】"
+        },
+        {
+          "word": "jogging",
+          "gloss": "慢跑",
+          "first": false,
+          "mark": "jogging【慢跑】"
+        },
+        {
+          "word": "opinion",
+          "gloss": "意见",
+          "first": false,
+          "mark": "opinion【意见】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        },
+        {
+          "word": "student",
+          "gloss": "学生",
+          "first": false,
+          "mark": "student【学生】"
+        },
+        {
+          "word": "village",
+          "gloss": "村庄",
+          "first": false,
+          "mark": "village【村庄】"
+        },
+        {
+          "word": "walking",
+          "gloss": "步行",
+          "first": false,
+          "mark": "walking【步行】"
+        },
+        {
+          "word": "announce",
+          "gloss": "宣布",
+          "first": false,
+          "mark": "announce【宣布】"
+        },
+        {
+          "word": "computer",
+          "gloss": "计算机",
+          "first": false,
+          "mark": "computer【计算机】"
+        },
+        {
+          "word": "decision",
+          "gloss": "决定",
+          "first": false,
+          "mark": "decision【决定】"
+        },
+        {
+          "word": "discover",
+          "gloss": "发现",
+          "first": false,
+          "mark": "discover【发现】"
+        },
+        {
+          "word": "homepage",
+          "gloss": "网站主页",
+          "first": false,
+          "mark": "homepage【网站主页】"
+        },
+        {
+          "word": "hometown",
+          "gloss": "家乡",
+          "first": false,
+          "mark": "hometown【家乡】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "swimming",
+          "gloss": "游泳",
+          "first": false,
+          "mark": "swimming【游泳】"
+        },
+        {
+          "word": "taxpayer",
+          "gloss": "纳税人",
+          "first": false,
+          "mark": "taxpayer【纳税人】"
+        },
+        {
+          "word": "windmill",
+          "gloss": "风车",
+          "first": false,
+          "mark": "windmill【风车】"
+        },
+        {
+          "word": "beautiful",
+          "gloss": "美丽的",
+          "first": false,
+          "mark": "beautiful【美丽的】"
+        },
+        {
+          "word": "newspaper",
+          "gloss": "报纸",
+          "first": false,
+          "mark": "newspaper【报纸】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "frightened",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "frightened【害怕的】"
+        },
+        {
+          "word": "percentage",
+          "gloss": "百分比",
+          "first": false,
+          "mark": "percentage【百分比】"
+        },
+        {
+          "word": "protection",
+          "gloss": "保护",
+          "first": false,
+          "mark": "protection【保护】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "fort",
+      "gloss": "堡垒",
+      "first_ch": 2
+    },
+    {
+      "word": "king",
+      "gloss": "国王",
+      "first_ch": 1
+    },
+    {
+      "word": "tall",
+      "gloss": "高的",
+      "first_ch": 1
+    },
+    {
+      "word": "wife",
+      "gloss": "妻子",
+      "first_ch": 1
+    },
+    {
+      "word": "mayor",
+      "gloss": "市长",
+      "first_ch": 1
+    },
+    {
+      "word": "noise",
+      "gloss": "噪音",
+      "first_ch": 1
+    },
+    {
+      "word": "rainy",
+      "gloss": "下雨的",
+      "first_ch": 1
+    },
+    {
+      "word": "spain",
+      "gloss": "西班牙",
+      "first_ch": 1
+    },
+    {
+      "word": "sugar",
+      "gloss": "糖",
+      "first_ch": 2
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "gramme",
+      "gloss": "克",
+      "first_ch": 1
+    },
+    {
+      "word": "museum",
+      "gloss": "博物馆",
+      "first_ch": 1
+    },
+    {
+      "word": "slogan",
+      "gloss": "口号",
+      "first_ch": 1
+    },
+    {
+      "word": "worker",
+      "gloss": "工人",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "dancing",
+      "gloss": "跳舞",
+      "first_ch": 2
+    },
+    {
+      "word": "day off",
+      "gloss": "休息日",
+      "first_ch": 1
+    },
+    {
+      "word": "excited",
+      "gloss": "兴奋的",
+      "first_ch": 1
+    },
+    {
+      "word": "jogging",
+      "gloss": "慢跑",
+      "first_ch": 1
+    },
+    {
+      "word": "opinion",
+      "gloss": "意见",
+      "first_ch": 1
+    },
+    {
+      "word": "painter",
+      "gloss": "画家",
+      "first_ch": 1
+    },
+    {
+      "word": "percent",
+      "gloss": "百分之",
+      "first_ch": 1
+    },
+    {
+      "word": "postman",
+      "gloss": "男邮递员",
+      "first_ch": 1
+    },
+    {
+      "word": "student",
+      "gloss": "学生",
+      "first_ch": 2
+    },
+    {
+      "word": "village",
+      "gloss": "村庄",
+      "first_ch": 1
+    },
+    {
+      "word": "walking",
+      "gloss": "步行",
+      "first_ch": 1
+    },
+    {
+      "word": "announce",
+      "gloss": "宣布",
+      "first_ch": 1
+    },
+    {
+      "word": "computer",
+      "gloss": "计算机",
+      "first_ch": 1
+    },
+    {
+      "word": "decision",
+      "gloss": "决定",
+      "first_ch": 1
+    },
+    {
+      "word": "discover",
+      "gloss": "发现",
+      "first_ch": 1
+    },
+    {
+      "word": "everyone",
+      "gloss": "每个人",
+      "first_ch": 1
+    },
+    {
+      "word": "homepage",
+      "gloss": "网站主页",
+      "first_ch": 2
+    },
+    {
+      "word": "hometown",
+      "gloss": "家乡",
+      "first_ch": 1
+    },
+    {
+      "word": "postcard",
+      "gloss": "明信片",
+      "first_ch": 1
+    },
+    {
+      "word": "swimming",
+      "gloss": "游泳",
+      "first_ch": 1
+    },
+    {
+      "word": "taxpayer",
+      "gloss": "纳税人",
+      "first_ch": 1
+    },
+    {
+      "word": "windmill",
+      "gloss": "风车",
+      "first_ch": 1
+    },
+    {
+      "word": "beautiful",
+      "gloss": "美丽的",
+      "first_ch": 1
+    },
+    {
+      "word": "classroom",
+      "gloss": "教室",
+      "first_ch": 1
+    },
+    {
+      "word": "newspaper",
+      "gloss": "报纸",
+      "first_ch": 2
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 1
+    },
+    {
+      "word": "frightened",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "percentage",
+      "gloss": "百分比",
+      "first_ch": 1
+    },
+    {
+      "word": "protection",
+      "gloss": "保护",
+      "first_ch": 1
+    }
+  ]
+}

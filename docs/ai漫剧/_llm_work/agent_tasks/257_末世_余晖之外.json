@@ -1,0 +1,2180 @@
+{
+  "file": "257_末世_余晖之外.md",
+  "book_id": "lilinji_69b7b4e2156bda0e",
+  "book_title": "全国大学生英语竞赛必背词汇8000",
+  "novel_title": "余晖之外",
+  "genre": "末世",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": true,
+          "mark": "【april 四月】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": true,
+          "mark": "【bible 有权威的书】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": true,
+          "mark": "【fiber 纤维】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": true,
+          "mark": "【jeans 牛仔裤】"
+        },
+        {
+          "word": "litre",
+          "gloss": "公升",
+          "first": true,
+          "mark": "【litre 公升】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": true,
+          "mark": "【march 三月】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": true,
+          "mark": "【mayor 市长】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": true,
+          "mark": "【friday 星期五】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": true,
+          "mark": "【gramme 克】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": true,
+          "mark": "【labour 工党】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": true,
+          "mark": "【oxygen 氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": true,
+          "mark": "【phrase 短语】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": true,
+          "mark": "【waiter 服务员】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": true,
+          "mark": "【comrade 同志】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": true,
+          "mark": "【confine 界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【include 包含】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": true,
+          "mark": "【seagull 海鸥】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": true,
+          "mark": "【sunrise 日出】"
+        },
+        {
+          "word": "thermos",
+          "gloss": "热水瓶",
+          "first": true,
+          "mark": "【thermos 热水瓶】"
+        },
+        {
+          "word": "voltage",
+          "gloss": "电压",
+          "first": true,
+          "mark": "【voltage 电压】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": true,
+          "mark": "【definite 一定的】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": true,
+          "mark": "【dynamics 动力学】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": true,
+          "mark": "【firewood 柴火】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": true,
+          "mark": "【mosquito 蚊子】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": true,
+          "mark": "【salesman 推销员】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": true,
+          "mark": "【sunlight 日光】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminium 铝】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": true,
+          "mark": "【colleague 同事】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": true,
+          "mark": "【exemplify 例证】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": true,
+          "mark": "【fortnight 两星期】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": true,
+          "mark": "【physician 医师】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": true,
+          "mark": "【spokesman 发言人】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": true,
+          "mark": "【accordance 一致】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": true,
+          "mark": "【dictionary 字典】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": true,
+          "mark": "【mainstream 主流】"
+        },
+        {
+          "word": "microphone",
+          "gloss": "扩音器",
+          "first": true,
+          "mark": "【microphone 扩音器】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": true,
+          "mark": "【prosperity 繁荣】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": true,
+          "mark": "【exam 考试】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": true,
+          "mark": "【ratio 比率】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": true,
+          "mark": "【tonight 今晚】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": true,
+          "mark": "【textbook 教科书】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "相反地",
+          "first": true,
+          "mark": "【conversely 相反地】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "litre",
+          "gloss": "公升",
+          "first": false,
+          "mark": "litre【公升】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "thermos",
+          "gloss": "热水瓶",
+          "first": false,
+          "mark": "thermos【热水瓶】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "microphone",
+          "gloss": "扩音器",
+          "first": false,
+          "mark": "microphone【扩音器】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "litre",
+          "gloss": "公升",
+          "first": false,
+          "mark": "litre【公升】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "thermos",
+          "gloss": "热水瓶",
+          "first": false,
+          "mark": "thermos【热水瓶】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "voltage",
+          "gloss": "电压",
+          "first": false,
+          "mark": "voltage【电压】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "相反地",
+          "first": false,
+          "mark": "conversely【相反地】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "microphone",
+          "gloss": "扩音器",
+          "first": false,
+          "mark": "microphone【扩音器】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "litre",
+          "gloss": "公升",
+          "first": false,
+          "mark": "litre【公升】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "thermos",
+          "gloss": "热水瓶",
+          "first": false,
+          "mark": "thermos【热水瓶】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "voltage",
+          "gloss": "电压",
+          "first": false,
+          "mark": "voltage【电压】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "相反地",
+          "first": false,
+          "mark": "conversely【相反地】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "litre",
+          "gloss": "公升",
+          "first": false,
+          "mark": "litre【公升】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "thermos",
+          "gloss": "热水瓶",
+          "first": false,
+          "mark": "thermos【热水瓶】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "voltage",
+          "gloss": "电压",
+          "first": false,
+          "mark": "voltage【电压】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "相反地",
+          "first": false,
+          "mark": "conversely【相反地】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "microphone",
+          "gloss": "扩音器",
+          "first": false,
+          "mark": "microphone【扩音器】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "thermos",
+          "gloss": "热水瓶",
+          "first": false,
+          "mark": "thermos【热水瓶】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "voltage",
+          "gloss": "电压",
+          "first": false,
+          "mark": "voltage【电压】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "相反地",
+          "first": false,
+          "mark": "conversely【相反地】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "microphone",
+          "gloss": "扩音器",
+          "first": false,
+          "mark": "microphone【扩音器】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "litre",
+          "gloss": "公升",
+          "first": false,
+          "mark": "litre【公升】"
+        },
+        {
+          "word": "mayor",
+          "gloss": "市长",
+          "first": false,
+          "mark": "mayor【市长】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "thermos",
+          "gloss": "热水瓶",
+          "first": false,
+          "mark": "thermos【热水瓶】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "voltage",
+          "gloss": "电压",
+          "first": false,
+          "mark": "voltage【电压】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "相反地",
+          "first": false,
+          "mark": "conversely【相反地】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "microphone",
+          "gloss": "扩音器",
+          "first": false,
+          "mark": "microphone【扩音器】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "bible",
+          "gloss": "有权威的书",
+          "first": false,
+          "mark": "bible【有权威的书】"
+        },
+        {
+          "word": "fiber",
+          "gloss": "纤维",
+          "first": false,
+          "mark": "fiber【纤维】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "litre",
+          "gloss": "公升",
+          "first": false,
+          "mark": "litre【公升】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "sunrise",
+          "gloss": "日出",
+          "first": false,
+          "mark": "sunrise【日出】"
+        },
+        {
+          "word": "tonight",
+          "gloss": "今晚",
+          "first": false,
+          "mark": "tonight【今晚】"
+        },
+        {
+          "word": "voltage",
+          "gloss": "电压",
+          "first": false,
+          "mark": "voltage【电压】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "dynamics",
+          "gloss": "动力学",
+          "first": false,
+          "mark": "dynamics【动力学】"
+        },
+        {
+          "word": "firewood",
+          "gloss": "柴火",
+          "first": false,
+          "mark": "firewood【柴火】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "textbook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "textbook【教科书】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "colleague",
+          "gloss": "同事",
+          "first": false,
+          "mark": "colleague【同事】"
+        },
+        {
+          "word": "exemplify",
+          "gloss": "例证",
+          "first": false,
+          "mark": "exemplify【例证】"
+        },
+        {
+          "word": "fortnight",
+          "gloss": "两星期",
+          "first": false,
+          "mark": "fortnight【两星期】"
+        },
+        {
+          "word": "physician",
+          "gloss": "医师",
+          "first": false,
+          "mark": "physician【医师】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "conversely",
+          "gloss": "相反地",
+          "first": false,
+          "mark": "conversely【相反地】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "microphone",
+          "gloss": "扩音器",
+          "first": false,
+          "mark": "microphone【扩音器】"
+        },
+        {
+          "word": "prosperity",
+          "gloss": "繁荣",
+          "first": false,
+          "mark": "prosperity【繁荣】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "exam",
+      "gloss": "考试",
+      "first_ch": 2
+    },
+    {
+      "word": "april",
+      "gloss": "四月",
+      "first_ch": 1
+    },
+    {
+      "word": "bible",
+      "gloss": "有权威的书",
+      "first_ch": 1
+    },
+    {
+      "word": "fiber",
+      "gloss": "纤维",
+      "first_ch": 1
+    },
+    {
+      "word": "jeans",
+      "gloss": "牛仔裤",
+      "first_ch": 1
+    },
+    {
+      "word": "litre",
+      "gloss": "公升",
+      "first_ch": 1
+    },
+    {
+      "word": "march",
+      "gloss": "三月",
+      "first_ch": 1
+    },
+    {
+      "word": "mayor",
+      "gloss": "市长",
+      "first_ch": 1
+    },
+    {
+      "word": "ratio",
+      "gloss": "比率",
+      "first_ch": 2
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 1
+    },
+    {
+      "word": "friday",
+      "gloss": "星期五",
+      "first_ch": 1
+    },
+    {
+      "word": "gramme",
+      "gloss": "克",
+      "first_ch": 1
+    },
+    {
+      "word": "labour",
+      "gloss": "工党",
+      "first_ch": 1
+    },
+    {
+      "word": "oxygen",
+      "gloss": "氧气",
+      "first_ch": 1
+    },
+    {
+      "word": "phrase",
+      "gloss": "短语",
+      "first_ch": 1
+    },
+    {
+      "word": "waiter",
+      "gloss": "服务员",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 2
+    },
+    {
+      "word": "comrade",
+      "gloss": "同志",
+      "first_ch": 1
+    },
+    {
+      "word": "confine",
+      "gloss": "界限",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "include",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "seagull",
+      "gloss": "海鸥",
+      "first_ch": 1
+    },
+    {
+      "word": "sunrise",
+      "gloss": "日出",
+      "first_ch": 1
+    },
+    {
+      "word": "thermos",
+      "gloss": "热水瓶",
+      "first_ch": 1
+    },
+    {
+      "word": "tonight",
+      "gloss": "今晚",
+      "first_ch": 2
+    },
+    {
+      "word": "voltage",
+      "gloss": "电压",
+      "first_ch": 1
+    },
+    {
+      "word": "definite",
+      "gloss": "一定的",
+      "first_ch": 1
+    },
+    {
+      "word": "dynamics",
+      "gloss": "动力学",
+      "first_ch": 1
+    },
+    {
+      "word": "firewood",
+      "gloss": "柴火",
+      "first_ch": 1
+    },
+    {
+      "word": "mosquito",
+      "gloss": "蚊子",
+      "first_ch": 1
+    },
+    {
+      "word": "salesman",
+      "gloss": "推销员",
+      "first_ch": 1
+    },
+    {
+      "word": "sunlight",
+      "gloss": "日光",
+      "first_ch": 1
+    },
+    {
+      "word": "textbook",
+      "gloss": "教科书",
+      "first_ch": 2
+    },
+    {
+      "word": "aluminium",
+      "gloss": "铝",
+      "first_ch": 1
+    },
+    {
+      "word": "colleague",
+      "gloss": "同事",
+      "first_ch": 1
+    },
+    {
+      "word": "exemplify",
+      "gloss": "例证",
+      "first_ch": 1
+    },
+    {
+      "word": "fortnight",
+      "gloss": "两星期",
+      "first_ch": 1
+    },
+    {
+      "word": "physician",
+      "gloss": "医师",
+      "first_ch": 1
+    },
+    {
+      "word": "spokesman",
+      "gloss": "发言人",
+      "first_ch": 1
+    },
+    {
+      "word": "accordance",
+      "gloss": "一致",
+      "first_ch": 1
+    },
+    {
+      "word": "conversely",
+      "gloss": "相反地",
+      "first_ch": 2
+    },
+    {
+      "word": "dictionary",
+      "gloss": "字典",
+      "first_ch": 1
+    },
+    {
+      "word": "mainstream",
+      "gloss": "主流",
+      "first_ch": 1
+    },
+    {
+      "word": "microphone",
+      "gloss": "扩音器",
+      "first_ch": 1
+    },
+    {
+      "word": "prosperity",
+      "gloss": "繁荣",
+      "first_ch": 1
+    }
+  ]
+}

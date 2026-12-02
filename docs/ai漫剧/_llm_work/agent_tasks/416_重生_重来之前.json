@@ -1,0 +1,4342 @@
+{
+  "file": "416_重生_重来之前.md",
+  "book_id": "lilinji_f0625c53a7930122",
+  "book_title": "2019考博词汇周计划",
+  "novel_title": "重来之前",
+  "genre": "重生",
+  "level": "C2",
+  "cap": 80,
+  "target_words": 91,
+  "actual_words": 91,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【bury 埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": true,
+          "mark": "【chef 厨师】"
+        },
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": true,
+          "mark": "【fate 命运】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": true,
+          "mark": "【herb 香草】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": true,
+          "mark": "【norm 标准】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": true,
+          "mark": "【poet 诗人】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": true,
+          "mark": "【tiny 微小的】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": true,
+          "mark": "【week 周】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": true,
+          "mark": "【atlas 地图集】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": true,
+          "mark": "【delta 三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": true,
+          "mark": "【equip 装备】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": true,
+          "mark": "【money 钱】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": true,
+          "mark": "【negro 黑人】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": true,
+          "mark": "【owner 所有者】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": true,
+          "mark": "【ratio 比率】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": true,
+          "mark": "【river 河】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": true,
+          "mark": "【theft 盗窃】"
+        },
+        {
+          "word": "thigh",
+          "gloss": "大腿",
+          "first": true,
+          "mark": "【thigh 大腿】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": true,
+          "mark": "【waist 腰】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": true,
+          "mark": "【chilly 寒冷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": true,
+          "mark": "【easter 复活节】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【injure 伤害】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": true,
+          "mark": "【locust 蝗虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": true,
+          "mark": "【meadow 草地】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": true,
+          "mark": "【museum 博物馆】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": true,
+          "mark": "【phrase 短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": true,
+          "mark": "【planet 行星】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": true,
+          "mark": "【shorts 短裤】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": true,
+          "mark": "【street 街道】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": true,
+          "mark": "【sunday 星期日】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": true,
+          "mark": "【typist 打字员】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": true,
+          "mark": "【window 窗】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": true,
+          "mark": "【coastal 沿海的】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": true,
+          "mark": "【comrade 同志】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": true,
+          "mark": "【cyclist 骑自行车的人】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": true,
+          "mark": "【daytime 日间】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": true,
+          "mark": "【dolphin 海豚】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": true,
+          "mark": "【dustbin 垃圾箱】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": true,
+          "mark": "【dweller 居民】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": true,
+          "mark": "【envious 羡慕的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": true,
+          "mark": "【foolish 愚蠢的】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": true,
+          "mark": "【haircut 理发】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": true,
+          "mark": "【january 一月】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": true,
+          "mark": "【manager 经理】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": true,
+          "mark": "【october 十月】"
+        },
+        {
+          "word": "patriot",
+          "gloss": "爱国者",
+          "first": true,
+          "mark": "【patriot 爱国者】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": true,
+          "mark": "【snowman 雪人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": true,
+          "mark": "【teacher 教师】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": true,
+          "mark": "【tractor 拖拉机】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": true,
+          "mark": "【tuition 学费】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": true,
+          "mark": "【yoghurt 酸奶】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": true,
+          "mark": "【anything 任何事】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": true,
+          "mark": "【basement 地下室】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【brochure 手册】"
+        },
+        {
+          "word": "coworker",
+          "gloss": "同事",
+          "first": true,
+          "mark": "【coworker 同事】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": true,
+          "mark": "【definite 一定的】"
+        },
+        {
+          "word": "heredity",
+          "gloss": "遗传",
+          "first": true,
+          "mark": "【heredity 遗传】"
+        },
+        {
+          "word": "landmine",
+          "gloss": "地雷",
+          "first": true,
+          "mark": "【landmine 地雷】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": true,
+          "mark": "【ministry 部门】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": true,
+          "mark": "【monetary 货币的】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": true,
+          "mark": "【postcard 明信片】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": true,
+          "mark": "【prohibit 阻止】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": true,
+          "mark": "【religion 宗教】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": true,
+          "mark": "【salesman 推销员】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": true,
+          "mark": "【afternoon 午后】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": true,
+          "mark": "【architect 建筑师】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": true,
+          "mark": "【chopstick 筷子】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": true,
+          "mark": "【expensive 昂贵的】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": true,
+          "mark": "【housewife 家庭主妇】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": true,
+          "mark": "【hurricane 飓风】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": true,
+          "mark": "【sometimes 有时】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": true,
+          "mark": "【difficulty 困难】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": true,
+          "mark": "【legislator 立法者】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": true,
+          "mark": "【scientific 科学的】"
+        },
+        {
+          "word": "standpoint",
+          "gloss": "立场",
+          "first": true,
+          "mark": "【standpoint 立场】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": true,
+          "mark": "【asia 亚洲】"
+        },
+        {
+          "word": "watt",
+          "gloss": "瓦特",
+          "first": true,
+          "mark": "【watt 瓦特】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": true,
+          "mark": "【penny 分】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": true,
+          "mark": "【friday 星期五】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": true,
+          "mark": "【seldom 很少】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": true,
+          "mark": "【careful 仔细的】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": true,
+          "mark": "【emperor 皇帝】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": true,
+          "mark": "【pronoun 代词】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": true,
+          "mark": "【bookmark 书签】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": true,
+          "mark": "【paradise 天堂】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": true,
+          "mark": "【crocodile 鳄鱼】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": true,
+          "mark": "【mainstream 主流】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "thigh",
+          "gloss": "大腿",
+          "first": false,
+          "mark": "thigh【大腿】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "patriot",
+          "gloss": "爱国者",
+          "first": false,
+          "mark": "patriot【爱国者】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "coworker",
+          "gloss": "同事",
+          "first": false,
+          "mark": "coworker【同事】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "heredity",
+          "gloss": "遗传",
+          "first": false,
+          "mark": "heredity【遗传】"
+        },
+        {
+          "word": "landmine",
+          "gloss": "地雷",
+          "first": false,
+          "mark": "landmine【地雷】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        },
+        {
+          "word": "standpoint",
+          "gloss": "立场",
+          "first": false,
+          "mark": "standpoint【立场】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "watt",
+          "gloss": "瓦特",
+          "first": false,
+          "mark": "watt【瓦特】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "thigh",
+          "gloss": "大腿",
+          "first": false,
+          "mark": "thigh【大腿】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "patriot",
+          "gloss": "爱国者",
+          "first": false,
+          "mark": "patriot【爱国者】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "heredity",
+          "gloss": "遗传",
+          "first": false,
+          "mark": "heredity【遗传】"
+        },
+        {
+          "word": "landmine",
+          "gloss": "地雷",
+          "first": false,
+          "mark": "landmine【地雷】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "watt",
+          "gloss": "瓦特",
+          "first": false,
+          "mark": "watt【瓦特】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "thigh",
+          "gloss": "大腿",
+          "first": false,
+          "mark": "thigh【大腿】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "patriot",
+          "gloss": "爱国者",
+          "first": false,
+          "mark": "patriot【爱国者】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "coworker",
+          "gloss": "同事",
+          "first": false,
+          "mark": "coworker【同事】"
+        },
+        {
+          "word": "heredity",
+          "gloss": "遗传",
+          "first": false,
+          "mark": "heredity【遗传】"
+        },
+        {
+          "word": "landmine",
+          "gloss": "地雷",
+          "first": false,
+          "mark": "landmine【地雷】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "standpoint",
+          "gloss": "立场",
+          "first": false,
+          "mark": "standpoint【立场】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "watt",
+          "gloss": "瓦特",
+          "first": false,
+          "mark": "watt【瓦特】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "patriot",
+          "gloss": "爱国者",
+          "first": false,
+          "mark": "patriot【爱国者】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "coworker",
+          "gloss": "同事",
+          "first": false,
+          "mark": "coworker【同事】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "landmine",
+          "gloss": "地雷",
+          "first": false,
+          "mark": "landmine【地雷】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "standpoint",
+          "gloss": "立场",
+          "first": false,
+          "mark": "standpoint【立场】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "watt",
+          "gloss": "瓦特",
+          "first": false,
+          "mark": "watt【瓦特】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "thigh",
+          "gloss": "大腿",
+          "first": false,
+          "mark": "thigh【大腿】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "patriot",
+          "gloss": "爱国者",
+          "first": false,
+          "mark": "patriot【爱国者】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "coworker",
+          "gloss": "同事",
+          "first": false,
+          "mark": "coworker【同事】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "heredity",
+          "gloss": "遗传",
+          "first": false,
+          "mark": "heredity【遗传】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "standpoint",
+          "gloss": "立场",
+          "first": false,
+          "mark": "standpoint【立场】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "tiny",
+          "gloss": "微小的",
+          "first": false,
+          "mark": "tiny【微小的】"
+        },
+        {
+          "word": "watt",
+          "gloss": "瓦特",
+          "first": false,
+          "mark": "watt【瓦特】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "thigh",
+          "gloss": "大腿",
+          "first": false,
+          "mark": "thigh【大腿】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "dweller",
+          "gloss": "居民",
+          "first": false,
+          "mark": "dweller【居民】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "patriot",
+          "gloss": "爱国者",
+          "first": false,
+          "mark": "patriot【爱国者】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "coworker",
+          "gloss": "同事",
+          "first": false,
+          "mark": "coworker【同事】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "heredity",
+          "gloss": "遗传",
+          "first": false,
+          "mark": "heredity【遗传】"
+        },
+        {
+          "word": "landmine",
+          "gloss": "地雷",
+          "first": false,
+          "mark": "landmine【地雷】"
+        },
+        {
+          "word": "monetary",
+          "gloss": "货币的",
+          "first": false,
+          "mark": "monetary【货币的】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "chopstick",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopstick【筷子】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "legislator",
+          "gloss": "立法者",
+          "first": false,
+          "mark": "legislator【立法者】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "standpoint",
+          "gloss": "立场",
+          "first": false,
+          "mark": "standpoint【立场】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "asia",
+          "gloss": "亚洲",
+          "first": false,
+          "mark": "asia【亚洲】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "fate",
+          "gloss": "命运",
+          "first": false,
+          "mark": "fate【命运】"
+        },
+        {
+          "word": "herb",
+          "gloss": "香草",
+          "first": false,
+          "mark": "herb【香草】"
+        },
+        {
+          "word": "norm",
+          "gloss": "标准",
+          "first": false,
+          "mark": "norm【标准】"
+        },
+        {
+          "word": "poet",
+          "gloss": "诗人",
+          "first": false,
+          "mark": "poet【诗人】"
+        },
+        {
+          "word": "watt",
+          "gloss": "瓦特",
+          "first": false,
+          "mark": "watt【瓦特】"
+        },
+        {
+          "word": "week",
+          "gloss": "周",
+          "first": false,
+          "mark": "week【周】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "money",
+          "gloss": "钱",
+          "first": false,
+          "mark": "money【钱】"
+        },
+        {
+          "word": "negro",
+          "gloss": "黑人",
+          "first": false,
+          "mark": "negro【黑人】"
+        },
+        {
+          "word": "penny",
+          "gloss": "分",
+          "first": false,
+          "mark": "penny【分】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "theft",
+          "gloss": "盗窃",
+          "first": false,
+          "mark": "theft【盗窃】"
+        },
+        {
+          "word": "thigh",
+          "gloss": "大腿",
+          "first": false,
+          "mark": "thigh【大腿】"
+        },
+        {
+          "word": "waist",
+          "gloss": "腰",
+          "first": false,
+          "mark": "waist【腰】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "comrade",
+          "gloss": "同志",
+          "first": false,
+          "mark": "comrade【同志】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "daytime",
+          "gloss": "日间",
+          "first": false,
+          "mark": "daytime【日间】"
+        },
+        {
+          "word": "dolphin",
+          "gloss": "海豚",
+          "first": false,
+          "mark": "dolphin【海豚】"
+        },
+        {
+          "word": "dustbin",
+          "gloss": "垃圾箱",
+          "first": false,
+          "mark": "dustbin【垃圾箱】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "envious",
+          "gloss": "羡慕的",
+          "first": false,
+          "mark": "envious【羡慕的】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "january",
+          "gloss": "一月",
+          "first": false,
+          "mark": "january【一月】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "october",
+          "gloss": "十月",
+          "first": false,
+          "mark": "october【十月】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "snowman",
+          "gloss": "雪人",
+          "first": false,
+          "mark": "snowman【雪人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "tractor",
+          "gloss": "拖拉机",
+          "first": false,
+          "mark": "tractor【拖拉机】"
+        },
+        {
+          "word": "tuition",
+          "gloss": "学费",
+          "first": false,
+          "mark": "tuition【学费】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "anything",
+          "gloss": "任何事",
+          "first": false,
+          "mark": "anything【任何事】"
+        },
+        {
+          "word": "bookmark",
+          "gloss": "书签",
+          "first": false,
+          "mark": "bookmark【书签】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "coworker",
+          "gloss": "同事",
+          "first": false,
+          "mark": "coworker【同事】"
+        },
+        {
+          "word": "definite",
+          "gloss": "一定的",
+          "first": false,
+          "mark": "definite【一定的】"
+        },
+        {
+          "word": "heredity",
+          "gloss": "遗传",
+          "first": false,
+          "mark": "heredity【遗传】"
+        },
+        {
+          "word": "landmine",
+          "gloss": "地雷",
+          "first": false,
+          "mark": "landmine【地雷】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "paradise",
+          "gloss": "天堂",
+          "first": false,
+          "mark": "paradise【天堂】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "prohibit",
+          "gloss": "阻止",
+          "first": false,
+          "mark": "prohibit【阻止】"
+        },
+        {
+          "word": "religion",
+          "gloss": "宗教",
+          "first": false,
+          "mark": "religion【宗教】"
+        },
+        {
+          "word": "salesman",
+          "gloss": "推销员",
+          "first": false,
+          "mark": "salesman【推销员】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "crocodile",
+          "gloss": "鳄鱼",
+          "first": false,
+          "mark": "crocodile【鳄鱼】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "hurricane",
+          "gloss": "飓风",
+          "first": false,
+          "mark": "hurricane【飓风】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "difficulty",
+          "gloss": "困难",
+          "first": false,
+          "mark": "difficulty【困难】"
+        },
+        {
+          "word": "mainstream",
+          "gloss": "主流",
+          "first": false,
+          "mark": "mainstream【主流】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "standpoint",
+          "gloss": "立场",
+          "first": false,
+          "mark": "standpoint【立场】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "asia",
+      "gloss": "亚洲",
+      "first_ch": 2
+    },
+    {
+      "word": "bury",
+      "gloss": "埋葬",
+      "first_ch": 1
+    },
+    {
+      "word": "chef",
+      "gloss": "厨师",
+      "first_ch": 1
+    },
+    {
+      "word": "fate",
+      "gloss": "命运",
+      "first_ch": 1
+    },
+    {
+      "word": "herb",
+      "gloss": "香草",
+      "first_ch": 1
+    },
+    {
+      "word": "norm",
+      "gloss": "标准",
+      "first_ch": 1
+    },
+    {
+      "word": "poet",
+      "gloss": "诗人",
+      "first_ch": 1
+    },
+    {
+      "word": "tiny",
+      "gloss": "微小的",
+      "first_ch": 1
+    },
+    {
+      "word": "watt",
+      "gloss": "瓦特",
+      "first_ch": 2
+    },
+    {
+      "word": "week",
+      "gloss": "周",
+      "first_ch": 1
+    },
+    {
+      "word": "atlas",
+      "gloss": "地图集",
+      "first_ch": 1
+    },
+    {
+      "word": "delta",
+      "gloss": "三角洲",
+      "first_ch": 1
+    },
+    {
+      "word": "equip",
+      "gloss": "装备",
+      "first_ch": 1
+    },
+    {
+      "word": "money",
+      "gloss": "钱",
+      "first_ch": 1
+    },
+    {
+      "word": "negro",
+      "gloss": "黑人",
+      "first_ch": 1
+    },
+    {
+      "word": "owner",
+      "gloss": "所有者",
+      "first_ch": 1
+    },
+    {
+      "word": "penny",
+      "gloss": "分",
+      "first_ch": 2
+    },
+    {
+      "word": "ratio",
+      "gloss": "比率",
+      "first_ch": 1
+    },
+    {
+      "word": "river",
+      "gloss": "河",
+      "first_ch": 1
+    },
+    {
+      "word": "theft",
+      "gloss": "盗窃",
+      "first_ch": 1
+    },
+    {
+      "word": "thigh",
+      "gloss": "大腿",
+      "first_ch": 1
+    },
+    {
+      "word": "waist",
+      "gloss": "腰",
+      "first_ch": 1
+    },
+    {
+      "word": "chilly",
+      "gloss": "寒冷的",
+      "first_ch": 1
+    },
+    {
+      "word": "easter",
+      "gloss": "复活节",
+      "first_ch": 1
+    },
+    {
+      "word": "friday",
+      "gloss": "星期五",
+      "first_ch": 2
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "injure",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "locust",
+      "gloss": "蝗虫",
+      "first_ch": 1
+    },
+    {
+      "word": "meadow",
+      "gloss": "草地",
+      "first_ch": 1
+    },
+    {
+      "word": "museum",
+      "gloss": "博物馆",
+      "first_ch": 1
+    },
+    {
+      "word": "phrase",
+      "gloss": "短语",
+      "first_ch": 1
+    },
+    {
+      "word": "planet",
+      "gloss": "行星",
+      "first_ch": 1
+    },
+    {
+      "word": "seldom",
+      "gloss": "很少",
+      "first_ch": 2
+    },
+    {
+      "word": "shorts",
+      "gloss": "短裤",
+      "first_ch": 1
+    },
+    {
+      "word": "street",
+      "gloss": "街道",
+      "first_ch": 1
+    },
+    {
+      "word": "sunday",
+      "gloss": "星期日",
+      "first_ch": 1
+    },
+    {
+      "word": "typist",
+      "gloss": "打字员",
+      "first_ch": 1
+    },
+    {
+      "word": "window",
+      "gloss": "窗",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 1
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 1
+    },
+    {
+      "word": "careful",
+      "gloss": "仔细的",
+      "first_ch": 2
+    },
+    {
+      "word": "coastal",
+      "gloss": "沿海的",
+      "first_ch": 1
+    },
+    {
+      "word": "comrade",
+      "gloss": "同志",
+      "first_ch": 1
+    },
+    {
+      "word": "cyclist",
+      "gloss": "骑自行车的人",
+      "first_ch": 1
+    },
+    {
+      "word": "daytime",
+      "gloss": "日间",
+      "first_ch": 1
+    },
+    {
+      "word": "dolphin",
+      "gloss": "海豚",
+      "first_ch": 1
+    },
+    {
+      "word": "dustbin",
+      "gloss": "垃圾箱",
+      "first_ch": 1
+    },
+    {
+      "word": "dweller",
+      "gloss": "居民",
+      "first_ch": 1
+    },
+    {
+      "word": "emperor",
+      "gloss": "皇帝",
+      "first_ch": 2
+    },
+    {
+      "word": "envious",
+      "gloss": "羡慕的",
+      "first_ch": 1
+    },
+    {
+      "word": "foolish",
+      "gloss": "愚蠢的",
+      "first_ch": 1
+    },
+    {
+      "word": "haircut",
+      "gloss": "理发",
+      "first_ch": 1
+    },
+    {
+      "word": "january",
+      "gloss": "一月",
+      "first_ch": 1
+    },
+    {
+      "word": "manager",
+      "gloss": "经理",
+      "first_ch": 1
+    },
+    {
+      "word": "october",
+      "gloss": "十月",
+      "first_ch": 1
+    },
+    {
+      "word": "patriot",
+      "gloss": "爱国者",
+      "first_ch": 1
+    },
+    {
+      "word": "pronoun",
+      "gloss": "代词",
+      "first_ch": 2
+    },
+    {
+      "word": "snowman",
+      "gloss": "雪人",
+      "first_ch": 1
+    },
+    {
+      "word": "teacher",
+      "gloss": "教师",
+      "first_ch": 1
+    },
+    {
+      "word": "tractor",
+      "gloss": "拖拉机",
+      "first_ch": 1
+    },
+    {
+      "word": "tuition",
+      "gloss": "学费",
+      "first_ch": 1
+    },
+    {
+      "word": "yoghurt",
+      "gloss": "酸奶",
+      "first_ch": 1
+    },
+    {
+      "word": "anything",
+      "gloss": "任何事",
+      "first_ch": 1
+    },
+    {
+      "word": "basement",
+      "gloss": "地下室",
+      "first_ch": 1
+    },
+    {
+      "word": "bookmark",
+      "gloss": "书签",
+      "first_ch": 2
+    },
+    {
+      "word": "brochure",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "coworker",
+      "gloss": "同事",
+      "first_ch": 1
+    },
+    {
+      "word": "definite",
+      "gloss": "一定的",
+      "first_ch": 1
+    },
+    {
+      "word": "heredity",
+      "gloss": "遗传",
+      "first_ch": 1
+    },
+    {
+      "word": "landmine",
+      "gloss": "地雷",
+      "first_ch": 1
+    },
+    {
+      "word": "ministry",
+      "gloss": "部门",
+      "first_ch": 1
+    },
+    {
+      "word": "monetary",
+      "gloss": "货币的",
+      "first_ch": 1
+    },
+    {
+      "word": "paradise",
+      "gloss": "天堂",
+      "first_ch": 2
+    },
+    {
+      "word": "postcard",
+      "gloss": "明信片",
+      "first_ch": 1
+    },
+    {
+      "word": "prohibit",
+      "gloss": "阻止",
+      "first_ch": 1
+    },
+    {
+      "word": "religion",
+      "gloss": "宗教",
+      "first_ch": 1
+    },
+    {
+      "word": "salesman",
+      "gloss": "推销员",
+      "first_ch": 1
+    },
+    {
+      "word": "afternoon",
+      "gloss": "午后",
+      "first_ch": 1
+    },
+    {
+      "word": "architect",
+      "gloss": "建筑师",
+      "first_ch": 1
+    },
+    {
+      "word": "chopstick",
+      "gloss": "筷子",
+      "first_ch": 1
+    },
+    {
+      "word": "crocodile",
+      "gloss": "鳄鱼",
+      "first_ch": 2
+    },
+    {
+      "word": "expensive",
+      "gloss": "昂贵的",
+      "first_ch": 1
+    },
+    {
+      "word": "housewife",
+      "gloss": "家庭主妇",
+      "first_ch": 1
+    },
+    {
+      "word": "hurricane",
+      "gloss": "飓风",
+      "first_ch": 1
+    },
+    {
+      "word": "sometimes",
+      "gloss": "有时",
+      "first_ch": 1
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 1
+    },
+    {
+      "word": "difficulty",
+      "gloss": "困难",
+      "first_ch": 1
+    },
+    {
+      "word": "legislator",
+      "gloss": "立法者",
+      "first_ch": 1
+    },
+    {
+      "word": "mainstream",
+      "gloss": "主流",
+      "first_ch": 2
+    },
+    {
+      "word": "scientific",
+      "gloss": "科学的",
+      "first_ch": 1
+    },
+    {
+      "word": "standpoint",
+      "gloss": "立场",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,1663 @@
+{
+  "file": "386_都市_末班再开.md",
+  "book_id": "lilinji_dbd8b25593059c82",
+  "book_title": "高中英语词汇高一版",
+  "novel_title": "末班再开",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": true,
+          "mark": "【chef 厨师】"
+        },
+        {
+          "word": "chimp",
+          "gloss": "黑猩猩",
+          "first": true,
+          "mark": "【chimp 黑猩猩】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": true,
+          "mark": "【delta 三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": true,
+          "mark": "【equip 装备】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": true,
+          "mark": "【thief 小偷】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": true,
+          "mark": "【easter 复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": true,
+          "mark": "【ending 结局】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": true,
+          "mark": "【sticky 粘的】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": true,
+          "mark": "【ashtray 烟灰缸】"
+        },
+        {
+          "word": "catfish",
+          "gloss": "鲶鱼",
+          "first": true,
+          "mark": "【catfish 鲶鱼】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": true,
+          "mark": "【dynasty 王朝】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": true,
+          "mark": "【emperor 皇帝】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": true,
+          "mark": "【foolish 愚蠢的】"
+        },
+        {
+          "word": "manners",
+          "gloss": "礼貌",
+          "first": true,
+          "mark": "【manners 礼貌】"
+        },
+        {
+          "word": "pudding",
+          "gloss": "布丁",
+          "first": true,
+          "mark": "【pudding 布丁】"
+        },
+        {
+          "word": "soybean",
+          "gloss": "大豆",
+          "first": true,
+          "mark": "【soybean 大豆】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": true,
+          "mark": "【useless 无用的】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": true,
+          "mark": "【website 网站】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": true,
+          "mark": "【actually 实际上】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【airplane 飞机】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【focus on 致力于】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": true,
+          "mark": "【motorbike 摩托车】"
+        },
+        {
+          "word": "potassium",
+          "gloss": "钾",
+          "first": true,
+          "mark": "【potassium 钾】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": true,
+          "mark": "【therefore 因此】"
+        },
+        {
+          "word": "human race",
+          "gloss": "人类",
+          "first": true,
+          "mark": "【human race 人类】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": true,
+          "mark": "【similarity 类似】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": true,
+          "mark": "【parking lot 停车场】"
+        },
+        {
+          "word": "traffic jam",
+          "gloss": "堵车",
+          "first": true,
+          "mark": "【traffic jam 堵车】"
+        },
+        {
+          "word": "valentine's day",
+          "gloss": "情人节",
+          "first": true,
+          "mark": "【valentine's day 情人节】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【bury 埋葬】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【loudly 大声地】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": true,
+          "mark": "【prolong 延长】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": true,
+          "mark": "【mosquito 蚊子】"
+        },
+        {
+          "word": "not any longer",
+          "gloss": "不再",
+          "first": true,
+          "mark": "【not any longer 不再】"
+        },
+        {
+          "word": "chimp",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimp【黑猩猩】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "catfish",
+          "gloss": "鲶鱼",
+          "first": false,
+          "mark": "catfish【鲶鱼】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "manners",
+          "gloss": "礼貌",
+          "first": false,
+          "mark": "manners【礼貌】"
+        },
+        {
+          "word": "soybean",
+          "gloss": "大豆",
+          "first": false,
+          "mark": "soybean【大豆】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "potassium",
+          "gloss": "钾",
+          "first": false,
+          "mark": "potassium【钾】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "human race",
+          "gloss": "人类",
+          "first": false,
+          "mark": "human race【人类】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "traffic jam",
+          "gloss": "堵车",
+          "first": false,
+          "mark": "traffic jam【堵车】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "catfish",
+          "gloss": "鲶鱼",
+          "first": false,
+          "mark": "catfish【鲶鱼】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "manners",
+          "gloss": "礼貌",
+          "first": false,
+          "mark": "manners【礼貌】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "pudding",
+          "gloss": "布丁",
+          "first": false,
+          "mark": "pudding【布丁】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "human race",
+          "gloss": "人类",
+          "first": false,
+          "mark": "human race【人类】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "traffic jam",
+          "gloss": "堵车",
+          "first": false,
+          "mark": "traffic jam【堵车】"
+        },
+        {
+          "word": "not any longer",
+          "gloss": "不再",
+          "first": false,
+          "mark": "not any longer【不再】"
+        },
+        {
+          "word": "valentine's day",
+          "gloss": "情人节",
+          "first": false,
+          "mark": "valentine's day【情人节】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "chimp",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimp【黑猩猩】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "manners",
+          "gloss": "礼貌",
+          "first": false,
+          "mark": "manners【礼貌】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "pudding",
+          "gloss": "布丁",
+          "first": false,
+          "mark": "pudding【布丁】"
+        },
+        {
+          "word": "soybean",
+          "gloss": "大豆",
+          "first": false,
+          "mark": "soybean【大豆】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "potassium",
+          "gloss": "钾",
+          "first": false,
+          "mark": "potassium【钾】"
+        },
+        {
+          "word": "human race",
+          "gloss": "人类",
+          "first": false,
+          "mark": "human race【人类】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "traffic jam",
+          "gloss": "堵车",
+          "first": false,
+          "mark": "traffic jam【堵车】"
+        },
+        {
+          "word": "not any longer",
+          "gloss": "不再",
+          "first": false,
+          "mark": "not any longer【不再】"
+        },
+        {
+          "word": "valentine's day",
+          "gloss": "情人节",
+          "first": false,
+          "mark": "valentine's day【情人节】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "chimp",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimp【黑猩猩】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "catfish",
+          "gloss": "鲶鱼",
+          "first": false,
+          "mark": "catfish【鲶鱼】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "manners",
+          "gloss": "礼貌",
+          "first": false,
+          "mark": "manners【礼貌】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "pudding",
+          "gloss": "布丁",
+          "first": false,
+          "mark": "pudding【布丁】"
+        },
+        {
+          "word": "soybean",
+          "gloss": "大豆",
+          "first": false,
+          "mark": "soybean【大豆】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "potassium",
+          "gloss": "钾",
+          "first": false,
+          "mark": "potassium【钾】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "traffic jam",
+          "gloss": "堵车",
+          "first": false,
+          "mark": "traffic jam【堵车】"
+        },
+        {
+          "word": "not any longer",
+          "gloss": "不再",
+          "first": false,
+          "mark": "not any longer【不再】"
+        },
+        {
+          "word": "valentine's day",
+          "gloss": "情人节",
+          "first": false,
+          "mark": "valentine's day【情人节】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "chimp",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimp【黑猩猩】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "catfish",
+          "gloss": "鲶鱼",
+          "first": false,
+          "mark": "catfish【鲶鱼】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "manners",
+          "gloss": "礼貌",
+          "first": false,
+          "mark": "manners【礼貌】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "pudding",
+          "gloss": "布丁",
+          "first": false,
+          "mark": "pudding【布丁】"
+        },
+        {
+          "word": "soybean",
+          "gloss": "大豆",
+          "first": false,
+          "mark": "soybean【大豆】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "potassium",
+          "gloss": "钾",
+          "first": false,
+          "mark": "potassium【钾】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "human race",
+          "gloss": "人类",
+          "first": false,
+          "mark": "human race【人类】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "traffic jam",
+          "gloss": "堵车",
+          "first": false,
+          "mark": "traffic jam【堵车】"
+        },
+        {
+          "word": "not any longer",
+          "gloss": "不再",
+          "first": false,
+          "mark": "not any longer【不再】"
+        },
+        {
+          "word": "valentine's day",
+          "gloss": "情人节",
+          "first": false,
+          "mark": "valentine's day【情人节】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "chimp",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimp【黑猩猩】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "catfish",
+          "gloss": "鲶鱼",
+          "first": false,
+          "mark": "catfish【鲶鱼】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "manners",
+          "gloss": "礼貌",
+          "first": false,
+          "mark": "manners【礼貌】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "pudding",
+          "gloss": "布丁",
+          "first": false,
+          "mark": "pudding【布丁】"
+        },
+        {
+          "word": "soybean",
+          "gloss": "大豆",
+          "first": false,
+          "mark": "soybean【大豆】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "potassium",
+          "gloss": "钾",
+          "first": false,
+          "mark": "potassium【钾】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "human race",
+          "gloss": "人类",
+          "first": false,
+          "mark": "human race【人类】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "traffic jam",
+          "gloss": "堵车",
+          "first": false,
+          "mark": "traffic jam【堵车】"
+        },
+        {
+          "word": "not any longer",
+          "gloss": "不再",
+          "first": false,
+          "mark": "not any longer【不再】"
+        },
+        {
+          "word": "valentine's day",
+          "gloss": "情人节",
+          "first": false,
+          "mark": "valentine's day【情人节】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "chimp",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimp【黑猩猩】"
+        },
+        {
+          "word": "delta",
+          "gloss": "三角洲",
+          "first": false,
+          "mark": "delta【三角洲】"
+        },
+        {
+          "word": "equip",
+          "gloss": "装备",
+          "first": false,
+          "mark": "equip【装备】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "catfish",
+          "gloss": "鲶鱼",
+          "first": false,
+          "mark": "catfish【鲶鱼】"
+        },
+        {
+          "word": "dynasty",
+          "gloss": "王朝",
+          "first": false,
+          "mark": "dynasty【王朝】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "foolish",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "foolish【愚蠢的】"
+        },
+        {
+          "word": "prolong",
+          "gloss": "延长",
+          "first": false,
+          "mark": "prolong【延长】"
+        },
+        {
+          "word": "pudding",
+          "gloss": "布丁",
+          "first": false,
+          "mark": "pudding【布丁】"
+        },
+        {
+          "word": "soybean",
+          "gloss": "大豆",
+          "first": false,
+          "mark": "soybean【大豆】"
+        },
+        {
+          "word": "useless",
+          "gloss": "无用的",
+          "first": false,
+          "mark": "useless【无用的】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "actually",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "actually【实际上】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "mosquito",
+          "gloss": "蚊子",
+          "first": false,
+          "mark": "mosquito【蚊子】"
+        },
+        {
+          "word": "motorbike",
+          "gloss": "摩托车",
+          "first": false,
+          "mark": "motorbike【摩托车】"
+        },
+        {
+          "word": "potassium",
+          "gloss": "钾",
+          "first": false,
+          "mark": "potassium【钾】"
+        },
+        {
+          "word": "therefore",
+          "gloss": "因此",
+          "first": false,
+          "mark": "therefore【因此】"
+        },
+        {
+          "word": "human race",
+          "gloss": "人类",
+          "first": false,
+          "mark": "human race【人类】"
+        },
+        {
+          "word": "similarity",
+          "gloss": "类似",
+          "first": false,
+          "mark": "similarity【类似】"
+        },
+        {
+          "word": "parking lot",
+          "gloss": "停车场",
+          "first": false,
+          "mark": "parking lot【停车场】"
+        },
+        {
+          "word": "not any longer",
+          "gloss": "不再",
+          "first": false,
+          "mark": "not any longer【不再】"
+        },
+        {
+          "word": "valentine's day",
+          "gloss": "情人节",
+          "first": false,
+          "mark": "valentine's day【情人节】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "bury",
+      "gloss": "埋葬",
+      "first_ch": 2
+    },
+    {
+      "word": "chef",
+      "gloss": "厨师",
+      "first_ch": 1
+    },
+    {
+      "word": "chimp",
+      "gloss": "黑猩猩",
+      "first_ch": 1
+    },
+    {
+      "word": "delta",
+      "gloss": "三角洲",
+      "first_ch": 1
+    },
+    {
+      "word": "equip",
+      "gloss": "装备",
+      "first_ch": 1
+    },
+    {
+      "word": "thief",
+      "gloss": "小偷",
+      "first_ch": 1
+    },
+    {
+      "word": "easter",
+      "gloss": "复活节",
+      "first_ch": 1
+    },
+    {
+      "word": "ending",
+      "gloss": "结局",
+      "first_ch": 1
+    },
+    {
+      "word": "loudly",
+      "gloss": "大声地",
+      "first_ch": 2
+    },
+    {
+      "word": "sticky",
+      "gloss": "粘的",
+      "first_ch": 1
+    },
+    {
+      "word": "ashtray",
+      "gloss": "烟灰缸",
+      "first_ch": 1
+    },
+    {
+      "word": "catfish",
+      "gloss": "鲶鱼",
+      "first_ch": 1
+    },
+    {
+      "word": "dynasty",
+      "gloss": "王朝",
+      "first_ch": 1
+    },
+    {
+      "word": "emperor",
+      "gloss": "皇帝",
+      "first_ch": 1
+    },
+    {
+      "word": "foolish",
+      "gloss": "愚蠢的",
+      "first_ch": 1
+    },
+    {
+      "word": "manners",
+      "gloss": "礼貌",
+      "first_ch": 1
+    },
+    {
+      "word": "prolong",
+      "gloss": "延长",
+      "first_ch": 2
+    },
+    {
+      "word": "pudding",
+      "gloss": "布丁",
+      "first_ch": 1
+    },
+    {
+      "word": "soybean",
+      "gloss": "大豆",
+      "first_ch": 1
+    },
+    {
+      "word": "useless",
+      "gloss": "无用的",
+      "first_ch": 1
+    },
+    {
+      "word": "website",
+      "gloss": "网站",
+      "first_ch": 1
+    },
+    {
+      "word": "actually",
+      "gloss": "实际上",
+      "first_ch": 1
+    },
+    {
+      "word": "airplane",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "focus on",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "mosquito",
+      "gloss": "蚊子",
+      "first_ch": 2
+    },
+    {
+      "word": "motorbike",
+      "gloss": "摩托车",
+      "first_ch": 1
+    },
+    {
+      "word": "potassium",
+      "gloss": "钾",
+      "first_ch": 1
+    },
+    {
+      "word": "therefore",
+      "gloss": "因此",
+      "first_ch": 1
+    },
+    {
+      "word": "human race",
+      "gloss": "人类",
+      "first_ch": 1
+    },
+    {
+      "word": "similarity",
+      "gloss": "类似",
+      "first_ch": 1
+    },
+    {
+      "word": "parking lot",
+      "gloss": "停车场",
+      "first_ch": 1
+    },
+    {
+      "word": "traffic jam",
+      "gloss": "堵车",
+      "first_ch": 1
+    },
+    {
+      "word": "not any longer",
+      "gloss": "不再",
+      "first_ch": 2
+    },
+    {
+      "word": "valentine's day",
+      "gloss": "情人节",
+      "first_ch": 1
+    }
+  ]
+}

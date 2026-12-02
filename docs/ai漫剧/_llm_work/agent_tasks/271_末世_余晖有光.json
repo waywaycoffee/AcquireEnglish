@@ -1,0 +1,1663 @@
+{
+  "file": "271_末世_余晖有光.md",
+  "book_id": "lilinji_6cd5b57c0c199b34",
+  "book_title": "100个句子记完3500个高考单词",
+  "novel_title": "余晖有光",
+  "genre": "末世",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": true,
+          "mark": "【deer 鹿】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": true,
+          "mark": "【poem 诗】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": true,
+          "mark": "【chaos 混沌】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": true,
+          "mark": "【tennis 网球】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【baggage 行李】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【luggage 行李】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": true,
+          "mark": "【seagull 海鸥】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": true,
+          "mark": "【surgeon 外科医生】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": true,
+          "mark": "【turn up 朝上翻】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": true,
+          "mark": "【volcano 火山】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": true,
+          "mark": "【yoghurt 酸奶】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": true,
+          "mark": "【appetite 食欲】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【focus on 致力于】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": true,
+          "mark": "【hydrogen 氢】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": true,
+          "mark": "【laughter 笑】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": true,
+          "mark": "【raincoat 雨衣】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": true,
+          "mark": "【classroom 教室】"
+        },
+        {
+          "word": "high jump",
+          "gloss": "跳高",
+          "first": true,
+          "mark": "【high jump 跳高】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": true,
+          "mark": "【sometimes 有时】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": true,
+          "mark": "【creativity 创造力】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": true,
+          "mark": "【strawberry 草莓】"
+        },
+        {
+          "word": "speed limit",
+          "gloss": "最高车速限制",
+          "first": true,
+          "mark": "【speed limit 最高车速限制】"
+        },
+        {
+          "word": "sound effect",
+          "gloss": "音响效果",
+          "first": true,
+          "mark": "【sound effect 音响效果】"
+        },
+        {
+          "word": "space shuttle",
+          "gloss": "航天飞机",
+          "first": true,
+          "mark": "【space shuttle 航天飞机】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": true,
+          "mark": "【emergency room 急诊室】"
+        },
+        {
+          "word": "ground control",
+          "gloss": "地面制导设备",
+          "first": true,
+          "mark": "【ground control 地面制导设备】"
+        },
+        {
+          "word": "chinese ink painting",
+          "gloss": "中国水墨画",
+          "first": true,
+          "mark": "【chinese ink painting 中国水墨画】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": true,
+          "mark": "【beer 啤酒】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": true,
+          "mark": "【entirely 完全地】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": true,
+          "mark": "【underwear 内衣物】"
+        },
+        {
+          "word": "personal check",
+          "gloss": "私人支票",
+          "first": true,
+          "mark": "【personal check 私人支票】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "high jump",
+          "gloss": "跳高",
+          "first": false,
+          "mark": "high jump【跳高】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "speed limit",
+          "gloss": "最高车速限制",
+          "first": false,
+          "mark": "speed limit【最高车速限制】"
+        },
+        {
+          "word": "sound effect",
+          "gloss": "音响效果",
+          "first": false,
+          "mark": "sound effect【音响效果】"
+        },
+        {
+          "word": "space shuttle",
+          "gloss": "航天飞机",
+          "first": false,
+          "mark": "space shuttle【航天飞机】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "ground control",
+          "gloss": "地面制导设备",
+          "first": false,
+          "mark": "ground control【地面制导设备】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "high jump",
+          "gloss": "跳高",
+          "first": false,
+          "mark": "high jump【跳高】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "speed limit",
+          "gloss": "最高车速限制",
+          "first": false,
+          "mark": "speed limit【最高车速限制】"
+        },
+        {
+          "word": "sound effect",
+          "gloss": "音响效果",
+          "first": false,
+          "mark": "sound effect【音响效果】"
+        },
+        {
+          "word": "space shuttle",
+          "gloss": "航天飞机",
+          "first": false,
+          "mark": "space shuttle【航天飞机】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "ground control",
+          "gloss": "地面制导设备",
+          "first": false,
+          "mark": "ground control【地面制导设备】"
+        },
+        {
+          "word": "personal check",
+          "gloss": "私人支票",
+          "first": false,
+          "mark": "personal check【私人支票】"
+        },
+        {
+          "word": "chinese ink painting",
+          "gloss": "中国水墨画",
+          "first": false,
+          "mark": "chinese ink painting【中国水墨画】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "high jump",
+          "gloss": "跳高",
+          "first": false,
+          "mark": "high jump【跳高】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "sound effect",
+          "gloss": "音响效果",
+          "first": false,
+          "mark": "sound effect【音响效果】"
+        },
+        {
+          "word": "space shuttle",
+          "gloss": "航天飞机",
+          "first": false,
+          "mark": "space shuttle【航天飞机】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "ground control",
+          "gloss": "地面制导设备",
+          "first": false,
+          "mark": "ground control【地面制导设备】"
+        },
+        {
+          "word": "personal check",
+          "gloss": "私人支票",
+          "first": false,
+          "mark": "personal check【私人支票】"
+        },
+        {
+          "word": "chinese ink painting",
+          "gloss": "中国水墨画",
+          "first": false,
+          "mark": "chinese ink painting【中国水墨画】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "high jump",
+          "gloss": "跳高",
+          "first": false,
+          "mark": "high jump【跳高】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "speed limit",
+          "gloss": "最高车速限制",
+          "first": false,
+          "mark": "speed limit【最高车速限制】"
+        },
+        {
+          "word": "space shuttle",
+          "gloss": "航天飞机",
+          "first": false,
+          "mark": "space shuttle【航天飞机】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "ground control",
+          "gloss": "地面制导设备",
+          "first": false,
+          "mark": "ground control【地面制导设备】"
+        },
+        {
+          "word": "personal check",
+          "gloss": "私人支票",
+          "first": false,
+          "mark": "personal check【私人支票】"
+        },
+        {
+          "word": "chinese ink painting",
+          "gloss": "中国水墨画",
+          "first": false,
+          "mark": "chinese ink painting【中国水墨画】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "high jump",
+          "gloss": "跳高",
+          "first": false,
+          "mark": "high jump【跳高】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "speed limit",
+          "gloss": "最高车速限制",
+          "first": false,
+          "mark": "speed limit【最高车速限制】"
+        },
+        {
+          "word": "sound effect",
+          "gloss": "音响效果",
+          "first": false,
+          "mark": "sound effect【音响效果】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "ground control",
+          "gloss": "地面制导设备",
+          "first": false,
+          "mark": "ground control【地面制导设备】"
+        },
+        {
+          "word": "personal check",
+          "gloss": "私人支票",
+          "first": false,
+          "mark": "personal check【私人支票】"
+        },
+        {
+          "word": "chinese ink painting",
+          "gloss": "中国水墨画",
+          "first": false,
+          "mark": "chinese ink painting【中国水墨画】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "speed limit",
+          "gloss": "最高车速限制",
+          "first": false,
+          "mark": "speed limit【最高车速限制】"
+        },
+        {
+          "word": "sound effect",
+          "gloss": "音响效果",
+          "first": false,
+          "mark": "sound effect【音响效果】"
+        },
+        {
+          "word": "space shuttle",
+          "gloss": "航天飞机",
+          "first": false,
+          "mark": "space shuttle【航天飞机】"
+        },
+        {
+          "word": "ground control",
+          "gloss": "地面制导设备",
+          "first": false,
+          "mark": "ground control【地面制导设备】"
+        },
+        {
+          "word": "personal check",
+          "gloss": "私人支票",
+          "first": false,
+          "mark": "personal check【私人支票】"
+        },
+        {
+          "word": "chinese ink painting",
+          "gloss": "中国水墨画",
+          "first": false,
+          "mark": "chinese ink painting【中国水墨画】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "poem",
+          "gloss": "诗",
+          "first": false,
+          "mark": "poem【诗】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "tennis",
+          "gloss": "网球",
+          "first": false,
+          "mark": "tennis【网球】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "luggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "luggage【行李】"
+        },
+        {
+          "word": "seagull",
+          "gloss": "海鸥",
+          "first": false,
+          "mark": "seagull【海鸥】"
+        },
+        {
+          "word": "surgeon",
+          "gloss": "外科医生",
+          "first": false,
+          "mark": "surgeon【外科医生】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "volcano",
+          "gloss": "火山",
+          "first": false,
+          "mark": "volcano【火山】"
+        },
+        {
+          "word": "yoghurt",
+          "gloss": "酸奶",
+          "first": false,
+          "mark": "yoghurt【酸奶】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "focus on",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "focus on【致力于】"
+        },
+        {
+          "word": "hydrogen",
+          "gloss": "氢",
+          "first": false,
+          "mark": "hydrogen【氢】"
+        },
+        {
+          "word": "laughter",
+          "gloss": "笑",
+          "first": false,
+          "mark": "laughter【笑】"
+        },
+        {
+          "word": "raincoat",
+          "gloss": "雨衣",
+          "first": false,
+          "mark": "raincoat【雨衣】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "high jump",
+          "gloss": "跳高",
+          "first": false,
+          "mark": "high jump【跳高】"
+        },
+        {
+          "word": "underwear",
+          "gloss": "内衣物",
+          "first": false,
+          "mark": "underwear【内衣物】"
+        },
+        {
+          "word": "creativity",
+          "gloss": "创造力",
+          "first": false,
+          "mark": "creativity【创造力】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "speed limit",
+          "gloss": "最高车速限制",
+          "first": false,
+          "mark": "speed limit【最高车速限制】"
+        },
+        {
+          "word": "sound effect",
+          "gloss": "音响效果",
+          "first": false,
+          "mark": "sound effect【音响效果】"
+        },
+        {
+          "word": "space shuttle",
+          "gloss": "航天飞机",
+          "first": false,
+          "mark": "space shuttle【航天飞机】"
+        },
+        {
+          "word": "emergency room",
+          "gloss": "急诊室",
+          "first": false,
+          "mark": "emergency room【急诊室】"
+        },
+        {
+          "word": "personal check",
+          "gloss": "私人支票",
+          "first": false,
+          "mark": "personal check【私人支票】"
+        },
+        {
+          "word": "chinese ink painting",
+          "gloss": "中国水墨画",
+          "first": false,
+          "mark": "chinese ink painting【中国水墨画】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "beer",
+      "gloss": "啤酒",
+      "first_ch": 2
+    },
+    {
+      "word": "deer",
+      "gloss": "鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "poem",
+      "gloss": "诗",
+      "first_ch": 1
+    },
+    {
+      "word": "chaos",
+      "gloss": "混沌",
+      "first_ch": 1
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 1
+    },
+    {
+      "word": "tennis",
+      "gloss": "网球",
+      "first_ch": 1
+    },
+    {
+      "word": "baggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 2
+    },
+    {
+      "word": "luggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "seagull",
+      "gloss": "海鸥",
+      "first_ch": 1
+    },
+    {
+      "word": "surgeon",
+      "gloss": "外科医生",
+      "first_ch": 1
+    },
+    {
+      "word": "turn up",
+      "gloss": "朝上翻",
+      "first_ch": 1
+    },
+    {
+      "word": "volcano",
+      "gloss": "火山",
+      "first_ch": 1
+    },
+    {
+      "word": "yoghurt",
+      "gloss": "酸奶",
+      "first_ch": 1
+    },
+    {
+      "word": "appetite",
+      "gloss": "食欲",
+      "first_ch": 1
+    },
+    {
+      "word": "entirely",
+      "gloss": "完全地",
+      "first_ch": 2
+    },
+    {
+      "word": "focus on",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "hydrogen",
+      "gloss": "氢",
+      "first_ch": 1
+    },
+    {
+      "word": "laughter",
+      "gloss": "笑",
+      "first_ch": 1
+    },
+    {
+      "word": "raincoat",
+      "gloss": "雨衣",
+      "first_ch": 1
+    },
+    {
+      "word": "classroom",
+      "gloss": "教室",
+      "first_ch": 1
+    },
+    {
+      "word": "high jump",
+      "gloss": "跳高",
+      "first_ch": 1
+    },
+    {
+      "word": "sometimes",
+      "gloss": "有时",
+      "first_ch": 1
+    },
+    {
+      "word": "underwear",
+      "gloss": "内衣物",
+      "first_ch": 2
+    },
+    {
+      "word": "creativity",
+      "gloss": "创造力",
+      "first_ch": 1
+    },
+    {
+      "word": "strawberry",
+      "gloss": "草莓",
+      "first_ch": 1
+    },
+    {
+      "word": "speed limit",
+      "gloss": "最高车速限制",
+      "first_ch": 1
+    },
+    {
+      "word": "sound effect",
+      "gloss": "音响效果",
+      "first_ch": 1
+    },
+    {
+      "word": "space shuttle",
+      "gloss": "航天飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "emergency room",
+      "gloss": "急诊室",
+      "first_ch": 1
+    },
+    {
+      "word": "ground control",
+      "gloss": "地面制导设备",
+      "first_ch": 1
+    },
+    {
+      "word": "personal check",
+      "gloss": "私人支票",
+      "first_ch": 2
+    },
+    {
+      "word": "chinese ink painting",
+      "gloss": "中国水墨画",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,1663 @@
+{
+  "file": "453_重生_第二次以后.md",
+  "book_id": "senior_high_core",
+  "book_title": "高中核心",
+  "novel_title": "第二次以后",
+  "genre": "重生",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": true,
+          "mark": "【fall 落下】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": true,
+          "mark": "【full 全部】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": true,
+          "mark": "【hour 小时】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【hurt 伤害】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": true,
+          "mark": "【king 国王】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": true,
+          "mark": "【read 读】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": true,
+          "mark": "【send 发送】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": true,
+          "mark": "【week 星期】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": true,
+          "mark": "【drive 驾车】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": true,
+          "mark": "【fight 打架】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": true,
+          "mark": "【honey 蜂蜜】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": true,
+          "mark": "【point 点】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": true,
+          "mark": "【quite 相当】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": true,
+          "mark": "【white 白色】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": true,
+          "mark": "【chance 机会】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": true,
+          "mark": "【coffee 咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": true,
+          "mark": "【figure 数字】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": true,
+          "mark": "【hungry 饥饿的】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": true,
+          "mark": "【master 主人】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": true,
+          "mark": "【reason 理由】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": true,
+          "mark": "【report 报告】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": true,
+          "mark": "【helping 帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": true,
+          "mark": "【protect 防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": true,
+          "mark": "【serious 严肃的】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": true,
+          "mark": "【telling 有效的】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": true,
+          "mark": "【trouble 烦恼】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": true,
+          "mark": "【waiting 等候】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": true,
+          "mark": "【children 孩子】"
+        },
+        {
+          "word": "important",
+          "gloss": "重要的",
+          "first": true,
+          "mark": "【important 重要的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": true,
+          "mark": "【book 书】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": true,
+          "mark": "【walk 走】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": true,
+          "mark": "【bother 烦扰】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": true,
+          "mark": "【evening 傍晚】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": true,
+          "mark": "【different 不同的】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        },
+        {
+          "word": "important",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "important【重要的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        },
+        {
+          "word": "important",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "important【重要的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        },
+        {
+          "word": "important",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "important【重要的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        },
+        {
+          "word": "important",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "important【重要的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "send",
+          "gloss": "发送",
+          "first": false,
+          "mark": "send【发送】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "report",
+          "gloss": "报告",
+          "first": false,
+          "mark": "report【报告】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        },
+        {
+          "word": "important",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "important【重要的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "book",
+          "gloss": "书",
+          "first": false,
+          "mark": "book【书】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "full",
+          "gloss": "全部",
+          "first": false,
+          "mark": "full【全部】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "hurt",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "hurt【伤害】"
+        },
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "week",
+          "gloss": "星期",
+          "first": false,
+          "mark": "week【星期】"
+        },
+        {
+          "word": "drive",
+          "gloss": "驾车",
+          "first": false,
+          "mark": "drive【驾车】"
+        },
+        {
+          "word": "fight",
+          "gloss": "打架",
+          "first": false,
+          "mark": "fight【打架】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "point",
+          "gloss": "点",
+          "first": false,
+          "mark": "point【点】"
+        },
+        {
+          "word": "quite",
+          "gloss": "相当",
+          "first": false,
+          "mark": "quite【相当】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "chance",
+          "gloss": "机会",
+          "first": false,
+          "mark": "chance【机会】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "figure",
+          "gloss": "数字",
+          "first": false,
+          "mark": "figure【数字】"
+        },
+        {
+          "word": "hungry",
+          "gloss": "饥饿的",
+          "first": false,
+          "mark": "hungry【饥饿的】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "serious",
+          "gloss": "严肃的",
+          "first": false,
+          "mark": "serious【严肃的】"
+        },
+        {
+          "word": "telling",
+          "gloss": "有效的",
+          "first": false,
+          "mark": "telling【有效的】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "waiting",
+          "gloss": "等候",
+          "first": false,
+          "mark": "waiting【等候】"
+        },
+        {
+          "word": "different",
+          "gloss": "不同的",
+          "first": false,
+          "mark": "different【不同的】"
+        },
+        {
+          "word": "important",
+          "gloss": "重要的",
+          "first": false,
+          "mark": "important【重要的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "book",
+      "gloss": "书",
+      "first_ch": 2
+    },
+    {
+      "word": "fall",
+      "gloss": "落下",
+      "first_ch": 1
+    },
+    {
+      "word": "full",
+      "gloss": "全部",
+      "first_ch": 1
+    },
+    {
+      "word": "hour",
+      "gloss": "小时",
+      "first_ch": 1
+    },
+    {
+      "word": "hurt",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "king",
+      "gloss": "国王",
+      "first_ch": 1
+    },
+    {
+      "word": "read",
+      "gloss": "读",
+      "first_ch": 1
+    },
+    {
+      "word": "send",
+      "gloss": "发送",
+      "first_ch": 1
+    },
+    {
+      "word": "walk",
+      "gloss": "走",
+      "first_ch": 2
+    },
+    {
+      "word": "week",
+      "gloss": "星期",
+      "first_ch": 1
+    },
+    {
+      "word": "drive",
+      "gloss": "驾车",
+      "first_ch": 1
+    },
+    {
+      "word": "fight",
+      "gloss": "打架",
+      "first_ch": 1
+    },
+    {
+      "word": "honey",
+      "gloss": "蜂蜜",
+      "first_ch": 1
+    },
+    {
+      "word": "point",
+      "gloss": "点",
+      "first_ch": 1
+    },
+    {
+      "word": "quite",
+      "gloss": "相当",
+      "first_ch": 1
+    },
+    {
+      "word": "white",
+      "gloss": "白色",
+      "first_ch": 1
+    },
+    {
+      "word": "bother",
+      "gloss": "烦扰",
+      "first_ch": 2
+    },
+    {
+      "word": "chance",
+      "gloss": "机会",
+      "first_ch": 1
+    },
+    {
+      "word": "coffee",
+      "gloss": "咖啡",
+      "first_ch": 1
+    },
+    {
+      "word": "figure",
+      "gloss": "数字",
+      "first_ch": 1
+    },
+    {
+      "word": "hungry",
+      "gloss": "饥饿的",
+      "first_ch": 1
+    },
+    {
+      "word": "master",
+      "gloss": "主人",
+      "first_ch": 1
+    },
+    {
+      "word": "reason",
+      "gloss": "理由",
+      "first_ch": 1
+    },
+    {
+      "word": "report",
+      "gloss": "报告",
+      "first_ch": 1
+    },
+    {
+      "word": "evening",
+      "gloss": "傍晚",
+      "first_ch": 2
+    },
+    {
+      "word": "helping",
+      "gloss": "帮助",
+      "first_ch": 1
+    },
+    {
+      "word": "protect",
+      "gloss": "防卫",
+      "first_ch": 1
+    },
+    {
+      "word": "serious",
+      "gloss": "严肃的",
+      "first_ch": 1
+    },
+    {
+      "word": "telling",
+      "gloss": "有效的",
+      "first_ch": 1
+    },
+    {
+      "word": "trouble",
+      "gloss": "烦恼",
+      "first_ch": 1
+    },
+    {
+      "word": "waiting",
+      "gloss": "等候",
+      "first_ch": 1
+    },
+    {
+      "word": "children",
+      "gloss": "孩子",
+      "first_ch": 1
+    },
+    {
+      "word": "different",
+      "gloss": "不同的",
+      "first_ch": 2
+    },
+    {
+      "word": "important",
+      "gloss": "重要的",
+      "first_ch": 1
+    }
+  ]
+}

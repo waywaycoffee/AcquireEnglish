@@ -1,0 +1,2180 @@
+{
+  "file": "219_修仙_剑冢不语.md",
+  "book_id": "lilinji_408a7f2f7f9a91b6",
+  "book_title": "中科院研究生硕士博士词汇速记",
+  "novel_title": "剑冢不语",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": true,
+          "mark": "【axle 车轴】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": true,
+          "mark": "【born 出世】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【bury 埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": true,
+          "mark": "【chef 厨师】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": true,
+          "mark": "【amaze 使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": true,
+          "mark": "【ankle 踝关节】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": true,
+          "mark": "【arena 舞台】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": true,
+          "mark": "【ampere 安培】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": true,
+          "mark": "【appall 使胆寒】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": true,
+          "mark": "【banish 放逐】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": true,
+          "mark": "【barley 大麦】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": true,
+          "mark": "【chilly 寒冷的】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": true,
+          "mark": "【ascribe 归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": true,
+          "mark": "【biscuit 小点心】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": true,
+          "mark": "【calorie 卡路里】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": true,
+          "mark": "【careful 仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": true,
+          "mark": "【ceiling 天花板】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": true,
+          "mark": "【accustom 使习惯于】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": true,
+          "mark": "【adaptive 适应的】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【aircraft 飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": true,
+          "mark": "【astonish 使惊讶】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": true,
+          "mark": "【bracelet 手镯】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": true,
+          "mark": "【buddhism 佛教】"
+        },
+        {
+          "word": "chromium",
+          "gloss": "铬",
+          "first": true,
+          "mark": "【chromium 铬】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": true,
+          "mark": "【classify 分类】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": true,
+          "mark": "【abolition 废除】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": true,
+          "mark": "【afternoon 午后】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": true,
+          "mark": "【badminton 羽毛球】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": true,
+          "mark": "【biologist 生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": true,
+          "mark": "【briefcase 公文包】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": true,
+          "mark": "【cafeteria 自助餐厅】"
+        },
+        {
+          "word": "capacitor",
+          "gloss": "电容器",
+          "first": true,
+          "mark": "【capacitor 电容器】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": true,
+          "mark": "【cathedral 大教堂】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": true,
+          "mark": "【basketball 篮球】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": true,
+          "mark": "【behavioral 行为的】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": true,
+          "mark": "【blacksmith 铁匠】"
+        },
+        {
+          "word": "centreless",
+          "gloss": "无中心的",
+          "first": true,
+          "mark": "【centreless 无中心的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": true,
+          "mark": "【army 陆军】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": true,
+          "mark": "【atlas 地图集】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": true,
+          "mark": "【antonym 反义词】"
+        },
+        {
+          "word": "admonish",
+          "gloss": "告诫",
+          "first": true,
+          "mark": "【admonish 告诫】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【aeroplane 飞机】"
+        },
+        {
+          "word": "accomplice",
+          "gloss": "同谋者",
+          "first": true,
+          "mark": "【accomplice 同谋者】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "chromium",
+          "gloss": "铬",
+          "first": false,
+          "mark": "chromium【铬】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "capacitor",
+          "gloss": "电容器",
+          "first": false,
+          "mark": "capacitor【电容器】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centreless",
+          "gloss": "无中心的",
+          "first": false,
+          "mark": "centreless【无中心的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "admonish",
+          "gloss": "告诫",
+          "first": false,
+          "mark": "admonish【告诫】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "chromium",
+          "gloss": "铬",
+          "first": false,
+          "mark": "chromium【铬】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "capacitor",
+          "gloss": "电容器",
+          "first": false,
+          "mark": "capacitor【电容器】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "accomplice",
+          "gloss": "同谋者",
+          "first": false,
+          "mark": "accomplice【同谋者】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centreless",
+          "gloss": "无中心的",
+          "first": false,
+          "mark": "centreless【无中心的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "admonish",
+          "gloss": "告诫",
+          "first": false,
+          "mark": "admonish【告诫】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "chromium",
+          "gloss": "铬",
+          "first": false,
+          "mark": "chromium【铬】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "capacitor",
+          "gloss": "电容器",
+          "first": false,
+          "mark": "capacitor【电容器】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "accomplice",
+          "gloss": "同谋者",
+          "first": false,
+          "mark": "accomplice【同谋者】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "centreless",
+          "gloss": "无中心的",
+          "first": false,
+          "mark": "centreless【无中心的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "admonish",
+          "gloss": "告诫",
+          "first": false,
+          "mark": "admonish【告诫】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "chromium",
+          "gloss": "铬",
+          "first": false,
+          "mark": "chromium【铬】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "capacitor",
+          "gloss": "电容器",
+          "first": false,
+          "mark": "capacitor【电容器】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "accomplice",
+          "gloss": "同谋者",
+          "first": false,
+          "mark": "accomplice【同谋者】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "admonish",
+          "gloss": "告诫",
+          "first": false,
+          "mark": "admonish【告诫】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "capacitor",
+          "gloss": "电容器",
+          "first": false,
+          "mark": "capacitor【电容器】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "accomplice",
+          "gloss": "同谋者",
+          "first": false,
+          "mark": "accomplice【同谋者】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centreless",
+          "gloss": "无中心的",
+          "first": false,
+          "mark": "centreless【无中心的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "adaptive",
+          "gloss": "适应的",
+          "first": false,
+          "mark": "adaptive【适应的】"
+        },
+        {
+          "word": "admonish",
+          "gloss": "告诫",
+          "first": false,
+          "mark": "admonish【告诫】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "chromium",
+          "gloss": "铬",
+          "first": false,
+          "mark": "chromium【铬】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "cathedral",
+          "gloss": "大教堂",
+          "first": false,
+          "mark": "cathedral【大教堂】"
+        },
+        {
+          "word": "accomplice",
+          "gloss": "同谋者",
+          "first": false,
+          "mark": "accomplice【同谋者】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centreless",
+          "gloss": "无中心的",
+          "first": false,
+          "mark": "centreless【无中心的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "army",
+          "gloss": "陆军",
+          "first": false,
+          "mark": "army【陆军】"
+        },
+        {
+          "word": "axle",
+          "gloss": "车轴",
+          "first": false,
+          "mark": "axle【车轴】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "chef",
+          "gloss": "厨师",
+          "first": false,
+          "mark": "chef【厨师】"
+        },
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "ankle",
+          "gloss": "踝关节",
+          "first": false,
+          "mark": "ankle【踝关节】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "antonym",
+          "gloss": "反义词",
+          "first": false,
+          "mark": "antonym【反义词】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "calorie",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calorie【卡路里】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "accustom",
+          "gloss": "使习惯于",
+          "first": false,
+          "mark": "accustom【使习惯于】"
+        },
+        {
+          "word": "admonish",
+          "gloss": "告诫",
+          "first": false,
+          "mark": "admonish【告诫】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "chromium",
+          "gloss": "铬",
+          "first": false,
+          "mark": "chromium【铬】"
+        },
+        {
+          "word": "classify",
+          "gloss": "分类",
+          "first": false,
+          "mark": "classify【分类】"
+        },
+        {
+          "word": "aeroplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aeroplane【飞机】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "badminton",
+          "gloss": "羽毛球",
+          "first": false,
+          "mark": "badminton【羽毛球】"
+        },
+        {
+          "word": "biologist",
+          "gloss": "生物学家",
+          "first": false,
+          "mark": "biologist【生物学家】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "cafeteria",
+          "gloss": "自助餐厅",
+          "first": false,
+          "mark": "cafeteria【自助餐厅】"
+        },
+        {
+          "word": "capacitor",
+          "gloss": "电容器",
+          "first": false,
+          "mark": "capacitor【电容器】"
+        },
+        {
+          "word": "accomplice",
+          "gloss": "同谋者",
+          "first": false,
+          "mark": "accomplice【同谋者】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "behavioral",
+          "gloss": "行为的",
+          "first": false,
+          "mark": "behavioral【行为的】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centreless",
+          "gloss": "无中心的",
+          "first": false,
+          "mark": "centreless【无中心的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "army",
+      "gloss": "陆军",
+      "first_ch": 2
+    },
+    {
+      "word": "axle",
+      "gloss": "车轴",
+      "first_ch": 1
+    },
+    {
+      "word": "born",
+      "gloss": "出世",
+      "first_ch": 1
+    },
+    {
+      "word": "bury",
+      "gloss": "埋葬",
+      "first_ch": 1
+    },
+    {
+      "word": "chef",
+      "gloss": "厨师",
+      "first_ch": 1
+    },
+    {
+      "word": "amaze",
+      "gloss": "使吃惊",
+      "first_ch": 1
+    },
+    {
+      "word": "ankle",
+      "gloss": "踝关节",
+      "first_ch": 1
+    },
+    {
+      "word": "arena",
+      "gloss": "舞台",
+      "first_ch": 1
+    },
+    {
+      "word": "atlas",
+      "gloss": "地图集",
+      "first_ch": 2
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "ampere",
+      "gloss": "安培",
+      "first_ch": 1
+    },
+    {
+      "word": "appall",
+      "gloss": "使胆寒",
+      "first_ch": 1
+    },
+    {
+      "word": "banish",
+      "gloss": "放逐",
+      "first_ch": 1
+    },
+    {
+      "word": "barley",
+      "gloss": "大麦",
+      "first_ch": 1
+    },
+    {
+      "word": "chilly",
+      "gloss": "寒冷的",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 1
+    },
+    {
+      "word": "antonym",
+      "gloss": "反义词",
+      "first_ch": 2
+    },
+    {
+      "word": "ascribe",
+      "gloss": "归因于",
+      "first_ch": 1
+    },
+    {
+      "word": "biscuit",
+      "gloss": "小点心",
+      "first_ch": 1
+    },
+    {
+      "word": "calorie",
+      "gloss": "卡路里",
+      "first_ch": 1
+    },
+    {
+      "word": "careful",
+      "gloss": "仔细的",
+      "first_ch": 1
+    },
+    {
+      "word": "ceiling",
+      "gloss": "天花板",
+      "first_ch": 1
+    },
+    {
+      "word": "accustom",
+      "gloss": "使习惯于",
+      "first_ch": 1
+    },
+    {
+      "word": "adaptive",
+      "gloss": "适应的",
+      "first_ch": 1
+    },
+    {
+      "word": "admonish",
+      "gloss": "告诫",
+      "first_ch": 2
+    },
+    {
+      "word": "aircraft",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "astonish",
+      "gloss": "使惊讶",
+      "first_ch": 1
+    },
+    {
+      "word": "bracelet",
+      "gloss": "手镯",
+      "first_ch": 1
+    },
+    {
+      "word": "buddhism",
+      "gloss": "佛教",
+      "first_ch": 1
+    },
+    {
+      "word": "chromium",
+      "gloss": "铬",
+      "first_ch": 1
+    },
+    {
+      "word": "classify",
+      "gloss": "分类",
+      "first_ch": 1
+    },
+    {
+      "word": "abolition",
+      "gloss": "废除",
+      "first_ch": 1
+    },
+    {
+      "word": "aeroplane",
+      "gloss": "飞机",
+      "first_ch": 2
+    },
+    {
+      "word": "afternoon",
+      "gloss": "午后",
+      "first_ch": 1
+    },
+    {
+      "word": "badminton",
+      "gloss": "羽毛球",
+      "first_ch": 1
+    },
+    {
+      "word": "biologist",
+      "gloss": "生物学家",
+      "first_ch": 1
+    },
+    {
+      "word": "briefcase",
+      "gloss": "公文包",
+      "first_ch": 1
+    },
+    {
+      "word": "cafeteria",
+      "gloss": "自助餐厅",
+      "first_ch": 1
+    },
+    {
+      "word": "capacitor",
+      "gloss": "电容器",
+      "first_ch": 1
+    },
+    {
+      "word": "cathedral",
+      "gloss": "大教堂",
+      "first_ch": 1
+    },
+    {
+      "word": "accomplice",
+      "gloss": "同谋者",
+      "first_ch": 2
+    },
+    {
+      "word": "basketball",
+      "gloss": "篮球",
+      "first_ch": 1
+    },
+    {
+      "word": "behavioral",
+      "gloss": "行为的",
+      "first_ch": 1
+    },
+    {
+      "word": "blacksmith",
+      "gloss": "铁匠",
+      "first_ch": 1
+    },
+    {
+      "word": "centreless",
+      "gloss": "无中心的",
+      "first_ch": 1
+    }
+  ]
+}

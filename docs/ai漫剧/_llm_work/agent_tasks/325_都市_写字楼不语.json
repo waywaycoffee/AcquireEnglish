@@ -1,0 +1,2744 @@
+{
+  "file": "325_都市_写字楼不语.md",
+  "book_id": "lilinji_b1aa8ce2a1543c17",
+  "book_title": "英语专业八级大纲词汇",
+  "novel_title": "写字楼不语",
+  "genre": "都市",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "apex",
+          "gloss": "顶点",
+          "first": true,
+          "mark": "【apex 顶点】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": true,
+          "mark": "【atom 原子】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【bury 埋葬】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": true,
+          "mark": "【arena 舞台】"
+        },
+        {
+          "word": "bingo",
+          "gloss": "宾戈游戏",
+          "first": true,
+          "mark": "【bingo 宾戈游戏】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": true,
+          "mark": "【cargo 货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": true,
+          "mark": "【chaos 混沌】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": true,
+          "mark": "【buddha 佛陀】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": true,
+          "mark": "【cactus 仙人掌】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": true,
+          "mark": "【caviar 鱼子酱】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": true,
+          "mark": "【celery 芹菜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": true,
+          "mark": "【actress 女演员】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": true,
+          "mark": "【algebra 代数学】"
+        },
+        {
+          "word": "armoury",
+          "gloss": "兵工厂",
+          "first": true,
+          "mark": "【armoury 兵工厂】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": true,
+          "mark": "【ascribe 归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": true,
+          "mark": "【biscuit 小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": true,
+          "mark": "【booklet 小册子】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": true,
+          "mark": "【cannery 罐头工厂】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": true,
+          "mark": "【chiefly 主要地】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": true,
+          "mark": "【adjacent 邻近的】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": true,
+          "mark": "【airforce 空军】"
+        },
+        {
+          "word": "allusion",
+          "gloss": "暗示",
+          "first": true,
+          "mark": "【allusion 暗示】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminum 铝】"
+        },
+        {
+          "word": "antelope",
+          "gloss": "羚羊",
+          "first": true,
+          "mark": "【antelope 羚羊】"
+        },
+        {
+          "word": "apposite",
+          "gloss": "适当的",
+          "first": true,
+          "mark": "【apposite 适当的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": true,
+          "mark": "【arrogant 自大的】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": true,
+          "mark": "【autonomy 自治】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": true,
+          "mark": "【bacteria 细菌】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": true,
+          "mark": "【baseball 棒球】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": true,
+          "mark": "【blockade 阻塞】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": true,
+          "mark": "【bracelet 手镯】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": true,
+          "mark": "【calculus 结石】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": true,
+          "mark": "【abolition 废除】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": true,
+          "mark": "【afterward 以后】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": true,
+          "mark": "【anxiously 不安地】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": true,
+          "mark": "【bookstall 书报摊】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": true,
+          "mark": "【captivity 囚禁】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": true,
+          "mark": "【affordable 负担得起的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": true,
+          "mark": "【anesthesia 麻醉】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": true,
+          "mark": "【archbishop 大主教】"
+        },
+        {
+          "word": "ballistics",
+          "gloss": "发射学",
+          "first": true,
+          "mark": "【ballistics 发射学】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": true,
+          "mark": "【bankruptcy 破产】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": true,
+          "mark": "【basketball 篮球】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": true,
+          "mark": "【bottleneck 瓶颈】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": true,
+          "mark": "【bridegroom 新郎】"
+        },
+        {
+          "word": "bronchitis",
+          "gloss": "支气管炎",
+          "first": true,
+          "mark": "【bronchitis 支气管炎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimeter 厘米】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": true,
+          "mark": "【amid 在其中】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": true,
+          "mark": "【adverb 副词】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": true,
+          "mark": "【accurate 精确的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": true,
+          "mark": "【astonish 使惊讶】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": true,
+          "mark": "【abundance 充裕】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": true,
+          "mark": "【assessment 评定】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": true,
+          "mark": "【chimpanzee 黑猩猩】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "bingo",
+          "gloss": "宾戈游戏",
+          "first": false,
+          "mark": "bingo【宾戈游戏】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "armoury",
+          "gloss": "兵工厂",
+          "first": false,
+          "mark": "armoury【兵工厂】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "allusion",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "allusion【暗示】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "antelope",
+          "gloss": "羚羊",
+          "first": false,
+          "mark": "antelope【羚羊】"
+        },
+        {
+          "word": "apposite",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "apposite【适当的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "bronchitis",
+          "gloss": "支气管炎",
+          "first": false,
+          "mark": "bronchitis【支气管炎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "apex",
+          "gloss": "顶点",
+          "first": false,
+          "mark": "apex【顶点】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "bingo",
+          "gloss": "宾戈游戏",
+          "first": false,
+          "mark": "bingo【宾戈游戏】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "allusion",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "allusion【暗示】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "antelope",
+          "gloss": "羚羊",
+          "first": false,
+          "mark": "antelope【羚羊】"
+        },
+        {
+          "word": "apposite",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "apposite【适当的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "ballistics",
+          "gloss": "发射学",
+          "first": false,
+          "mark": "ballistics【发射学】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "bronchitis",
+          "gloss": "支气管炎",
+          "first": false,
+          "mark": "bronchitis【支气管炎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "apex",
+          "gloss": "顶点",
+          "first": false,
+          "mark": "apex【顶点】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "bingo",
+          "gloss": "宾戈游戏",
+          "first": false,
+          "mark": "bingo【宾戈游戏】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "armoury",
+          "gloss": "兵工厂",
+          "first": false,
+          "mark": "armoury【兵工厂】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "antelope",
+          "gloss": "羚羊",
+          "first": false,
+          "mark": "antelope【羚羊】"
+        },
+        {
+          "word": "apposite",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "apposite【适当的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "ballistics",
+          "gloss": "发射学",
+          "first": false,
+          "mark": "ballistics【发射学】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "bronchitis",
+          "gloss": "支气管炎",
+          "first": false,
+          "mark": "bronchitis【支气管炎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "apex",
+          "gloss": "顶点",
+          "first": false,
+          "mark": "apex【顶点】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "bingo",
+          "gloss": "宾戈游戏",
+          "first": false,
+          "mark": "bingo【宾戈游戏】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "armoury",
+          "gloss": "兵工厂",
+          "first": false,
+          "mark": "armoury【兵工厂】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "allusion",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "allusion【暗示】"
+        },
+        {
+          "word": "antelope",
+          "gloss": "羚羊",
+          "first": false,
+          "mark": "antelope【羚羊】"
+        },
+        {
+          "word": "apposite",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "apposite【适当的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "ballistics",
+          "gloss": "发射学",
+          "first": false,
+          "mark": "ballistics【发射学】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "bronchitis",
+          "gloss": "支气管炎",
+          "first": false,
+          "mark": "bronchitis【支气管炎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "apex",
+          "gloss": "顶点",
+          "first": false,
+          "mark": "apex【顶点】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "armoury",
+          "gloss": "兵工厂",
+          "first": false,
+          "mark": "armoury【兵工厂】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "allusion",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "allusion【暗示】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "apposite",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "apposite【适当的】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "ballistics",
+          "gloss": "发射学",
+          "first": false,
+          "mark": "ballistics【发射学】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "bronchitis",
+          "gloss": "支气管炎",
+          "first": false,
+          "mark": "bronchitis【支气管炎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "apex",
+          "gloss": "顶点",
+          "first": false,
+          "mark": "apex【顶点】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "bingo",
+          "gloss": "宾戈游戏",
+          "first": false,
+          "mark": "bingo【宾戈游戏】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "armoury",
+          "gloss": "兵工厂",
+          "first": false,
+          "mark": "armoury【兵工厂】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "chiefly",
+          "gloss": "主要地",
+          "first": false,
+          "mark": "chiefly【主要地】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "allusion",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "allusion【暗示】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "antelope",
+          "gloss": "羚羊",
+          "first": false,
+          "mark": "antelope【羚羊】"
+        },
+        {
+          "word": "arrogant",
+          "gloss": "自大的",
+          "first": false,
+          "mark": "arrogant【自大的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "abolition",
+          "gloss": "废除",
+          "first": false,
+          "mark": "abolition【废除】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "archbishop",
+          "gloss": "大主教",
+          "first": false,
+          "mark": "archbishop【大主教】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "ballistics",
+          "gloss": "发射学",
+          "first": false,
+          "mark": "ballistics【发射学】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "apex",
+          "gloss": "顶点",
+          "first": false,
+          "mark": "apex【顶点】"
+        },
+        {
+          "word": "atom",
+          "gloss": "原子",
+          "first": false,
+          "mark": "atom【原子】"
+        },
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "bingo",
+          "gloss": "宾戈游戏",
+          "first": false,
+          "mark": "bingo【宾戈游戏】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "algebra",
+          "gloss": "代数学",
+          "first": false,
+          "mark": "algebra【代数学】"
+        },
+        {
+          "word": "armoury",
+          "gloss": "兵工厂",
+          "first": false,
+          "mark": "armoury【兵工厂】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "cannery",
+          "gloss": "罐头工厂",
+          "first": false,
+          "mark": "cannery【罐头工厂】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "邻近的",
+          "first": false,
+          "mark": "adjacent【邻近的】"
+        },
+        {
+          "word": "airforce",
+          "gloss": "空军",
+          "first": false,
+          "mark": "airforce【空军】"
+        },
+        {
+          "word": "allusion",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "allusion【暗示】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "antelope",
+          "gloss": "羚羊",
+          "first": false,
+          "mark": "antelope【羚羊】"
+        },
+        {
+          "word": "apposite",
+          "gloss": "适当的",
+          "first": false,
+          "mark": "apposite【适当的】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "autonomy",
+          "gloss": "自治",
+          "first": false,
+          "mark": "autonomy【自治】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "baseball",
+          "gloss": "棒球",
+          "first": false,
+          "mark": "baseball【棒球】"
+        },
+        {
+          "word": "blockade",
+          "gloss": "阻塞",
+          "first": false,
+          "mark": "blockade【阻塞】"
+        },
+        {
+          "word": "bracelet",
+          "gloss": "手镯",
+          "first": false,
+          "mark": "bracelet【手镯】"
+        },
+        {
+          "word": "calculus",
+          "gloss": "结石",
+          "first": false,
+          "mark": "calculus【结石】"
+        },
+        {
+          "word": "abundance",
+          "gloss": "充裕",
+          "first": false,
+          "mark": "abundance【充裕】"
+        },
+        {
+          "word": "afterward",
+          "gloss": "以后",
+          "first": false,
+          "mark": "afterward【以后】"
+        },
+        {
+          "word": "anxiously",
+          "gloss": "不安地",
+          "first": false,
+          "mark": "anxiously【不安地】"
+        },
+        {
+          "word": "bookstall",
+          "gloss": "书报摊",
+          "first": false,
+          "mark": "bookstall【书报摊】"
+        },
+        {
+          "word": "captivity",
+          "gloss": "囚禁",
+          "first": false,
+          "mark": "captivity【囚禁】"
+        },
+        {
+          "word": "affordable",
+          "gloss": "负担得起的",
+          "first": false,
+          "mark": "affordable【负担得起的】"
+        },
+        {
+          "word": "anesthesia",
+          "gloss": "麻醉",
+          "first": false,
+          "mark": "anesthesia【麻醉】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "ballistics",
+          "gloss": "发射学",
+          "first": false,
+          "mark": "ballistics【发射学】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "bridegroom",
+          "gloss": "新郎",
+          "first": false,
+          "mark": "bridegroom【新郎】"
+        },
+        {
+          "word": "bronchitis",
+          "gloss": "支气管炎",
+          "first": false,
+          "mark": "bronchitis【支气管炎】"
+        },
+        {
+          "word": "chimpanzee",
+          "gloss": "黑猩猩",
+          "first": false,
+          "mark": "chimpanzee【黑猩猩】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "amid",
+      "gloss": "在其中",
+      "first_ch": 2
+    },
+    {
+      "word": "apex",
+      "gloss": "顶点",
+      "first_ch": 1
+    },
+    {
+      "word": "atom",
+      "gloss": "原子",
+      "first_ch": 1
+    },
+    {
+      "word": "bury",
+      "gloss": "埋葬",
+      "first_ch": 1
+    },
+    {
+      "word": "arena",
+      "gloss": "舞台",
+      "first_ch": 1
+    },
+    {
+      "word": "bingo",
+      "gloss": "宾戈游戏",
+      "first_ch": 1
+    },
+    {
+      "word": "cargo",
+      "gloss": "货物",
+      "first_ch": 1
+    },
+    {
+      "word": "chaos",
+      "gloss": "混沌",
+      "first_ch": 1
+    },
+    {
+      "word": "adverb",
+      "gloss": "副词",
+      "first_ch": 2
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "buddha",
+      "gloss": "佛陀",
+      "first_ch": 1
+    },
+    {
+      "word": "cactus",
+      "gloss": "仙人掌",
+      "first_ch": 1
+    },
+    {
+      "word": "caviar",
+      "gloss": "鱼子酱",
+      "first_ch": 1
+    },
+    {
+      "word": "celery",
+      "gloss": "芹菜",
+      "first_ch": 1
+    },
+    {
+      "word": "actress",
+      "gloss": "女演员",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 2
+    },
+    {
+      "word": "algebra",
+      "gloss": "代数学",
+      "first_ch": 1
+    },
+    {
+      "word": "armoury",
+      "gloss": "兵工厂",
+      "first_ch": 1
+    },
+    {
+      "word": "ascribe",
+      "gloss": "归因于",
+      "first_ch": 1
+    },
+    {
+      "word": "biscuit",
+      "gloss": "小点心",
+      "first_ch": 1
+    },
+    {
+      "word": "booklet",
+      "gloss": "小册子",
+      "first_ch": 1
+    },
+    {
+      "word": "cannery",
+      "gloss": "罐头工厂",
+      "first_ch": 1
+    },
+    {
+      "word": "chiefly",
+      "gloss": "主要地",
+      "first_ch": 1
+    },
+    {
+      "word": "accurate",
+      "gloss": "精确的",
+      "first_ch": 2
+    },
+    {
+      "word": "adjacent",
+      "gloss": "邻近的",
+      "first_ch": 1
+    },
+    {
+      "word": "airforce",
+      "gloss": "空军",
+      "first_ch": 1
+    },
+    {
+      "word": "allusion",
+      "gloss": "暗示",
+      "first_ch": 1
+    },
+    {
+      "word": "aluminum",
+      "gloss": "铝",
+      "first_ch": 1
+    },
+    {
+      "word": "antelope",
+      "gloss": "羚羊",
+      "first_ch": 1
+    },
+    {
+      "word": "apposite",
+      "gloss": "适当的",
+      "first_ch": 1
+    },
+    {
+      "word": "arrogant",
+      "gloss": "自大的",
+      "first_ch": 1
+    },
+    {
+      "word": "astonish",
+      "gloss": "使惊讶",
+      "first_ch": 2
+    },
+    {
+      "word": "autonomy",
+      "gloss": "自治",
+      "first_ch": 1
+    },
+    {
+      "word": "bacteria",
+      "gloss": "细菌",
+      "first_ch": 1
+    },
+    {
+      "word": "baseball",
+      "gloss": "棒球",
+      "first_ch": 1
+    },
+    {
+      "word": "blockade",
+      "gloss": "阻塞",
+      "first_ch": 1
+    },
+    {
+      "word": "bracelet",
+      "gloss": "手镯",
+      "first_ch": 1
+    },
+    {
+      "word": "calculus",
+      "gloss": "结石",
+      "first_ch": 1
+    },
+    {
+      "word": "abolition",
+      "gloss": "废除",
+      "first_ch": 1
+    },
+    {
+      "word": "abundance",
+      "gloss": "充裕",
+      "first_ch": 2
+    },
+    {
+      "word": "afterward",
+      "gloss": "以后",
+      "first_ch": 1
+    },
+    {
+      "word": "anxiously",
+      "gloss": "不安地",
+      "first_ch": 1
+    },
+    {
+      "word": "bookstall",
+      "gloss": "书报摊",
+      "first_ch": 1
+    },
+    {
+      "word": "captivity",
+      "gloss": "囚禁",
+      "first_ch": 1
+    },
+    {
+      "word": "affordable",
+      "gloss": "负担得起的",
+      "first_ch": 1
+    },
+    {
+      "word": "anesthesia",
+      "gloss": "麻醉",
+      "first_ch": 1
+    },
+    {
+      "word": "archbishop",
+      "gloss": "大主教",
+      "first_ch": 1
+    },
+    {
+      "word": "assessment",
+      "gloss": "评定",
+      "first_ch": 2
+    },
+    {
+      "word": "ballistics",
+      "gloss": "发射学",
+      "first_ch": 1
+    },
+    {
+      "word": "bankruptcy",
+      "gloss": "破产",
+      "first_ch": 1
+    },
+    {
+      "word": "basketball",
+      "gloss": "篮球",
+      "first_ch": 1
+    },
+    {
+      "word": "bottleneck",
+      "gloss": "瓶颈",
+      "first_ch": 1
+    },
+    {
+      "word": "bridegroom",
+      "gloss": "新郎",
+      "first_ch": 1
+    },
+    {
+      "word": "bronchitis",
+      "gloss": "支气管炎",
+      "first_ch": 1
+    },
+    {
+      "word": "centimeter",
+      "gloss": "厘米",
+      "first_ch": 1
+    },
+    {
+      "word": "chimpanzee",
+      "gloss": "黑猩猩",
+      "first_ch": 2
+    }
+  ]
+}

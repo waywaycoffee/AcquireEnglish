@@ -1,0 +1,1099 @@
+{
+  "file": "241_重生_那年再说.md",
+  "book_id": "lilinji_542e503fbf577ba0",
+  "book_title": "KET核心词 巧记速练",
+  "novel_title": "那年再说",
+  "genre": "重生",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": true,
+          "mark": "【egypt 埃及】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": true,
+          "mark": "【juice 汁】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": true,
+          "mark": "【lucky 幸运的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": true,
+          "mark": "【canada 加拿大】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": true,
+          "mark": "【booklet 小册子】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": true,
+          "mark": "【grandma 奶奶】"
+        },
+        {
+          "word": "hip hop",
+          "gloss": "嘻哈音乐",
+          "first": true,
+          "mark": "【hip hop 嘻哈音乐】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": true,
+          "mark": "【boyfriend 男朋友】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": true,
+          "mark": "【chemistry 化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": true,
+          "mark": "【classmate 同班同学】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": true,
+          "mark": "【fisherman 渔夫】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": true,
+          "mark": "【housewife 家庭主妇】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": true,
+          "mark": "【basketball 篮球】"
+        },
+        {
+          "word": "coursebook",
+          "gloss": "教科书",
+          "first": true,
+          "mark": "【coursebook 教科书】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": true,
+          "mark": "【girlfriend 女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": true,
+          "mark": "【exam 考试】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": true,
+          "mark": "【indoor 室内的】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": true,
+          "mark": "【dangerous 危险的】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "hip hop",
+          "gloss": "嘻哈音乐",
+          "first": false,
+          "mark": "hip hop【嘻哈音乐】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "coursebook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "coursebook【教科书】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "hip hop",
+          "gloss": "嘻哈音乐",
+          "first": false,
+          "mark": "hip hop【嘻哈音乐】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "coursebook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "coursebook【教科书】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "coursebook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "coursebook【教科书】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "hip hop",
+          "gloss": "嘻哈音乐",
+          "first": false,
+          "mark": "hip hop【嘻哈音乐】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "hip hop",
+          "gloss": "嘻哈音乐",
+          "first": false,
+          "mark": "hip hop【嘻哈音乐】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "coursebook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "coursebook【教科书】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "hip hop",
+          "gloss": "嘻哈音乐",
+          "first": false,
+          "mark": "hip hop【嘻哈音乐】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "coursebook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "coursebook【教科书】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "exam",
+          "gloss": "考试",
+          "first": false,
+          "mark": "exam【考试】"
+        },
+        {
+          "word": "egypt",
+          "gloss": "埃及",
+          "first": false,
+          "mark": "egypt【埃及】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "grandma",
+          "gloss": "奶奶",
+          "first": false,
+          "mark": "grandma【奶奶】"
+        },
+        {
+          "word": "hip hop",
+          "gloss": "嘻哈音乐",
+          "first": false,
+          "mark": "hip hop【嘻哈音乐】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "chemistry",
+          "gloss": "化学",
+          "first": false,
+          "mark": "chemistry【化学】"
+        },
+        {
+          "word": "dangerous",
+          "gloss": "危险的",
+          "first": false,
+          "mark": "dangerous【危险的】"
+        },
+        {
+          "word": "fisherman",
+          "gloss": "渔夫",
+          "first": false,
+          "mark": "fisherman【渔夫】"
+        },
+        {
+          "word": "housewife",
+          "gloss": "家庭主妇",
+          "first": false,
+          "mark": "housewife【家庭主妇】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "coursebook",
+          "gloss": "教科书",
+          "first": false,
+          "mark": "coursebook【教科书】"
+        },
+        {
+          "word": "girlfriend",
+          "gloss": "女朋友",
+          "first": false,
+          "mark": "girlfriend【女朋友】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "exam",
+      "gloss": "考试",
+      "first_ch": 2
+    },
+    {
+      "word": "egypt",
+      "gloss": "埃及",
+      "first_ch": 1
+    },
+    {
+      "word": "juice",
+      "gloss": "汁",
+      "first_ch": 1
+    },
+    {
+      "word": "lucky",
+      "gloss": "幸运的",
+      "first_ch": 1
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "canada",
+      "gloss": "加拿大",
+      "first_ch": 1
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "indoor",
+      "gloss": "室内的",
+      "first_ch": 2
+    },
+    {
+      "word": "booklet",
+      "gloss": "小册子",
+      "first_ch": 1
+    },
+    {
+      "word": "grandma",
+      "gloss": "奶奶",
+      "first_ch": 1
+    },
+    {
+      "word": "hip hop",
+      "gloss": "嘻哈音乐",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "boyfriend",
+      "gloss": "男朋友",
+      "first_ch": 1
+    },
+    {
+      "word": "chemistry",
+      "gloss": "化学",
+      "first_ch": 1
+    },
+    {
+      "word": "classmate",
+      "gloss": "同班同学",
+      "first_ch": 1
+    },
+    {
+      "word": "dangerous",
+      "gloss": "危险的",
+      "first_ch": 2
+    },
+    {
+      "word": "fisherman",
+      "gloss": "渔夫",
+      "first_ch": 1
+    },
+    {
+      "word": "housewife",
+      "gloss": "家庭主妇",
+      "first_ch": 1
+    },
+    {
+      "word": "basketball",
+      "gloss": "篮球",
+      "first_ch": 1
+    },
+    {
+      "word": "coursebook",
+      "gloss": "教科书",
+      "first_ch": 1
+    },
+    {
+      "word": "girlfriend",
+      "gloss": "女朋友",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,1663 @@
+{
+  "file": "287_都市_便利店打烊.md",
+  "book_id": "lilinji_808660fdf839ed20",
+  "book_title": "名校名师高考英语考纲全攻略",
+  "novel_title": "便利店打烊",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": true,
+          "mark": "【daddy 爸爸】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": true,
+          "mark": "【cannot 不能】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": true,
+          "mark": "【anymore 再也不】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【baggage 行李】"
+        },
+        {
+          "word": "beliefs",
+          "gloss": "信仰",
+          "first": true,
+          "mark": "【beliefs 信仰】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": true,
+          "mark": "【conceal 隐藏】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": true,
+          "mark": "【courage 勇气】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": true,
+          "mark": "【deceive 欺骗】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": true,
+          "mark": "【airliner 班机】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": true,
+          "mark": "【cucumber 黄瓜】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": true,
+          "mark": "【currency 货币】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": true,
+          "mark": "【architect 建筑师】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": true,
+          "mark": "【australia 澳大利亚】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": true,
+          "mark": "【briefcase 公文包】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": true,
+          "mark": "【classmate 同班同学】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": true,
+          "mark": "【columnist 专栏作家】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": true,
+          "mark": "【accordance 一致】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": true,
+          "mark": "【additional 附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": true,
+          "mark": "【basketball 篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": true,
+          "mark": "【blackboard 黑板】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": true,
+          "mark": "【calculator 计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimeter 厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": true,
+          "mark": "【chopsticks 筷子】"
+        },
+        {
+          "word": "compact disc",
+          "gloss": "激光唱片",
+          "first": true,
+          "mark": "【compact disc 激光唱片】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【bury 埋葬】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": true,
+          "mark": "【aspirin 阿司匹林】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": true,
+          "mark": "【bookshop 书店】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": true,
+          "mark": "【delicious 美味的】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": true,
+          "mark": "【conscience 道德心】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "beliefs",
+          "gloss": "信仰",
+          "first": false,
+          "mark": "beliefs【信仰】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "compact disc",
+          "gloss": "激光唱片",
+          "first": false,
+          "mark": "compact disc【激光唱片】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "beliefs",
+          "gloss": "信仰",
+          "first": false,
+          "mark": "beliefs【信仰】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "compact disc",
+          "gloss": "激光唱片",
+          "first": false,
+          "mark": "compact disc【激光唱片】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "beliefs",
+          "gloss": "信仰",
+          "first": false,
+          "mark": "beliefs【信仰】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "compact disc",
+          "gloss": "激光唱片",
+          "first": false,
+          "mark": "compact disc【激光唱片】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "beliefs",
+          "gloss": "信仰",
+          "first": false,
+          "mark": "beliefs【信仰】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "compact disc",
+          "gloss": "激光唱片",
+          "first": false,
+          "mark": "compact disc【激光唱片】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "beliefs",
+          "gloss": "信仰",
+          "first": false,
+          "mark": "beliefs【信仰】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "airliner",
+          "gloss": "班机",
+          "first": false,
+          "mark": "airliner【班机】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "columnist",
+          "gloss": "专栏作家",
+          "first": false,
+          "mark": "columnist【专栏作家】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "chopsticks",
+          "gloss": "筷子",
+          "first": false,
+          "mark": "chopsticks【筷子】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "compact disc",
+          "gloss": "激光唱片",
+          "first": false,
+          "mark": "compact disc【激光唱片】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bury",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "bury【埋葬】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "cannot",
+          "gloss": "不能",
+          "first": false,
+          "mark": "cannot【不能】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "beliefs",
+          "gloss": "信仰",
+          "first": false,
+          "mark": "beliefs【信仰】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "courage",
+          "gloss": "勇气",
+          "first": false,
+          "mark": "courage【勇气】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "cucumber",
+          "gloss": "黄瓜",
+          "first": false,
+          "mark": "cucumber【黄瓜】"
+        },
+        {
+          "word": "currency",
+          "gloss": "货币",
+          "first": false,
+          "mark": "currency【货币】"
+        },
+        {
+          "word": "architect",
+          "gloss": "建筑师",
+          "first": false,
+          "mark": "architect【建筑师】"
+        },
+        {
+          "word": "australia",
+          "gloss": "澳大利亚",
+          "first": false,
+          "mark": "australia【澳大利亚】"
+        },
+        {
+          "word": "briefcase",
+          "gloss": "公文包",
+          "first": false,
+          "mark": "briefcase【公文包】"
+        },
+        {
+          "word": "classmate",
+          "gloss": "同班同学",
+          "first": false,
+          "mark": "classmate【同班同学】"
+        },
+        {
+          "word": "delicious",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "delicious【美味的】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "blackboard",
+          "gloss": "黑板",
+          "first": false,
+          "mark": "blackboard【黑板】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimeter",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimeter【厘米】"
+        },
+        {
+          "word": "conscience",
+          "gloss": "道德心",
+          "first": false,
+          "mark": "conscience【道德心】"
+        },
+        {
+          "word": "compact disc",
+          "gloss": "激光唱片",
+          "first": false,
+          "mark": "compact disc【激光唱片】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "bury",
+      "gloss": "埋葬",
+      "first_ch": 2
+    },
+    {
+      "word": "daddy",
+      "gloss": "爸爸",
+      "first_ch": 1
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "cannot",
+      "gloss": "不能",
+      "first_ch": 1
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "anymore",
+      "gloss": "再也不",
+      "first_ch": 1
+    },
+    {
+      "word": "aspirin",
+      "gloss": "阿司匹林",
+      "first_ch": 2
+    },
+    {
+      "word": "baggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "beliefs",
+      "gloss": "信仰",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "conceal",
+      "gloss": "隐藏",
+      "first_ch": 1
+    },
+    {
+      "word": "courage",
+      "gloss": "勇气",
+      "first_ch": 1
+    },
+    {
+      "word": "deceive",
+      "gloss": "欺骗",
+      "first_ch": 1
+    },
+    {
+      "word": "airliner",
+      "gloss": "班机",
+      "first_ch": 1
+    },
+    {
+      "word": "bookshop",
+      "gloss": "书店",
+      "first_ch": 2
+    },
+    {
+      "word": "cucumber",
+      "gloss": "黄瓜",
+      "first_ch": 1
+    },
+    {
+      "word": "currency",
+      "gloss": "货币",
+      "first_ch": 1
+    },
+    {
+      "word": "architect",
+      "gloss": "建筑师",
+      "first_ch": 1
+    },
+    {
+      "word": "australia",
+      "gloss": "澳大利亚",
+      "first_ch": 1
+    },
+    {
+      "word": "briefcase",
+      "gloss": "公文包",
+      "first_ch": 1
+    },
+    {
+      "word": "classmate",
+      "gloss": "同班同学",
+      "first_ch": 1
+    },
+    {
+      "word": "columnist",
+      "gloss": "专栏作家",
+      "first_ch": 1
+    },
+    {
+      "word": "delicious",
+      "gloss": "美味的",
+      "first_ch": 2
+    },
+    {
+      "word": "accordance",
+      "gloss": "一致",
+      "first_ch": 1
+    },
+    {
+      "word": "additional",
+      "gloss": "附加的",
+      "first_ch": 1
+    },
+    {
+      "word": "basketball",
+      "gloss": "篮球",
+      "first_ch": 1
+    },
+    {
+      "word": "blackboard",
+      "gloss": "黑板",
+      "first_ch": 1
+    },
+    {
+      "word": "calculator",
+      "gloss": "计算器",
+      "first_ch": 1
+    },
+    {
+      "word": "centimeter",
+      "gloss": "厘米",
+      "first_ch": 1
+    },
+    {
+      "word": "chopsticks",
+      "gloss": "筷子",
+      "first_ch": 1
+    },
+    {
+      "word": "conscience",
+      "gloss": "道德心",
+      "first_ch": 2
+    },
+    {
+      "word": "compact disc",
+      "gloss": "激光唱片",
+      "first_ch": 1
+    }
+  ]
+}

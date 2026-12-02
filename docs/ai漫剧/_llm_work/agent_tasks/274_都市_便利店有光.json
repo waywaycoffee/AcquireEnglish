@@ -1,0 +1,2180 @@
+{
+  "file": "274_都市_便利店有光.md",
+  "book_id": "lilinji_6e78ff422d9768fd",
+  "book_title": "黄皮书六级大纲词汇背诵宝典",
+  "novel_title": "便利店有光",
+  "genre": "都市",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": true,
+          "mark": "【odor 气味】"
+        },
+        {
+          "word": "aptly",
+          "gloss": "适宜地",
+          "first": true,
+          "mark": "【aptly 适宜地】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": true,
+          "mark": "【chaos 混沌】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": true,
+          "mark": "【expel 驱逐】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": true,
+          "mark": "【garlic 大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": true,
+          "mark": "【grocer 杂货店】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": true,
+          "mark": "【bizarre 奇异的】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": true,
+          "mark": "【confine 界限】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": true,
+          "mark": "【cuisine 烹饪】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": true,
+          "mark": "【deceive 欺骗】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": true,
+          "mark": "【despise 轻视】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": true,
+          "mark": "【foresee 预见】"
+        },
+        {
+          "word": "frantic",
+          "gloss": "狂乱的",
+          "first": true,
+          "mark": "【frantic 狂乱的】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": true,
+          "mark": "【banknote 纸币】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": true,
+          "mark": "【buddhism 佛教】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【comprise 包含】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": true,
+          "mark": "【dictator 独裁者】"
+        },
+        {
+          "word": "disclose",
+          "gloss": "公开",
+          "first": true,
+          "mark": "【disclose 公开】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": true,
+          "mark": "【ejection 喷出】"
+        },
+        {
+          "word": "legalise",
+          "gloss": "使合法化",
+          "first": true,
+          "mark": "【legalise 使合法化】"
+        },
+        {
+          "word": "monotony",
+          "gloss": "单调",
+          "first": true,
+          "mark": "【monotony 单调】"
+        },
+        {
+          "word": "outwards",
+          "gloss": "向外地",
+          "first": true,
+          "mark": "【outwards 向外地】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": true,
+          "mark": "【arrogance 自大】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": true,
+          "mark": "【celebrity 名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": true,
+          "mark": "【cognitive 认知的】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": true,
+          "mark": "【diversity 多样性】"
+        },
+        {
+          "word": "honourary",
+          "gloss": "荣誉",
+          "first": true,
+          "mark": "【honourary 荣誉】"
+        },
+        {
+          "word": "normalise",
+          "gloss": "正常化",
+          "first": true,
+          "mark": "【normalise 正常化】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": true,
+          "mark": "【accordance 一致】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": true,
+          "mark": "【aesthetics 美学】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": true,
+          "mark": "【astronomer 天文学家】"
+        },
+        {
+          "word": "biochemist",
+          "gloss": "生物化学家",
+          "first": true,
+          "mark": "【biochemist 生物化学家】"
+        },
+        {
+          "word": "cordiality",
+          "gloss": "热诚",
+          "first": true,
+          "mark": "【cordiality 热诚】"
+        },
+        {
+          "word": "emancipate",
+          "gloss": "解放",
+          "first": true,
+          "mark": "【emancipate 解放】"
+        },
+        {
+          "word": "estimation",
+          "gloss": "估计",
+          "first": true,
+          "mark": "【estimation 估计】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": true,
+          "mark": "【henceforth 今后】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": true,
+          "mark": "【hypothesis 假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": true,
+          "mark": "【inspection 视察】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cape",
+          "gloss": "海角",
+          "first": true,
+          "mark": "【cape 海角】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": true,
+          "mark": "【inject 注入】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": true,
+          "mark": "【invader 侵略者】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": true,
+          "mark": "【ministry 部门】"
+        },
+        {
+          "word": "imitative",
+          "gloss": "模仿的",
+          "first": true,
+          "mark": "【imitative 模仿的】"
+        },
+        {
+          "word": "enthusiast",
+          "gloss": "狂热者",
+          "first": true,
+          "mark": "【enthusiast 狂热者】"
+        },
+        {
+          "word": "aptly",
+          "gloss": "适宜地",
+          "first": false,
+          "mark": "aptly【适宜地】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "frantic",
+          "gloss": "狂乱的",
+          "first": false,
+          "mark": "frantic【狂乱的】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "disclose",
+          "gloss": "公开",
+          "first": false,
+          "mark": "disclose【公开】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "legalise",
+          "gloss": "使合法化",
+          "first": false,
+          "mark": "legalise【使合法化】"
+        },
+        {
+          "word": "outwards",
+          "gloss": "向外地",
+          "first": false,
+          "mark": "outwards【向外地】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "honourary",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honourary【荣誉】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "biochemist",
+          "gloss": "生物化学家",
+          "first": false,
+          "mark": "biochemist【生物化学家】"
+        },
+        {
+          "word": "cordiality",
+          "gloss": "热诚",
+          "first": false,
+          "mark": "cordiality【热诚】"
+        },
+        {
+          "word": "emancipate",
+          "gloss": "解放",
+          "first": false,
+          "mark": "emancipate【解放】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cape",
+          "gloss": "海角",
+          "first": false,
+          "mark": "cape【海角】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "frantic",
+          "gloss": "狂乱的",
+          "first": false,
+          "mark": "frantic【狂乱的】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "disclose",
+          "gloss": "公开",
+          "first": false,
+          "mark": "disclose【公开】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "legalise",
+          "gloss": "使合法化",
+          "first": false,
+          "mark": "legalise【使合法化】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "monotony",
+          "gloss": "单调",
+          "first": false,
+          "mark": "monotony【单调】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "honourary",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honourary【荣誉】"
+        },
+        {
+          "word": "imitative",
+          "gloss": "模仿的",
+          "first": false,
+          "mark": "imitative【模仿的】"
+        },
+        {
+          "word": "normalise",
+          "gloss": "正常化",
+          "first": false,
+          "mark": "normalise【正常化】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "biochemist",
+          "gloss": "生物化学家",
+          "first": false,
+          "mark": "biochemist【生物化学家】"
+        },
+        {
+          "word": "cordiality",
+          "gloss": "热诚",
+          "first": false,
+          "mark": "cordiality【热诚】"
+        },
+        {
+          "word": "emancipate",
+          "gloss": "解放",
+          "first": false,
+          "mark": "emancipate【解放】"
+        },
+        {
+          "word": "enthusiast",
+          "gloss": "狂热者",
+          "first": false,
+          "mark": "enthusiast【狂热者】"
+        },
+        {
+          "word": "estimation",
+          "gloss": "估计",
+          "first": false,
+          "mark": "estimation【估计】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cape",
+          "gloss": "海角",
+          "first": false,
+          "mark": "cape【海角】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "aptly",
+          "gloss": "适宜地",
+          "first": false,
+          "mark": "aptly【适宜地】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "frantic",
+          "gloss": "狂乱的",
+          "first": false,
+          "mark": "frantic【狂乱的】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "disclose",
+          "gloss": "公开",
+          "first": false,
+          "mark": "disclose【公开】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "legalise",
+          "gloss": "使合法化",
+          "first": false,
+          "mark": "legalise【使合法化】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "monotony",
+          "gloss": "单调",
+          "first": false,
+          "mark": "monotony【单调】"
+        },
+        {
+          "word": "outwards",
+          "gloss": "向外地",
+          "first": false,
+          "mark": "outwards【向外地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "honourary",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honourary【荣誉】"
+        },
+        {
+          "word": "imitative",
+          "gloss": "模仿的",
+          "first": false,
+          "mark": "imitative【模仿的】"
+        },
+        {
+          "word": "normalise",
+          "gloss": "正常化",
+          "first": false,
+          "mark": "normalise【正常化】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "biochemist",
+          "gloss": "生物化学家",
+          "first": false,
+          "mark": "biochemist【生物化学家】"
+        },
+        {
+          "word": "cordiality",
+          "gloss": "热诚",
+          "first": false,
+          "mark": "cordiality【热诚】"
+        },
+        {
+          "word": "emancipate",
+          "gloss": "解放",
+          "first": false,
+          "mark": "emancipate【解放】"
+        },
+        {
+          "word": "enthusiast",
+          "gloss": "狂热者",
+          "first": false,
+          "mark": "enthusiast【狂热者】"
+        },
+        {
+          "word": "estimation",
+          "gloss": "估计",
+          "first": false,
+          "mark": "estimation【估计】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cape",
+          "gloss": "海角",
+          "first": false,
+          "mark": "cape【海角】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "aptly",
+          "gloss": "适宜地",
+          "first": false,
+          "mark": "aptly【适宜地】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "frantic",
+          "gloss": "狂乱的",
+          "first": false,
+          "mark": "frantic【狂乱的】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "disclose",
+          "gloss": "公开",
+          "first": false,
+          "mark": "disclose【公开】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "legalise",
+          "gloss": "使合法化",
+          "first": false,
+          "mark": "legalise【使合法化】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "monotony",
+          "gloss": "单调",
+          "first": false,
+          "mark": "monotony【单调】"
+        },
+        {
+          "word": "outwards",
+          "gloss": "向外地",
+          "first": false,
+          "mark": "outwards【向外地】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "honourary",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honourary【荣誉】"
+        },
+        {
+          "word": "imitative",
+          "gloss": "模仿的",
+          "first": false,
+          "mark": "imitative【模仿的】"
+        },
+        {
+          "word": "normalise",
+          "gloss": "正常化",
+          "first": false,
+          "mark": "normalise【正常化】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "biochemist",
+          "gloss": "生物化学家",
+          "first": false,
+          "mark": "biochemist【生物化学家】"
+        },
+        {
+          "word": "cordiality",
+          "gloss": "热诚",
+          "first": false,
+          "mark": "cordiality【热诚】"
+        },
+        {
+          "word": "emancipate",
+          "gloss": "解放",
+          "first": false,
+          "mark": "emancipate【解放】"
+        },
+        {
+          "word": "enthusiast",
+          "gloss": "狂热者",
+          "first": false,
+          "mark": "enthusiast【狂热者】"
+        },
+        {
+          "word": "estimation",
+          "gloss": "估计",
+          "first": false,
+          "mark": "estimation【估计】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cape",
+          "gloss": "海角",
+          "first": false,
+          "mark": "cape【海角】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "aptly",
+          "gloss": "适宜地",
+          "first": false,
+          "mark": "aptly【适宜地】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "frantic",
+          "gloss": "狂乱的",
+          "first": false,
+          "mark": "frantic【狂乱的】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "legalise",
+          "gloss": "使合法化",
+          "first": false,
+          "mark": "legalise【使合法化】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "monotony",
+          "gloss": "单调",
+          "first": false,
+          "mark": "monotony【单调】"
+        },
+        {
+          "word": "outwards",
+          "gloss": "向外地",
+          "first": false,
+          "mark": "outwards【向外地】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "honourary",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honourary【荣誉】"
+        },
+        {
+          "word": "imitative",
+          "gloss": "模仿的",
+          "first": false,
+          "mark": "imitative【模仿的】"
+        },
+        {
+          "word": "normalise",
+          "gloss": "正常化",
+          "first": false,
+          "mark": "normalise【正常化】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "cordiality",
+          "gloss": "热诚",
+          "first": false,
+          "mark": "cordiality【热诚】"
+        },
+        {
+          "word": "emancipate",
+          "gloss": "解放",
+          "first": false,
+          "mark": "emancipate【解放】"
+        },
+        {
+          "word": "enthusiast",
+          "gloss": "狂热者",
+          "first": false,
+          "mark": "enthusiast【狂热者】"
+        },
+        {
+          "word": "estimation",
+          "gloss": "估计",
+          "first": false,
+          "mark": "estimation【估计】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cape",
+          "gloss": "海角",
+          "first": false,
+          "mark": "cape【海角】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "aptly",
+          "gloss": "适宜地",
+          "first": false,
+          "mark": "aptly【适宜地】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "frantic",
+          "gloss": "狂乱的",
+          "first": false,
+          "mark": "frantic【狂乱的】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "disclose",
+          "gloss": "公开",
+          "first": false,
+          "mark": "disclose【公开】"
+        },
+        {
+          "word": "legalise",
+          "gloss": "使合法化",
+          "first": false,
+          "mark": "legalise【使合法化】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "monotony",
+          "gloss": "单调",
+          "first": false,
+          "mark": "monotony【单调】"
+        },
+        {
+          "word": "outwards",
+          "gloss": "向外地",
+          "first": false,
+          "mark": "outwards【向外地】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "honourary",
+          "gloss": "荣誉",
+          "first": false,
+          "mark": "honourary【荣誉】"
+        },
+        {
+          "word": "imitative",
+          "gloss": "模仿的",
+          "first": false,
+          "mark": "imitative【模仿的】"
+        },
+        {
+          "word": "normalise",
+          "gloss": "正常化",
+          "first": false,
+          "mark": "normalise【正常化】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "biochemist",
+          "gloss": "生物化学家",
+          "first": false,
+          "mark": "biochemist【生物化学家】"
+        },
+        {
+          "word": "emancipate",
+          "gloss": "解放",
+          "first": false,
+          "mark": "emancipate【解放】"
+        },
+        {
+          "word": "enthusiast",
+          "gloss": "狂热者",
+          "first": false,
+          "mark": "enthusiast【狂热者】"
+        },
+        {
+          "word": "estimation",
+          "gloss": "估计",
+          "first": false,
+          "mark": "estimation【估计】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cape",
+          "gloss": "海角",
+          "first": false,
+          "mark": "cape【海角】"
+        },
+        {
+          "word": "odor",
+          "gloss": "气味",
+          "first": false,
+          "mark": "odor【气味】"
+        },
+        {
+          "word": "aptly",
+          "gloss": "适宜地",
+          "first": false,
+          "mark": "aptly【适宜地】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "expel",
+          "gloss": "驱逐",
+          "first": false,
+          "mark": "expel【驱逐】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "bizarre",
+          "gloss": "奇异的",
+          "first": false,
+          "mark": "bizarre【奇异的】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "cuisine",
+          "gloss": "烹饪",
+          "first": false,
+          "mark": "cuisine【烹饪】"
+        },
+        {
+          "word": "deceive",
+          "gloss": "欺骗",
+          "first": false,
+          "mark": "deceive【欺骗】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "invader",
+          "gloss": "侵略者",
+          "first": false,
+          "mark": "invader【侵略者】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "comprise",
+          "gloss": "包含",
+          "first": false,
+          "mark": "comprise【包含】"
+        },
+        {
+          "word": "dictator",
+          "gloss": "独裁者",
+          "first": false,
+          "mark": "dictator【独裁者】"
+        },
+        {
+          "word": "disclose",
+          "gloss": "公开",
+          "first": false,
+          "mark": "disclose【公开】"
+        },
+        {
+          "word": "ejection",
+          "gloss": "喷出",
+          "first": false,
+          "mark": "ejection【喷出】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "monotony",
+          "gloss": "单调",
+          "first": false,
+          "mark": "monotony【单调】"
+        },
+        {
+          "word": "outwards",
+          "gloss": "向外地",
+          "first": false,
+          "mark": "outwards【向外地】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "cognitive",
+          "gloss": "认知的",
+          "first": false,
+          "mark": "cognitive【认知的】"
+        },
+        {
+          "word": "diversity",
+          "gloss": "多样性",
+          "first": false,
+          "mark": "diversity【多样性】"
+        },
+        {
+          "word": "imitative",
+          "gloss": "模仿的",
+          "first": false,
+          "mark": "imitative【模仿的】"
+        },
+        {
+          "word": "normalise",
+          "gloss": "正常化",
+          "first": false,
+          "mark": "normalise【正常化】"
+        },
+        {
+          "word": "accordance",
+          "gloss": "一致",
+          "first": false,
+          "mark": "accordance【一致】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "astronomer",
+          "gloss": "天文学家",
+          "first": false,
+          "mark": "astronomer【天文学家】"
+        },
+        {
+          "word": "biochemist",
+          "gloss": "生物化学家",
+          "first": false,
+          "mark": "biochemist【生物化学家】"
+        },
+        {
+          "word": "cordiality",
+          "gloss": "热诚",
+          "first": false,
+          "mark": "cordiality【热诚】"
+        },
+        {
+          "word": "enthusiast",
+          "gloss": "狂热者",
+          "first": false,
+          "mark": "enthusiast【狂热者】"
+        },
+        {
+          "word": "estimation",
+          "gloss": "估计",
+          "first": false,
+          "mark": "estimation【估计】"
+        },
+        {
+          "word": "henceforth",
+          "gloss": "今后",
+          "first": false,
+          "mark": "henceforth【今后】"
+        },
+        {
+          "word": "hypothesis",
+          "gloss": "假设",
+          "first": false,
+          "mark": "hypothesis【假设】"
+        },
+        {
+          "word": "inspection",
+          "gloss": "视察",
+          "first": false,
+          "mark": "inspection【视察】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cape",
+      "gloss": "海角",
+      "first_ch": 2
+    },
+    {
+      "word": "odor",
+      "gloss": "气味",
+      "first_ch": 1
+    },
+    {
+      "word": "aptly",
+      "gloss": "适宜地",
+      "first_ch": 1
+    },
+    {
+      "word": "chaos",
+      "gloss": "混沌",
+      "first_ch": 1
+    },
+    {
+      "word": "expel",
+      "gloss": "驱逐",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "garlic",
+      "gloss": "大蒜",
+      "first_ch": 1
+    },
+    {
+      "word": "grocer",
+      "gloss": "杂货店",
+      "first_ch": 1
+    },
+    {
+      "word": "inject",
+      "gloss": "注入",
+      "first_ch": 2
+    },
+    {
+      "word": "bizarre",
+      "gloss": "奇异的",
+      "first_ch": 1
+    },
+    {
+      "word": "confine",
+      "gloss": "界限",
+      "first_ch": 1
+    },
+    {
+      "word": "cuisine",
+      "gloss": "烹饪",
+      "first_ch": 1
+    },
+    {
+      "word": "deceive",
+      "gloss": "欺骗",
+      "first_ch": 1
+    },
+    {
+      "word": "despise",
+      "gloss": "轻视",
+      "first_ch": 1
+    },
+    {
+      "word": "foresee",
+      "gloss": "预见",
+      "first_ch": 1
+    },
+    {
+      "word": "frantic",
+      "gloss": "狂乱的",
+      "first_ch": 1
+    },
+    {
+      "word": "invader",
+      "gloss": "侵略者",
+      "first_ch": 2
+    },
+    {
+      "word": "banknote",
+      "gloss": "纸币",
+      "first_ch": 1
+    },
+    {
+      "word": "buddhism",
+      "gloss": "佛教",
+      "first_ch": 1
+    },
+    {
+      "word": "comprise",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "dictator",
+      "gloss": "独裁者",
+      "first_ch": 1
+    },
+    {
+      "word": "disclose",
+      "gloss": "公开",
+      "first_ch": 1
+    },
+    {
+      "word": "ejection",
+      "gloss": "喷出",
+      "first_ch": 1
+    },
+    {
+      "word": "legalise",
+      "gloss": "使合法化",
+      "first_ch": 1
+    },
+    {
+      "word": "ministry",
+      "gloss": "部门",
+      "first_ch": 2
+    },
+    {
+      "word": "monotony",
+      "gloss": "单调",
+      "first_ch": 1
+    },
+    {
+      "word": "outwards",
+      "gloss": "向外地",
+      "first_ch": 1
+    },
+    {
+      "word": "arrogance",
+      "gloss": "自大",
+      "first_ch": 1
+    },
+    {
+      "word": "celebrity",
+      "gloss": "名人",
+      "first_ch": 1
+    },
+    {
+      "word": "cognitive",
+      "gloss": "认知的",
+      "first_ch": 1
+    },
+    {
+      "word": "diversity",
+      "gloss": "多样性",
+      "first_ch": 1
+    },
+    {
+      "word": "honourary",
+      "gloss": "荣誉",
+      "first_ch": 1
+    },
+    {
+      "word": "imitative",
+      "gloss": "模仿的",
+      "first_ch": 2
+    },
+    {
+      "word": "normalise",
+      "gloss": "正常化",
+      "first_ch": 1
+    },
+    {
+      "word": "accordance",
+      "gloss": "一致",
+      "first_ch": 1
+    },
+    {
+      "word": "aesthetics",
+      "gloss": "美学",
+      "first_ch": 1
+    },
+    {
+      "word": "astronomer",
+      "gloss": "天文学家",
+      "first_ch": 1
+    },
+    {
+      "word": "biochemist",
+      "gloss": "生物化学家",
+      "first_ch": 1
+    },
+    {
+      "word": "cordiality",
+      "gloss": "热诚",
+      "first_ch": 1
+    },
+    {
+      "word": "emancipate",
+      "gloss": "解放",
+      "first_ch": 1
+    },
+    {
+      "word": "enthusiast",
+      "gloss": "狂热者",
+      "first_ch": 2
+    },
+    {
+      "word": "estimation",
+      "gloss": "估计",
+      "first_ch": 1
+    },
+    {
+      "word": "henceforth",
+      "gloss": "今后",
+      "first_ch": 1
+    },
+    {
+      "word": "hypothesis",
+      "gloss": "假设",
+      "first_ch": 1
+    },
+    {
+      "word": "inspection",
+      "gloss": "视察",
+      "first_ch": 1
+    }
+  ]
+}

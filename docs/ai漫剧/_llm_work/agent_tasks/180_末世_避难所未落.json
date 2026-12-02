@@ -1,0 +1,2180 @@
+{
+  "file": "180_末世_避难所未落.md",
+  "book_id": "lilinji_190655d4fb16db9f",
+  "book_title": "BEC词汇乱序版",
+  "novel_title": "避难所未落",
+  "genre": "末世",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": true,
+          "mark": "【role 角色】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": true,
+          "mark": "【march 三月】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": true,
+          "mark": "【width 宽度】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": true,
+          "mark": "【debtor 债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": true,
+          "mark": "【delete 删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": true,
+          "mark": "【petrol 汽油】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": true,
+          "mark": "【retain 保持】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": true,
+          "mark": "【typist 打字员】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": true,
+          "mark": "【include 包含】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": true,
+          "mark": "【laborer 劳动者】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": true,
+          "mark": "【leaflet 小叶】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": true,
+          "mark": "【pastime 娱乐】"
+        },
+        {
+          "word": "sharply",
+          "gloss": "急剧地",
+          "first": true,
+          "mark": "【sharply 急剧地】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": true,
+          "mark": "【symptom 症状】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": true,
+          "mark": "【acquaint 使熟悉】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": true,
+          "mark": "【astonish 使惊讶】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": true,
+          "mark": "【corridor 走廊】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": true,
+          "mark": "【customer 顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": true,
+          "mark": "【database 数据库】"
+        },
+        {
+          "word": "exporter",
+          "gloss": "出口商",
+          "first": true,
+          "mark": "【exporter 出口商】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": true,
+          "mark": "【holistic 整体的】"
+        },
+        {
+          "word": "mailshot",
+          "gloss": "邮寄广告",
+          "first": true,
+          "mark": "【mailshot 邮寄广告】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": true,
+          "mark": "【postcard 明信片】"
+        },
+        {
+          "word": "showroom",
+          "gloss": "陈列室",
+          "first": true,
+          "mark": "【showroom 陈列室】"
+        },
+        {
+          "word": "template",
+          "gloss": "模板",
+          "first": true,
+          "mark": "【template 模板】"
+        },
+        {
+          "word": "checkbook",
+          "gloss": "支票簿",
+          "first": true,
+          "mark": "【checkbook 支票簿】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": true,
+          "mark": "【hierarchy 层级】"
+        },
+        {
+          "word": "histogram",
+          "gloss": "直方图",
+          "first": true,
+          "mark": "【histogram 直方图】"
+        },
+        {
+          "word": "riverboat",
+          "gloss": "江轮",
+          "first": true,
+          "mark": "【riverboat 江轮】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": true,
+          "mark": "【spokesman 发言人】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": true,
+          "mark": "【assessment 评定】"
+        },
+        {
+          "word": "auctioneer",
+          "gloss": "拍卖商",
+          "first": true,
+          "mark": "【auctioneer 拍卖商】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": true,
+          "mark": "【bottleneck 瓶颈】"
+        },
+        {
+          "word": "copywriter",
+          "gloss": "广告文字撰稿",
+          "first": true,
+          "mark": "【copywriter 广告文字撰稿】"
+        },
+        {
+          "word": "floatation",
+          "gloss": "浮选",
+          "first": true,
+          "mark": "【floatation 浮选】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": true,
+          "mark": "【functional 功能的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": true,
+          "mark": "【temptation 引诱】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": true,
+          "mark": "【euro 欧元】"
+        },
+        {
+          "word": "leaver",
+          "gloss": "离开者",
+          "first": true,
+          "mark": "【leaver 离开者】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": true,
+          "mark": "【postage 邮资】"
+        },
+        {
+          "word": "downturn",
+          "gloss": "衰退",
+          "first": true,
+          "mark": "【downturn 衰退】"
+        },
+        {
+          "word": "down time",
+          "gloss": "故障时间",
+          "first": true,
+          "mark": "【down time 故障时间】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": true,
+          "mark": "【categorize 分类】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "mailshot",
+          "gloss": "邮寄广告",
+          "first": false,
+          "mark": "mailshot【邮寄广告】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "showroom",
+          "gloss": "陈列室",
+          "first": false,
+          "mark": "showroom【陈列室】"
+        },
+        {
+          "word": "template",
+          "gloss": "模板",
+          "first": false,
+          "mark": "template【模板】"
+        },
+        {
+          "word": "checkbook",
+          "gloss": "支票簿",
+          "first": false,
+          "mark": "checkbook【支票簿】"
+        },
+        {
+          "word": "histogram",
+          "gloss": "直方图",
+          "first": false,
+          "mark": "histogram【直方图】"
+        },
+        {
+          "word": "riverboat",
+          "gloss": "江轮",
+          "first": false,
+          "mark": "riverboat【江轮】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "auctioneer",
+          "gloss": "拍卖商",
+          "first": false,
+          "mark": "auctioneer【拍卖商】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "floatation",
+          "gloss": "浮选",
+          "first": false,
+          "mark": "floatation【浮选】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "leaver",
+          "gloss": "离开者",
+          "first": false,
+          "mark": "leaver【离开者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "sharply",
+          "gloss": "急剧地",
+          "first": false,
+          "mark": "sharply【急剧地】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "downturn",
+          "gloss": "衰退",
+          "first": false,
+          "mark": "downturn【衰退】"
+        },
+        {
+          "word": "exporter",
+          "gloss": "出口商",
+          "first": false,
+          "mark": "exporter【出口商】"
+        },
+        {
+          "word": "mailshot",
+          "gloss": "邮寄广告",
+          "first": false,
+          "mark": "mailshot【邮寄广告】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "showroom",
+          "gloss": "陈列室",
+          "first": false,
+          "mark": "showroom【陈列室】"
+        },
+        {
+          "word": "template",
+          "gloss": "模板",
+          "first": false,
+          "mark": "template【模板】"
+        },
+        {
+          "word": "checkbook",
+          "gloss": "支票簿",
+          "first": false,
+          "mark": "checkbook【支票簿】"
+        },
+        {
+          "word": "down time",
+          "gloss": "故障时间",
+          "first": false,
+          "mark": "down time【故障时间】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "riverboat",
+          "gloss": "江轮",
+          "first": false,
+          "mark": "riverboat【江轮】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "auctioneer",
+          "gloss": "拍卖商",
+          "first": false,
+          "mark": "auctioneer【拍卖商】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "copywriter",
+          "gloss": "广告文字撰稿",
+          "first": false,
+          "mark": "copywriter【广告文字撰稿】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "leaver",
+          "gloss": "离开者",
+          "first": false,
+          "mark": "leaver【离开者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "sharply",
+          "gloss": "急剧地",
+          "first": false,
+          "mark": "sharply【急剧地】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "downturn",
+          "gloss": "衰退",
+          "first": false,
+          "mark": "downturn【衰退】"
+        },
+        {
+          "word": "exporter",
+          "gloss": "出口商",
+          "first": false,
+          "mark": "exporter【出口商】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "showroom",
+          "gloss": "陈列室",
+          "first": false,
+          "mark": "showroom【陈列室】"
+        },
+        {
+          "word": "template",
+          "gloss": "模板",
+          "first": false,
+          "mark": "template【模板】"
+        },
+        {
+          "word": "checkbook",
+          "gloss": "支票簿",
+          "first": false,
+          "mark": "checkbook【支票簿】"
+        },
+        {
+          "word": "down time",
+          "gloss": "故障时间",
+          "first": false,
+          "mark": "down time【故障时间】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "histogram",
+          "gloss": "直方图",
+          "first": false,
+          "mark": "histogram【直方图】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "auctioneer",
+          "gloss": "拍卖商",
+          "first": false,
+          "mark": "auctioneer【拍卖商】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "copywriter",
+          "gloss": "广告文字撰稿",
+          "first": false,
+          "mark": "copywriter【广告文字撰稿】"
+        },
+        {
+          "word": "floatation",
+          "gloss": "浮选",
+          "first": false,
+          "mark": "floatation【浮选】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "leaver",
+          "gloss": "离开者",
+          "first": false,
+          "mark": "leaver【离开者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "sharply",
+          "gloss": "急剧地",
+          "first": false,
+          "mark": "sharply【急剧地】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "downturn",
+          "gloss": "衰退",
+          "first": false,
+          "mark": "downturn【衰退】"
+        },
+        {
+          "word": "exporter",
+          "gloss": "出口商",
+          "first": false,
+          "mark": "exporter【出口商】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "mailshot",
+          "gloss": "邮寄广告",
+          "first": false,
+          "mark": "mailshot【邮寄广告】"
+        },
+        {
+          "word": "showroom",
+          "gloss": "陈列室",
+          "first": false,
+          "mark": "showroom【陈列室】"
+        },
+        {
+          "word": "template",
+          "gloss": "模板",
+          "first": false,
+          "mark": "template【模板】"
+        },
+        {
+          "word": "checkbook",
+          "gloss": "支票簿",
+          "first": false,
+          "mark": "checkbook【支票簿】"
+        },
+        {
+          "word": "down time",
+          "gloss": "故障时间",
+          "first": false,
+          "mark": "down time【故障时间】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "histogram",
+          "gloss": "直方图",
+          "first": false,
+          "mark": "histogram【直方图】"
+        },
+        {
+          "word": "riverboat",
+          "gloss": "江轮",
+          "first": false,
+          "mark": "riverboat【江轮】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "auctioneer",
+          "gloss": "拍卖商",
+          "first": false,
+          "mark": "auctioneer【拍卖商】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "copywriter",
+          "gloss": "广告文字撰稿",
+          "first": false,
+          "mark": "copywriter【广告文字撰稿】"
+        },
+        {
+          "word": "floatation",
+          "gloss": "浮选",
+          "first": false,
+          "mark": "floatation【浮选】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "leaver",
+          "gloss": "离开者",
+          "first": false,
+          "mark": "leaver【离开者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "sharply",
+          "gloss": "急剧地",
+          "first": false,
+          "mark": "sharply【急剧地】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "downturn",
+          "gloss": "衰退",
+          "first": false,
+          "mark": "downturn【衰退】"
+        },
+        {
+          "word": "exporter",
+          "gloss": "出口商",
+          "first": false,
+          "mark": "exporter【出口商】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "mailshot",
+          "gloss": "邮寄广告",
+          "first": false,
+          "mark": "mailshot【邮寄广告】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "template",
+          "gloss": "模板",
+          "first": false,
+          "mark": "template【模板】"
+        },
+        {
+          "word": "checkbook",
+          "gloss": "支票簿",
+          "first": false,
+          "mark": "checkbook【支票簿】"
+        },
+        {
+          "word": "down time",
+          "gloss": "故障时间",
+          "first": false,
+          "mark": "down time【故障时间】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "histogram",
+          "gloss": "直方图",
+          "first": false,
+          "mark": "histogram【直方图】"
+        },
+        {
+          "word": "riverboat",
+          "gloss": "江轮",
+          "first": false,
+          "mark": "riverboat【江轮】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "auctioneer",
+          "gloss": "拍卖商",
+          "first": false,
+          "mark": "auctioneer【拍卖商】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "copywriter",
+          "gloss": "广告文字撰稿",
+          "first": false,
+          "mark": "copywriter【广告文字撰稿】"
+        },
+        {
+          "word": "floatation",
+          "gloss": "浮选",
+          "first": false,
+          "mark": "floatation【浮选】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "leaver",
+          "gloss": "离开者",
+          "first": false,
+          "mark": "leaver【离开者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "pastime",
+          "gloss": "娱乐",
+          "first": false,
+          "mark": "pastime【娱乐】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "sharply",
+          "gloss": "急剧地",
+          "first": false,
+          "mark": "sharply【急剧地】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "database",
+          "gloss": "数据库",
+          "first": false,
+          "mark": "database【数据库】"
+        },
+        {
+          "word": "downturn",
+          "gloss": "衰退",
+          "first": false,
+          "mark": "downturn【衰退】"
+        },
+        {
+          "word": "exporter",
+          "gloss": "出口商",
+          "first": false,
+          "mark": "exporter【出口商】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "mailshot",
+          "gloss": "邮寄广告",
+          "first": false,
+          "mark": "mailshot【邮寄广告】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "showroom",
+          "gloss": "陈列室",
+          "first": false,
+          "mark": "showroom【陈列室】"
+        },
+        {
+          "word": "checkbook",
+          "gloss": "支票簿",
+          "first": false,
+          "mark": "checkbook【支票簿】"
+        },
+        {
+          "word": "down time",
+          "gloss": "故障时间",
+          "first": false,
+          "mark": "down time【故障时间】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "histogram",
+          "gloss": "直方图",
+          "first": false,
+          "mark": "histogram【直方图】"
+        },
+        {
+          "word": "riverboat",
+          "gloss": "江轮",
+          "first": false,
+          "mark": "riverboat【江轮】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "bottleneck",
+          "gloss": "瓶颈",
+          "first": false,
+          "mark": "bottleneck【瓶颈】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "copywriter",
+          "gloss": "广告文字撰稿",
+          "first": false,
+          "mark": "copywriter【广告文字撰稿】"
+        },
+        {
+          "word": "floatation",
+          "gloss": "浮选",
+          "first": false,
+          "mark": "floatation【浮选】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "euro",
+          "gloss": "欧元",
+          "first": false,
+          "mark": "euro【欧元】"
+        },
+        {
+          "word": "role",
+          "gloss": "角色",
+          "first": false,
+          "mark": "role【角色】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "width",
+          "gloss": "宽度",
+          "first": false,
+          "mark": "width【宽度】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "leaver",
+          "gloss": "离开者",
+          "first": false,
+          "mark": "leaver【离开者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "include",
+          "gloss": "包含",
+          "first": false,
+          "mark": "include【包含】"
+        },
+        {
+          "word": "laborer",
+          "gloss": "劳动者",
+          "first": false,
+          "mark": "laborer【劳动者】"
+        },
+        {
+          "word": "leaflet",
+          "gloss": "小叶",
+          "first": false,
+          "mark": "leaflet【小叶】"
+        },
+        {
+          "word": "postage",
+          "gloss": "邮资",
+          "first": false,
+          "mark": "postage【邮资】"
+        },
+        {
+          "word": "sharply",
+          "gloss": "急剧地",
+          "first": false,
+          "mark": "sharply【急剧地】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "acquaint",
+          "gloss": "使熟悉",
+          "first": false,
+          "mark": "acquaint【使熟悉】"
+        },
+        {
+          "word": "astonish",
+          "gloss": "使惊讶",
+          "first": false,
+          "mark": "astonish【使惊讶】"
+        },
+        {
+          "word": "corridor",
+          "gloss": "走廊",
+          "first": false,
+          "mark": "corridor【走廊】"
+        },
+        {
+          "word": "customer",
+          "gloss": "顾客",
+          "first": false,
+          "mark": "customer【顾客】"
+        },
+        {
+          "word": "downturn",
+          "gloss": "衰退",
+          "first": false,
+          "mark": "downturn【衰退】"
+        },
+        {
+          "word": "exporter",
+          "gloss": "出口商",
+          "first": false,
+          "mark": "exporter【出口商】"
+        },
+        {
+          "word": "holistic",
+          "gloss": "整体的",
+          "first": false,
+          "mark": "holistic【整体的】"
+        },
+        {
+          "word": "mailshot",
+          "gloss": "邮寄广告",
+          "first": false,
+          "mark": "mailshot【邮寄广告】"
+        },
+        {
+          "word": "postcard",
+          "gloss": "明信片",
+          "first": false,
+          "mark": "postcard【明信片】"
+        },
+        {
+          "word": "showroom",
+          "gloss": "陈列室",
+          "first": false,
+          "mark": "showroom【陈列室】"
+        },
+        {
+          "word": "template",
+          "gloss": "模板",
+          "first": false,
+          "mark": "template【模板】"
+        },
+        {
+          "word": "down time",
+          "gloss": "故障时间",
+          "first": false,
+          "mark": "down time【故障时间】"
+        },
+        {
+          "word": "hierarchy",
+          "gloss": "层级",
+          "first": false,
+          "mark": "hierarchy【层级】"
+        },
+        {
+          "word": "histogram",
+          "gloss": "直方图",
+          "first": false,
+          "mark": "histogram【直方图】"
+        },
+        {
+          "word": "riverboat",
+          "gloss": "江轮",
+          "first": false,
+          "mark": "riverboat【江轮】"
+        },
+        {
+          "word": "spokesman",
+          "gloss": "发言人",
+          "first": false,
+          "mark": "spokesman【发言人】"
+        },
+        {
+          "word": "assessment",
+          "gloss": "评定",
+          "first": false,
+          "mark": "assessment【评定】"
+        },
+        {
+          "word": "auctioneer",
+          "gloss": "拍卖商",
+          "first": false,
+          "mark": "auctioneer【拍卖商】"
+        },
+        {
+          "word": "categorize",
+          "gloss": "分类",
+          "first": false,
+          "mark": "categorize【分类】"
+        },
+        {
+          "word": "copywriter",
+          "gloss": "广告文字撰稿",
+          "first": false,
+          "mark": "copywriter【广告文字撰稿】"
+        },
+        {
+          "word": "floatation",
+          "gloss": "浮选",
+          "first": false,
+          "mark": "floatation【浮选】"
+        },
+        {
+          "word": "functional",
+          "gloss": "功能的",
+          "first": false,
+          "mark": "functional【功能的】"
+        },
+        {
+          "word": "temptation",
+          "gloss": "引诱",
+          "first": false,
+          "mark": "temptation【引诱】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "euro",
+      "gloss": "欧元",
+      "first_ch": 2
+    },
+    {
+      "word": "role",
+      "gloss": "角色",
+      "first_ch": 1
+    },
+    {
+      "word": "march",
+      "gloss": "三月",
+      "first_ch": 1
+    },
+    {
+      "word": "width",
+      "gloss": "宽度",
+      "first_ch": 1
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "debtor",
+      "gloss": "债务人",
+      "first_ch": 1
+    },
+    {
+      "word": "delete",
+      "gloss": "删除",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "leaver",
+      "gloss": "离开者",
+      "first_ch": 2
+    },
+    {
+      "word": "petrol",
+      "gloss": "汽油",
+      "first_ch": 1
+    },
+    {
+      "word": "retain",
+      "gloss": "保持",
+      "first_ch": 1
+    },
+    {
+      "word": "typist",
+      "gloss": "打字员",
+      "first_ch": 1
+    },
+    {
+      "word": "include",
+      "gloss": "包含",
+      "first_ch": 1
+    },
+    {
+      "word": "laborer",
+      "gloss": "劳动者",
+      "first_ch": 1
+    },
+    {
+      "word": "leaflet",
+      "gloss": "小叶",
+      "first_ch": 1
+    },
+    {
+      "word": "pastime",
+      "gloss": "娱乐",
+      "first_ch": 1
+    },
+    {
+      "word": "postage",
+      "gloss": "邮资",
+      "first_ch": 2
+    },
+    {
+      "word": "sharply",
+      "gloss": "急剧地",
+      "first_ch": 1
+    },
+    {
+      "word": "symptom",
+      "gloss": "症状",
+      "first_ch": 1
+    },
+    {
+      "word": "acquaint",
+      "gloss": "使熟悉",
+      "first_ch": 1
+    },
+    {
+      "word": "astonish",
+      "gloss": "使惊讶",
+      "first_ch": 1
+    },
+    {
+      "word": "corridor",
+      "gloss": "走廊",
+      "first_ch": 1
+    },
+    {
+      "word": "customer",
+      "gloss": "顾客",
+      "first_ch": 1
+    },
+    {
+      "word": "database",
+      "gloss": "数据库",
+      "first_ch": 1
+    },
+    {
+      "word": "downturn",
+      "gloss": "衰退",
+      "first_ch": 2
+    },
+    {
+      "word": "exporter",
+      "gloss": "出口商",
+      "first_ch": 1
+    },
+    {
+      "word": "holistic",
+      "gloss": "整体的",
+      "first_ch": 1
+    },
+    {
+      "word": "mailshot",
+      "gloss": "邮寄广告",
+      "first_ch": 1
+    },
+    {
+      "word": "postcard",
+      "gloss": "明信片",
+      "first_ch": 1
+    },
+    {
+      "word": "showroom",
+      "gloss": "陈列室",
+      "first_ch": 1
+    },
+    {
+      "word": "template",
+      "gloss": "模板",
+      "first_ch": 1
+    },
+    {
+      "word": "checkbook",
+      "gloss": "支票簿",
+      "first_ch": 1
+    },
+    {
+      "word": "down time",
+      "gloss": "故障时间",
+      "first_ch": 2
+    },
+    {
+      "word": "hierarchy",
+      "gloss": "层级",
+      "first_ch": 1
+    },
+    {
+      "word": "histogram",
+      "gloss": "直方图",
+      "first_ch": 1
+    },
+    {
+      "word": "riverboat",
+      "gloss": "江轮",
+      "first_ch": 1
+    },
+    {
+      "word": "spokesman",
+      "gloss": "发言人",
+      "first_ch": 1
+    },
+    {
+      "word": "assessment",
+      "gloss": "评定",
+      "first_ch": 1
+    },
+    {
+      "word": "auctioneer",
+      "gloss": "拍卖商",
+      "first_ch": 1
+    },
+    {
+      "word": "bottleneck",
+      "gloss": "瓶颈",
+      "first_ch": 1
+    },
+    {
+      "word": "categorize",
+      "gloss": "分类",
+      "first_ch": 2
+    },
+    {
+      "word": "copywriter",
+      "gloss": "广告文字撰稿",
+      "first_ch": 1
+    },
+    {
+      "word": "floatation",
+      "gloss": "浮选",
+      "first_ch": 1
+    },
+    {
+      "word": "functional",
+      "gloss": "功能的",
+      "first_ch": 1
+    },
+    {
+      "word": "temptation",
+      "gloss": "引诱",
+      "first_ch": 1
+    }
+  ]
+}

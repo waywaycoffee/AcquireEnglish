@@ -1,0 +1,1663 @@
+{
+  "file": "212_穿越_错位再书.md",
+  "book_id": "lilinji_393f5218cc6f2588",
+  "book_title": "高中英语词汇高二版",
+  "novel_title": "错位再书",
+  "genre": "穿越",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "neigh",
+          "gloss": "马嘶",
+          "first": true,
+          "mark": "【neigh 马嘶】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": true,
+          "mark": "【salty 咸的】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": true,
+          "mark": "【baleen 鲸须】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": true,
+          "mark": "【mammal 哺乳动物】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": true,
+          "mark": "【biology 生物】"
+        },
+        {
+          "word": "brimful",
+          "gloss": "盈满的",
+          "first": true,
+          "mark": "【brimful 盈满的】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": true,
+          "mark": "【cyclist 骑自行车的人】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": true,
+          "mark": "【fragile 脆的】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": true,
+          "mark": "【leopard 豹】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": true,
+          "mark": "【painter 画家】"
+        },
+        {
+          "word": "soloist",
+          "gloss": "独奏者",
+          "first": true,
+          "mark": "【soloist 独奏者】"
+        },
+        {
+          "word": "thistle",
+          "gloss": "蓟",
+          "first": true,
+          "mark": "【thistle 蓟】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminum 铝】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": true,
+          "mark": "【entirely 完全地】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": true,
+          "mark": "【dimension 方面】"
+        },
+        {
+          "word": "draw upon",
+          "gloss": "利用",
+          "first": true,
+          "mark": "【draw upon 利用】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": true,
+          "mark": "【geography 地理】"
+        },
+        {
+          "word": "harmonica",
+          "gloss": "口琴",
+          "first": true,
+          "mark": "【harmonica 口琴】"
+        },
+        {
+          "word": "illegally",
+          "gloss": "非法地",
+          "first": true,
+          "mark": "【illegally 非法地】"
+        },
+        {
+          "word": "newsflash",
+          "gloss": "简明新闻",
+          "first": true,
+          "mark": "【newsflash 简明新闻】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": true,
+          "mark": "【arithmetic 算术】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": true,
+          "mark": "【semicircle 半圆】"
+        },
+        {
+          "word": "soap opera",
+          "gloss": "肥皂剧",
+          "first": true,
+          "mark": "【soap opera 肥皂剧】"
+        },
+        {
+          "word": "water lily",
+          "gloss": "睡莲",
+          "first": true,
+          "mark": "【water lily 睡莲】"
+        },
+        {
+          "word": "be based on",
+          "gloss": "以",
+          "first": true,
+          "mark": "【be based on 以】"
+        },
+        {
+          "word": "fit in with",
+          "gloss": "符合",
+          "first": true,
+          "mark": "【fit in with 符合】"
+        },
+        {
+          "word": "have a go at",
+          "gloss": "试一试",
+          "first": true,
+          "mark": "【have a go at 试一试】"
+        },
+        {
+          "word": "school leaver",
+          "gloss": "中学毕业生",
+          "first": true,
+          "mark": "【school leaver 中学毕业生】"
+        },
+        {
+          "word": "carbon dioxide",
+          "gloss": "二氧化碳",
+          "first": true,
+          "mark": "【carbon dioxide 二氧化碳】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": true,
+          "mark": "【arena 舞台】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": true,
+          "mark": "【drought 干旱】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": true,
+          "mark": "【sculptor 雕刻家】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": true,
+          "mark": "【in need of 需要】"
+        },
+        {
+          "word": "search engine",
+          "gloss": "搜索引擎",
+          "first": true,
+          "mark": "【search engine 搜索引擎】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "brimful",
+          "gloss": "盈满的",
+          "first": false,
+          "mark": "brimful【盈满的】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "soloist",
+          "gloss": "独奏者",
+          "first": false,
+          "mark": "soloist【独奏者】"
+        },
+        {
+          "word": "thistle",
+          "gloss": "蓟",
+          "first": false,
+          "mark": "thistle【蓟】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "draw upon",
+          "gloss": "利用",
+          "first": false,
+          "mark": "draw upon【利用】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "harmonica",
+          "gloss": "口琴",
+          "first": false,
+          "mark": "harmonica【口琴】"
+        },
+        {
+          "word": "illegally",
+          "gloss": "非法地",
+          "first": false,
+          "mark": "illegally【非法地】"
+        },
+        {
+          "word": "newsflash",
+          "gloss": "简明新闻",
+          "first": false,
+          "mark": "newsflash【简明新闻】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "soap opera",
+          "gloss": "肥皂剧",
+          "first": false,
+          "mark": "soap opera【肥皂剧】"
+        },
+        {
+          "word": "water lily",
+          "gloss": "睡莲",
+          "first": false,
+          "mark": "water lily【睡莲】"
+        },
+        {
+          "word": "be based on",
+          "gloss": "以",
+          "first": false,
+          "mark": "be based on【以】"
+        },
+        {
+          "word": "fit in with",
+          "gloss": "符合",
+          "first": false,
+          "mark": "fit in with【符合】"
+        },
+        {
+          "word": "have a go at",
+          "gloss": "试一试",
+          "first": false,
+          "mark": "have a go at【试一试】"
+        },
+        {
+          "word": "school leaver",
+          "gloss": "中学毕业生",
+          "first": false,
+          "mark": "school leaver【中学毕业生】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "neigh",
+          "gloss": "马嘶",
+          "first": false,
+          "mark": "neigh【马嘶】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "brimful",
+          "gloss": "盈满的",
+          "first": false,
+          "mark": "brimful【盈满的】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "soloist",
+          "gloss": "独奏者",
+          "first": false,
+          "mark": "soloist【独奏者】"
+        },
+        {
+          "word": "thistle",
+          "gloss": "蓟",
+          "first": false,
+          "mark": "thistle【蓟】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "harmonica",
+          "gloss": "口琴",
+          "first": false,
+          "mark": "harmonica【口琴】"
+        },
+        {
+          "word": "illegally",
+          "gloss": "非法地",
+          "first": false,
+          "mark": "illegally【非法地】"
+        },
+        {
+          "word": "newsflash",
+          "gloss": "简明新闻",
+          "first": false,
+          "mark": "newsflash【简明新闻】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        },
+        {
+          "word": "water lily",
+          "gloss": "睡莲",
+          "first": false,
+          "mark": "water lily【睡莲】"
+        },
+        {
+          "word": "be based on",
+          "gloss": "以",
+          "first": false,
+          "mark": "be based on【以】"
+        },
+        {
+          "word": "fit in with",
+          "gloss": "符合",
+          "first": false,
+          "mark": "fit in with【符合】"
+        },
+        {
+          "word": "have a go at",
+          "gloss": "试一试",
+          "first": false,
+          "mark": "have a go at【试一试】"
+        },
+        {
+          "word": "school leaver",
+          "gloss": "中学毕业生",
+          "first": false,
+          "mark": "school leaver【中学毕业生】"
+        },
+        {
+          "word": "search engine",
+          "gloss": "搜索引擎",
+          "first": false,
+          "mark": "search engine【搜索引擎】"
+        },
+        {
+          "word": "carbon dioxide",
+          "gloss": "二氧化碳",
+          "first": false,
+          "mark": "carbon dioxide【二氧化碳】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "neigh",
+          "gloss": "马嘶",
+          "first": false,
+          "mark": "neigh【马嘶】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "brimful",
+          "gloss": "盈满的",
+          "first": false,
+          "mark": "brimful【盈满的】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "soloist",
+          "gloss": "独奏者",
+          "first": false,
+          "mark": "soloist【独奏者】"
+        },
+        {
+          "word": "thistle",
+          "gloss": "蓟",
+          "first": false,
+          "mark": "thistle【蓟】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "draw upon",
+          "gloss": "利用",
+          "first": false,
+          "mark": "draw upon【利用】"
+        },
+        {
+          "word": "harmonica",
+          "gloss": "口琴",
+          "first": false,
+          "mark": "harmonica【口琴】"
+        },
+        {
+          "word": "illegally",
+          "gloss": "非法地",
+          "first": false,
+          "mark": "illegally【非法地】"
+        },
+        {
+          "word": "newsflash",
+          "gloss": "简明新闻",
+          "first": false,
+          "mark": "newsflash【简明新闻】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        },
+        {
+          "word": "soap opera",
+          "gloss": "肥皂剧",
+          "first": false,
+          "mark": "soap opera【肥皂剧】"
+        },
+        {
+          "word": "be based on",
+          "gloss": "以",
+          "first": false,
+          "mark": "be based on【以】"
+        },
+        {
+          "word": "fit in with",
+          "gloss": "符合",
+          "first": false,
+          "mark": "fit in with【符合】"
+        },
+        {
+          "word": "have a go at",
+          "gloss": "试一试",
+          "first": false,
+          "mark": "have a go at【试一试】"
+        },
+        {
+          "word": "school leaver",
+          "gloss": "中学毕业生",
+          "first": false,
+          "mark": "school leaver【中学毕业生】"
+        },
+        {
+          "word": "search engine",
+          "gloss": "搜索引擎",
+          "first": false,
+          "mark": "search engine【搜索引擎】"
+        },
+        {
+          "word": "carbon dioxide",
+          "gloss": "二氧化碳",
+          "first": false,
+          "mark": "carbon dioxide【二氧化碳】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "neigh",
+          "gloss": "马嘶",
+          "first": false,
+          "mark": "neigh【马嘶】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "brimful",
+          "gloss": "盈满的",
+          "first": false,
+          "mark": "brimful【盈满的】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "thistle",
+          "gloss": "蓟",
+          "first": false,
+          "mark": "thistle【蓟】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "draw upon",
+          "gloss": "利用",
+          "first": false,
+          "mark": "draw upon【利用】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "illegally",
+          "gloss": "非法地",
+          "first": false,
+          "mark": "illegally【非法地】"
+        },
+        {
+          "word": "newsflash",
+          "gloss": "简明新闻",
+          "first": false,
+          "mark": "newsflash【简明新闻】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        },
+        {
+          "word": "soap opera",
+          "gloss": "肥皂剧",
+          "first": false,
+          "mark": "soap opera【肥皂剧】"
+        },
+        {
+          "word": "water lily",
+          "gloss": "睡莲",
+          "first": false,
+          "mark": "water lily【睡莲】"
+        },
+        {
+          "word": "fit in with",
+          "gloss": "符合",
+          "first": false,
+          "mark": "fit in with【符合】"
+        },
+        {
+          "word": "have a go at",
+          "gloss": "试一试",
+          "first": false,
+          "mark": "have a go at【试一试】"
+        },
+        {
+          "word": "school leaver",
+          "gloss": "中学毕业生",
+          "first": false,
+          "mark": "school leaver【中学毕业生】"
+        },
+        {
+          "word": "search engine",
+          "gloss": "搜索引擎",
+          "first": false,
+          "mark": "search engine【搜索引擎】"
+        },
+        {
+          "word": "carbon dioxide",
+          "gloss": "二氧化碳",
+          "first": false,
+          "mark": "carbon dioxide【二氧化碳】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "neigh",
+          "gloss": "马嘶",
+          "first": false,
+          "mark": "neigh【马嘶】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "brimful",
+          "gloss": "盈满的",
+          "first": false,
+          "mark": "brimful【盈满的】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "soloist",
+          "gloss": "独奏者",
+          "first": false,
+          "mark": "soloist【独奏者】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "draw upon",
+          "gloss": "利用",
+          "first": false,
+          "mark": "draw upon【利用】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "harmonica",
+          "gloss": "口琴",
+          "first": false,
+          "mark": "harmonica【口琴】"
+        },
+        {
+          "word": "newsflash",
+          "gloss": "简明新闻",
+          "first": false,
+          "mark": "newsflash【简明新闻】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        },
+        {
+          "word": "soap opera",
+          "gloss": "肥皂剧",
+          "first": false,
+          "mark": "soap opera【肥皂剧】"
+        },
+        {
+          "word": "water lily",
+          "gloss": "睡莲",
+          "first": false,
+          "mark": "water lily【睡莲】"
+        },
+        {
+          "word": "be based on",
+          "gloss": "以",
+          "first": false,
+          "mark": "be based on【以】"
+        },
+        {
+          "word": "have a go at",
+          "gloss": "试一试",
+          "first": false,
+          "mark": "have a go at【试一试】"
+        },
+        {
+          "word": "school leaver",
+          "gloss": "中学毕业生",
+          "first": false,
+          "mark": "school leaver【中学毕业生】"
+        },
+        {
+          "word": "search engine",
+          "gloss": "搜索引擎",
+          "first": false,
+          "mark": "search engine【搜索引擎】"
+        },
+        {
+          "word": "carbon dioxide",
+          "gloss": "二氧化碳",
+          "first": false,
+          "mark": "carbon dioxide【二氧化碳】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "neigh",
+          "gloss": "马嘶",
+          "first": false,
+          "mark": "neigh【马嘶】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "soloist",
+          "gloss": "独奏者",
+          "first": false,
+          "mark": "soloist【独奏者】"
+        },
+        {
+          "word": "thistle",
+          "gloss": "蓟",
+          "first": false,
+          "mark": "thistle【蓟】"
+        },
+        {
+          "word": "entirely",
+          "gloss": "完全地",
+          "first": false,
+          "mark": "entirely【完全地】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "draw upon",
+          "gloss": "利用",
+          "first": false,
+          "mark": "draw upon【利用】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "harmonica",
+          "gloss": "口琴",
+          "first": false,
+          "mark": "harmonica【口琴】"
+        },
+        {
+          "word": "illegally",
+          "gloss": "非法地",
+          "first": false,
+          "mark": "illegally【非法地】"
+        },
+        {
+          "word": "arithmetic",
+          "gloss": "算术",
+          "first": false,
+          "mark": "arithmetic【算术】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        },
+        {
+          "word": "soap opera",
+          "gloss": "肥皂剧",
+          "first": false,
+          "mark": "soap opera【肥皂剧】"
+        },
+        {
+          "word": "water lily",
+          "gloss": "睡莲",
+          "first": false,
+          "mark": "water lily【睡莲】"
+        },
+        {
+          "word": "be based on",
+          "gloss": "以",
+          "first": false,
+          "mark": "be based on【以】"
+        },
+        {
+          "word": "fit in with",
+          "gloss": "符合",
+          "first": false,
+          "mark": "fit in with【符合】"
+        },
+        {
+          "word": "school leaver",
+          "gloss": "中学毕业生",
+          "first": false,
+          "mark": "school leaver【中学毕业生】"
+        },
+        {
+          "word": "search engine",
+          "gloss": "搜索引擎",
+          "first": false,
+          "mark": "search engine【搜索引擎】"
+        },
+        {
+          "word": "carbon dioxide",
+          "gloss": "二氧化碳",
+          "first": false,
+          "mark": "carbon dioxide【二氧化碳】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "arena",
+          "gloss": "舞台",
+          "first": false,
+          "mark": "arena【舞台】"
+        },
+        {
+          "word": "neigh",
+          "gloss": "马嘶",
+          "first": false,
+          "mark": "neigh【马嘶】"
+        },
+        {
+          "word": "salty",
+          "gloss": "咸的",
+          "first": false,
+          "mark": "salty【咸的】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "brimful",
+          "gloss": "盈满的",
+          "first": false,
+          "mark": "brimful【盈满的】"
+        },
+        {
+          "word": "drought",
+          "gloss": "干旱",
+          "first": false,
+          "mark": "drought【干旱】"
+        },
+        {
+          "word": "fragile",
+          "gloss": "脆的",
+          "first": false,
+          "mark": "fragile【脆的】"
+        },
+        {
+          "word": "leopard",
+          "gloss": "豹",
+          "first": false,
+          "mark": "leopard【豹】"
+        },
+        {
+          "word": "painter",
+          "gloss": "画家",
+          "first": false,
+          "mark": "painter【画家】"
+        },
+        {
+          "word": "soloist",
+          "gloss": "独奏者",
+          "first": false,
+          "mark": "soloist【独奏者】"
+        },
+        {
+          "word": "thistle",
+          "gloss": "蓟",
+          "first": false,
+          "mark": "thistle【蓟】"
+        },
+        {
+          "word": "aluminum",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminum【铝】"
+        },
+        {
+          "word": "sculptor",
+          "gloss": "雕刻家",
+          "first": false,
+          "mark": "sculptor【雕刻家】"
+        },
+        {
+          "word": "dimension",
+          "gloss": "方面",
+          "first": false,
+          "mark": "dimension【方面】"
+        },
+        {
+          "word": "draw upon",
+          "gloss": "利用",
+          "first": false,
+          "mark": "draw upon【利用】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "harmonica",
+          "gloss": "口琴",
+          "first": false,
+          "mark": "harmonica【口琴】"
+        },
+        {
+          "word": "illegally",
+          "gloss": "非法地",
+          "first": false,
+          "mark": "illegally【非法地】"
+        },
+        {
+          "word": "newsflash",
+          "gloss": "简明新闻",
+          "first": false,
+          "mark": "newsflash【简明新闻】"
+        },
+        {
+          "word": "in need of",
+          "gloss": "需要",
+          "first": false,
+          "mark": "in need of【需要】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        },
+        {
+          "word": "soap opera",
+          "gloss": "肥皂剧",
+          "first": false,
+          "mark": "soap opera【肥皂剧】"
+        },
+        {
+          "word": "water lily",
+          "gloss": "睡莲",
+          "first": false,
+          "mark": "water lily【睡莲】"
+        },
+        {
+          "word": "be based on",
+          "gloss": "以",
+          "first": false,
+          "mark": "be based on【以】"
+        },
+        {
+          "word": "fit in with",
+          "gloss": "符合",
+          "first": false,
+          "mark": "fit in with【符合】"
+        },
+        {
+          "word": "have a go at",
+          "gloss": "试一试",
+          "first": false,
+          "mark": "have a go at【试一试】"
+        },
+        {
+          "word": "search engine",
+          "gloss": "搜索引擎",
+          "first": false,
+          "mark": "search engine【搜索引擎】"
+        },
+        {
+          "word": "carbon dioxide",
+          "gloss": "二氧化碳",
+          "first": false,
+          "mark": "carbon dioxide【二氧化碳】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "arena",
+      "gloss": "舞台",
+      "first_ch": 2
+    },
+    {
+      "word": "neigh",
+      "gloss": "马嘶",
+      "first_ch": 1
+    },
+    {
+      "word": "salty",
+      "gloss": "咸的",
+      "first_ch": 1
+    },
+    {
+      "word": "baleen",
+      "gloss": "鲸须",
+      "first_ch": 1
+    },
+    {
+      "word": "mammal",
+      "gloss": "哺乳动物",
+      "first_ch": 1
+    },
+    {
+      "word": "biology",
+      "gloss": "生物",
+      "first_ch": 1
+    },
+    {
+      "word": "brimful",
+      "gloss": "盈满的",
+      "first_ch": 1
+    },
+    {
+      "word": "cyclist",
+      "gloss": "骑自行车的人",
+      "first_ch": 1
+    },
+    {
+      "word": "drought",
+      "gloss": "干旱",
+      "first_ch": 2
+    },
+    {
+      "word": "fragile",
+      "gloss": "脆的",
+      "first_ch": 1
+    },
+    {
+      "word": "leopard",
+      "gloss": "豹",
+      "first_ch": 1
+    },
+    {
+      "word": "painter",
+      "gloss": "画家",
+      "first_ch": 1
+    },
+    {
+      "word": "soloist",
+      "gloss": "独奏者",
+      "first_ch": 1
+    },
+    {
+      "word": "thistle",
+      "gloss": "蓟",
+      "first_ch": 1
+    },
+    {
+      "word": "aluminum",
+      "gloss": "铝",
+      "first_ch": 1
+    },
+    {
+      "word": "entirely",
+      "gloss": "完全地",
+      "first_ch": 1
+    },
+    {
+      "word": "sculptor",
+      "gloss": "雕刻家",
+      "first_ch": 2
+    },
+    {
+      "word": "dimension",
+      "gloss": "方面",
+      "first_ch": 1
+    },
+    {
+      "word": "draw upon",
+      "gloss": "利用",
+      "first_ch": 1
+    },
+    {
+      "word": "geography",
+      "gloss": "地理",
+      "first_ch": 1
+    },
+    {
+      "word": "harmonica",
+      "gloss": "口琴",
+      "first_ch": 1
+    },
+    {
+      "word": "illegally",
+      "gloss": "非法地",
+      "first_ch": 1
+    },
+    {
+      "word": "newsflash",
+      "gloss": "简明新闻",
+      "first_ch": 1
+    },
+    {
+      "word": "arithmetic",
+      "gloss": "算术",
+      "first_ch": 1
+    },
+    {
+      "word": "in need of",
+      "gloss": "需要",
+      "first_ch": 2
+    },
+    {
+      "word": "semicircle",
+      "gloss": "半圆",
+      "first_ch": 1
+    },
+    {
+      "word": "soap opera",
+      "gloss": "肥皂剧",
+      "first_ch": 1
+    },
+    {
+      "word": "water lily",
+      "gloss": "睡莲",
+      "first_ch": 1
+    },
+    {
+      "word": "be based on",
+      "gloss": "以",
+      "first_ch": 1
+    },
+    {
+      "word": "fit in with",
+      "gloss": "符合",
+      "first_ch": 1
+    },
+    {
+      "word": "have a go at",
+      "gloss": "试一试",
+      "first_ch": 1
+    },
+    {
+      "word": "school leaver",
+      "gloss": "中学毕业生",
+      "first_ch": 1
+    },
+    {
+      "word": "search engine",
+      "gloss": "搜索引擎",
+      "first_ch": 2
+    },
+    {
+      "word": "carbon dioxide",
+      "gloss": "二氧化碳",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,1663 @@
+{
+  "file": "441_重生_重来再说.md",
+  "book_id": "nce3_band",
+  "book_title": "新概念三册适配",
+  "novel_title": "重来再说",
+  "genre": "重生",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "glad",
+          "gloss": "高兴的",
+          "first": true,
+          "mark": "【glad 高兴的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": true,
+          "mark": "【hair 头发】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": true,
+          "mark": "【hang 悬挂】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": true,
+          "mark": "【john 盥洗室】"
+        },
+        {
+          "word": "lady",
+          "gloss": "淑女",
+          "first": true,
+          "mark": "【lady 淑女】"
+        },
+        {
+          "word": "pick",
+          "gloss": "精选",
+          "first": true,
+          "mark": "【pick 精选】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": true,
+          "mark": "【poor 贫穷的】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": true,
+          "mark": "【seem 象是】"
+        },
+        {
+          "word": "sick",
+          "gloss": "病人",
+          "first": true,
+          "mark": "【sick 病人】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": true,
+          "mark": "【walk 走】"
+        },
+        {
+          "word": "ahead",
+          "gloss": "领先的",
+          "first": true,
+          "mark": "【ahead 领先的】"
+        },
+        {
+          "word": "clear",
+          "gloss": "清楚的",
+          "first": true,
+          "mark": "【clear 清楚的】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": true,
+          "mark": "【daddy 爸爸】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": true,
+          "mark": "【honey 蜂蜜】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": true,
+          "mark": "【white 白色】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": true,
+          "mark": "【write 书写】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": true,
+          "mark": "【almost 几乎】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": true,
+          "mark": "【answer 答案】"
+        },
+        {
+          "word": "couple",
+          "gloss": "对",
+          "first": true,
+          "mark": "【couple 对】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": true,
+          "mark": "【dinner 晚餐】"
+        },
+        {
+          "word": "either",
+          "gloss": "任一的",
+          "first": true,
+          "mark": "【either 任一的】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": true,
+          "mark": "【rather 宁可】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": true,
+          "mark": "【reason 理由】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": true,
+          "mark": "【stupid 愚蠢的】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": true,
+          "mark": "【alright 没问题的】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": true,
+          "mark": "【between 在】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": true,
+          "mark": "【captain 船长】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": true,
+          "mark": "【evening 傍晚】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": true,
+          "mark": "【sometimes 有时】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": true,
+          "mark": "【food 食物】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": true,
+          "mark": "【read 读】"
+        },
+        {
+          "word": "shoot",
+          "gloss": "射击",
+          "first": true,
+          "mark": "【shoot 射击】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": true,
+          "mark": "【others 其他人】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": true,
+          "mark": "【question 问题】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "lady",
+          "gloss": "淑女",
+          "first": false,
+          "mark": "lady【淑女】"
+        },
+        {
+          "word": "pick",
+          "gloss": "精选",
+          "first": false,
+          "mark": "pick【精选】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "sick",
+          "gloss": "病人",
+          "first": false,
+          "mark": "sick【病人】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "ahead",
+          "gloss": "领先的",
+          "first": false,
+          "mark": "ahead【领先的】"
+        },
+        {
+          "word": "clear",
+          "gloss": "清楚的",
+          "first": false,
+          "mark": "clear【清楚的】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "couple",
+          "gloss": "对",
+          "first": false,
+          "mark": "couple【对】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "either",
+          "gloss": "任一的",
+          "first": false,
+          "mark": "either【任一的】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "glad",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "glad【高兴的】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "lady",
+          "gloss": "淑女",
+          "first": false,
+          "mark": "lady【淑女】"
+        },
+        {
+          "word": "pick",
+          "gloss": "精选",
+          "first": false,
+          "mark": "pick【精选】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "ahead",
+          "gloss": "领先的",
+          "first": false,
+          "mark": "ahead【领先的】"
+        },
+        {
+          "word": "clear",
+          "gloss": "清楚的",
+          "first": false,
+          "mark": "clear【清楚的】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "shoot",
+          "gloss": "射击",
+          "first": false,
+          "mark": "shoot【射击】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "couple",
+          "gloss": "对",
+          "first": false,
+          "mark": "couple【对】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "either",
+          "gloss": "任一的",
+          "first": false,
+          "mark": "either【任一的】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "glad",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "glad【高兴的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "lady",
+          "gloss": "淑女",
+          "first": false,
+          "mark": "lady【淑女】"
+        },
+        {
+          "word": "pick",
+          "gloss": "精选",
+          "first": false,
+          "mark": "pick【精选】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "sick",
+          "gloss": "病人",
+          "first": false,
+          "mark": "sick【病人】"
+        },
+        {
+          "word": "ahead",
+          "gloss": "领先的",
+          "first": false,
+          "mark": "ahead【领先的】"
+        },
+        {
+          "word": "clear",
+          "gloss": "清楚的",
+          "first": false,
+          "mark": "clear【清楚的】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "shoot",
+          "gloss": "射击",
+          "first": false,
+          "mark": "shoot【射击】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "couple",
+          "gloss": "对",
+          "first": false,
+          "mark": "couple【对】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "either",
+          "gloss": "任一的",
+          "first": false,
+          "mark": "either【任一的】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "glad",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "glad【高兴的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "lady",
+          "gloss": "淑女",
+          "first": false,
+          "mark": "lady【淑女】"
+        },
+        {
+          "word": "pick",
+          "gloss": "精选",
+          "first": false,
+          "mark": "pick【精选】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "sick",
+          "gloss": "病人",
+          "first": false,
+          "mark": "sick【病人】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "clear",
+          "gloss": "清楚的",
+          "first": false,
+          "mark": "clear【清楚的】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "shoot",
+          "gloss": "射击",
+          "first": false,
+          "mark": "shoot【射击】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "couple",
+          "gloss": "对",
+          "first": false,
+          "mark": "couple【对】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "either",
+          "gloss": "任一的",
+          "first": false,
+          "mark": "either【任一的】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "glad",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "glad【高兴的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "pick",
+          "gloss": "精选",
+          "first": false,
+          "mark": "pick【精选】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "sick",
+          "gloss": "病人",
+          "first": false,
+          "mark": "sick【病人】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "ahead",
+          "gloss": "领先的",
+          "first": false,
+          "mark": "ahead【领先的】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "shoot",
+          "gloss": "射击",
+          "first": false,
+          "mark": "shoot【射击】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "either",
+          "gloss": "任一的",
+          "first": false,
+          "mark": "either【任一的】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "glad",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "glad【高兴的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "lady",
+          "gloss": "淑女",
+          "first": false,
+          "mark": "lady【淑女】"
+        },
+        {
+          "word": "poor",
+          "gloss": "贫穷的",
+          "first": false,
+          "mark": "poor【贫穷的】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "sick",
+          "gloss": "病人",
+          "first": false,
+          "mark": "sick【病人】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "ahead",
+          "gloss": "领先的",
+          "first": false,
+          "mark": "ahead【领先的】"
+        },
+        {
+          "word": "clear",
+          "gloss": "清楚的",
+          "first": false,
+          "mark": "clear【清楚的】"
+        },
+        {
+          "word": "honey",
+          "gloss": "蜂蜜",
+          "first": false,
+          "mark": "honey【蜂蜜】"
+        },
+        {
+          "word": "shoot",
+          "gloss": "射击",
+          "first": false,
+          "mark": "shoot【射击】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "couple",
+          "gloss": "对",
+          "first": false,
+          "mark": "couple【对】"
+        },
+        {
+          "word": "either",
+          "gloss": "任一的",
+          "first": false,
+          "mark": "either【任一的】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "evening",
+          "gloss": "傍晚",
+          "first": false,
+          "mark": "evening【傍晚】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "glad",
+          "gloss": "高兴的",
+          "first": false,
+          "mark": "glad【高兴的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "john",
+          "gloss": "盥洗室",
+          "first": false,
+          "mark": "john【盥洗室】"
+        },
+        {
+          "word": "lady",
+          "gloss": "淑女",
+          "first": false,
+          "mark": "lady【淑女】"
+        },
+        {
+          "word": "pick",
+          "gloss": "精选",
+          "first": false,
+          "mark": "pick【精选】"
+        },
+        {
+          "word": "read",
+          "gloss": "读",
+          "first": false,
+          "mark": "read【读】"
+        },
+        {
+          "word": "seem",
+          "gloss": "象是",
+          "first": false,
+          "mark": "seem【象是】"
+        },
+        {
+          "word": "sick",
+          "gloss": "病人",
+          "first": false,
+          "mark": "sick【病人】"
+        },
+        {
+          "word": "walk",
+          "gloss": "走",
+          "first": false,
+          "mark": "walk【走】"
+        },
+        {
+          "word": "ahead",
+          "gloss": "领先的",
+          "first": false,
+          "mark": "ahead【领先的】"
+        },
+        {
+          "word": "clear",
+          "gloss": "清楚的",
+          "first": false,
+          "mark": "clear【清楚的】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "shoot",
+          "gloss": "射击",
+          "first": false,
+          "mark": "shoot【射击】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色",
+          "first": false,
+          "mark": "white【白色】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "couple",
+          "gloss": "对",
+          "first": false,
+          "mark": "couple【对】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "reason",
+          "gloss": "理由",
+          "first": false,
+          "mark": "reason【理由】"
+        },
+        {
+          "word": "stupid",
+          "gloss": "愚蠢的",
+          "first": false,
+          "mark": "stupid【愚蠢的】"
+        },
+        {
+          "word": "alright",
+          "gloss": "没问题的",
+          "first": false,
+          "mark": "alright【没问题的】"
+        },
+        {
+          "word": "between",
+          "gloss": "在",
+          "first": false,
+          "mark": "between【在】"
+        },
+        {
+          "word": "captain",
+          "gloss": "船长",
+          "first": false,
+          "mark": "captain【船长】"
+        },
+        {
+          "word": "question",
+          "gloss": "问题",
+          "first": false,
+          "mark": "question【问题】"
+        },
+        {
+          "word": "sometimes",
+          "gloss": "有时",
+          "first": false,
+          "mark": "sometimes【有时】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "food",
+      "gloss": "食物",
+      "first_ch": 2
+    },
+    {
+      "word": "glad",
+      "gloss": "高兴的",
+      "first_ch": 1
+    },
+    {
+      "word": "hair",
+      "gloss": "头发",
+      "first_ch": 1
+    },
+    {
+      "word": "hang",
+      "gloss": "悬挂",
+      "first_ch": 1
+    },
+    {
+      "word": "john",
+      "gloss": "盥洗室",
+      "first_ch": 1
+    },
+    {
+      "word": "lady",
+      "gloss": "淑女",
+      "first_ch": 1
+    },
+    {
+      "word": "pick",
+      "gloss": "精选",
+      "first_ch": 1
+    },
+    {
+      "word": "poor",
+      "gloss": "贫穷的",
+      "first_ch": 1
+    },
+    {
+      "word": "read",
+      "gloss": "读",
+      "first_ch": 2
+    },
+    {
+      "word": "seem",
+      "gloss": "象是",
+      "first_ch": 1
+    },
+    {
+      "word": "sick",
+      "gloss": "病人",
+      "first_ch": 1
+    },
+    {
+      "word": "walk",
+      "gloss": "走",
+      "first_ch": 1
+    },
+    {
+      "word": "ahead",
+      "gloss": "领先的",
+      "first_ch": 1
+    },
+    {
+      "word": "clear",
+      "gloss": "清楚的",
+      "first_ch": 1
+    },
+    {
+      "word": "daddy",
+      "gloss": "爸爸",
+      "first_ch": 1
+    },
+    {
+      "word": "honey",
+      "gloss": "蜂蜜",
+      "first_ch": 1
+    },
+    {
+      "word": "shoot",
+      "gloss": "射击",
+      "first_ch": 2
+    },
+    {
+      "word": "white",
+      "gloss": "白色",
+      "first_ch": 1
+    },
+    {
+      "word": "write",
+      "gloss": "书写",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "几乎",
+      "first_ch": 1
+    },
+    {
+      "word": "answer",
+      "gloss": "答案",
+      "first_ch": 1
+    },
+    {
+      "word": "couple",
+      "gloss": "对",
+      "first_ch": 1
+    },
+    {
+      "word": "dinner",
+      "gloss": "晚餐",
+      "first_ch": 1
+    },
+    {
+      "word": "either",
+      "gloss": "任一的",
+      "first_ch": 1
+    },
+    {
+      "word": "others",
+      "gloss": "其他人",
+      "first_ch": 2
+    },
+    {
+      "word": "rather",
+      "gloss": "宁可",
+      "first_ch": 1
+    },
+    {
+      "word": "reason",
+      "gloss": "理由",
+      "first_ch": 1
+    },
+    {
+      "word": "stupid",
+      "gloss": "愚蠢的",
+      "first_ch": 1
+    },
+    {
+      "word": "alright",
+      "gloss": "没问题的",
+      "first_ch": 1
+    },
+    {
+      "word": "between",
+      "gloss": "在",
+      "first_ch": 1
+    },
+    {
+      "word": "captain",
+      "gloss": "船长",
+      "first_ch": 1
+    },
+    {
+      "word": "evening",
+      "gloss": "傍晚",
+      "first_ch": 1
+    },
+    {
+      "word": "question",
+      "gloss": "问题",
+      "first_ch": 2
+    },
+    {
+      "word": "sometimes",
+      "gloss": "有时",
+      "first_ch": 1
+    }
+  ]
+}

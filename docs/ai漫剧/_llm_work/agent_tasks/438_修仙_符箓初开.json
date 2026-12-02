@@ -1,0 +1,1663 @@
+{
+  "file": "438_修仙_符箓初开.md",
+  "book_id": "nce3_band",
+  "book_title": "新概念三册适配",
+  "novel_title": "符箓初开",
+  "genre": "修仙",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": true,
+          "mark": "【hour 小时】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": true,
+          "mark": "【jack 插座】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": true,
+          "mark": "【line 列】"
+        },
+        {
+          "word": "lose",
+          "gloss": "遗失",
+          "first": true,
+          "mark": "【lose 遗失】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": true,
+          "mark": "【past 过去】"
+        },
+        {
+          "word": "sort",
+          "gloss": "种类",
+          "first": true,
+          "mark": "【sort 种类】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": true,
+          "mark": "【town 城镇】"
+        },
+        {
+          "word": "child",
+          "gloss": "孩子",
+          "first": true,
+          "mark": "【child 孩子】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": true,
+          "mark": "【dance 跳舞】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": true,
+          "mark": "【funny 好笑的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": true,
+          "mark": "【hurry 匆忙】"
+        },
+        {
+          "word": "order",
+          "gloss": "次序",
+          "first": true,
+          "mark": "【order 次序】"
+        },
+        {
+          "word": "power",
+          "gloss": "力",
+          "first": true,
+          "mark": "【power 力】"
+        },
+        {
+          "word": "touch",
+          "gloss": "触觉",
+          "first": true,
+          "mark": "【touch 触觉】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": true,
+          "mark": "【truth 事实】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": true,
+          "mark": "【yours 你的】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": true,
+          "mark": "【become 变成】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": true,
+          "mark": "【master 主人】"
+        },
+        {
+          "word": "though",
+          "gloss": "然而",
+          "first": true,
+          "mark": "【though 然而】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": true,
+          "mark": "【anymore 再也不】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": true,
+          "mark": "【company 公司】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": true,
+          "mark": "【feeling 摸】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": true,
+          "mark": "【finally 最后】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": true,
+          "mark": "【himself 他自己】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": true,
+          "mark": "【million 百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": true,
+          "mark": "【outside 外面】"
+        },
+        {
+          "word": "promise",
+          "gloss": "诺言",
+          "first": true,
+          "mark": "【promise 诺言】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": true,
+          "mark": "【trouble 烦恼】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": true,
+          "mark": "【laughing 一笑置之的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "half",
+          "gloss": "一半",
+          "first": true,
+          "mark": "【half 一半】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": true,
+          "mark": "【catch 捕捉】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": true,
+          "mark": "【tried 试验过的】"
+        },
+        {
+          "word": "control",
+          "gloss": "控制",
+          "first": true,
+          "mark": "【control 控制】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": true,
+          "mark": "【children 孩子】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "lose",
+          "gloss": "遗失",
+          "first": false,
+          "mark": "lose【遗失】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "sort",
+          "gloss": "种类",
+          "first": false,
+          "mark": "sort【种类】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "order",
+          "gloss": "次序",
+          "first": false,
+          "mark": "order【次序】"
+        },
+        {
+          "word": "power",
+          "gloss": "力",
+          "first": false,
+          "mark": "power【力】"
+        },
+        {
+          "word": "touch",
+          "gloss": "触觉",
+          "first": false,
+          "mark": "touch【触觉】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "though",
+          "gloss": "然而",
+          "first": false,
+          "mark": "though【然而】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "promise",
+          "gloss": "诺言",
+          "first": false,
+          "mark": "promise【诺言】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "half",
+          "gloss": "一半",
+          "first": false,
+          "mark": "half【一半】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "lose",
+          "gloss": "遗失",
+          "first": false,
+          "mark": "lose【遗失】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "sort",
+          "gloss": "种类",
+          "first": false,
+          "mark": "sort【种类】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "child",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "child【孩子】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "order",
+          "gloss": "次序",
+          "first": false,
+          "mark": "order【次序】"
+        },
+        {
+          "word": "power",
+          "gloss": "力",
+          "first": false,
+          "mark": "power【力】"
+        },
+        {
+          "word": "touch",
+          "gloss": "触觉",
+          "first": false,
+          "mark": "touch【触觉】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "though",
+          "gloss": "然而",
+          "first": false,
+          "mark": "though【然而】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "control",
+          "gloss": "控制",
+          "first": false,
+          "mark": "control【控制】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "promise",
+          "gloss": "诺言",
+          "first": false,
+          "mark": "promise【诺言】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "half",
+          "gloss": "一半",
+          "first": false,
+          "mark": "half【一半】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "lose",
+          "gloss": "遗失",
+          "first": false,
+          "mark": "lose【遗失】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "sort",
+          "gloss": "种类",
+          "first": false,
+          "mark": "sort【种类】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "child",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "child【孩子】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "order",
+          "gloss": "次序",
+          "first": false,
+          "mark": "order【次序】"
+        },
+        {
+          "word": "power",
+          "gloss": "力",
+          "first": false,
+          "mark": "power【力】"
+        },
+        {
+          "word": "touch",
+          "gloss": "触觉",
+          "first": false,
+          "mark": "touch【触觉】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "though",
+          "gloss": "然而",
+          "first": false,
+          "mark": "though【然而】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "control",
+          "gloss": "控制",
+          "first": false,
+          "mark": "control【控制】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "promise",
+          "gloss": "诺言",
+          "first": false,
+          "mark": "promise【诺言】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "half",
+          "gloss": "一半",
+          "first": false,
+          "mark": "half【一半】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "sort",
+          "gloss": "种类",
+          "first": false,
+          "mark": "sort【种类】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "child",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "child【孩子】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "order",
+          "gloss": "次序",
+          "first": false,
+          "mark": "order【次序】"
+        },
+        {
+          "word": "power",
+          "gloss": "力",
+          "first": false,
+          "mark": "power【力】"
+        },
+        {
+          "word": "touch",
+          "gloss": "触觉",
+          "first": false,
+          "mark": "touch【触觉】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "though",
+          "gloss": "然而",
+          "first": false,
+          "mark": "though【然而】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "control",
+          "gloss": "控制",
+          "first": false,
+          "mark": "control【控制】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "promise",
+          "gloss": "诺言",
+          "first": false,
+          "mark": "promise【诺言】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "half",
+          "gloss": "一半",
+          "first": false,
+          "mark": "half【一半】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "lose",
+          "gloss": "遗失",
+          "first": false,
+          "mark": "lose【遗失】"
+        },
+        {
+          "word": "sort",
+          "gloss": "种类",
+          "first": false,
+          "mark": "sort【种类】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "child",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "child【孩子】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "power",
+          "gloss": "力",
+          "first": false,
+          "mark": "power【力】"
+        },
+        {
+          "word": "touch",
+          "gloss": "触觉",
+          "first": false,
+          "mark": "touch【触觉】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "control",
+          "gloss": "控制",
+          "first": false,
+          "mark": "control【控制】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "promise",
+          "gloss": "诺言",
+          "first": false,
+          "mark": "promise【诺言】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "half",
+          "gloss": "一半",
+          "first": false,
+          "mark": "half【一半】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "lose",
+          "gloss": "遗失",
+          "first": false,
+          "mark": "lose【遗失】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "town",
+          "gloss": "城镇",
+          "first": false,
+          "mark": "town【城镇】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "child",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "child【孩子】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "order",
+          "gloss": "次序",
+          "first": false,
+          "mark": "order【次序】"
+        },
+        {
+          "word": "touch",
+          "gloss": "触觉",
+          "first": false,
+          "mark": "touch【触觉】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "though",
+          "gloss": "然而",
+          "first": false,
+          "mark": "though【然而】"
+        },
+        {
+          "word": "company",
+          "gloss": "公司",
+          "first": false,
+          "mark": "company【公司】"
+        },
+        {
+          "word": "control",
+          "gloss": "控制",
+          "first": false,
+          "mark": "control【控制】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "trouble",
+          "gloss": "烦恼",
+          "first": false,
+          "mark": "trouble【烦恼】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "half",
+          "gloss": "一半",
+          "first": false,
+          "mark": "half【一半】"
+        },
+        {
+          "word": "hour",
+          "gloss": "小时",
+          "first": false,
+          "mark": "hour【小时】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "line",
+          "gloss": "列",
+          "first": false,
+          "mark": "line【列】"
+        },
+        {
+          "word": "lose",
+          "gloss": "遗失",
+          "first": false,
+          "mark": "lose【遗失】"
+        },
+        {
+          "word": "past",
+          "gloss": "过去",
+          "first": false,
+          "mark": "past【过去】"
+        },
+        {
+          "word": "sort",
+          "gloss": "种类",
+          "first": false,
+          "mark": "sort【种类】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "child",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "child【孩子】"
+        },
+        {
+          "word": "dance",
+          "gloss": "跳舞",
+          "first": false,
+          "mark": "dance【跳舞】"
+        },
+        {
+          "word": "funny",
+          "gloss": "好笑的",
+          "first": false,
+          "mark": "funny【好笑的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "order",
+          "gloss": "次序",
+          "first": false,
+          "mark": "order【次序】"
+        },
+        {
+          "word": "power",
+          "gloss": "力",
+          "first": false,
+          "mark": "power【力】"
+        },
+        {
+          "word": "tried",
+          "gloss": "试验过的",
+          "first": false,
+          "mark": "tried【试验过的】"
+        },
+        {
+          "word": "truth",
+          "gloss": "事实",
+          "first": false,
+          "mark": "truth【事实】"
+        },
+        {
+          "word": "yours",
+          "gloss": "你的",
+          "first": false,
+          "mark": "yours【你的】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        },
+        {
+          "word": "though",
+          "gloss": "然而",
+          "first": false,
+          "mark": "though【然而】"
+        },
+        {
+          "word": "anymore",
+          "gloss": "再也不",
+          "first": false,
+          "mark": "anymore【再也不】"
+        },
+        {
+          "word": "control",
+          "gloss": "控制",
+          "first": false,
+          "mark": "control【控制】"
+        },
+        {
+          "word": "feeling",
+          "gloss": "摸",
+          "first": false,
+          "mark": "feeling【摸】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "himself",
+          "gloss": "他自己",
+          "first": false,
+          "mark": "himself【他自己】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "outside",
+          "gloss": "外面",
+          "first": false,
+          "mark": "outside【外面】"
+        },
+        {
+          "word": "promise",
+          "gloss": "诺言",
+          "first": false,
+          "mark": "promise【诺言】"
+        },
+        {
+          "word": "children",
+          "gloss": "孩子",
+          "first": false,
+          "mark": "children【孩子】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "half",
+      "gloss": "一半",
+      "first_ch": 2
+    },
+    {
+      "word": "hour",
+      "gloss": "小时",
+      "first_ch": 1
+    },
+    {
+      "word": "jack",
+      "gloss": "插座",
+      "first_ch": 1
+    },
+    {
+      "word": "line",
+      "gloss": "列",
+      "first_ch": 1
+    },
+    {
+      "word": "lose",
+      "gloss": "遗失",
+      "first_ch": 1
+    },
+    {
+      "word": "past",
+      "gloss": "过去",
+      "first_ch": 1
+    },
+    {
+      "word": "sort",
+      "gloss": "种类",
+      "first_ch": 1
+    },
+    {
+      "word": "town",
+      "gloss": "城镇",
+      "first_ch": 1
+    },
+    {
+      "word": "catch",
+      "gloss": "捕捉",
+      "first_ch": 2
+    },
+    {
+      "word": "child",
+      "gloss": "孩子",
+      "first_ch": 1
+    },
+    {
+      "word": "dance",
+      "gloss": "跳舞",
+      "first_ch": 1
+    },
+    {
+      "word": "funny",
+      "gloss": "好笑的",
+      "first_ch": 1
+    },
+    {
+      "word": "hurry",
+      "gloss": "匆忙",
+      "first_ch": 1
+    },
+    {
+      "word": "order",
+      "gloss": "次序",
+      "first_ch": 1
+    },
+    {
+      "word": "power",
+      "gloss": "力",
+      "first_ch": 1
+    },
+    {
+      "word": "touch",
+      "gloss": "触觉",
+      "first_ch": 1
+    },
+    {
+      "word": "tried",
+      "gloss": "试验过的",
+      "first_ch": 2
+    },
+    {
+      "word": "truth",
+      "gloss": "事实",
+      "first_ch": 1
+    },
+    {
+      "word": "yours",
+      "gloss": "你的",
+      "first_ch": 1
+    },
+    {
+      "word": "become",
+      "gloss": "变成",
+      "first_ch": 1
+    },
+    {
+      "word": "master",
+      "gloss": "主人",
+      "first_ch": 1
+    },
+    {
+      "word": "though",
+      "gloss": "然而",
+      "first_ch": 1
+    },
+    {
+      "word": "anymore",
+      "gloss": "再也不",
+      "first_ch": 1
+    },
+    {
+      "word": "company",
+      "gloss": "公司",
+      "first_ch": 1
+    },
+    {
+      "word": "control",
+      "gloss": "控制",
+      "first_ch": 2
+    },
+    {
+      "word": "feeling",
+      "gloss": "摸",
+      "first_ch": 1
+    },
+    {
+      "word": "finally",
+      "gloss": "最后",
+      "first_ch": 1
+    },
+    {
+      "word": "himself",
+      "gloss": "他自己",
+      "first_ch": 1
+    },
+    {
+      "word": "million",
+      "gloss": "百万",
+      "first_ch": 1
+    },
+    {
+      "word": "outside",
+      "gloss": "外面",
+      "first_ch": 1
+    },
+    {
+      "word": "promise",
+      "gloss": "诺言",
+      "first_ch": 1
+    },
+    {
+      "word": "trouble",
+      "gloss": "烦恼",
+      "first_ch": 1
+    },
+    {
+      "word": "children",
+      "gloss": "孩子",
+      "first_ch": 2
+    },
+    {
+      "word": "laughing",
+      "gloss": "一笑置之的",
+      "first_ch": 1
+    }
+  ]
+}

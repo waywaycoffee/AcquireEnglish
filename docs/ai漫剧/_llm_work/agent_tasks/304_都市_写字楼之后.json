@@ -1,0 +1,1663 @@
+{
+  "file": "304_都市_写字楼之后.md",
+  "book_id": "lilinji_95736942c66c4d44",
+  "book_title": "高考考纲词汇(2021版)",
+  "novel_title": "写字楼之后",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": true,
+          "mark": "【dark 黑暗】"
+        },
+        {
+          "word": "dusk",
+          "gloss": "黄昏",
+          "first": true,
+          "mark": "【dusk 黄昏】"
+        },
+        {
+          "word": "open",
+          "gloss": "打开",
+          "first": true,
+          "mark": "【open 打开】"
+        },
+        {
+          "word": "ugly",
+          "gloss": "丑陋的",
+          "first": true,
+          "mark": "【ugly 丑陋的】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深",
+          "first": true,
+          "mark": "【depth 深】"
+        },
+        {
+          "word": "draft",
+          "gloss": "草稿",
+          "first": true,
+          "mark": "【draft 草稿】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维素",
+          "first": true,
+          "mark": "【fibre 纤维素】"
+        },
+        {
+          "word": "royal",
+          "gloss": "王室的",
+          "first": true,
+          "mark": "【royal 王室的】"
+        },
+        {
+          "word": "seize",
+          "gloss": "抓住",
+          "first": true,
+          "mark": "【seize 抓住】"
+        },
+        {
+          "word": "tight",
+          "gloss": "紧的",
+          "first": true,
+          "mark": "【tight 紧的】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色的",
+          "first": true,
+          "mark": "【white 白色的】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": true,
+          "mark": "【worry 担心】"
+        },
+        {
+          "word": "yummy",
+          "gloss": "美味的",
+          "first": true,
+          "mark": "【yummy 美味的】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": true,
+          "mark": "【beyond 超过】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "赦免",
+          "first": true,
+          "mark": "【pardon 赦免】"
+        },
+        {
+          "word": "rather",
+          "gloss": "颇",
+          "first": true,
+          "mark": "【rather 颇】"
+        },
+        {
+          "word": "safety",
+          "gloss": "安全",
+          "first": true,
+          "mark": "【safety 安全】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": true,
+          "mark": "【worker 工人】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": true,
+          "mark": "【booklet 小册子】"
+        },
+        {
+          "word": "citizen",
+          "gloss": "公民",
+          "first": true,
+          "mark": "【citizen 公民】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "monitor",
+          "gloss": "班长",
+          "first": true,
+          "mark": "【monitor 班长】"
+        },
+        {
+          "word": "receive",
+          "gloss": "接收",
+          "first": true,
+          "mark": "【receive 接收】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": true,
+          "mark": "【settler 移居者】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": true,
+          "mark": "【website 网站】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": true,
+          "mark": "【internet 互联网】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "向后",
+          "first": true,
+          "mark": "【backwards 向后】"
+        },
+        {
+          "word": "direction",
+          "gloss": "方向",
+          "first": true,
+          "mark": "【direction 方向】"
+        },
+        {
+          "word": "worldwide",
+          "gloss": "全世界的",
+          "first": true,
+          "mark": "【worldwide 全世界的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "bone",
+          "gloss": "骨",
+          "first": true,
+          "mark": "【bone 骨】"
+        },
+        {
+          "word": "flood",
+          "gloss": "洪水",
+          "first": true,
+          "mark": "【flood 洪水】"
+        },
+        {
+          "word": "finger",
+          "gloss": "手指",
+          "first": true,
+          "mark": "【finger 手指】"
+        },
+        {
+          "word": "deliver",
+          "gloss": "投递",
+          "first": true,
+          "mark": "【deliver 投递】"
+        },
+        {
+          "word": "forgetful",
+          "gloss": "健忘的",
+          "first": true,
+          "mark": "【forgetful 健忘的】"
+        },
+        {
+          "word": "dusk",
+          "gloss": "黄昏",
+          "first": false,
+          "mark": "dusk【黄昏】"
+        },
+        {
+          "word": "open",
+          "gloss": "打开",
+          "first": false,
+          "mark": "open【打开】"
+        },
+        {
+          "word": "ugly",
+          "gloss": "丑陋的",
+          "first": false,
+          "mark": "ugly【丑陋的】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深",
+          "first": false,
+          "mark": "depth【深】"
+        },
+        {
+          "word": "draft",
+          "gloss": "草稿",
+          "first": false,
+          "mark": "draft【草稿】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维素",
+          "first": false,
+          "mark": "fibre【纤维素】"
+        },
+        {
+          "word": "seize",
+          "gloss": "抓住",
+          "first": false,
+          "mark": "seize【抓住】"
+        },
+        {
+          "word": "tight",
+          "gloss": "紧的",
+          "first": false,
+          "mark": "tight【紧的】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色的",
+          "first": false,
+          "mark": "white【白色的】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "yummy",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "yummy【美味的】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "rather",
+          "gloss": "颇",
+          "first": false,
+          "mark": "rather【颇】"
+        },
+        {
+          "word": "safety",
+          "gloss": "安全",
+          "first": false,
+          "mark": "safety【安全】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "citizen",
+          "gloss": "公民",
+          "first": false,
+          "mark": "citizen【公民】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "receive",
+          "gloss": "接收",
+          "first": false,
+          "mark": "receive【接收】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "向后",
+          "first": false,
+          "mark": "backwards【向后】"
+        },
+        {
+          "word": "direction",
+          "gloss": "方向",
+          "first": false,
+          "mark": "direction【方向】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bone",
+          "gloss": "骨",
+          "first": false,
+          "mark": "bone【骨】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "open",
+          "gloss": "打开",
+          "first": false,
+          "mark": "open【打开】"
+        },
+        {
+          "word": "ugly",
+          "gloss": "丑陋的",
+          "first": false,
+          "mark": "ugly【丑陋的】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深",
+          "first": false,
+          "mark": "depth【深】"
+        },
+        {
+          "word": "draft",
+          "gloss": "草稿",
+          "first": false,
+          "mark": "draft【草稿】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维素",
+          "first": false,
+          "mark": "fibre【纤维素】"
+        },
+        {
+          "word": "flood",
+          "gloss": "洪水",
+          "first": false,
+          "mark": "flood【洪水】"
+        },
+        {
+          "word": "royal",
+          "gloss": "王室的",
+          "first": false,
+          "mark": "royal【王室的】"
+        },
+        {
+          "word": "tight",
+          "gloss": "紧的",
+          "first": false,
+          "mark": "tight【紧的】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色的",
+          "first": false,
+          "mark": "white【白色的】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "yummy",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "yummy【美味的】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "finger",
+          "gloss": "手指",
+          "first": false,
+          "mark": "finger【手指】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "赦免",
+          "first": false,
+          "mark": "pardon【赦免】"
+        },
+        {
+          "word": "safety",
+          "gloss": "安全",
+          "first": false,
+          "mark": "safety【安全】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "citizen",
+          "gloss": "公民",
+          "first": false,
+          "mark": "citizen【公民】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "deliver",
+          "gloss": "投递",
+          "first": false,
+          "mark": "deliver【投递】"
+        },
+        {
+          "word": "monitor",
+          "gloss": "班长",
+          "first": false,
+          "mark": "monitor【班长】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "向后",
+          "first": false,
+          "mark": "backwards【向后】"
+        },
+        {
+          "word": "direction",
+          "gloss": "方向",
+          "first": false,
+          "mark": "direction【方向】"
+        },
+        {
+          "word": "forgetful",
+          "gloss": "健忘的",
+          "first": false,
+          "mark": "forgetful【健忘的】"
+        },
+        {
+          "word": "worldwide",
+          "gloss": "全世界的",
+          "first": false,
+          "mark": "worldwide【全世界的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bone",
+          "gloss": "骨",
+          "first": false,
+          "mark": "bone【骨】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "dusk",
+          "gloss": "黄昏",
+          "first": false,
+          "mark": "dusk【黄昏】"
+        },
+        {
+          "word": "ugly",
+          "gloss": "丑陋的",
+          "first": false,
+          "mark": "ugly【丑陋的】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深",
+          "first": false,
+          "mark": "depth【深】"
+        },
+        {
+          "word": "draft",
+          "gloss": "草稿",
+          "first": false,
+          "mark": "draft【草稿】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维素",
+          "first": false,
+          "mark": "fibre【纤维素】"
+        },
+        {
+          "word": "flood",
+          "gloss": "洪水",
+          "first": false,
+          "mark": "flood【洪水】"
+        },
+        {
+          "word": "royal",
+          "gloss": "王室的",
+          "first": false,
+          "mark": "royal【王室的】"
+        },
+        {
+          "word": "seize",
+          "gloss": "抓住",
+          "first": false,
+          "mark": "seize【抓住】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色的",
+          "first": false,
+          "mark": "white【白色的】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "yummy",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "yummy【美味的】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "finger",
+          "gloss": "手指",
+          "first": false,
+          "mark": "finger【手指】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "赦免",
+          "first": false,
+          "mark": "pardon【赦免】"
+        },
+        {
+          "word": "rather",
+          "gloss": "颇",
+          "first": false,
+          "mark": "rather【颇】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "citizen",
+          "gloss": "公民",
+          "first": false,
+          "mark": "citizen【公民】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "deliver",
+          "gloss": "投递",
+          "first": false,
+          "mark": "deliver【投递】"
+        },
+        {
+          "word": "monitor",
+          "gloss": "班长",
+          "first": false,
+          "mark": "monitor【班长】"
+        },
+        {
+          "word": "receive",
+          "gloss": "接收",
+          "first": false,
+          "mark": "receive【接收】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "向后",
+          "first": false,
+          "mark": "backwards【向后】"
+        },
+        {
+          "word": "direction",
+          "gloss": "方向",
+          "first": false,
+          "mark": "direction【方向】"
+        },
+        {
+          "word": "forgetful",
+          "gloss": "健忘的",
+          "first": false,
+          "mark": "forgetful【健忘的】"
+        },
+        {
+          "word": "worldwide",
+          "gloss": "全世界的",
+          "first": false,
+          "mark": "worldwide【全世界的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bone",
+          "gloss": "骨",
+          "first": false,
+          "mark": "bone【骨】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "dusk",
+          "gloss": "黄昏",
+          "first": false,
+          "mark": "dusk【黄昏】"
+        },
+        {
+          "word": "open",
+          "gloss": "打开",
+          "first": false,
+          "mark": "open【打开】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深",
+          "first": false,
+          "mark": "depth【深】"
+        },
+        {
+          "word": "draft",
+          "gloss": "草稿",
+          "first": false,
+          "mark": "draft【草稿】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维素",
+          "first": false,
+          "mark": "fibre【纤维素】"
+        },
+        {
+          "word": "flood",
+          "gloss": "洪水",
+          "first": false,
+          "mark": "flood【洪水】"
+        },
+        {
+          "word": "royal",
+          "gloss": "王室的",
+          "first": false,
+          "mark": "royal【王室的】"
+        },
+        {
+          "word": "seize",
+          "gloss": "抓住",
+          "first": false,
+          "mark": "seize【抓住】"
+        },
+        {
+          "word": "tight",
+          "gloss": "紧的",
+          "first": false,
+          "mark": "tight【紧的】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "yummy",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "yummy【美味的】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "finger",
+          "gloss": "手指",
+          "first": false,
+          "mark": "finger【手指】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "赦免",
+          "first": false,
+          "mark": "pardon【赦免】"
+        },
+        {
+          "word": "rather",
+          "gloss": "颇",
+          "first": false,
+          "mark": "rather【颇】"
+        },
+        {
+          "word": "safety",
+          "gloss": "安全",
+          "first": false,
+          "mark": "safety【安全】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "citizen",
+          "gloss": "公民",
+          "first": false,
+          "mark": "citizen【公民】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "deliver",
+          "gloss": "投递",
+          "first": false,
+          "mark": "deliver【投递】"
+        },
+        {
+          "word": "monitor",
+          "gloss": "班长",
+          "first": false,
+          "mark": "monitor【班长】"
+        },
+        {
+          "word": "receive",
+          "gloss": "接收",
+          "first": false,
+          "mark": "receive【接收】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "向后",
+          "first": false,
+          "mark": "backwards【向后】"
+        },
+        {
+          "word": "direction",
+          "gloss": "方向",
+          "first": false,
+          "mark": "direction【方向】"
+        },
+        {
+          "word": "forgetful",
+          "gloss": "健忘的",
+          "first": false,
+          "mark": "forgetful【健忘的】"
+        },
+        {
+          "word": "worldwide",
+          "gloss": "全世界的",
+          "first": false,
+          "mark": "worldwide【全世界的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bone",
+          "gloss": "骨",
+          "first": false,
+          "mark": "bone【骨】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "dusk",
+          "gloss": "黄昏",
+          "first": false,
+          "mark": "dusk【黄昏】"
+        },
+        {
+          "word": "open",
+          "gloss": "打开",
+          "first": false,
+          "mark": "open【打开】"
+        },
+        {
+          "word": "ugly",
+          "gloss": "丑陋的",
+          "first": false,
+          "mark": "ugly【丑陋的】"
+        },
+        {
+          "word": "draft",
+          "gloss": "草稿",
+          "first": false,
+          "mark": "draft【草稿】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维素",
+          "first": false,
+          "mark": "fibre【纤维素】"
+        },
+        {
+          "word": "flood",
+          "gloss": "洪水",
+          "first": false,
+          "mark": "flood【洪水】"
+        },
+        {
+          "word": "royal",
+          "gloss": "王室的",
+          "first": false,
+          "mark": "royal【王室的】"
+        },
+        {
+          "word": "seize",
+          "gloss": "抓住",
+          "first": false,
+          "mark": "seize【抓住】"
+        },
+        {
+          "word": "tight",
+          "gloss": "紧的",
+          "first": false,
+          "mark": "tight【紧的】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色的",
+          "first": false,
+          "mark": "white【白色的】"
+        },
+        {
+          "word": "yummy",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "yummy【美味的】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "finger",
+          "gloss": "手指",
+          "first": false,
+          "mark": "finger【手指】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "赦免",
+          "first": false,
+          "mark": "pardon【赦免】"
+        },
+        {
+          "word": "rather",
+          "gloss": "颇",
+          "first": false,
+          "mark": "rather【颇】"
+        },
+        {
+          "word": "safety",
+          "gloss": "安全",
+          "first": false,
+          "mark": "safety【安全】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "citizen",
+          "gloss": "公民",
+          "first": false,
+          "mark": "citizen【公民】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "deliver",
+          "gloss": "投递",
+          "first": false,
+          "mark": "deliver【投递】"
+        },
+        {
+          "word": "monitor",
+          "gloss": "班长",
+          "first": false,
+          "mark": "monitor【班长】"
+        },
+        {
+          "word": "receive",
+          "gloss": "接收",
+          "first": false,
+          "mark": "receive【接收】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "向后",
+          "first": false,
+          "mark": "backwards【向后】"
+        },
+        {
+          "word": "direction",
+          "gloss": "方向",
+          "first": false,
+          "mark": "direction【方向】"
+        },
+        {
+          "word": "forgetful",
+          "gloss": "健忘的",
+          "first": false,
+          "mark": "forgetful【健忘的】"
+        },
+        {
+          "word": "worldwide",
+          "gloss": "全世界的",
+          "first": false,
+          "mark": "worldwide【全世界的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bone",
+          "gloss": "骨",
+          "first": false,
+          "mark": "bone【骨】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "dusk",
+          "gloss": "黄昏",
+          "first": false,
+          "mark": "dusk【黄昏】"
+        },
+        {
+          "word": "open",
+          "gloss": "打开",
+          "first": false,
+          "mark": "open【打开】"
+        },
+        {
+          "word": "ugly",
+          "gloss": "丑陋的",
+          "first": false,
+          "mark": "ugly【丑陋的】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深",
+          "first": false,
+          "mark": "depth【深】"
+        },
+        {
+          "word": "fibre",
+          "gloss": "纤维素",
+          "first": false,
+          "mark": "fibre【纤维素】"
+        },
+        {
+          "word": "flood",
+          "gloss": "洪水",
+          "first": false,
+          "mark": "flood【洪水】"
+        },
+        {
+          "word": "royal",
+          "gloss": "王室的",
+          "first": false,
+          "mark": "royal【王室的】"
+        },
+        {
+          "word": "seize",
+          "gloss": "抓住",
+          "first": false,
+          "mark": "seize【抓住】"
+        },
+        {
+          "word": "tight",
+          "gloss": "紧的",
+          "first": false,
+          "mark": "tight【紧的】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色的",
+          "first": false,
+          "mark": "white【白色的】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "finger",
+          "gloss": "手指",
+          "first": false,
+          "mark": "finger【手指】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "赦免",
+          "first": false,
+          "mark": "pardon【赦免】"
+        },
+        {
+          "word": "rather",
+          "gloss": "颇",
+          "first": false,
+          "mark": "rather【颇】"
+        },
+        {
+          "word": "safety",
+          "gloss": "安全",
+          "first": false,
+          "mark": "safety【安全】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "deliver",
+          "gloss": "投递",
+          "first": false,
+          "mark": "deliver【投递】"
+        },
+        {
+          "word": "monitor",
+          "gloss": "班长",
+          "first": false,
+          "mark": "monitor【班长】"
+        },
+        {
+          "word": "receive",
+          "gloss": "接收",
+          "first": false,
+          "mark": "receive【接收】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "direction",
+          "gloss": "方向",
+          "first": false,
+          "mark": "direction【方向】"
+        },
+        {
+          "word": "forgetful",
+          "gloss": "健忘的",
+          "first": false,
+          "mark": "forgetful【健忘的】"
+        },
+        {
+          "word": "worldwide",
+          "gloss": "全世界的",
+          "first": false,
+          "mark": "worldwide【全世界的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bone",
+          "gloss": "骨",
+          "first": false,
+          "mark": "bone【骨】"
+        },
+        {
+          "word": "dark",
+          "gloss": "黑暗",
+          "first": false,
+          "mark": "dark【黑暗】"
+        },
+        {
+          "word": "dusk",
+          "gloss": "黄昏",
+          "first": false,
+          "mark": "dusk【黄昏】"
+        },
+        {
+          "word": "open",
+          "gloss": "打开",
+          "first": false,
+          "mark": "open【打开】"
+        },
+        {
+          "word": "ugly",
+          "gloss": "丑陋的",
+          "first": false,
+          "mark": "ugly【丑陋的】"
+        },
+        {
+          "word": "depth",
+          "gloss": "深",
+          "first": false,
+          "mark": "depth【深】"
+        },
+        {
+          "word": "draft",
+          "gloss": "草稿",
+          "first": false,
+          "mark": "draft【草稿】"
+        },
+        {
+          "word": "flood",
+          "gloss": "洪水",
+          "first": false,
+          "mark": "flood【洪水】"
+        },
+        {
+          "word": "royal",
+          "gloss": "王室的",
+          "first": false,
+          "mark": "royal【王室的】"
+        },
+        {
+          "word": "seize",
+          "gloss": "抓住",
+          "first": false,
+          "mark": "seize【抓住】"
+        },
+        {
+          "word": "tight",
+          "gloss": "紧的",
+          "first": false,
+          "mark": "tight【紧的】"
+        },
+        {
+          "word": "white",
+          "gloss": "白色的",
+          "first": false,
+          "mark": "white【白色的】"
+        },
+        {
+          "word": "worry",
+          "gloss": "担心",
+          "first": false,
+          "mark": "worry【担心】"
+        },
+        {
+          "word": "yummy",
+          "gloss": "美味的",
+          "first": false,
+          "mark": "yummy【美味的】"
+        },
+        {
+          "word": "finger",
+          "gloss": "手指",
+          "first": false,
+          "mark": "finger【手指】"
+        },
+        {
+          "word": "pardon",
+          "gloss": "赦免",
+          "first": false,
+          "mark": "pardon【赦免】"
+        },
+        {
+          "word": "rather",
+          "gloss": "颇",
+          "first": false,
+          "mark": "rather【颇】"
+        },
+        {
+          "word": "safety",
+          "gloss": "安全",
+          "first": false,
+          "mark": "safety【安全】"
+        },
+        {
+          "word": "worker",
+          "gloss": "工人",
+          "first": false,
+          "mark": "worker【工人】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "citizen",
+          "gloss": "公民",
+          "first": false,
+          "mark": "citizen【公民】"
+        },
+        {
+          "word": "deliver",
+          "gloss": "投递",
+          "first": false,
+          "mark": "deliver【投递】"
+        },
+        {
+          "word": "monitor",
+          "gloss": "班长",
+          "first": false,
+          "mark": "monitor【班长】"
+        },
+        {
+          "word": "receive",
+          "gloss": "接收",
+          "first": false,
+          "mark": "receive【接收】"
+        },
+        {
+          "word": "settler",
+          "gloss": "移居者",
+          "first": false,
+          "mark": "settler【移居者】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "internet",
+          "gloss": "互联网",
+          "first": false,
+          "mark": "internet【互联网】"
+        },
+        {
+          "word": "backwards",
+          "gloss": "向后",
+          "first": false,
+          "mark": "backwards【向后】"
+        },
+        {
+          "word": "forgetful",
+          "gloss": "健忘的",
+          "first": false,
+          "mark": "forgetful【健忘的】"
+        },
+        {
+          "word": "worldwide",
+          "gloss": "全世界的",
+          "first": false,
+          "mark": "worldwide【全世界的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "bone",
+      "gloss": "骨",
+      "first_ch": 2
+    },
+    {
+      "word": "dark",
+      "gloss": "黑暗",
+      "first_ch": 1
+    },
+    {
+      "word": "dusk",
+      "gloss": "黄昏",
+      "first_ch": 1
+    },
+    {
+      "word": "open",
+      "gloss": "打开",
+      "first_ch": 1
+    },
+    {
+      "word": "ugly",
+      "gloss": "丑陋的",
+      "first_ch": 1
+    },
+    {
+      "word": "depth",
+      "gloss": "深",
+      "first_ch": 1
+    },
+    {
+      "word": "draft",
+      "gloss": "草稿",
+      "first_ch": 1
+    },
+    {
+      "word": "fibre",
+      "gloss": "纤维素",
+      "first_ch": 1
+    },
+    {
+      "word": "flood",
+      "gloss": "洪水",
+      "first_ch": 2
+    },
+    {
+      "word": "royal",
+      "gloss": "王室的",
+      "first_ch": 1
+    },
+    {
+      "word": "seize",
+      "gloss": "抓住",
+      "first_ch": 1
+    },
+    {
+      "word": "tight",
+      "gloss": "紧的",
+      "first_ch": 1
+    },
+    {
+      "word": "white",
+      "gloss": "白色的",
+      "first_ch": 1
+    },
+    {
+      "word": "worry",
+      "gloss": "担心",
+      "first_ch": 1
+    },
+    {
+      "word": "yummy",
+      "gloss": "美味的",
+      "first_ch": 1
+    },
+    {
+      "word": "beyond",
+      "gloss": "超过",
+      "first_ch": 1
+    },
+    {
+      "word": "finger",
+      "gloss": "手指",
+      "first_ch": 2
+    },
+    {
+      "word": "pardon",
+      "gloss": "赦免",
+      "first_ch": 1
+    },
+    {
+      "word": "rather",
+      "gloss": "颇",
+      "first_ch": 1
+    },
+    {
+      "word": "safety",
+      "gloss": "安全",
+      "first_ch": 1
+    },
+    {
+      "word": "worker",
+      "gloss": "工人",
+      "first_ch": 1
+    },
+    {
+      "word": "booklet",
+      "gloss": "小册子",
+      "first_ch": 1
+    },
+    {
+      "word": "citizen",
+      "gloss": "公民",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "deliver",
+      "gloss": "投递",
+      "first_ch": 2
+    },
+    {
+      "word": "monitor",
+      "gloss": "班长",
+      "first_ch": 1
+    },
+    {
+      "word": "receive",
+      "gloss": "接收",
+      "first_ch": 1
+    },
+    {
+      "word": "settler",
+      "gloss": "移居者",
+      "first_ch": 1
+    },
+    {
+      "word": "website",
+      "gloss": "网站",
+      "first_ch": 1
+    },
+    {
+      "word": "internet",
+      "gloss": "互联网",
+      "first_ch": 1
+    },
+    {
+      "word": "backwards",
+      "gloss": "向后",
+      "first_ch": 1
+    },
+    {
+      "word": "direction",
+      "gloss": "方向",
+      "first_ch": 1
+    },
+    {
+      "word": "forgetful",
+      "gloss": "健忘的",
+      "first_ch": 2
+    },
+    {
+      "word": "worldwide",
+      "gloss": "全世界的",
+      "first_ch": 1
+    }
+  ]
+}

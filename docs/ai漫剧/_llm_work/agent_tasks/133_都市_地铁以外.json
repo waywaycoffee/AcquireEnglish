@@ -1,0 +1,1663 @@
+{
+  "file": "133_都市_地铁以外.md",
+  "book_id": "gaokao_core",
+  "book_title": "高考核心",
+  "novel_title": "地铁以外",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "date",
+          "gloss": "日期",
+          "first": true,
+          "mark": "【date 日期】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": true,
+          "mark": "【fish 鱼】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": true,
+          "mark": "【gold 黄金】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": true,
+          "mark": "【hang 悬挂】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": true,
+          "mark": "【jack 插座】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": true,
+          "mark": "【list 目录】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": true,
+          "mark": "【mike 偷懒】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": true,
+          "mark": "【paid 受雇的】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": true,
+          "mark": "【rock 岩石】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": true,
+          "mark": "【suit 套装】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": true,
+          "mark": "【test 测试】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": true,
+          "mark": "【till 直到】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": true,
+          "mark": "【wine 葡萄酒】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": true,
+          "mark": "【known 已知的】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": true,
+          "mark": "【quick 快的】"
+        },
+        {
+          "word": "quiet",
+          "gloss": "安静",
+          "first": true,
+          "mark": "【quiet 安静】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": true,
+          "mark": "【seven 七】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": true,
+          "mark": "【table 桌子】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": true,
+          "mark": "【tired 疲累的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": true,
+          "mark": "【desire 欲望】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": true,
+          "mark": "【needed 需要的】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "college",
+          "gloss": "学院",
+          "first": true,
+          "mark": "【college 学院】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": true,
+          "mark": "【finally 最后】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": true,
+          "mark": "【million 百万】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": true,
+          "mark": "【laughing 一笑置之的】"
+        },
+        {
+          "word": "speaking",
+          "gloss": "谈话",
+          "first": true,
+          "mark": "【speaking 谈话】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": true,
+          "mark": "【happening 事件】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": true,
+          "mark": "【somewhere 到某处】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": true,
+          "mark": "【busy 忙碌的】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": true,
+          "mark": "【none 一点也不】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": true,
+          "mark": "【lunch 午餐】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": true,
+          "mark": "【others 其他人】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": true,
+          "mark": "【president 总统】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "quiet",
+          "gloss": "安静",
+          "first": false,
+          "mark": "quiet【安静】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "college",
+          "gloss": "学院",
+          "first": false,
+          "mark": "college【学院】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        },
+        {
+          "word": "speaking",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "speaking【谈话】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "date",
+          "gloss": "日期",
+          "first": false,
+          "mark": "date【日期】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        },
+        {
+          "word": "speaking",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "speaking【谈话】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "date",
+          "gloss": "日期",
+          "first": false,
+          "mark": "date【日期】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "quiet",
+          "gloss": "安静",
+          "first": false,
+          "mark": "quiet【安静】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "college",
+          "gloss": "学院",
+          "first": false,
+          "mark": "college【学院】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        },
+        {
+          "word": "speaking",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "speaking【谈话】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "date",
+          "gloss": "日期",
+          "first": false,
+          "mark": "date【日期】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "quiet",
+          "gloss": "安静",
+          "first": false,
+          "mark": "quiet【安静】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "college",
+          "gloss": "学院",
+          "first": false,
+          "mark": "college【学院】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        },
+        {
+          "word": "speaking",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "speaking【谈话】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "date",
+          "gloss": "日期",
+          "first": false,
+          "mark": "date【日期】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "quiet",
+          "gloss": "安静",
+          "first": false,
+          "mark": "quiet【安静】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "college",
+          "gloss": "学院",
+          "first": false,
+          "mark": "college【学院】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "speaking",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "speaking【谈话】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "date",
+          "gloss": "日期",
+          "first": false,
+          "mark": "date【日期】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "mike",
+          "gloss": "偷懒",
+          "first": false,
+          "mark": "mike【偷懒】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "known",
+          "gloss": "已知的",
+          "first": false,
+          "mark": "known【已知的】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "quiet",
+          "gloss": "安静",
+          "first": false,
+          "mark": "quiet【安静】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "needed",
+          "gloss": "需要的",
+          "first": false,
+          "mark": "needed【需要的】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "college",
+          "gloss": "学院",
+          "first": false,
+          "mark": "college【学院】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        },
+        {
+          "word": "happening",
+          "gloss": "事件",
+          "first": false,
+          "mark": "happening【事件】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "busy",
+          "gloss": "忙碌的",
+          "first": false,
+          "mark": "busy【忙碌的】"
+        },
+        {
+          "word": "date",
+          "gloss": "日期",
+          "first": false,
+          "mark": "date【日期】"
+        },
+        {
+          "word": "fish",
+          "gloss": "鱼",
+          "first": false,
+          "mark": "fish【鱼】"
+        },
+        {
+          "word": "gold",
+          "gloss": "黄金",
+          "first": false,
+          "mark": "gold【黄金】"
+        },
+        {
+          "word": "hang",
+          "gloss": "悬挂",
+          "first": false,
+          "mark": "hang【悬挂】"
+        },
+        {
+          "word": "jack",
+          "gloss": "插座",
+          "first": false,
+          "mark": "jack【插座】"
+        },
+        {
+          "word": "list",
+          "gloss": "目录",
+          "first": false,
+          "mark": "list【目录】"
+        },
+        {
+          "word": "none",
+          "gloss": "一点也不",
+          "first": false,
+          "mark": "none【一点也不】"
+        },
+        {
+          "word": "paid",
+          "gloss": "受雇的",
+          "first": false,
+          "mark": "paid【受雇的】"
+        },
+        {
+          "word": "rock",
+          "gloss": "岩石",
+          "first": false,
+          "mark": "rock【岩石】"
+        },
+        {
+          "word": "suit",
+          "gloss": "套装",
+          "first": false,
+          "mark": "suit【套装】"
+        },
+        {
+          "word": "test",
+          "gloss": "测试",
+          "first": false,
+          "mark": "test【测试】"
+        },
+        {
+          "word": "till",
+          "gloss": "直到",
+          "first": false,
+          "mark": "till【直到】"
+        },
+        {
+          "word": "wine",
+          "gloss": "葡萄酒",
+          "first": false,
+          "mark": "wine【葡萄酒】"
+        },
+        {
+          "word": "lunch",
+          "gloss": "午餐",
+          "first": false,
+          "mark": "lunch【午餐】"
+        },
+        {
+          "word": "quick",
+          "gloss": "快的",
+          "first": false,
+          "mark": "quick【快的】"
+        },
+        {
+          "word": "quiet",
+          "gloss": "安静",
+          "first": false,
+          "mark": "quiet【安静】"
+        },
+        {
+          "word": "seven",
+          "gloss": "七",
+          "first": false,
+          "mark": "seven【七】"
+        },
+        {
+          "word": "table",
+          "gloss": "桌子",
+          "first": false,
+          "mark": "table【桌子】"
+        },
+        {
+          "word": "tired",
+          "gloss": "疲累的",
+          "first": false,
+          "mark": "tired【疲累的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "others",
+          "gloss": "其他人",
+          "first": false,
+          "mark": "others【其他人】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "college",
+          "gloss": "学院",
+          "first": false,
+          "mark": "college【学院】"
+        },
+        {
+          "word": "finally",
+          "gloss": "最后",
+          "first": false,
+          "mark": "finally【最后】"
+        },
+        {
+          "word": "million",
+          "gloss": "百万",
+          "first": false,
+          "mark": "million【百万】"
+        },
+        {
+          "word": "laughing",
+          "gloss": "一笑置之的",
+          "first": false,
+          "mark": "laughing【一笑置之的】"
+        },
+        {
+          "word": "speaking",
+          "gloss": "谈话",
+          "first": false,
+          "mark": "speaking【谈话】"
+        },
+        {
+          "word": "president",
+          "gloss": "总统",
+          "first": false,
+          "mark": "president【总统】"
+        },
+        {
+          "word": "somewhere",
+          "gloss": "到某处",
+          "first": false,
+          "mark": "somewhere【到某处】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "busy",
+      "gloss": "忙碌的",
+      "first_ch": 2
+    },
+    {
+      "word": "date",
+      "gloss": "日期",
+      "first_ch": 1
+    },
+    {
+      "word": "fish",
+      "gloss": "鱼",
+      "first_ch": 1
+    },
+    {
+      "word": "gold",
+      "gloss": "黄金",
+      "first_ch": 1
+    },
+    {
+      "word": "hang",
+      "gloss": "悬挂",
+      "first_ch": 1
+    },
+    {
+      "word": "jack",
+      "gloss": "插座",
+      "first_ch": 1
+    },
+    {
+      "word": "list",
+      "gloss": "目录",
+      "first_ch": 1
+    },
+    {
+      "word": "mike",
+      "gloss": "偷懒",
+      "first_ch": 1
+    },
+    {
+      "word": "none",
+      "gloss": "一点也不",
+      "first_ch": 2
+    },
+    {
+      "word": "paid",
+      "gloss": "受雇的",
+      "first_ch": 1
+    },
+    {
+      "word": "rock",
+      "gloss": "岩石",
+      "first_ch": 1
+    },
+    {
+      "word": "suit",
+      "gloss": "套装",
+      "first_ch": 1
+    },
+    {
+      "word": "test",
+      "gloss": "测试",
+      "first_ch": 1
+    },
+    {
+      "word": "till",
+      "gloss": "直到",
+      "first_ch": 1
+    },
+    {
+      "word": "wine",
+      "gloss": "葡萄酒",
+      "first_ch": 1
+    },
+    {
+      "word": "known",
+      "gloss": "已知的",
+      "first_ch": 1
+    },
+    {
+      "word": "lunch",
+      "gloss": "午餐",
+      "first_ch": 2
+    },
+    {
+      "word": "quick",
+      "gloss": "快的",
+      "first_ch": 1
+    },
+    {
+      "word": "quiet",
+      "gloss": "安静",
+      "first_ch": 1
+    },
+    {
+      "word": "seven",
+      "gloss": "七",
+      "first_ch": 1
+    },
+    {
+      "word": "table",
+      "gloss": "桌子",
+      "first_ch": 1
+    },
+    {
+      "word": "tired",
+      "gloss": "疲累的",
+      "first_ch": 1
+    },
+    {
+      "word": "desire",
+      "gloss": "欲望",
+      "first_ch": 1
+    },
+    {
+      "word": "needed",
+      "gloss": "需要的",
+      "first_ch": 1
+    },
+    {
+      "word": "others",
+      "gloss": "其他人",
+      "first_ch": 2
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "college",
+      "gloss": "学院",
+      "first_ch": 1
+    },
+    {
+      "word": "finally",
+      "gloss": "最后",
+      "first_ch": 1
+    },
+    {
+      "word": "million",
+      "gloss": "百万",
+      "first_ch": 1
+    },
+    {
+      "word": "laughing",
+      "gloss": "一笑置之的",
+      "first_ch": 1
+    },
+    {
+      "word": "speaking",
+      "gloss": "谈话",
+      "first_ch": 1
+    },
+    {
+      "word": "happening",
+      "gloss": "事件",
+      "first_ch": 1
+    },
+    {
+      "word": "president",
+      "gloss": "总统",
+      "first_ch": 2
+    },
+    {
+      "word": "somewhere",
+      "gloss": "到某处",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,2180 @@
+{
+  "file": "160_修仙_灵田之上.md",
+  "book_id": "lilinji_0637cae09701bcfa",
+  "book_title": "郭崇兴考研精读版",
+  "novel_title": "灵田之上",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": true,
+          "mark": "【born 出世】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": true,
+          "mark": "【deer 鹿】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": true,
+          "mark": "【hers 她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": true,
+          "mark": "【menu 菜单】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": true,
+          "mark": "【ours 我们的】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": true,
+          "mark": "【juice 汁】"
+        },
+        {
+          "word": "laser",
+          "gloss": "激光",
+          "first": true,
+          "mark": "【laser 激光】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": true,
+          "mark": "【march 三月】"
+        },
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": true,
+          "mark": "【niece 外甥女】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": true,
+          "mark": "【river 河】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": true,
+          "mark": "【thief 小偷】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": true,
+          "mark": "【twice 两次】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": true,
+          "mark": "【county 郡】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": true,
+          "mark": "【farmer 农夫】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": true,
+          "mark": "【museum 博物馆】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": true,
+          "mark": "【picnic 野餐】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": true,
+          "mark": "【actress 女演员】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": true,
+          "mark": "【alcohol 酒精】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": true,
+          "mark": "【biology 生物】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": true,
+          "mark": "【careful 仔细的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": true,
+          "mark": "【concept 观念】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": true,
+          "mark": "【foresee 预见】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": true,
+          "mark": "【however 无论以何种方】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": true,
+          "mark": "【mislead 误导】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": true,
+          "mark": "【peasant 农民】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": true,
+          "mark": "【pronoun 代词】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": true,
+          "mark": "【someone 有人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": true,
+          "mark": "【teacher 教师】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": true,
+          "mark": "【employer 雇主】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": true,
+          "mark": "【province 省】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": true,
+          "mark": "【skillful 熟练的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": true,
+          "mark": "【classroom 教室】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": true,
+          "mark": "【elsewhere 在别处】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": true,
+          "mark": "【geography 地理】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": true,
+          "mark": "【youngster 年轻人】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": true,
+          "mark": "【basketball 篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": true,
+          "mark": "【dictionary 字典】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": true,
+          "mark": "【politician 政治家】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": true,
+          "mark": "【whatsoever 无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": true,
+          "mark": "【amid 在其中】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": true,
+          "mark": "【lucky 幸运的】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": true,
+          "mark": "【confuse 使混乱】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【airplane 飞机】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": true,
+          "mark": "【additional 附加的】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "laser",
+          "gloss": "激光",
+          "first": false,
+          "mark": "laser【激光】"
+        },
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "laser",
+          "gloss": "激光",
+          "first": false,
+          "mark": "laser【激光】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "laser",
+          "gloss": "激光",
+          "first": false,
+          "mark": "laser【激光】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "laser",
+          "gloss": "激光",
+          "first": false,
+          "mark": "laser【激光】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "laser",
+          "gloss": "激光",
+          "first": false,
+          "mark": "laser【激光】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "laser",
+          "gloss": "激光",
+          "first": false,
+          "mark": "laser【激光】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "youngster",
+          "gloss": "年轻人",
+          "first": false,
+          "mark": "youngster【年轻人】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amid",
+          "gloss": "在其中",
+          "first": false,
+          "mark": "amid【在其中】"
+        },
+        {
+          "word": "born",
+          "gloss": "出世",
+          "first": false,
+          "mark": "born【出世】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "hers",
+          "gloss": "她的",
+          "first": false,
+          "mark": "hers【她的】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "ours",
+          "gloss": "我们的",
+          "first": false,
+          "mark": "ours【我们的】"
+        },
+        {
+          "word": "juice",
+          "gloss": "汁",
+          "first": false,
+          "mark": "juice【汁】"
+        },
+        {
+          "word": "lucky",
+          "gloss": "幸运的",
+          "first": false,
+          "mark": "lucky【幸运的】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "biology",
+          "gloss": "生物",
+          "first": false,
+          "mark": "biology【生物】"
+        },
+        {
+          "word": "careful",
+          "gloss": "仔细的",
+          "first": false,
+          "mark": "careful【仔细的】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "foresee",
+          "gloss": "预见",
+          "first": false,
+          "mark": "foresee【预见】"
+        },
+        {
+          "word": "however",
+          "gloss": "无论以何种方",
+          "first": false,
+          "mark": "however【无论以何种方】"
+        },
+        {
+          "word": "mislead",
+          "gloss": "误导",
+          "first": false,
+          "mark": "mislead【误导】"
+        },
+        {
+          "word": "peasant",
+          "gloss": "农民",
+          "first": false,
+          "mark": "peasant【农民】"
+        },
+        {
+          "word": "pronoun",
+          "gloss": "代词",
+          "first": false,
+          "mark": "pronoun【代词】"
+        },
+        {
+          "word": "someone",
+          "gloss": "有人",
+          "first": false,
+          "mark": "someone【有人】"
+        },
+        {
+          "word": "airplane",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "airplane【飞机】"
+        },
+        {
+          "word": "employer",
+          "gloss": "雇主",
+          "first": false,
+          "mark": "employer【雇主】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "classroom",
+          "gloss": "教室",
+          "first": false,
+          "mark": "classroom【教室】"
+        },
+        {
+          "word": "elsewhere",
+          "gloss": "在别处",
+          "first": false,
+          "mark": "elsewhere【在别处】"
+        },
+        {
+          "word": "geography",
+          "gloss": "地理",
+          "first": false,
+          "mark": "geography【地理】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "basketball",
+          "gloss": "篮球",
+          "first": false,
+          "mark": "basketball【篮球】"
+        },
+        {
+          "word": "dictionary",
+          "gloss": "字典",
+          "first": false,
+          "mark": "dictionary【字典】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "whatsoever",
+          "gloss": "无论什么",
+          "first": false,
+          "mark": "whatsoever【无论什么】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "amid",
+      "gloss": "在其中",
+      "first_ch": 2
+    },
+    {
+      "word": "born",
+      "gloss": "出世",
+      "first_ch": 1
+    },
+    {
+      "word": "deer",
+      "gloss": "鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "hers",
+      "gloss": "她的",
+      "first_ch": 1
+    },
+    {
+      "word": "menu",
+      "gloss": "菜单",
+      "first_ch": 1
+    },
+    {
+      "word": "ours",
+      "gloss": "我们的",
+      "first_ch": 1
+    },
+    {
+      "word": "juice",
+      "gloss": "汁",
+      "first_ch": 1
+    },
+    {
+      "word": "laser",
+      "gloss": "激光",
+      "first_ch": 1
+    },
+    {
+      "word": "lucky",
+      "gloss": "幸运的",
+      "first_ch": 2
+    },
+    {
+      "word": "march",
+      "gloss": "三月",
+      "first_ch": 1
+    },
+    {
+      "word": "niece",
+      "gloss": "外甥女",
+      "first_ch": 1
+    },
+    {
+      "word": "river",
+      "gloss": "河",
+      "first_ch": 1
+    },
+    {
+      "word": "thief",
+      "gloss": "小偷",
+      "first_ch": 1
+    },
+    {
+      "word": "twice",
+      "gloss": "两次",
+      "first_ch": 1
+    },
+    {
+      "word": "county",
+      "gloss": "郡",
+      "first_ch": 1
+    },
+    {
+      "word": "farmer",
+      "gloss": "农夫",
+      "first_ch": 1
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 2
+    },
+    {
+      "word": "museum",
+      "gloss": "博物馆",
+      "first_ch": 1
+    },
+    {
+      "word": "picnic",
+      "gloss": "野餐",
+      "first_ch": 1
+    },
+    {
+      "word": "actress",
+      "gloss": "女演员",
+      "first_ch": 1
+    },
+    {
+      "word": "alcohol",
+      "gloss": "酒精",
+      "first_ch": 1
+    },
+    {
+      "word": "biology",
+      "gloss": "生物",
+      "first_ch": 1
+    },
+    {
+      "word": "careful",
+      "gloss": "仔细的",
+      "first_ch": 1
+    },
+    {
+      "word": "concept",
+      "gloss": "观念",
+      "first_ch": 1
+    },
+    {
+      "word": "confuse",
+      "gloss": "使混乱",
+      "first_ch": 2
+    },
+    {
+      "word": "foresee",
+      "gloss": "预见",
+      "first_ch": 1
+    },
+    {
+      "word": "however",
+      "gloss": "无论以何种方",
+      "first_ch": 1
+    },
+    {
+      "word": "mislead",
+      "gloss": "误导",
+      "first_ch": 1
+    },
+    {
+      "word": "peasant",
+      "gloss": "农民",
+      "first_ch": 1
+    },
+    {
+      "word": "pronoun",
+      "gloss": "代词",
+      "first_ch": 1
+    },
+    {
+      "word": "someone",
+      "gloss": "有人",
+      "first_ch": 1
+    },
+    {
+      "word": "teacher",
+      "gloss": "教师",
+      "first_ch": 1
+    },
+    {
+      "word": "airplane",
+      "gloss": "飞机",
+      "first_ch": 2
+    },
+    {
+      "word": "employer",
+      "gloss": "雇主",
+      "first_ch": 1
+    },
+    {
+      "word": "province",
+      "gloss": "省",
+      "first_ch": 1
+    },
+    {
+      "word": "skillful",
+      "gloss": "熟练的",
+      "first_ch": 1
+    },
+    {
+      "word": "classroom",
+      "gloss": "教室",
+      "first_ch": 1
+    },
+    {
+      "word": "elsewhere",
+      "gloss": "在别处",
+      "first_ch": 1
+    },
+    {
+      "word": "geography",
+      "gloss": "地理",
+      "first_ch": 1
+    },
+    {
+      "word": "youngster",
+      "gloss": "年轻人",
+      "first_ch": 1
+    },
+    {
+      "word": "additional",
+      "gloss": "附加的",
+      "first_ch": 2
+    },
+    {
+      "word": "basketball",
+      "gloss": "篮球",
+      "first_ch": 1
+    },
+    {
+      "word": "dictionary",
+      "gloss": "字典",
+      "first_ch": 1
+    },
+    {
+      "word": "politician",
+      "gloss": "政治家",
+      "first_ch": 1
+    },
+    {
+      "word": "whatsoever",
+      "gloss": "无论什么",
+      "first_ch": 1
+    }
+  ]
+}

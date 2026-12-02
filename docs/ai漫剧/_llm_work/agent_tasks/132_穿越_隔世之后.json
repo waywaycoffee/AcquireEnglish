@@ -1,0 +1,1663 @@
+{
+  "file": "132_穿越_隔世之后.md",
+  "book_id": "gaokao_core",
+  "book_title": "高考核心",
+  "novel_title": "隔世之后",
+  "genre": "穿越",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": true,
+          "mark": "【beer 啤酒】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": true,
+          "mark": "【fall 落下】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": true,
+          "mark": "【fast 快速的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": true,
+          "mark": "【hair 头发】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": true,
+          "mark": "【sign 符号】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": true,
+          "mark": "【star 星】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": true,
+          "mark": "【catch 捕捉】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": true,
+          "mark": "【dream 梦】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": true,
+          "mark": "【frank 坦白的】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": true,
+          "mark": "【mouth 嘴】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": true,
+          "mark": "【paper 纸】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": true,
+          "mark": "【round 圆】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": true,
+          "mark": "【smell 味道】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": true,
+          "mark": "【spend 花费】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": true,
+          "mark": "【works 工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": true,
+          "mark": "【worse 更坏的事】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": true,
+          "mark": "【worth 价值】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": true,
+          "mark": "【write 书写】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": true,
+          "mark": "【bother 烦扰】"
+        },
+        {
+          "word": "french",
+          "gloss": "法国人",
+          "first": true,
+          "mark": "【french 法国人】"
+        },
+        {
+          "word": "future",
+          "gloss": "未来",
+          "first": true,
+          "mark": "【future 未来】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": true,
+          "mark": "【rather 宁可】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": true,
+          "mark": "【return 回来】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": true,
+          "mark": "【system 系统】"
+        },
+        {
+          "word": "careful",
+          "gloss": "小心的",
+          "first": true,
+          "mark": "【careful 小心的】"
+        },
+        {
+          "word": "darling",
+          "gloss": "亲爱的",
+          "first": true,
+          "mark": "【darling 亲爱的】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": true,
+          "mark": "【helping 帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": true,
+          "mark": "【protect 防卫】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": true,
+          "mark": "【building 建筑物】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "beat",
+          "gloss": "心跳",
+          "first": true,
+          "mark": "【beat 心跳】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": true,
+          "mark": "【daddy 爸爸】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": true,
+          "mark": "【voice 声音】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": true,
+          "mark": "【handle 柄】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": true,
+          "mark": "【wearing 穿用的】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "french",
+          "gloss": "法国人",
+          "first": false,
+          "mark": "french【法国人】"
+        },
+        {
+          "word": "future",
+          "gloss": "未来",
+          "first": false,
+          "mark": "future【未来】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "careful",
+          "gloss": "小心的",
+          "first": false,
+          "mark": "careful【小心的】"
+        },
+        {
+          "word": "darling",
+          "gloss": "亲爱的",
+          "first": false,
+          "mark": "darling【亲爱的】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "beat【心跳】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "french",
+          "gloss": "法国人",
+          "first": false,
+          "mark": "french【法国人】"
+        },
+        {
+          "word": "future",
+          "gloss": "未来",
+          "first": false,
+          "mark": "future【未来】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "careful",
+          "gloss": "小心的",
+          "first": false,
+          "mark": "careful【小心的】"
+        },
+        {
+          "word": "darling",
+          "gloss": "亲爱的",
+          "first": false,
+          "mark": "darling【亲爱的】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "beat【心跳】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "french",
+          "gloss": "法国人",
+          "first": false,
+          "mark": "french【法国人】"
+        },
+        {
+          "word": "future",
+          "gloss": "未来",
+          "first": false,
+          "mark": "future【未来】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "careful",
+          "gloss": "小心的",
+          "first": false,
+          "mark": "careful【小心的】"
+        },
+        {
+          "word": "darling",
+          "gloss": "亲爱的",
+          "first": false,
+          "mark": "darling【亲爱的】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "beat【心跳】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "french",
+          "gloss": "法国人",
+          "first": false,
+          "mark": "french【法国人】"
+        },
+        {
+          "word": "future",
+          "gloss": "未来",
+          "first": false,
+          "mark": "future【未来】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "darling",
+          "gloss": "亲爱的",
+          "first": false,
+          "mark": "darling【亲爱的】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "beat【心跳】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "french",
+          "gloss": "法国人",
+          "first": false,
+          "mark": "french【法国人】"
+        },
+        {
+          "word": "future",
+          "gloss": "未来",
+          "first": false,
+          "mark": "future【未来】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "careful",
+          "gloss": "小心的",
+          "first": false,
+          "mark": "careful【小心的】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "beat【心跳】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "catch",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "catch【捕捉】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "spend",
+          "gloss": "花费",
+          "first": false,
+          "mark": "spend【花费】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "future",
+          "gloss": "未来",
+          "first": false,
+          "mark": "future【未来】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "careful",
+          "gloss": "小心的",
+          "first": false,
+          "mark": "careful【小心的】"
+        },
+        {
+          "word": "darling",
+          "gloss": "亲爱的",
+          "first": false,
+          "mark": "darling【亲爱的】"
+        },
+        {
+          "word": "protect",
+          "gloss": "防卫",
+          "first": false,
+          "mark": "protect【防卫】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "beat",
+          "gloss": "心跳",
+          "first": false,
+          "mark": "beat【心跳】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "fall",
+          "gloss": "落下",
+          "first": false,
+          "mark": "fall【落下】"
+        },
+        {
+          "word": "fast",
+          "gloss": "快速的",
+          "first": false,
+          "mark": "fast【快速的】"
+        },
+        {
+          "word": "hair",
+          "gloss": "头发",
+          "first": false,
+          "mark": "hair【头发】"
+        },
+        {
+          "word": "sign",
+          "gloss": "符号",
+          "first": false,
+          "mark": "sign【符号】"
+        },
+        {
+          "word": "star",
+          "gloss": "星",
+          "first": false,
+          "mark": "star【星】"
+        },
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "dream",
+          "gloss": "梦",
+          "first": false,
+          "mark": "dream【梦】"
+        },
+        {
+          "word": "frank",
+          "gloss": "坦白的",
+          "first": false,
+          "mark": "frank【坦白的】"
+        },
+        {
+          "word": "mouth",
+          "gloss": "嘴",
+          "first": false,
+          "mark": "mouth【嘴】"
+        },
+        {
+          "word": "paper",
+          "gloss": "纸",
+          "first": false,
+          "mark": "paper【纸】"
+        },
+        {
+          "word": "round",
+          "gloss": "圆",
+          "first": false,
+          "mark": "round【圆】"
+        },
+        {
+          "word": "smell",
+          "gloss": "味道",
+          "first": false,
+          "mark": "smell【味道】"
+        },
+        {
+          "word": "voice",
+          "gloss": "声音",
+          "first": false,
+          "mark": "voice【声音】"
+        },
+        {
+          "word": "works",
+          "gloss": "工程",
+          "first": false,
+          "mark": "works【工程】"
+        },
+        {
+          "word": "worse",
+          "gloss": "更坏的事",
+          "first": false,
+          "mark": "worse【更坏的事】"
+        },
+        {
+          "word": "worth",
+          "gloss": "价值",
+          "first": false,
+          "mark": "worth【价值】"
+        },
+        {
+          "word": "write",
+          "gloss": "书写",
+          "first": false,
+          "mark": "write【书写】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "french",
+          "gloss": "法国人",
+          "first": false,
+          "mark": "french【法国人】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "rather",
+          "gloss": "宁可",
+          "first": false,
+          "mark": "rather【宁可】"
+        },
+        {
+          "word": "return",
+          "gloss": "回来",
+          "first": false,
+          "mark": "return【回来】"
+        },
+        {
+          "word": "system",
+          "gloss": "系统",
+          "first": false,
+          "mark": "system【系统】"
+        },
+        {
+          "word": "careful",
+          "gloss": "小心的",
+          "first": false,
+          "mark": "careful【小心的】"
+        },
+        {
+          "word": "darling",
+          "gloss": "亲爱的",
+          "first": false,
+          "mark": "darling【亲爱的】"
+        },
+        {
+          "word": "helping",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "helping【帮助】"
+        },
+        {
+          "word": "wearing",
+          "gloss": "穿用的",
+          "first": false,
+          "mark": "wearing【穿用的】"
+        },
+        {
+          "word": "building",
+          "gloss": "建筑物",
+          "first": false,
+          "mark": "building【建筑物】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "beat",
+      "gloss": "心跳",
+      "first_ch": 2
+    },
+    {
+      "word": "beer",
+      "gloss": "啤酒",
+      "first_ch": 1
+    },
+    {
+      "word": "fall",
+      "gloss": "落下",
+      "first_ch": 1
+    },
+    {
+      "word": "fast",
+      "gloss": "快速的",
+      "first_ch": 1
+    },
+    {
+      "word": "hair",
+      "gloss": "头发",
+      "first_ch": 1
+    },
+    {
+      "word": "sign",
+      "gloss": "符号",
+      "first_ch": 1
+    },
+    {
+      "word": "star",
+      "gloss": "星",
+      "first_ch": 1
+    },
+    {
+      "word": "catch",
+      "gloss": "捕捉",
+      "first_ch": 1
+    },
+    {
+      "word": "daddy",
+      "gloss": "爸爸",
+      "first_ch": 2
+    },
+    {
+      "word": "dream",
+      "gloss": "梦",
+      "first_ch": 1
+    },
+    {
+      "word": "frank",
+      "gloss": "坦白的",
+      "first_ch": 1
+    },
+    {
+      "word": "mouth",
+      "gloss": "嘴",
+      "first_ch": 1
+    },
+    {
+      "word": "paper",
+      "gloss": "纸",
+      "first_ch": 1
+    },
+    {
+      "word": "round",
+      "gloss": "圆",
+      "first_ch": 1
+    },
+    {
+      "word": "smell",
+      "gloss": "味道",
+      "first_ch": 1
+    },
+    {
+      "word": "spend",
+      "gloss": "花费",
+      "first_ch": 1
+    },
+    {
+      "word": "voice",
+      "gloss": "声音",
+      "first_ch": 2
+    },
+    {
+      "word": "works",
+      "gloss": "工程",
+      "first_ch": 1
+    },
+    {
+      "word": "worse",
+      "gloss": "更坏的事",
+      "first_ch": 1
+    },
+    {
+      "word": "worth",
+      "gloss": "价值",
+      "first_ch": 1
+    },
+    {
+      "word": "write",
+      "gloss": "书写",
+      "first_ch": 1
+    },
+    {
+      "word": "bother",
+      "gloss": "烦扰",
+      "first_ch": 1
+    },
+    {
+      "word": "french",
+      "gloss": "法国人",
+      "first_ch": 1
+    },
+    {
+      "word": "future",
+      "gloss": "未来",
+      "first_ch": 1
+    },
+    {
+      "word": "handle",
+      "gloss": "柄",
+      "first_ch": 2
+    },
+    {
+      "word": "rather",
+      "gloss": "宁可",
+      "first_ch": 1
+    },
+    {
+      "word": "return",
+      "gloss": "回来",
+      "first_ch": 1
+    },
+    {
+      "word": "system",
+      "gloss": "系统",
+      "first_ch": 1
+    },
+    {
+      "word": "careful",
+      "gloss": "小心的",
+      "first_ch": 1
+    },
+    {
+      "word": "darling",
+      "gloss": "亲爱的",
+      "first_ch": 1
+    },
+    {
+      "word": "helping",
+      "gloss": "帮助",
+      "first_ch": 1
+    },
+    {
+      "word": "protect",
+      "gloss": "防卫",
+      "first_ch": 1
+    },
+    {
+      "word": "wearing",
+      "gloss": "穿用的",
+      "first_ch": 2
+    },
+    {
+      "word": "building",
+      "gloss": "建筑物",
+      "first_ch": 1
+    }
+  ]
+}

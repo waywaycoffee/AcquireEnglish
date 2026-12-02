@@ -1,0 +1,2180 @@
+{
+  "file": "177_修仙_灵田有光.md",
+  "book_id": "lilinji_190655d4fb16db9f",
+  "book_title": "BEC词汇乱序版",
+  "novel_title": "灵田有光",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "krona",
+          "gloss": "克朗",
+          "first": true,
+          "mark": "【krona 克朗】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": true,
+          "mark": "【ratio 比率】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": true,
+          "mark": "【clinic 临床】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": true,
+          "mark": "【cosmic 宇宙的】"
+        },
+        {
+          "word": "debtee",
+          "gloss": "债权人",
+          "first": true,
+          "mark": "【debtee 债权人】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": true,
+          "mark": "【rumour 谣言】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": true,
+          "mark": "【urgent 紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": true,
+          "mark": "【verify 核实】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": true,
+          "mark": "【divulge 泄露】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": true,
+          "mark": "【garbage 垃圾】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": true,
+          "mark": "【handset 手机】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": true,
+          "mark": "【appetite 食欲】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": true,
+          "mark": "【banknote 纸币】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": true,
+          "mark": "【basement 地下室】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": true,
+          "mark": "【distract 转移】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": true,
+          "mark": "【lavatory 厕所】"
+        },
+        {
+          "word": "licensor",
+          "gloss": "认可证颁发者",
+          "first": true,
+          "mark": "【licensor 认可证颁发者】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": true,
+          "mark": "【pavement 人行道】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": true,
+          "mark": "【strategy 战略】"
+        },
+        {
+          "word": "workfare",
+          "gloss": "工作福利制",
+          "first": true,
+          "mark": "【workfare 工作福利制】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": true,
+          "mark": "【workload 工作量】"
+        },
+        {
+          "word": "annulment",
+          "gloss": "取消",
+          "first": true,
+          "mark": "【annulment 取消】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": true,
+          "mark": "【appointee 被任命者】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": true,
+          "mark": "【budgetary 预算的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": true,
+          "mark": "【detective 侦探】"
+        },
+        {
+          "word": "newsagent",
+          "gloss": "报刊经销商",
+          "first": true,
+          "mark": "【newsagent 报刊经销商】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": true,
+          "mark": "【political 政治的】"
+        },
+        {
+          "word": "quittance",
+          "gloss": "免除",
+          "first": true,
+          "mark": "【quittance 免除】"
+        },
+        {
+          "word": "reimburse",
+          "gloss": "偿还",
+          "first": true,
+          "mark": "【reimburse 偿还】"
+        },
+        {
+          "word": "telesales",
+          "gloss": "电话销售",
+          "first": true,
+          "mark": "【telesales 电话销售】"
+        },
+        {
+          "word": "trademark",
+          "gloss": "商标",
+          "first": true,
+          "mark": "【trademark 商标】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": true,
+          "mark": "【bankruptcy 破产】"
+        },
+        {
+          "word": "debasement",
+          "gloss": "降低",
+          "first": true,
+          "mark": "【debasement 降低】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": true,
+          "mark": "【restaurant 餐馆】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": true,
+          "mark": "【shopkeeper 店主】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": true,
+          "mark": "【subsequent 后来的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": true,
+          "mark": "【crowd 群众】"
+        },
+        {
+          "word": "lender",
+          "gloss": "贷方",
+          "first": true,
+          "mark": "【lender 贷方】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": true,
+          "mark": "【accurate 精确的】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": true,
+          "mark": "【skillful 熟练的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": true,
+          "mark": "【expensive 昂贵的】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": true,
+          "mark": "【competitor 竞争者】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "debtee",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "debtee【债权人】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "licensor",
+          "gloss": "认可证颁发者",
+          "first": false,
+          "mark": "licensor【认可证颁发者】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "workfare",
+          "gloss": "工作福利制",
+          "first": false,
+          "mark": "workfare【工作福利制】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "annulment",
+          "gloss": "取消",
+          "first": false,
+          "mark": "annulment【取消】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "quittance",
+          "gloss": "免除",
+          "first": false,
+          "mark": "quittance【免除】"
+        },
+        {
+          "word": "reimburse",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "reimburse【偿还】"
+        },
+        {
+          "word": "telesales",
+          "gloss": "电话销售",
+          "first": false,
+          "mark": "telesales【电话销售】"
+        },
+        {
+          "word": "trademark",
+          "gloss": "商标",
+          "first": false,
+          "mark": "trademark【商标】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "krona",
+          "gloss": "克朗",
+          "first": false,
+          "mark": "krona【克朗】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "debtee",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "debtee【债权人】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "lender",
+          "gloss": "贷方",
+          "first": false,
+          "mark": "lender【贷方】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "licensor",
+          "gloss": "认可证颁发者",
+          "first": false,
+          "mark": "licensor【认可证颁发者】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "annulment",
+          "gloss": "取消",
+          "first": false,
+          "mark": "annulment【取消】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "newsagent",
+          "gloss": "报刊经销商",
+          "first": false,
+          "mark": "newsagent【报刊经销商】"
+        },
+        {
+          "word": "quittance",
+          "gloss": "免除",
+          "first": false,
+          "mark": "quittance【免除】"
+        },
+        {
+          "word": "reimburse",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "reimburse【偿还】"
+        },
+        {
+          "word": "telesales",
+          "gloss": "电话销售",
+          "first": false,
+          "mark": "telesales【电话销售】"
+        },
+        {
+          "word": "trademark",
+          "gloss": "商标",
+          "first": false,
+          "mark": "trademark【商标】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "debasement",
+          "gloss": "降低",
+          "first": false,
+          "mark": "debasement【降低】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "krona",
+          "gloss": "克朗",
+          "first": false,
+          "mark": "krona【克朗】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "debtee",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "debtee【债权人】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "lender",
+          "gloss": "贷方",
+          "first": false,
+          "mark": "lender【贷方】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "licensor",
+          "gloss": "认可证颁发者",
+          "first": false,
+          "mark": "licensor【认可证颁发者】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "workfare",
+          "gloss": "工作福利制",
+          "first": false,
+          "mark": "workfare【工作福利制】"
+        },
+        {
+          "word": "annulment",
+          "gloss": "取消",
+          "first": false,
+          "mark": "annulment【取消】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "newsagent",
+          "gloss": "报刊经销商",
+          "first": false,
+          "mark": "newsagent【报刊经销商】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "reimburse",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "reimburse【偿还】"
+        },
+        {
+          "word": "telesales",
+          "gloss": "电话销售",
+          "first": false,
+          "mark": "telesales【电话销售】"
+        },
+        {
+          "word": "trademark",
+          "gloss": "商标",
+          "first": false,
+          "mark": "trademark【商标】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "debasement",
+          "gloss": "降低",
+          "first": false,
+          "mark": "debasement【降低】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "krona",
+          "gloss": "克朗",
+          "first": false,
+          "mark": "krona【克朗】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "debtee",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "debtee【债权人】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "lender",
+          "gloss": "贷方",
+          "first": false,
+          "mark": "lender【贷方】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "licensor",
+          "gloss": "认可证颁发者",
+          "first": false,
+          "mark": "licensor【认可证颁发者】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "workfare",
+          "gloss": "工作福利制",
+          "first": false,
+          "mark": "workfare【工作福利制】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "newsagent",
+          "gloss": "报刊经销商",
+          "first": false,
+          "mark": "newsagent【报刊经销商】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "quittance",
+          "gloss": "免除",
+          "first": false,
+          "mark": "quittance【免除】"
+        },
+        {
+          "word": "telesales",
+          "gloss": "电话销售",
+          "first": false,
+          "mark": "telesales【电话销售】"
+        },
+        {
+          "word": "trademark",
+          "gloss": "商标",
+          "first": false,
+          "mark": "trademark【商标】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "debasement",
+          "gloss": "降低",
+          "first": false,
+          "mark": "debasement【降低】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "krona",
+          "gloss": "克朗",
+          "first": false,
+          "mark": "krona【克朗】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "lender",
+          "gloss": "贷方",
+          "first": false,
+          "mark": "lender【贷方】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "licensor",
+          "gloss": "认可证颁发者",
+          "first": false,
+          "mark": "licensor【认可证颁发者】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "workfare",
+          "gloss": "工作福利制",
+          "first": false,
+          "mark": "workfare【工作福利制】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "annulment",
+          "gloss": "取消",
+          "first": false,
+          "mark": "annulment【取消】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "newsagent",
+          "gloss": "报刊经销商",
+          "first": false,
+          "mark": "newsagent【报刊经销商】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "quittance",
+          "gloss": "免除",
+          "first": false,
+          "mark": "quittance【免除】"
+        },
+        {
+          "word": "reimburse",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "reimburse【偿还】"
+        },
+        {
+          "word": "trademark",
+          "gloss": "商标",
+          "first": false,
+          "mark": "trademark【商标】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "debasement",
+          "gloss": "降低",
+          "first": false,
+          "mark": "debasement【降低】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "krona",
+          "gloss": "克朗",
+          "first": false,
+          "mark": "krona【克朗】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "debtee",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "debtee【债权人】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "lender",
+          "gloss": "贷方",
+          "first": false,
+          "mark": "lender【贷方】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "handset",
+          "gloss": "手机",
+          "first": false,
+          "mark": "handset【手机】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "pavement",
+          "gloss": "人行道",
+          "first": false,
+          "mark": "pavement【人行道】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "workfare",
+          "gloss": "工作福利制",
+          "first": false,
+          "mark": "workfare【工作福利制】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "annulment",
+          "gloss": "取消",
+          "first": false,
+          "mark": "annulment【取消】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "detective",
+          "gloss": "侦探",
+          "first": false,
+          "mark": "detective【侦探】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "newsagent",
+          "gloss": "报刊经销商",
+          "first": false,
+          "mark": "newsagent【报刊经销商】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "quittance",
+          "gloss": "免除",
+          "first": false,
+          "mark": "quittance【免除】"
+        },
+        {
+          "word": "reimburse",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "reimburse【偿还】"
+        },
+        {
+          "word": "telesales",
+          "gloss": "电话销售",
+          "first": false,
+          "mark": "telesales【电话销售】"
+        },
+        {
+          "word": "bankruptcy",
+          "gloss": "破产",
+          "first": false,
+          "mark": "bankruptcy【破产】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "debasement",
+          "gloss": "降低",
+          "first": false,
+          "mark": "debasement【降低】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "krona",
+          "gloss": "克朗",
+          "first": false,
+          "mark": "krona【克朗】"
+        },
+        {
+          "word": "ratio",
+          "gloss": "比率",
+          "first": false,
+          "mark": "ratio【比率】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "debtee",
+          "gloss": "债权人",
+          "first": false,
+          "mark": "debtee【债权人】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "lender",
+          "gloss": "贷方",
+          "first": false,
+          "mark": "lender【贷方】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "divulge",
+          "gloss": "泄露",
+          "first": false,
+          "mark": "divulge【泄露】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "accurate",
+          "gloss": "精确的",
+          "first": false,
+          "mark": "accurate【精确的】"
+        },
+        {
+          "word": "appetite",
+          "gloss": "食欲",
+          "first": false,
+          "mark": "appetite【食欲】"
+        },
+        {
+          "word": "banknote",
+          "gloss": "纸币",
+          "first": false,
+          "mark": "banknote【纸币】"
+        },
+        {
+          "word": "basement",
+          "gloss": "地下室",
+          "first": false,
+          "mark": "basement【地下室】"
+        },
+        {
+          "word": "distract",
+          "gloss": "转移",
+          "first": false,
+          "mark": "distract【转移】"
+        },
+        {
+          "word": "lavatory",
+          "gloss": "厕所",
+          "first": false,
+          "mark": "lavatory【厕所】"
+        },
+        {
+          "word": "licensor",
+          "gloss": "认可证颁发者",
+          "first": false,
+          "mark": "licensor【认可证颁发者】"
+        },
+        {
+          "word": "skillful",
+          "gloss": "熟练的",
+          "first": false,
+          "mark": "skillful【熟练的】"
+        },
+        {
+          "word": "strategy",
+          "gloss": "战略",
+          "first": false,
+          "mark": "strategy【战略】"
+        },
+        {
+          "word": "workfare",
+          "gloss": "工作福利制",
+          "first": false,
+          "mark": "workfare【工作福利制】"
+        },
+        {
+          "word": "workload",
+          "gloss": "工作量",
+          "first": false,
+          "mark": "workload【工作量】"
+        },
+        {
+          "word": "annulment",
+          "gloss": "取消",
+          "first": false,
+          "mark": "annulment【取消】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "budgetary",
+          "gloss": "预算的",
+          "first": false,
+          "mark": "budgetary【预算的】"
+        },
+        {
+          "word": "expensive",
+          "gloss": "昂贵的",
+          "first": false,
+          "mark": "expensive【昂贵的】"
+        },
+        {
+          "word": "newsagent",
+          "gloss": "报刊经销商",
+          "first": false,
+          "mark": "newsagent【报刊经销商】"
+        },
+        {
+          "word": "political",
+          "gloss": "政治的",
+          "first": false,
+          "mark": "political【政治的】"
+        },
+        {
+          "word": "quittance",
+          "gloss": "免除",
+          "first": false,
+          "mark": "quittance【免除】"
+        },
+        {
+          "word": "reimburse",
+          "gloss": "偿还",
+          "first": false,
+          "mark": "reimburse【偿还】"
+        },
+        {
+          "word": "telesales",
+          "gloss": "电话销售",
+          "first": false,
+          "mark": "telesales【电话销售】"
+        },
+        {
+          "word": "trademark",
+          "gloss": "商标",
+          "first": false,
+          "mark": "trademark【商标】"
+        },
+        {
+          "word": "competitor",
+          "gloss": "竞争者",
+          "first": false,
+          "mark": "competitor【竞争者】"
+        },
+        {
+          "word": "debasement",
+          "gloss": "降低",
+          "first": false,
+          "mark": "debasement【降低】"
+        },
+        {
+          "word": "restaurant",
+          "gloss": "餐馆",
+          "first": false,
+          "mark": "restaurant【餐馆】"
+        },
+        {
+          "word": "shopkeeper",
+          "gloss": "店主",
+          "first": false,
+          "mark": "shopkeeper【店主】"
+        },
+        {
+          "word": "subsequent",
+          "gloss": "后来的",
+          "first": false,
+          "mark": "subsequent【后来的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "crowd",
+      "gloss": "群众",
+      "first_ch": 2
+    },
+    {
+      "word": "krona",
+      "gloss": "克朗",
+      "first_ch": 1
+    },
+    {
+      "word": "ratio",
+      "gloss": "比率",
+      "first_ch": 1
+    },
+    {
+      "word": "clinic",
+      "gloss": "临床",
+      "first_ch": 1
+    },
+    {
+      "word": "cosmic",
+      "gloss": "宇宙的",
+      "first_ch": 1
+    },
+    {
+      "word": "debtee",
+      "gloss": "债权人",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 1
+    },
+    {
+      "word": "lender",
+      "gloss": "贷方",
+      "first_ch": 2
+    },
+    {
+      "word": "rumour",
+      "gloss": "谣言",
+      "first_ch": 1
+    },
+    {
+      "word": "urgent",
+      "gloss": "紧急的",
+      "first_ch": 1
+    },
+    {
+      "word": "verify",
+      "gloss": "核实",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 1
+    },
+    {
+      "word": "divulge",
+      "gloss": "泄露",
+      "first_ch": 1
+    },
+    {
+      "word": "garbage",
+      "gloss": "垃圾",
+      "first_ch": 1
+    },
+    {
+      "word": "handset",
+      "gloss": "手机",
+      "first_ch": 1
+    },
+    {
+      "word": "accurate",
+      "gloss": "精确的",
+      "first_ch": 2
+    },
+    {
+      "word": "appetite",
+      "gloss": "食欲",
+      "first_ch": 1
+    },
+    {
+      "word": "banknote",
+      "gloss": "纸币",
+      "first_ch": 1
+    },
+    {
+      "word": "basement",
+      "gloss": "地下室",
+      "first_ch": 1
+    },
+    {
+      "word": "distract",
+      "gloss": "转移",
+      "first_ch": 1
+    },
+    {
+      "word": "lavatory",
+      "gloss": "厕所",
+      "first_ch": 1
+    },
+    {
+      "word": "licensor",
+      "gloss": "认可证颁发者",
+      "first_ch": 1
+    },
+    {
+      "word": "pavement",
+      "gloss": "人行道",
+      "first_ch": 1
+    },
+    {
+      "word": "skillful",
+      "gloss": "熟练的",
+      "first_ch": 2
+    },
+    {
+      "word": "strategy",
+      "gloss": "战略",
+      "first_ch": 1
+    },
+    {
+      "word": "workfare",
+      "gloss": "工作福利制",
+      "first_ch": 1
+    },
+    {
+      "word": "workload",
+      "gloss": "工作量",
+      "first_ch": 1
+    },
+    {
+      "word": "annulment",
+      "gloss": "取消",
+      "first_ch": 1
+    },
+    {
+      "word": "appointee",
+      "gloss": "被任命者",
+      "first_ch": 1
+    },
+    {
+      "word": "budgetary",
+      "gloss": "预算的",
+      "first_ch": 1
+    },
+    {
+      "word": "detective",
+      "gloss": "侦探",
+      "first_ch": 1
+    },
+    {
+      "word": "expensive",
+      "gloss": "昂贵的",
+      "first_ch": 2
+    },
+    {
+      "word": "newsagent",
+      "gloss": "报刊经销商",
+      "first_ch": 1
+    },
+    {
+      "word": "political",
+      "gloss": "政治的",
+      "first_ch": 1
+    },
+    {
+      "word": "quittance",
+      "gloss": "免除",
+      "first_ch": 1
+    },
+    {
+      "word": "reimburse",
+      "gloss": "偿还",
+      "first_ch": 1
+    },
+    {
+      "word": "telesales",
+      "gloss": "电话销售",
+      "first_ch": 1
+    },
+    {
+      "word": "trademark",
+      "gloss": "商标",
+      "first_ch": 1
+    },
+    {
+      "word": "bankruptcy",
+      "gloss": "破产",
+      "first_ch": 1
+    },
+    {
+      "word": "competitor",
+      "gloss": "竞争者",
+      "first_ch": 2
+    },
+    {
+      "word": "debasement",
+      "gloss": "降低",
+      "first_ch": 1
+    },
+    {
+      "word": "restaurant",
+      "gloss": "餐馆",
+      "first_ch": 1
+    },
+    {
+      "word": "shopkeeper",
+      "gloss": "店主",
+      "first_ch": 1
+    },
+    {
+      "word": "subsequent",
+      "gloss": "后来的",
+      "first_ch": 1
+    }
+  ]
+}

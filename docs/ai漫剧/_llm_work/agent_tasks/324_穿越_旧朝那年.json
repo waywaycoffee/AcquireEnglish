@@ -1,0 +1,2744 @@
+{
+  "file": "324_穿越_旧朝那年.md",
+  "book_id": "lilinji_b1aa8ce2a1543c17",
+  "book_title": "英语专业八级大纲词汇",
+  "novel_title": "旧朝那年",
+  "genre": "穿越",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": true,
+          "mark": "【anus 肛门】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": true,
+          "mark": "【beer 啤酒】"
+        },
+        {
+          "word": "bile",
+          "gloss": "胆汁",
+          "first": true,
+          "mark": "【bile 胆汁】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": true,
+          "mark": "【byte 字节】"
+        },
+        {
+          "word": "abhor",
+          "gloss": "痛恨",
+          "first": true,
+          "mark": "【abhor 痛恨】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": true,
+          "mark": "【atlas 地图集】"
+        },
+        {
+          "word": "banjo",
+          "gloss": "班卓琴",
+          "first": true,
+          "mark": "【banjo 班卓琴】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": true,
+          "mark": "【anemia 贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": true,
+          "mark": "【asthma 哮喘】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": true,
+          "mark": "【barley 大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": true,
+          "mark": "【basics 基础】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": true,
+          "mark": "【acronym 首字母缩略词】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": true,
+          "mark": "【angrily 愤怒地】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": true,
+          "mark": "【archway 拱门】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": true,
+          "mark": "【artisan 工匠】"
+        },
+        {
+          "word": "baleful",
+          "gloss": "恶意的",
+          "first": true,
+          "mark": "【baleful 恶意的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": true,
+          "mark": "【brewery 啤酒厂】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": true,
+          "mark": "【burglar 夜贼】"
+        },
+        {
+          "word": "cathode",
+          "gloss": "阴极",
+          "first": true,
+          "mark": "【cathode 阴极】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": true,
+          "mark": "【accuracy 精确度】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": true,
+          "mark": "【airfield 飞机场】"
+        },
+        {
+          "word": "amicable",
+          "gloss": "友好的",
+          "first": true,
+          "mark": "【amicable 友好的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": true,
+          "mark": "【armament 武器】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": true,
+          "mark": "【assassin 刺客】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": true,
+          "mark": "【backyard 后院】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": true,
+          "mark": "【bookcase 书柜】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": true,
+          "mark": "【botanist 植物学家】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": true,
+          "mark": "【brochure 手册】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": true,
+          "mark": "【adulthood 成年】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": true,
+          "mark": "【afternoon 午后】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": true,
+          "mark": "【alleviate 减轻】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": true,
+          "mark": "【aluminium 铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": true,
+          "mark": "【antarctic 南极的】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": true,
+          "mark": "【appointee 被任命者】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": true,
+          "mark": "【arbitrate 仲裁】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": true,
+          "mark": "【arrogance 自大】"
+        },
+        {
+          "word": "audacious",
+          "gloss": "无畏的",
+          "first": true,
+          "mark": "【audacious 无畏的】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": true,
+          "mark": "【birthrate 出生率】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": true,
+          "mark": "【boyfriend 男朋友】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": true,
+          "mark": "【captivate 迷住】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": true,
+          "mark": "【celebrity 名人】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": true,
+          "mark": "【certitude 确信】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": true,
+          "mark": "【absolutely 绝对地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": true,
+          "mark": "【additional 附加的】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": true,
+          "mark": "【aesthetics 美学】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": true,
+          "mark": "【blacksmith 铁匠】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": true,
+          "mark": "【calculator 计算器】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": true,
+          "mark": "【alga 水藻】"
+        },
+        {
+          "word": "brunt",
+          "gloss": "冲击",
+          "first": true,
+          "mark": "【brunt 冲击】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": true,
+          "mark": "【airmail 航空邮件】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": true,
+          "mark": "【chimney 烟囱】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": true,
+          "mark": "【bookshop 书店】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": true,
+          "mark": "【carefully 小心地】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": true,
+          "mark": "【centimetre 厘米】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bile",
+          "gloss": "胆汁",
+          "first": false,
+          "mark": "bile【胆汁】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "abhor",
+          "gloss": "痛恨",
+          "first": false,
+          "mark": "abhor【痛恨】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "banjo",
+          "gloss": "班卓琴",
+          "first": false,
+          "mark": "banjo【班卓琴】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "baleful",
+          "gloss": "恶意的",
+          "first": false,
+          "mark": "baleful【恶意的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "cathode",
+          "gloss": "阴极",
+          "first": false,
+          "mark": "cathode【阴极】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "amicable",
+          "gloss": "友好的",
+          "first": false,
+          "mark": "amicable【友好的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "audacious",
+          "gloss": "无畏的",
+          "first": false,
+          "mark": "audacious【无畏的】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "bile",
+          "gloss": "胆汁",
+          "first": false,
+          "mark": "bile【胆汁】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "abhor",
+          "gloss": "痛恨",
+          "first": false,
+          "mark": "abhor【痛恨】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "banjo",
+          "gloss": "班卓琴",
+          "first": false,
+          "mark": "banjo【班卓琴】"
+        },
+        {
+          "word": "brunt",
+          "gloss": "冲击",
+          "first": false,
+          "mark": "brunt【冲击】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "baleful",
+          "gloss": "恶意的",
+          "first": false,
+          "mark": "baleful【恶意的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "cathode",
+          "gloss": "阴极",
+          "first": false,
+          "mark": "cathode【阴极】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "amicable",
+          "gloss": "友好的",
+          "first": false,
+          "mark": "amicable【友好的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "audacious",
+          "gloss": "无畏的",
+          "first": false,
+          "mark": "audacious【无畏的】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "abhor",
+          "gloss": "痛恨",
+          "first": false,
+          "mark": "abhor【痛恨】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "banjo",
+          "gloss": "班卓琴",
+          "first": false,
+          "mark": "banjo【班卓琴】"
+        },
+        {
+          "word": "brunt",
+          "gloss": "冲击",
+          "first": false,
+          "mark": "brunt【冲击】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "baleful",
+          "gloss": "恶意的",
+          "first": false,
+          "mark": "baleful【恶意的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "cathode",
+          "gloss": "阴极",
+          "first": false,
+          "mark": "cathode【阴极】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "audacious",
+          "gloss": "无畏的",
+          "first": false,
+          "mark": "audacious【无畏的】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bile",
+          "gloss": "胆汁",
+          "first": false,
+          "mark": "bile【胆汁】"
+        },
+        {
+          "word": "abhor",
+          "gloss": "痛恨",
+          "first": false,
+          "mark": "abhor【痛恨】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "banjo",
+          "gloss": "班卓琴",
+          "first": false,
+          "mark": "banjo【班卓琴】"
+        },
+        {
+          "word": "brunt",
+          "gloss": "冲击",
+          "first": false,
+          "mark": "brunt【冲击】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "cathode",
+          "gloss": "阴极",
+          "first": false,
+          "mark": "cathode【阴极】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "amicable",
+          "gloss": "友好的",
+          "first": false,
+          "mark": "amicable【友好的】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bile",
+          "gloss": "胆汁",
+          "first": false,
+          "mark": "bile【胆汁】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "banjo",
+          "gloss": "班卓琴",
+          "first": false,
+          "mark": "banjo【班卓琴】"
+        },
+        {
+          "word": "brunt",
+          "gloss": "冲击",
+          "first": false,
+          "mark": "brunt【冲击】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "baleful",
+          "gloss": "恶意的",
+          "first": false,
+          "mark": "baleful【恶意的】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "cathode",
+          "gloss": "阴极",
+          "first": false,
+          "mark": "cathode【阴极】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "amicable",
+          "gloss": "友好的",
+          "first": false,
+          "mark": "amicable【友好的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "audacious",
+          "gloss": "无畏的",
+          "first": false,
+          "mark": "audacious【无畏的】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bile",
+          "gloss": "胆汁",
+          "first": false,
+          "mark": "bile【胆汁】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "abhor",
+          "gloss": "痛恨",
+          "first": false,
+          "mark": "abhor【痛恨】"
+        },
+        {
+          "word": "banjo",
+          "gloss": "班卓琴",
+          "first": false,
+          "mark": "banjo【班卓琴】"
+        },
+        {
+          "word": "brunt",
+          "gloss": "冲击",
+          "first": false,
+          "mark": "brunt【冲击】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "acronym",
+          "gloss": "首字母缩略词",
+          "first": false,
+          "mark": "acronym【首字母缩略词】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "baleful",
+          "gloss": "恶意的",
+          "first": false,
+          "mark": "baleful【恶意的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "cathode",
+          "gloss": "阴极",
+          "first": false,
+          "mark": "cathode【阴极】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "amicable",
+          "gloss": "友好的",
+          "first": false,
+          "mark": "amicable【友好的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "bookcase",
+          "gloss": "书柜",
+          "first": false,
+          "mark": "bookcase【书柜】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "antarctic",
+          "gloss": "南极的",
+          "first": false,
+          "mark": "antarctic【南极的】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "audacious",
+          "gloss": "无畏的",
+          "first": false,
+          "mark": "audacious【无畏的】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "captivate",
+          "gloss": "迷住",
+          "first": false,
+          "mark": "captivate【迷住】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "calculator",
+          "gloss": "计算器",
+          "first": false,
+          "mark": "calculator【计算器】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "anus",
+          "gloss": "肛门",
+          "first": false,
+          "mark": "anus【肛门】"
+        },
+        {
+          "word": "beer",
+          "gloss": "啤酒",
+          "first": false,
+          "mark": "beer【啤酒】"
+        },
+        {
+          "word": "bile",
+          "gloss": "胆汁",
+          "first": false,
+          "mark": "bile【胆汁】"
+        },
+        {
+          "word": "byte",
+          "gloss": "字节",
+          "first": false,
+          "mark": "byte【字节】"
+        },
+        {
+          "word": "abhor",
+          "gloss": "痛恨",
+          "first": false,
+          "mark": "abhor【痛恨】"
+        },
+        {
+          "word": "atlas",
+          "gloss": "地图集",
+          "first": false,
+          "mark": "atlas【地图集】"
+        },
+        {
+          "word": "brunt",
+          "gloss": "冲击",
+          "first": false,
+          "mark": "brunt【冲击】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "baleful",
+          "gloss": "恶意的",
+          "first": false,
+          "mark": "baleful【恶意的】"
+        },
+        {
+          "word": "brewery",
+          "gloss": "啤酒厂",
+          "first": false,
+          "mark": "brewery【啤酒厂】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "accuracy",
+          "gloss": "精确度",
+          "first": false,
+          "mark": "accuracy【精确度】"
+        },
+        {
+          "word": "airfield",
+          "gloss": "飞机场",
+          "first": false,
+          "mark": "airfield【飞机场】"
+        },
+        {
+          "word": "amicable",
+          "gloss": "友好的",
+          "first": false,
+          "mark": "amicable【友好的】"
+        },
+        {
+          "word": "armament",
+          "gloss": "武器",
+          "first": false,
+          "mark": "armament【武器】"
+        },
+        {
+          "word": "assassin",
+          "gloss": "刺客",
+          "first": false,
+          "mark": "assassin【刺客】"
+        },
+        {
+          "word": "backyard",
+          "gloss": "后院",
+          "first": false,
+          "mark": "backyard【后院】"
+        },
+        {
+          "word": "bookshop",
+          "gloss": "书店",
+          "first": false,
+          "mark": "bookshop【书店】"
+        },
+        {
+          "word": "botanist",
+          "gloss": "植物学家",
+          "first": false,
+          "mark": "botanist【植物学家】"
+        },
+        {
+          "word": "brochure",
+          "gloss": "手册",
+          "first": false,
+          "mark": "brochure【手册】"
+        },
+        {
+          "word": "adulthood",
+          "gloss": "成年",
+          "first": false,
+          "mark": "adulthood【成年】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "alleviate",
+          "gloss": "减轻",
+          "first": false,
+          "mark": "alleviate【减轻】"
+        },
+        {
+          "word": "aluminium",
+          "gloss": "铝",
+          "first": false,
+          "mark": "aluminium【铝】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "appointee",
+          "gloss": "被任命者",
+          "first": false,
+          "mark": "appointee【被任命者】"
+        },
+        {
+          "word": "arbitrate",
+          "gloss": "仲裁",
+          "first": false,
+          "mark": "arbitrate【仲裁】"
+        },
+        {
+          "word": "arrogance",
+          "gloss": "自大",
+          "first": false,
+          "mark": "arrogance【自大】"
+        },
+        {
+          "word": "audacious",
+          "gloss": "无畏的",
+          "first": false,
+          "mark": "audacious【无畏的】"
+        },
+        {
+          "word": "birthrate",
+          "gloss": "出生率",
+          "first": false,
+          "mark": "birthrate【出生率】"
+        },
+        {
+          "word": "boyfriend",
+          "gloss": "男朋友",
+          "first": false,
+          "mark": "boyfriend【男朋友】"
+        },
+        {
+          "word": "carefully",
+          "gloss": "小心地",
+          "first": false,
+          "mark": "carefully【小心地】"
+        },
+        {
+          "word": "celebrity",
+          "gloss": "名人",
+          "first": false,
+          "mark": "celebrity【名人】"
+        },
+        {
+          "word": "certitude",
+          "gloss": "确信",
+          "first": false,
+          "mark": "certitude【确信】"
+        },
+        {
+          "word": "absolutely",
+          "gloss": "绝对地",
+          "first": false,
+          "mark": "absolutely【绝对地】"
+        },
+        {
+          "word": "additional",
+          "gloss": "附加的",
+          "first": false,
+          "mark": "additional【附加的】"
+        },
+        {
+          "word": "aesthetics",
+          "gloss": "美学",
+          "first": false,
+          "mark": "aesthetics【美学】"
+        },
+        {
+          "word": "blacksmith",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "blacksmith【铁匠】"
+        },
+        {
+          "word": "centimetre",
+          "gloss": "厘米",
+          "first": false,
+          "mark": "centimetre【厘米】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "alga",
+      "gloss": "水藻",
+      "first_ch": 2
+    },
+    {
+      "word": "anus",
+      "gloss": "肛门",
+      "first_ch": 1
+    },
+    {
+      "word": "beer",
+      "gloss": "啤酒",
+      "first_ch": 1
+    },
+    {
+      "word": "bile",
+      "gloss": "胆汁",
+      "first_ch": 1
+    },
+    {
+      "word": "byte",
+      "gloss": "字节",
+      "first_ch": 1
+    },
+    {
+      "word": "abhor",
+      "gloss": "痛恨",
+      "first_ch": 1
+    },
+    {
+      "word": "atlas",
+      "gloss": "地图集",
+      "first_ch": 1
+    },
+    {
+      "word": "banjo",
+      "gloss": "班卓琴",
+      "first_ch": 1
+    },
+    {
+      "word": "brunt",
+      "gloss": "冲击",
+      "first_ch": 2
+    },
+    {
+      "word": "anemia",
+      "gloss": "贫血",
+      "first_ch": 1
+    },
+    {
+      "word": "asthma",
+      "gloss": "哮喘",
+      "first_ch": 1
+    },
+    {
+      "word": "barley",
+      "gloss": "大麦",
+      "first_ch": 1
+    },
+    {
+      "word": "basics",
+      "gloss": "基础",
+      "first_ch": 1
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 1
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "acronym",
+      "gloss": "首字母缩略词",
+      "first_ch": 1
+    },
+    {
+      "word": "airmail",
+      "gloss": "航空邮件",
+      "first_ch": 2
+    },
+    {
+      "word": "angrily",
+      "gloss": "愤怒地",
+      "first_ch": 1
+    },
+    {
+      "word": "archway",
+      "gloss": "拱门",
+      "first_ch": 1
+    },
+    {
+      "word": "artisan",
+      "gloss": "工匠",
+      "first_ch": 1
+    },
+    {
+      "word": "baleful",
+      "gloss": "恶意的",
+      "first_ch": 1
+    },
+    {
+      "word": "brewery",
+      "gloss": "啤酒厂",
+      "first_ch": 1
+    },
+    {
+      "word": "burglar",
+      "gloss": "夜贼",
+      "first_ch": 1
+    },
+    {
+      "word": "cathode",
+      "gloss": "阴极",
+      "first_ch": 1
+    },
+    {
+      "word": "chimney",
+      "gloss": "烟囱",
+      "first_ch": 2
+    },
+    {
+      "word": "accuracy",
+      "gloss": "精确度",
+      "first_ch": 1
+    },
+    {
+      "word": "airfield",
+      "gloss": "飞机场",
+      "first_ch": 1
+    },
+    {
+      "word": "amicable",
+      "gloss": "友好的",
+      "first_ch": 1
+    },
+    {
+      "word": "armament",
+      "gloss": "武器",
+      "first_ch": 1
+    },
+    {
+      "word": "assassin",
+      "gloss": "刺客",
+      "first_ch": 1
+    },
+    {
+      "word": "backyard",
+      "gloss": "后院",
+      "first_ch": 1
+    },
+    {
+      "word": "bookcase",
+      "gloss": "书柜",
+      "first_ch": 1
+    },
+    {
+      "word": "bookshop",
+      "gloss": "书店",
+      "first_ch": 2
+    },
+    {
+      "word": "botanist",
+      "gloss": "植物学家",
+      "first_ch": 1
+    },
+    {
+      "word": "brochure",
+      "gloss": "手册",
+      "first_ch": 1
+    },
+    {
+      "word": "adulthood",
+      "gloss": "成年",
+      "first_ch": 1
+    },
+    {
+      "word": "afternoon",
+      "gloss": "午后",
+      "first_ch": 1
+    },
+    {
+      "word": "alleviate",
+      "gloss": "减轻",
+      "first_ch": 1
+    },
+    {
+      "word": "aluminium",
+      "gloss": "铝",
+      "first_ch": 1
+    },
+    {
+      "word": "antarctic",
+      "gloss": "南极的",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 2
+    },
+    {
+      "word": "appointee",
+      "gloss": "被任命者",
+      "first_ch": 1
+    },
+    {
+      "word": "arbitrate",
+      "gloss": "仲裁",
+      "first_ch": 1
+    },
+    {
+      "word": "arrogance",
+      "gloss": "自大",
+      "first_ch": 1
+    },
+    {
+      "word": "audacious",
+      "gloss": "无畏的",
+      "first_ch": 1
+    },
+    {
+      "word": "birthrate",
+      "gloss": "出生率",
+      "first_ch": 1
+    },
+    {
+      "word": "boyfriend",
+      "gloss": "男朋友",
+      "first_ch": 1
+    },
+    {
+      "word": "captivate",
+      "gloss": "迷住",
+      "first_ch": 1
+    },
+    {
+      "word": "carefully",
+      "gloss": "小心地",
+      "first_ch": 2
+    },
+    {
+      "word": "celebrity",
+      "gloss": "名人",
+      "first_ch": 1
+    },
+    {
+      "word": "certitude",
+      "gloss": "确信",
+      "first_ch": 1
+    },
+    {
+      "word": "absolutely",
+      "gloss": "绝对地",
+      "first_ch": 1
+    },
+    {
+      "word": "additional",
+      "gloss": "附加的",
+      "first_ch": 1
+    },
+    {
+      "word": "aesthetics",
+      "gloss": "美学",
+      "first_ch": 1
+    },
+    {
+      "word": "blacksmith",
+      "gloss": "铁匠",
+      "first_ch": 1
+    },
+    {
+      "word": "calculator",
+      "gloss": "计算器",
+      "first_ch": 1
+    },
+    {
+      "word": "centimetre",
+      "gloss": "厘米",
+      "first_ch": 2
+    }
+  ]
+}

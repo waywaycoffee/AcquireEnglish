@@ -1,0 +1,1663 @@
+{
+  "file": "192_穿越_错位不还.md",
+  "book_id": "lilinji_2be9ff67c9b62123",
+  "book_title": "高考词汇闪过",
+  "novel_title": "错位不还",
+  "genre": "穿越",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": true,
+          "mark": "【deer 鹿】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": true,
+          "mark": "【gram 克】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": true,
+          "mark": "【menu 菜单】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": true,
+          "mark": "【rely 依靠】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": true,
+          "mark": "【modem 调制解调器】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": true,
+          "mark": "【owner 所有者】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "smoker",
+          "gloss": "吸烟者",
+          "first": true,
+          "mark": "【smoker 吸烟者】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": true,
+          "mark": "【typist 打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": true,
+          "mark": "【urgent 紧急的】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": true,
+          "mark": "【bravery 勇敢】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": true,
+          "mark": "【confuse 使混乱】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": true,
+          "mark": "【emperor 皇帝】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": true,
+          "mark": "【evident 明显的】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": true,
+          "mark": "【seminar 讨论会】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": true,
+          "mark": "【symptom 症状】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": true,
+          "mark": "【website 网站】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": true,
+          "mark": "【aircraft 飞机】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": true,
+          "mark": "【buddhism 佛教】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": true,
+          "mark": "【ministry 部门】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": true,
+          "mark": "【province 省】"
+        },
+        {
+          "word": "spoonful",
+          "gloss": "一匙",
+          "first": true,
+          "mark": "【spoonful 一匙】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": true,
+          "mark": "【sunlight 日光】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": true,
+          "mark": "【apartment 公寓】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": true,
+          "mark": "【flashlight 手电筒】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": true,
+          "mark": "【headmaster 校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": true,
+          "mark": "【permission 允许】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": true,
+          "mark": "【politician 政治家】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": true,
+          "mark": "【semicircle 半圆】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": true,
+          "mark": "【data 数据】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": true,
+          "mark": "【racial 种族的】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": true,
+          "mark": "【kingdom 王国】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": true,
+          "mark": "【reporter 记者】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": true,
+          "mark": "【scientific 科学的】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "smoker",
+          "gloss": "吸烟者",
+          "first": false,
+          "mark": "smoker【吸烟者】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "spoonful",
+          "gloss": "一匙",
+          "first": false,
+          "mark": "spoonful【一匙】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "smoker",
+          "gloss": "吸烟者",
+          "first": false,
+          "mark": "smoker【吸烟者】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "spoonful",
+          "gloss": "一匙",
+          "first": false,
+          "mark": "spoonful【一匙】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "smoker",
+          "gloss": "吸烟者",
+          "first": false,
+          "mark": "smoker【吸烟者】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "spoonful",
+          "gloss": "一匙",
+          "first": false,
+          "mark": "spoonful【一匙】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "smoker",
+          "gloss": "吸烟者",
+          "first": false,
+          "mark": "smoker【吸烟者】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "spoonful",
+          "gloss": "一匙",
+          "first": false,
+          "mark": "spoonful【一匙】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "smoker",
+          "gloss": "吸烟者",
+          "first": false,
+          "mark": "smoker【吸烟者】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "evident",
+          "gloss": "明显的",
+          "first": false,
+          "mark": "evident【明显的】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "province",
+          "gloss": "省",
+          "first": false,
+          "mark": "province【省】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "spoonful",
+          "gloss": "一匙",
+          "first": false,
+          "mark": "spoonful【一匙】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        },
+        {
+          "word": "politician",
+          "gloss": "政治家",
+          "first": false,
+          "mark": "politician【政治家】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "data",
+          "gloss": "数据",
+          "first": false,
+          "mark": "data【数据】"
+        },
+        {
+          "word": "deer",
+          "gloss": "鹿",
+          "first": false,
+          "mark": "deer【鹿】"
+        },
+        {
+          "word": "gram",
+          "gloss": "克",
+          "first": false,
+          "mark": "gram【克】"
+        },
+        {
+          "word": "menu",
+          "gloss": "菜单",
+          "first": false,
+          "mark": "menu【菜单】"
+        },
+        {
+          "word": "rely",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely【依靠】"
+        },
+        {
+          "word": "modem",
+          "gloss": "调制解调器",
+          "first": false,
+          "mark": "modem【调制解调器】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "smoker",
+          "gloss": "吸烟者",
+          "first": false,
+          "mark": "smoker【吸烟者】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "bravery",
+          "gloss": "勇敢",
+          "first": false,
+          "mark": "bravery【勇敢】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "kingdom",
+          "gloss": "王国",
+          "first": false,
+          "mark": "kingdom【王国】"
+        },
+        {
+          "word": "seminar",
+          "gloss": "讨论会",
+          "first": false,
+          "mark": "seminar【讨论会】"
+        },
+        {
+          "word": "symptom",
+          "gloss": "症状",
+          "first": false,
+          "mark": "symptom【症状】"
+        },
+        {
+          "word": "website",
+          "gloss": "网站",
+          "first": false,
+          "mark": "website【网站】"
+        },
+        {
+          "word": "aircraft",
+          "gloss": "飞机",
+          "first": false,
+          "mark": "aircraft【飞机】"
+        },
+        {
+          "word": "buddhism",
+          "gloss": "佛教",
+          "first": false,
+          "mark": "buddhism【佛教】"
+        },
+        {
+          "word": "ministry",
+          "gloss": "部门",
+          "first": false,
+          "mark": "ministry【部门】"
+        },
+        {
+          "word": "reporter",
+          "gloss": "记者",
+          "first": false,
+          "mark": "reporter【记者】"
+        },
+        {
+          "word": "spoonful",
+          "gloss": "一匙",
+          "first": false,
+          "mark": "spoonful【一匙】"
+        },
+        {
+          "word": "sunlight",
+          "gloss": "日光",
+          "first": false,
+          "mark": "sunlight【日光】"
+        },
+        {
+          "word": "apartment",
+          "gloss": "公寓",
+          "first": false,
+          "mark": "apartment【公寓】"
+        },
+        {
+          "word": "flashlight",
+          "gloss": "手电筒",
+          "first": false,
+          "mark": "flashlight【手电筒】"
+        },
+        {
+          "word": "headmaster",
+          "gloss": "校长",
+          "first": false,
+          "mark": "headmaster【校长】"
+        },
+        {
+          "word": "permission",
+          "gloss": "允许",
+          "first": false,
+          "mark": "permission【允许】"
+        },
+        {
+          "word": "scientific",
+          "gloss": "科学的",
+          "first": false,
+          "mark": "scientific【科学的】"
+        },
+        {
+          "word": "semicircle",
+          "gloss": "半圆",
+          "first": false,
+          "mark": "semicircle【半圆】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "data",
+      "gloss": "数据",
+      "first_ch": 2
+    },
+    {
+      "word": "deer",
+      "gloss": "鹿",
+      "first_ch": 1
+    },
+    {
+      "word": "gram",
+      "gloss": "克",
+      "first_ch": 1
+    },
+    {
+      "word": "menu",
+      "gloss": "菜单",
+      "first_ch": 1
+    },
+    {
+      "word": "rely",
+      "gloss": "依靠",
+      "first_ch": 1
+    },
+    {
+      "word": "modem",
+      "gloss": "调制解调器",
+      "first_ch": 1
+    },
+    {
+      "word": "owner",
+      "gloss": "所有者",
+      "first_ch": 1
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 1
+    },
+    {
+      "word": "racial",
+      "gloss": "种族的",
+      "first_ch": 2
+    },
+    {
+      "word": "smoker",
+      "gloss": "吸烟者",
+      "first_ch": 1
+    },
+    {
+      "word": "typist",
+      "gloss": "打字员",
+      "first_ch": 1
+    },
+    {
+      "word": "urgent",
+      "gloss": "紧急的",
+      "first_ch": 1
+    },
+    {
+      "word": "bravery",
+      "gloss": "勇敢",
+      "first_ch": 1
+    },
+    {
+      "word": "confuse",
+      "gloss": "使混乱",
+      "first_ch": 1
+    },
+    {
+      "word": "emperor",
+      "gloss": "皇帝",
+      "first_ch": 1
+    },
+    {
+      "word": "evident",
+      "gloss": "明显的",
+      "first_ch": 1
+    },
+    {
+      "word": "kingdom",
+      "gloss": "王国",
+      "first_ch": 2
+    },
+    {
+      "word": "seminar",
+      "gloss": "讨论会",
+      "first_ch": 1
+    },
+    {
+      "word": "symptom",
+      "gloss": "症状",
+      "first_ch": 1
+    },
+    {
+      "word": "website",
+      "gloss": "网站",
+      "first_ch": 1
+    },
+    {
+      "word": "aircraft",
+      "gloss": "飞机",
+      "first_ch": 1
+    },
+    {
+      "word": "buddhism",
+      "gloss": "佛教",
+      "first_ch": 1
+    },
+    {
+      "word": "ministry",
+      "gloss": "部门",
+      "first_ch": 1
+    },
+    {
+      "word": "province",
+      "gloss": "省",
+      "first_ch": 1
+    },
+    {
+      "word": "reporter",
+      "gloss": "记者",
+      "first_ch": 2
+    },
+    {
+      "word": "spoonful",
+      "gloss": "一匙",
+      "first_ch": 1
+    },
+    {
+      "word": "sunlight",
+      "gloss": "日光",
+      "first_ch": 1
+    },
+    {
+      "word": "apartment",
+      "gloss": "公寓",
+      "first_ch": 1
+    },
+    {
+      "word": "flashlight",
+      "gloss": "手电筒",
+      "first_ch": 1
+    },
+    {
+      "word": "headmaster",
+      "gloss": "校长",
+      "first_ch": 1
+    },
+    {
+      "word": "permission",
+      "gloss": "允许",
+      "first_ch": 1
+    },
+    {
+      "word": "politician",
+      "gloss": "政治家",
+      "first_ch": 1
+    },
+    {
+      "word": "scientific",
+      "gloss": "科学的",
+      "first_ch": 2
+    },
+    {
+      "word": "semicircle",
+      "gloss": "半圆",
+      "first_ch": 1
+    }
+  ]
+}
