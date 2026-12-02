@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../authentication/presentation/auth_session.dart';
+import '../../daily_review/domain/daily_review.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/scene_word_recognizer.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart';
@@ -21,6 +23,7 @@ import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/word_lookup_popup.dart';
+import '../../words/domain/scene_memory_rules.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/tutor_focus_material.dart';
 import 'companion_course_chrome.dart';
@@ -46,12 +49,66 @@ class _AiTutorPhotoChatScreenState
   double? _progress;
   int _freeUsed = 0;
   static const int _freeQuota = 3;
+  String? _photoSessionId;
 
   Future<String?>? _prefetchFuture;
   String? _prefetchScriptId;
   List<String> _prefetchWords = const <String>[];
   String _prefetchStyle = '';
   int _prefetchGen = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_restoreTodayQuota());
+  }
+
+  String get _todayKey => reviewDayKey(DateTime.now());
+
+  String get _quotaPrefsKey => 'photo_tutor_free_used_$_todayKey';
+
+  Future<void> _restoreTodayQuota() async {
+    int used = 0;
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      used = prefs.getInt(_quotaPrefsKey) ?? 0;
+    } catch (_) {}
+    // Also recover from already-saved photo favorites today (covers upgrades /
+    // process kills before prefs flush).
+    final Set<String> shotKeys = <String>{};
+    for (final WordEntry entry in ref.read(wordBookProvider)) {
+      if (!entry.favorite) continue;
+      final int? ms = entry.collectedAtMs;
+      if (ms == null) continue;
+      if (reviewDayKey(DateTime.fromMillisecondsSinceEpoch(ms).toLocal()) !=
+          _todayKey) {
+        continue;
+      }
+      for (final WordOccurrence o in entry.occurrences) {
+        if (!isPhotoOcrOccurrence(o)) continue;
+        shotKeys.add(photoOcrShotKey(entry, o));
+      }
+    }
+    used = used < shotKeys.length ? shotKeys.length : used;
+    used = used.clamp(0, _freeQuota);
+    if (!mounted) return;
+    setState(() => _freeUsed = used);
+  }
+
+  Future<void> _persistTodayQuota(int used) async {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(_quotaPrefsKey, used.clamp(0, _freeQuota));
+    } catch (_) {}
+  }
+
+  String _episodeIdForSession() {
+    final String session = (_photoSessionId ?? '').trim();
+    if (session.isEmpty) {
+      return 'photo_tutor:$_todayKey';
+    }
+    return 'photo_tutor:$_todayKey:$session';
+  }
 
   void _toast(String message) {
     if (!mounted) return;
@@ -74,14 +131,17 @@ class _AiTutorPhotoChatScreenState
   bool _collectPhotoWordQuiet(SceneWordLabel label) {
     final String lemma = normalizeWord(label.word);
     if (lemma.isEmpty) return false;
+    final String session = (_photoSessionId ?? '').trim();
+    final String sessionPart =
+        session.isEmpty ? lemma : session;
     return ref.read(wordBookProvider.notifier).addFavoriteWord(
           rawWord: lemma,
-          episodeId:
-              'photo_tutor:${DateTime.now().toIso8601String().substring(0, 10)}',
+          episodeId: _episodeIdForSession(),
           course: '拍照识词',
           episode: '互动识词课',
           time: DateTime.now().toIso8601String(),
-          lineKey: 'photo:$lemma:${DateTime.now().millisecondsSinceEpoch}',
+          lineKey:
+              'photo:$sessionPart:$lemma:${DateTime.now().millisecondsSinceEpoch}',
           sentence: 'I can see a $lemma in this photo.',
           chinese: label.chinese,
           generatedDefinition: label.chinese.isEmpty
@@ -267,6 +327,8 @@ class _AiTutorPhotoChatScreenState
         _imagePath = shot.path;
         _labels = const <SceneWordLabel>[];
         _saved.clear();
+        _photoSessionId =
+            DateTime.now().millisecondsSinceEpoch.toRadixString(36);
         _prefetchFuture = null;
         _prefetchScriptId = null;
         _prefetchWords = const <String>[];
@@ -340,18 +402,22 @@ class _AiTutorPhotoChatScreenState
       }
 
       if (!mounted) return;
+      final int nextUsed = labels.isNotEmpty
+          ? (_freeUsed + 1).clamp(0, _freeQuota)
+          : _freeUsed;
       setState(() {
         _labels = labels;
         _saved
           ..clear()
           ..addAll(labels.take(3).map((SceneWordLabel l) => l.word));
-        if (labels.isNotEmpty) {
-          _freeUsed = (_freeUsed + 1).clamp(0, _freeQuota);
-        }
+        _freeUsed = nextUsed;
         _status = status;
         _busy = false;
         _progress = labels.isEmpty ? null : 1.0;
       });
+      if (labels.isNotEmpty) {
+        unawaited(_persistTodayQuota(nextUsed));
+      }
       for (final SceneWordLabel label in labels.take(3)) {
         _collectPhotoWordQuiet(label);
       }

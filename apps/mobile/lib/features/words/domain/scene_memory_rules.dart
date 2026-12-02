@@ -101,15 +101,47 @@ String sceneMemoryLetter(String lemma) {
   return '#';
 }
 
+/// AI伴学「拍照识词」与数字人识物共用的来源判定。
+bool isPhotoOcrOccurrence(WordOccurrence occurrence) {
+  final String course = occurrence.course.trim();
+  final String id = occurrence.episodeId.trim();
+  if (course == '数字人识物' || course == '拍照识词') return true;
+  if (id.startsWith('scene:') || id.startsWith('photo_tutor:')) return true;
+  return false;
+}
+
+/// Stable key for counting distinct photo sessions today.
+///
+/// Prefer `photo_tutor:YYYY-MM-DD:session` / `scene:…` episode ids; fall back
+/// to a per-word key so older rows without a session id still contribute.
+String photoOcrShotKey(WordEntry entry, WordOccurrence occurrence) {
+  final String id = occurrence.episodeId.trim();
+  if (id.startsWith('photo_tutor:') || id.startsWith('scene:')) {
+    return id;
+  }
+  for (final String line in occurrence.lineKeys) {
+    final String key = line.trim();
+    // photo:<session>:<lemma>…  → keep session segment when present
+    if (key.startsWith('photo:')) {
+      final List<String> parts = key.split(':');
+      if (parts.length >= 2 && parts[1].isNotEmpty) {
+        return 'photo:${parts[1]}';
+      }
+      return key;
+    }
+  }
+  return 'w:${entry.word}';
+}
+
 /// Classify a real occurrence into UI scene chips (视频 / 阅读 / 拍照 / 其他).
 String sceneMemorySourceKind(WordOccurrence? source) {
   if (source == null) return '其他';
   if (source.mediaKind == '文章') return '阅读';
-  final String id = source.episodeId.trim();
-  if (id.startsWith('scene:') || source.course == '数字人识物') {
+  if (isPhotoOcrOccurrence(source) || source.mediaKind == '拍照') {
     return '拍照';
   }
-  if (id.startsWith('reading:') || source.course.startsWith('阅读')) {
+  if (source.episodeId.trim().startsWith('reading:') ||
+      source.course.startsWith('阅读')) {
     return '阅读';
   }
   final String kind = source.mediaKind.trim();

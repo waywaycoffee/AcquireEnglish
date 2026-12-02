@@ -91,7 +91,12 @@ class WordOccurrence {
   String get mediaKind {
     final String id = episodeId.trim();
     final String c = course.trim();
-    if (id.startsWith('scene:') || c == '数字人识物') return '拍照';
+    if (id.startsWith('scene:') ||
+        id.startsWith('photo_tutor:') ||
+        c == '数字人识物' ||
+        c == '拍照识词') {
+      return '拍照';
+    }
     if (id.startsWith('novel:') || c.startsWith('漫剧')) {
       return '漫剧';
     }

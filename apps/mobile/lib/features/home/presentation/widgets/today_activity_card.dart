@@ -45,6 +45,7 @@ import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
 import '../../../words/domain/syllabus_book.dart';
 import '../../../words/presentation/syllabus_books_provider.dart';
+import '../../../words/domain/scene_memory_rules.dart';
 import '../../../words/presentation/word_book_cover.dart';
 import '../../../words/presentation/word_book_provider.dart';
 import '../../../words/presentation/word_review_settings_provider.dart';
@@ -1143,23 +1144,22 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
     int collected = 0;
     for (final WordEntry entry in favorites) {
       if (!entry.favorite) continue;
-      final bool fromPhoto = entry.occurrences.any(
-        (WordOccurrence o) =>
-            o.course.trim() == '数字人识物' || o.episodeId.startsWith('scene:'),
-      );
-      if (!fromPhoto) continue;
-      collected += 1;
+      final List<WordOccurrence> photoHits = entry.occurrences
+          .where(isPhotoOcrOccurrence)
+          .toList(growable: false);
+      if (photoHits.isEmpty) continue;
       final int? ms = entry.collectedAtMs;
       if (ms == null) continue;
       final DateTime collectedAt =
           DateTime.fromMillisecondsSinceEpoch(ms).toLocal();
       if (reviewDayKey(collectedAt) != day) continue;
-      final String key = entry.occurrences
-          .map((WordOccurrence o) => o.episodeId.trim())
-          .where((String id) => id.isNotEmpty)
-          .followedBy(<String>['w:${entry.word}'])
-          .first;
-      shotKeys.add(key);
+      collected += 1;
+      WordOccurrence? todayHit;
+      for (final WordOccurrence o in photoHits) {
+        todayHit = o;
+        break;
+      }
+      shotKeys.add(photoOcrShotKey(entry, todayHit ?? photoHits.first));
     }
     return (shotsToday: shotKeys.length, collectedWords: collected);
   }

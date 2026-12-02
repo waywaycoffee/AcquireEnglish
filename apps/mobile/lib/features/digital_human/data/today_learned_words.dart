@@ -1,9 +1,10 @@
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/domain/vocab_unified_queue.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../words/domain/scene_memory_rules.dart';
 import '../../words/presentation/word_book_provider.dart';
 
-/// Lemmas first learned today (FSRS) plus scene favorites from 数字人识物.
+/// Lemmas first learned today (FSRS) plus scene favorites from 拍照识词 / 数字人识物.
 List<String> todayLearnedLemmas({
   required DailyReviewState review,
   required List<WordEntry> favorites,
@@ -24,10 +25,7 @@ List<String> todayLearnedLemmas({
 
   for (final WordEntry entry in favorites) {
     if (!entry.favorite) continue;
-    final bool fromScene = entry.occurrences.any(
-      (WordOccurrence o) =>
-          o.course.trim() == '数字人识物' || o.episodeId.startsWith('scene:'),
-    );
+    final bool fromScene = entry.occurrences.any(isPhotoOcrOccurrence);
     if (!fromScene) continue;
     final int? ms = entry.collectedAtMs;
     if (ms == null) continue;

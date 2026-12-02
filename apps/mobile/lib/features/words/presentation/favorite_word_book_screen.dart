@@ -80,7 +80,10 @@ class _FavoriteWordBookScreenState
 
   String _sceneForPhrase(PhraseEntry phrase) {
     final String id = phrase.episodeId ?? '';
-    if (id.startsWith('scene:') || phrase.course == '数字人识物') {
+    if (id.startsWith('scene:') ||
+        id.startsWith('photo_tutor:') ||
+        phrase.course == '数字人识物' ||
+        phrase.course == '拍照识词') {
       return '拍照';
     }
     if (id.startsWith('reading:') || phrase.course.startsWith('阅读')) {
