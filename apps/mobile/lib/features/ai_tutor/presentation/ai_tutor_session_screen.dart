@@ -145,10 +145,12 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       _companionMode = CompanionMode.askAnytime;
     }
     _askMode = _companionMode.isAskAnytime || _contextExcerpt.isNotEmpty;
+    // Stage hardcodes speaking/listening false for this pane — a forever
+    // pulse ticker only burned frames rebuilding the idle cartoon atlas.
     _pulse = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1600),
-    )..repeat(reverse: true);
+    );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_boot());

@@ -53,6 +53,7 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
           ? sampleNovelPrinceLesson
           : sampleFilmBorrowLesson);
   late final AnimationController _pulse;
+  bool _pulseWanted = false;
   final LiveSceneCamera _cam = LiveSceneCamera();
   final ScrollController _chatScroll = ScrollController();
 
@@ -72,9 +73,20 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
     _pulse = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),
-    )..repeat(reverse: true);
+    );
     unawaited(unlockFullscreenLandscapeOrientation());
     unawaited(_startCam());
+  }
+
+  void _syncPulse({required bool speaking}) {
+    if (speaking) {
+      if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
+      return;
+    }
+    if (_pulse.isAnimating) {
+      _pulse.stop();
+      _pulse.value = 0;
+    }
   }
 
   Future<void> _startCam() async {
@@ -260,13 +272,26 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
                     children: <Widget>[
                       Expanded(
                         flex: 5,
-                        child: _DhPane(
-                          persona: persona,
-                          personaName: personaName,
-                          speaking: !_done &&
-                              (_scene?.kind == 'explain' ||
-                                  _scene?.kind == 'summary'),
-                          pulse: _pulse,
+                        child: Builder(
+                          builder: (BuildContext context) {
+                            final bool dhSpeaking = !_done &&
+                                (_scene?.kind == 'explain' ||
+                                    _scene?.kind == 'summary');
+                            if (dhSpeaking != _pulseWanted) {
+                              _pulseWanted = dhSpeaking;
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                if (mounted) {
+                                  _syncPulse(speaking: _pulseWanted);
+                                }
+                              });
+                            }
+                            return _DhPane(
+                              persona: persona,
+                              personaName: personaName,
+                              speaking: dhSpeaking,
+                              pulse: _pulse,
+                            );
+                          },
                         ),
                       ),
                       const SizedBox(height: 10),

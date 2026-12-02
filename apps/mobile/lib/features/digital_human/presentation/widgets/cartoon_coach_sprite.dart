@@ -63,6 +63,8 @@ class CartoonCoachSprite extends StatelessWidget {
           return const SizedBox.shrink();
         }
         final int index = frame.clamp(0, cols * rows - 1);
+        final double dpr = MediaQuery.devicePixelRatioOf(context);
+        final int cachePx = (side * cols * dpr).round().clamp(1, 2048);
         return SizedBox(
           width: side,
           height: side,
@@ -79,7 +81,12 @@ class CartoonCoachSprite extends StatelessWidget {
                   asset,
                   fit: BoxFit.fill,
                   gaplessPlayback: true,
-                  filterQuality: FilterQuality.medium,
+                  // Low is enough for lip cells; medium forced extra GPU work
+                  // when the stage pulse rebuilt this every frame.
+                  filterQuality: FilterQuality.low,
+                  // Cap decode to display size (atlas is often 900²).
+                  cacheWidth: cachePx,
+                  cacheHeight: cachePx,
                   alignment: Alignment.topLeft,
                   errorBuilder:
                       (BuildContext context, Object error, StackTrace? st) =>

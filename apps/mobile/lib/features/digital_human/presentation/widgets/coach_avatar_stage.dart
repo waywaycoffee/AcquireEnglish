@@ -66,8 +66,9 @@ class CoachAvatarStage extends StatelessWidget {
     }
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final String? sprite = spriteAsset;
-    // Cartoon: no left/right bob. Soft same-cell scale so it does not feel frozen
-    // between mouth beats; mouth/gesture frames come from the atlas.
+    // Cartoon: no left/right bob. Soft same-cell scale only while speaking /
+    // listening. Idle/think/encourage hold a still atlas cell — do NOT rebuild
+    // the 3×3 Image every pulse tick (that janked mid-range GPUs).
     if (sprite != null) {
       final CoachMotion motion = encouraging
           ? CoachMotion.encouraging
@@ -78,6 +79,8 @@ class CoachAvatarStage extends StatelessWidget {
           : thinking
           ? CoachMotion.thinking
           : CoachMotion.idle;
+      final bool breath =
+          !reduceMotion && (speaking || listening);
       return LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
           // One cell only; size from stage so we never paint a wide strip of
@@ -89,6 +92,38 @@ class CoachAvatarStage extends StatelessWidget {
           final double dim = (stage.isFinite && stage > 0)
               ? (stage * 0.72).clamp(168.0, 280.0)
               : 196.0;
+          final Widget face = ClipOval(
+            clipBehavior: Clip.hardEdge,
+            child: SizedBox.square(
+              dimension: dim,
+              child: ColoredBox(
+                color: const Color(0xFF18122A),
+                child: CartoonCoachSprite(
+                  asset: sprite,
+                  mouth: mouth ??
+                      (speaking ? CoachViseme.open : CoachViseme.closed),
+                  // Phase ignored for atlas cell selection; keep 0 so the
+                  // sprite widget stays const-stable across pulse ticks.
+                  phase: 0,
+                  transitionDuration: Duration.zero,
+                  motion: motion,
+                ),
+              ),
+            ),
+          );
+          final Widget avatar = breath
+              ? AnimatedBuilder(
+                  animation: pulse,
+                  child: face,
+                  builder: (BuildContext context, Widget? child) {
+                    final double t = pulse.value;
+                    final double scale = speaking
+                        ? 1.0 + math.sin(t * math.pi * 2) * 0.012
+                        : 1.0 + math.sin(t * math.pi * 2) * 0.006;
+                    return Transform.scale(scale: scale, child: child);
+                  },
+                )
+              : face;
           return Stack(
             fit: StackFit.expand,
             clipBehavior: Clip.hardEdge,
@@ -106,44 +141,7 @@ class CoachAvatarStage extends StatelessWidget {
                   ),
                 ),
               ),
-              Center(
-                child: AnimatedBuilder(
-                  animation: reduceMotion
-                      ? const AlwaysStoppedAnimation<double>(0)
-                      : pulse,
-                  builder: (BuildContext context, Widget? child) {
-                    final double t = reduceMotion ? 0 : pulse.value;
-                    final double scale = speaking
-                        ? 1.0 + math.sin(t * math.pi * 2) * 0.012
-                        : listening
-                        ? 1.0 + math.sin(t * math.pi * 2) * 0.006
-                        : 1.0 + math.sin(t * math.pi) * 0.004;
-                    return Transform.scale(
-                      scale: scale,
-                      filterQuality: FilterQuality.medium,
-                      child: ClipOval(
-                        clipBehavior: Clip.hardEdge,
-                        child: SizedBox.square(
-                          dimension: dim,
-                          child: ColoredBox(
-                            color: const Color(0xFF18122A),
-                            child: CartoonCoachSprite(
-                              asset: sprite,
-                              mouth: mouth ??
-                                  (speaking
-                                      ? CoachViseme.open
-                                      : CoachViseme.closed),
-                              phase: t,
-                              transitionDuration: Duration.zero,
-                              motion: motion,
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
+              Center(child: avatar),
               Positioned(
                 left: 24,
                 right: 24,

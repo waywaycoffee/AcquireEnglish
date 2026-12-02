@@ -324,6 +324,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   String? _error;
   String _difficulty = 'B1';
   late final AnimationController _orbPulse;
+  bool _orbPulseWanted = false;
   bool _coachSpeaking = false;
 
   /// Bumped to cancel in-flight coach TTS when the learner barges in.
@@ -389,10 +390,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   @override
   void initState() {
     super.initState();
+    // Do not `.repeat()` until speaking/listening — idle atlas is still, and a
+    // forever ticker rebuilt the 3×3 sprite every frame (jank).
     _orbPulse = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),
-    )..repeat(reverse: true);
+    );
     _microphone = ref.read(pronunciationMicrophoneFactoryProvider)();
     _talkTopics = _localHeuristicTalkTopics();
     _activeScenario = _resolveScenario(
@@ -565,6 +568,20 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _chatScroll.dispose();
     unawaited(_releaseMic());
     super.dispose();
+  }
+
+  /// Soft breath pulse only while the coach is actively speaking/listening.
+  void _syncOrbPulse({required bool active}) {
+    if (active) {
+      if (!_orbPulse.isAnimating) {
+        _orbPulse.repeat(reverse: true);
+      }
+      return;
+    }
+    if (_orbPulse.isAnimating) {
+      _orbPulse.stop();
+      _orbPulse.value = 0;
+    }
   }
 
   /// Drive closed/open mouth beats while speaking (~4 fps — smooth, not shaky).
@@ -4027,6 +4044,13 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final bool avatarThinking = _busy || (_duplexLive && _duplexThinking);
     // Only real listening — idle waiting stays on closed mouth (no pose thrash).
     final bool avatarListening = _recordingActive || _duplexLearnerSpeaking;
+    final bool wantPulse = avatarSpeaking || avatarListening;
+    if (wantPulse != _orbPulseWanted) {
+      _orbPulseWanted = wantPulse;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _syncOrbPulse(active: _orbPulseWanted);
+      });
+    }
     final bool useCartoonLips =
         settings.cartoonDigitalHuman && persona.hasCartoonAtlas;
     final String stageLabel = _coachEncouraging

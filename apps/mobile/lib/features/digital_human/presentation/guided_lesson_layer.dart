@@ -104,6 +104,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   bool _degraded = false;
   String _playbackMode = '';
   bool _speaking = false;
+  bool _pulseWanted = false;
   Map<String, dynamic>? _todayAfter;
 
   late final AnimationController _pulse;
@@ -116,11 +117,23 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   @override
   void initState() {
     super.initState();
+    // Idle atlas is still — only breathe while speaking/listening.
     _pulse = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),
-    )..repeat(reverse: true);
+    );
     unawaited(_boot());
+  }
+
+  void _syncPulse({required bool active}) {
+    if (active) {
+      if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
+      return;
+    }
+    if (_pulse.isAnimating) {
+      _pulse.stop();
+      _pulse.value = 0;
+    }
   }
 
   @override
@@ -756,6 +769,14 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     final bool useCartoonLips =
         settings.cartoonDigitalHuman && persona.hasCartoonAtlas;
+    final bool listening = _state == DhGuideState.asking;
+    final bool wantPulse = _speaking || listening;
+    if (wantPulse != _pulseWanted) {
+      _pulseWanted = wantPulse;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _syncPulse(active: _pulseWanted);
+      });
+    }
     final Widget avatar = ClipRRect(
       borderRadius: BorderRadius.circular(20),
       child: SizedBox(
@@ -764,7 +785,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         child: CoachAvatarStage(
           pulse: _pulse,
           speaking: _speaking,
-          listening: _state == DhGuideState.asking,
+          listening: listening,
           label: _speaking
               ? (useCartoonLips ? '老师正在讲解…' : '老师在说…')
               : (_state == DhGuideState.asking
