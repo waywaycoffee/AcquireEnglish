@@ -123,11 +123,8 @@ FocusRecommendation buildFocusRecommendation({
       : prefs.tags;
   final List<String> preferredTopics = interests.any(_topicKeywords.containsKey)
       ? interests
-      : switch (profile.ageBandId) {
-          'primary' ||
-          'junior' ||
-          'senior' ||
-          'college' => const <String>['campus'],
+      : switch (normalizeLearnerStageId(profile.ageBandId)) {
+          'child' || 'student' => const <String>['campus'],
           'adult' => const <String>['business'],
           _ => const <String>[],
         };

@@ -16,6 +16,7 @@ import '../../../daily_path/data/today_journey_store.dart';
 import '../../../daily_path/domain/today_task.dart';
 import '../../../daily_path/presentation/today_learning_setup.dart';
 import '../../../daily_path/presentation/today_path_provider.dart';
+import '../../../daily_path/presentation/today_video_seed.dart';
 import '../../../daily_review/domain/daily_review.dart';
 import '../../../daily_review/presentation/daily_review_provider.dart';
 import '../../../daily_review/presentation/syllabus_overlap_dialog.dart';
@@ -251,6 +252,12 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
       if (prior.isEmpty) continue;
       await store.saveSelectedMaterials(track, prior);
       changed = true;
+    }
+
+    // First open / empty day: seed a level×age video with cover (like reading).
+    if (store.selectedMaterials(TodayStudyTrack.video).isEmpty) {
+      final bool seeded = await seedDefaultTodayVideoIfEmpty(ref, store);
+      if (seeded) changed = true;
     }
 
     return changed;
@@ -1163,13 +1170,13 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
   }) {
     final JourneyActivity? first = videos.isEmpty ? null : videos.first;
     final String subtitle = first == null
-        ? '点这里选一部今日视频'
+        ? '按水平与年龄为你推荐'
         : (first.title.trim().isEmpty ? '今日视频' : first.title.trim());
     final double progress =
         plan.videoMinutes <= 0 ? 0 : plan.videoProgress.clamp(0.0, 1.0);
     final String progressLabel = plan.videoMinutes <= 0
         ? '今日跳过'
-        : '今日进度 ${(progress * 100).round()}%';
+        : '进度 ${(progress * 100).round()}%';
     return _TodayModuleTile(
       label: '视频',
       subtitle: subtitle,
@@ -1192,7 +1199,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
           : Builder(
               builder: (BuildContext context) {
                 final resolved = _resolveJourneyVideo(ref, first);
-                final BorderRadius radius = BorderRadius.circular(12);
+                final BorderRadius radius = BorderRadius.circular(14);
                 return Stack(
                   fit: StackFit.expand,
                   children: <Widget>[
@@ -1204,16 +1211,16 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                     ),
                     Center(
                       child: Container(
-                        width: 36,
-                        height: 36,
+                        width: 40,
+                        height: 40,
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.35),
+                          color: Colors.black.withValues(alpha: 0.38),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
                           Icons.play_arrow_rounded,
                           color: Colors.white,
-                          size: 22,
+                          size: 24,
                         ),
                       ),
                     ),
@@ -1231,17 +1238,15 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
   }) {
     final ReadingDoc? book = doc;
     final String subtitle = slice != null
-        ? '第 ${slice.slice.fraction} 片 · ~${slice.slice.estimatedMinutes} 分钟'
-        : (book == null
-            ? '从书库挑一本今日读物'
-            : book.displayTitle);
+        ? '第 ${slice.slice.fraction} 片 · ~${slice.slice.estimatedMinutes} 分'
+        : (book == null ? '从书库挑一本今日读物' : book.displayTitle);
     final double ring = slice?.progress.fractionDone ??
         (plan.readingWords <= 0 ? 0 : plan.readingProgress.clamp(0.0, 1.0));
     final String progressLabel = slice != null
         ? '全书 ${(ring * 100).round()}%'
         : (plan.readingWords <= 0
             ? '今日跳过'
-            : '今日 ${plan.readingWordsDone}/${plan.readingWords} 词');
+            : '${plan.readingWordsDone}/${plan.readingWords} 词');
     return _TodayModuleTile(
       label: '阅读',
       subtitle: subtitle,
@@ -1270,29 +1275,10 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
   Widget _buildPhotoModuleTile(({int shotsToday, int collectedWords}) stats) {
     return _TodayModuleTile(
       label: '拍照认物',
-      subtitle: '拍桌面 / 文具 / 路牌开始识词',
-      progressLabel: '',
+      subtitle: '拍桌面 / 文具 / 路牌',
+      progressLabel: '今日 ${stats.shotsToday} 张 · 收藏 ${stats.collectedWords}',
       progress: 0,
       showBar: false,
-      stats: <Widget>[
-        Text(
-          '今日 ${stats.shotsToday} 张',
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
-            fontWeight: FontWeight.w800,
-            fontSize: 13,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          '收藏词 ${stats.collectedWords}',
-          style: TextStyle(
-            color: AppDesignTokens.brandGreen,
-            fontWeight: FontWeight.w800,
-            fontSize: 13,
-          ),
-        ),
-      ],
       cta: '去拍照 ›',
       onTap: () => context.push('/ai-tutor/photo'),
       cover: Image.asset(
@@ -1310,12 +1296,12 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
   }) {
     final String subtitle = book == null
         ? '先选一本词书再开始'
-        : '新词 ${plan.vocabDone}/${plan.vocabCount} · 复习 $due';
+        : '${book.title} · 新词 ${plan.vocabDone}/${plan.vocabCount} · 复习 $due';
     final double progress =
         plan.vocabCount <= 0 ? 0 : plan.vocabProgress.clamp(0.0, 1.0);
     final String progressLabel = plan.vocabCount <= 0
         ? '今日跳过'
-        : '今日配额 ${(progress * 100).round()}%';
+        : '配额 ${(progress * 100).round()}%';
     return _TodayModuleTile(
       label: '背单词',
       subtitle: subtitle,
@@ -1332,14 +1318,16 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
               icon: Icons.auto_stories_rounded,
               tint: Color(0xFF5640A0),
             )
-          : Align(
-              alignment: Alignment.center,
-              child: WordBookCover(
-                title: book.title,
-                coverUrl: book.coverUrl,
-                width: 58,
-                height: 92,
-                badge: book.kind.labelCn,
+          : ColoredBox(
+              color: const Color(0xFF2A2140),
+              child: Center(
+                child: WordBookCover(
+                  title: book.title,
+                  coverUrl: book.coverUrl,
+                  width: 72,
+                  height: 112,
+                  badge: book.kind.labelCn,
+                ),
               ),
             ),
     );
@@ -1531,7 +1519,6 @@ class _TodayModuleTile extends StatelessWidget {
     required this.cover,
     this.showBar = true,
     this.showRing = false,
-    this.stats,
   });
 
   final String label;
@@ -1543,127 +1530,141 @@ class _TodayModuleTile extends StatelessWidget {
   final Widget cover;
   final bool showBar;
   final bool showRing;
-  final List<Widget>? stats;
 
   @override
   Widget build(BuildContext context) {
+    final BorderRadius radius = BorderRadius.circular(16);
     return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(18),
+      color: Colors.transparent,
+      borderRadius: radius,
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: radius,
         onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppDesignTokens.borderGray),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: SizedBox(
-                  height: 96,
-                  width: double.infinity,
-                  child: cover,
+        child: ClipRRect(
+          borderRadius: radius,
+          child: AspectRatio(
+            aspectRatio: 0.82,
+            child: Stack(
+              fit: StackFit.expand,
+              children: <Widget>[
+                cover,
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: <Color>[
+                        Color(0x33000000),
+                        Color(0x00000000),
+                        Color(0xCC000000),
+                      ],
+                      stops: <double>[0, 0.42, 1],
+                    ),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                label,
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 16,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                subtitle,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12,
-                  height: 1.25,
-                ),
-              ),
-              const SizedBox(height: 10),
-              if (stats != null) ...stats! else if (showRing) ...<Widget>[
-                Row(
-                  children: <Widget>[
-                    SizedBox(
-                      width: 36,
-                      height: 36,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: <Widget>[
-                          CircularProgressIndicator(
-                            value: progress.clamp(0.0, 1.0),
-                            strokeWidth: 4,
-                            strokeCap: StrokeCap.round,
-                            color: AppDesignTokens.navAccent,
-                            backgroundColor: AppDesignTokens.borderGray
-                                .withValues(alpha: 0.45),
-                          ),
-                        ],
+                Positioned(
+                  left: 10,
+                  top: 10,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.45),
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.25),
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        progressLabel,
+                    child: Text(
+                      label,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                ),
+                if (showRing)
+                  Positioned(
+                    right: 10,
+                    top: 10,
+                    child: SizedBox(
+                      width: 28,
+                      height: 28,
+                      child: CircularProgressIndicator(
+                        value: progress.clamp(0.0, 1.0),
+                        strokeWidth: 3,
+                        strokeCap: StrokeCap.round,
+                        color: AppDesignTokens.navAccent,
+                        backgroundColor: Colors.white.withValues(alpha: 0.25),
+                      ),
+                    ),
+                  ),
+                Positioned(
+                  left: 10,
+                  right: 10,
+                  bottom: 10,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(
+                        subtitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
+                          height: 1.2,
+                          shadows: <Shadow>[
+                            Shadow(blurRadius: 8, color: Colors.black54),
+                          ],
+                        ),
+                      ),
+                      if (progressLabel.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 4),
+                        Text(
+                          progressLabel,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.9),
+                            fontWeight: FontWeight.w700,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
+                      if (showBar) ...<Widget>[
+                        const SizedBox(height: 6),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(999),
+                          child: LinearProgressIndicator(
+                            value: progress.clamp(0.0, 1.0),
+                            minHeight: 5,
+                            color: AppDesignTokens.navAccent,
+                            backgroundColor:
+                                Colors.white.withValues(alpha: 0.22),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 6),
+                      Text(
+                        cta,
                         style: TextStyle(
                           color: AppDesignTokens.navAccent,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w800,
                           fontSize: 12,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ] else if (showBar) ...<Widget>[
-                Text(
-                  progressLabel,
-                  style: TextStyle(
-                    color: AppDesignTokens.navAccent,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
+                    ],
                   ),
                 ),
-                const SizedBox(height: 6),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(999),
-                  child: LinearProgressIndicator(
-                    value: progress.clamp(0.0, 1.0),
-                    minHeight: 8,
-                    color: AppDesignTokens.navAccent,
-                    backgroundColor:
-                        AppDesignTokens.borderGray.withValues(alpha: 0.45),
-                  ),
-                ),
-              ] else if (progressLabel.isNotEmpty)
-                Text(
-                  progressLabel,
-                  style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
-                  ),
-                ),
-              const SizedBox(height: 10),
-              Text(
-                cta,
-                style: TextStyle(
-                  color: AppDesignTokens.navAccent,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 13,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

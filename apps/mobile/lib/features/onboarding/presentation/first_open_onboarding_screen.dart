@@ -241,6 +241,12 @@ class _FirstOpenOnboardingScreenState
                         );
                         return;
                       }
+                      if (normalizeLearnerStageId(profile.ageBandId) == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('请选择：儿童 / 学生 / 成人')),
+                        );
+                        return;
+                      }
                       _go(2);
                     },
                   ),
@@ -493,11 +499,20 @@ class _FilterPage extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          '年龄段（可跳过）',
+          '你是？（用于推荐视频与内容难度）',
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w800,
             color: AppDesignTokens.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          '儿童 / 学生 / 成人会决定今日视频的默认推荐。',
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: AppDesignTokens.textSecondary,
           ),
         ),
         const SizedBox(height: 10),
@@ -510,19 +525,13 @@ class _FilterPage extends StatelessWidget {
               for (final ({String id, String label}) band in kOnboardingAgeBands)
                 ChoiceChip(
                   label: Text(band.label),
-                  selected: profile.ageBandId == band.id,
+                  selected: normalizeLearnerStageId(profile.ageBandId) ==
+                      band.id,
                   selectedColor: AppDesignTokens.selectedSurface,
                   onSelected: (_) => onChanged(
                     profile.copyWith(ageBandId: band.id),
                   ),
                 ),
-              ChoiceChip(
-                label: const Text('先跳过'),
-                selected: profile.ageBandId == null,
-                selectedColor: AppDesignTokens.selectedSurface,
-                onSelected: (_) =>
-                    onChanged(profile.copyWith(clearAgeBand: true)),
-              ),
             ],
           ),
         ),

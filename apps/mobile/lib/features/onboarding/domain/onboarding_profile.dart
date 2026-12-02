@@ -31,14 +31,51 @@ const List<OnboardingInterest> kOnboardingInterests = <OnboardingInterest>[
   OnboardingInterest(id: 'daily', label: '日常生活'),
 ];
 
+/// First-open age stage asked at onboarding (儿童 / 学生 / 成人).
 const List<({String id, String label})> kOnboardingAgeBands =
     <({String id, String label})>[
-  (id: 'primary', label: '小学'),
-  (id: 'junior', label: '初中'),
-  (id: 'senior', label: '高中'),
-  (id: 'college', label: '大学'),
-  (id: 'adult', label: '职场成人'),
+  (id: 'child', label: '儿童'),
+  (id: 'student', label: '学生'),
+  (id: 'adult', label: '成人'),
 ];
+
+/// Collapse legacy 小学/初中/… ids and the new 3-way stage into one learner stage.
+String? normalizeLearnerStageId(String? raw) {
+  switch ((raw ?? '').trim()) {
+    case 'child':
+    case 'primary':
+      return 'child';
+    case 'student':
+    case 'junior':
+    case 'senior':
+    case 'college':
+      return 'student';
+    case 'adult':
+      return 'adult';
+    default:
+      return null;
+  }
+}
+
+/// Age id used by the video column matrix / grade shelves.
+String matrixAgeIdForLearnerStage(String? stageOrLegacy, {String level = ''}) {
+  final String? stage = normalizeLearnerStageId(stageOrLegacy);
+  final String band = level.trim().toUpperCase();
+  switch (stage) {
+    case 'child':
+      return 'primary';
+    case 'student':
+      if (band.startsWith('B2') || band.startsWith('C')) return 'college';
+      if (band.startsWith('B1')) return 'senior';
+      return 'junior';
+    case 'adult':
+      return 'adult';
+    default:
+      final String legacy = (stageOrLegacy ?? '').trim();
+      if (legacy.isNotEmpty) return legacy;
+      return 'junior';
+  }
+}
 
 const List<LearningFocus> kLearningFocuses = <LearningFocus>[
   LearningFocus(

@@ -1,3 +1,4 @@
+import '../../onboarding/domain/onboarding_profile.dart';
 import '../presentation/library_mock_data.dart';
 
 /// Fixed number of pure-English Bilibili collections per video column.
@@ -494,12 +495,11 @@ List<VideoHomeCategory> videoHomeRailsFor({
     );
   }
   out.addAll(videoCategoriesOfKind(VideoColumnKind.skill));
-  final String? grade = ageBandId?.trim();
-  if (grade != null && grade.isNotEmpty) {
-    out.addAll(
-      videoCategoriesOfKind(VideoColumnKind.grade)
-          .where((VideoHomeCategory c) => c.gradeId == grade),
-    );
-  }
+  final String matrixAge = matrixAgeIdForLearnerStage(ageBandId);
+  out.addAll(
+    videoCategoriesOfKind(VideoColumnKind.grade).where(
+      (VideoHomeCategory c) => c.gradeId == matrixAge,
+    ),
+  );
   return out;
 }
