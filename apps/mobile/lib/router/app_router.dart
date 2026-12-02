@@ -257,23 +257,11 @@ GoRouter goRouter(Ref ref) {
         );
       },
     ).fade(),
-    GoRoute(
-      path: AppNavDestination.grammar.route,
-      builder: (BuildContext context, GoRouterState state) {
-        final String? tabQ = state.uri.queryParameters['tab'];
-        final int tab = switch (tabQ) {
-          'graph' || 'map' || '图谱' => 1,
-          _ => 0,
-        };
-        return GrammarHubScreen(initialTab: tab);
-      },
-    ).fade(),
+    // `/grammar` hub lives on the primary rail shell (see [_primaryRailShell]).
     GoRoute(
       path: '/grammar/topic/:id',
       builder: (BuildContext context, GoRouterState state) {
-        final String id =
-            Uri.decodeComponent(state.pathParameters['id'] ?? '');
-        return GrammarTopicScreen(topicId: id);
+        return GrammarTopicScreen(topicId: _routeParam(state, 'id'));
       },
     ).fade(),
     GoRoute(
@@ -284,9 +272,7 @@ GoRouter goRouter(Ref ref) {
     GoRoute(
       path: '/grammar/node/:id',
       builder: (BuildContext context, GoRouterState state) {
-        final String id =
-            Uri.decodeComponent(state.pathParameters['id'] ?? '');
-        return GrammarNodeScreen(nodeId: id);
+        return GrammarNodeScreen(nodeId: _routeParam(state, 'id'));
       },
     ).fade(),
     GoRoute(
@@ -1116,6 +1102,18 @@ GoRouter goRouter(Ref ref) {
   );
 }
 
+/// GoRouter already percent-decodes path params. Calling [Uri.decodeComponent]
+/// again throws on Chinese ids (e.g. grammar nodes) → blank white screen.
+String _routeParam(GoRouterState state, String name) {
+  final String raw = state.pathParameters[name] ?? '';
+  if (!raw.contains('%')) return raw;
+  try {
+    return Uri.decodeComponent(raw);
+  } catch (_) {
+    return raw;
+  }
+}
+
 NoTransitionPage<void> _railPage(GoRouterState state, Widget child) {
   return NoTransitionPage<void>(key: state.pageKey, child: child);
 }
@@ -1260,6 +1258,24 @@ StatefulShellRoute _primaryRailShell() {
                   initialTab: tab,
                   initialListFilter: listFilter,
                 ),
+              );
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: AppNavDestination.grammar.route,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              final String? tabQ = state.uri.queryParameters['tab'];
+              final int tab = switch (tabQ) {
+                'graph' || 'map' || '图谱' => 1,
+                _ => 0,
+              };
+              return _railPage(
+                state,
+                GrammarHubScreen(initialTab: tab),
               );
             },
           ),
