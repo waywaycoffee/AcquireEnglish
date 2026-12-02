@@ -49,6 +49,7 @@ class _VocabularyPlacementScreenState
   bool _busy = false;
   String? _error;
   VocabYesNoResult? _result;
+  VocabYesNoFusedEstimate? _fusedPreview;
   bool _saved = false;
 
   @override
@@ -172,8 +173,23 @@ class _VocabularyPlacementScreenState
         );
       }
       if (!mounted) return;
+      final List<VocabYesNoHistoryEntry> prior = _existingHistory();
+      final VocabYesNoFusedEstimate fused = fuseVocabYesNoHistory(<
+          VocabYesNoHistoryEntry>[
+        ...prior,
+        VocabYesNoHistoryEntry(
+          estimate: result.estimate,
+          ciLow: result.ciLow,
+          ciHigh: result.ciHigh,
+          pf: result.pf,
+          reliability: result.reliability,
+          nReal: result.nReal,
+          testType: _testType,
+        ),
+      ]);
       setState(() {
         _result = result;
+        _fusedPreview = fused;
         _phase = _Phase.result;
       });
     } catch (error) {
@@ -182,6 +198,18 @@ class _VocabularyPlacementScreenState
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  List<VocabYesNoHistoryEntry> _existingHistory() {
+    final Object? raw = ref.read(vocabularyPlacementProvider)['yesNoHistory'];
+    if (raw is! List) return const <VocabYesNoHistoryEntry>[];
+    return raw
+        .whereType<Map>()
+        .map(
+          (Map row) =>
+              VocabYesNoHistoryEntry.fromJson(Map<String, dynamic>.from(row)),
+        )
+        .toList(growable: false);
   }
 
   Future<void> _save() async {
@@ -205,6 +233,8 @@ class _VocabularyPlacementScreenState
               'reliability': result.reliability,
               'layerStats': result.layerStats,
               'testType': _testType,
+              'nReal': result.nReal,
+              'nPseudo': result.nPseudo,
             },
           );
       int lighted = 0;
@@ -256,9 +286,11 @@ class _VocabularyPlacementScreenState
       _answers.clear();
       _index = 0;
       _result = null;
+      _fusedPreview = null;
       _saved = false;
       _error = null;
     });
+    // Keep yesNoHistory so the next save can fuse with prior runs.
     await ref
         .read(vocabularyPlacementProvider.notifier)
         .clearEstimateForRetest();
@@ -311,8 +343,8 @@ class _VocabularyPlacementScreenState
   }
 
   Widget _buildGuide() {
-    final int total = _testType == 'quick' ? 30 : 60;
-    final String mins = _testType == 'quick' ? '1–2' : '3–5';
+    final int total = _testType == 'quick' ? 30 : 75;
+    final String mins = _testType == 'quick' ? '1–2' : '4–6';
     return ListView(
       padding: const EdgeInsets.all(24),
       children: <Widget>[
@@ -468,11 +500,18 @@ class _VocabularyPlacementScreenState
     if (result == null) {
       return const Center(child: CircularProgressIndicator());
     }
+    final VocabYesNoFusedEstimate? fused = _fusedPreview;
+    final bool showFuse = fused != null && fused.sampleCount >= 1;
+    final int headline = showFuse ? fused.estimate : result.estimate;
+    final int ciLow = showFuse ? fused.ciLow : result.ciLow;
+    final int ciHigh = showFuse ? fused.ciHigh : result.ciHigh;
+    final String cefr = showFuse ? fused.cefr : result.cefr;
+    final String examLabel = showFuse ? fused.examLabel : result.examLabel;
     return ListView(
       padding: const EdgeInsets.all(24),
       children: <Widget>[
         Text(
-          '预估接受词汇量',
+          showFuse && fused.sampleCount > 1 ? '综合接受词汇量' : '预估接受词汇量',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: AppDesignTokens.textSecondary,
@@ -480,7 +519,7 @@ class _VocabularyPlacementScreenState
         ),
         const SizedBox(height: 6),
         Text(
-          '${result.estimate}',
+          '$headline',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.displayMedium?.copyWith(
                 color: AppDesignTokens.textPrimary,
@@ -489,15 +528,27 @@ class _VocabularyPlacementScreenState
         ),
         const SizedBox(height: 6),
         Text(
-          '95% 置信区间 [${result.ciLow}, ${result.ciHigh}]',
+          '95% 置信区间 [$ciLow, $ciHigh]',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: AppDesignTokens.textSecondary,
               ),
         ),
+        if (showFuse) ...<Widget>[
+          const SizedBox(height: 8),
+          Text(
+            fused.sampleCount > 1
+                ? '已综合 ${fused.sampleCount} 次测试 · 本次 ${result.estimate}'
+                : '首次结果会做保守校正；再测 1–2 次会更稳',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppDesignTokens.textSecondary,
+                ),
+          ),
+        ],
         const SizedBox(height: 8),
         Text(
-          'CEFR ${result.cefr} · ${result.examLabel}',
+          'CEFR $cefr · $examLabel',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 color: AppDesignTokens.textPrimary,
@@ -527,7 +578,7 @@ class _VocabularyPlacementScreenState
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  '分层掌握率',
+                  '分层掌握率（本次）',
                   style: TextStyle(
                     color: AppDesignTokens.textSecondary,
                     fontWeight: FontWeight.w600,
@@ -590,13 +641,19 @@ class _VocabularyPlacementScreenState
                         : widget.forJourney
                             ? '继续今日学习'
                             : '前往背单词')
-                    : (widget.forJourney ? '保存测试结果' : '保存结果并生成推荐词库'),
+                    : (widget.forJourney
+                        ? '保存综合结果'
+                        : '保存综合结果并生成推荐词库'),
           ),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
           onPressed: _busy ? null : () => unawaited(_retest()),
-          child: const Text('觉得不准 · 重新测试'),
+          child: Text(
+            showFuse && fused.sampleCount >= 1
+                ? '再测一次 · 纳入综合评估'
+                : '觉得不准 · 重新测试',
+          ),
         ),
         if (widget.firstOpen && !_saved) ...<Widget>[
           const SizedBox(height: 8),

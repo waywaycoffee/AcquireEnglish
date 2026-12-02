@@ -145,6 +145,174 @@ class VocabYesNoResult {
     if (pf >= 0.1) return '存在少量猜测';
     return '结果可信度较高';
   }
+
+  Map<String, dynamic> toHistoryEntry({String? testType}) => <String, dynamic>{
+        'estimate': estimate,
+        'ciLow': ciLow,
+        'ciHigh': ciHigh,
+        'pf': pf,
+        'ph': ph,
+        'pTrue': pTrue,
+        'reliability': reliability,
+        'nReal': nReal,
+        'nPseudo': nPseudo,
+        'testType': testType ?? '',
+        'at': DateTime.now().toUtc().toIso8601String(),
+        'layerStats': layerStats,
+      };
+}
+
+/// One past Yes/No run used for multi-test fusion.
+class VocabYesNoHistoryEntry {
+  const VocabYesNoHistoryEntry({
+    required this.estimate,
+    required this.ciLow,
+    required this.ciHigh,
+    required this.pf,
+    required this.reliability,
+    this.nReal = 20,
+    this.testType = '',
+    this.at = '',
+  });
+
+  factory VocabYesNoHistoryEntry.fromJson(Map<String, dynamic> json) {
+    return VocabYesNoHistoryEntry(
+      estimate: (json['estimate'] as num?)?.round() ?? 0,
+      ciLow: (json['ciLow'] as num?)?.round() ??
+          (json['ci_low'] as num?)?.round() ??
+          0,
+      ciHigh: (json['ciHigh'] as num?)?.round() ??
+          (json['ci_high'] as num?)?.round() ??
+          0,
+      pf: (json['pf'] as num?)?.toDouble() ?? 0,
+      reliability: (json['reliability'] as String?)?.trim() ?? 'medium',
+      nReal: (json['nReal'] as num?)?.toInt() ??
+          (json['n_real'] as num?)?.toInt() ??
+          20,
+      testType: (json['testType'] as String?)?.trim() ?? '',
+      at: (json['at'] as String?)?.trim() ?? '',
+    );
+  }
+
+  final int estimate;
+  final int ciLow;
+  final int ciHigh;
+  final double pf;
+  final String reliability;
+  final int nReal;
+  final String testType;
+  final String at;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'estimate': estimate,
+        'ciLow': ciLow,
+        'ciHigh': ciHigh,
+        'pf': pf,
+        'reliability': reliability,
+        'nReal': nReal,
+        'testType': testType,
+        'at': at,
+      };
+}
+
+class VocabYesNoFusedEstimate {
+  const VocabYesNoFusedEstimate({
+    required this.estimate,
+    required this.ciLow,
+    required this.ciHigh,
+    required this.sampleCount,
+    required this.cefr,
+    required this.examLabel,
+  });
+
+  final int estimate;
+  final int ciLow;
+  final int ciHigh;
+  final int sampleCount;
+  final String cefr;
+  final String examLabel;
+}
+
+double _historyWeight(VocabYesNoHistoryEntry entry) {
+  // Inverse-variance from CI width; floor SE so one lucky run cannot dominate.
+  final double halfWidth =
+      math.max(200.0, (entry.ciHigh - entry.ciLow).abs() / 2.0);
+  final double se = math.max(400.0, halfWidth / 1.96);
+  double w = 1.0 / (se * se);
+  // More real items → slightly more weight (standard > quick).
+  w *= math.min(1.4, 0.7 + entry.nReal / 50.0);
+  // Down-weight guessing sessions hard.
+  if (entry.pf > 0.25) {
+    w *= 0.08;
+  } else if (entry.pf > 0.2) {
+    w *= 0.25;
+  } else if (entry.pf >= 0.1) {
+    w *= 0.7;
+  }
+  if (entry.reliability == 'low') {
+    w *= 0.35;
+  } else if (entry.reliability == 'medium') {
+    w *= 0.75;
+  }
+  return w;
+}
+
+int _snapVocab(double value) {
+  final double clamped = value.clamp(0.0, kVocabYesNoPoolSize.toDouble());
+  return ((clamped / 10).round() * 10).clamp(0, kVocabYesNoPoolSize);
+}
+
+/// Fuse recent Yes/No runs (inverse-variance + mild conservative prior).
+///
+/// A single high outlier (e.g. 16k) is pulled down until more honest
+/// retests accumulate evidence.
+VocabYesNoFusedEstimate fuseVocabYesNoHistory(
+  Iterable<VocabYesNoHistoryEntry> history, {
+  int maxSamples = 8,
+  double priorEstimate = 3200,
+  // ≈ one virtual observation with SE≈1000; tames a single lucky 16k.
+  double priorWeight = 0.000001,
+}) {
+  final List<VocabYesNoHistoryEntry> recent = history
+      .where((VocabYesNoHistoryEntry e) => e.estimate >= 0)
+      .toList(growable: false)
+      .reversed
+      .take(maxSamples)
+      .toList(growable: false)
+      .reversed
+      .toList(growable: false);
+
+  if (recent.isEmpty) {
+    final String cefr = cefrForEstimate(priorEstimate);
+    return VocabYesNoFusedEstimate(
+      estimate: _snapVocab(priorEstimate),
+      ciLow: _snapVocab(priorEstimate * 0.55),
+      ciHigh: _snapVocab(priorEstimate * 1.55),
+      sampleCount: 0,
+      cefr: cefr,
+      examLabel: examLabelForCefr(cefr),
+    );
+  }
+
+  var num = priorWeight * priorEstimate;
+  var den = priorWeight;
+  for (final VocabYesNoHistoryEntry entry in recent) {
+    final double w = _historyWeight(entry);
+    num += w * entry.estimate;
+    den += w;
+  }
+  final double fused = den <= 0 ? priorEstimate : num / den;
+  // Approximate fused SE from total precision.
+  final double fusedSe = den <= 0 ? 1800.0 : 1.0 / math.sqrt(den);
+  final String cefr = cefrForEstimate(fused);
+  return VocabYesNoFusedEstimate(
+    estimate: _snapVocab(fused),
+    ciLow: _snapVocab(math.max(0, fused - 1.96 * fusedSe)),
+    ciHigh: _snapVocab(math.min(kVocabYesNoPoolSize.toDouble(), fused + 1.96 * fusedSe)),
+    sampleCount: recent.length,
+    cefr: cefr,
+    examLabel: examLabelForCefr(cefr),
+  );
 }
 
 String layerForRank(int rank) {
@@ -178,7 +346,7 @@ String examLabelForCefr(String cefr) {
 ({int nReal, int nPseudo}) vocabYesNoCounts(String testType) {
   return testType == 'quick'
       ? (nReal: 20, nPseudo: 10)
-      : (nReal: 40, nPseudo: 20);
+      : (nReal: 50, nPseudo: 25);
 }
 
 VocabYesNoResult scoreVocabYesNo({

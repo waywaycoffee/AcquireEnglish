@@ -26,9 +26,10 @@ LAYERS: tuple[tuple[str, int, int, int], ...] = (
 )
 POOL_SIZE = sum(layer[3] for layer in LAYERS)  # 20000
 
+# Cooldown kept short so learners can retest 2–3× and fuse locally/server history.
 TEST_SPECS = {
-    "standard": {"n_real": 40, "n_pseudo": 20, "cooldown": timedelta(hours=24)},
-    "quick": {"n_real": 20, "n_pseudo": 10, "cooldown": timedelta(hours=1)},
+    "standard": {"n_real": 50, "n_pseudo": 25, "cooldown": timedelta(minutes=20)},
+    "quick": {"n_real": 20, "n_pseudo": 10, "cooldown": timedelta(minutes=5)},
 }
 
 _DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "vocab_test"

@@ -10,6 +10,7 @@ import '../../../constants/endpoints.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../domain/placement_mastery.dart';
+import '../domain/vocab_yesno.dart';
 import '../domain/vocabulary_placement_adaptive.dart';
 import '../domain/vocabulary_placement_estimate.dart';
 
@@ -127,7 +128,49 @@ class VocabularyPlacement extends Notifier<PlacementRow> {
     Map<String, dynamic>? yesNoMeta,
   }) async {
     final String key = _key;
-    final int safeEstimate = estimate.clamp(
+    final List<Map<String, dynamic>> history = _readYesNoHistory();
+    VocabYesNoFusedEstimate? fused;
+    Map<String, dynamic>? sessionMeta = yesNoMeta;
+    int reportEstimate = estimate;
+
+    if (yesNoMeta != null) {
+      final Map<String, dynamic> entry = <String, dynamic>{
+        'estimate': estimate,
+        'ciLow': yesNoMeta['ciLow'],
+        'ciHigh': yesNoMeta['ciHigh'],
+        'pf': yesNoMeta['pf'],
+        'ph': yesNoMeta['ph'],
+        'pTrue': yesNoMeta['pTrue'],
+        'reliability': yesNoMeta['reliability'],
+        'nReal': yesNoMeta['nReal'],
+        'nPseudo': yesNoMeta['nPseudo'],
+        'testType': yesNoMeta['testType'],
+        'at': DateTime.now().toUtc().toIso8601String(),
+        'layerStats': yesNoMeta['layerStats'],
+      };
+      history.add(entry);
+      while (history.length > 12) {
+        history.removeAt(0);
+      }
+      fused = fuseVocabYesNoHistory(
+        history.map(VocabYesNoHistoryEntry.fromJson),
+      );
+      reportEstimate = fused.estimate;
+      sessionMeta = <String, dynamic>{
+        ...yesNoMeta,
+        'sessionEstimate': estimate,
+        'sessionCiLow': yesNoMeta['ciLow'],
+        'sessionCiHigh': yesNoMeta['ciHigh'],
+        'ciLow': fused.ciLow,
+        'ciHigh': fused.ciHigh,
+        'cefr': fused.cefr,
+        'examLabel': fused.examLabel,
+        'sampleCount': fused.sampleCount,
+        'fused': true,
+      };
+    }
+
+    final int safeEstimate = reportEstimate.clamp(
       kPlacementEstimateMin,
       kPlacementEstimateMax,
     );
@@ -156,6 +199,8 @@ class VocabularyPlacement extends Notifier<PlacementRow> {
     final List<String> missed = <String>{
       for (final String w in missedFromTest)
         w.trim().toLowerCase().replaceAll('’', "'"),
+      ...(state['missedWords'] as List<dynamic>? ?? const <dynamic>[])
+          .map((Object? e) => e.toString()),
     }.where((String w) => w.isNotEmpty).toList(growable: false);
     final PlacementRow result = <String, dynamic>{
       'estimate': safeEstimate,
@@ -166,7 +211,8 @@ class VocabularyPlacement extends Notifier<PlacementRow> {
       'missedWords': missed,
       'lightedCount': lighted.length,
       'method': yesNoMeta == null ? 'mcq_adaptive' : 'yesno_v1',
-      if (yesNoMeta != null) ...yesNoMeta,
+      'yesNoHistory': history,
+      if (sessionMeta != null) ...sessionMeta,
     };
     if (_key != key) throw StateError('账号已切换');
     if (Hive.isBoxOpen('prefs')) {
@@ -175,13 +221,36 @@ class VocabularyPlacement extends Notifier<PlacementRow> {
     if (_key == key) state = result;
   }
 
-  /// Clear estimate so the learner can retake the adaptive placement.
+  List<Map<String, dynamic>> _readYesNoHistory() {
+    final Object? raw = state['yesNoHistory'];
+    if (raw is! List) return <Map<String, dynamic>>[];
+    return raw
+        .whereType<Map>()
+        .map((Map row) => Map<String, dynamic>.from(row))
+        .toList(growable: true);
+  }
+
+  /// Keep Yes/No history so retests can fuse into a stabler estimate.
   Future<void> clearEstimateForRetest() async {
     final String key = _key;
+    final List<Map<String, dynamic>> history = _readYesNoHistory();
+    final List<dynamic> missed =
+        (state['missedWords'] as List<dynamic>? ?? const <dynamic>[]);
+    final PlacementRow kept = history.isEmpty
+        ? <String, dynamic>{}
+        : <String, dynamic>{
+            'yesNoHistory': history,
+            'missedWords': missed,
+            'method': 'yesno_v1',
+          };
     if (Hive.isBoxOpen('prefs')) {
-      await Hive.box<String>('prefs').delete(key);
+      if (kept.isEmpty) {
+        await Hive.box<String>('prefs').delete(key);
+      } else {
+        await Hive.box<String>('prefs').put(key, jsonEncode(kept));
+      }
     }
-    if (_key == key) state = <String, dynamic>{};
+    if (_key == key) state = kept;
     resetVocabularyPlacementReminderForTest();
   }
 

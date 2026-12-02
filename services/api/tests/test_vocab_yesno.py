@@ -34,6 +34,13 @@ async def _login(client: AsyncClient, phone: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {login.json()['access_token']}"}
 
 
+def test_standard_and_quick_specs():
+    assert vy.TEST_SPECS["standard"]["n_real"] == 50
+    assert vy.TEST_SPECS["standard"]["n_pseudo"] == 25
+    assert vy.TEST_SPECS["quick"]["n_real"] == 20
+    assert vy.TEST_SPECS["quick"]["n_pseudo"] == 10
+
+
 def test_score_corrects_false_alarms():
     items = []
     # 10 easy real words all known

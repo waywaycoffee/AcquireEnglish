@@ -37,6 +37,55 @@ void main() {
     expect(scored.ciHigh, greaterThanOrEqualTo(scored.estimate));
   });
 
+  test('fusion pulls a single high outlier toward prior', () {
+    final VocabYesNoFusedEstimate fused = fuseVocabYesNoHistory(
+      const <VocabYesNoHistoryEntry>[
+        VocabYesNoHistoryEntry(
+          estimate: 16000,
+          ciLow: 12000,
+          ciHigh: 20000,
+          pf: 0.05,
+          reliability: 'high',
+          nReal: 20,
+        ),
+      ],
+    );
+    expect(fused.sampleCount, 1);
+    expect(fused.estimate, lessThan(10000));
+    expect(fused.estimate, greaterThan(2500));
+  });
+
+  test('second lower retest pulls fused estimate down', () {
+    final VocabYesNoFusedEstimate fused = fuseVocabYesNoHistory(
+      const <VocabYesNoHistoryEntry>[
+        VocabYesNoHistoryEntry(
+          estimate: 16000,
+          ciLow: 12000,
+          ciHigh: 20000,
+          pf: 0.05,
+          reliability: 'high',
+          nReal: 20,
+        ),
+        VocabYesNoHistoryEntry(
+          estimate: 4500,
+          ciLow: 3200,
+          ciHigh: 5800,
+          pf: 0.0,
+          reliability: 'high',
+          nReal: 50,
+        ),
+      ],
+    );
+    expect(fused.sampleCount, 2);
+    expect(fused.estimate, lessThan(9000));
+    expect(fused.estimate, greaterThan(3500));
+  });
+
+  test('standard counts are 50 real + 25 pseudo', () {
+    expect(vocabYesNoCounts('standard'), (nReal: 50, nPseudo: 25));
+    expect(vocabYesNoCounts('quick'), (nReal: 20, nPseudo: 10));
+  });
+
   test('all guessing yields zero', () {
     final List<VocabYesNoItem> items = <VocabYesNoItem>[
       const VocabYesNoItem(
