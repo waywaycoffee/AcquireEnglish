@@ -14,6 +14,7 @@ class CoachAvatarStage extends StatelessWidget {
     this.imageAsset,
     this.spriteAsset,
     this.encouraging = false,
+    this.celebrating = false,
     this.thinking = false,
     this.displayName,
     this.liveVideo,
@@ -27,6 +28,7 @@ class CoachAvatarStage extends StatelessWidget {
   final String label;
   final String? spriteAsset;
   final bool encouraging;
+  final bool celebrating;
   final bool thinking;
   final String? imageAsset;
   final String? displayName;
@@ -70,7 +72,9 @@ class CoachAvatarStage extends StatelessWidget {
     // listening. Idle/think/encourage hold a still atlas cell — do NOT rebuild
     // the 3×3 Image every pulse tick (that janked mid-range GPUs).
     if (sprite != null) {
-      final CoachMotion motion = encouraging
+      final CoachMotion motion = celebrating
+          ? CoachMotion.celebrating
+          : encouraging
           ? CoachMotion.encouraging
           : speaking
           ? CoachMotion.speaking

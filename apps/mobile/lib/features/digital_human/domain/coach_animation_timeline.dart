@@ -1,7 +1,32 @@
 /// Fixed character states; speech timing comes from the audio playback clock.
-enum CoachMotion { idle, listening, thinking, speaking, encouraging }
+enum CoachMotion {
+  idle,
+  listening,
+  thinking,
+  speaking,
+  encouraging,
+  /// Surprise / celebration (atlas playful cell) after a strong follow-read.
+  celebrating,
+}
 
 enum CoachViseme { closed, open, wide, rounded, teeth }
+
+/// Follow-read score → one-shot atlas pose (intent-driven, not a GIF loop).
+///
+/// Success / pass → [CoachMotion.celebrating] (surprise).
+/// Fail / low score → [CoachMotion.encouraging] (supportive).
+CoachMotion coachFollowReadReactionMotion({required bool passed}) {
+  return passed ? CoachMotion.celebrating : CoachMotion.encouraging;
+}
+
+/// Prefer celebrate on pass or 2–3 stars; otherwise supportive encourage.
+CoachMotion coachFollowReadReactionForScore({
+  required double score,
+  required bool passed,
+}) {
+  if (passed || score >= 70) return CoachMotion.celebrating;
+  return CoachMotion.encouraging;
+}
 
 class CoachMouthCue {
   const CoachMouthCue({
@@ -20,9 +45,10 @@ class CoachMouthCue {
 /// 5 blink · 6 listen · 7 think · 8 encourage.
 ///
 /// Coach / dialog FSM owns which [motion] is active (listen while the learner
-/// speaks, think while processing, encourage on praise, speaking while TTS
-/// plays). Non-speech intents hold their pose — no pulse-driven GIF loop.
-/// [phase] is kept for API compatibility (stage scale/glow) and ignored here.
+/// speaks, think while processing, encourage on praise, celebrate on pass,
+/// speaking while TTS plays). Non-speech intents hold their pose — no
+/// pulse-driven GIF loop. [phase] is kept for API compatibility (stage
+/// scale/glow) and ignored here.
 int coachAtlasFrame({
   required CoachMotion motion,
   required CoachViseme mouth,
@@ -48,6 +74,9 @@ int coachAtlasFrame({
       return 7;
     case CoachMotion.encouraging:
       return 8;
+    case CoachMotion.celebrating:
+      // Playful / surprise cell — distinct from supportive encourage (8).
+      return 4;
     case CoachMotion.listening:
       return 6;
     case CoachMotion.idle:

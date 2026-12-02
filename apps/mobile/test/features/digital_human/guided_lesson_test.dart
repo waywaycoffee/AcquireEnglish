@@ -1,7 +1,23 @@
+import 'package:common_learn_english/features/digital_human/domain/coach_animation_timeline.dart';
 import 'package:common_learn_english/features/digital_human/domain/guided_lesson.dart';
+import 'package:common_learn_english/features/digital_human/presentation/guided_lesson_score_celebration.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('guided lesson stars and DH reaction stay aligned', () {
+    expect(guidedLessonScoreStars(90), 3);
+    expect(guidedLessonScoreStars(72), 2);
+    expect(guidedLessonScoreStars(40), 1);
+    expect(
+      coachFollowReadReactionForScore(score: 90, passed: true),
+      CoachMotion.celebrating,
+    );
+    expect(
+      coachFollowReadReactionForScore(score: 40, passed: false),
+      CoachMotion.encouraging,
+    );
+  });
+
   test('DhScript parses sample segment shapes', () {
     final DhScript script = DhScript.fromJson(<String, Object?>{
       'script_id': 'demo',

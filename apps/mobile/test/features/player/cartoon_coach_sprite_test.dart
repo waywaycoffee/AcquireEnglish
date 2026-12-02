@@ -21,6 +21,7 @@ void main() {
     expect(sprite(CoachMotion.listening, CoachViseme.closed, 0).frame, 6);
     expect(sprite(CoachMotion.thinking, CoachViseme.closed, 0).frame, 7);
     expect(sprite(CoachMotion.encouraging, CoachViseme.closed, 0).frame, 8);
+    expect(sprite(CoachMotion.celebrating, CoachViseme.closed, 0).frame, 4);
     expect(
       sprite(CoachMotion.speaking, CoachViseme.closed, 0).frame,
       CoachViseme.closed.index,
@@ -73,7 +74,38 @@ void main() {
         ),
         8,
       );
+      expect(
+        coachAtlasFrame(
+          motion: CoachMotion.celebrating,
+          mouth: CoachViseme.open,
+          phase: phase,
+        ),
+        4,
+      );
     }
+  });
+
+  test('follow-read score maps pass to celebrate and fail to encourage', () {
+    expect(
+      coachFollowReadReactionMotion(passed: true),
+      CoachMotion.celebrating,
+    );
+    expect(
+      coachFollowReadReactionMotion(passed: false),
+      CoachMotion.encouraging,
+    );
+    expect(
+      coachFollowReadReactionForScore(score: 92, passed: true),
+      CoachMotion.celebrating,
+    );
+    expect(
+      coachFollowReadReactionForScore(score: 75, passed: false),
+      CoachMotion.celebrating,
+    );
+    expect(
+      coachFollowReadReactionForScore(score: 55, passed: false),
+      CoachMotion.encouraging,
+    );
   });
 
   test('speech estimate uses stable closed/open beats only', () {

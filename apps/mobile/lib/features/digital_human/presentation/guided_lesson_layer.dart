@@ -120,6 +120,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   Timer? _mouthTicker;
   int _speakGen = 0;
 
+  /// One-shot celebrate / encourage after follow-read scoring.
+  CoachMotion? _scoreReaction;
+  Timer? _scoreReactionTimer;
+
   @override
   void initState() {
     super.initState();
@@ -129,6 +133,24 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       duration: const Duration(milliseconds: 1400),
     );
     unawaited(_boot());
+  }
+
+  /// Hold celebrate (pass / high score) or encourage (fail) atlas cell.
+  void _playScoreReaction({required bool passed}) {
+    _scoreReactionTimer?.cancel();
+    final CoachMotion motion = coachFollowReadReactionMotion(passed: passed);
+    if (!mounted) {
+      _scoreReaction = motion;
+      return;
+    }
+    setState(() => _scoreReaction = motion);
+    // Keep pose through the score dialog (~1.6s) without idle 60fps loops.
+    _scoreReactionTimer = Timer(const Duration(milliseconds: 1800), () {
+      if (!mounted) return;
+      if (_scoreReaction == motion) {
+        setState(() => _scoreReaction = null);
+      }
+    });
   }
 
   void _syncPulse({required bool active}) {
@@ -145,6 +167,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   @override
   void dispose() {
     _mouthTicker?.cancel();
+    _scoreReactionTimer?.cancel();
     _pulse.dispose();
     _duplexInput.dispose();
     super.dispose();
@@ -601,13 +624,20 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final double score = result.suggestedScore ?? result.accuracy ?? 0;
     final bool passed = score >= (q?.passScore ?? 80);
     final String line = _coachFeedbackLine(score, passed: passed);
+    final CoachMotion reaction = coachFollowReadReactionForScore(
+      score: score,
+      passed: passed,
+    );
+    _playScoreReaction(passed: passed || score >= 70);
     setState(() {
       _state = DhGuideState.feedback;
       _lastScoreLabel = line;
     });
     final LearningSettingsState settings = ref.read(learningSettingsProvider);
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
-    // Oral-class style: happy teacher voice + stars + SFX + big encourage dialog.
+    final bool useCartoon =
+        settings.cartoonDigitalHuman && persona.hasCartoonAtlas;
+    // Oral-class style: DH reaction + happy teacher voice + stars + SFX dialog.
     unawaited(_speakUtterance(line));
     await showGuidedLessonScoreCelebration(
       context,
@@ -615,6 +645,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       passed: passed,
       teacherLine: line,
       teacherAsset: persona.assetPath,
+      cartoonAsset: useCartoon ? persona.cartoonAssetPath : null,
+      reactionMotion: reaction,
     );
     if (!mounted) return;
     await _abortSpeech();
@@ -934,29 +966,31 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         if (mounted) _syncPulse(active: _pulseWanted);
       });
     }
-    final String stageCaption = _speaking
-        ? (useCartoonLips ? '老师正在讲解…' : '老师在说…')
-        : (_state == DhGuideState.asking
-            ? '轮到你开口…'
-            : (useCartoonLips
-                ? '${persona.displayName} · 数字人'
+    final String stageCaption = reactionCaption(_scoreReaction) ??
+        (_speaking
+            ? '老师讲解中'
+            : (_state == DhGuideState.asking
+                ? '轮到你'
                 : persona.displayName));
     final CoachViseme mouth = !_speaking
         ? CoachViseme.closed
         : (_mouthTimeline != null ? _coachMouth : CoachViseme.open);
+    final CoachMotion? reaction = _scoreReaction;
+    final CoachMotion stageMotion = reaction ??
+        (_speaking
+            ? CoachMotion.speaking
+            : listening
+                ? CoachMotion.listening
+                : CoachMotion.idle);
     final Widget face = useCartoonLips
         ? ColoredBox(
             color: const Color(0xFF18122A),
             child: CartoonCoachSprite(
               asset: persona.cartoonAssetPath,
-              mouth: mouth,
+              mouth: reaction != null ? CoachViseme.closed : mouth,
               phase: 0,
               transitionDuration: Duration.zero,
-              motion: _speaking
-                  ? CoachMotion.speaking
-                  : listening
-                      ? CoachMotion.listening
-                      : CoachMotion.idle,
+              motion: stageMotion,
             ),
           )
         : Image.asset(
@@ -967,7 +1001,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
               child: Icon(
                 Icons.face_retouching_natural_rounded,
                 color: CompanionCourseTokens.cyan.withValues(alpha: 0.9),
-                size: 52,
+                size: 36,
               ),
             ),
           );
@@ -983,13 +1017,19 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
           return Transform.scale(scale: scale, child: child);
         },
         child: CompanionCircularStage(
-          diameter: 128,
+          diameter: 76,
           caption: stageCaption,
-          ringColor: _speaking
-              ? CompanionCourseTokens.lime
-              : listening
-                  ? CompanionCourseTokens.mintCta
-                  : CompanionCourseTokens.cyan,
+          captionGap: 4,
+          ringWidth: 2.5,
+          ringColor: reaction != null
+              ? (reaction == CoachMotion.celebrating
+                  ? CompanionCourseTokens.gold
+                  : CompanionCourseTokens.lavender)
+              : _speaking
+                  ? CompanionCourseTokens.lime
+                  : listening
+                      ? CompanionCourseTokens.mintCta
+                      : CompanionCourseTokens.cyan,
           child: face,
         ),
       ),
@@ -999,316 +1039,220 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         ? CompanionLimeButton(
             label: seg.kind == 'shadow' ? '开口跟老师说' : '开口回应老师',
             icon: Icons.mic_rounded,
+            dense: true,
             onPressed: _speaking ? null : () => unawaited(_onPractice()),
           )
         : CompanionLimeButton(
             label: '继续听下一段 →',
             icon: Icons.arrow_forward_rounded,
+            dense: true,
             onPressed: () => unawaited(_advance()),
           );
 
+    // Dense single-screen teach: DH + one scene card + sticky CTAs (no scroll).
     return Column(
       children: <Widget>[
         Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-            children: <Widget>[
-              avatar,
-              const SizedBox(height: 10),
-              if (_degraded || _state == DhGuideState.degraded) ...<Widget>[
-                CompanionGlassCard(
-                  padding: const EdgeInsets.all(10),
-                  borderColor:
-                      CompanionCourseTokens.lavender.withValues(alpha: 0.55),
-                  child: Text(
-                    '老师正在用语音板书陪你练（视频暂未命中'
-                    '${_playbackMode.isEmpty ? '' : ' · $_playbackMode'}）。'
-                    '全程请听我说、再开口。',
-                    style: const TextStyle(
-                      color: CompanionCourseTokens.muted,
-                      fontSize: 12,
-                      height: 1.3,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-              ],
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 220),
-                child: _LessonSceneCard(
-                  key: ValueKey<String>(seg.nodeId),
-                  segment: seg,
-                  status: _speaking
-                      ? '老师正在讲解'
-                      : interactive
-                          ? '开口练习'
-                          : '听老师讲',
-                  fallback: cue,
-                  boardFavorited: (String lemma) => _isWordFavorited(lemma),
-                  onFavoriteBoard: _favoriteBoardWord,
-                  demoFavorited: _isSentenceFavorited(seg.demoText),
-                  onFavoriteDemo: seg.demoText.trim().isEmpty
-                      ? null
-                      : _favoriteDemoSentence,
-                ),
-              ),
-              if (seg.board.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: seg.board
-                      .map(
-                        (String line) {
-                          final String lemma = _boardLemma(line);
-                          final bool clipable = lemma.isNotEmpty &&
-                              wordClipBadgeVisible(lemma);
-                          final bool favorited =
-                              lemma.isNotEmpty && _isWordFavorited(lemma);
-                          return Material(
-                            color: CompanionCourseTokens.pill,
-                            borderRadius: BorderRadius.circular(999),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(999),
-                              onTap: lemma.isNotEmpty
-                                  ? () => _favoriteBoardWord(line)
-                                  : null,
-                              onLongPress: clipable
-                                  ? () => unawaited(
-                                        launchWordClipForCard(
-                                          context,
-                                          ref,
-                                          word: lemma,
-                                        ),
-                                      )
-                                  : null,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 9,
-                                  vertical: 5,
-                                ),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(999),
-                                  border: Border.all(
-                                    color: favorited
-                                        ? CompanionCourseTokens.star
-                                        : CompanionCourseTokens.cyan
-                                            .withValues(alpha: 0.4),
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: <Widget>[
-                                    Text(
-                                      line,
-                                      style: const TextStyle(
-                                        color: CompanionCourseTokens.muted,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    if (lemma.isNotEmpty) ...<Widget>[
-                                      const SizedBox(width: 4),
-                                      Icon(
-                                        favorited
-                                            ? Icons.star_rounded
-                                            : Icons.star_border_rounded,
-                                        size: 14,
-                                        color: favorited
-                                            ? CompanionCourseTokens.star
-                                            : CompanionCourseTokens.muted,
-                                      ),
-                                    ],
-                                    if (clipable) ...<Widget>[
-                                      const SizedBox(width: 4),
-                                      const Icon(
-                                        Icons.movie_filter_outlined,
-                                        size: 13,
-                                        color: CompanionCourseTokens.cyan,
-                                      ),
-                                    ],
-                                  ],
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      )
-                      .toList(growable: false),
-                ),
-              ],
-              if (_clipWordHint.isNotEmpty &&
-                  wordClipBadgeVisible(_clipWordHint)) ...<Widget>[
-                const SizedBox(height: 8),
-                OutlinedButton.icon(
-                  onPressed: () => unawaited(
-                    launchWordClipForCard(
-                      context,
-                      ref,
-                      word: _clipWordHint,
-                    ),
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: CompanionCourseTokens.cyan,
-                    side: BorderSide(
-                      color: CompanionCourseTokens.cyan.withValues(alpha: 0.55),
-                    ),
-                    backgroundColor: CompanionCourseTokens.pill,
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                  ),
-                  icon: const Icon(Icons.movie_filter_outlined, size: 18),
-                  label: Text('看影视例句 · $_clipWordHint'),
-                ),
-              ],
-              if (_lastScoreLabel != null) ...<Widget>[
-                const SizedBox(height: 8),
-                Text(
-                  _lastScoreLabel!,
-                  style: const TextStyle(
-                    color: CompanionCourseTokens.mintCta,
-                    fontWeight: FontWeight.w700,
-                    height: 1.35,
-                    fontSize: 13,
-                  ),
-                ),
-              ],
-              if (_pullbackHint.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 6),
-                Text(
-                  _pullbackHint,
-                  style: const TextStyle(
-                    color: CompanionCourseTokens.gold,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 13,
-                  ),
-                ),
-              ],
-              if (interactive) ...<Widget>[
-                const SizedBox(height: 10),
-                CompanionGlassCard(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                  borderColor:
-                      CompanionCourseTokens.lavender.withValues(alpha: 0.55),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      const Text(
-                        '轮到你了',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: CompanionCourseTokens.lavender,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        cue,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          height: 1.35,
-                          fontWeight: FontWeight.w700,
-                          color: CompanionCourseTokens.text,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-              if (widget.mode == 'duplex') ...<Widget>[
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _duplexInput,
-                  style: const TextStyle(color: CompanionCourseTokens.text),
-                  decoration: InputDecoration(
-                    labelText: '课中插话（仍围绕本课）',
-                    hintText: '用口语问老师一句与当前素材相关的话',
-                    filled: true,
-                    fillColor: CompanionCourseTokens.pill,
-                    labelStyle: const TextStyle(
-                      color: CompanionCourseTokens.muted,
-                    ),
-                    hintStyle: TextStyle(
-                      color: CompanionCourseTokens.muted.withValues(alpha: 0.7),
-                    ),
-                  ),
-                  onSubmitted: (_) => unawaited(_onDuplexSubmit()),
-                ),
-                const SizedBox(height: 8),
-                OutlinedButton(
-                  onPressed: () => unawaited(_onDuplexSubmit()),
-                  child: const Text('跟老师说这句'),
-                ),
-              ],
-              const SizedBox(height: 48),
-            ],
-          ),
-        ),
-        // Sticky action bar — stop teacher / demo / continue.
-        Material(
-          color: CompanionCourseTokens.cardSolid.withValues(alpha: 0.92),
-          elevation: 8,
-          shadowColor: Colors.black54,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _speaking
-                            ? () => unawaited(_abortSpeech())
-                            : () => unawaited(_speakNarration(chain: false)),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: _speaking
-                              ? CompanionCourseTokens.coral
-                              : CompanionCourseTokens.text,
-                          side: BorderSide(
-                            color: _speaking
-                                ? CompanionCourseTokens.coral
-                                : CompanionCourseTokens.cyan
-                                    .withValues(alpha: 0.45),
-                            width: 1.3,
-                          ),
-                          padding: const EdgeInsets.symmetric(vertical: 11),
-                        ),
-                        icon: Icon(
-                          _speaking
-                              ? Icons.stop_circle_outlined
-                              : Icons.hearing_rounded,
-                        ),
-                        label: Text(_speaking ? '老师停下' : '再听老师说'),
-                      ),
+                avatar,
+                const SizedBox(height: 6),
+                if (_degraded || _state == DhGuideState.degraded) ...<Widget>[
+                  Text(
+                    '语音板书模式'
+                    '${_playbackMode.isEmpty ? '' : ' · $_playbackMode'}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: CompanionCourseTokens.muted,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
                     ),
-                    if (seg.demoText.isNotEmpty &&
-                        seg.demoText != seg.narration) ...<Widget>[
-                      const SizedBox(width: 8),
+                  ),
+                  const SizedBox(height: 4),
+                ],
+                Expanded(
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    child: _LessonSceneCard(
+                      key: ValueKey<String>(seg.nodeId),
+                      segment: seg,
+                      status: _speaking
+                          ? '讲解中'
+                          : interactive
+                              ? '跟读'
+                              : '听讲',
+                      fallback: cue,
+                      compact: true,
+                      boardFavorited: (String lemma) =>
+                          _isWordFavorited(lemma),
+                      onFavoriteBoard: _favoriteBoardWord,
+                      demoFavorited: _isSentenceFavorited(seg.demoText),
+                      onFavoriteDemo: seg.demoText.trim().isEmpty
+                          ? null
+                          : _favoriteDemoSentence,
+                      onWordClip: _clipWordHint.isNotEmpty &&
+                              wordClipBadgeVisible(_clipWordHint)
+                          ? () => unawaited(
+                                launchWordClipForCard(
+                                  context,
+                                  ref,
+                                  word: _clipWordHint,
+                                ),
+                              )
+                          : null,
+                      clipWord: _clipWordHint,
+                    ),
+                  ),
+                ),
+                if (_lastScoreLabel != null) ...<Widget>[
+                  const SizedBox(height: 4),
+                  Text(
+                    _lastScoreLabel!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: CompanionCourseTokens.mintCta,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+                if (_pullbackHint.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 2),
+                  Text(
+                    _pullbackHint,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: CompanionCourseTokens.gold,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+                if (widget.mode == 'duplex') ...<Widget>[
+                  const SizedBox(height: 6),
+                  SizedBox(
+                    height: 40,
+                    child: TextField(
+                      controller: _duplexInput,
+                      style: const TextStyle(
+                        color: CompanionCourseTokens.text,
+                        fontSize: 13,
+                      ),
+                      decoration: InputDecoration(
+                        isDense: true,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 8,
+                        ),
+                        hintText: '课中插话…',
+                        filled: true,
+                        fillColor: CompanionCourseTokens.pill,
+                        hintStyle: TextStyle(
+                          color: CompanionCourseTokens.muted
+                              .withValues(alpha: 0.7),
+                          fontSize: 12,
+                        ),
+                        suffixIcon: IconButton(
+                          icon: const Icon(Icons.send_rounded, size: 18),
+                          color: CompanionCourseTokens.cyan,
+                          onPressed: () => unawaited(_onDuplexSubmit()),
+                        ),
+                      ),
+                      onSubmitted: (_) => unawaited(_onDuplexSubmit()),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        // Sticky action bar — always visible on one screen.
+        Material(
+          color: CompanionCourseTokens.cardSolid.withValues(alpha: 0.94),
+          elevation: 8,
+          shadowColor: Colors.black54,
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
                       Expanded(
                         child: OutlinedButton.icon(
                           onPressed: _speaking
-                              ? null
-                              : () => unawaited(_speakDemo()),
+                              ? () => unawaited(_abortSpeech())
+                              : () =>
+                                  unawaited(_speakNarration(chain: false)),
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: CompanionCourseTokens.cyan,
+                            foregroundColor: _speaking
+                                ? CompanionCourseTokens.coral
+                                : CompanionCourseTokens.text,
                             side: BorderSide(
-                              color: CompanionCourseTokens.cyan
-                                  .withValues(alpha: 0.7),
-                              width: 1.3,
+                              color: _speaking
+                                  ? CompanionCourseTokens.coral
+                                  : CompanionCourseTokens.cyan
+                                      .withValues(alpha: 0.45),
+                              width: 1.2,
                             ),
-                            padding:
-                                const EdgeInsets.symmetric(vertical: 11),
+                            visualDensity: VisualDensity.compact,
+                            padding: const EdgeInsets.symmetric(vertical: 8),
                           ),
-                          icon: const Icon(Icons.record_voice_over_outlined),
-                          label: const Text('听示范句'),
+                          icon: Icon(
+                            _speaking
+                                ? Icons.stop_circle_outlined
+                                : Icons.hearing_rounded,
+                            size: 18,
+                          ),
+                          label: Text(
+                            _speaking ? '停下' : '再听',
+                            style: const TextStyle(fontSize: 13),
+                          ),
                         ),
                       ),
+                      if (seg.demoText.isNotEmpty &&
+                          seg.demoText != seg.narration) ...<Widget>[
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: _speaking
+                                ? null
+                                : () => unawaited(_speakDemo()),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: CompanionCourseTokens.cyan,
+                              side: BorderSide(
+                                color: CompanionCourseTokens.cyan
+                                    .withValues(alpha: 0.7),
+                                width: 1.2,
+                              ),
+                              visualDensity: VisualDensity.compact,
+                              padding:
+                                  const EdgeInsets.symmetric(vertical: 8),
+                            ),
+                            icon: const Icon(
+                              Icons.record_voice_over_outlined,
+                              size: 18,
+                            ),
+                            label: const Text(
+                              '示范',
+                              style: TextStyle(fontSize: 13),
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
-                  ],
-                ),
-                const SizedBox(height: 8),
-                primaryCta,
-              ],
+                  ),
+                  const SizedBox(height: 6),
+                  primaryCta,
+                ],
+              ),
             ),
           ),
         ),
@@ -1317,25 +1261,39 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   }
 }
 
+String? reactionCaption(CoachMotion? motion) {
+  return switch (motion) {
+    CoachMotion.celebrating => '惊喜！',
+    CoachMotion.encouraging => '加油！',
+    _ => null,
+  };
+}
+
 class _LessonSceneCard extends StatelessWidget {
   const _LessonSceneCard({
     required this.segment,
     required this.status,
     required this.fallback,
+    this.compact = false,
     this.demoFavorited = false,
     this.onFavoriteDemo,
     this.boardFavorited,
     this.onFavoriteBoard,
+    this.onWordClip,
+    this.clipWord = '',
     super.key,
   });
 
   final DhSegment segment;
   final String status;
   final String fallback;
+  final bool compact;
   final bool demoFavorited;
   final VoidCallback? onFavoriteDemo;
   final bool Function(String lemma)? boardFavorited;
   final void Function(String line)? onFavoriteBoard;
+  final VoidCallback? onWordClip;
+  final String clipWord;
 
   @override
   Widget build(BuildContext context) {
@@ -1355,37 +1313,49 @@ class _LessonSceneCard extends StatelessWidget {
     final String focusWord = (focusMatch?.group(1) ?? '').trim();
     final bool wordStarred = focusWord.isNotEmpty &&
         (boardFavorited?.call(focusWord.toLowerCase()) ?? false);
-    return CompanionGlassCard(
+    final int narrationLines = compact ? 3 : 5;
+    final Widget card = CompanionGlassCard(
+      padding: compact
+          ? const EdgeInsets.fromLTRB(12, 10, 12, 10)
+          : const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      radius: compact ? 16 : 22,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Row(
             children: <Widget>[
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: CompanionCourseTokens.pill,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(
-                    color: CompanionCourseTokens.cyan.withValues(alpha: 0.45),
+              Flexible(
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: compact ? 8 : 10,
+                    vertical: compact ? 3 : 4,
                   ),
-                ),
-                child: Text(
-                  hook,
-                  style: const TextStyle(
-                    color: CompanionCourseTokens.cyan,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
+                  decoration: BoxDecoration(
+                    color: CompanionCourseTokens.pill,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color:
+                          CompanionCourseTokens.cyan.withValues(alpha: 0.45),
+                    ),
+                  ),
+                  child: Text(
+                    hook,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: CompanionCourseTokens.cyan,
+                      fontSize: compact ? 11 : 12,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 8),
               Text(
                 status,
-                style: const TextStyle(
+                style: TextStyle(
                   color: CompanionCourseTokens.muted,
-                  fontSize: 11,
+                  fontSize: compact ? 10 : 11,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -1394,9 +1364,9 @@ class _LessonSceneCard extends StatelessWidget {
                   tooltip: demoFavorited || wordStarred ? '已收藏' : '收藏',
                   visualDensity: VisualDensity.compact,
                   padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(
-                    minWidth: 32,
-                    minHeight: 32,
+                  constraints: BoxConstraints(
+                    minWidth: compact ? 28 : 32,
+                    minHeight: compact ? 28 : 32,
                   ),
                   onPressed: focusWord.isNotEmpty && onFavoriteBoard != null
                       ? () => onFavoriteBoard!(focusWord)
@@ -1408,43 +1378,50 @@ class _LessonSceneCard extends StatelessWidget {
                     color: (demoFavorited || wordStarred)
                         ? CompanionCourseTokens.star
                         : CompanionCourseTokens.muted,
-                    size: 22,
+                    size: compact ? 18 : 22,
                   ),
                 ),
             ],
           ),
           if (focusWord.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 10),
+            SizedBox(height: compact ? 6 : 10),
             Text(
               focusWord,
-              style: const TextStyle(
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
                 color: CompanionCourseTokens.star,
-                fontSize: 28,
+                fontSize: compact ? 22 : 28,
                 height: 1.1,
                 fontWeight: FontWeight.w900,
               ),
             ),
           ],
-          const SizedBox(height: 8),
+          SizedBox(height: compact ? 6 : 8),
           Text(
             segment.narration.isEmpty ? fallback : segment.narration,
-            maxLines: 5,
+            maxLines: narrationLines,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               color: CompanionCourseTokens.text,
-              fontSize: 14,
-              height: 1.4,
+              fontSize: compact ? 13 : 14,
+              height: 1.35,
               fontWeight: FontWeight.w600,
             ),
           ),
           if (segment.demoText.trim().isNotEmpty) ...<Widget>[
-            const SizedBox(height: 10),
+            SizedBox(height: compact ? 6 : 10),
             InkWell(
               onTap: onFavoriteDemo,
               borderRadius: BorderRadius.circular(12),
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+                padding: EdgeInsets.fromLTRB(
+                  compact ? 10 : 12,
+                  compact ? 8 : 10,
+                  compact ? 8 : 10,
+                  compact ? 8 : 10,
+                ),
                 decoration: BoxDecoration(
                   color: CompanionCourseTokens.pill.withValues(alpha: 0.9),
                   borderRadius: BorderRadius.circular(12),
@@ -1458,9 +1435,11 @@ class _LessonSceneCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         '例：${segment.demoText}',
-                        style: const TextStyle(
+                        maxLines: compact ? 2 : 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
                           color: CompanionCourseTokens.cyan,
-                          fontSize: 15,
+                          fontSize: compact ? 13 : 15,
                           height: 1.3,
                           fontWeight: FontWeight.w700,
                         ),
@@ -1472,7 +1451,7 @@ class _LessonSceneCard extends StatelessWidget {
                         demoFavorited
                             ? Icons.star_rounded
                             : Icons.star_border_rounded,
-                        size: 18,
+                        size: 16,
                         color: demoFavorited
                             ? CompanionCourseTokens.star
                             : CompanionCourseTokens.muted,
@@ -1483,24 +1462,25 @@ class _LessonSceneCard extends StatelessWidget {
               ),
             ),
           ],
-          if (focusWord.isNotEmpty && onFavoriteBoard != null) ...<Widget>[
-            const SizedBox(height: 10),
+          if (onWordClip != null && clipWord.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 4),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
-                onPressed: () => onFavoriteBoard!(focusWord),
+                onPressed: onWordClip,
                 style: TextButton.styleFrom(
-                  foregroundColor: CompanionCourseTokens.star,
+                  foregroundColor: CompanionCourseTokens.cyan,
                   padding: EdgeInsets.zero,
                   visualDensity: VisualDensity.compact,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                icon: Icon(
-                  wordStarred ? Icons.star_rounded : Icons.star_border_rounded,
-                  size: 18,
-                ),
+                icon: const Icon(Icons.movie_filter_outlined, size: 14),
                 label: Text(
-                  wordStarred ? '$focusWord ★ 已收藏' : '$focusWord ★ 收藏',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  '影视例句 · $clipWord',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
@@ -1508,6 +1488,8 @@ class _LessonSceneCard extends StatelessWidget {
         ],
       ),
     );
+    if (!compact) return card;
+    return Align(alignment: Alignment.topCenter, child: card);
   }
 }
 

@@ -265,6 +265,8 @@ class CompanionCircularStage extends StatelessWidget {
     this.caption,
     this.diameter = 118,
     this.ringColor = CompanionCourseTokens.cyan,
+    this.ringWidth = 3,
+    this.captionGap = 8,
     super.key,
   });
 
@@ -272,6 +274,8 @@ class CompanionCircularStage extends StatelessWidget {
   final String? caption;
   final double diameter;
   final Color ringColor;
+  final double ringWidth;
+  final double captionGap;
 
   @override
   Widget build(BuildContext context) {
@@ -283,11 +287,11 @@ class CompanionCircularStage extends StatelessWidget {
           height: diameter,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(color: ringColor, width: 3),
+            border: Border.all(color: ringColor, width: ringWidth),
             boxShadow: <BoxShadow>[
               BoxShadow(
                 color: ringColor.withValues(alpha: 0.35),
-                blurRadius: 16,
+                blurRadius: diameter < 90 ? 10 : 16,
                 spreadRadius: 1,
               ),
             ],
@@ -295,12 +299,12 @@ class CompanionCircularStage extends StatelessWidget {
           child: ClipOval(child: child),
         ),
         if ((caption ?? '').trim().isNotEmpty) ...<Widget>[
-          const SizedBox(height: 8),
+          SizedBox(height: captionGap),
           Text(
             caption!.trim(),
-            style: const TextStyle(
+            style: TextStyle(
               color: CompanionCourseTokens.muted,
-              fontSize: 12,
+              fontSize: diameter < 90 ? 11 : 12,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -315,12 +319,14 @@ class CompanionLimeButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.dense = false,
     super.key,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -329,14 +335,18 @@ class CompanionLimeButton extends StatelessWidget {
       foregroundColor: const Color(0xFF102010),
       disabledBackgroundColor:
           CompanionCourseTokens.mintCta.withValues(alpha: 0.45),
-      padding: const EdgeInsets.symmetric(vertical: 14),
+      padding: EdgeInsets.symmetric(vertical: dense ? 10 : 14),
+      visualDensity: dense ? VisualDensity.compact : VisualDensity.standard,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(999),
       ),
     );
     final Text labelText = Text(
       label,
-      style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
+      style: TextStyle(
+        fontWeight: FontWeight.w900,
+        fontSize: dense ? 14 : 15,
+      ),
     );
     return SizedBox(
       width: double.infinity,
@@ -349,7 +359,7 @@ class CompanionLimeButton extends StatelessWidget {
           : FilledButton.icon(
               onPressed: onPressed,
               style: style,
-              icon: Icon(icon, size: 18),
+              icon: Icon(icon, size: dense ? 16 : 18),
               label: labelText,
             ),
     );
