@@ -10,6 +10,7 @@ class CoverImage extends StatelessWidget {
     required this.path,
     required this.fit,
     this.errorBuilder,
+    this.cacheExtent,
     super.key,
   });
 
@@ -17,10 +18,16 @@ class CoverImage extends StatelessWidget {
   final BoxFit fit;
   final ImageErrorWidgetBuilder? errorBuilder;
 
+  /// Longest-edge decode cap in logical px. Null = layout-driven (local) or
+  /// full remote decode. Prefer setting this on small home / list tiles.
+  final double? cacheExtent;
+
   @override
   Widget build(BuildContext context) {
     final String normalized = _normalizeRemote(path);
-    final ImageProvider<Object>? provider = _isRemote(normalized)
+    final bool remote = _isRemote(normalized);
+    final bool bilibili = remote && _isBilibili(normalized);
+    final ImageProvider<Object>? provider = remote
         ? NetworkImage(
             normalized,
             // Only attach Bilibili Referer for bilibili CDNs — ECS drama
@@ -35,9 +42,9 @@ class CoverImage extends StatelessWidget {
       );
     }
 
-    // Remote covers: avoid ResizeImage — some Android stacks drop NetworkImage
-    // headers / fail decode when wrapped. Local files still use size buckets.
-    if (_isRemote(normalized)) {
+    // Bilibili CDN + ResizeImage has dropped Referer headers on some Android
+    // stacks. Never wrap those NetworkImages.
+    if (remote && bilibili) {
       return Image(
         image: provider,
         fit: fit,
@@ -48,10 +55,11 @@ class CoverImage extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final double logicalSize = math.max(
-          constraints.hasBoundedWidth ? constraints.maxWidth : 0,
-          constraints.hasBoundedHeight ? constraints.maxHeight : 0,
-        );
+        final double logicalSize = cacheExtent ??
+            math.max(
+              constraints.hasBoundedWidth ? constraints.maxWidth : 0,
+              constraints.hasBoundedHeight ? constraints.maxHeight : 0,
+            );
         final double pixelSize = logicalSize > 0
             ? logicalSize * MediaQuery.devicePixelRatioOf(context)
             : 1024;
@@ -73,15 +81,19 @@ class CoverImage extends StatelessWidget {
     );
   }
 
+  bool _isBilibili(String url) {
+    final String lower = url.toLowerCase();
+    return lower.contains('bilibili') ||
+        lower.contains('hdslb.com') ||
+        lower.contains('biliimg');
+  }
+
   bool _isRemote(String value) {
     return value.startsWith('http://') || value.startsWith('https://');
   }
 
   Map<String, String> _remoteHeadersFor(String url) {
-    final String lower = url.toLowerCase();
-    final bool bilibili = lower.contains('bilibili') ||
-        lower.contains('hdslb.com') ||
-        lower.contains('biliimg');
+    final bool bilibili = _isBilibili(url);
     if (!bilibili) {
       return const <String, String>{
         'User-Agent':

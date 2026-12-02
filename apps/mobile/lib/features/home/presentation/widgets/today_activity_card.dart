@@ -920,10 +920,12 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                         alignment: Alignment.centerLeft,
                         child: Builder(
                           builder: (BuildContext context) {
-                            final String bookTitle = (ref
-                                        .watch(syllabusBooksProvider)
-                                        .activeBook
-                                        ?.title ??
+                            final String bookTitle = (ref.watch(
+                                      syllabusBooksProvider.select(
+                                        (SyllabusBooksState b) =>
+                                            b.activeBook?.title,
+                                      ),
+                                    ) ??
                                     '')
                                 .trim();
                             return ActionChip(
@@ -1222,7 +1224,6 @@ String? _bvidFromWatchUrl(String raw) {
       ? uri.pathSegments.lastOrNull
       : null;
   episodeId ??= uri.queryParameters['episodeId'];
-  final Iterable<LibraryCourseData> catalog = ref.watch(libraryCatalogProvider);
 
   bool episodeMatches(LibraryEpisodeItem e) {
     if (episodeId != null && e.id == episodeId) return true;
@@ -1249,6 +1250,25 @@ String? _bvidFromWatchUrl(String raw) {
     return false;
   }
 
+  // Only rebuild when the matched course cover / episode identity changes —
+  // full catalog progress ticks must not invalidate the home video strip.
+  ref.watch(
+    libraryCatalogProvider.select((Iterable<LibraryCourseData> catalog) {
+      final LibraryCourseData? hit = catalog.where(courseMatches).firstOrNull;
+      if (hit == null) return null;
+      final LibraryEpisodeItem? ep =
+          hit.episodes.where(episodeMatches).firstOrNull ??
+              (hit.episodes.isEmpty ? null : hit.episodes.first);
+      return (
+        hit.id,
+        hit.coverImage,
+        ep?.id,
+        ep?.coverImage,
+      );
+    }),
+  );
+
+  final Iterable<LibraryCourseData> catalog = ref.read(libraryCatalogProvider);
   final LibraryCourseData? course = catalog.where(courseMatches).firstOrNull;
   LibraryEpisodeItem? episode;
   if (course != null) {
@@ -1359,7 +1379,6 @@ class _JourneyVideoCoverState extends ConsumerState<_JourneyVideoCover> {
 
   @override
   Widget build(BuildContext context) {
-    ref.watch(dailyFeedProvider);
     final String? live = _fetched ?? _routeCoverHint();
     if (widget.course != null) {
       final String catalog = displayCoverForCourse(
@@ -1378,6 +1397,9 @@ class _JourneyVideoCoverState extends ConsumerState<_JourneyVideoCover> {
       return CoverImage(
         path: live,
         fit: BoxFit.cover,
+        // Home strip is ~148px tall; cap decode to avoid full CDN bitmaps
+        // thrashing the image cache after a few scroll passes.
+        cacheExtent: 320,
         errorBuilder: (_, __, ___) => _placeholder(),
       );
     }

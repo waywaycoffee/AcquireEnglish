@@ -313,7 +313,13 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     // Kick sync without rebuilding the whole home when futures settle.
     ref.listen(cloudCatalogSyncProvider, (_, __) {});
     ref.listen(bilibiliCoverRefreshProvider, (_, __) {});
-    final readingLibrary = ref.watch(readingLibraryProvider);
+    // Study tab must not watch recommend-only futures (i+1 lexicon) — those
+    // settle mid-scroll and rebuild the entire 学习 ListView.
+    final bool watchStudy = _homeTab == HomeInpageTab.study;
+    final bool watchRecommend = _homeTab == HomeInpageTab.recommend;
+    final ReadingLibraryState readingLibrary = (watchStudy || watchRecommend)
+        ? ref.watch(readingLibraryProvider)
+        : ref.read(readingLibraryProvider);
     final ({
       int words,
       int phrases,
@@ -322,27 +328,46 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       int todayMin,
       int totalDays,
       int totalMin,
-    }) activityBits = ref.watch(
-      learningActivityProvider.select(
-        (LearningActivityState activity) => (
-          words: activity.today.savedWordCount,
-          phrases: activity.today.savedPhraseCount,
-          sentences: activity.today.savedSentenceCount,
-          streak: activity.streakDays,
-          todayMin: activity.todayStudyMinutes,
-          totalDays: activity.totalStudyDays,
-          totalMin: activity.totalStudyMinutes,
-        ),
-      ),
-    );
-    final DailyReviewState reviewState = ref.watch(dailyReviewProvider);
-    final AsyncValue<List<ReadingIPlus1Match>> iPlus1Async =
-        ref.watch(readingIPlus1MatchesProvider);
+    }) activityBits = watchStudy
+        ? ref.watch(
+            learningActivityProvider.select(
+              (LearningActivityState activity) => (
+                words: activity.today.savedWordCount,
+                phrases: activity.today.savedPhraseCount,
+                sentences: activity.today.savedSentenceCount,
+                streak: activity.streakDays,
+                todayMin: activity.todayStudyMinutes,
+                totalDays: activity.totalStudyDays,
+                totalMin: activity.totalStudyMinutes,
+              ),
+            ),
+          )
+        : (
+            words: 0,
+            phrases: 0,
+            sentences: 0,
+            streak: 0,
+            todayMin: 0,
+            totalDays: 0,
+            totalMin: 0,
+          );
+    final int dailyNewLimit = watchStudy
+        ? ref.watch(
+            dailyReviewProvider.select(
+              (DailyReviewState s) => s.dailyNewLimit,
+            ),
+          )
+        : 0;
+    final AsyncValue<List<ReadingIPlus1Match>> iPlus1Async = watchRecommend
+        ? ref.watch(readingIPlus1MatchesProvider)
+        : const AsyncValue<List<ReadingIPlus1Match>>.data(
+            <ReadingIPlus1Match>[],
+          );
     final int wordsToday = activityBits.words;
     final int phrasesToday = activityBits.phrases;
     final int sentencesToday = activityBits.sentences;
-    final int dailyNewLimit = reviewState.dailyNewLimit;
     final List<ReadingDoc> articles = () {
+      if (!watchRecommend) return const <ReadingDoc>[];
       final List<ReadingDoc> ranked = iPlus1Async.maybeWhen(
         data: (List<ReadingIPlus1Match> matches) => matches
             .map((ReadingIPlus1Match m) => m.doc)
@@ -527,7 +552,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                 ],
                               ),
                               const SizedBox(height: 8),
-                              const TodayActivityCard(),
+                              const RepaintBoundary(child: TodayActivityCard()),
                               const SizedBox(height: 12),
                               section(
                                 Column(
@@ -627,7 +652,9 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               const SizedBox(height: 20),
                               KeyedSubtree(
                                 key: _vocabKey,
-                                child: const TodayPathCard(),
+                                child: const RepaintBoundary(
+                                  child: TodayPathCard(),
+                                ),
                               ),
                               const SizedBox(height: 20),
                               Row(
@@ -653,7 +680,9 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               const SizedBox(height: 16),
                               text('今日学习日志', 16, bold: true),
                               const SizedBox(height: 8),
-                              const LearningActivityStatsCard(),
+                              const RepaintBoundary(
+                                child: LearningActivityStatsCard(),
+                              ),
                               const SizedBox(height: 8),
                               section(
                                 text(
