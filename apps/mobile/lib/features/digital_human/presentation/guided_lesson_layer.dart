@@ -173,7 +173,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     super.dispose();
   }
 
-  /// Drive closed/wide mouth beats while TTS speaks (~4–5 fps).
+  /// Drive open/wide/rounded mouth beats while TTS speaks (~5 fps GIF).
   void _beginDigitalMouth(String text, {Duration? estimated}) {
     final String speak = text.trim();
     if (speak.isEmpty) return;
@@ -184,7 +184,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     _mouthClockStart = DateTime.now();
     _mouthTicker?.cancel();
     setState(() => _coachMouth = CoachViseme.open);
-    _mouthTicker = Timer.periodic(const Duration(milliseconds: 200), (_) {
+    _mouthTicker = Timer.periodic(const Duration(milliseconds: 160), (_) {
       if (!mounted || _mouthTimeline == null || _mouthClockStart == null) {
         return;
       }
@@ -192,11 +192,12 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         DateTime.now().difference(_mouthClockStart!),
         playing: true,
       );
-      final CoachViseme stable = next == CoachViseme.closed
-          ? CoachViseme.closed
-          : CoachViseme.open;
-      if (stable != _coachMouth) {
-        setState(() => _coachMouth = stable);
+      // Keep an open shape while the ticker runs — never freeze closed mid-TTS.
+      final CoachViseme lips = next == CoachViseme.closed
+          ? CoachViseme.open
+          : next;
+      if (lips != _coachMouth) {
+        setState(() => _coachMouth = lips);
       }
     });
   }
@@ -466,6 +467,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final String spoken = text.trim();
     if (spoken.isEmpty) return;
     final int gen = ++_speakGen;
+    if (mounted) setState(() => _speaking = true);
     _beginDigitalMouth(spoken);
     try {
       await ref.read(wordPronunciationServiceProvider).speak(
@@ -478,6 +480,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     } finally {
       if (gen == _speakGen) {
         _endDigitalMouth();
+        if (mounted) setState(() => _speaking = false);
       }
     }
   }
@@ -507,13 +510,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         ? seg!.demoText
         : (seg?.narration ?? '');
     if (text.trim().isEmpty || _speaking) return;
-    setState(() => _speaking = true);
     try {
       await _speakUtterance(text, recordedUrl: seg?.demoAudioUrl);
     } catch (_) {
       // Local TTS may be unavailable; text board remains usable.
-    } finally {
-      if (mounted) setState(() => _speaking = false);
     }
   }
 
@@ -528,7 +528,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
             ? seg.question!.prompt.trim()
             : seg.demoText.trim();
     if (spoken.isEmpty || _speaking) return;
-    setState(() => _speaking = true);
     try {
       // Lecture/summary: prefer pregenerated OSS audio on demo_audio_url.
       final String? recorded = (seg.kind == 'explain' || seg.kind == 'summary') &&
@@ -536,10 +535,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
           ? seg.demoAudioUrl.trim()
           : null;
       await _speakUtterance(spoken, recordedUrl: recorded);
-    } catch (_) {
-    } finally {
-      if (mounted) setState(() => _speaking = false);
-    }
+    } catch (_) {}
     if (!chain || !mounted) return;
     await _continueAfterNarration(seg);
   }

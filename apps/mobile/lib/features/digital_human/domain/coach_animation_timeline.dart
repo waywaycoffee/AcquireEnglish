@@ -100,15 +100,22 @@ class CoachAnimationTimeline {
     }
   }
 
-  /// Coarse closed/open only. Atlas cells are not position-locked; using all
-  /// five visemes makes every coach look like it is shaking.
+  /// While TTS plays, walk open → wide → rounded like a short GIF.
+  ///
+  /// Never schedules [CoachViseme.closed] mid-utterance — a closed hold while
+  /// audio is audible looks like a mute still. Closed returns only via
+  /// [mouthAt] when [playing] is false.
   factory CoachAnimationTimeline.estimate(String text, Duration duration) {
     final int totalMs = duration.inMilliseconds.clamp(400, 20000);
-    // Slightly snappier beats so closed↔open lips stay visible while speaking.
-    final int beatMs = text.trim().length > 80 ? 200 : 240;
+    final int beatMs = text.trim().length > 80 ? 160 : 200;
+    const List<CoachViseme> openShapes = <CoachViseme>[
+      CoachViseme.open,
+      CoachViseme.wide,
+      CoachViseme.rounded,
+    ];
     final List<CoachMouthCue> cues = <CoachMouthCue>[];
     int startMs = 0;
-    bool open = true;
+    int openIdx = 0;
     while (startMs < totalMs) {
       final int endMs = (startMs + beatMs).clamp(0, totalMs);
       if (endMs > startMs) {
@@ -116,12 +123,12 @@ class CoachAnimationTimeline {
           CoachMouthCue(
             startMs: startMs,
             endMs: endMs,
-            shape: open ? CoachViseme.open : CoachViseme.closed,
+            shape: openShapes[openIdx % openShapes.length],
           ),
         );
       }
       startMs = endMs;
-      open = !open;
+      openIdx++;
     }
     if (cues.isEmpty) {
       cues.add(
@@ -141,4 +148,18 @@ class CoachAnimationTimeline {
     }
     return CoachViseme.closed;
   }
+}
+
+/// Pulse/phase fallback when no text timeline is wired (e.g. reply audio).
+///
+/// Maps stage pulse 0..1 across open → wide → rounded — never closed.
+CoachViseme coachApproxSpeakingMouth(double phase) {
+  const List<CoachViseme> shapes = <CoachViseme>[
+    CoachViseme.open,
+    CoachViseme.wide,
+    CoachViseme.rounded,
+  ];
+  final double t = phase.isNaN ? 0.0 : phase.clamp(0.0, 1.0);
+  final int idx = (t * shapes.length).floor().clamp(0, shapes.length - 1);
+  return shapes[idx];
 }

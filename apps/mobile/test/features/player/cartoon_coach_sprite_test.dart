@@ -108,7 +108,7 @@ void main() {
     );
   });
 
-  test('speech estimate uses stable closed/open beats only', () {
+  test('speech estimate cycles open/wide/rounded without closed holds', () {
     final CoachAnimationTimeline timeline = CoachAnimationTimeline.estimate(
       'Hello there friend',
       const Duration(milliseconds: 1200),
@@ -116,9 +116,26 @@ void main() {
     final Set<CoachViseme> shapes = timeline.cues
         .map((CoachMouthCue cue) => cue.shape)
         .toSet();
-    expect(shapes.contains(CoachViseme.closed), isTrue);
+    expect(shapes.contains(CoachViseme.closed), isFalse);
     expect(shapes.contains(CoachViseme.open), isTrue);
-    expect(shapes.contains(CoachViseme.wide), isFalse);
-    expect(shapes.contains(CoachViseme.rounded), isFalse);
+    expect(shapes.contains(CoachViseme.wide), isTrue);
+    expect(shapes.contains(CoachViseme.rounded), isTrue);
+    expect(
+      timeline.mouthAt(Duration.zero, playing: false),
+      CoachViseme.closed,
+    );
+    expect(
+      timeline.mouthAt(Duration.zero, playing: true),
+      CoachViseme.open,
+    );
+  });
+
+  test('pulse approx speaking mouth never returns closed', () {
+    for (final double phase in <double>[0, 0.2, 0.5, 0.8, 1.0]) {
+      expect(
+        coachApproxSpeakingMouth(phase),
+        isNot(CoachViseme.closed),
+      );
+    }
   });
 }

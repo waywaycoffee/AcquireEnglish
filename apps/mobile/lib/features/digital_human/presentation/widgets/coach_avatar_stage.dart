@@ -38,7 +38,7 @@ class CoachAvatarStage extends StatelessWidget {
   final Widget? liveVideo;
 
   /// Digital-human (cartoon atlas) mouth shape. When null and [speaking],
-  /// a pulse-based approximate viseme is used.
+  /// a pulse-based open/wide/rounded cycle is used (never a closed hold).
   final CoachViseme? mouth;
 
   @override
@@ -71,6 +71,7 @@ class CoachAvatarStage extends StatelessWidget {
     // Cartoon: no left/right bob. Soft same-cell scale only while speaking /
     // listening. Idle/think/encourage hold a still atlas cell — do NOT rebuild
     // the 3×3 Image every pulse tick (that janked mid-range GPUs).
+    // Speaking without an explicit [mouth] rebuilds lips from pulse only.
     if (sprite != null) {
       final CoachMotion motion = celebrating
           ? CoachMotion.celebrating
@@ -85,6 +86,7 @@ class CoachAvatarStage extends StatelessWidget {
           : CoachMotion.idle;
       final bool breath =
           !reduceMotion && (speaking || listening);
+      final bool pulseLips = speaking && mouth == null && !reduceMotion;
       return LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
           // One cell only; size from stage so we never paint a wide strip of
@@ -96,38 +98,47 @@ class CoachAvatarStage extends StatelessWidget {
           final double dim = (stage.isFinite && stage > 0)
               ? (stage * 0.72).clamp(168.0, 280.0)
               : 196.0;
-          final Widget face = ClipOval(
-            clipBehavior: Clip.hardEdge,
-            child: SizedBox.square(
-              dimension: dim,
-              child: ColoredBox(
-                color: const Color(0xFF18122A),
-                child: CartoonCoachSprite(
-                  asset: sprite,
-                  mouth: mouth ??
-                      (speaking ? CoachViseme.open : CoachViseme.closed),
-                  // Phase ignored for atlas cell selection; keep 0 so the
-                  // sprite widget stays const-stable across pulse ticks.
-                  phase: 0,
-                  transitionDuration: Duration.zero,
-                  motion: motion,
+          Widget faceForMouth(CoachViseme lips) {
+            return ClipOval(
+              clipBehavior: Clip.hardEdge,
+              child: SizedBox.square(
+                dimension: dim,
+                child: ColoredBox(
+                  color: const Color(0xFF18122A),
+                  child: CartoonCoachSprite(
+                    asset: sprite,
+                    mouth: lips,
+                    phase: 0,
+                    transitionDuration: Duration.zero,
+                    motion: motion,
+                  ),
                 ),
               ),
-            ),
-          );
-          final Widget avatar = breath
+            );
+          }
+
+          final CoachViseme staticMouth = mouth ??
+              (speaking ? CoachViseme.open : CoachViseme.closed);
+          final Widget avatar = (breath || pulseLips)
               ? AnimatedBuilder(
                   animation: pulse,
-                  child: face,
                   builder: (BuildContext context, Widget? child) {
                     final double t = pulse.value;
                     final double scale = speaking
                         ? 1.0 + math.sin(t * math.pi * 2) * 0.012
-                        : 1.0 + math.sin(t * math.pi * 2) * 0.006;
-                    return Transform.scale(scale: scale, child: child);
+                        : listening
+                            ? 1.0 + math.sin(t * math.pi * 2) * 0.006
+                            : 1.0;
+                    final CoachViseme lips = pulseLips
+                        ? coachApproxSpeakingMouth(t)
+                        : staticMouth;
+                    return Transform.scale(
+                      scale: scale,
+                      child: faceForMouth(lips),
+                    );
                   },
                 )
-              : face;
+              : faceForMouth(staticMouth);
           return Stack(
             fit: StackFit.expand,
             clipBehavior: Clip.hardEdge,

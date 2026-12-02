@@ -117,6 +117,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   final AudioRecorder _recorder = AudioRecorder();
   final TutorReplyAudio _replyAudio = TutorReplyAudio();
   bool _tutorSpeaking = false;
+  bool _pulseWanted = false;
   bool _stagePaused = false;
   CompanionVoiceIntent? _lastVoiceIntent;
   int _nodeIndex = 2;
@@ -167,16 +168,26 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       _companionMode = CompanionMode.askAnytime;
       _quickReplies = _banxueQuickReplies;
     }
-    // Stage hardcodes speaking/listening false for this pane — a forever
-    // pulse ticker only burned frames rebuilding the idle cartoon atlas.
+    // Idle atlas stays still — pulse only while tutor speaks / learner records.
     _pulse = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1600),
+      duration: const Duration(milliseconds: 900),
     );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_boot());
     });
+  }
+
+  void _syncPulse({required bool active}) {
+    if (active) {
+      if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
+      return;
+    }
+    if (_pulse.isAnimating) {
+      _pulse.stop();
+      _pulse.value = 0;
+    }
   }
 
   void _stopTeachAndClose() {
@@ -952,42 +963,53 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-              child: _DhStage(
-                  pulse: _pulse,
-                  persona: persona,
-                  personaName: personaName,
-                  cartoonEnabled: ref
-                      .watch(learningSettingsProvider)
-                      .cartoonDigitalHuman,
-                  focus: _focus,
-                  nodeIndex: _nodeIndex,
-                  nodeTotal: _nodeTotal,
-                  paused: _stagePaused,
-                  motion: companionCoachMotion(
-                    recording: _recording,
-                    tutorSpeaking: _tutorSpeaking,
-                    thinking: _busy && !_tutorSpeaking && !_recording,
-                    lastIntent: _lastVoiceIntent,
-                  ),
-                  expressionLabel: widget.proactiveTeach || widget.embedded,
-                  onTogglePause: () {
-                    setState(() => _stagePaused = !_stagePaused);
-                  },
-                  onShadow: () => unawaited(_openGuided()),
-                  onBoardFallback: () {
-                    setState(() {
-                      _turns.add(
-                        const _ChatTurn(
-                          role: 'system',
-                          text: '已切文字板书降级 · 可继续在下方文字答疑',
-                        ),
-                      );
-                      _askMode = true;
+              child: Builder(
+                builder: (BuildContext context) {
+                  final bool wantPulse = _tutorSpeaking || _recording;
+                  if (wantPulse != _pulseWanted) {
+                    _pulseWanted = wantPulse;
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (mounted) _syncPulse(active: _pulseWanted);
                     });
-                    _scrollToEnd();
-                  },
-                ),
+                  }
+                  return _DhStage(
+                    pulse: _pulse,
+                    persona: persona,
+                    personaName: personaName,
+                    cartoonEnabled: ref
+                        .watch(learningSettingsProvider)
+                        .cartoonDigitalHuman,
+                    focus: _focus,
+                    nodeIndex: _nodeIndex,
+                    nodeTotal: _nodeTotal,
+                    paused: _stagePaused,
+                    motion: companionCoachMotion(
+                      recording: _recording,
+                      tutorSpeaking: _tutorSpeaking,
+                      thinking: _busy && !_tutorSpeaking && !_recording,
+                      lastIntent: _lastVoiceIntent,
+                    ),
+                    expressionLabel: widget.proactiveTeach || widget.embedded,
+                    onTogglePause: () {
+                      setState(() => _stagePaused = !_stagePaused);
+                    },
+                    onShadow: () => unawaited(_openGuided()),
+                    onBoardFallback: () {
+                      setState(() {
+                        _turns.add(
+                          const _ChatTurn(
+                            role: 'system',
+                            text: '已切文字板书降级 · 可继续在下方文字答疑',
+                          ),
+                        );
+                        _askMode = true;
+                      });
+                      _scrollToEnd();
+                    },
+                  );
+                },
               ),
+            ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
                 child: Wrap(
@@ -1516,8 +1538,9 @@ class _DhStage extends StatelessWidget {
               spriteAsset:
                   useCartoon ? persona.cartoonAssetPath : null,
               displayName: personaName,
+              // null + speaking → pulse open/wide/rounded cycle (not closed).
               mouth: liveMotion == CoachMotion.speaking
-                  ? CoachViseme.open
+                  ? null
                   : CoachViseme.closed,
             ),
             Positioned(

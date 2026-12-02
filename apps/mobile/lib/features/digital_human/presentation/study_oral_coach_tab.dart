@@ -584,7 +584,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     }
   }
 
-  /// Drive closed/open mouth beats while speaking (~4 fps — smooth, not shaky).
+  /// Drive open/wide/rounded mouth beats while speaking (~5 fps GIF).
   void _beginDigitalMouth(String text, {Duration? estimated}) {
     final String speak = text.trim();
     if (speak.isEmpty) return;
@@ -595,7 +595,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _mouthClockStart = DateTime.now();
     _mouthTicker?.cancel();
     setState(() => _coachMouth = CoachViseme.open);
-    _mouthTicker = Timer.periodic(const Duration(milliseconds: 220), (_) {
+    _mouthTicker = Timer.periodic(const Duration(milliseconds: 160), (_) {
       if (!mounted || _mouthTimeline == null || _mouthClockStart == null) {
         return;
       }
@@ -603,11 +603,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         DateTime.now().difference(_mouthClockStart!),
         playing: true,
       );
-      final CoachViseme stable = next == CoachViseme.closed
-          ? CoachViseme.closed
-          : CoachViseme.open;
-      if (stable != _coachMouth) {
-        setState(() => _coachMouth = stable);
+      final CoachViseme lips = next == CoachViseme.closed
+          ? CoachViseme.open
+          : next;
+      if (lips != _coachMouth) {
+        setState(() => _coachMouth = lips);
       }
     });
   }
