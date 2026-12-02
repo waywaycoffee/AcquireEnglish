@@ -27,4 +27,7 @@ class Assets {
       'assets/img/word_books/scene_memory_cover.jpg';
   static const String wordBookCurrent =
       'assets/img/word_books/current_word_book_cover.jpg';
+
+  /// 今日学习 · 拍照认物封面。
+  static const String photoOcrCover = 'assets/img/photo_ocr_cover.png';
 }

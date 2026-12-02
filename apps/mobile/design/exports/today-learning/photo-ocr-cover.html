@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>拍照识词封面</title>
+<style>
+  html, body { margin: 0; background: #111; }
+  .frame {
+    width: 640px; height: 400px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #FFF7ED 0%, #FFE4C7 40%, #FDBA74 100%);
+  }
+  .sky {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 18% 22%, #FFFBEB 0 18%, transparent 19%),
+      linear-gradient(180deg, #7DD3FC 0%, #BAE6FD 35%, #FED7AA 70%, #FDBA74 100%);
+  }
+  .shop {
+    position: absolute; left: 48px; right: 48px; top: 56px; bottom: 48px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #FFF7ED, #FFEDD5);
+    box-shadow: 0 18px 40px rgba(154, 52, 18, .22);
+    border: 3px solid #FDBA74;
+  }
+  .sign {
+    position: absolute; left: 56px; right: 56px; top: 42px; height: 92px;
+    border-radius: 18px;
+    background: #1E3A5F;
+    color: #FFF7ED;
+    display: flex; align-items: center; justify-content: center;
+    font: 800 42px/1 Inter, "PingFang SC", sans-serif;
+    letter-spacing: 2px;
+  }
+  .box {
+    position: absolute;
+    border: 3px solid #22C55E;
+    border-radius: 10px;
+    background: rgba(34,197,94,.12);
+    box-shadow: 0 0 0 2px rgba(255,255,255,.55);
+  }
+  .b1 { left: 92px; top: 58px; width: 210px; height: 60px; }
+  .b2 { left: 330px; top: 170px; width: 168px; height: 52px; }
+  .tag {
+    position: absolute; left: 330px; top: 170px; transform: translateY(-28px);
+    background: #22C55E; color: white; font: 800 16px/1 Inter, sans-serif;
+    padding: 6px 10px; border-radius: 999px;
+  }
+  .menu {
+    position: absolute; left: 72px; top: 170px; width: 220px; height: 140px;
+    border-radius: 16px; background: #FFFBEB; border: 2px solid #FDBA74;
+    padding: 16px; font: 700 20px/1.5 Inter, sans-serif; color: #7C2D12;
+  }
+  .cam {
+    position: absolute; right: 28px; bottom: 24px; width: 84px; height: 84px;
+    border-radius: 50%; background: #F26D5B; color: white;
+    display: grid; place-items: center; font-size: 40px;
+    box-shadow: 0 12px 24px rgba(242,109,91,.4);
+  }
+  .badge {
+    position: absolute; left: 24px; bottom: 24px;
+    background: rgba(255,255,255,.92); color: #9A3412;
+    font: 800 18px/1 Inter, "PingFang SC", sans-serif;
+    padding: 10px 14px; border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+  <div class="frame" id="shot">
+    <div class="sky"></div>
+    <div class="shop">
+      <div class="sign">OPEN CAFE</div>
+      <div class="box b1"></div>
+      <div class="menu">Latte<br/>Croissant<br/>Juice</div>
+      <div class="box b2"></div>
+      <div class="tag">收藏 · OPEN</div>
+    </div>
+    <div class="badge">拍照识词效果</div>
+    <div class="cam">📷</div>
+  </div>
+</body>
+</html>

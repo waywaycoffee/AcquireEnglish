@@ -10,6 +10,7 @@ import '../../../ai_tutor/presentation/companion_ball_controller.dart';
 import '../../../ai_tutor/presentation/companion_jingjiang_batch.dart';
 import '../../../authentication/presentation/account_storage.dart';
 import '../../../community/data/english_browse_actions.dart';
+import '../../../../constants/assets.dart';
 import '../../../daily_path/data/journey_reminder.dart';
 import '../../../daily_path/data/today_journey_store.dart';
 import '../../../daily_path/domain/today_task.dart';
@@ -34,7 +35,7 @@ import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../../../player/presentation/learning_resume_provider.dart';
 import '../../../reading/data/reading_slice_store.dart';
 import '../../../reading/domain/reading_doc.dart';
-import '../../../reading/presentation/reading_daily_slice_card.dart';
+import '../../../reading/presentation/reading_book_cover.dart';
 import '../../../reading/presentation/reading_library_provider.dart';
 import '../../../settings/presentation/settings_provider.dart';
 import '../../../shared/presentation/media/cover_image.dart';
@@ -43,6 +44,8 @@ import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
 import '../../../words/domain/syllabus_book.dart';
 import '../../../words/presentation/syllabus_books_provider.dart';
+import '../../../words/presentation/word_book_cover.dart';
+import '../../../words/presentation/word_book_provider.dart';
 import '../../../words/presentation/word_review_settings_provider.dart';
 import '../learning_dashboard_provider.dart';
 
@@ -813,7 +816,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
               ),
               ListTile(
                 leading: const Icon(Icons.photo_camera_outlined),
-                title: const Text('拍照识词'),
+                title: const Text('拍照认物'),
                 onTap: () => Navigator.pop(sheetContext, '/ai-tutor/photo'),
               ),
             ],
@@ -867,9 +870,16 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
       )
       ..watch(
         syllabusBooksProvider.select(
-          (SyllabusBooksState b) => b.activeBookId,
+          (SyllabusBooksState b) => (
+            b.activeBookId,
+            b.activeBook?.title,
+            b.activeBook?.coverUrl,
+          ),
         ),
-      );
+      )
+      ..watch(readingActiveSliceProvider)
+      ..watch(wordBookProvider)
+      ..watch(readingLibraryProvider.select((ReadingLibraryState s) => s.ready));
     final DateTime today = DateTime.now();
     final TodayJourneyStore store = TodayJourneyStore(account, today);
     _scheduleProgressSync(store);
@@ -880,6 +890,14 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
         store.selectedMaterials(TodayStudyTrack.video);
     final List<JourneyActivity> todayReadings =
         store.selectedMaterials(TodayStudyTrack.reading);
+    final SyllabusBook? activeBook = ref.watch(syllabusBooksProvider).activeBook;
+    final ReadingActiveSlice? readingSlice =
+        ref.watch(readingActiveSliceProvider);
+    final ReadingDoc? readingDoc = readingSlice?.doc ??
+        _resolveReadingDoc(todayReadings) ??
+        ref.watch(readingLibraryProvider).continueDoc;
+    final ({int shotsToday, int collectedWords}) photoStats =
+        _photoOcrStats(ref.watch(wordBookProvider), today);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -935,142 +953,67 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                     Flexible(
                       child: Align(
                         alignment: Alignment.centerLeft,
-                        child: Builder(
-                          builder: (BuildContext context) {
-                            final String bookTitle = (ref.watch(
-                                      syllabusBooksProvider.select(
-                                        (SyllabusBooksState b) =>
-                                            b.activeBook?.title,
-                                      ),
-                                    ) ??
-                                    '')
-                                .trim();
-                            return ActionChip(
-                              avatar: Icon(
-                                Icons.menu_book_outlined,
-                                size: 16,
-                                color: AppDesignTokens.navAccent,
-                              ),
-                              label: Text(
-                                bookTitle.isEmpty ? '选择词书' : bookTitle,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: AppDesignTokens.textPrimary,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 12,
-                                ),
-                              ),
-                              backgroundColor: AppDesignTokens.appWhite,
-                              side: BorderSide(
-                                color: AppDesignTokens.borderGray,
-                              ),
-                              onPressed: () => context.push(
-                                '/words/syllabus?selectForStudy=1',
-                              ),
-                            );
-                          },
+                        child: ActionChip(
+                          avatar: Icon(
+                            Icons.menu_book_outlined,
+                            size: 16,
+                            color: AppDesignTokens.navAccent,
+                          ),
+                          label: Text(
+                            (activeBook?.title.trim().isNotEmpty ?? false)
+                                ? activeBook!.title.trim()
+                                : '选择词书',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppDesignTokens.textPrimary,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 12,
+                            ),
+                          ),
+                          backgroundColor: AppDesignTokens.appWhite,
+                          side: BorderSide(
+                            color: AppDesignTokens.borderGray,
+                          ),
+                          onPressed: () => context.push(
+                            '/words/syllabus?selectForStudy=1',
+                          ),
                         ),
                       ),
                     ),
                   ],
                 ),
-                if (todayVideos.isEmpty && todayReadings.isEmpty)
-                  Text(
-                    '点三角可选择或更换学习内容',
-                    style: TextStyle(
-                      color: AppDesignTokens.textSecondary,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                TextButton.icon(
-                  onPressed: () => context.push('/ai-tutor/photo'),
-                  icon: const Icon(Icons.photo_camera_outlined),
-                  label: const Text('拍照识词'),
-                ),
-                if (todayVideos.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 8),
-                  Text(
-                    '今日视频',
-                    style: TextStyle(
-                      color: AppDesignTokens.textPrimary,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 14,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  _TodayVideoStrip(
+                const SizedBox(height: 12),
+                _TodayLearningHubGrid(
+                  videoTile: _buildVideoModuleTile(
+                    plan: plan,
                     videos: todayVideos,
-                    onOpen: (JourneyActivity item) =>
-                        unawaited(_openSelectedVideo(item)),
-                    onPickMore: _chooseStudyMaterial,
                   ),
-                ] else
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: TextButton(
-                      onPressed: () => context.push(
-                        '/library?selectForStudy=1&v=home',
-                      ),
-                      child: const Text('选择今日视频'),
-                    ),
+                  readingTile: _buildReadingModuleTile(
+                    plan: plan,
+                    slice: readingSlice,
+                    doc: readingDoc,
                   ),
-                if (todayReadings.isNotEmpty)
-                  Text(
-                    '今日读物 · ${todayReadings.map((JourneyActivity e) => e.title).join(' · ')}',
-                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                  photoTile: _buildPhotoModuleTile(photoStats),
+                  vocabTile: _buildVocabModuleTile(
+                    plan: plan,
+                    book: activeBook,
+                    due: due,
                   ),
-                const ReadingDailySliceCard(
-                  margin: EdgeInsets.only(top: 12, bottom: 4),
                 ),
-                if (plan.quotasConfigured) ...<Widget>[
-                  const SizedBox(height: 16),
-                  _QuotaProgressRow(
-                    label: '视频',
-                    detail: plan.videoMinutes <= 0
-                        ? '今日跳过'
-                        : '${(plan.videoDoneMs / 60000).floor()}/${plan.videoMinutes} 分钟',
-                    progress: plan.videoMinutes <= 0 ? 0 : plan.videoProgress,
-                    skipped: plan.videoMinutes <= 0,
-                    done: plan.videoDone,
-                  ),
-                  const SizedBox(height: 8),
-                  _QuotaProgressRow(
-                    label: '单词',
-                    detail: plan.vocabCount <= 0
-                        ? '今日跳过'
-                        : '${plan.vocabDone}/${plan.vocabCount} 个',
-                    progress: plan.vocabCount <= 0 ? 0 : plan.vocabProgress,
-                    skipped: plan.vocabCount <= 0,
-                    done: plan.vocabTrackDone,
-                  ),
-                  if (plan.quotasConfigured &&
-                      plan.vocabCount > 0 &&
-                      plan.vocabTrackDone) ...<Widget>[
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: OutlinedButton.icon(
-                        key: const Key('home-vocab-bonus'),
-                        onPressed: _busy
-                            ? null
-                            : () => unawaited(_addMoreVocab(store)),
-                        icon: const Icon(Icons.add_rounded, size: 18),
-                        label: const Text('再背几个'),
-                      ),
+                if (plan.quotasConfigured &&
+                    plan.vocabCount > 0 &&
+                    plan.vocabTrackDone) ...<Widget>[
+                  const SizedBox(height: 10),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: OutlinedButton.icon(
+                      key: const Key('home-vocab-bonus'),
+                      onPressed:
+                          _busy ? null : () => unawaited(_addMoreVocab(store)),
+                      icon: const Icon(Icons.add_rounded, size: 18),
+                      label: const Text('再背几个'),
                     ),
-                  ],
-                  const SizedBox(height: 8),
-                  _QuotaProgressRow(
-                    label: '阅读',
-                    detail: plan.readingWords <= 0
-                        ? '今日跳过'
-                        : '${plan.readingWordsDone}/${plan.readingWords} 词',
-                    progress:
-                        plan.readingWords <= 0 ? 0 : plan.readingProgress,
-                    skipped: plan.readingWords <= 0,
-                    done: plan.readingDone,
                   ),
                 ],
                 const JingjiangBatchHomeBanner(),
@@ -1162,6 +1105,244 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
       TodayLearningStep.guidedOrTutor => '数字人 / 伴学跟练一段',
       TodayLearningStep.photoChat => '拍照识别场景，开口聊几句',
     };
+  }
+
+  ReadingDoc? _resolveReadingDoc(List<JourneyActivity> readings) {
+    if (readings.isEmpty) return null;
+    final ReadingLibraryState library = ref.read(readingLibraryProvider);
+    for (final JourneyActivity item in readings) {
+      final Uri uri = Uri.tryParse(item.route) ?? Uri();
+      final List<String> parts = uri.pathSegments;
+      final int idx = parts.indexOf('reading');
+      if (idx >= 0 && idx + 1 < parts.length) {
+        final String id = Uri.decodeComponent(parts[idx + 1]);
+        final ReadingDoc? doc = library.docById(id);
+        if (doc != null) return doc;
+      }
+      final ReadingDoc? byTitle = library.all
+          .where((ReadingDoc d) => d.displayTitle == item.title.trim())
+          .firstOrNull;
+      if (byTitle != null) return byTitle;
+    }
+    return null;
+  }
+
+  ({int shotsToday, int collectedWords}) _photoOcrStats(
+    List<WordEntry> favorites,
+    DateTime today,
+  ) {
+    final String day = reviewDayKey(today);
+    final Set<String> shotKeys = <String>{};
+    int collected = 0;
+    for (final WordEntry entry in favorites) {
+      if (!entry.favorite) continue;
+      final bool fromPhoto = entry.occurrences.any(
+        (WordOccurrence o) =>
+            o.course.trim() == '数字人识物' || o.episodeId.startsWith('scene:'),
+      );
+      if (!fromPhoto) continue;
+      collected += 1;
+      final int? ms = entry.collectedAtMs;
+      if (ms == null) continue;
+      final DateTime collectedAt =
+          DateTime.fromMillisecondsSinceEpoch(ms).toLocal();
+      if (reviewDayKey(collectedAt) != day) continue;
+      final String key = entry.occurrences
+          .map((WordOccurrence o) => o.episodeId.trim())
+          .where((String id) => id.isNotEmpty)
+          .followedBy(<String>['w:${entry.word}'])
+          .first;
+      shotKeys.add(key);
+    }
+    return (shotsToday: shotKeys.length, collectedWords: collected);
+  }
+
+  Widget _buildVideoModuleTile({
+    required TodayStudyPlan plan,
+    required List<JourneyActivity> videos,
+  }) {
+    final JourneyActivity? first = videos.isEmpty ? null : videos.first;
+    final String subtitle = first == null
+        ? '点这里选一部今日视频'
+        : (first.title.trim().isEmpty ? '今日视频' : first.title.trim());
+    final double progress =
+        plan.videoMinutes <= 0 ? 0 : plan.videoProgress.clamp(0.0, 1.0);
+    final String progressLabel = plan.videoMinutes <= 0
+        ? '今日跳过'
+        : '今日进度 ${(progress * 100).round()}%';
+    return _TodayModuleTile(
+      label: '视频',
+      subtitle: subtitle,
+      progressLabel: progressLabel,
+      progress: progress,
+      showBar: plan.videoMinutes > 0,
+      cta: first == null ? '去选视频 ›' : '继续看 ›',
+      onTap: () {
+        if (first != null) {
+          unawaited(_openSelectedVideo(first));
+          return;
+        }
+        unawaited(context.push('/library?selectForStudy=1&v=home'));
+      },
+      cover: first == null
+          ? const _TodayModuleCoverPlaceholder(
+              icon: Icons.play_circle_fill_rounded,
+              tint: Color(0xFF355F8A),
+            )
+          : Builder(
+              builder: (BuildContext context) {
+                final resolved = _resolveJourneyVideo(ref, first);
+                final BorderRadius radius = BorderRadius.circular(12);
+                return Stack(
+                  fit: StackFit.expand,
+                  children: <Widget>[
+                    _JourneyVideoCover(
+                      course: resolved.course,
+                      episode: resolved.episode,
+                      route: first.route,
+                      borderRadius: radius,
+                    ),
+                    Center(
+                      child: Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.35),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.play_arrow_rounded,
+                          color: Colors.white,
+                          size: 22,
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+    );
+  }
+
+  Widget _buildReadingModuleTile({
+    required TodayStudyPlan plan,
+    required ReadingActiveSlice? slice,
+    required ReadingDoc? doc,
+  }) {
+    final ReadingDoc? book = doc;
+    final String subtitle = slice != null
+        ? '第 ${slice.slice.fraction} 片 · ~${slice.slice.estimatedMinutes} 分钟'
+        : (book == null
+            ? '从书库挑一本今日读物'
+            : book.displayTitle);
+    final double ring = slice?.progress.fractionDone ??
+        (plan.readingWords <= 0 ? 0 : plan.readingProgress.clamp(0.0, 1.0));
+    final String progressLabel = slice != null
+        ? '全书 ${(ring * 100).round()}%'
+        : (plan.readingWords <= 0
+            ? '今日跳过'
+            : '今日 ${plan.readingWordsDone}/${plan.readingWords} 词');
+    return _TodayModuleTile(
+      label: '阅读',
+      subtitle: subtitle,
+      progressLabel: progressLabel,
+      progress: ring,
+      showBar: false,
+      showRing: true,
+      cta: book == null ? '去选读物 ›' : '继续读 ›',
+      onTap: () {
+        final JourneyTask? task = _readingPursuit();
+        unawaited(context.push(task?.route ?? '/reading'));
+      },
+      cover: book == null
+          ? const _TodayModuleCoverPlaceholder(
+              icon: Icons.menu_book_rounded,
+              tint: Color(0xFF8B5A2B),
+            )
+          : ReadingBookCover(
+              title: book.displayTitle,
+              level: book.level,
+              coverUrl: book.coverUrl,
+            ),
+    );
+  }
+
+  Widget _buildPhotoModuleTile(({int shotsToday, int collectedWords}) stats) {
+    return _TodayModuleTile(
+      label: '拍照认物',
+      subtitle: '拍桌面 / 文具 / 路牌开始识词',
+      progressLabel: '',
+      progress: 0,
+      showBar: false,
+      stats: <Widget>[
+        Text(
+          '今日 ${stats.shotsToday} 张',
+          style: TextStyle(
+            color: AppDesignTokens.textPrimary,
+            fontWeight: FontWeight.w800,
+            fontSize: 13,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          '收藏词 ${stats.collectedWords}',
+          style: TextStyle(
+            color: AppDesignTokens.brandGreen,
+            fontWeight: FontWeight.w800,
+            fontSize: 13,
+          ),
+        ),
+      ],
+      cta: '去拍照 ›',
+      onTap: () => context.push('/ai-tutor/photo'),
+      cover: Image.asset(
+        Assets.photoOcrCover,
+        fit: BoxFit.cover,
+        filterQuality: FilterQuality.medium,
+      ),
+    );
+  }
+
+  Widget _buildVocabModuleTile({
+    required TodayStudyPlan plan,
+    required SyllabusBook? book,
+    required int due,
+  }) {
+    final String subtitle = book == null
+        ? '先选一本词书再开始'
+        : '新词 ${plan.vocabDone}/${plan.vocabCount} · 复习 $due';
+    final double progress =
+        plan.vocabCount <= 0 ? 0 : plan.vocabProgress.clamp(0.0, 1.0);
+    final String progressLabel = plan.vocabCount <= 0
+        ? '今日跳过'
+        : '今日配额 ${(progress * 100).round()}%';
+    return _TodayModuleTile(
+      label: '背单词',
+      subtitle: subtitle,
+      progressLabel: progressLabel,
+      progress: progress,
+      showBar: plan.vocabCount > 0,
+      cta: book == null ? '去选词书 ›' : '去背词 ›',
+      onTap: () {
+        final JourneyTask task = _vocabPursuit()!;
+        unawaited(context.push(task.route));
+      },
+      cover: book == null
+          ? const _TodayModuleCoverPlaceholder(
+              icon: Icons.auto_stories_rounded,
+              tint: Color(0xFF5640A0),
+            )
+          : Align(
+              alignment: Alignment.center,
+              child: WordBookCover(
+                title: book.title,
+                coverUrl: book.coverUrl,
+                width: 58,
+                height: 92,
+                badge: book.kind.labelCn,
+              ),
+            ),
+    );
   }
 
   Future<void> _addMoreVocab(TodayJourneyStore store) async {
@@ -1294,6 +1475,220 @@ String? _bvidFromWatchUrl(String raw) {
     episode ??= course.episodes.isEmpty ? null : course.episodes.first;
   }
   return (course: course, episode: episode);
+}
+
+class _TodayLearningHubGrid extends StatelessWidget {
+  const _TodayLearningHubGrid({
+    required this.videoTile,
+    required this.readingTile,
+    required this.photoTile,
+    required this.vocabTile,
+  });
+
+  final Widget videoTile;
+  final Widget readingTile;
+  final Widget photoTile;
+  final Widget vocabTile;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: <Widget>[
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Expanded(child: videoTile),
+              const SizedBox(width: 12),
+              Expanded(child: readingTile),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Expanded(child: photoTile),
+              const SizedBox(width: 12),
+              Expanded(child: vocabTile),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TodayModuleTile extends StatelessWidget {
+  const _TodayModuleTile({
+    required this.label,
+    required this.subtitle,
+    required this.progressLabel,
+    required this.progress,
+    required this.cta,
+    required this.onTap,
+    required this.cover,
+    this.showBar = true,
+    this.showRing = false,
+    this.stats,
+  });
+
+  final String label;
+  final String subtitle;
+  final String progressLabel;
+  final double progress;
+  final String cta;
+  final VoidCallback onTap;
+  final Widget cover;
+  final bool showBar;
+  final bool showRing;
+  final List<Widget>? stats;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: SizedBox(
+                  height: 96,
+                  width: double.infinity,
+                  child: cover,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                label,
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 16,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                subtitle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                  height: 1.25,
+                ),
+              ),
+              const SizedBox(height: 10),
+              if (stats != null) ...stats! else if (showRing) ...<Widget>[
+                Row(
+                  children: <Widget>[
+                    SizedBox(
+                      width: 36,
+                      height: 36,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: <Widget>[
+                          CircularProgressIndicator(
+                            value: progress.clamp(0.0, 1.0),
+                            strokeWidth: 4,
+                            strokeCap: StrokeCap.round,
+                            color: AppDesignTokens.navAccent,
+                            backgroundColor: AppDesignTokens.borderGray
+                                .withValues(alpha: 0.45),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        progressLabel,
+                        style: TextStyle(
+                          color: AppDesignTokens.navAccent,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ] else if (showBar) ...<Widget>[
+                Text(
+                  progressLabel,
+                  style: TextStyle(
+                    color: AppDesignTokens.navAccent,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: LinearProgressIndicator(
+                    value: progress.clamp(0.0, 1.0),
+                    minHeight: 8,
+                    color: AppDesignTokens.navAccent,
+                    backgroundColor:
+                        AppDesignTokens.borderGray.withValues(alpha: 0.45),
+                  ),
+                ),
+              ] else if (progressLabel.isNotEmpty)
+                Text(
+                  progressLabel,
+                  style: TextStyle(
+                    color: AppDesignTokens.textSecondary,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                  ),
+                ),
+              const SizedBox(height: 10),
+              Text(
+                cta,
+                style: TextStyle(
+                  color: AppDesignTokens.navAccent,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TodayModuleCoverPlaceholder extends StatelessWidget {
+  const _TodayModuleCoverPlaceholder({
+    required this.icon,
+    required this.tint,
+  });
+
+  final IconData icon;
+  final Color tint;
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: tint.withValues(alpha: 0.35),
+      child: Center(
+        child: Icon(icon, color: Colors.white.withValues(alpha: 0.9), size: 34),
+      ),
+    );
+  }
 }
 
 class _JourneyVideoCover extends ConsumerStatefulWidget {
@@ -1438,170 +1833,6 @@ class _JourneyVideoCoverState extends ConsumerState<_JourneyVideoCover> {
   }
 }
 
-class _TodayVideoStrip extends ConsumerWidget {
-  const _TodayVideoStrip({
-    required this.videos,
-    required this.onOpen,
-    required this.onPickMore,
-  });
-
-  final List<JourneyActivity> videos;
-  final void Function(JourneyActivity item) onOpen;
-  final VoidCallback onPickMore;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final List<JourneyActivity> shown = videos.take(2).toList(growable: false);
-    return SizedBox(
-      height: 148,
-      child: Row(
-        children: <Widget>[
-          for (int i = 0; i < shown.length; i++) ...<Widget>[
-            if (i > 0) const SizedBox(width: 10),
-            Expanded(
-              child: _TodayVideoHeroCard(
-                item: shown[i],
-                overlay: i == 0
-                    ? (shown[i].title.trim().isEmpty
-                        ? (shown[i].durationMinutes > 0
-                            ? '精听 ${shown[i].durationMinutes} 分'
-                            : '今日视频')
-                        : shown[i].title)
-                    : '换一部',
-                onTap: () => i == 0 ? onOpen(shown[i]) : onPickMore(),
-                onLongPress: () => onOpen(shown[i]),
-              ),
-            ),
-          ],
-          if (shown.length == 1) ...<Widget>[
-            const SizedBox(width: 10),
-            Expanded(
-              child: _TodayVideoPickMoreCard(onTap: onPickMore),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _TodayVideoHeroCard extends ConsumerWidget {
-  const _TodayVideoHeroCard({
-    required this.item,
-    required this.overlay,
-    required this.onTap,
-    required this.onLongPress,
-  });
-
-  final JourneyActivity item;
-  final String overlay;
-  final VoidCallback onTap;
-  final VoidCallback onLongPress;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final resolved = _resolveJourneyVideo(ref, item);
-    final BorderRadius radius = BorderRadius.circular(16);
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: radius,
-        onTap: onTap,
-        onLongPress: onLongPress,
-        child: ClipRRect(
-          borderRadius: radius,
-          child: Stack(
-            fit: StackFit.expand,
-            children: <Widget>[
-              _JourneyVideoCover(
-                course: resolved.course,
-                episode: resolved.episode,
-                route: item.route,
-                borderRadius: radius,
-              ),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: <Color>[
-                      Color(0x00000000),
-                      Color(0x99000000),
-                    ],
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 12,
-                right: 12,
-                bottom: 12,
-                child: Text(
-                  overlay,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 14,
-                    shadows: <Shadow>[
-                      Shadow(blurRadius: 6, color: Colors.black54),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _TodayVideoPickMoreCard extends StatelessWidget {
-  const _TodayVideoPickMoreCard({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppDesignTokens.borderGray),
-          ),
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Icon(
-                  Icons.swap_horiz_rounded,
-                  color: AppDesignTokens.navAccent,
-                  size: 28,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  '换一部',
-                  style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _JourneyNextStepPanel extends StatelessWidget {
   const _JourneyNextStepPanel({
     required this.stepLabel,
@@ -1648,70 +1879,6 @@ class _JourneyNextStepPanel extends StatelessWidget {
     );
   }
 }
-
-class _QuotaProgressRow extends StatelessWidget {
-  const _QuotaProgressRow({
-    required this.label,
-    required this.detail,
-    required this.progress,
-    required this.skipped,
-    required this.done,
-  });
-
-  final String label;
-  final String detail;
-  final double progress;
-  final bool skipped;
-  final bool done;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: <Widget>[
-        SizedBox(
-          width: 40,
-          child: Text(
-            label,
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontWeight: FontWeight.w700,
-              fontSize: 13,
-            ),
-          ),
-        ),
-        Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: skipped ? 0 : progress.clamp(0.0, 1.0),
-              minHeight: 8,
-              color: done
-                  ? AppDesignTokens.navAccent
-                  : AppDesignTokens.navAccent.withValues(alpha: 0.7),
-              backgroundColor: AppDesignTokens.borderGray.withValues(alpha: 0.4),
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        SizedBox(
-          width: 88,
-          child: Text(
-            skipped ? '跳过' : (done ? '已完成' : detail),
-            textAlign: TextAlign.right,
-            style: TextStyle(
-              color: done
-                  ? AppDesignTokens.navAccent
-                  : AppDesignTokens.textSecondary,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 
 class _TodayQuotaSheet extends StatefulWidget {
   const _TodayQuotaSheet({

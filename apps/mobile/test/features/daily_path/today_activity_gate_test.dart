@@ -37,7 +37,9 @@ void main() {
       routes: <RouteBase>[
         GoRoute(
           path: '/',
-          builder: (_, _) => const Scaffold(body: TodayActivityCard()),
+          builder: (_, _) => const Scaffold(
+            body: SingleChildScrollView(child: TodayActivityCard()),
+          ),
         ),
         GoRoute(
           path: SGRoute.reviewSession.route,
@@ -76,12 +78,12 @@ void main() {
     // Vocab books live outside this card now.
     expect(find.text('当前词书'), findsNothing);
     expect(find.text(kSceneMemoryBookTitle), findsNothing);
-    expect(find.text('拍照识词'), findsOneWidget);
+    expect(find.text('拍照认物'), findsOneWidget);
     await tester.tap(find.text('今日学习'));
     await tester.pumpAndSettle();
     expect(find.text('选择要看的视频'), findsOneWidget);
     expect(find.text('选择要读的书'), findsOneWidget);
     expect(find.text('选择要背的词书'), findsNothing);
-    expect(find.text('拍照识词'), findsWidgets);
+    expect(find.text('拍照认物'), findsWidgets);
   });
 }

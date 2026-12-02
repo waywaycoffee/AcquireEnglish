@@ -1,0 +1,555 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "frame",
+      "id": "today-learning-hub",
+      "name": "今日学习 · 上下两栏四模块",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 780,
+      "fill": "#16181E",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "x": 20,
+          "y": 18,
+          "content": "接着昨天的内容继续",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700",
+          "fill": "#F26D5B"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "x": 20,
+          "y": 42,
+          "content": "今日学习 ▾",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "frame",
+          "id": "book-chip",
+          "x": 176,
+          "y": 44,
+          "width": 110,
+          "height": 28,
+          "cornerRadius": 999,
+          "fill": "#22252E",
+          "stroke": { "fill": "#343845", "thickness": 1 },
+          "layout": "none",
+          "children": [
+            {
+              "type": "text",
+              "id": "book-chip-text",
+              "x": 12,
+              "y": 6,
+              "content": "📘 选择词书",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "700",
+              "fill": "#F3F4F6"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "card-video",
+          "name": "视频",
+          "x": 16,
+          "y": 96,
+          "width": 172,
+          "height": 248,
+          "cornerRadius": 18,
+          "fill": "#22252E",
+          "stroke": { "fill": "#343845", "thickness": 1 },
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "video-cover",
+              "x": 10,
+              "y": 10,
+              "width": 152,
+              "height": 96,
+              "cornerRadius": 12,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "colors": [
+                  { "color": "#1F3A5F", "position": 0 },
+                  { "color": "#355F8A", "position": 1 }
+                ],
+                "angle": 140
+              },
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "video-play",
+                  "x": 58,
+                  "y": 30,
+                  "content": "▶",
+                  "fontSize": 28,
+                  "fill": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "video-label",
+              "x": 12,
+              "y": 118,
+              "content": "视频",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "800",
+              "fill": "#F3F4F6"
+            },
+            {
+              "type": "text",
+              "id": "video-sub",
+              "x": 12,
+              "y": 144,
+              "width": 148,
+              "content": "餐厅英语 · 第03集",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "600",
+              "fill": "#9AA0AE"
+            },
+            {
+              "type": "text",
+              "id": "video-progress-label",
+              "x": 12,
+              "y": 178,
+              "content": "今日进度 35%",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "700",
+              "fill": "#F26D5B"
+            },
+            {
+              "type": "rectangle",
+              "id": "video-bar-bg",
+              "x": 12,
+              "y": 204,
+              "width": 148,
+              "height": 8,
+              "cornerRadius": 999,
+              "fill": "#343845"
+            },
+            {
+              "type": "rectangle",
+              "id": "video-bar-fg",
+              "x": 12,
+              "y": 204,
+              "width": 52,
+              "height": 8,
+              "cornerRadius": 999,
+              "fill": "#F26D5B"
+            },
+            {
+              "type": "text",
+              "id": "video-cta",
+              "x": 12,
+              "y": 222,
+              "content": "继续看 ›",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "800",
+              "fill": "#F3F4F6"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "card-reading",
+          "name": "阅读",
+          "x": 202,
+          "y": 96,
+          "width": 172,
+          "height": 248,
+          "cornerRadius": 18,
+          "fill": "#22252E",
+          "stroke": { "fill": "#343845", "thickness": 1 },
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "reading-cover",
+              "x": 10,
+              "y": 10,
+              "width": 152,
+              "height": 96,
+              "cornerRadius": 12,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "colors": [
+                  { "color": "#3A2A1A", "position": 0 },
+                  { "color": "#8B5A2B", "position": 1 }
+                ],
+                "angle": 150
+              },
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "reading-cover-title",
+                  "x": 14,
+                  "y": 34,
+                  "width": 120,
+                  "content": "傲慢与偏见",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "800",
+                  "fill": "#FFF5E8"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "reading-label",
+              "x": 12,
+              "y": 118,
+              "content": "阅读",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "800",
+              "fill": "#F3F4F6"
+            },
+            {
+              "type": "text",
+              "id": "reading-sub",
+              "x": 12,
+              "y": 144,
+              "width": 148,
+              "content": "第 1 / 182 段 · ~8 分钟",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "600",
+              "fill": "#9AA0AE"
+            },
+            {
+              "type": "ellipse",
+              "id": "reading-ring-bg",
+              "x": 12,
+              "y": 176,
+              "width": 36,
+              "height": 36,
+              "fill": "#343845"
+            },
+            {
+              "type": "ellipse",
+              "id": "reading-ring-fg",
+              "x": 16,
+              "y": 180,
+              "width": 28,
+              "height": 28,
+              "fill": "#22252E",
+              "stroke": { "fill": "#F26D5B", "thickness": 3 }
+            },
+            {
+              "type": "text",
+              "id": "reading-pct",
+              "x": 56,
+              "y": 184,
+              "content": "全书 12%",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "700",
+              "fill": "#F26D5B"
+            },
+            {
+              "type": "text",
+              "id": "reading-cta",
+              "x": 12,
+              "y": 222,
+              "content": "继续读 ›",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "800",
+              "fill": "#F3F4F6"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "card-photo",
+          "name": "拍照识词",
+          "x": 16,
+          "y": 360,
+          "width": 172,
+          "height": 248,
+          "cornerRadius": 18,
+          "fill": "#22252E",
+          "stroke": { "fill": "#343845", "thickness": 1 },
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "photo-cover",
+              "x": 10,
+              "y": 10,
+              "width": 152,
+              "height": 96,
+              "cornerRadius": 12,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "colors": [
+                  { "color": "#1A2E28", "position": 0 },
+                  { "color": "#2F6B5C", "position": 1 }
+                ],
+                "angle": 145
+              },
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "ocr-box-1",
+                  "x": 18,
+                  "y": 28,
+                  "width": 72,
+                  "height": 18,
+                  "cornerRadius": 4,
+                  "fill": "#00000000",
+                  "stroke": { "fill": "#3DDB7A", "thickness": 2 }
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ocr-box-2",
+                  "x": 58,
+                  "y": 54,
+                  "width": 56,
+                  "height": 18,
+                  "cornerRadius": 4,
+                  "fill": "#00000000",
+                  "stroke": { "fill": "#3DDB7A", "thickness": 2 }
+                },
+                {
+                  "type": "text",
+                  "id": "ocr-word-1",
+                  "x": 22,
+                  "y": 29,
+                  "content": "MENU",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "800",
+                  "fill": "#E8FFF2"
+                },
+                {
+                  "type": "text",
+                  "id": "ocr-word-2",
+                  "x": 62,
+                  "y": 55,
+                  "content": "OPEN",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "800",
+                  "fill": "#E8FFF2"
+                },
+                {
+                  "type": "text",
+                  "id": "cam-icon",
+                  "x": 118,
+                  "y": 10,
+                  "content": "📷",
+                  "fontSize": 18
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "photo-label",
+              "x": 12,
+              "y": 118,
+              "content": "拍照识词",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "800",
+              "fill": "#F3F4F6"
+            },
+            {
+              "type": "text",
+              "id": "photo-sub",
+              "x": 12,
+              "y": 144,
+              "width": 148,
+              "content": "拍实景英文，框选收藏",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "600",
+              "fill": "#9AA0AE"
+            },
+            {
+              "type": "text",
+              "id": "photo-stat-1",
+              "x": 12,
+              "y": 182,
+              "content": "今日 3 张",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "800",
+              "fill": "#3DDB7A"
+            },
+            {
+              "type": "text",
+              "id": "photo-stat-2",
+              "x": 12,
+              "y": 204,
+              "content": "收藏 8 词",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "800",
+              "fill": "#F3F4F6"
+            },
+            {
+              "type": "text",
+              "id": "photo-cta",
+              "x": 12,
+              "y": 226,
+              "content": "去拍照 ›",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "800",
+              "fill": "#F26D5B"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "card-vocab",
+          "name": "背单词",
+          "x": 202,
+          "y": 360,
+          "width": 172,
+          "height": 248,
+          "cornerRadius": 18,
+          "fill": "#22252E",
+          "stroke": { "fill": "#343845", "thickness": 1 },
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "vocab-cover",
+              "x": 10,
+              "y": 10,
+              "width": 152,
+              "height": 96,
+              "cornerRadius": 12,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "colors": [
+                  { "color": "#2A2140", "position": 0 },
+                  { "color": "#5640A0", "position": 1 }
+                ],
+                "angle": 155
+              },
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "vocab-cover-title",
+                  "x": 14,
+                  "y": 34,
+                  "width": 120,
+                  "content": "四级核心词",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "800",
+                  "fill": "#F7F4FF"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "vocab-label",
+              "x": 12,
+              "y": 118,
+              "content": "背单词",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "800",
+              "fill": "#F3F4F6"
+            },
+            {
+              "type": "text",
+              "id": "vocab-sub",
+              "x": 12,
+              "y": 144,
+              "width": 148,
+              "content": "新词 12/20 · 复习 8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "600",
+              "fill": "#9AA0AE"
+            },
+            {
+              "type": "text",
+              "id": "vocab-progress-label",
+              "x": 12,
+              "y": 178,
+              "content": "今日配额 60%",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "700",
+              "fill": "#F26D5B"
+            },
+            {
+              "type": "rectangle",
+              "id": "vocab-bar-bg",
+              "x": 12,
+              "y": 204,
+              "width": 148,
+              "height": 8,
+              "cornerRadius": 999,
+              "fill": "#343845"
+            },
+            {
+              "type": "rectangle",
+              "id": "vocab-bar-fg",
+              "x": 12,
+              "y": 204,
+              "width": 88,
+              "height": 8,
+              "cornerRadius": 999,
+              "fill": "#F26D5B"
+            },
+            {
+              "type": "text",
+              "id": "vocab-cta",
+              "x": 12,
+              "y": 222,
+              "content": "去背词 ›",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "800",
+              "fill": "#F3F4F6"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "x": 20,
+          "y": 628,
+          "width": 350,
+          "content": "布局：上栏 视频 | 阅读 · 下栏 拍照识词 | 背单词。阅读进度环约 36px。确认后落地 Flutter。",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#7A8194"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=390" />
+  <title>今日学习 · 两栏四模块预览</title>
+  <style>
+    :root {
+      --bg: #16181e;
+      --card: #22252e;
+      --border: #343845;
+      --text: #f3f4f6;
+      --muted: #9aa0ae;
+      --coral: #f26d5b;
+      --green: #3ddb7a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "PingFang SC", "Noto Sans SC", sans-serif;
+      background: #0e0f12;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+    .phone {
+      width: 390px;
+      background: var(--bg);
+      border-radius: 28px;
+      padding: 20px 16px 28px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    }
+    .eyebrow { color: var(--coral); font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .title { font-size: 24px; font-weight: 800; margin: 0; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      min-height: 248px;
+    }
+    .cover {
+      height: 96px;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .video { background: linear-gradient(140deg, #1f3a5f, #355f8a); }
+    .reading { background: linear-gradient(150deg, #3a2a1a, #8b5a2b); justify-content: flex-start; padding-left: 14px; }
+    .photo { background: linear-gradient(145deg, #1a2e28, #2f6b5c); align-items: flex-start; justify-content: flex-start; padding: 12px; }
+    .vocab { background: linear-gradient(155deg, #2a2140, #5640a0); justify-content: flex-start; padding-left: 14px; }
+    .play {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(255,255,255,.2); display: grid; place-items: center; font-size: 16px;
+    }
+    .ocr-box {
+      display: inline-block; border: 2px solid var(--green); border-radius: 4px;
+      padding: 2px 6px; font-size: 11px; font-weight: 800; color: #e8fff2; margin: 4px 0;
+    }
+    .label { font-size: 16px; font-weight: 800; margin: 0 0 6px; }
+    .sub { font-size: 12px; color: var(--muted); font-weight: 600; margin: 0 0 14px; min-height: 32px; }
+    .progress { color: var(--coral); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .bar { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .bar > i { display: block; height: 100%; background: var(--coral); }
+    .ring-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .ring {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: conic-gradient(var(--coral) 12%, var(--border) 0);
+      display: grid; place-items: center;
+    }
+    .ring::after {
+      content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--card);
+    }
+    .stat { font-size: 13px; font-weight: 800; margin: 0 0 6px; }
+    .stat.green { color: var(--green); }
+    .cta { font-size: 13px; font-weight: 800; margin: 0; }
+    .cta.coral { color: var(--coral); }
+    .note { margin-top: 18px; font-size: 11px; color: #7a8194; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="frame">
+    <div class="eyebrow">接着昨天的内容继续</div>
+    <div class="header">
+      <h1 class="title">今日学习 ▾</h1>
+      <span class="chip">📘 选择词书</span>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="cover video"><div class="play">▶</div></div>
+        <p class="label">视频</p>
+        <p class="sub">餐厅英语 · 第03集</p>
+        <div class="progress">今日进度 35%</div>
+        <div class="bar"><i style="width:35%"></i></div>
+        <p class="cta">继续看 ›</p>
+      </section>
+      <section class="card">
+        <div class="cover reading">傲慢与偏见</div>
+        <p class="label">阅读</p>
+        <p class="sub">第 1 / 182 段 · ~8 分钟</p>
+        <div class="ring-row">
+          <div class="ring" aria-hidden="true"></div>
+          <div class="progress" style="margin:0">全书 12%</div>
+        </div>
+        <p class="cta">继续读 ›</p>
+      </section>
+      <section class="card">
+        <div class="cover photo">
+          <div>
+            <div class="ocr-box">MENU</div><br />
+            <div class="ocr-box">OPEN</div>
+          </div>
+        </div>
+        <p class="label">拍照识词</p>
+        <p class="sub">拍实景英文，框选收藏</p>
+        <p class="stat green">今日 3 张</p>
+        <p class="stat">收藏 8 词</p>
+        <p class="cta coral">去拍照 ›</p>
+      </section>
+      <section class="card">
+        <div class="cover vocab">四级核心词</div>
+        <p class="label">背单词</p>
+        <p class="sub">新词 12/20 · 复习 8</p>
+        <div class="progress">今日配额 60%</div>
+        <div class="bar"><i style="width:60%"></i></div>
+        <p class="cta">去背词 ›</p>
+      </section>
+    </div>
+    <p class="note">上栏：视频 | 阅读 · 下栏：拍照识词 | 背单词。阅读进度环约 36px。确认后落地 Flutter。</p>
+  </div>
+</body>
+</html>
