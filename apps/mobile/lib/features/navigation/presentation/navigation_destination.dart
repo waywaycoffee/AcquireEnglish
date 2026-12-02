@@ -58,9 +58,11 @@ enum AppNavDestination {
     route: '/ai-tutor',
     label: '伴读',
     title: '伴读',
-    subtitle: '针对当前视频 / 小说 / 绘本的交流与出题（状态机），不是整节口语课。',
+    subtitle: '系统数字人悬浮球：伴学 / 精讲；本页为深链素材中枢，不在左侧栏。',
     icon: Icons.psychology_outlined,
     activeIcon: Icons.psychology_rounded,
+    showInNav: false,
+    showInBottomNav: false,
   ),
   privateTutor(
     route: '/private-tutor',
@@ -207,7 +209,8 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习、视频、口语、阅读、背词、伴读、私教、漫剧、绘本、应试、游戏、社区、成长.
+  /// Primary left-rail: 学习、视频、口语、阅读、背词、私教、漫剧、绘本、应试、游戏、社区、成长.
+  /// 伴读 is a system floating DH ball (not a rail module); `/ai-tutor*` stays deep-link.
   /// 「成长」内页签：情景记忆 · 成长可视化（原「历史」并入成长）。
   /// 学习/推荐/配置 are in-page tabs on `/home` (not separate rail items).
   /// Footer 我的 stays outside this list.
@@ -218,7 +221,6 @@ enum AppNavDestination {
         oralCoach,
         reading,
         words,
-        aiTutor,
         privateTutor,
         serialManga,
         tapReading,

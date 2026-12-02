@@ -8,6 +8,7 @@ import 'package:hive_ce/hive.dart';
 import '../../../constants/endpoints.dart';
 import '../../../constants/env_config.dart';
 import '../../../data/repository/network_repository.dart';
+import '../../ai_tutor/presentation/companion_ball_controller.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../shared/domain/subtitle_letter_case.dart';
@@ -1337,6 +1338,8 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
     'bilibiliUserId': state.bilibiliUserId,
     'digitalHumanId': state.digitalHumanId,
     'cartoonDigitalHuman': state.cartoonDigitalHuman,
+    // Non-secret companion teach policy (伴学 / 精讲 / off).
+    ...ref.read(companionBallProvider.notifier).toSyncJson(),
     // Device-local keys intentionally omitted: cloudApiBaseUrl,
     // voicePracticeServerUrl, oralCoachServerUrl (often LAN).
   };
@@ -1416,6 +1419,7 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
       oralCoachServerUrl: state.oralCoachServerUrl,
     );
     state = loaded;
+    ref.read(companionBallProvider.notifier).applyFromSyncJson(json);
     _persist(scheduleSync: false);
   }
 

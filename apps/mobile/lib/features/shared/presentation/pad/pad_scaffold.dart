@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../ai_tutor/presentation/companion_digital_human_ball.dart';
 import '../../../ear_grind/data/ear_grind_controller.dart';
 import '../../../ear_grind/presentation/widgets/ear_grind_floating_cd.dart';
 import '../../../navigation/presentation/app_nav_rail.dart';
@@ -145,6 +146,7 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
       children: <Widget>[
         scaffold,
         const EarGrindFloatingCd(),
+        const CompanionDigitalHumanBall(),
         if (tourActive) const FeatureTourOverlay(),
       ],
     );

@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../ai_tutor/presentation/companion_ball_controller.dart';
+import '../../ai_tutor/presentation/companion_proactive_teach.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/oral_coach_pipeline_client.dart';
@@ -36,6 +38,9 @@ class ReadingDigitalHumanBallHost extends ConsumerStatefulWidget {
     required this.doc,
     required this.child,
     this.focusedSentence = '',
+    this.pagePassage = '',
+    this.onPauseForTeach,
+    this.onResumeAfterTeach,
     this.onPreparePageQuiz,
     this.onOpenPageQuiz,
     super.key,
@@ -44,6 +49,12 @@ class ReadingDigitalHumanBallHost extends ConsumerStatefulWidget {
   final ReadingDoc doc;
   final Widget child;
   final String focusedSentence;
+  /// Current page (or doc window) for banxue / immersive launch.
+  final String pagePassage;
+  /// Pause TTS before teach (e.g. reader `_pauseReadingForLookup`).
+  final Future<void> Function()? onPauseForTeach;
+  /// Resume TTS after 懂了/停止讲解 when teach was started during continuous read.
+  final Future<void> Function()? onResumeAfterTeach;
   /// Build quiz while the companion sheet stays open.
   final Future<ReadingPageQuizBundle?> Function()? onPreparePageQuiz;
   /// Called after the sheet closes with a ready quiz bundle.
@@ -58,8 +69,68 @@ class _ReadingDigitalHumanBallHostState
     extends ConsumerState<ReadingDigitalHumanBallHost> {
   Offset _offset = const Offset(18, 140);
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _syncGlobalFocus());
+  }
+
+  @override
+  void didUpdateWidget(covariant ReadingDigitalHumanBallHost oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.doc.id != widget.doc.id ||
+        oldWidget.focusedSentence != widget.focusedSentence) {
+      _syncGlobalFocus();
+    }
+  }
+
+  void _syncGlobalFocus() {
+    if (!mounted) return;
+    if (!ref.read(companionBallEnabledProvider)) return;
+    ref.read(companionBallProvider.notifier).rememberFocus(
+          materialType: 'reading',
+          materialId: widget.doc.id,
+          title: widget.doc.title,
+          excerpt: widget.focusedSentence,
+        );
+  }
+
+  ImmersiveTutorLaunchContext _readingLaunch() {
+    final String passage = widget.pagePassage.trim().isNotEmpty
+        ? widget.pagePassage.trim()
+        : widget.doc.plainText.trim();
+    final String window = passage.length > 2400
+        ? '${passage.substring(0, 2400)}…'
+        : passage;
+    return ImmersiveTutorLaunchContext.fromReading(
+      docId: widget.doc.id,
+      focusedSentence: widget.focusedSentence,
+      pageOrDocPassage: window,
+    );
+  }
+
+  Future<void> _openBanxueTeach() async {
+    final ImmersiveTutorLaunchContext launch = _readingLaunch();
+    if (launch.contextExcerpt.trim().isEmpty) return;
+    final Future<void> Function()? pause = widget.onPauseForTeach;
+    await openBanxueTeachForReading(
+      context,
+      ref,
+      launch: launch,
+      pauseReading: () async {
+        if (pause != null) await pause();
+      },
+      resumeReading: widget.onResumeAfterTeach,
+      force: true,
+    );
+  }
+
   Future<void> _openSheet() async {
     if (!mounted) return;
+    if (ref.read(companionBallProvider).mode.shouldProactiveTeach) {
+      await _openBanxueTeach();
+      return;
+    }
     final String? action = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: AppDesignTokens.appWhite,
@@ -154,18 +225,13 @@ class _ReadingDigitalHumanBallHostState
       return;
     }
     if (action == 'tutor') {
-      final String passage = widget.doc.plainText.trim();
-      final String window = passage.length > 2400
-          ? '${passage.substring(0, 2400)}…'
-          : passage;
+      final Future<void> Function()? pause = widget.onPauseForTeach;
+      if (pause != null) await pause();
+      if (!mounted) return;
       await openImmersiveTutorOrGrammar(
         context,
         ref,
-        launch: ImmersiveTutorLaunchContext.fromReading(
-          docId: widget.doc.id,
-          focusedSentence: widget.focusedSentence,
-          pageOrDocPassage: window,
-        ),
+        launch: _readingLaunch(),
         episodeId: 'reading:${widget.doc.id}',
         asSheet: true,
       );
@@ -219,9 +285,15 @@ class _ReadingDigitalHumanBallHostState
 
   @override
   Widget build(BuildContext context) {
+    final bool globalBallOn = ref.watch(companionBallEnabledProvider);
     final DigitalHumanPersona persona =
         ref.watch(learningSettingsProvider).selectedDigitalHuman;
     final String avatar = persona.assetPath;
+
+    // Avoid double orbs when the system companion ball is enabled.
+    if (globalBallOn) {
+      return widget.child;
+    }
 
     return Stack(
       fit: StackFit.expand,

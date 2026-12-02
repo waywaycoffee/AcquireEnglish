@@ -20,8 +20,11 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../words/presentation/word_clip_launch.dart';
 import '../domain/companion_mode.dart';
+import '../domain/companion_teach_policy.dart';
+import '../domain/companion_voice_intent.dart';
 import '../domain/tutor_focus_material.dart';
 import '../domain/tutor_reply_audio.dart';
+import 'companion_proactive_teach.dart';
 import 'immersive_tutor_launch.dart';
 import 'tutor_audio_overview_sheet.dart';
 import 'tutor_papermorph_screen.dart';
@@ -47,6 +50,8 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
     this.timeSeconds,
     this.autoExplain = false,
     this.embedded = false,
+    this.proactiveTeach = false,
+    this.explainPrompt = '',
     super.key,
   });
 
@@ -68,6 +73,12 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
 
   /// When true (in-player / in-reader sheet), hide nav rail and show「返回素材」.
   final bool embedded;
+
+  /// 伴学：auto-explain knowledge points; honor 懂了 / 停止讲解.
+  final bool proactiveTeach;
+
+  /// Override auto-explain prompt (defaults to [kBanxueExplainPrompt]).
+  final String explainPrompt;
 
   @override
   ConsumerState<AiTutorSessionScreen> createState() =>
@@ -91,6 +102,11 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     '再讲细一点',
     '给我举个例子',
   ];
+  static const List<String> _banxueQuickReplies = <String>[
+    '懂了',
+    '再讲细一点',
+    '给我举个例子',
+  ];
   bool _voiceDialogue = true;
   /// `cn_teacher` | `native_teacher`
   String _tutorVoiceStyle = 'cn_teacher';
@@ -102,6 +118,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   final TutorReplyAudio _replyAudio = TutorReplyAudio();
   bool _tutorSpeaking = false;
   bool _stagePaused = false;
+  CompanionVoiceIntent? _lastVoiceIntent;
   int _nodeIndex = 2;
   static const int _nodeTotal = 4;
   late final String _contextExcerpt;
@@ -145,6 +162,11 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       _companionMode = CompanionMode.askAnytime;
     }
     _askMode = _companionMode.isAskAnytime || _contextExcerpt.isNotEmpty;
+    if (widget.proactiveTeach) {
+      _askMode = true;
+      _companionMode = CompanionMode.askAnytime;
+      _quickReplies = _banxueQuickReplies;
+    }
     // Stage hardcodes speaking/listening false for this pane — a forever
     // pulse ticker only burned frames rebuilding the idle cartoon atlas.
     _pulse = AnimationController(
@@ -155,6 +177,18 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_boot());
     });
+  }
+
+  void _stopTeachAndClose() {
+    unawaited(_replyAudio.stop());
+    if (!mounted) return;
+    if (widget.embedded && Navigator.of(context).canPop()) {
+      Navigator.of(context).pop(CompanionTeachSessionResult.stopped);
+      return;
+    }
+    if (context.canPop()) {
+      context.pop(CompanionTeachSessionResult.stopped);
+    }
   }
 
   @override
@@ -212,7 +246,12 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     });
 
     if (widget.autoExplain && _contextExcerpt.isNotEmpty) {
-      await _send('请用中文简要讲解这句，并给一个生活例句。');
+      final String prompt = widget.explainPrompt.trim().isNotEmpty
+          ? widget.explainPrompt.trim()
+          : (widget.proactiveTeach
+              ? kBanxueExplainPrompt
+              : '请用中文简要讲解这句，并给一个生活例句。');
+      await _send(prompt);
     } else if (!_askMode) {
       await Future<void>.delayed(const Duration(milliseconds: 350));
       if (!mounted) return;
@@ -301,10 +340,31 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   Future<void> _send([String? preset]) async {
     final String text = (preset ?? _input.text).trim();
     if (text.isEmpty || _busy) return;
+    final CompanionVoiceIntent intent = parseCompanionVoiceIntent(text);
+    if (widget.proactiveTeach && intent.endsTeachSession) {
+      setState(() {
+        _lastVoiceIntent = intent;
+        _turns.add(_ChatTurn(role: 'user', text: text));
+        _turns.add(
+          const _ChatTurn(
+            role: 'assistant',
+            text: '好的，先停在这里。继续看素材吧～',
+          ),
+        );
+      });
+      _input.clear();
+      _scrollToEnd();
+      await Future<void>.delayed(const Duration(milliseconds: 280));
+      if (mounted) _stopTeachAndClose();
+      return;
+    }
+    final String message =
+        (widget.proactiveTeach ? intent.teachPromptOverride : null) ?? text;
     setState(() {
       _busy = true;
       _askMode = true;
       _companionMode = CompanionMode.askAnytime;
+      _lastVoiceIntent = intent;
       _turns.add(_ChatTurn(role: 'user', text: text));
     });
     _input.clear();
@@ -322,7 +382,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
 
     try {
       final Map<String, dynamic> res = await _loop().askTutor(
-        message: text,
+        message: message,
         sessionId: _tutorSessionId ?? '',
         materialId: _focus.materialId,
         materialType: _focus.materialType,
@@ -365,7 +425,12 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
             text: reply.isEmpty ? '评测服务暂未开通，请稍后重试。' : reply,
           ),
         );
-        _quickReplies = followups;
+        _quickReplies = widget.proactiveTeach
+            ? <String>[
+                '懂了',
+                ...followups.where((String s) => !isCompanionStopPhrase(s)),
+              ].take(3).toList(growable: false)
+            : followups;
         _busy = false;
       });
       final String audioB64 = '${res['audio_base64'] ?? ''}'.trim();
@@ -856,11 +921,22 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                       ],
                     ),
                   ),
+                  if (widget.proactiveTeach)
+                    TextButton(
+                      onPressed: _stopTeachAndClose,
+                      child: Text(
+                        '停止讲解',
+                        style: TextStyle(
+                          color: AppDesignTokens.dangerText,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
                   if (widget.embedded)
                     TextButton(
                       onPressed: () {
                         if (context.canPop()) {
-                          context.pop();
+                          context.pop(CompanionTeachSessionResult.dismissed);
                         }
                       },
                       child: Text(
@@ -887,6 +963,13 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                   nodeIndex: _nodeIndex,
                   nodeTotal: _nodeTotal,
                   paused: _stagePaused,
+                  motion: companionCoachMotion(
+                    recording: _recording,
+                    tutorSpeaking: _tutorSpeaking,
+                    thinking: _busy && !_tutorSpeaking && !_recording,
+                    lastIntent: _lastVoiceIntent,
+                  ),
+                  expressionLabel: widget.proactiveTeach || widget.embedded,
                   onTogglePause: () {
                     setState(() => _stagePaused = !_stagePaused);
                   },
@@ -1384,9 +1467,11 @@ class _DhStage extends StatelessWidget {
     required this.nodeIndex,
     required this.nodeTotal,
     required this.paused,
+    required this.motion,
     required this.onTogglePause,
     required this.onShadow,
     required this.onBoardFallback,
+    this.expressionLabel = false,
   });
 
   final Animation<double> pulse;
@@ -1397,6 +1482,8 @@ class _DhStage extends StatelessWidget {
   final int nodeIndex;
   final int nodeTotal;
   final bool paused;
+  final CoachMotion motion;
+  final bool expressionLabel;
   final VoidCallback onTogglePause;
   final VoidCallback onShadow;
   final VoidCallback onBoardFallback;
@@ -1405,6 +1492,12 @@ class _DhStage extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool useCartoon =
         cartoonEnabled && persona.hasCartoonAtlas && !paused;
+    final CoachMotion liveMotion = paused ? CoachMotion.idle : motion;
+    final String stageLabel = paused
+        ? '已暂停 · $personaName'
+        : (expressionLabel || useCartoon
+            ? '$personaName · 伴读表情'
+            : personaName);
     return AspectRatio(
       aspectRatio: 16 / 10,
       child: ClipRRect(
@@ -1414,19 +1507,18 @@ class _DhStage extends StatelessWidget {
           children: <Widget>[
             CoachAvatarStage(
               pulse: pulse,
-              speaking: false,
-              listening: false,
-              thinking: !paused,
-              label: paused
-                  ? '已暂停 · $personaName'
-                  : (useCartoon
-                      ? '$personaName · 数字人'
-                      : personaName),
+              speaking: liveMotion == CoachMotion.speaking,
+              listening: liveMotion == CoachMotion.listening,
+              thinking: liveMotion == CoachMotion.thinking,
+              encouraging: liveMotion == CoachMotion.encouraging,
+              label: stageLabel,
               imageAsset: persona.assetPath,
               spriteAsset:
                   useCartoon ? persona.cartoonAssetPath : null,
               displayName: personaName,
-              mouth: CoachViseme.closed,
+              mouth: liveMotion == CoachMotion.speaking
+                  ? CoachViseme.open
+                  : CoachViseme.closed,
             ),
             Positioned(
               left: 16,
@@ -1441,7 +1533,9 @@ class _DhStage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    '精讲节点 $nodeIndex/$nodeTotal · 共用素材 ${focus.materialId}',
+                    expressionLabel
+                        ? '伴读表情 · 素材 ${focus.materialId}'
+                        : '精讲节点 $nodeIndex/$nodeTotal · 共用素材 ${focus.materialId}',
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 12,

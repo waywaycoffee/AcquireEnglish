@@ -19,6 +19,9 @@ import '../../daily_review/data/word_encounter_store.dart';
 import '../../daily_review/presentation/foundation_media_video_sheet.dart';
 import '../../learning_modules/assessment_panel.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../ai_tutor/data/companion_teach_queue_store.dart';
+import '../../ai_tutor/presentation/companion_ball_controller.dart';
+import '../../ai_tutor/presentation/companion_proactive_teach.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../player/presentation/widgets/ai_grammar_analysis_sheet.dart';
 import '../../player/presentation/widgets/subtitle_chunk_highlight.dart';
@@ -129,6 +132,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   bool _playingRemote = false;
   bool _speakingSentence = false;
   bool _continuousPlaying = false;
+  /// When banxue teach stops with 懂了, restart continuous if it was on.
+  bool _resumeContinuousAfterTeach = false;
   bool _slowMode = false;
   bool _soeEnabled = false;
   ReadingTtsGender _ttsGender = ReadingTtsGender.female;
@@ -449,6 +454,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       unawaited(
         ref.read(offlineWordDictionaryProvider).ensureLoaded(),
       );
+      if (mounted) _registerCompanionMediaHost();
     });
     _readingTick = Timer.periodic(const Duration(seconds: 20), (_) {
       if (!mounted) return;
@@ -837,8 +843,43 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     }
   }
 
+  void _registerCompanionMediaHost() {
+    final CompanionMediaHostRegistry host =
+        ref.read(companionMediaHostRegistryProvider);
+    host.pauseReading = () => _pauseReadingForTeach(captureResume: true);
+    host.resumeReading = _resumeReadingAfterTeach;
+    host.currentReadingLaunch = () {
+      final String page = _pageText.trim();
+      final String focus = _focusedSentence.trim();
+      if (focus.isEmpty && page.isEmpty) return null;
+      return ImmersiveTutorLaunchContext.fromReading(
+        docId: widget.docId,
+        focusedSentence: focus,
+        pageOrDocPassage: page.isNotEmpty ? page : focus,
+      );
+    };
+  }
+
+  Future<void> _pauseReadingForTeach({bool captureResume = false}) async {
+    if (captureResume) {
+      _resumeContinuousAfterTeach = _continuousPlaying;
+    }
+    await _pauseReadingForLookup();
+  }
+
+  Future<void> _resumeReadingAfterTeach() async {
+    if (!_resumeContinuousAfterTeach || !mounted) return;
+    _resumeContinuousAfterTeach = false;
+    final ReadingDoc? doc = _liveDoc();
+    if (doc == null) return;
+    await _playContinuous(doc);
+  }
+
   @override
   void dispose() {
+    try {
+      ref.read(companionMediaHostRegistryProvider).clearReading();
+    } catch (_) {}
     _continuousGeneration += 1;
     if (_readingDone?.isCompleted == false) _readingDone!.complete();
     unawaited(_readingAudio?.stop());
@@ -1767,6 +1808,35 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     if (_speakingSentence && mounted) {
       setState(() => _speakingSentence = false);
     }
+    unawaited(_enqueueJingjiangReadingMoment());
+  }
+
+  /// 精讲模式: silently record current page/sentence (do not open teach sheet).
+  Future<void> _enqueueJingjiangReadingMoment() async {
+    final String focus = _focusedSentence.trim();
+    final String page = _pageText.trim();
+    if (focus.isEmpty && page.isEmpty) return;
+    final ImmersiveTutorLaunchContext launch =
+        ImmersiveTutorLaunchContext.fromReading(
+      docId: widget.docId,
+      focusedSentence: focus,
+      pageOrDocPassage: page.isNotEmpty ? page : focus,
+    );
+    final CompanionTeachPolicy policy = ref.read(companionBallProvider).mode;
+    final bool queued = await enqueueJingjiangIfEnabled(
+      account: companionTeachAccount().isNotEmpty
+          ? companionTeachAccount()
+          : ref.read(studyAccountProvider),
+      materialType: launch.materialType,
+      materialId: launch.materialId,
+      excerpt: launch.contextExcerpt,
+      passage: launch.contextPassage,
+      chinese: launch.chinese,
+      policy: policy,
+    );
+    if (queued) {
+      ref.read(companionBallProvider.notifier).syncPendingFromStore();
+    }
   }
 
   List<String> _sentencesForPageQuiz() {
@@ -2641,6 +2711,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
             child: _buildReaderLayout(doc, bg, fg, ReadingDigitalHumanBallHost(
         doc: doc,
         focusedSentence: _focusedSentence,
+        pagePassage: _pageText,
+        onPauseForTeach: () => _pauseReadingForTeach(captureResume: true),
+        onResumeAfterTeach: _resumeReadingAfterTeach,
         onPreparePageQuiz: () => _preparePageComprehensionQuiz(doc),
         onOpenPageQuiz: (ReadingPageQuizBundle bundle) =>
             _openPreparedPageQuiz(doc, bundle),

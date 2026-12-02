@@ -10,6 +10,7 @@ import 'package:hive_ce/hive.dart';
 
 import 'config/theme/theme_logic.dart';
 import 'config/theme/theme_ui_model.dart';
+import 'features/ai_tutor/presentation/companion_digital_human_ball.dart';
 import 'features/authentication/presentation/auth_session.dart';
 import 'features/ear_grind/data/ear_grind_controller.dart';
 import 'features/growth/presentation/growth_badge_host.dart';
@@ -308,7 +309,15 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                   child: GrowthBadgeHost(
                     child: OverlayPermissionHost(
                       child: VideoDownloadProgressHost(
-                        child: child ?? const SizedBox.shrink(),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: <Widget>[
+                            child ?? const SizedBox.shrink(),
+                            const CompanionDigitalHumanBall(
+                              surface: CompanionBallSurface.appShell,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

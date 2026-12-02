@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../ai_tutor/data/companion_teach_queue_store.dart';
+import '../../../ai_tutor/presentation/companion_ball_controller.dart';
+import '../../../ai_tutor/presentation/companion_jingjiang_batch.dart';
 import '../../../authentication/presentation/account_storage.dart';
 import '../../../community/data/english_browse_actions.dart';
 import '../../../daily_path/data/journey_reminder.dart';
@@ -539,6 +542,20 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
             TodayLearningStep.guidedOrTutor => '/ai-tutor',
             TodayLearningStep.photoChat => '/ai-tutor/photo',
           };
+          if (step == TodayLearningStep.guidedOrTutor &&
+              ref.read(companionBallProvider).mode.isJingjiang) {
+            final CompanionTeachQueueStore teachQueue =
+                CompanionTeachQueueStore(account, today);
+            if (teachQueue.canOfferBatch(store.studyPlan)) {
+              await offerJingjiangBatchIfReady(context, ref, forcePrompt: true);
+              if (!mounted || ref.read(studyAccountProvider) != account) {
+                return;
+              }
+              await _syncProgress(store);
+              if (!mounted || _nextLearningStep(store) == step) return;
+              continue;
+            }
+          }
           await context.push(route);
         }
         if (!mounted || ref.read(studyAccountProvider) != account) return;
@@ -1056,6 +1073,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                     done: plan.readingDone,
                   ),
                 ],
+                const JingjiangBatchHomeBanner(),
                 const SizedBox(height: 14),
                 Text(
                   store.learningOrder.map((TodayLearningStep step) => step.label).join(' → '),

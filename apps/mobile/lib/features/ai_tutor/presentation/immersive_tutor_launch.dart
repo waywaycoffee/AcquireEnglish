@@ -8,6 +8,7 @@ import '../../player/presentation/player_mock_state.dart';
 import '../../player/presentation/widgets/ai_grammar_analysis_sheet.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../domain/companion_teach_policy.dart';
 import 'ai_tutor_session_screen.dart';
 
 /// Context passed into ECS `tutor/ask` as immersive_reading / timed media.
@@ -199,12 +200,17 @@ Future<void> openImmersiveTutorOrGrammar(
 }
 
 /// Modal 伴读 session over the current player/reader (keeps material underneath).
-Future<void> showImmersiveTutorSheet(
+///
+/// When [proactiveTeach] is true (伴学), the session auto-explains knowledge
+/// points and can end via 懂了 / 停止讲解 → [CompanionTeachSessionResult.stopped].
+Future<CompanionTeachSessionResult?> showImmersiveTutorSheet(
   BuildContext context, {
   required ImmersiveTutorLaunchContext launch,
+  bool proactiveTeach = false,
+  String explainPrompt = '',
 }) {
   final double sheetHeight = MediaQuery.sizeOf(context).height * 0.88;
-  return showModalBottomSheet<void>(
+  return showModalBottomSheet<CompanionTeachSessionResult>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
@@ -224,6 +230,10 @@ Future<void> showImmersiveTutorSheet(
           timeSeconds: launch.timeSeconds,
           autoExplain: true,
           embedded: true,
+          proactiveTeach: proactiveTeach,
+          explainPrompt: explainPrompt.trim().isNotEmpty
+              ? explainPrompt.trim()
+              : (proactiveTeach ? kBanxueExplainPrompt : ''),
         ),
       );
     },
@@ -281,7 +291,7 @@ Future<String?> showCompanionAskChoiceSheet(BuildContext context) {
                   style: TextStyle(color: AppDesignTokens.textPrimary),
                 ),
                 subtitle: Text(
-                  '按住开口 · 数字人口语课堂',
+                  '按住开口 · 口语陪练课堂',
                   style: TextStyle(color: AppDesignTokens.textSecondary),
                 ),
                 onTap: () => Navigator.pop(ctx, 'oral'),

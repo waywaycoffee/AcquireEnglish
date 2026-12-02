@@ -15,7 +15,6 @@ void main() {
         '口语',
         '阅读',
         '背词',
-        '伴读',
         '私教',
         '漫剧',
         '绘本',
@@ -67,12 +66,13 @@ void main() {
     );
     expect(AppNavDestination.homeRecommend.showInNav, isFalse);
     expect(AppNavDestination.homeConfig.showInNav, isFalse);
-    expect(AppNavDestination.aiTutor.showInNav, isTrue);
+    expect(AppNavDestination.aiTutor.showInNav, isFalse);
     expect(
       AppNavDestination.sidebarRailDestinations
           .contains(AppNavDestination.aiTutor),
-      isTrue,
+      isFalse,
     );
+    expect(AppNavDestination.aiTutor.route, '/ai-tutor');
     expect(AppNavDestination.privateTutor.showInNav, isTrue);
     expect(
       AppNavDestination.sidebarRailDestinations
