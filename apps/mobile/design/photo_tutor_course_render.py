@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
-"""Companion course / 互动识词课 — Pencil confirm using USER fig2 background.
+"""Companion course / 互动识词课 — Pencil confirm on cleaned user scenery.
 
 CRITICAL: Do NOT redraw night-sky / trees / animals / clouds.
-Use the user's fig2 JPG as the background asset unchanged (cover-fit).
-Only overlay UI chrome; mask burned-in 「AI生成」 watermarks.
-Keep Acquire English / 爱快英语 as logo overlays.
-
-Background (canonical copy for mocks):
-  exports/photo-tutor-course/bg_night_sky_user.jpg
+Use cleaned plate `bg_companion_clean.jpg` (watermarks removed + 爱快英语 logo).
+Only overlay UI chrome in empty mid sky; keep cat/dog visible.
 
 Frames (390×844):
   00 styleboard — bg + tokens note
   01 lobby
-  02 teach     — mostly user's fig2 (watermark cleared) + collect ★
+  02 teach     — 收藏 ★ + short hook「从这棵树说起」
   03 score
   04 celebrate
 
@@ -23,23 +19,23 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
 PEN_PATH = ROOT / "photo_tutor_course.pen"
 EXPORT = ROOT / "exports" / "photo-tutor-course"
-USER_BG = EXPORT / "bg_night_sky_user.jpg"
-# Fallback path if copy missing (Cursor assets).
+CLEAN_BG = EXPORT / "bg_companion_clean.jpg"
+USER_BG_COPY = EXPORT / "bg_companion_user.jpg"
 USER_BG_SRC = Path(
     "/Users/way/.cursor/projects/Users-way-acquireEnglish/assets/"
-    "__2026-12-02_16.51.05-8659fbc8-86ea-4414-af29-d37cf7e2925a.jpg"
+    "__2026-12-02_17.29.12-cd42d395-032a-40ef-928a-77df1b613712.jpg"
 )
 ASSETS = ROOT.parent / "assets" / "img"
 LOGO_AE = ASSETS / "logo_ae.png"
+LOGO_LOCKUP = ASSETS / "logo_lockup.png"
 
 W, H = 390, 844
 
-# UI chrome tokens (overlay only — not painting the scenic base)
 CARD = "#14203A"
 CARD_GLOW = "#4AA8FF"
 LIME = "#B8F24A"
@@ -59,11 +55,6 @@ def hex_rgb(h: str) -> tuple[int, int, int]:
     if len(h) == 8:
         h = h[:6]
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
-
-
-def hex_rgba(h: str, a: int = 255) -> tuple[int, int, int, int]:
-    r, g, b = hex_rgb(h)
-    return (r, g, b, a)
 
 
 def font(size: int, bold: bool = False) -> ImageFont.ImageFont:
@@ -108,19 +99,17 @@ def draw_star(draw, cx, cy, r=5, fill=STAR, points=5):
     draw.polygon(coords, fill=hex_rgb(fill))
 
 
-def ensure_user_bg() -> Path:
-    if USER_BG.exists():
-        return USER_BG
-    if USER_BG_SRC.exists():
-        EXPORT.mkdir(parents=True, exist_ok=True)
-        Image.open(USER_BG_SRC).convert("RGB").save(USER_BG, quality=95)
-        return USER_BG
-    raise FileNotFoundError(f"User fig2 background missing: {USER_BG}")
+def ensure_clean_bg() -> Path:
+    if CLEAN_BG.exists():
+        return CLEAN_BG
+    raise FileNotFoundError(
+        f"Missing cleaned bg {CLEAN_BG}. Run watermark clean first."
+    )
 
 
 def load_user_bg() -> Image.Image:
-    """Cover-fit user's fig2 into 390×844 — no scene redraw."""
-    src = Image.open(ensure_user_bg()).convert("RGB")
+    """Cover-fit cleaned companion plate into 390×844 — no scene redraw."""
+    src = Image.open(ensure_clean_bg()).convert("RGB")
     sw, sh = src.size
     scale = max(W / sw, H / sh)
     nw, nh = int(sw * scale + 0.5), int(sh * scale + 0.5)
@@ -130,30 +119,15 @@ def load_user_bg() -> Image.Image:
     return resized.crop((left, top, left + W, top + H))
 
 
-def mask_ai_watermark(img: Image.Image) -> Image.Image:
-    """Cover burned-in watermarks with nearby pixels — no scene redraw."""
-    out = img.copy()
-    d = ImageDraw.Draw(out)
-    # Top-left 「AI生成」
-    sky = out.getpixel((56, 48))
-    d.rectangle((0, 0, 86, 28), fill=sky)
-    # Bottom-right 「千问」 badge on fig2
-    grass = out.getpixel((W - 90, H - 40))
-    d.ellipse((W - 78, H - 78, W - 8, H - 12), fill=grass)
-    edge = out.crop((W - 90, H - 90, W, H)).filter(ImageFilter.GaussianBlur(2.0))
-    out.paste(edge, (W - 90, H - 90))
-    return out
-
-
 def paste_logo_overlay(img: Image.Image, xy=(12, 36), size=32) -> Image.Image:
-    """Keep Acquire English / 爱快英语 as UI overlays (may cover fig2 AQ)."""
+    """UI chrome brand lockup (covers plate when panels obscure baked logo)."""
     base = img.convert("RGBA")
-    if LOGO_AE.exists():
-        mark = Image.open(LOGO_AE).convert("RGBA").resize((size, size), Image.Resampling.LANCZOS)
-        # Soft plate so logo reads on busy sky without redrawing scenery.
+    mark_path = LOGO_AE if LOGO_AE.exists() else LOGO_LOCKUP
+    if mark_path.exists():
+        mark = Image.open(mark_path).convert("RGBA").resize((size, size), Image.Resampling.LANCZOS)
         plate = Image.new("RGBA", (size + 118, size + 8), (0, 0, 0, 0))
         pd = ImageDraw.Draw(plate)
-        pd.rounded_rectangle((0, 0, size + 114, size + 6), radius=10, fill=(20, 12, 48, 140))
+        pd.rounded_rectangle((0, 0, size + 114, size + 6), radius=10, fill=(20, 12, 48, 150))
         base.alpha_composite(plate, dest=(xy[0] - 4, xy[1] - 2))
         base.alpha_composite(mark, dest=xy)
     d = ImageDraw.Draw(base)
@@ -163,7 +137,6 @@ def paste_logo_overlay(img: Image.Image, xy=(12, 36), size=32) -> Image.Image:
 
 
 def soft_panel(img: Image.Image, box, radius=22, fill=CARD, outline=CARD_GLOW, alpha=220) -> Image.Image:
-    """Semi-opaque UI panel over user bg (covers burned-in teach card when needed)."""
     x0, y0, x1, y1 = box
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
@@ -189,9 +162,7 @@ def sticker_chip(draw, x, y, label, *, fill=PILL, text_c=TEXT, pad_x=12, h=26, f
 
 
 def base_scene() -> Image.Image:
-    img = load_user_bg()
-    img = mask_ai_watermark(img)
-    return img
+    return load_user_bg()
 
 
 # ───────────────────────── Frames ─────────────────────────
@@ -199,173 +170,167 @@ def base_scene() -> Image.Image:
 
 def frame_styleboard() -> Image.Image:
     img = base_scene()
-    # Dim center so tokens read; keep sky/animals visible at edges.
-    img = soft_panel(img, (16, 80, W - 16, 520), radius=24, fill="#1A1040", outline=LAVENDER, alpha=200)
+    # Mid-sky panel only — leave top trees + bottom animals peeking.
+    img = soft_panel(img, (16, 150, W - 16, 520), radius=24, fill="#1A1040", outline=LAVENDER, alpha=200)
     d = ImageDraw.Draw(img)
-    img = paste_logo_overlay(img, (14, 40), 34)
-    d = ImageDraw.Draw(img)
-    txt(d, (W // 2, 110), "伴学课程 · 视觉系统", font(16, True), LIME, anchor="mm")
-    txt(d, (W // 2, 134), "底图 = 用户 fig2（未重绘）", font(12, True), CYAN, anchor="mm")
+    txt(d, (W // 2, 178), "伴学课程 · 视觉系统", font(16, True), LIME, anchor="mm")
+    txt(d, (W // 2, 202), "底图已去水印 + 爱快英语 logo", font(11, True), CYAN, anchor="mm")
     lines = [
         "· 夜空 / 云 / 树 / 猫狗 = 用户原图",
         "· 仅叠 UI 框、按钮、收藏 ★",
-        "· 遮罩去掉 AI生成 水印",
-        "· 保留 Acquire English / 爱快英语",
+        "· 已去「AI生成」「千问」水印",
+        "· 左上 爱快英语 · 底 Acquire English",
         "· 钩子精简：从这棵树说起",
     ]
-    y = 170
+    y = 236
     for line in lines:
         txt(d, (36, y), line, font(12), TEXT)
         y += 28
     swatches = [(LIME, "lime"), (CYAN, "cyan"), (GOLD, "star"), (MINT_BTN, "CTA")]
     x = 36
     for col, name in swatches:
-        rr(d, (x, 340, x + 64, 388), 12, col)
-        txt(d, (x + 32, 400), name, font(10), MUTED, anchor="mm")
+        rr(d, (x, 400, x + 64, 448), 12, col)
+        txt(d, (x + 32, 460), name, font(10), MUTED, anchor="mm")
         x += 80
     return img
 
 
 def frame_lobby() -> Image.Image:
     img = base_scene()
-    # Cover burned-in teach chrome; keep sky + footer animals.
-    img = soft_panel(img, (14, 70, W - 14, 640), radius=26, fill="#160E38", outline=CARD_GLOW, alpha=210)
+    img = soft_panel(img, (14, 130, W - 14, 620), radius=26, fill="#160E38", outline=CARD_GLOW, alpha=205)
     d = ImageDraw.Draw(img)
     img = paste_logo_overlay(img, (14, 40), 32)
     d = ImageDraw.Draw(img)
-    txt(d, (W // 2, 88), "互动识词课", font(18, True), TEXT, anchor="mm")
-    rr(d, (W // 2 - 96, 108, W // 2 + 96, 128), 10, PILL)
-    txt(d, (W // 2, 118), "认物 → 精讲 → 跟读", font(10, True), CYAN, anchor="mm")
+    txt(d, (W // 2, 152), "互动识词课", font(18, True), TEXT, anchor="mm")
+    rr(d, (W // 2 - 96, 172, W // 2 + 96, 192), 10, PILL)
+    txt(d, (W // 2, 182), "认物 → 精讲 → 跟读", font(10, True), CYAN, anchor="mm")
 
-    # Circular cut of teacher already in bg — draw ring cue only at upper center
-    # without replacing the face art if still faintly visible under panel.
-    d.ellipse((W // 2 - 54, 148, W // 2 + 54, 256), outline=hex_rgb(CYAN), width=3)
-    txt(d, (W // 2, 268), "老师准备好了", font(11, True), MUTED, anchor="mm")
+    d.ellipse((W // 2 - 54, 210, W // 2 + 54, 318), outline=hex_rgb(CYAN), width=3)
+    txt(d, (W // 2, 332), "老师准备好了", font(11, True), MUTED, anchor="mm")
 
-    rr(d, (28, 290, W - 28, 400), 18, CARD, CARD_GLOW, 2)
-    txt(d, (44, 304), "照片里的词（点词收藏 ★）", font(12, True), CYAN)
+    rr(d, (28, 350, W - 28, 460), 18, CARD, CARD_GLOW, 2)
+    txt(d, (44, 364), "照片里的词（点词收藏 ★）", font(12, True), CYAN)
     x = 40
     for lab, outline in (("tree ★", LIME), ("bush", CYAN), ("jeans", LAVENDER)):
-        w = sticker_chip(d, x, 336, lab, pad_x=12, h=28, fsize=12, outline=outline)
-        x += w + 8
-    txt(d, (44, 376), "收藏进生词本 · 勾选后开课", font(11), MUTED)
+        wchip = sticker_chip(d, x, 396, lab, pad_x=12, h=28, fsize=12, outline=outline)
+        x += wchip + 8
+    txt(d, (44, 436), "收藏进生词本 · 勾选后开课", font(11), MUTED)
 
-    rr(d, (28, 418, W - 28, 500), 16, CARD, LAVENDER, 1)
-    txt(d, (44, 434), "上课老师", font(12, True), TEXT)
-    rr(d, (40, 458, 188, 486), 12, LAVENDER)
-    txt(d, (114, 472), "中教 · 中英夹杂", font(11, True), "#1A1030", anchor="mm")
-    rr(d, (200, 458, W - 40, 486), 12, PILL, MUTED, 1)
-    txt(d, (270, 472), "纯外教", font(11, True), TEXT, anchor="mm")
+    rr(d, (28, 476, W - 28, 548), 16, CARD, LAVENDER, 1)
+    txt(d, (44, 490), "上课老师", font(12, True), TEXT)
+    rr(d, (40, 512, 188, 540), 12, LAVENDER)
+    txt(d, (114, 526), "中教 · 中英夹杂", font(11, True), "#1A1030", anchor="mm")
+    rr(d, (200, 512, W - 40, 540), 12, PILL, MUTED, 1)
+    txt(d, (270, 526), "纯外教", font(11, True), TEXT, anchor="mm")
 
-    rr(d, (28, 520, W - 28, 586), 20, MINT_BTN)
-    draw_star(d, W // 2 - 72, 553, r=8, fill="#FFF6C8")
-    txt(d, (W // 2 + 6, 542), "开始互动课", font(16, True), "#102018", anchor="mm")
-    txt(d, (W // 2, 566), "听讲 · 开口 · 得星", font(11), "#1A3A28", anchor="mm")
-    txt(d, (W // 2, 612), "底图未改 · 仅叠开课 UI", font(10), MUTED, anchor="mm")
+    rr(d, (28, 560, W - 28, 608), 20, MINT_BTN)
+    draw_star(d, W // 2 - 72, 584, r=8, fill="#FFF6C8")
+    txt(d, (W // 2 + 6, 584), "开始互动课", font(16, True), "#102018", anchor="mm")
     return img
 
 
 def frame_teach() -> Image.Image:
-    """User fig2 IS the teach mock — clear watermark, keep logos, add collect ★."""
+    """Mid-sky teach card; scenery + animals stay visible."""
     img = base_scene()
-    img = paste_logo_overlay(img, (10, 34), 30)
+    # Floating lesson card in empty mid sky
+    img = soft_panel(img, (18, 168, W - 18, 470), radius=22, fill="#160E38", outline=CARD_GLOW, alpha=215)
     d = ImageDraw.Draw(img)
 
-    # Short hook already on fig2; reinforce progress if needed (light, non-destructive).
-    # Cover any residual AI tag again after logo plate.
-    sample = img.getpixel((40, 40))
-    d.rectangle((0, 0, 70, 22), fill=sample)
+    # Short hook
+    sticker_chip(d, 28, 184, "从这棵树说起", fill=PILL, pad_x=12, h=26, fsize=12, outline=LIME)
+    fav_star(d, W - 40, 198, on=True)
 
-    # Collect ★ on content card (top-right of burned-in card ~ y 300–520)
-    fav_star(d, W - 36, 318, on=True)
-    # Collect ★ next to example sentence area
-    fav_star(d, W - 36, 392, on=False)
+    txt(d, (32, 228), "tree", font(22, True), LIME)
+    txt(d, (32, 258), "/triː/ · 树", font(13), CYAN)
+    txt(d, (32, 290), "这棵会发光的树，就是今天的主角。", font(12), TEXT)
+    txt(d, (32, 316), "先听一句，再跟老师念。", font(12), MUTED)
 
-    # Small collect chip near board tags (bottom of card)
-    sticker_chip(d, 28, 498, "tree ★ 收藏", fill=PILL, pad_x=10, h=24, fsize=10, outline=LIME)
+    rr(d, (28, 348, W - 28, 402), 14, PILL, CYAN, 1)
+    txt(d, (44, 362), "例：The old tree stands firm.", font(12, True), TEXT)
+    fav_star(d, W - 44, 376, on=False)
 
-    # Sticky actions if fig2 has none / partial — place above footer animals
-    rr(d, (16, 560, W - 16, 592), 14, PILL, MUTED, 1)
-    txt(d, (W // 2, 576), "🎬  看影视例句 · tree", font(12, True), TEXT, anchor="mm")
-    rr(d, (16, 602, 186, 634), 14, PILL, CORAL, 1)
-    txt(d, (101, 618), "老师停下", font(12, True), CORAL, anchor="mm")
-    rr(d, (198, 602, W - 16, 634), 14, PILL, CYAN, 1)
-    txt(d, (276, 618), "听示范句", font(12, True), CYAN, anchor="mm")
-    rr(d, (16, 644, W - 16, 682), 16, MINT_BTN)
-    txt(d, (W // 2, 663), "继续听下一段  →", font(14, True), "#102018", anchor="mm")
+    sticker_chip(d, 28, 420, "tree ★ 收藏", fill=PILL, pad_x=10, h=24, fsize=10, outline=LIME)
+    sticker_chip(d, 140, 420, "看影视例句", fill=PILL, pad_x=10, h=24, fsize=10, outline=LAVENDER)
+
+    # Sticky actions above animals
+    rr(d, (16, 500, 186, 536), 14, PILL, CORAL, 1)
+    txt(d, (101, 518), "老师停下", font(12, True), CORAL, anchor="mm")
+    rr(d, (198, 500, W - 16, 536), 14, PILL, CYAN, 1)
+    txt(d, (276, 518), "听示范句", font(12, True), CYAN, anchor="mm")
+    rr(d, (16, 548, W - 16, 590), 16, MINT_BTN)
+    txt(d, (W // 2, 569), "继续听下一段  →", font(14, True), "#102018", anchor="mm")
     return img
 
 
 def frame_score() -> Image.Image:
     img = base_scene()
-    img = soft_panel(img, (14, 90, W - 14, 680), radius=28, fill="#160E38", outline=LAVENDER, alpha=215)
+    img = soft_panel(img, (14, 150, W - 14, 620), radius=28, fill="#160E38", outline=LAVENDER, alpha=215)
     d = ImageDraw.Draw(img)
     img = paste_logo_overlay(img, (14, 40), 30)
     d = ImageDraw.Draw(img)
-    txt(d, (W // 2, 112), "跟读打分", font(16, True), TEXT, anchor="mm")
+    txt(d, (W // 2, 172), "跟读打分", font(16, True), TEXT, anchor="mm")
 
-    rr(d, (28, 150, W - 28, 220), 16, CARD, CYAN, 1)
-    txt(d, (44, 164), "参考句（可收藏 ★）", font(10), MUTED)
-    txt(d, (44, 186), "The old tree stands firm.", font(13, True), CYAN)
-    fav_star(d, W - 48, 190, on=False)
+    rr(d, (28, 200, W - 28, 270), 16, CARD, CYAN, 1)
+    txt(d, (44, 214), "参考句（可收藏 ★）", font(10), MUTED)
+    txt(d, (44, 236), "The old tree stands firm.", font(13, True), CYAN)
+    fav_star(d, W - 48, 240, on=False)
 
-    rr(d, (28, 240, W - 28, 292), 18, CORAL)
-    txt(d, (W // 2, 266), "停止录音", font(14, True), "#FFFFFF", anchor="mm")
+    rr(d, (28, 290, W - 28, 342), 18, CORAL)
+    txt(d, (W // 2, 316), "停止录音", font(14, True), "#FFFFFF", anchor="mm")
 
-    d.ellipse((48, 320, 148, 420), outline=hex_rgb(LIME), width=8)
-    txt(d, (98, 360), "92", font(28, True), TEXT, anchor="mm")
-    txt(d, (98, 436), "匹配分", font(11), MUTED, anchor="mm")
-    draw_star(d, 140, 330, r=7, fill=GOLD)
+    d.ellipse((48, 370, 148, 470), outline=hex_rgb(LIME), width=8)
+    txt(d, (98, 410), "92", font(28, True), TEXT, anchor="mm")
+    txt(d, (98, 486), "匹配分", font(11), MUTED, anchor="mm")
+    draw_star(d, 140, 380, r=7, fill=GOLD)
 
     words = "the old tree stands firm".split()
-    x, y = 168, 330
-    for i, w in enumerate(words):
+    x, y = 168, 380
+    for i, wword in enumerate(words):
         col = "#5FCF6A" if i % 2 == 0 else "#4CB87A"
-        tw = sticker_chip(d, x, y, w, fill=col, pad_x=8, h=24, fsize=10, outline="#E8FFF0")
+        tw = sticker_chip(d, x, y, wword, fill=col, pad_x=8, h=24, fsize=10, outline="#E8FFF0")
         x += tw + 6
         if x > W - 40:
             x = 168
             y += 30
 
-    rr(d, (28, 480, W - 28, 530), 18, MINT_BTN)
-    txt(d, (W // 2, 505), "完成并继续", font(14, True), "#102018", anchor="mm")
-    txt(d, (W // 2, 560), "底图未改 · 仅叠打分 UI", font(10), MUTED, anchor="mm")
+    rr(d, (28, 520, W - 28, 570), 18, MINT_BTN)
+    txt(d, (W // 2, 545), "完成并继续", font(14, True), "#102018", anchor="mm")
     return img
 
 
 def frame_celebrate() -> Image.Image:
     img = base_scene()
-    img = soft_panel(img, (28, 140, W - 28, 580), radius=32, fill="#160E38", outline=LIME, alpha=220)
+    img = soft_panel(img, (28, 180, W - 28, 560), radius=32, fill="#160E38", outline=LIME, alpha=220)
     d = ImageDraw.Draw(img)
     img = paste_logo_overlay(img, (14, 40), 30)
     d = ImageDraw.Draw(img)
 
-    for cx, cy, r in ((W // 2 - 70, 180, 9), (W // 2 + 72, 188, 8), (W // 2, 200, 6)):
+    for cx, cy, r in ((W // 2 - 70, 210, 9), (W // 2 + 72, 218, 8), (W // 2, 230, 6)):
         draw_star(d, cx, cy, r=r, fill=GOLD)
 
-    txt(d, (W // 2, 250), "太棒了！", font(24, True), TEXT, anchor="mm")
-    rr(d, (W // 2 - 48, 274, W // 2 + 48, 298), 12, "#1F3A28")
-    txt(d, (W // 2, 286), "得分 92", font(13, True), LIME, anchor="mm")
+    txt(d, (W // 2, 280), "太棒了！", font(24, True), TEXT, anchor="mm")
+    rr(d, (W // 2 - 48, 304, W // 2 + 48, 328), 12, "#1F3A28")
+    txt(d, (W // 2, 316), "得分 92", font(13, True), LIME, anchor="mm")
 
     for i in range(3):
-        draw_star(d, W // 2 - 64 + i * 64, 350, r=20, fill=GOLD)
+        draw_star(d, W // 2 - 64 + i * 64, 380, r=20, fill=GOLD)
 
-    txt(d, (W // 2, 410), "That sounded natural — nice work!", font(12), MUTED, anchor="mm")
+    txt(d, (W // 2, 440), "That sounded natural — nice work!", font(12), MUTED, anchor="mm")
     sticker_chip(
-        d, W // 2 - 70, 438, "★ Super star!", fill=LAVENDER, pad_x=14, h=28, fsize=12, outline="#FFFFFF"
+        d, W // 2 - 70, 468, "★ Super star!", fill=LAVENDER, pad_x=14, h=28, fsize=12, outline="#FFFFFF"
     )
 
-    rr(d, (56, 490, W - 56, 532), 18, MINT_BTN)
-    txt(d, (W // 2, 511), "继续上课", font(15, True), "#102018", anchor="mm")
+    rr(d, (56, 510, W - 56, 548), 18, MINT_BTN)
+    txt(d, (W // 2, 529), "继续上课", font(15, True), "#102018", anchor="mm")
     return img
 
 
 FRAMES = (
-    ("00_styleboard", "00 伴学课程 · 用户底图视觉板", frame_styleboard),
-    ("01_lobby", "01 互动识词课 · 开课大厅（用户底图）", frame_lobby),
-    ("02_teach", "02 讲解舞台 · 用户 fig2 + 收藏（未重绘）", frame_teach),
-    ("03_score", "03 打分半屏（用户底图）", frame_score),
-    ("04_celebrate", "04 得星鼓励弹窗（用户底图）", frame_celebrate),
+    ("00_styleboard", "00 伴学课程 · 清洁底图视觉板", frame_styleboard),
+    ("01_lobby", "01 互动识词课 · 开课大厅", frame_lobby),
+    ("02_teach", "02 讲解舞台 · 收藏（从这棵树说起）", frame_teach),
+    ("03_score", "03 打分半屏", frame_score),
+    ("04_celebrate", "04 得星鼓励弹窗", frame_celebrate),
 )
 
 
@@ -394,10 +359,10 @@ def write_pen() -> None:
                         "content": (
                             f"{name}\n"
                             f"PNG: exports/photo-tutor-course/{slug}.png\n"
-                            "BG: exports/photo-tutor-course/bg_night_sky_user.jpg\n"
-                            "User fig2 as background — DO NOT redraw scenery.\n"
-                            "Overlay UI only; mask AI生成; keep brand logos.\n"
-                            "Collect ★ + short hooks."
+                            "BG: exports/photo-tutor-course/bg_companion_clean.jpg\n"
+                            "Clean plate — watermarks removed; 爱快英语 logo baked.\n"
+                            "Overlay UI in mid sky; keep cat/dog visible.\n"
+                            "Hook: 从这棵树说起 · Collect ★"
                         ),
                         "fontFamily": "Inter",
                         "fontSize": 12,
@@ -411,31 +376,34 @@ def write_pen() -> None:
         "version": "2.22",
         "children": children,
         "notes": [
-            "Background = user fig2 JPG (unchanged scenery).",
-            "Do not regenerate stars/clouds/trees/animals.",
-            "Mask AI生成 watermark; keep Acquire English / 爱快英语 overlays.",
-            "Collect ★ on words & sentences; short hooks only.",
+            "Background = cleaned user scenery (no redraw).",
+            "Removed AI生成 + 千问; keep Acquire English art text; add 爱快英语 logo.",
+            "Overlay UI only in empty mid sky.",
+            "Collect ★ + short hook 从这棵树说起.",
             "Awaiting visual confirmation — no Flutter skin until approved.",
         ],
-        "brief": "伴学课程 · 用户 fig2 底图 + UI 叠层",
-        "primaryTheme": "user-fig2-bg-overlay",
-        "atmosphereRef": "bg_night_sky_user.jpg — user artwork, overlay chrome only",
+        "brief": "伴学课程 · 清洁底图 + UI 叠层",
+        "primaryTheme": "companion-clean-bg-overlay",
+        "atmosphereRef": "bg_companion_clean.jpg — cleaned user artwork, overlay chrome only",
     }
     PEN_PATH.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def main() -> None:
     EXPORT.mkdir(parents=True, exist_ok=True)
-    ensure_user_bg()
+    ensure_clean_bg()
+    if USER_BG_SRC.exists() and not USER_BG_COPY.exists():
+        Image.open(USER_BG_SRC).convert("RGB").save(USER_BG_COPY, quality=95)
     write_pen()
     readme = [
-        "# 伴学课程 / 互动识词课 · 用户 fig2 底图确认稿",
+        "# 伴学课程 / 互动识词课 · 清洁底图确认稿",
         "",
-        "**底图未重绘**：直接使用用户提供的 fig2 夜空插画。",
+        "**底图未重绘**：用户夜空插画，仅去水印并加上爱快英语 logo。",
         "",
-        f"- 底图副本：`{(EXPORT / 'bg_night_sky_user.jpg').resolve()}`",
-        "- 仅叠 UI（标题/卡片/按钮/收藏 ★/品牌 logo）",
-        "- 遮罩去掉「AI生成」水印；保留 Acquire English / 爱快英语",
+        f"- 清洁底图：`{CLEAN_BG.resolve()}`",
+        f"- 用户源副本：`{USER_BG_COPY.resolve()}`",
+        "- 已去「AI生成」「千问」；保留底栏 Acquire English；左上 爱快英语 logo",
+        "- 仅叠 UI（标题/卡片/按钮/收藏 ★）；钩子：从这棵树说起",
         "",
         "源：`apps/mobile/design/photo_tutor_course.pen`",
         "渲染：`photo_tutor_course_render.py`",
@@ -451,7 +419,7 @@ def main() -> None:
         print(abs_path)
     (EXPORT / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
     print(f"Wrote {PEN_PATH}")
-    print(f"BG {(EXPORT / 'bg_night_sky_user.jpg').resolve()}")
+    print(f"BG {CLEAN_BG.resolve()}")
 
 
 if __name__ == "__main__":

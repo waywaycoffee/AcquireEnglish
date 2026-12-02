@@ -16,12 +16,12 @@ import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/tutor_focus_material.dart';
+import 'companion_course_chrome.dart';
 
-/// 拍照识词 under tutor IA (Pencil confirm-ai-tutor-photo-chat).
+/// 拍照识词 under tutor IA — scenic 互动识词课 lobby (approved photo-tutor-course).
 /// Same persona / explain style as 伴学 · 数字人 — not a free-chat side door.
 class AiTutorPhotoChatScreen extends ConsumerStatefulWidget {
   const AiTutorPhotoChatScreen({super.key});
@@ -46,7 +46,7 @@ class _AiTutorPhotoChatScreenState
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: AppDesignTokens.appWhite,
+        backgroundColor: CompanionCourseTokens.cardSolid,
       ),
     );
   }
@@ -153,7 +153,6 @@ class _AiTutorPhotoChatScreenState
               ? '没有识别到可学的词，换个角度再拍一次'
               : '已识别 ${labels.length} 个词，点标签收藏进生词本并保留开课';
         } catch (error) {
-          // Cloud failed — try on-device so the feature still works offline.
           try {
             labels = await recognizer.recognize(
               shot.path,
@@ -194,7 +193,6 @@ class _AiTutorPhotoChatScreenState
         _status = status;
         _busy = false;
       });
-      // Pre-selected tags also go into the wordbook so 拍照词 are collectible.
       for (final SceneWordLabel label in labels.take(3)) {
         _collectPhotoWordQuiet(label);
       }
@@ -233,7 +231,8 @@ class _AiTutorPhotoChatScreenState
       extraContext:
           '拍照识物词精讲，保留词：$joined。请覆盖全部保留词（不要只讲其中一个），'
           '结合眼前场景讲词根/用法，并各给一句可跟读例句。'
-          '讲解风格：${style.speaksChinese ? '中教·中英夹杂' : '纯外教·English only'}。',
+          '讲解风格：${style.speaksChinese ? '中教·中英夹杂' : '纯外教·English only'}。'
+          '开场钩子可用「从这棵树说起」一类短句。',
     );
   }
 
@@ -244,569 +243,602 @@ class _AiTutorPhotoChatScreenState
     final CoachExplainStyle style = ref.watch(coachExplainStyleProvider);
     final String personaName =
         tutorPersonaDisplayName(persona.id, persona.displayName);
+    final bool hasWords = _labels.isNotEmpty;
 
     return PadScaffold(
       currentDestination: AppNavDestination.aiTutor,
       showContinueLearning: false,
-      backgroundColor: AppDesignTokens.softWhite,
-      body: ColoredBox(
-        color: AppDesignTokens.softWhite,
-        child: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+      backgroundColor: const Color(0xFF1A1240),
+      body: CompanionScenicShell(
+        showBottomBrand: true,
+        topBar: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 4, 12, 0),
+          child: Row(
             children: <Widget>[
-              Row(
-                children: <Widget>[
-                  IconButton(
-                    onPressed: () {
-                      if (context.canPop()) {
-                        context.pop();
-                      } else {
-                        context.go('/ai-tutor');
-                      }
-                    },
-                    icon: Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      size: 18,
-                      color: AppDesignTokens.textPrimary,
+              IconButton(
+                onPressed: () {
+                  if (context.canPop()) {
+                    context.pop();
+                  } else {
+                    context.go('/ai-tutor');
+                  }
+                },
+                icon: const Icon(
+                  Icons.arrow_back_ios_new_rounded,
+                  size: 18,
+                  color: CompanionCourseTokens.text,
+                ),
+              ),
+              const CompanionTopLogoBadge(),
+              const Spacer(),
+              Text(
+                '今日 $_freeUsed/$_freeQuota',
+                style: const TextStyle(
+                  color: CompanionCourseTokens.muted,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          children: <Widget>[
+            // TOP circular digital-human stage (layout contract).
+            Center(
+              child: CompanionCircularStage(
+                diameter: 112,
+                caption: hasWords ? '老师准备好了' : '$personaName · 伴学老师',
+                child: Image.asset(
+                  persona.assetPath,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => ColoredBox(
+                    color: CompanionCourseTokens.pill,
+                    child: Icon(
+                      Icons.face_retouching_natural_rounded,
+                      color: CompanionCourseTokens.cyan.withValues(alpha: 0.9),
+                      size: 48,
                     ),
                   ),
-                  Expanded(
-                    child: Text(
-                      '拍照识词',
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            CompanionGlassCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  const Text(
+                    '互动识词课',
+                    style: TextStyle(
+                      color: CompanionCourseTokens.text,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: CompanionCourseTokens.pill,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(
+                        color: CompanionCourseTokens.cyan.withValues(alpha: 0.4),
+                      ),
+                    ),
+                    child: const Text(
+                      '认物 → 精讲 → 跟读',
                       style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
-                        fontSize: 22,
+                        color: CompanionCourseTokens.cyan,
+                        fontSize: 11,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
-                  ClipOval(
-                    child: Image.asset(
-                      persona.assetPath,
-                      width: 32,
-                      height: 32,
-                      fit: BoxFit.cover,
-                      errorBuilder: (BuildContext context, Object error,
-                          StackTrace? st) {
-                        return CircleAvatar(
-                          radius: 16,
-                          backgroundColor: AppDesignTokens.navAccentSoft,
-                          child: Icon(
-                            Icons.person,
-                            size: 16,
-                            color: AppDesignTokens.navAccent,
+                  const SizedBox(height: 14),
+                  _PhotoStage(
+                    imagePath: _imagePath,
+                    labels: _labels,
+                    saved: _saved,
+                    busy: _busy,
+                    isInWordbook: _isInWordbook,
+                    onToggle: _toggleRetainWord,
+                    onCamera: () => unawaited(_pick(ImageSource.camera)),
+                    onGallery: () => unawaited(_pick(ImageSource.gallery)),
+                  ),
+                  if (_status.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 10),
+                    Text(
+                      _status,
+                      style: const TextStyle(
+                        color: CompanionCourseTokens.muted,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
+                  if (hasWords) ...<Widget>[
+                    const SizedBox(height: 14),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: CompanionCourseTokens.pill.withValues(alpha: 0.85),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color:
+                              CompanionCourseTokens.cyan.withValues(alpha: 0.45),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          const Text(
+                            '照片里的词（点词收藏 ★）',
+                            style: TextStyle(
+                              color: CompanionCourseTokens.text,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 13,
+                            ),
                           ),
-                        );
-                      },
+                          const SizedBox(height: 10),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: <Widget>[
+                              for (final SceneWordLabel label in _labels)
+                                _WordCollectChip(
+                                  word: label.word,
+                                  selected: _saved.contains(label.word) ||
+                                      _isInWordbook(label.word),
+                                  onTap: () => _toggleRetainWord(label),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          const Text(
+                            '收藏进生词本，勾选后开课',
+                            style: TextStyle(
+                              color: CompanionCourseTokens.muted,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    '$personaName将讲解',
-                    style: TextStyle(
-                      color: AppDesignTokens.textSecondary,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
+                    const SizedBox(height: 14),
+                    const Text(
+                      '上课老师',
+                      style: TextStyle(
+                        color: CompanionCourseTokens.text,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: _TeacherStylePill(
+                            label: '中教 · 中英夹杂',
+                            selected: style == CoachExplainStyle.zhTeacher,
+                            onTap: () => unawaited(
+                              ref
+                                  .read(coachExplainStyleProvider.notifier)
+                                  .setStyle(CoachExplainStyle.zhTeacher),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: _TeacherStylePill(
+                            label: '纯外教',
+                            selected: style == CoachExplainStyle.enTeacher,
+                            onTap: () => unawaited(
+                              ref
+                                  .read(coachExplainStyleProvider.notifier)
+                                  .setStyle(CoachExplainStyle.enTeacher),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    CompanionLimeButton(
+                      label: '★ 开始互动课',
+                      onPressed:
+                          _busy ? null : () => unawaited(_startEtymology()),
+                    ),
+                  ] else ...<Widget>[
+                    const SizedBox(height: 12),
+                    Text(
+                      '拍桌面 / 文具 / 路牌，老师会带你认物精讲',
+                      style: TextStyle(
+                        color: CompanionCourseTokens.muted.withValues(alpha: 0.95),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
                 ],
               ),
-              const SizedBox(height: 4),
-              Text(
-                '认物 → 词根精讲 → 跟读 → 回写今日复习',
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 14),
-              AspectRatio(
-                aspectRatio: 4 / 3,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
-                  child: Material(
-                    color: AppDesignTokens.appWhite,
-                    child: LayoutBuilder(
-                      builder:
-                          (BuildContext context, BoxConstraints constraints) {
-                        final Size canvas = Size(
-                          constraints.maxWidth,
-                          constraints.maxHeight,
-                        );
-                        final List<PlacedSceneWordLabel> placed =
-                            _imagePath != null && _labels.isNotEmpty
-                                ? layoutSceneWordLabels(
-                                    labels: _labels,
-                                    canvasSize: canvas,
-                                    measure: _measurePhotoChatChip,
-                                    gap: 6,
-                                    padding: const EdgeInsetsLike(
-                                      8,
-                                      8,
-                                      8,
-                                      56,
-                                    ),
-                                  )
-                                : const <PlacedSceneWordLabel>[];
-                        return Stack(
-                      fit: StackFit.expand,
-                      children: <Widget>[
-                        if (_imagePath != null)
-                          Image.file(
-                            File(_imagePath!),
-                            fit: BoxFit.cover,
-                          )
-                        else
-                          ColoredBox(
-                            color: AppDesignTokens.softGray,
-                            child: Column(
+            ),
+            // Leave breathing room so cat/dog scenic area stays visible.
+            const SizedBox(height: 72),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PhotoStage extends StatelessWidget {
+  const _PhotoStage({
+    required this.imagePath,
+    required this.labels,
+    required this.saved,
+    required this.busy,
+    required this.isInWordbook,
+    required this.onToggle,
+    required this.onCamera,
+    required this.onGallery,
+  });
+
+  final String? imagePath;
+  final List<SceneWordLabel> labels;
+  final Set<String> saved;
+  final bool busy;
+  final bool Function(String word) isInWordbook;
+  final void Function(SceneWordLabel label) onToggle;
+  final VoidCallback onCamera;
+  final VoidCallback onGallery;
+
+  @override
+  Widget build(BuildContext context) {
+    return AspectRatio(
+      aspectRatio: 4 / 3,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: Material(
+          color: CompanionCourseTokens.pill,
+          child: LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) {
+              final Size canvas = Size(
+                constraints.maxWidth,
+                constraints.maxHeight,
+              );
+              final List<PlacedSceneWordLabel> placed =
+                  imagePath != null && labels.isNotEmpty
+                      ? layoutSceneWordLabels(
+                          labels: labels,
+                          canvasSize: canvas,
+                          measure: _measurePhotoChatChip,
+                          gap: 6,
+                          padding: const EdgeInsetsLike(8, 8, 8, 56),
+                        )
+                      : const <PlacedSceneWordLabel>[];
+              return Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  if (imagePath != null)
+                    Image.file(File(imagePath!), fit: BoxFit.cover)
+                  else
+                    InkWell(
+                      onTap: busy ? null : onCamera,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Container(
+                            width: 72,
+                            height: 72,
+                            decoration: BoxDecoration(
+                              color: CompanionCourseTokens.cardSolid,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: CompanionCourseTokens.cyan,
+                                width: 1.5,
+                              ),
+                            ),
+                            child: const Icon(
+                              Icons.photo_camera_outlined,
+                              size: 32,
+                              color: CompanionCourseTokens.text,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          const Text(
+                            '点击拍照认物',
+                            style: TextStyle(
+                              color: CompanionCourseTokens.text,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          const Text(
+                            '拍桌面 / 文具 / 路牌开始识词',
+                            style: TextStyle(
+                              color: CompanionCourseTokens.muted,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          OutlinedButton(
+                            onPressed: busy ? null : onGallery,
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: CompanionCourseTokens.cyan,
+                              side: const BorderSide(
+                                color: CompanionCourseTokens.cyan,
+                                width: 1.2,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                            ),
+                            child: const Text(
+                              '从相册导入',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  if (placed.isNotEmpty)
+                    CustomPaint(
+                      painter: _SceneLabelLeaderPainter(
+                        placed: placed,
+                        color: CompanionCourseTokens.cyan.withValues(alpha: 0.7),
+                      ),
+                    ),
+                  for (final PlacedSceneWordLabel item in placed)
+                    Positioned(
+                      left: item.rect.left,
+                      top: item.rect.top,
+                      width: item.rect.width,
+                      height: item.rect.height,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: busy ? null : () => onToggle(item.label),
+                          borderRadius: BorderRadius.circular(12),
+                          child: Container(
+                            alignment: Alignment.center,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: CompanionCourseTokens.cyan.withValues(
+                                alpha: saved.contains(item.label.word)
+                                    ? 0.95
+                                    : 0.78,
+                              ),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: saved.contains(item.label.word)
+                                    ? CompanionCourseTokens.star
+                                    : CompanionCourseTokens.cyan,
+                                width: saved.contains(item.label.word) ? 1.6 : 1.2,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
                               children: <Widget>[
-                                Expanded(
-                                  child: InkWell(
-                                    onTap: _busy
-                                        ? null
-                                        : () => unawaited(
-                                              _pick(ImageSource.camera),
-                                            ),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: <Widget>[
-                                        Container(
-                                          width: 72,
-                                          height: 72,
-                                          decoration: BoxDecoration(
-                                            color: AppDesignTokens.appWhite,
-                                            shape: BoxShape.circle,
-                                            border: Border.all(
-                                              color: AppDesignTokens.navAccent,
-                                              width: 1.5,
-                                            ),
-                                          ),
-                                          child: Icon(
-                                            Icons.photo_camera_outlined,
-                                            size: 32,
-                                            color:
-                                                AppDesignTokens.textPrimary,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 12),
-                                        Text(
-                                          '点击拍照认物',
-                                          style: TextStyle(
-                                            color:
-                                                AppDesignTokens.textPrimary,
-                                            fontSize: 17,
-                                            fontWeight: FontWeight.w800,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 6),
-                                        Text(
-                                          '拍桌面 / 文具 / 路牌开始识词',
-                                          style: TextStyle(
-                                            color: AppDesignTokens
-                                                .textSecondary,
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
+                                Flexible(
+                                  child: Text(
+                                    item.label.chinese.isEmpty
+                                        ? item.label.word
+                                        : '${item.label.word} · ${item.label.chinese}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      color: Color(0xFF102018),
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 12,
                                     ),
                                   ),
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 20),
-                                  child: OutlinedButton(
-                                    onPressed: _busy
-                                        ? null
-                                        : () => unawaited(
-                                              _pick(ImageSource.gallery),
-                                            ),
-                                    style: OutlinedButton.styleFrom(
-                                      foregroundColor:
-                                          AppDesignTokens.navAccent,
-                                      side: BorderSide(
-                                        color: AppDesignTokens.navAccent,
-                                        width: 1.2,
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 22,
-                                        vertical: 10,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(18),
-                                      ),
-                                    ),
-                                    child: const Text(
-                                      '从相册导入',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w800,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                  ),
+                                const SizedBox(width: 4),
+                                Icon(
+                                  (saved.contains(item.label.word) ||
+                                          isInWordbook(item.label.word))
+                                      ? Icons.star_rounded
+                                      : Icons.star_border_rounded,
+                                  size: 14,
+                                  color: const Color(0xFF102018),
                                 ),
                               ],
                             ),
                           ),
-                        if (placed.isNotEmpty)
-                          CustomPaint(
-                            painter: _SceneLabelLeaderPainter(
-                              placed: placed,
-                              color: AppDesignTokens.navAccent
-                                  .withValues(alpha: 0.7),
-                            ),
-                          ),
-                        for (final PlacedSceneWordLabel item in placed)
-                          Positioned(
-                            left: item.rect.left,
-                            top: item.rect.top,
-                            width: item.rect.width,
-                            height: item.rect.height,
-                            child: Material(
-                              color: Colors.transparent,
-                              child: InkWell(
-                                onTap: _busy
-                                    ? null
-                                    : () => _toggleRetainWord(item.label),
-                                borderRadius: BorderRadius.circular(12),
-                                child: Container(
-                                  alignment: Alignment.center,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppDesignTokens.navAccent
-                                        .withValues(
-                                      alpha: _saved.contains(item.label.word)
-                                          ? 0.95
-                                          : 0.82,
-                                    ),
-                                    borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(
-                                      color: _saved.contains(item.label.word)
-                                          ? AppDesignTokens.onAccent
-                                          : AppDesignTokens.navAccent,
-                                      width: _saved.contains(item.label.word)
-                                          ? 1.6
-                                          : 1.2,
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: <Widget>[
-                                      Flexible(
-                                        child: Text(
-                                          item.label.chinese.isEmpty
-                                              ? item.label.word
-                                              : '${item.label.word} · ${item.label.chinese}',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                            color: AppDesignTokens.onAccent,
-                                            fontWeight: FontWeight.w800,
-                                            fontSize: 12,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 4),
-                                      Icon(
-                                        (_saved.contains(item.label.word) ||
-                                                _isInWordbook(item.label.word))
-                                            ? Icons.star_rounded
-                                            : Icons.star_border_rounded,
-                                        size: 14,
-                                        color: AppDesignTokens.onAccent,
-                                      ),
-                                    ],
-                                  ),
+                        ),
+                      ),
+                    ),
+                  if (imagePath != null)
+                    Positioned(
+                      left: 10,
+                      right: 10,
+                      bottom: 10,
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: busy ? null : onCamera,
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: CompanionCourseTokens.text,
+                                backgroundColor: Colors.black.withValues(
+                                  alpha: 0.45,
+                                ),
+                                side: BorderSide(
+                                  color: CompanionCourseTokens.text
+                                      .withValues(alpha: 0.7),
+                                ),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 10),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: const Text(
+                                '重新拍照',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 13,
                                 ),
                               ),
                             ),
                           ),
-                        if (_imagePath != null)
-                          Positioned(
-                            left: 12,
-                            right: 12,
-                            bottom: 12,
-                            child: Row(
-                              children: <Widget>[
-                                Expanded(
-                                  child: OutlinedButton(
-                                    onPressed: _busy
-                                        ? null
-                                        : () => unawaited(
-                                              _pick(ImageSource.camera),
-                                            ),
-                                    style: OutlinedButton.styleFrom(
-                                      foregroundColor:
-                                          AppDesignTokens.textPrimary,
-                                      backgroundColor: AppDesignTokens.softWhite
-                                          .withValues(alpha: 0.8),
-                                      side: BorderSide(
-                                        color: AppDesignTokens.textPrimary,
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 10,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(12),
-                                      ),
-                                    ),
-                                    child: const Text(
-                                      '重新拍照',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w800,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                  ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: busy ? null : onGallery,
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: CompanionCourseTokens.cyan,
+                                backgroundColor: Colors.black.withValues(
+                                  alpha: 0.45,
                                 ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: OutlinedButton(
-                                    onPressed: _busy
-                                        ? null
-                                        : () => unawaited(
-                                              _pick(ImageSource.gallery),
-                                            ),
-                                    style: OutlinedButton.styleFrom(
-                                      foregroundColor:
-                                          AppDesignTokens.navAccent,
-                                      backgroundColor: AppDesignTokens.softWhite
-                                          .withValues(alpha: 0.8),
-                                      side: BorderSide(
-                                        color: AppDesignTokens.navAccent,
-                                        width: 1.2,
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 10,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(12),
-                                      ),
-                                    ),
-                                    child: const Text(
-                                      '从相册导入',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w800,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                  ),
+                                side: const BorderSide(
+                                  color: CompanionCourseTokens.cyan,
+                                  width: 1.2,
                                 ),
-                              ],
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 10),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: const Text(
+                                '从相册导入',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 13,
+                                ),
+                              ),
                             ),
                           ),
-                        if (_busy)
-                          ColoredBox(
-                            color: Colors.black.withValues(alpha: 0.35),
-                            child: const Center(
-                              child: CircularProgressIndicator(),
-                            ),
-                          ),
-                      ],
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: AppDesignTokens.navAccent,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Text(
-                    '今日免费 $_freeUsed/$_freeQuota 次',
-                    style: TextStyle(
-                      color: AppDesignTokens.onAccent,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-              if (_status.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 8),
-                Text(
-                  _status,
-                  style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    height: 1.35,
-                  ),
-                ),
-              ],
-              const SizedBox(height: 14),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: AppDesignTokens.appWhite,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppDesignTokens.borderGray),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      '已保留 / 收藏的词',
-                      style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 14,
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: <Widget>[
-                        for (final String word in _saved)
-                          InputChip(
-                            avatar: Icon(
-                              _isInWordbook(word)
-                                  ? Icons.star_rounded
-                                  : Icons.star_border_rounded,
-                              size: 16,
-                              color: AppDesignTokens.orange,
-                            ),
-                            label: Text(word),
-                            onPressed: () {
-                              SceneWordLabel? match;
-                              for (final SceneWordLabel l in _labels) {
-                                if (l.word == word) {
-                                  match = l;
-                                  break;
-                                }
-                              }
-                              if (match != null) {
-                                _collectPhotoWord(match);
-                              }
-                            },
-                            onDeleted: () {
-                              setState(() => _saved.remove(word));
-                            },
-                            backgroundColor: AppDesignTokens.softGray,
-                            deleteIconColor: AppDesignTokens.textSecondary,
-                            labelStyle: TextStyle(
-                              color: AppDesignTokens.textPrimary,
-                              fontWeight: FontWeight.w700,
-                            ),
-                            side: BorderSide(color: AppDesignTokens.borderGray),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                '口语实战',
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 16,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.asset(
-                      persona.assetPath,
-                      width: 64,
-                      height: 76,
-                      fit: BoxFit.cover,
-                      errorBuilder: (BuildContext context, Object error,
-                          StackTrace? st) {
-                        return Container(
-                          width: 64,
-                          height: 76,
-                          color: AppDesignTokens.navAccentSoft,
-                          child: Icon(
-                            Icons.person,
-                            color: AppDesignTokens.navAccent,
-                            size: 28,
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      children: <Widget>[
-                        _StyleCard(
-                          title: '中文老师',
-                          subtitle: '中英夹着讲词根',
-                          selected: style == CoachExplainStyle.zhTeacher,
-                          onTap: () => unawaited(
-                            ref
-                                .read(coachExplainStyleProvider.notifier)
-                                .setStyle(CoachExplainStyle.zhTeacher),
-                          ),
+                  if (busy)
+                    ColoredBox(
+                      color: Colors.black.withValues(alpha: 0.35),
+                      child: const Center(
+                        child: CircularProgressIndicator(
+                          color: CompanionCourseTokens.cyan,
                         ),
-                        const SizedBox(height: 8),
-                        _StyleCard(
-                          title: '纯外教',
-                          subtitle: 'English only',
-                          selected: style == CoachExplainStyle.enTeacher,
-                          onTap: () => unawaited(
-                            ref
-                                .read(coachExplainStyleProvider.notifier)
-                                .setStyle(CoachExplainStyle.enTeacher),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
                 ],
-              ),
-              const SizedBox(height: 18),
-              FilledButton(
-                onPressed: _busy ? null : () => unawaited(_startEtymology()),
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppDesignTokens.navAccent,
-                  foregroundColor: AppDesignTokens.onAccent,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: const Text(
-                  '开始词根讲解',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                '讲完回归今日复习 · 拍照与相册都在上方相机区',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 11,
-                  height: 1.35,
-                ),
-              ),
-            ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WordCollectChip extends StatelessWidget {
+  const _WordCollectChip({
+    required this.word,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String word;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          decoration: BoxDecoration(
+            color: selected
+                ? CompanionCourseTokens.pill
+                : CompanionCourseTokens.cardSolid,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: selected
+                  ? CompanionCourseTokens.star
+                  : CompanionCourseTokens.text.withValues(alpha: 0.55),
+              width: selected ? 1.5 : 1,
+              strokeAlign: BorderSide.strokeAlignInside,
+            ),
+          ),
+          child: Text(
+            selected ? '$word ★' : word,
+            style: TextStyle(
+              color: selected
+                  ? CompanionCourseTokens.star
+                  : CompanionCourseTokens.text,
+              fontWeight: FontWeight.w800,
+              fontSize: 13,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TeacherStylePill extends StatelessWidget {
+  const _TeacherStylePill({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected
+          ? CompanionCourseTokens.lavender.withValues(alpha: 0.85)
+          : Colors.transparent,
+      borderRadius: BorderRadius.circular(999),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: Container(
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: selected
+                  ? CompanionCourseTokens.lavender
+                  : CompanionCourseTokens.text.withValues(alpha: 0.45),
+            ),
+          ),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: selected
+                  ? const Color(0xFF1A1230)
+                  : CompanionCourseTokens.text,
+              fontWeight: FontWeight.w800,
+              fontSize: 12,
+            ),
           ),
         ),
       ),
@@ -871,69 +903,5 @@ class _SceneLabelLeaderPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _SceneLabelLeaderPainter oldDelegate) {
     return oldDelegate.placed != placed || oldDelegate.color != color;
-  }
-}
-
-class _StyleCard extends StatelessWidget {
-  const _StyleCard({
-    required this.title,
-    required this.subtitle,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String title;
-  final String subtitle;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppDesignTokens.navAccent : AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: selected
-                  ? AppDesignTokens.navAccent
-                  : AppDesignTokens.navAccent.withValues(alpha: 0.55),
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                title,
-                style: TextStyle(
-                  color: selected
-                      ? AppDesignTokens.onAccent
-                      : AppDesignTokens.textPrimary,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 14,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                subtitle,
-                style: TextStyle(
-                  color: selected
-                      ? AppDesignTokens.onAccent.withValues(alpha: 0.9)
-                      : AppDesignTokens.textSecondary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }

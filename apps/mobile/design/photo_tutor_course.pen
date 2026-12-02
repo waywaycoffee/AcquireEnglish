@@ -4,7 +4,7 @@
     {
       "type": "frame",
       "id": "companion-course-00_styleboard",
-      "name": "00 伴学课程 · 用户底图视觉板",
+      "name": "00 伴学课程 · 清洁底图视觉板",
       "x": 0,
       "y": 0,
       "width": 390,
@@ -18,7 +18,7 @@
           "id": "note-00_styleboard",
           "x": 20,
           "y": 20,
-          "content": "00 伴学课程 · 用户底图视觉板\nPNG: exports/photo-tutor-course/00_styleboard.png\nBG: exports/photo-tutor-course/bg_night_sky_user.jpg\nUser fig2 as background — DO NOT redraw scenery.\nOverlay UI only; mask AI生成; keep brand logos.\nCollect ★ + short hooks.",
+          "content": "00 伴学课程 · 清洁底图视觉板\nPNG: exports/photo-tutor-course/00_styleboard.png\nBG: exports/photo-tutor-course/bg_companion_clean.jpg\nClean plate — watermarks removed; 爱快英语 logo baked.\nOverlay UI in mid sky; keep cat/dog visible.\nHook: 从这棵树说起 · Collect ★",
           "fontFamily": "Inter",
           "fontSize": 12,
           "fill": "#F7F4FF"
@@ -28,7 +28,7 @@
     {
       "type": "frame",
       "id": "companion-course-01_lobby",
-      "name": "01 互动识词课 · 开课大厅（用户底图）",
+      "name": "01 互动识词课 · 开课大厅",
       "x": 438,
       "y": 0,
       "width": 390,
@@ -42,7 +42,7 @@
           "id": "note-01_lobby",
           "x": 20,
           "y": 20,
-          "content": "01 互动识词课 · 开课大厅（用户底图）\nPNG: exports/photo-tutor-course/01_lobby.png\nBG: exports/photo-tutor-course/bg_night_sky_user.jpg\nUser fig2 as background — DO NOT redraw scenery.\nOverlay UI only; mask AI生成; keep brand logos.\nCollect ★ + short hooks.",
+          "content": "01 互动识词课 · 开课大厅\nPNG: exports/photo-tutor-course/01_lobby.png\nBG: exports/photo-tutor-course/bg_companion_clean.jpg\nClean plate — watermarks removed; 爱快英语 logo baked.\nOverlay UI in mid sky; keep cat/dog visible.\nHook: 从这棵树说起 · Collect ★",
           "fontFamily": "Inter",
           "fontSize": 12,
           "fill": "#F7F4FF"
@@ -52,7 +52,7 @@
     {
       "type": "frame",
       "id": "companion-course-02_teach",
-      "name": "02 讲解舞台 · 用户 fig2 + 收藏（未重绘）",
+      "name": "02 讲解舞台 · 收藏（从这棵树说起）",
       "x": 876,
       "y": 0,
       "width": 390,
@@ -66,7 +66,7 @@
           "id": "note-02_teach",
           "x": 20,
           "y": 20,
-          "content": "02 讲解舞台 · 用户 fig2 + 收藏（未重绘）\nPNG: exports/photo-tutor-course/02_teach.png\nBG: exports/photo-tutor-course/bg_night_sky_user.jpg\nUser fig2 as background — DO NOT redraw scenery.\nOverlay UI only; mask AI生成; keep brand logos.\nCollect ★ + short hooks.",
+          "content": "02 讲解舞台 · 收藏（从这棵树说起）\nPNG: exports/photo-tutor-course/02_teach.png\nBG: exports/photo-tutor-course/bg_companion_clean.jpg\nClean plate — watermarks removed; 爱快英语 logo baked.\nOverlay UI in mid sky; keep cat/dog visible.\nHook: 从这棵树说起 · Collect ★",
           "fontFamily": "Inter",
           "fontSize": 12,
           "fill": "#F7F4FF"
@@ -76,7 +76,7 @@
     {
       "type": "frame",
       "id": "companion-course-03_score",
-      "name": "03 打分半屏（用户底图）",
+      "name": "03 打分半屏",
       "x": 1314,
       "y": 0,
       "width": 390,
@@ -90,7 +90,7 @@
           "id": "note-03_score",
           "x": 20,
           "y": 20,
-          "content": "03 打分半屏（用户底图）\nPNG: exports/photo-tutor-course/03_score.png\nBG: exports/photo-tutor-course/bg_night_sky_user.jpg\nUser fig2 as background — DO NOT redraw scenery.\nOverlay UI only; mask AI生成; keep brand logos.\nCollect ★ + short hooks.",
+          "content": "03 打分半屏\nPNG: exports/photo-tutor-course/03_score.png\nBG: exports/photo-tutor-course/bg_companion_clean.jpg\nClean plate — watermarks removed; 爱快英语 logo baked.\nOverlay UI in mid sky; keep cat/dog visible.\nHook: 从这棵树说起 · Collect ★",
           "fontFamily": "Inter",
           "fontSize": 12,
           "fill": "#F7F4FF"
@@ -100,7 +100,7 @@
     {
       "type": "frame",
       "id": "companion-course-04_celebrate",
-      "name": "04 得星鼓励弹窗（用户底图）",
+      "name": "04 得星鼓励弹窗",
       "x": 1752,
       "y": 0,
       "width": 390,
@@ -114,7 +114,7 @@
           "id": "note-04_celebrate",
           "x": 20,
           "y": 20,
-          "content": "04 得星鼓励弹窗（用户底图）\nPNG: exports/photo-tutor-course/04_celebrate.png\nBG: exports/photo-tutor-course/bg_night_sky_user.jpg\nUser fig2 as background — DO NOT redraw scenery.\nOverlay UI only; mask AI生成; keep brand logos.\nCollect ★ + short hooks.",
+          "content": "04 得星鼓励弹窗\nPNG: exports/photo-tutor-course/04_celebrate.png\nBG: exports/photo-tutor-course/bg_companion_clean.jpg\nClean plate — watermarks removed; 爱快英语 logo baked.\nOverlay UI in mid sky; keep cat/dog visible.\nHook: 从这棵树说起 · Collect ★",
           "fontFamily": "Inter",
           "fontSize": 12,
           "fill": "#F7F4FF"
@@ -123,13 +123,13 @@
     }
   ],
   "notes": [
-    "Background = user fig2 JPG (unchanged scenery).",
-    "Do not regenerate stars/clouds/trees/animals.",
-    "Mask AI生成 watermark; keep Acquire English / 爱快英语 overlays.",
-    "Collect ★ on words & sentences; short hooks only.",
+    "Background = cleaned user scenery (no redraw).",
+    "Removed AI生成 + 千问; keep Acquire English art text; add 爱快英语 logo.",
+    "Overlay UI only in empty mid sky.",
+    "Collect ★ + short hook 从这棵树说起.",
     "Awaiting visual confirmation — no Flutter skin until approved."
   ],
-  "brief": "伴学课程 · 用户 fig2 底图 + UI 叠层",
-  "primaryTheme": "user-fig2-bg-overlay",
-  "atmosphereRef": "bg_night_sky_user.jpg — user artwork, overlay chrome only"
+  "brief": "伴学课程 · 清洁底图 + UI 叠层",
+  "primaryTheme": "companion-clean-bg-overlay",
+  "atmosphereRef": "bg_companion_clean.jpg — cleaned user artwork, overlay chrome only"
 }
