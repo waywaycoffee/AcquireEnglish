@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../words/domain/scene_memory_rules.dart';
 import '../../../words/presentation/word_book_provider.dart';
 
 /// Vocabulary mark layered under karaoke current-word highlight.
@@ -9,14 +10,12 @@ enum SubtitleVocabMark { none, key, saved, learned }
 class SubtitleVocabularyHighlight {
   const SubtitleVocabularyHighlight._();
 
-  /// Only favorited **single words** get inline tint.
+  /// Only favorited **single words** still in the active 生词 queue get tint.
+  /// 「我已学会」(archived / known) never highlight again.
   /// Phrase / pattern cards must not paint every token in the sentence.
   static Set<String> savedWordsFromBook(List<WordEntry> entries) {
     return entries
-        .where(
-          (WordEntry entry) =>
-              entry.favorite && entry.kind == VocabCardKind.word,
-        )
+        .where(shouldHighlightSceneFavorite)
         .map((WordEntry entry) => normalizeWord(entry.word))
         .where((String word) => word.length >= 2 && !word.contains(' '))
         .toSet();
@@ -39,9 +38,13 @@ class SubtitleVocabularyHighlight {
     if (word.isEmpty) {
       return SubtitleVocabMark.none;
     }
-    if (learnedWords.contains(word)) return SubtitleVocabMark.learned;
+    // Active favorited 生词 always win — yellow highlight in every scene.
     if (savedWords.contains(word)) {
       return SubtitleVocabMark.saved;
+    }
+    // 「我已学会」/ reviewed-out lemmas: stop highlighting forever (no green tint).
+    if (learnedWords.contains(word)) {
+      return SubtitleVocabMark.none;
     }
     if (keyWords.contains(word)) {
       return SubtitleVocabMark.key;

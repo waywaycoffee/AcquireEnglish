@@ -1,11 +1,12 @@
 import 'package:common_learn_english/features/player/presentation/widgets/subtitle_vocabulary_highlight.dart';
 import 'package:common_learn_english/features/words/domain/sm2_scheduler.dart';
+import 'package:common_learn_english/features/words/domain/vocab_entry.dart';
 import 'package:common_learn_english/features/words/presentation/word_book_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('reviewed vocabulary takes precedence over saved and recommended marks', () {
+  test('active favorites keep yellow; learned favorites stop highlighting', () {
     expect(
       SubtitleVocabularyHighlight.resolve(
         rawToken: 'Room!',
@@ -13,11 +14,20 @@ void main() {
         keyWords: const <String>{'room'},
         learnedWords: const <String>{'room'},
       ),
-      SubtitleVocabMark.learned,
+      SubtitleVocabMark.saved,
+    );
+    expect(
+      SubtitleVocabularyHighlight.resolve(
+        rawToken: 'Room!',
+        savedWords: const <String>{},
+        keyWords: const <String>{'room'},
+        learnedWords: const <String>{'room'},
+      ),
+      SubtitleVocabMark.none,
     );
   });
 
-  test('inline marks only favorited words, not all learning entries', () {
+  test('inline marks only active favorited words, not learned/archived', () {
     final Set<String> saved = SubtitleVocabularyHighlight.savedWordsFromBook(
       <WordEntry>[
         const WordEntry(
@@ -37,11 +47,19 @@ void main() {
           mastery: WordMastery.fresh,
           occurrences: <WordOccurrence>[],
         ),
+        const WordEntry(
+          word: 'settle',
+          favorite: true,
+          mastery: WordMastery.known,
+          scheduleStatus: VocabScheduleStatus.archived,
+          occurrences: <WordOccurrence>[],
+        ),
       ],
     );
     expect(saved, contains('check-in'));
     expect(saved.contains('lobby'), isFalse);
     expect(saved.contains('freshy'), isFalse);
+    expect(saved.contains('settle'), isFalse);
   });
 
   test('glossary keys are not auto-highlighted in captions', () {

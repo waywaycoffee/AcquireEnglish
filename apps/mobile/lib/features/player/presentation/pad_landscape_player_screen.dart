@@ -3324,6 +3324,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                               savedVocabularyWords: savedVocabularyWords,
                               learnedVocabularyWords: learnedVocabularyWords,
                               keyVocabularyWords: keyVocabularyWords,
+                              onContextGoalReached: _handleContextGoalReached,
                               chunkHighlighter: chunkHighlighter,
                               isShadowing: state.isShadowing,
                               isLooping: state.isLooping,
@@ -3539,6 +3540,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                                           savedVocabularyWords,
                                       learnedVocabularyWords: learnedVocabularyWords,
                                       keyVocabularyWords: keyVocabularyWords,
+                              onContextGoalReached: _handleContextGoalReached,
                                       chunkHighlighter: chunkHighlighter,
                                       onTapLine: _goToLine,
                                       onCollectWord: (String word) =>
@@ -3634,6 +3636,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                                           savedVocabularyWords,
                                       learnedVocabularyWords: learnedVocabularyWords,
                                       keyVocabularyWords: keyVocabularyWords,
+                              onContextGoalReached: _handleContextGoalReached,
                                       chunkHighlighter: chunkHighlighter,
                                       onTapLine: (_) {},
                                       onCollectWord: (_) {},
@@ -3772,6 +3775,12 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
     if (track != null) {
       unawaited(_loadEmbeddedSubtitleReference(<SubtitleTrack>[track]));
     }
+  }
+
+  void _handleContextGoalReached(String word) {
+    unawaited(
+      ref.read(wordBookProvider.notifier).markDueFromContextGoal(word),
+    );
   }
 
   void _handleTogglePlaying() {
@@ -4937,6 +4946,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                 savedVocabularyWords: savedVocabularyWords,
                 learnedVocabularyWords: learnedVocabularyWords,
                 keyVocabularyWords: keyVocabularyWords,
+                              onContextGoalReached: _handleContextGoalReached,
                 chunkHighlighter: chunkHighlighter,
                 isMuted: _isMuted,
                 volumeLevel: _volumeLevel,

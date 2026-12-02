@@ -22,8 +22,10 @@ import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../../sync/data/user_assets_service.dart';
 import '../../sync/presentation/user_assets_provider.dart';
+import '../domain/scene_memory_rules.dart';
 import '../domain/syllabus_book.dart';
 import '../domain/word_review_settings.dart';
+import 'syllabus_books_provider.dart';
 import 'word_book_provider.dart';
 import 'word_video_relink.dart';
 
@@ -45,6 +47,8 @@ class _FavoriteWordBookScreenState
   String _query = '';
   String _kind = '全部';
   String _scene = '全部场景';
+  /// 收藏生词 = active; 我已学会 = archived/known scene favorites.
+  String _section = '收藏生词';
   bool _paintReady = false;
 
   @override
@@ -85,16 +89,24 @@ class _FavoriteWordBookScreenState
   }
 
   List<_SavedItem> _buildItems() {
+    final bool learnedSection = _section == '我已学会';
+    final List<SyllabusBook> books = ref.watch(syllabusBooksProvider).all;
     final List<_SavedItem> items = <_SavedItem>[];
     for (final WordEntry word in ref.watch(wordBookProvider)) {
       if (!word.favorite) continue;
+      // Require real scene metadata (video/reading/photo). Cloud stubs stay out.
+      if (!hasRealSceneEncounter(word)) continue;
+      final bool learned = isSceneMemoryLearned(word);
+      if (learnedSection != learned) continue;
       final String kind = switch (word.kind) {
         VocabCardKind.word => '单词',
         VocabCardKind.phrase => '短语',
         VocabCardKind.pattern => '句子',
       };
       if (_kind != '全部' && _kind != kind) continue;
-      final WordOccurrence? source = word.occurrences.firstOrNull;
+      final WordOccurrence? source = word.occurrences
+          .where(isRealSceneOccurrence)
+          .firstOrNull;
       final String scene = _sceneForWord(source);
       if (_scene != '全部场景' && _scene != scene) continue;
       final String sourceLabel = source == null
@@ -112,6 +124,7 @@ class _FavoriteWordBookScreenState
       final DateTime? date = word.collectedAtMs == null
           ? null
           : DateTime.fromMillisecondsSinceEpoch(word.collectedAtMs!);
+      final List<String> bookTitles = wordBookTitlesForLemma(word.word, books);
       items.add(
         _SavedItem(
           title: word.word,
@@ -123,39 +136,56 @@ class _FavoriteWordBookScreenState
           date: date,
           word: word.word,
           phrase: null,
+          encounterTimes: realEncounterTimes(word),
+          sceneCount: realSceneCount(word),
+          bookTitles: bookTitles,
         ),
       );
     }
-    for (final PhraseEntry phrase in ref.watch(phraseBookProvider)) {
-      final String kind =
-          reviewKindForPhraseEntry(phrase) == ReviewKind.sentence ? '句子' : '短语';
-      if (_kind != '全部' && _kind != kind) continue;
-      final String scene = _sceneForPhrase(phrase);
-      if (_scene != '全部场景' && _scene != scene) continue;
-      final String sourceLabel = <String>[
-        phrase.course,
-        phrase.episode,
-      ].where((String name) => name.isNotEmpty).join(' · ');
-      if (!_matches(
-        '${phrase.english} ${phrase.chinese} $sourceLabel',
-        _query,
-      )) {
-        continue;
+    // Phrases/sentences only in active 收藏; archived phrases stay in phrase book.
+    if (!learnedSection) {
+      for (final PhraseEntry phrase in ref.watch(phraseBookProvider)) {
+        if (phrase.archived) continue;
+        final String? episodeId = phrase.episodeId?.trim();
+        if (episodeId == null ||
+            episodeId.isEmpty ||
+            episodeId == kRemoteCloudEpisodeId) {
+          continue;
+        }
+        final String kind = reviewKindForPhraseEntry(phrase) == ReviewKind.sentence
+            ? '句子'
+            : '短语';
+        if (_kind != '全部' && _kind != kind) continue;
+        final String scene = _sceneForPhrase(phrase);
+        if (_scene != '全部场景' && _scene != scene) continue;
+        final String sourceLabel = <String>[
+          phrase.course,
+          phrase.episode,
+        ].where((String name) => name.isNotEmpty).join(' · ');
+        if (!_matches(
+          '${phrase.english} ${phrase.chinese} $sourceLabel',
+          _query,
+        )) {
+          continue;
+        }
+        final DateTime? date = DateTime.tryParse(phrase.collectedAt ?? '');
+        items.add(
+          _SavedItem(
+            title: phrase.english,
+            translation: phrase.chinese,
+            kind: kind,
+            scene: scene,
+            source: sourceLabel,
+            sentence: phrase.english,
+            date: date,
+            word: null,
+            phrase: phrase,
+            encounterTimes: 1,
+            sceneCount: 1,
+            bookTitles: const <String>[],
+          ),
+        );
       }
-      final DateTime? date = DateTime.tryParse(phrase.collectedAt ?? '');
-      items.add(
-        _SavedItem(
-          title: phrase.english,
-          translation: phrase.chinese,
-          kind: kind,
-          scene: scene,
-          source: sourceLabel,
-          sentence: phrase.english,
-          date: date,
-          word: null,
-          phrase: phrase,
-        ),
-      );
     }
     items.sort(
       (_SavedItem a, _SavedItem b) => (b.date?.millisecondsSinceEpoch ?? 0)
@@ -392,6 +422,12 @@ class _FavoriteWordBookScreenState
               ),
               const SizedBox(height: 12),
               _ChipRow(
+                labels: const <String>['收藏生词', '我已学会'],
+                selected: _section,
+                onSelect: (String value) => setState(() => _section = value),
+              ),
+              const SizedBox(height: 8),
+              _ChipRow(
                 labels: const <String>['全部', '单词', '短语', '句子'],
                 selected: _kind,
                 onSelect: (String value) => setState(() => _kind = value),
@@ -402,11 +438,20 @@ class _FavoriteWordBookScreenState
                 onSelect: (String value) => setState(() => _scene = value),
               ),
               const SizedBox(height: 14),
-              _StartStrip(
-                count: items.length,
-                onStart:
-                    items.isEmpty ? null : () => unawaited(_startMemorize()),
-              ),
+              if (_section == '收藏生词')
+                _StartStrip(
+                  count: items.length,
+                  onStart:
+                      items.isEmpty ? null : () => unawaited(_startMemorize()),
+                )
+              else
+                Text(
+                  '已学会的词不再高亮，可回看原场景',
+                  style: TextStyle(
+                    color: AppDesignTokens.textSecondary,
+                    fontSize: 13,
+                  ),
+                ),
               const SizedBox(height: 14),
             ],
           );
@@ -701,6 +746,28 @@ class _MemoryCard extends StatelessWidget {
                     ),
                   ),
                 ],
+                if (item.encounterTimes > 0 || item.sceneCount > 0) ...<Widget>[
+                  const SizedBox(height: 8),
+                  Text(
+                    '情景再遇 ${item.encounterTimes} 次 · ${item.sceneCount} 个场景',
+                    style: TextStyle(
+                      color: AppDesignTokens.brandGreen,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+                if (item.bookTitles.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: <Widget>[
+                      for (final String title in item.bookTitles.take(4))
+                        _Tag(label: title, soft: true),
+                    ],
+                  ),
+                ],
                 if (item.source.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 8),
                   Text(
@@ -780,7 +847,7 @@ class _EmptyState extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '在视频里点词、阅读里收藏句子，或拍照识词后，都会出现在这里，并可回看原句。',
+            '只显示「遇见过并收藏」的词。在视频字幕、阅读正文里点词收藏后，会带着观看时间与原视频记录出现在这里。',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AppDesignTokens.textSecondary,
@@ -804,6 +871,9 @@ class _SavedItem {
     required this.date,
     required this.word,
     required this.phrase,
+    this.encounterTimes = 0,
+    this.sceneCount = 0,
+    this.bookTitles = const <String>[],
   });
 
   final String title;
@@ -815,6 +885,9 @@ class _SavedItem {
   final DateTime? date;
   final String? word;
   final PhraseEntry? phrase;
+  final int encounterTimes;
+  final int sceneCount;
+  final List<String> bookTitles;
 }
 
 int favoriteWordReviewCount(WordEntry word, Map<String, ReviewRecord> records) {

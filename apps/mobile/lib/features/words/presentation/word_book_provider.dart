@@ -11,10 +11,10 @@ import '../../idle_jobs/idle_job_scheduler.dart';
 import '../../sync/data/schedule_device_cloud_sync.dart';
 import '../../sync/data/vocab_sync_service.dart';
 import '../data/offline_word_dictionary.dart';
+import '../domain/scene_memory_rules.dart';
 import '../domain/sm2_scheduler.dart';
 import '../domain/vocab_card_kind.dart';
 import '../domain/vocab_entry.dart';
-
 import '../domain/syllabus_book.dart';
 import 'syllabus_books_provider.dart';
 import 'vocabulary_placement_provider.dart';
@@ -883,6 +883,9 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
     );
     state = next;
     unawaited(_persist());
+    // Drop from active 《情景记忆》; card remains available under「我已学会」.
+    unawaited(_syncSceneMemoryBook(next));
+    unawaited(ref.read(vocabSyncServiceProvider).pushEntry(next[index]));
     return true;
   }
 
@@ -1533,6 +1536,8 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
   Future<void> mergeRemoteFavorite({
     required String word,
     String? contextSentence,
+    String? courseId,
+    String? lessonId,
   }) async {
     await mergeRemoteSrs(
       word: word,
@@ -1542,11 +1547,17 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
       repetitions: 0,
       dueAtMs: null,
       contextSentence: contextSentence,
+      courseId: courseId,
+      lessonId: lessonId,
       favoriteOnly: true,
     );
   }
 
   /// Merge cloud SM-2 fields. Local wins when it has more repetitions.
+  ///
+  /// Lightweight `/api/vocab` rows without lesson/course ids do **not** invent
+  /// fake video scenes — those lemmas stay out of 《情景记忆》 until a real
+  /// occurrence arrives (device wordbook backup or local collect).
   Future<void> mergeRemoteSrs({
     required String word,
     required WordMastery mastery,
@@ -1555,12 +1566,19 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
     required int repetitions,
     int? dueAtMs,
     String? contextSentence,
+    String? courseId,
+    String? lessonId,
     bool favoriteOnly = false,
   }) async {
     final String key = word.trim().toLowerCase();
     if (key.isEmpty) {
       return;
     }
+    final WordOccurrence? cloudScene = occurrenceFromCloudVocab(
+      courseId: courseId,
+      lessonId: lessonId,
+      contextSentence: contextSentence,
+    );
     final int index = state.indexWhere(
       (WordEntry e) => e.word.toLowerCase() == key,
     );
@@ -1574,6 +1592,13 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
       final List<WordEntry> next = List<WordEntry>.from(state);
       final bool keepLocalSrs =
           favoriteOnly || existing.repetitions >= repetitions;
+      List<WordOccurrence> occurrences = existing.occurrences;
+      if (cloudScene != null &&
+          !occurrences.any(
+            (WordOccurrence o) => o.episodeId == cloudScene.episodeId,
+          )) {
+        occurrences = <WordOccurrence>[...occurrences, cloudScene];
+      }
       next[index] = existing.copyWith(
         favorite: true,
         ease: keepLocalSrs ? existing.ease : ease,
@@ -1581,9 +1606,11 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
         repetitions: keepLocalSrs ? existing.repetitions : repetitions,
         dueAtMs: keepLocalSrs ? existing.dueAtMs : dueAtMs,
         mastery: keepLocalSrs ? existing.mastery : mastery,
+        occurrences: occurrences,
       );
       state = next;
       await _persist();
+      unawaited(_syncSceneMemoryBook(next));
       return;
     }
     state = <WordEntry>[
@@ -1596,32 +1623,14 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
         intervalDays: favoriteOnly ? 0 : intervalDays,
         repetitions: favoriteOnly ? 0 : repetitions,
         dueAtMs: favoriteOnly ? null : dueAtMs,
-        occurrences: contextSentence == null || contextSentence.isEmpty
+        // Prefer real lesson/course ids; never create episodeId=remote stubs.
+        occurrences: cloudScene == null
             ? const <WordOccurrence>[]
-            : <WordOccurrence>[
-                WordOccurrence(
-                  episodeId: 'remote',
-                  course: '云同步',
-                  episode: '',
-                  time: '',
-                  sentence: contextSentence,
-                  chinese: '',
-                  count: 1,
-                  lineKeys: const <String>['remote'],
-                  contexts: <WordContext>[
-                    WordContext(
-                      lineKey: 'remote',
-                      time: '',
-                      sentence: contextSentence,
-                      chinese: '',
-                      count: 1,
-                    ),
-                  ],
-                ),
-              ],
+            : <WordOccurrence>[cloudScene],
       ),
     ];
     await _persist();
+    unawaited(_syncSceneMemoryBook(state));
   }
 
   /// Public wrapper so FSRS grading can keep the words-page streak accurate.
@@ -1761,8 +1770,8 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
     final List<SyllabusWord> words = <SyllabusWord>[];
     final Set<String> seen = <String>{};
     for (final WordEntry entry in entries) {
-      if (!entry.favorite) continue;
-      if (entry.scheduleStatus == VocabScheduleStatus.archived) continue;
+      // 《情景记忆》study queue = favorited + real scene + not yet「我已学会」.
+      if (!isActiveSceneMemoryWord(entry)) continue;
       final String lemma = entry.word.trim().toLowerCase();
       if (lemma.isEmpty || !seen.add(lemma)) continue;
       final String gloss =
@@ -1772,6 +1781,26 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
     await ref
         .read(syllabusBooksProvider.notifier)
         .syncSceneMemoryWords(words);
+  }
+
+  /// After 7 distinct scene encounters, put the lemma on today's due list.
+  Future<void> markDueFromContextGoal(String rawWord) async {
+    final String word = normalizeLexeme(rawWord);
+    if (word.isEmpty) return;
+    final int index = state.indexWhere((WordEntry item) => item.word == word);
+    if (index < 0) return;
+    final WordEntry current = state[index];
+    if (!current.favorite || isSceneMemoryLearned(current)) return;
+    final int now = DateTime.now().millisecondsSinceEpoch;
+    final List<WordEntry> next = <WordEntry>[...state];
+    next[index] = current.copyWith(
+      scheduleStatus: VocabScheduleStatus.active,
+      dueAtMs: now,
+      updatedAtMs: now,
+    );
+    state = next;
+    await _persist();
+    unawaited(ref.read(vocabSyncServiceProvider).pushEntry(next[index]));
   }
 }
 

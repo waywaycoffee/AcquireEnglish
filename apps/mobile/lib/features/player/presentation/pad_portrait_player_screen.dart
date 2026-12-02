@@ -4284,6 +4284,7 @@ class PadPortraitPlayerScreenState
                                   learnedVocabularyWords:
                                       learnedVocabularyWords,
                                   keyVocabularyWords: keyVocabularyWords,
+                              onContextGoalReached: _handleContextGoalReached,
                                   chunkHighlighter: chunkHighlighter,
                                   isShadowing: state.isShadowing,
                                   isLooping: state.isLooping,
@@ -4409,6 +4410,7 @@ class PadPortraitPlayerScreenState
                                   learnedVocabularyWords:
                                       learnedVocabularyWords,
                                   keyVocabularyWords: keyVocabularyWords,
+                              onContextGoalReached: _handleContextGoalReached,
                                   chunkHighlighter: chunkHighlighter,
                                 ),
                               ),
@@ -4877,6 +4879,7 @@ class PadPortraitPlayerScreenState
                 savedVocabularyWords: savedVocabularyWords,
                 learnedVocabularyWords: learnedVocabularyWords,
                 keyVocabularyWords: keyVocabularyWords,
+                              onContextGoalReached: _handleContextGoalReached,
                 chunkHighlighter: chunkHighlighter,
               ),
             ),
@@ -4940,6 +4943,7 @@ class PadPortraitPlayerScreenState
             savedVocabularyWords: savedVocabularyWords,
             learnedVocabularyWords: learnedVocabularyWords,
             keyVocabularyWords: keyVocabularyWords,
+                              onContextGoalReached: _handleContextGoalReached,
             chunkHighlighter: chunkHighlighter,
             onTapLine: _goToLine,
             onCollectWord: (String word) =>
@@ -5024,6 +5028,7 @@ class PadPortraitPlayerScreenState
             savedVocabularyWords: savedVocabularyWords,
             learnedVocabularyWords: learnedVocabularyWords,
             keyVocabularyWords: keyVocabularyWords,
+                              onContextGoalReached: _handleContextGoalReached,
             chunkHighlighter: chunkHighlighter,
             onTapLine: (_) {},
             onCollectWord: (_) {},
@@ -5712,6 +5717,12 @@ class PadPortraitPlayerScreenState
     setState(() => state.isPlaying = false);
     PlayerSystemMediaControls.updatePlaybackState(isPlaying: false);
     unawaited(_videoPlayer?.pause());
+  }
+
+  void _handleContextGoalReached(String word) {
+    unawaited(
+      ref.read(wordBookProvider.notifier).markDueFromContextGoal(word),
+    );
   }
 
   void _handleDictionaryClosed() {
@@ -7545,6 +7556,7 @@ class PadPortraitPlayerScreenState
                 savedVocabularyWords: savedVocabularyWords,
                 learnedVocabularyWords: learnedVocabularyWords,
                 keyVocabularyWords: keyVocabularyWords,
+                              onContextGoalReached: _handleContextGoalReached,
                 chunkHighlighter: chunkHighlighter,
                 isMuted: _isMuted,
                 volumeLevel: _volumeLevel,

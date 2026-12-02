@@ -67,6 +67,7 @@ class PlayerVideoPanel extends StatefulWidget {
     required this.onVolumeChanged,
     required this.onToggleFullscreen,
     this.onSubtitleLookupOpen,
+    this.onContextGoalReached,
     this.onAssessVisibleLine,
     this.assessmentUnavailableReason,
     this.onCollectWord,
@@ -146,6 +147,7 @@ class PlayerVideoPanel extends StatefulWidget {
   final ValueChanged<double> onVolumeChanged;
   final VoidCallback onToggleFullscreen;
   final VoidCallback? onSubtitleLookupOpen;
+  final ValueChanged<String>? onContextGoalReached;
   final VoidCallback? onAssessVisibleLine;
   final String? assessmentUnavailableReason;
   final ValueChanged<String>? onCollectWord;
@@ -318,10 +320,18 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
 
   void _openSubtitleLookup(BuildContext anchorContext, String word) {
     final String normalized = normalizeWord(word);
-    if (normalized.isNotEmpty &&
-        widget.learnedVocabularyWords.contains(normalized)) {
+    final bool trackFavorite =
+        normalized.isNotEmpty &&
+        widget.savedVocabularyWords.contains(normalized);
+    final bool trackLearned =
+        normalized.isNotEmpty &&
+        widget.learnedVocabularyWords.contains(normalized);
+    if (trackFavorite || trackLearned) {
       unawaited(() async {
-        final int count = await WordEncounterStore().recordContext(normalized, widget.line.english);
+        final int count = await WordEncounterStore().recordContext(
+          normalized,
+          widget.line.english,
+        );
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -330,6 +340,11 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
             ),
           ),
         );
+        if (trackFavorite &&
+            count >= WordEncounterStore.contextGoal &&
+            widget.onContextGoalReached != null) {
+          widget.onContextGoalReached!(normalized);
+        }
       }());
     }
     _closeSubtitleLookup();

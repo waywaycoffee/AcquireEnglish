@@ -94,6 +94,7 @@ class PlayerSubtitleList extends StatefulWidget {
     this.blindListening = false,
     this.onDictionaryOpened,
     this.onDictionaryClosed,
+    this.onContextGoalReached,
     this.fragmentsBySentenceStartMs = const <int, List<PlayerSubtitleLine>>{},
     this.activeDifficultyLabel,
     super.key,
@@ -189,6 +190,9 @@ class PlayerSubtitleList extends StatefulWidget {
   final bool blindListening;
   final VoidCallback? onDictionaryOpened;
   final VoidCallback? onDictionaryClosed;
+
+  /// Fired when a favorited lemma reaches [WordEncounterStore.contextGoal].
+  final ValueChanged<String>? onContextGoalReached;
 
   @override
   State<PlayerSubtitleList> createState() => _PlayerSubtitleListState();
@@ -727,9 +731,13 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
 
   void _recordLearnedContext(String rawWord, String sentence) {
     final String word = normalizeWord(rawWord);
-    if (word.isEmpty || !widget.learnedVocabularyWords.contains(word)) {
-      return;
-    }
+    if (word.isEmpty) return;
+    // Count encounters for active favorited 生词 (and legacy learned lookups).
+    final bool trackFavorite =
+        widget.savedVocabularyWords.contains(word);
+    final bool trackLearned =
+        widget.learnedVocabularyWords.contains(word);
+    if (!trackFavorite && !trackLearned) return;
     unawaited(() async {
       final int count = await WordEncounterStore().recordContext(word, sentence);
       if (!mounted) return;
@@ -737,6 +745,11 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
         context,
         '语境再遇「$word」· $count/${WordEncounterStore.contextGoal}',
       );
+      if (trackFavorite &&
+          count >= WordEncounterStore.contextGoal &&
+          widget.onContextGoalReached != null) {
+        widget.onContextGoalReached!(word);
+      }
     }());
   }
 

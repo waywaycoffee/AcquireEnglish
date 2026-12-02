@@ -23,11 +23,22 @@ class VocabSyncService {
         await api.deleteVocab(word: entry.word);
         return true;
       }
+      final WordOccurrence? scene = entry.occurrences
+          .where((WordOccurrence o) {
+            final String id = o.episodeId.trim();
+            return id.isNotEmpty && id != 'remote' && o.course.trim() != '云同步';
+          })
+          .firstOrNull;
       await api.upsertVocab(
         word: entry.word,
-        context: entry.occurrences.isEmpty
+        context: scene?.sentence ??
+            (entry.occurrences.isEmpty
+                ? null
+                : entry.occurrences.first.sentence),
+        courseId: scene == null
             ? null
-            : entry.occurrences.first.sentence,
+            : (scene.course.trim().isEmpty ? null : scene.course.trim()),
+        lessonId: scene?.episodeId.trim(),
         mastery: entry.mastery.name,
         ease: entry.ease,
         intervalDays: entry.intervalDays,
@@ -80,6 +91,8 @@ class VocabSyncService {
           repetitions: row.repetitions,
           dueAtMs: row.dueAt?.millisecondsSinceEpoch,
           contextSentence: row.context,
+          courseId: row.courseId,
+          lessonId: row.lessonId,
         );
       }
     } catch (_) {}
