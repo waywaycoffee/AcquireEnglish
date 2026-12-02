@@ -24,7 +24,10 @@ class LiveclassLesson {
   bool get isNovelBoard => boardKind == 'novel';
 
   /// Project ECS basic-lesson / papermorph JSON into the live-class player.
-  factory LiveclassLesson.fromGeneratedPayload(
+  ///
+  /// Returns `null` when the payload has no usable scenes — callers must show
+  /// an error instead of silently swapping in the borrow sample lesson.
+  static LiveclassLesson? tryFromGeneratedPayload(
     Map<String, dynamic> payload, {
     String fallbackTitle = '今日私教课',
   }) {
@@ -129,9 +132,7 @@ class LiveclassLesson {
       );
     }
     if (scenes.isEmpty) {
-      return boardKind == 'novel'
-          ? sampleNovelPrinceLesson
-          : sampleFilmBorrowLesson;
+      return null;
     }
     if (scenes.last.kind != 'summary' && words.isNotEmpty) {
       scenes.add(
@@ -153,6 +154,21 @@ class LiveclassLesson {
       boardKind: boardKind,
       scenes: List<LiveclassScene>.unmodifiable(scenes),
     );
+  }
+
+  /// Prefer [tryFromGeneratedPayload]; this throws when scenes are empty.
+  factory LiveclassLesson.fromGeneratedPayload(
+    Map<String, dynamic> payload, {
+    String fallbackTitle = '今日私教课',
+  }) {
+    final LiveclassLesson? live = tryFromGeneratedPayload(
+      payload,
+      fallbackTitle: fallbackTitle,
+    );
+    if (live == null) {
+      throw StateError('empty_liveclass_scenes');
+    }
+    return live;
   }
 }
 

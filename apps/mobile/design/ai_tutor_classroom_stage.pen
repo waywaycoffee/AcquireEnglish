@@ -1,0 +1,206 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "classroom_dark",
+      "name": "01 AI私教课堂 · 暗色舞台",
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 800,
+      "fill": "#1A1C20",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "classroom_dark_label",
+          "x": 24,
+          "y": 16,
+          "content": "01 AI私教 · 暗色 · 主舞台 + 双视频 + 控制条",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "classroom_dark_hint",
+          "x": 24,
+          "y": 40,
+          "content": "导出: exports/ai-tutor-classroom-stage/01_session_dark.png · 参考 Ages 4-6 布局，适配 dark-first tokens",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        },
+        {
+          "type": "frame",
+          "id": "dark_stage",
+          "name": "主内容舞台",
+          "x": 24,
+          "y": 72,
+          "width": 900,
+          "height": 620,
+          "fill": "#22252E",
+          "cornerRadius": 28,
+          "children": []
+        },
+        {
+          "type": "frame",
+          "id": "dark_teacher",
+          "name": "老师视频",
+          "x": 948,
+          "y": 72,
+          "width": 308,
+          "height": 300,
+          "fill": "#2A2E38",
+          "cornerRadius": 16,
+          "children": []
+        },
+        {
+          "type": "frame",
+          "id": "dark_student",
+          "name": "学员视频",
+          "x": 948,
+          "y": 388,
+          "width": 308,
+          "height": 304,
+          "fill": "#2A2E38",
+          "cornerRadius": 16,
+          "children": []
+        },
+        {
+          "type": "frame",
+          "id": "dark_controls",
+          "name": "底部控制条",
+          "x": 480,
+          "y": 720,
+          "width": 320,
+          "height": 56,
+          "fill": "#22252E",
+          "cornerRadius": 28,
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "classroom_light",
+      "name": "02 AI私教课堂 · 浅色课堂",
+      "x": 1320,
+      "y": 0,
+      "width": 1280,
+      "height": 800,
+      "fill": "#AED9E0",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "classroom_light_label",
+          "x": 24,
+          "y": 16,
+          "content": "02 AI私教 · 浅色 · 参考截图课堂氛围",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#1A3A4A"
+        },
+        {
+          "type": "text",
+          "id": "classroom_light_hint",
+          "x": 24,
+          "y": 40,
+          "content": "导出: exports/ai-tutor-classroom-stage/02_session_light.png · 大舞台卡 + 右双窗 + 底 pill",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#3A6070"
+        },
+        {
+          "type": "frame",
+          "id": "light_stage",
+          "name": "主内容舞台",
+          "x": 24,
+          "y": 72,
+          "width": 900,
+          "height": 620,
+          "fill": "#FFFFFF",
+          "cornerRadius": 28,
+          "children": []
+        },
+        {
+          "type": "frame",
+          "id": "light_teacher",
+          "name": "老师视频",
+          "x": 948,
+          "y": 72,
+          "width": 308,
+          "height": 300,
+          "fill": "#D8EEF2",
+          "cornerRadius": 16,
+          "children": []
+        },
+        {
+          "type": "frame",
+          "id": "light_student",
+          "name": "学员视频",
+          "x": 948,
+          "y": 388,
+          "width": 308,
+          "height": 304,
+          "fill": "#D8EEF2",
+          "cornerRadius": 16,
+          "children": []
+        },
+        {
+          "type": "frame",
+          "id": "light_controls",
+          "name": "底部控制条",
+          "x": 480,
+          "y": 720,
+          "width": 320,
+          "height": 56,
+          "fill": "#FFFFFF",
+          "cornerRadius": 28,
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "classroom_shadow_dark",
+      "name": "03 AI私教 · 跟读态暗色",
+      "x": 0,
+      "y": 860,
+      "width": 1280,
+      "height": 800,
+      "fill": "#1A1C20",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "shadow_dark_label",
+          "x": 24,
+          "y": 16,
+          "content": "03 AI私教 · 跟读态 · 舞台句 + 按住说话",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "shadow_dark_hint",
+          "x": 24,
+          "y": 40,
+          "content": "导出: exports/ai-tutor-classroom-stage/03_shadow_dark.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    }
+  ]
+}

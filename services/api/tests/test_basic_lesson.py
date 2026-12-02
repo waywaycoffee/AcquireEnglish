@@ -334,3 +334,26 @@ async def test_today_lesson_does_not_cache_failed_generation(monkeypatch):
             "/api/learn-loop/lessons/basic/today", headers=headers, params=material,
         )
         assert status.status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_private_tutor_does_not_silent_fallback(monkeypatch):
+    async def unavailable(**_kwargs):
+        return None, "deepseek"
+
+    monkeypatch.setattr(basic_lesson, "_generate_content", unavailable)
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        token = await _sms_token(client, phone="13900004444")
+        headers = {"Authorization": f"Bearer {token}"}
+        material = {
+            "material_type": "private_tutor",
+            "material_id": "daily_oral_20260302_cafe_order",
+            "words": ["order", "latte", "receipt"],
+            "with_tts": False,
+        }
+        result = await client.post(
+            "/api/learn-loop/lessons/basic", headers=headers, json=material,
+        )
+        assert result.status_code == 503, result.text
+        assert "请稍后重试" in result.json().get("detail", "")

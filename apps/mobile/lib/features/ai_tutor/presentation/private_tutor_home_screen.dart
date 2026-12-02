@@ -13,6 +13,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/shell_top_chrome.dart';
 import '../domain/liveclass_sample_lesson.dart';
+import '../domain/private_tutor_daily_theme.dart';
 import '../domain/tutor_focus_material.dart';
 import 'ai_tutor_liveclass_screen.dart';
 
@@ -35,7 +36,8 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
         authToken: ref.read(authSessionProvider).accessToken,
       );
 
-  Future<void> _openGeneratedClass({bool allowSampleFallback = true}) async {
+  /// Generate a real oral lesson via ECS. Never silently open the borrow sample.
+  Future<void> _openGeneratedClass() async {
     if (_busy) return;
     final String token = ref.read(authSessionProvider).accessToken.trim();
     if (token.isEmpty) {
@@ -43,36 +45,57 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('请先登录后再开始私教课')),
       );
-      if (allowSampleFallback) {
-        await context.push(
-          AiTutorLiveclassScreen.route,
-          extra: const TutorLiveclassArgs(),
-        );
-      }
       return;
     }
 
+    final PrivateTutorDailyTheme theme = PrivateTutorDailyTheme.forDay();
+    final String day = PrivateTutorDailyTheme.dayKey();
+    final String materialId = 'daily_oral_${day}_${theme.slug}';
+
     setState(() => _busy = true);
     try {
-      final Map<String, dynamic> lesson = await _loop().createBasicLesson(
-        materialType: 'private_tutor',
-        materialId: 'daily_oral',
-        words: const <String>['borrow', 'return', 'recommend'],
-        extraContext:
-            '生成一节完整的英语口语私教课（讲解→跟读→练习→小结）。 '
-            '主题可以是日常借还/推荐，但旁白与例句必须每次重新组织， '
-            '禁止复述固定样例台词「Can I borrow this?」作为唯一内容。 '
-            '场景要口语化，适合数字人课堂板书。',
-      );
+      Future<Map<String, dynamic>> generate({bool force = false}) =>
+          _loop().createBasicLesson(
+            materialType: 'private_tutor',
+            materialId: materialId,
+            words: theme.words,
+            extraContext:
+                '生成一节完整的英语口语私教课（讲解→跟读→练习→小结）。 '
+                '今日主题：${theme.labelZh}（${theme.promptHint}）。 '
+                '目标词：${theme.words.join(' / ')}。 '
+                '旁白与例句必须围绕该主题重新组织，禁止使用影视样例台词 '
+                '「Can I borrow this?」或借还书场景作为唯一内容。 '
+                '场景要口语化，适合数字人课堂板书。',
+            forceRegenerate: force,
+            withTts: true,
+          );
+
+      Map<String, dynamic> lesson = await generate();
       if (!mounted) return;
-      final LiveclassLesson live = LiveclassLesson.fromGeneratedPayload(lesson);
-      final bool usedSample = live.id == sampleFilmBorrowLesson.id;
-      if (usedSample && !allowSampleFallback) {
+
+      // Stale cache of a previous server-side template → force a real generate.
+      if (lesson['source'] == 'fallback' && lesson['cached'] == true) {
+        lesson = await generate(force: true);
+        if (!mounted) return;
+      }
+
+      final String source = '${lesson['source'] ?? ''}'.trim();
+      if (source == 'fallback') {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('私教课件生成失败，请稍后重试')),
         );
         return;
       }
+
+      final LiveclassLesson? live =
+          LiveclassLesson.tryFromGeneratedPayload(lesson);
+      if (live == null || live.id == sampleFilmBorrowLesson.id) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('私教课件生成失败，请稍后重试')),
+        );
+        return;
+      }
+
       await context.push(
         AiTutorLiveclassScreen.route,
         extra: TutorLiveclassArgs(lesson: live),
@@ -80,20 +103,10 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            allowSampleFallback
-                ? '云端私教暂不可用，先打开样例课体验课堂布局'
-                : '评测服务暂未开通或网络异常，请稍后重试',
-          ),
+        const SnackBar(
+          content: Text('评测服务暂未开通或网络异常，请稍后重试'),
         ),
       );
-      if (allowSampleFallback) {
-        await context.push(
-          AiTutorLiveclassScreen.route,
-          extra: const TutorLiveclassArgs(),
-        );
-      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -105,6 +118,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
         ref.watch(learningSettingsProvider).selectedDigitalHuman;
     final String personaName =
         tutorPersonaDisplayName(persona.id, persona.displayName);
+    final PrivateTutorDailyTheme theme = PrivateTutorDailyTheme.forDay();
 
     return PadScaffold(
       currentDestination: AppNavDestination.privateTutor,
@@ -129,7 +143,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
             ),
             const SizedBox(height: 6),
             Text(
-              'AI 生成的真实口语课堂 · 左对话问答 · 右数字人与出镜',
+              'AI 生成的真实口语课堂 · 左内容舞台 · 右数字人与出镜',
               style: TextStyle(
                 color: AppDesignTokens.textSecondary,
                 fontSize: 14,
@@ -204,7 +218,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(
-                          '今日口语课',
+                          '今日口语课 · ${theme.labelZh}',
                           style: TextStyle(
                             color: AppDesignTokens.textPrimary,
                             fontSize: 18,
@@ -215,7 +229,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
                         Text(
                           '与「伴读」不同：这里不是围着当前视频 / 小说 / 绘本闲聊出题，'
                           '而是一节完整的 AI 口语课（讲解 → 跟读 → 练习 → 小结）。'
-                          '配图嵌在对话流里当板书，不跳回原片 / 原书。',
+                          '今日焦点：${theme.words.join(' · ')}。',
                           style: TextStyle(
                             color: AppDesignTokens.textSecondary,
                             fontSize: 13,
@@ -249,7 +263,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          '登录后走云端 AI 生成（DeepTutor / DeepSeek）；失败时回退样例布局',
+                          '登录后走云端 AI 生成；失败时提示重试，不再静默打开样例课',
                           style: TextStyle(
                             color: AppDesignTokens.textSecondary,
                             fontSize: 12,
@@ -312,8 +326,8 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
                 border: Border.all(color: AppDesignTokens.borderGray),
               ),
               child: Text(
-                '「每天一节私教课」现已接 learn-loop 基础课生成；'
-                '伴读仍只服务你正在看的视频 / 小说 / 绘本。',
+                '「每天一节私教课」走 learn-loop 真实生成；'
+                '伴读仍只服务你正在看的视频 / 小说 / 绘本。样例入口仅用于预览布局。',
                 style: TextStyle(
                   color: AppDesignTokens.textSecondary,
                   fontSize: 12,

@@ -622,6 +622,9 @@ async def generate_basic_lesson(
             if len(word_list) >= 6:
                 break
 
+    # Strict types must never silently serve LLM-fallback templates or cache them.
+    strict_generation = mtype in {"today_journey", "private_tutor"}
+
     if not force_regenerate:
         cached = store.get_today_lesson(
             user_id=user_id,
@@ -630,7 +633,7 @@ async def generate_basic_lesson(
             material_id=mid,
         )
         if cached and cached.get("script") and (
-            mtype != "today_journey" or cached.get("source") != "fallback"
+            not strict_generation or cached.get("source") != "fallback"
         ):
             script = cached["script"]
             return {
@@ -655,7 +658,7 @@ async def generate_basic_lesson(
         extra_context=extra_context,
     )
     if llm_payload is None:
-        if mtype == "today_journey":
+        if strict_generation:
             raise TodayLessonUnavailable
         source = "fallback"
         llm_payload = {

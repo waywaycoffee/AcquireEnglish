@@ -1502,7 +1502,7 @@ async def create_basic_lesson(
             with_tts=body.with_tts,
         )
     except basic_lesson_svc.TodayLessonUnavailable as exc:
-        raise HTTPException(503, "今日伴学课暂未生成，请稍后重试") from exc
+        raise HTTPException(503, "评测服务暂未开通或课程生成失败，请稍后重试") from exc
 
     await loop.ingest_event(
         db,
