@@ -288,16 +288,22 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     setState(() => _basicBusy = true);
     try {
       final LearnLoopClient client = _loop();
+      final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
       Future<Map<String, dynamic>> generate({bool retry = false}) =>
           client.createBasicLesson(
             materialType: _focus.materialType,
             materialId: materialId,
             words: material?.words ?? <String>[_focus.materialId],
-        extraContext: material == null
-            ? _focus.label
-            : '请围绕以下学习记录讲解。只有标题时，不要编造原文或台词。\n'
-                  '${material.context}',
+            extraContext: material == null
+                ? _focus.label
+                : (style.speaksChinese
+                    ? '请围绕以下学习记录讲解。只有标题时，不要编造原文或台词。\n'
+                        '${material.context}'
+                    : 'Teach from this study record. If only a title is given, '
+                        'do not invent source text or dialogue.\n'
+                        '${material.context}'),
             forceRegenerate: retry,
+            explainStyle: style.storageValue,
           );
       Map<String, dynamic> lesson = await generate();
       if (!mounted || ref.read(studyAccountProvider) != account) return;

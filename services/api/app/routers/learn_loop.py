@@ -1564,6 +1564,7 @@ async def create_basic_lesson(
         "assign_date": result.get("assign_date"),
         "material_type": mtype,
         "material_id": mid,
+        "explain_style": result.get("explain_style") or body.explain_style,
         "script": result.get("script"),
         "scene_list": result.get("scene_list") or [],
         "words": result.get("words") or [],

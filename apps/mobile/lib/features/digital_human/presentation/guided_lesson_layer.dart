@@ -275,7 +275,11 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                     .toList(growable: false)
                 : const <String>[]),
         extraContext: context.isEmpty
-            ? '素材 $mtype/$mid 的数字人精讲；请围绕真实学习内容出课，不要用与素材无关的通用套话。'
+            ? (style.speaksChinese
+                ? '素材 $mtype/$mid 的数字人精讲；请围绕真实学习内容出课，不要用与素材无关的通用套话。'
+                : 'Digital-human lesson for material $mtype/$mid. '
+                    'Stay grounded in the real study content; no generic filler. '
+                    'English-only teacher narration, board, and prompts.')
             : context,
         forceRegenerate: false,
         withTts: true,

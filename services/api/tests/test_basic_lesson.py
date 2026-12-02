@@ -401,3 +401,171 @@ def test_build_replay_pack_derives_vocab_and_notes():
     assert pack["vocab"][0]["word"] == "latte"
     assert pack["notes"]
     assert pack["providers"]["lesson_plan"].startswith("deeptutor")
+
+
+def test_payload_has_cjk_speech_ignores_vocab_gloss():
+    assert not basic_lesson._payload_has_cjk_speech(
+        {
+            "title": "Tree lesson",
+            "goal": "Say a tree sentence",
+            "vocab": [{"word": "tree", "gloss": "树"}],
+            "scene_list": [
+                {
+                    "title": "Meet the word",
+                    "narration": "Look at this tree.",
+                    "board": ["tree", "a tree"],
+                    "question": {"prompt": "Say this sentence"},
+                }
+            ],
+        }
+    )
+    assert basic_lesson._payload_has_cjk_speech(
+        {
+            "title": "Tree lesson",
+            "scene_list": [
+                {
+                    "title": "认识用法",
+                    "narration": "Look at this tree.",
+                    "board": ["tree"],
+                }
+            ],
+        }
+    )
+    assert basic_lesson._payload_has_cjk_speech(
+        {
+            "title": "Tree",
+            "scene_list": [
+                {
+                    "title": "Meet",
+                    "narration": "今天学 tree",
+                    "board": ["tree"],
+                }
+            ],
+        }
+    )
+
+
+def test_en_teacher_prompt_and_fallback_have_no_cjk_speech():
+    assert "English only" in basic_lesson._prompt_for_style("en_teacher")
+    assert "中英夹杂" in basic_lesson._prompt_for_style("zh_teacher") or "中文" in basic_lesson._prompt_for_style(
+        "zh_teacher"
+    )
+    scenes = basic_lesson._fallback_scenes(
+        material_type="word",
+        material_id="tree+bird",
+        words=["tree", "bird"],
+        explain_style="en_teacher",
+    )
+    assert not basic_lesson._payload_has_cjk_speech({"scene_list": scenes})
+    script = adapt_scenes_to_dh_script(
+        lesson_id="basic_en_1",
+        title="Photo words",
+        material_type="word",
+        material_id="tree+bird",
+        scene_list=scenes,
+        words=["tree", "bird"],
+        source="fallback",
+        explain_style="en_teacher",
+    )
+    assert not basic_lesson._payload_has_cjk_speech(script)
+    assert script["explain_style"] == "en_teacher"
+
+
+@pytest.mark.asyncio
+async def test_deeptutor_uses_en_prompt_for_en_teacher(monkeypatch):
+    captured: dict[str, str] = {}
+
+    monkeypatch.setattr(deeptutor, "endpoint", lambda: "ws://test/tutor")
+
+    async def respond(url, messages, **_kwargs):
+        captured["system"] = messages[0]["content"]
+        return deeptutor.TurnResult(
+            text=json.dumps(
+                {
+                    "title": "Tree lesson",
+                    "goal": "Shadow one tree sentence",
+                    "vocab": [{"word": "tree", "gloss": "树"}],
+                    "notes": [{"text": "Stretch the vowel"}],
+                    "scene_list": [
+                        {
+                            "type": "lecture",
+                            "title": "Meet tree",
+                            "narration": "Look at this tree.",
+                            "board": ["tree"],
+                            "demo_text": "There is a tree.",
+                        },
+                        {
+                            "type": "quiz_spoken",
+                            "title": "Shadow",
+                            "narration": "Say it after me.",
+                            "board": ["Shadow"],
+                            "demo_text": "There is a tree.",
+                            "question": {
+                                "prompt": "Say this sentence",
+                                "reference": "There is a tree.",
+                            },
+                        },
+                        {
+                            "type": "lecture",
+                            "title": "More practice",
+                            "narration": "Try bird next.",
+                            "board": ["bird"],
+                            "demo_text": "I see a bird.",
+                        },
+                        {
+                            "type": "summary",
+                            "title": "Wrap-up",
+                            "narration": "Great work today.",
+                            "board": ["tree", "bird"],
+                            "demo_text": "",
+                        },
+                    ],
+                }
+            ),
+            upstream_session_id="sess",
+            capability="chat",
+            status="completed",
+        )
+
+    monkeypatch.setattr(deeptutor, "ask", respond)
+    # Avoid falling through to DeepSeek/local.
+    monkeypatch.setattr(basic_lesson.settings, "tutor_ollama_base_url", "")
+    lesson, source = await basic_lesson._generate_content(
+        material_type="word",
+        material_id="tree",
+        words=["tree"],
+        level="A2",
+        extra_context="photo words",
+        explain_style="en_teacher",
+    )
+    assert source == "deeptutor"
+    assert lesson is not None
+    assert "pure foreign teacher" in captured["system"].lower() or "English-only" in captured["system"]
+    assert "中英夹杂" not in captured["system"]
+
+
+@pytest.mark.asyncio
+async def test_en_teacher_basic_lesson_api_has_no_cjk_speech():
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        token = await _sms_token(client, phone="13900005555")
+        headers = {"Authorization": f"Bearer {token}"}
+        gen = await client.post(
+            "/api/learn-loop/lessons/basic",
+            headers=headers,
+            json={
+                "material_type": "word",
+                "material_id": "tree+bird",
+                "words": ["tree", "bird"],
+                "explain_style": "en_teacher",
+                "force_regenerate": True,
+                "with_tts": False,
+            },
+        )
+        assert gen.status_code == 200, gen.text
+        body = gen.json()
+        assert body["explain_style"] == "en_teacher"
+        assert not basic_lesson._payload_has_cjk_speech(body.get("script"))
+        for seg in body["script"]["segments"]:
+            assert not basic_lesson._has_cjk(seg.get("narration") or "")
+            assert not basic_lesson._has_cjk(seg.get("title") or "")

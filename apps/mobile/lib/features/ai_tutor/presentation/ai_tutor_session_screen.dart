@@ -10,6 +10,8 @@ import 'package:record/record.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart';
+import '../../digital_human/domain/coach_explain_style.dart';
+import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../digital_human/presentation/widgets/coach_avatar_stage.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
@@ -569,6 +571,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     String scriptId = '';
     Map<String, dynamic>? papermorph;
     try {
+      final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
       final Map<String, dynamic> lesson = await _loop().createBasicLesson(
         materialType: _focus.materialType.isNotEmpty
             ? _focus.materialType
@@ -587,6 +590,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         forceRegenerate: false,
         withTts: true,
         startSession: false,
+        explainStyle: style.storageValue,
       );
       scriptId = '${lesson['script_id'] ?? lesson['lesson_id'] ?? ''}'.trim();
       final Object? pm = lesson['papermorph'];

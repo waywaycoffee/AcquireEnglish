@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/account_storage.dart';
 import '../../daily_path/data/today_journey_store.dart';
+import '../../digital_human/domain/coach_explain_style.dart';
+import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../data/companion_teach_queue_store.dart';
@@ -116,13 +118,18 @@ Future<void> openJingjiangBatchSession(
     return;
   }
 
+  final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
+  final String extra = style.speaksChinese
+      ? '精讲模式·今日批量要点。请按下面记下的知识点依次讲解→跟读→轻提问→小结，'
+          '不要用与素材无关的通用套话。\n$passage'
+      : 'Guided review of today\'s saved points. Walk through each item with '
+          'explain → shadow → light quiz → wrap-up. Stay grounded; no generic filler. '
+          'English-only teacher narration.\n$passage';
   await showGuidedLessonLayer(
     context,
     materialType: 'today_journey',
     materialId: 'today_journey',
-    extraContext:
-        '精讲模式·今日批量要点。请按下面记下的知识点依次讲解→跟读→轻提问→小结，'
-        '不要用与素材无关的通用套话。\n$passage',
+    extraContext: extra,
   );
 
   // Guided finish already calls markOralTrackDone; clear queue only then.

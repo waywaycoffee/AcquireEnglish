@@ -225,16 +225,22 @@ class _AiTutorPhotoChatScreenState
     final String joined = focus.join(', ');
     final String materialId = focus.join('+');
     final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
+    final String extra = style.speaksChinese
+        ? '拍照识物词精讲，保留词：$joined。请覆盖全部保留词（不要只讲其中一个），'
+            '结合眼前场景讲词根/用法，并各给一句可跟读例句。'
+            '讲解风格：中教·中英夹杂。开场钩子可用「从这棵树说起」一类短句。'
+        : 'Photo vocabulary lesson. Retained words: $joined. '
+            'Cover EVERY retained word (do not teach only one). '
+            'Explain roots/usage from the scene and give one shadowable '
+            'English example per word. Teacher style: pure foreign teacher — '
+            'English-only narration, board, and prompts (no Chinese). '
+            'Short English hook titles only.';
     await showGuidedLessonLayer(
       context,
       materialType: 'word',
       materialId: materialId,
       words: focus,
-      extraContext:
-          '拍照识物词精讲，保留词：$joined。请覆盖全部保留词（不要只讲其中一个），'
-          '结合眼前场景讲词根/用法，并各给一句可跟读例句。'
-          '讲解风格：${style.speaksChinese ? '中教·中英夹杂' : '纯外教·English only'}。'
-          '开场钩子可用「从这棵树说起」一类短句。',
+      extraContext: extra,
     );
   }
 

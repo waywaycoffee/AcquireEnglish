@@ -153,7 +153,7 @@ _PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure for
 4. Ground the lesson in the given scene/material. Start from a natural English example.
 5. Scene flow: introduce → model → shadow → substitution → summary. Titles are short hooks only (≤6 English words, e.g. "From this tree", "Tree stands firm") — no long filler.
 6. Lesson title is also short (≤8 words). Prefer punchy hooks over full sentences.
-7. Narration MUST be English only — no Chinese characters in narration / title / goal / question.prompt. On-screen board lines MAY include a short Chinese gloss in parentheses (e.g. "tree (树)").
+7. Narration, title, goal, board lines, and question.prompt MUST be English only — NO Chinese characters in those fields (no mixed CN/EN teacher talk). Chinese is allowed ONLY inside vocab[].gloss.
 8. Cover EVERY word in target_words at least once across the lesson. Do NOT teach only the first word.
 9. quiz_spoken reference must be the exact English the learner should say.
 10. Also provide vocab (word + short Chinese gloss) and notes (one English tip each).
@@ -175,7 +175,7 @@ _PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure for
       "mic_state": "off",
       "title": "Meet the word",
       "narration": "Look at this tree in front of you. Tree is a countable noun.",
-      "board": ["tree (树)", "a tree / two trees"],
+      "board": ["tree", "a tree / two trees"],
       "demo_text": "There is a big tree in front of me."
     }},
     {{
@@ -197,8 +197,10 @@ _PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure for
 }}
 """
 
-# Backward-compatible alias
+# Backward-compatible alias (zh default — prefer _prompt_for_style).
 _PROMPT = _PROMPT_ZH
+
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
 
 def _normalize_explain_style(raw: str | None) -> str:
@@ -210,6 +212,55 @@ def _normalize_explain_style(raw: str | None) -> str:
 
 def _prompt_for_style(style: str) -> str:
     return _PROMPT_EN if style == "en_teacher" else _PROMPT_ZH
+
+
+def _has_cjk(text: str | None) -> bool:
+    return bool(_CJK_RE.search(text or ""))
+
+
+def _payload_has_cjk_speech(payload: dict[str, Any] | None) -> bool:
+    """True when teacher-spoken / board fields contain Chinese (not vocab gloss)."""
+    if not isinstance(payload, dict):
+        return False
+    for key in ("title", "goal"):
+        if _has_cjk(str(payload.get(key) or "")):
+            return True
+    scenes = payload.get("scene_list") or payload.get("scenes") or []
+    if not isinstance(scenes, list):
+        scenes = []
+    for row in scenes:
+        if not isinstance(row, dict):
+            continue
+        for key in ("title", "narration"):
+            if _has_cjk(str(row.get(key) or "")):
+                return True
+        board = row.get("board")
+        if isinstance(board, list):
+            for item in board:
+                if _has_cjk(str(item or "")):
+                    return True
+        elif isinstance(board, str) and _has_cjk(board):
+            return True
+        q = row.get("question")
+        if isinstance(q, dict) and _has_cjk(str(q.get("prompt") or "")):
+            return True
+    segments = payload.get("segments")
+    if isinstance(segments, list):
+        for seg in segments:
+            if not isinstance(seg, dict):
+                continue
+            for key in ("title", "narration"):
+                if _has_cjk(str(seg.get(key) or "")):
+                    return True
+            board = seg.get("board")
+            if isinstance(board, list):
+                for item in board:
+                    if _has_cjk(str(item or "")):
+                        return True
+            q = seg.get("question")
+            if isinstance(q, dict) and _has_cjk(str(q.get("prompt") or "")):
+                return True
+    return False
 
 
 def _cache_material_id(material_id: str, explain_style: str) -> str:
@@ -259,14 +310,18 @@ def adapt_scenes_to_dh_script(
     words: list[str],
     source: str = "deepseek",
     goal: str = "",
+    explain_style: str = "zh_teacher",
 ) -> dict[str, Any]:
     """Map doc scene_list → existing DH segments (lecture→explain, spoken→shadow/quiz)."""
+    style = _normalize_explain_style(explain_style)
+    en = style == "en_teacher"
     scenes = [s for s in scene_list if isinstance(s, dict)]
     if not scenes:
         scenes = _fallback_scenes(
             material_type=material_type,
             material_id=material_id,
             words=words,
+            explain_style=style,
         )
         source = "fallback"
 
@@ -292,7 +347,7 @@ def adapt_scenes_to_dh_script(
         node_id = re.sub(r"[^a-zA-Z0-9_\-]+", "_", node_id)[:80] or f"scene_{i + 1}"
         title_s = shorten_hook_title(
             str(raw.get("title") or ""),
-            fallback=f"环节 {i + 1}",
+            fallback=(f"Part {i + 1}" if en else f"环节 {i + 1}"),
         )
         narration = str(raw.get("narration") or raw.get("text") or "").strip()[:2000]
         demo_text = str(raw.get("demo_text") or raw.get("example") or "").strip()[:500]
@@ -307,6 +362,10 @@ def adapt_scenes_to_dh_script(
             raw.get("audio_url") or raw.get("demo_audio_url") or ""
         ).strip()
 
+        shadow_prompt = "Say this sentence" if en else "请跟读这句话"
+        quiz_prompt = "Answer in English" if en else "用英语回答"
+        open_prompt = "Your turn to speak" if en else "请开口练习"
+
         question = None
         q_raw = raw.get("question")
         if isinstance(q_raw, dict):
@@ -315,24 +374,28 @@ def adapt_scenes_to_dh_script(
             ).strip()[:500]
             prompt = str(q_raw.get("prompt") or "").strip()[:400]
             if not prompt and kind in {"shadow", "quiz"}:
-                prompt = "请跟读这句话" if kind == "shadow" else "用英语回答"
+                prompt = shadow_prompt if kind == "shadow" else quiz_prompt
             if reference or prompt:
                 question = {
-                    "prompt": prompt or "请开口练习",
+                    "prompt": prompt or open_prompt,
                     "reference": reference or demo_text,
                     "score_mode": str(q_raw.get("score_mode") or "pronunciation"),
                     "pass_score": int(q_raw.get("pass_score") or 80),
                 }
         elif kind in {"shadow", "quiz"} and (demo_text or narration):
             question = {
-                "prompt": "请跟读这句话" if kind == "shadow" else "用英语回答",
+                "prompt": shadow_prompt if kind == "shadow" else quiz_prompt,
                 "reference": demo_text or narration[:200],
                 "score_mode": "pronunciation" if kind == "shadow" else "text",
                 "pass_score": 80,
             }
 
         if not narration:
-            narration = title_s if kind == "explain" else f"请完成：{title_s}"
+            narration = (
+                title_s
+                if kind == "explain"
+                else (f"Please complete: {title_s}" if en else f"请完成：{title_s}")
+            )
 
         seg: dict[str, Any] = {
             "node_id": node_id,
@@ -352,32 +415,58 @@ def adapt_scenes_to_dh_script(
     # Ensure last node is summary-ish when missing.
     kinds = {str(s.get("kind")) for s in segments}
     if "summary" not in kinds and len(segments) >= 3:
-        label = title or "今日学习"
-        segments.append(
-            {
-                "node_id": "outro",
-                "kind": "summary",
-                "title": "小结",
-                "narration": f"今天围绕「{label}」练完了讲解与开口。可以切到随时问伴学深挖，或明天继续每天一节课。",
-                "board": (words[:4] if words else [label]),
-                "demo_text": "",
-                "demo_audio_url": "",
-                "video_url": "",
-                "mic_state": "off",
-                "next_action": {
-                    "type": "open_tutor",
-                    "label": "继续文字答疑",
-                    "material_id": material_id,
-                },
-            }
-        )
+        label = title or ("Today's lesson" if en else "今日学习")
+        if en:
+            segments.append(
+                {
+                    "node_id": "outro",
+                    "kind": "summary",
+                    "title": "Wrap-up",
+                    "narration": (
+                        f"Great work on '{label}'. You can ask follow-up questions "
+                        "anytime, or come back tomorrow for the next lesson."
+                    ),
+                    "board": (words[:4] if words else [label]),
+                    "demo_text": "",
+                    "demo_audio_url": "",
+                    "video_url": "",
+                    "mic_state": "off",
+                    "next_action": {
+                        "type": "open_tutor",
+                        "label": "Ask more in chat",
+                        "material_id": material_id,
+                    },
+                }
+            )
+        else:
+            segments.append(
+                {
+                    "node_id": "outro",
+                    "kind": "summary",
+                    "title": "小结",
+                    "narration": f"今天围绕「{label}」练完了讲解与开口。可以切到随时问伴学深挖，或明天继续每天一节课。",
+                    "board": (words[:4] if words else [label]),
+                    "demo_text": "",
+                    "demo_audio_url": "",
+                    "video_url": "",
+                    "mic_state": "off",
+                    "next_action": {
+                        "type": "open_tutor",
+                        "label": "继续文字答疑",
+                        "material_id": material_id,
+                    },
+                }
+            )
 
     return {
         "script_id": lesson_id,
         "lesson_id": lesson_id,
         "material_type": material_type or "chunk",
         "material_id": material_id or "today_basic",
-        "title": shorten_hook_title(title or "", fallback="今日基础课"),
+        "title": shorten_hook_title(
+            title or "",
+            fallback=("Basic lesson" if en else "今日基础课"),
+        ),
         "version": 1,
         "status": "published",
         "mode_default": "simplex",
@@ -387,6 +476,7 @@ def adapt_scenes_to_dh_script(
         "target_words": words,
         "scene_list": scenes,
         "segments": segments,
+        "explain_style": style,
     }
 
 
@@ -786,13 +876,19 @@ def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
     }
 
 
-async def _generate_via_deeptutor(user_msg: str) -> dict[str, Any] | None:
+async def _generate_via_deeptutor(
+    user_msg: str,
+    *,
+    explain_style: str = "zh_teacher",
+) -> dict[str, Any] | None:
     """Prefer DeepTutor sidecar when DEEPTUTOR_WS_URL is configured."""
     from app.services import deeptutor
 
     url = deeptutor.endpoint()
     if not url:
         return None
+    style = _normalize_explain_style(explain_style)
+    system_prompt = _prompt_for_style(style)
     try:
         turn = await deeptutor.ask(
             url,
@@ -800,7 +896,7 @@ async def _generate_via_deeptutor(user_msg: str) -> dict[str, Any] | None:
                 {
                     "role": "system",
                     "content": (
-                        _PROMPT
+                        system_prompt
                         + "\nOutput ONE JSON object only "
                         "(title, goal, vocab, notes, scene_list). "
                         "No markdown fences unless necessary."
@@ -863,9 +959,16 @@ async def _generate_content(
         )
         + cover
     )
-    deeptutor_lesson = await _generate_via_deeptutor(user_msg)
+    deeptutor_lesson = await _generate_via_deeptutor(
+        user_msg, explain_style=style
+    )
     if deeptutor_lesson is not None:
-        return deeptutor_lesson, "deeptutor"
+        if style == "en_teacher" and _payload_has_cjk_speech(deeptutor_lesson):
+            log.info(
+                "basic_lesson DeepTutor returned CJK speech for en_teacher; discarding"
+            )
+        else:
+            return deeptutor_lesson, "deeptutor"
 
     if settings.tutor_ollama_base_url:
         local_prompt = (
@@ -882,6 +985,9 @@ async def _generate_content(
                     scene["type"] == "quiz_spoken" and scene["demo_text"].strip()
                     for scene in scenes
                 ):
+                    lesson = None
+                elif style == "en_teacher" and _payload_has_cjk_speech(lesson):
+                    log.info("basic_lesson local tutor returned CJK for en_teacher; discarding")
                     lesson = None
             return lesson, "qwen_local"
         except (ValueError, TypeError):
@@ -909,15 +1015,29 @@ async def _generate_content(
             )
             response.raise_for_status()
             content = response.json()["choices"][0]["message"]["content"]
-        return _normalize_llm_payload(json.loads(content)), "deepseek"
+        lesson = _normalize_llm_payload(json.loads(content))
+        if (
+            lesson is not None
+            and style == "en_teacher"
+            and _payload_has_cjk_speech(lesson)
+        ):
+            log.info("basic_lesson DeepSeek returned CJK for en_teacher; discarding")
+            return None, "deepseek"
+        return lesson, "deepseek"
     except Exception as exc:  # noqa: BLE001
         log.warning("basic_lesson DeepSeek failed: %s", exc)
         return None, "deepseek"
 
 
-async def _maybe_attach_tts(script: dict[str, Any], lesson_id: str) -> dict[str, Any]:
+async def _maybe_attach_tts(
+    script: dict[str, Any],
+    lesson_id: str,
+    *,
+    explain_style: str = "zh_teacher",
+) -> dict[str, Any]:
     """Best-effort lecture TTS → OSS course/lessons/...; never fails the lesson."""
     from app.config import settings
+    from app.services import tutor_persona
 
     if not (settings.dashscope_api_key or "").strip():
         return script
@@ -930,6 +1050,10 @@ async def _maybe_attach_tts(script: dict[str, Any], lesson_id: str) -> dict[str,
     segments = script.get("segments")
     if not isinstance(segments, list):
         return script
+
+    style = _normalize_explain_style(explain_style)
+    voice_style = "native_teacher" if style == "en_teacher" else "cn_teacher"
+    speaker = tutor_persona.tts_voice_for_style(voice_style, settings=settings)
 
     tts = QwenAudioTts(settings.dashscope_api_key)
     use_oss = oss_configured()
@@ -955,7 +1079,7 @@ async def _maybe_attach_tts(script: dict[str, Any], lesson_id: str) -> dict[str,
         rel = f"course/lessons/{lesson_id}/scene_{i + 1}.mp3"
         local = cache_root / f"scene_{i + 1}.mp3"
         try:
-            await tts.synthesize(text, str(local))
+            await tts.synthesize(text, str(local), voice=speaker)
             if not local.is_file() or local.stat().st_size < 64:
                 continue
             url = ""
@@ -1018,37 +1142,53 @@ async def generate_basic_lesson(
             not strict_generation or cached.get("source") != "fallback"
         ):
             script = cached["script"]
-            scenes = list(
-                cached.get("scene_list") or script.get("scene_list") or []
+            # Bust polluted __en cache that still has Chinese teacher speech
+            # (from before DeepTutor used the EN system prompt).
+            stale_en_cjk = style == "en_teacher" and (
+                _payload_has_cjk_speech(script if isinstance(script, dict) else None)
+                or _payload_has_cjk_speech(
+                    {
+                        "title": cached.get("title"),
+                        "scene_list": cached.get("scene_list") or [],
+                    }
+                )
             )
-            words_cached = list(cached.get("words") or word_list)
-            replay = build_replay_pack(
-                title=str(cached.get("title") or script.get("title") or "今日基础课"),
-                goal=str(script.get("goal") or ""),
-                words=words_cached,
-                scene_list=scenes,
-                llm_payload=script if isinstance(script, dict) else None,
-                duration_sec=int(script.get("duration_hint_sec") or 0)
-                if isinstance(script, dict)
-                else 0,
+            if not stale_en_cjk:
+                scenes = list(
+                    cached.get("scene_list") or script.get("scene_list") or []
+                )
+                words_cached = list(cached.get("words") or word_list)
+                replay = build_replay_pack(
+                    title=str(cached.get("title") or script.get("title") or "今日基础课"),
+                    goal=str(script.get("goal") or ""),
+                    words=words_cached,
+                    scene_list=scenes,
+                    llm_payload=script if isinstance(script, dict) else None,
+                    duration_sec=int(script.get("duration_hint_sec") or 0)
+                    if isinstance(script, dict)
+                    else 0,
+                )
+                return {
+                    "lesson_id": cached["lesson_id"],
+                    "script_id": cached["lesson_id"],
+                    "title": cached.get("title") or script.get("title") or "今日基础课",
+                    "assign_date": day,
+                    "material_type": mtype,
+                    "material_id": mid,
+                    "explain_style": style,
+                    "script": script,
+                    "scene_list": scenes,
+                    "words": words_cached,
+                    "source": cached.get("source") or "cache",
+                    "cached": True,
+                    "replay": replay,
+                    "vocab": replay["vocab"],
+                    "notes": replay["notes"],
+                }
+            log.info(
+                "basic_lesson busting stale en cache with CJK speech mid=%s",
+                cache_mid,
             )
-            return {
-                "lesson_id": cached["lesson_id"],
-                "script_id": cached["lesson_id"],
-                "title": cached.get("title") or script.get("title") or "今日基础课",
-                "assign_date": day,
-                "material_type": mtype,
-                "material_id": mid,
-                "explain_style": style,
-                "script": script,
-                "scene_list": scenes,
-                "words": words_cached,
-                "source": cached.get("source") or "cache",
-                "cached": True,
-                "replay": replay,
-                "vocab": replay["vocab"],
-                "notes": replay["notes"],
-            }
 
     llm_payload, source = await _generate_content(
         material_type=mtype,
@@ -1086,15 +1226,19 @@ async def generate_basic_lesson(
             }
 
     lesson_id = f"basic_{uuid.uuid4().hex[:16]}"
+    default_title = (
+        f"Photo words · {mid}" if style == "en_teacher" else f"今日基础课 · {mid}"
+    )
     script = adapt_scenes_to_dh_script(
         lesson_id=lesson_id,
-        title=str(llm_payload.get("title") or f"今日基础课 · {mid}"),
+        title=str(llm_payload.get("title") or default_title),
         material_type=mtype,
         material_id=mid,
         scene_list=list(llm_payload.get("scene_list") or []),
         words=word_list,
         source=source,
         goal=str(llm_payload.get("goal") or ""),
+        explain_style=style,
     )
     script["explain_style"] = style
 
@@ -1103,7 +1247,7 @@ async def generate_basic_lesson(
         # whole lesson request open for a stalled pre-generation provider.
         try:
             async with asyncio.timeout(20):
-                await _maybe_attach_tts(script, lesson_id)
+                await _maybe_attach_tts(script, lesson_id, explain_style=style)
         except TimeoutError:
             log.info("basic_lesson narration pre-generation timed out")
 

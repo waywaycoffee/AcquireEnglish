@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
+import '../../digital_human/domain/coach_explain_style.dart';
+import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -51,6 +53,21 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
     final PrivateTutorDailyTheme theme = PrivateTutorDailyTheme.forDay();
     final String day = PrivateTutorDailyTheme.dayKey();
     final String materialId = 'daily_oral_${day}_${theme.slug}';
+    final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
+    final String extra = style.speaksChinese
+        ? '生成一节完整的英语口语私教课（讲解→跟读→练习→小结）。 '
+            '今日主题：${theme.labelZh}（${theme.promptHint}）。 '
+            '目标词：${theme.words.join(' / ')}。 '
+            '旁白与例句必须围绕该主题重新组织，禁止使用影视样例台词 '
+            '「Can I borrow this?」或借还书场景作为唯一内容。 '
+            '场景要口语化，适合数字人课堂板书。'
+        : 'Build a full spoken English private-tutor lesson '
+            '(explain → shadow → practice → wrap-up). '
+            'Today theme: ${theme.labelZh} (${theme.promptHint}). '
+            'Target words: ${theme.words.join(' / ')}. '
+            'Narration and examples must be freshly organized around this theme; '
+            'do not reuse film sample lines like "Can I borrow this?" as the only content. '
+            'Keep scenes oral and board-friendly. English-only teacher speech.';
 
     setState(() => _busy = true);
     try {
@@ -59,15 +76,10 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
             materialType: 'private_tutor',
             materialId: materialId,
             words: theme.words,
-            extraContext:
-                '生成一节完整的英语口语私教课（讲解→跟读→练习→小结）。 '
-                '今日主题：${theme.labelZh}（${theme.promptHint}）。 '
-                '目标词：${theme.words.join(' / ')}。 '
-                '旁白与例句必须围绕该主题重新组织，禁止使用影视样例台词 '
-                '「Can I borrow this?」或借还书场景作为唯一内容。 '
-                '场景要口语化，适合数字人课堂板书。',
+            extraContext: extra,
             forceRegenerate: force,
             withTts: true,
+            explainStyle: style.storageValue,
           );
 
       Map<String, dynamic> lesson = await generate();
