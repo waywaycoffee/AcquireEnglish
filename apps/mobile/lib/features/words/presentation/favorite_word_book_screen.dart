@@ -344,7 +344,7 @@ class _FavoriteWordBookScreenState
     if (!_paintReady) {
       return const TabSwitchPlaceholder(
         destination: AppNavDestination.phrases,
-        title: '收藏',
+        title: '情景记忆',
       );
     }
     final List<_SavedItem> items = _buildItems();
@@ -354,7 +354,7 @@ class _FavoriteWordBookScreenState
       currentDestination: AppNavDestination.phrases,
       topBar: PadTopBar(
         title: '情景记忆',
-        description: '视频 · 阅读 · 拍照收藏，可回原句',
+        description: '视频 · 阅读 · 拍照 收藏可回原句',
         actions: <Widget>[
           TextButton(
             onPressed: () => context.push('/phrases/library'),
@@ -377,7 +377,7 @@ class _FavoriteWordBookScreenState
                   onChanged: (String value) => setState(() => _query = value),
                   style: TextStyle(color: AppDesignTokens.textPrimary),
                   decoration: InputDecoration(
-                    hintText: '搜单词、短语、句子或来源',
+                    hintText: '搜索收藏的内容',
                     hintStyle: TextStyle(color: AppDesignTokens.textSecondary),
                     prefixIcon: Icon(
                       Icons.search_rounded,
@@ -402,14 +402,7 @@ class _FavoriteWordBookScreenState
                   onSelect: (String value) => setState(() => _kind = value),
                 ),
                 const SizedBox(height: 8),
-                _ChipRow(
-                  labels: const <String>[
-                    '全部场景',
-                    '视频',
-                    '阅读',
-                    '拍照',
-                    '其他',
-                  ],
+                _SceneSourceRow(
                   selected: _scene,
                   onSelect: (String value) => setState(() => _scene = value),
                 ),
@@ -493,6 +486,67 @@ class _ChipRow extends StatelessWidget {
   }
 }
 
+class _SceneSourceRow extends StatelessWidget {
+  const _SceneSourceRow({required this.selected, required this.onSelect});
+
+  final String selected;
+  final ValueChanged<String> onSelect;
+
+  static const List<({String label, IconData icon})> _sources =
+      <({String label, IconData icon})>[
+        (label: '全部场景', icon: Icons.grid_view_rounded),
+        (label: '视频', icon: Icons.play_circle_outline_rounded),
+        (label: '阅读', icon: Icons.menu_book_outlined),
+        (label: '拍照', icon: Icons.photo_camera_outlined),
+        (label: '其他', icon: Icons.more_horiz_rounded),
+      ];
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: <Widget>[
+          for (final ({String label, IconData icon}) source in _sources)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: FilterChip(
+                selected: selected == source.label,
+                avatar: Icon(
+                  source.icon,
+                  size: 16,
+                  color: selected == source.label
+                      ? AppDesignTokens.brandGreen
+                      : AppDesignTokens.textSecondary,
+                ),
+                label: Text(source.label),
+                onSelected: (_) => onSelect(source.label),
+                selectedColor: AppDesignTokens.selectedSurface,
+                checkmarkColor: AppDesignTokens.brandGreen,
+                labelStyle: TextStyle(
+                  color: selected == source.label
+                      ? AppDesignTokens.brandGreen
+                      : AppDesignTokens.textSecondary,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                ),
+                backgroundColor: AppDesignTokens.appWhite,
+                side: BorderSide(
+                  color: selected == source.label
+                      ? AppDesignTokens.brandGreen
+                      : AppDesignTokens.borderGray,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(999),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 class _StartStrip extends StatelessWidget {
   const _StartStrip({required this.count, required this.onStart});
 
@@ -511,6 +565,12 @@ class _StartStrip extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
+          Icon(
+            Icons.star_rounded,
+            color: AppDesignTokens.brandGreen,
+            size: 22,
+          ),
+          const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -524,7 +584,7 @@ class _StartStrip extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '点词可看场景 · 开始背为高级功能',
+                  '持续积累，温故知新',
                   style: TextStyle(
                     color: AppDesignTokens.textSecondary,
                     fontSize: 12,
@@ -540,7 +600,7 @@ class _StartStrip extends StatelessWidget {
               foregroundColor: AppDesignTokens.onAccent,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             ),
-            child: const Text('开始背'),
+            child: const Text('开始背 >'),
           ),
         ],
       ),

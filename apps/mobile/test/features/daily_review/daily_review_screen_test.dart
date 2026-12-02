@@ -419,10 +419,10 @@ void main() {
     );
     expect(AppNavDestination.review.showInBottomNav, isFalse);
     expect(AppNavDestination.review.showInNav, isFalse);
-    // 短语收藏 is a deep-link / 我的 entry, not a primary rail item.
+    // 情景记忆 is a primary rail hub bridging video / reading / photo / oral.
     expect(
       AppNavDestination.sidebarRailDestinations,
-      isNot(contains(AppNavDestination.phrases)),
+      contains(AppNavDestination.phrases),
     );
   });
 

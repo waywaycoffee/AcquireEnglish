@@ -58,7 +58,7 @@ enum AppNavDestination {
     route: '/ai-tutor',
     label: '伴读',
     title: '伴读',
-    subtitle: '针对当前视频 / 小说的交流与出题（状态机），不是整节口语课。',
+    subtitle: '针对当前视频 / 小说 / 绘本的交流与出题（状态机），不是整节口语课。',
     icon: Icons.psychology_outlined,
     activeIcon: Icons.psychology_rounded,
   ),
@@ -106,13 +106,11 @@ enum AppNavDestination {
   ),
   phrases(
     route: '/phrases',
-    label: '收藏',
+    label: '情景记忆',
     title: '情景记忆',
-    subtitle: '情景记忆：词句带回现场。',
-    icon: Icons.bookmark_border_rounded,
-    activeIcon: Icons.bookmark_rounded,
-    showInNav: false,
-    showInBottomNav: false,
+    subtitle: '视频 · 阅读 · 拍照 · 口语收藏，可回原句现场。',
+    icon: Icons.auto_stories_outlined,
+    activeIcon: Icons.auto_stories_rounded,
   ),
   growth(
     route: '/growth',
@@ -207,7 +205,8 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习、视频、口语、阅读、背词、伴读、私教、漫剧、绘本、应试、游戏、社区、成长.
+  /// Primary left-rail: 学习、视频、口语、阅读、背词、情景记忆、伴读、私教、漫剧、绘本、应试、游戏、社区、成长.
+  /// 情景记忆串联视频 / 阅读 / 拍照 / 口语收藏回原句。
   /// 学习/推荐/配置 are in-page tabs on `/home` (not separate rail items).
   /// Footer 我的 stays outside this list.
   static const List<AppNavDestination> sidebarRailDestinations =
@@ -217,6 +216,7 @@ enum AppNavDestination {
         oralCoach,
         reading,
         words,
+        phrases,
         aiTutor,
         privateTutor,
         serialManga,

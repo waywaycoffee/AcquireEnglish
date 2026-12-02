@@ -1249,6 +1249,17 @@ StatefulShellRoute _primaryRailShell() {
       StatefulShellBranch(
         routes: <RouteBase>[
           GoRoute(
+            path: SGRoute.phrases.route,
+            name: SGRoute.phrases.name,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return _railPage(state, const FavoriteWordBookScreen());
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
             path: AppNavDestination.aiTutor.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
               return _railPage(
