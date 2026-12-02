@@ -1,0 +1,1664 @@
+{
+  "file": "100_都市_夜班的人.md",
+  "book_id": "lilinji_ecb878e475af979a",
+  "book_title": "新概念英语第二册（新版）",
+  "novel_title": "夜班的人",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "都市题材，围绕34个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": true,
+          "mark": "【congo 刚果】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": true,
+          "mark": "【crowd 群众】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": true,
+          "mark": "【hobby 嗜好】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": true,
+          "mark": "【jeans 牛仔裤】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": true,
+          "mark": "【march 三月】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": true,
+          "mark": "【bomber 轰炸机】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": true,
+          "mark": "【grower 栽培者】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": true,
+          "mark": "【helper 助手】"
+        },
+        {
+          "word": "hubble",
+          "gloss": "小瘤",
+          "first": true,
+          "mark": "【hubble 小瘤】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": true,
+          "mark": "【lawyer 律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【loudly 大声地】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": true,
+          "mark": "【medusa 水母】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": true,
+          "mark": "【museum 博物馆】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": true,
+          "mark": "【picnic 野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": true,
+          "mark": "【pigeon 鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": true,
+          "mark": "【remind 提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": true,
+          "mark": "【rudely 无礼地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": true,
+          "mark": "【sticky 粘的】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": true,
+          "mark": "【unhurt 没有受伤的】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": true,
+          "mark": "【waiter 服务员】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": true,
+          "mark": "【angrily 愤怒地】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": true,
+          "mark": "【beeswax 蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": true,
+          "mark": "【chimney 烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": true,
+          "mark": "【confine 界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": true,
+          "mark": "【explain 说明】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": true,
+          "mark": "【honesty 诚实】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": true,
+          "mark": "【matador 斗牛士】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": true,
+          "mark": "【cliff 悬崖】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": true,
+          "mark": "【petrol 汽油】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": true,
+          "mark": "【wallet 钱包】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": true,
+          "mark": "【manager 经理】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "hubble",
+          "gloss": "小瘤",
+          "first": false,
+          "mark": "hubble【小瘤】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "hubble",
+          "gloss": "小瘤",
+          "first": false,
+          "mark": "hubble【小瘤】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "hubble",
+          "gloss": "小瘤",
+          "first": false,
+          "mark": "hubble【小瘤】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "hubble",
+          "gloss": "小瘤",
+          "first": false,
+          "mark": "hubble【小瘤】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "hubble",
+          "gloss": "小瘤",
+          "first": false,
+          "mark": "hubble【小瘤】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "honesty",
+          "gloss": "诚实",
+          "first": false,
+          "mark": "honesty【诚实】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "march",
+          "gloss": "三月",
+          "first": false,
+          "mark": "march【三月】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "hubble",
+          "gloss": "小瘤",
+          "first": false,
+          "mark": "hubble【小瘤】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "explain",
+          "gloss": "说明",
+          "first": false,
+          "mark": "explain【说明】"
+        },
+        {
+          "word": "manager",
+          "gloss": "经理",
+          "first": false,
+          "mark": "manager【经理】"
+        },
+        {
+          "word": "matador",
+          "gloss": "斗牛士",
+          "first": false,
+          "mark": "matador【斗牛士】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cliff",
+      "gloss": "悬崖",
+      "first_ch": 2
+    },
+    {
+      "word": "congo",
+      "gloss": "刚果",
+      "first_ch": 1
+    },
+    {
+      "word": "crowd",
+      "gloss": "群众",
+      "first_ch": 1
+    },
+    {
+      "word": "hobby",
+      "gloss": "嗜好",
+      "first_ch": 1
+    },
+    {
+      "word": "jeans",
+      "gloss": "牛仔裤",
+      "first_ch": 1
+    },
+    {
+      "word": "march",
+      "gloss": "三月",
+      "first_ch": 1
+    },
+    {
+      "word": "bomber",
+      "gloss": "轰炸机",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 2
+    },
+    {
+      "word": "grower",
+      "gloss": "栽培者",
+      "first_ch": 1
+    },
+    {
+      "word": "helper",
+      "gloss": "助手",
+      "first_ch": 1
+    },
+    {
+      "word": "hubble",
+      "gloss": "小瘤",
+      "first_ch": 1
+    },
+    {
+      "word": "lawyer",
+      "gloss": "律师",
+      "first_ch": 1
+    },
+    {
+      "word": "loudly",
+      "gloss": "大声地",
+      "first_ch": 1
+    },
+    {
+      "word": "medusa",
+      "gloss": "水母",
+      "first_ch": 1
+    },
+    {
+      "word": "museum",
+      "gloss": "博物馆",
+      "first_ch": 1
+    },
+    {
+      "word": "petrol",
+      "gloss": "汽油",
+      "first_ch": 2
+    },
+    {
+      "word": "picnic",
+      "gloss": "野餐",
+      "first_ch": 1
+    },
+    {
+      "word": "pigeon",
+      "gloss": "鸽子",
+      "first_ch": 1
+    },
+    {
+      "word": "remind",
+      "gloss": "提醒",
+      "first_ch": 1
+    },
+    {
+      "word": "rudely",
+      "gloss": "无礼地",
+      "first_ch": 1
+    },
+    {
+      "word": "sticky",
+      "gloss": "粘的",
+      "first_ch": 1
+    },
+    {
+      "word": "unhurt",
+      "gloss": "没有受伤的",
+      "first_ch": 1
+    },
+    {
+      "word": "waiter",
+      "gloss": "服务员",
+      "first_ch": 1
+    },
+    {
+      "word": "wallet",
+      "gloss": "钱包",
+      "first_ch": 2
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 1
+    },
+    {
+      "word": "angrily",
+      "gloss": "愤怒地",
+      "first_ch": 1
+    },
+    {
+      "word": "beeswax",
+      "gloss": "蜂蜡",
+      "first_ch": 1
+    },
+    {
+      "word": "chimney",
+      "gloss": "烟囱",
+      "first_ch": 1
+    },
+    {
+      "word": "confine",
+      "gloss": "界限",
+      "first_ch": 1
+    },
+    {
+      "word": "explain",
+      "gloss": "说明",
+      "first_ch": 1
+    },
+    {
+      "word": "honesty",
+      "gloss": "诚实",
+      "first_ch": 1
+    },
+    {
+      "word": "manager",
+      "gloss": "经理",
+      "first_ch": 2
+    },
+    {
+      "word": "matador",
+      "gloss": "斗牛士",
+      "first_ch": 1
+    }
+  ]
+}

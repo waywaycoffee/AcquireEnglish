@@ -1,0 +1,1664 @@
+{
+  "file": "010_都市_二十四小时的雨.md",
+  "book_id": "highfreq_2000",
+  "book_title": "常用 2000 词",
+  "novel_title": "二十四小时的雨",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "都市题材，围绕34个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": true,
+          "mark": "【access 通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": true,
+          "mark": "【across 越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": true,
+          "mark": "【acting 演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": true,
+          "mark": "【action 行动】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": true,
+          "mark": "【advice 忠告】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": true,
+          "mark": "【afford 买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【afraid 害怕的】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": true,
+          "mark": "【always 总是】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": true,
+          "mark": "【amount 总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": true,
+          "mark": "【answer 答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": true,
+          "mark": "【anyone 任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": true,
+          "mark": "【anyway 无论如何】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": true,
+          "mark": "【around 包围】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": true,
+          "mark": "【asleep 睡着的】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": true,
+          "mark": "【battle 战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": true,
+          "mark": "【beauty 美】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": true,
+          "mark": "【beyond 超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": true,
+          "mark": "【bloody 血腥的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": true,
+          "mark": "【boring 烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": true,
+          "mark": "【bother 烦扰】"
+        },
+        {
+          "word": "buried",
+          "gloss": "埋葬的",
+          "first": true,
+          "mark": "【buried 埋葬的】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": true,
+          "mark": "【buying 买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": true,
+          "mark": "【career 事业】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": true,
+          "mark": "【choice 选择】"
+        },
+        {
+          "word": "client",
+          "gloss": "客户",
+          "first": true,
+          "mark": "【client 客户】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": true,
+          "mark": "【coffee 咖啡】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": true,
+          "mark": "【dinner 晚餐】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": true,
+          "mark": "【accept 接受】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": true,
+          "mark": "【almost 几乎】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": true,
+          "mark": "【asking 请求】"
+        },
+        {
+          "word": "breath",
+          "gloss": "呼吸",
+          "first": true,
+          "mark": "【breath 呼吸】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": true,
+          "mark": "【crying 叫喊的】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "client",
+          "gloss": "客户",
+          "first": false,
+          "mark": "client【客户】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "breath",
+          "gloss": "呼吸",
+          "first": false,
+          "mark": "breath【呼吸】"
+        },
+        {
+          "word": "buried",
+          "gloss": "埋葬的",
+          "first": false,
+          "mark": "buried【埋葬的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "client",
+          "gloss": "客户",
+          "first": false,
+          "mark": "client【客户】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "breath",
+          "gloss": "呼吸",
+          "first": false,
+          "mark": "breath【呼吸】"
+        },
+        {
+          "word": "buried",
+          "gloss": "埋葬的",
+          "first": false,
+          "mark": "buried【埋葬的】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "client",
+          "gloss": "客户",
+          "first": false,
+          "mark": "client【客户】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "breath",
+          "gloss": "呼吸",
+          "first": false,
+          "mark": "breath【呼吸】"
+        },
+        {
+          "word": "buried",
+          "gloss": "埋葬的",
+          "first": false,
+          "mark": "buried【埋葬的】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "client",
+          "gloss": "客户",
+          "first": false,
+          "mark": "client【客户】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "breath",
+          "gloss": "呼吸",
+          "first": false,
+          "mark": "breath【呼吸】"
+        },
+        {
+          "word": "buried",
+          "gloss": "埋葬的",
+          "first": false,
+          "mark": "buried【埋葬的】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "client",
+          "gloss": "客户",
+          "first": false,
+          "mark": "client【客户】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "breath",
+          "gloss": "呼吸",
+          "first": false,
+          "mark": "breath【呼吸】"
+        },
+        {
+          "word": "buried",
+          "gloss": "埋葬的",
+          "first": false,
+          "mark": "buried【埋葬的】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "breath",
+          "gloss": "呼吸",
+          "first": false,
+          "mark": "breath【呼吸】"
+        },
+        {
+          "word": "buried",
+          "gloss": "埋葬的",
+          "first": false,
+          "mark": "buried【埋葬的】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "client",
+          "gloss": "客户",
+          "first": false,
+          "mark": "client【客户】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "dinner",
+          "gloss": "晚餐",
+          "first": false,
+          "mark": "dinner【晚餐】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "accept",
+      "gloss": "接受",
+      "first_ch": 2
+    },
+    {
+      "word": "access",
+      "gloss": "通路",
+      "first_ch": 1
+    },
+    {
+      "word": "across",
+      "gloss": "越过",
+      "first_ch": 1
+    },
+    {
+      "word": "acting",
+      "gloss": "演戏",
+      "first_ch": 1
+    },
+    {
+      "word": "action",
+      "gloss": "行动",
+      "first_ch": 1
+    },
+    {
+      "word": "advice",
+      "gloss": "忠告",
+      "first_ch": 1
+    },
+    {
+      "word": "afford",
+      "gloss": "买得起",
+      "first_ch": 1
+    },
+    {
+      "word": "afraid",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "几乎",
+      "first_ch": 2
+    },
+    {
+      "word": "always",
+      "gloss": "总是",
+      "first_ch": 1
+    },
+    {
+      "word": "amount",
+      "gloss": "总数",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "answer",
+      "gloss": "答案",
+      "first_ch": 1
+    },
+    {
+      "word": "anyone",
+      "gloss": "任何人",
+      "first_ch": 1
+    },
+    {
+      "word": "anyway",
+      "gloss": "无论如何",
+      "first_ch": 1
+    },
+    {
+      "word": "around",
+      "gloss": "包围",
+      "first_ch": 1
+    },
+    {
+      "word": "asking",
+      "gloss": "请求",
+      "first_ch": 2
+    },
+    {
+      "word": "asleep",
+      "gloss": "睡着的",
+      "first_ch": 1
+    },
+    {
+      "word": "battle",
+      "gloss": "战役",
+      "first_ch": 1
+    },
+    {
+      "word": "beauty",
+      "gloss": "美",
+      "first_ch": 1
+    },
+    {
+      "word": "beyond",
+      "gloss": "超过",
+      "first_ch": 1
+    },
+    {
+      "word": "bloody",
+      "gloss": "血腥的",
+      "first_ch": 1
+    },
+    {
+      "word": "boring",
+      "gloss": "烦人的",
+      "first_ch": 1
+    },
+    {
+      "word": "bother",
+      "gloss": "烦扰",
+      "first_ch": 1
+    },
+    {
+      "word": "breath",
+      "gloss": "呼吸",
+      "first_ch": 2
+    },
+    {
+      "word": "buried",
+      "gloss": "埋葬的",
+      "first_ch": 1
+    },
+    {
+      "word": "buying",
+      "gloss": "买气",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "career",
+      "gloss": "事业",
+      "first_ch": 1
+    },
+    {
+      "word": "choice",
+      "gloss": "选择",
+      "first_ch": 1
+    },
+    {
+      "word": "client",
+      "gloss": "客户",
+      "first_ch": 1
+    },
+    {
+      "word": "coffee",
+      "gloss": "咖啡",
+      "first_ch": 1
+    },
+    {
+      "word": "crying",
+      "gloss": "叫喊的",
+      "first_ch": 2
+    },
+    {
+      "word": "dinner",
+      "gloss": "晚餐",
+      "first_ch": 1
+    }
+  ]
+}

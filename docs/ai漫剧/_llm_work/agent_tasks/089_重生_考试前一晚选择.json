@@ -1,0 +1,1664 @@
+{
+  "file": "089_重生_考试前一晚选择.md",
+  "book_id": "lilinji_d3f16d043adc656f",
+  "book_title": "24天突破高考大纲词汇3500 主词",
+  "novel_title": "考试前一晚选择",
+  "genre": "重生",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "重生题材，围绕34个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": true,
+          "mark": "【bakery 面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": true,
+          "mark": "【bishop 主教】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": true,
+          "mark": "【brunch 早午餐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": true,
+          "mark": "【clinic 临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": true,
+          "mark": "【delete 删除】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": true,
+          "mark": "【easter 复活节】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": true,
+          "mark": "【gallon 加仑】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": true,
+          "mark": "【garlic 大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": true,
+          "mark": "【grocer 杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【injure 伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": true,
+          "mark": "【ironic 讽刺的】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": true,
+          "mark": "【lately 近来】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": true,
+          "mark": "【locust 蝗虫】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": true,
+          "mark": "【museum 博物馆】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": true,
+          "mark": "【mutton 羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": true,
+          "mark": "【nephew 侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": true,
+          "mark": "【oxygen 氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": true,
+          "mark": "【phrase 短语】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": true,
+          "mark": "【planet 行星】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": true,
+          "mark": "【labour 工党】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": true,
+          "mark": "【picnic 野餐】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 2
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "bakery",
+      "gloss": "面包店",
+      "first_ch": 1
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "bishop",
+      "gloss": "主教",
+      "first_ch": 1
+    },
+    {
+      "word": "brunch",
+      "gloss": "早午餐",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 2
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "clinic",
+      "gloss": "临床",
+      "first_ch": 1
+    },
+    {
+      "word": "delete",
+      "gloss": "删除",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "easter",
+      "gloss": "复活节",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 2
+    },
+    {
+      "word": "gallon",
+      "gloss": "加仑",
+      "first_ch": 1
+    },
+    {
+      "word": "garlic",
+      "gloss": "大蒜",
+      "first_ch": 1
+    },
+    {
+      "word": "grocer",
+      "gloss": "杂货店",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "injure",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 1
+    },
+    {
+      "word": "ironic",
+      "gloss": "讽刺的",
+      "first_ch": 1
+    },
+    {
+      "word": "labour",
+      "gloss": "工党",
+      "first_ch": 2
+    },
+    {
+      "word": "lately",
+      "gloss": "近来",
+      "first_ch": 1
+    },
+    {
+      "word": "locust",
+      "gloss": "蝗虫",
+      "first_ch": 1
+    },
+    {
+      "word": "museum",
+      "gloss": "博物馆",
+      "first_ch": 1
+    },
+    {
+      "word": "mutton",
+      "gloss": "羊肉",
+      "first_ch": 1
+    },
+    {
+      "word": "nephew",
+      "gloss": "侄子",
+      "first_ch": 1
+    },
+    {
+      "word": "oxygen",
+      "gloss": "氧气",
+      "first_ch": 1
+    },
+    {
+      "word": "phrase",
+      "gloss": "短语",
+      "first_ch": 1
+    },
+    {
+      "word": "picnic",
+      "gloss": "野餐",
+      "first_ch": 2
+    },
+    {
+      "word": "planet",
+      "gloss": "行星",
+      "first_ch": 1
+    }
+  ]
+}

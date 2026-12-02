@@ -1,0 +1,583 @@
+{
+  "file": "012_逆袭_重来最后一页.md",
+  "book_id": "junior_high_core",
+  "book_title": "初中核心",
+  "novel_title": "重来最后一页",
+  "genre": "逆袭",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "逆袭题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": true,
+          "mark": "【across 越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": true,
+          "mark": "【acting 演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": true,
+          "mark": "【action 行动】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": true,
+          "mark": "【afford 买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【afraid 害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": true,
+          "mark": "【almost 几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": true,
+          "mark": "【always 总是】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": true,
+          "mark": "【career 事业】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": true,
+          "mark": "【coffee 咖啡】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": true,
+          "mark": "【accept 接受】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": true,
+          "mark": "【asking 请求】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "accept",
+      "gloss": "接受",
+      "first_ch": 2
+    },
+    {
+      "word": "across",
+      "gloss": "越过",
+      "first_ch": 1
+    },
+    {
+      "word": "acting",
+      "gloss": "演戏",
+      "first_ch": 1
+    },
+    {
+      "word": "action",
+      "gloss": "行动",
+      "first_ch": 1
+    },
+    {
+      "word": "afford",
+      "gloss": "买得起",
+      "first_ch": 1
+    },
+    {
+      "word": "afraid",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "几乎",
+      "first_ch": 1
+    },
+    {
+      "word": "always",
+      "gloss": "总是",
+      "first_ch": 1
+    },
+    {
+      "word": "asking",
+      "gloss": "请求",
+      "first_ch": 2
+    },
+    {
+      "word": "career",
+      "gloss": "事业",
+      "first_ch": 1
+    },
+    {
+      "word": "coffee",
+      "gloss": "咖啡",
+      "first_ch": 1
+    }
+  ]
+}

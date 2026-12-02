@@ -1,0 +1,1664 @@
+{
+  "file": "008_重生_回到那一年.md",
+  "book_id": "gaokao_core",
+  "book_title": "高考核心",
+  "novel_title": "回到那一年",
+  "genre": "重生",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "重生题材，围绕34个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "abroad",
+          "gloss": "往国外",
+          "first": true,
+          "mark": "【abroad 往国外】"
+        },
+        {
+          "word": "absurd",
+          "gloss": "荒谬的",
+          "first": true,
+          "mark": "【absurd 荒谬的】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": true,
+          "mark": "【accent 重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": true,
+          "mark": "【accept 接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": true,
+          "mark": "【access 通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": true,
+          "mark": "【across 越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": true,
+          "mark": "【acting 演戏】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": true,
+          "mark": "【active 活跃的】"
+        },
+        {
+          "word": "admire",
+          "gloss": "赞美",
+          "first": true,
+          "mark": "【admire 赞美】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": true,
+          "mark": "【affair 事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": true,
+          "mark": "【afford 买得起】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": true,
+          "mark": "【agency 代理机构】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": true,
+          "mark": "【amount 总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "appeal",
+          "gloss": "恳求",
+          "first": true,
+          "mark": "【appeal 恳求】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": true,
+          "mark": "【archer 弓箭手】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": true,
+          "mark": "【asleep 睡着的】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": true,
+          "mark": "【assist 帮助】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": true,
+          "mark": "【attend 参加】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": true,
+          "mark": "【august 八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": true,
+          "mark": "【auntie 阿姨】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": true,
+          "mark": "【beaten 被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": true,
+          "mark": "【beauty 美】"
+        },
+        {
+          "word": "betray",
+          "gloss": "出卖",
+          "first": true,
+          "mark": "【betray 出卖】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": true,
+          "mark": "【bitter 苦的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": true,
+          "mark": "【boring 烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": true,
+          "mark": "【bother 烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": true,
+          "mark": "【broken 坏掉的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": true,
+          "mark": "【desire 欲望】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": true,
+          "mark": "【aboard 在船上】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": true,
+          "mark": "【action 行动】"
+        },
+        {
+          "word": "anyhow",
+          "gloss": "无论如何",
+          "first": true,
+          "mark": "【anyhow 无论如何】"
+        },
+        {
+          "word": "banana",
+          "gloss": "香蕉",
+          "first": true,
+          "mark": "【banana 香蕉】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "absurd",
+          "gloss": "荒谬的",
+          "first": false,
+          "mark": "absurd【荒谬的】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "admire",
+          "gloss": "赞美",
+          "first": false,
+          "mark": "admire【赞美】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "betray",
+          "gloss": "出卖",
+          "first": false,
+          "mark": "betray【出卖】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "往国外",
+          "first": false,
+          "mark": "abroad【往国外】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anyhow",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyhow【无论如何】"
+        },
+        {
+          "word": "appeal",
+          "gloss": "恳求",
+          "first": false,
+          "mark": "appeal【恳求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "banana",
+          "gloss": "香蕉",
+          "first": false,
+          "mark": "banana【香蕉】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "betray",
+          "gloss": "出卖",
+          "first": false,
+          "mark": "betray【出卖】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "往国外",
+          "first": false,
+          "mark": "abroad【往国外】"
+        },
+        {
+          "word": "absurd",
+          "gloss": "荒谬的",
+          "first": false,
+          "mark": "absurd【荒谬的】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "admire",
+          "gloss": "赞美",
+          "first": false,
+          "mark": "admire【赞美】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anyhow",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyhow【无论如何】"
+        },
+        {
+          "word": "appeal",
+          "gloss": "恳求",
+          "first": false,
+          "mark": "appeal【恳求】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "banana",
+          "gloss": "香蕉",
+          "first": false,
+          "mark": "banana【香蕉】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "往国外",
+          "first": false,
+          "mark": "abroad【往国外】"
+        },
+        {
+          "word": "absurd",
+          "gloss": "荒谬的",
+          "first": false,
+          "mark": "absurd【荒谬的】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "admire",
+          "gloss": "赞美",
+          "first": false,
+          "mark": "admire【赞美】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anyhow",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyhow【无论如何】"
+        },
+        {
+          "word": "appeal",
+          "gloss": "恳求",
+          "first": false,
+          "mark": "appeal【恳求】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "banana",
+          "gloss": "香蕉",
+          "first": false,
+          "mark": "banana【香蕉】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "betray",
+          "gloss": "出卖",
+          "first": false,
+          "mark": "betray【出卖】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "往国外",
+          "first": false,
+          "mark": "abroad【往国外】"
+        },
+        {
+          "word": "absurd",
+          "gloss": "荒谬的",
+          "first": false,
+          "mark": "absurd【荒谬的】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "admire",
+          "gloss": "赞美",
+          "first": false,
+          "mark": "admire【赞美】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anyhow",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyhow【无论如何】"
+        },
+        {
+          "word": "appeal",
+          "gloss": "恳求",
+          "first": false,
+          "mark": "appeal【恳求】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "banana",
+          "gloss": "香蕉",
+          "first": false,
+          "mark": "banana【香蕉】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "betray",
+          "gloss": "出卖",
+          "first": false,
+          "mark": "betray【出卖】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "往国外",
+          "first": false,
+          "mark": "abroad【往国外】"
+        },
+        {
+          "word": "absurd",
+          "gloss": "荒谬的",
+          "first": false,
+          "mark": "absurd【荒谬的】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "admire",
+          "gloss": "赞美",
+          "first": false,
+          "mark": "admire【赞美】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anyhow",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyhow【无论如何】"
+        },
+        {
+          "word": "appeal",
+          "gloss": "恳求",
+          "first": false,
+          "mark": "appeal【恳求】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "banana",
+          "gloss": "香蕉",
+          "first": false,
+          "mark": "banana【香蕉】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "betray",
+          "gloss": "出卖",
+          "first": false,
+          "mark": "betray【出卖】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "往国外",
+          "first": false,
+          "mark": "abroad【往国外】"
+        },
+        {
+          "word": "absurd",
+          "gloss": "荒谬的",
+          "first": false,
+          "mark": "absurd【荒谬的】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "admire",
+          "gloss": "赞美",
+          "first": false,
+          "mark": "admire【赞美】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "anyhow",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyhow【无论如何】"
+        },
+        {
+          "word": "appeal",
+          "gloss": "恳求",
+          "first": false,
+          "mark": "appeal【恳求】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "banana",
+          "gloss": "香蕉",
+          "first": false,
+          "mark": "banana【香蕉】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "betray",
+          "gloss": "出卖",
+          "first": false,
+          "mark": "betray【出卖】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "aboard",
+      "gloss": "在船上",
+      "first_ch": 2
+    },
+    {
+      "word": "abroad",
+      "gloss": "往国外",
+      "first_ch": 1
+    },
+    {
+      "word": "absurd",
+      "gloss": "荒谬的",
+      "first_ch": 1
+    },
+    {
+      "word": "accent",
+      "gloss": "重音",
+      "first_ch": 1
+    },
+    {
+      "word": "accept",
+      "gloss": "接受",
+      "first_ch": 1
+    },
+    {
+      "word": "access",
+      "gloss": "通路",
+      "first_ch": 1
+    },
+    {
+      "word": "across",
+      "gloss": "越过",
+      "first_ch": 1
+    },
+    {
+      "word": "acting",
+      "gloss": "演戏",
+      "first_ch": 1
+    },
+    {
+      "word": "action",
+      "gloss": "行动",
+      "first_ch": 2
+    },
+    {
+      "word": "active",
+      "gloss": "活跃的",
+      "first_ch": 1
+    },
+    {
+      "word": "admire",
+      "gloss": "赞美",
+      "first_ch": 1
+    },
+    {
+      "word": "affair",
+      "gloss": "事件",
+      "first_ch": 1
+    },
+    {
+      "word": "afford",
+      "gloss": "买得起",
+      "first_ch": 1
+    },
+    {
+      "word": "agency",
+      "gloss": "代理机构",
+      "first_ch": 1
+    },
+    {
+      "word": "amount",
+      "gloss": "总数",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "anyhow",
+      "gloss": "无论如何",
+      "first_ch": 2
+    },
+    {
+      "word": "appeal",
+      "gloss": "恳求",
+      "first_ch": 1
+    },
+    {
+      "word": "archer",
+      "gloss": "弓箭手",
+      "first_ch": 1
+    },
+    {
+      "word": "asleep",
+      "gloss": "睡着的",
+      "first_ch": 1
+    },
+    {
+      "word": "assist",
+      "gloss": "帮助",
+      "first_ch": 1
+    },
+    {
+      "word": "attend",
+      "gloss": "参加",
+      "first_ch": 1
+    },
+    {
+      "word": "august",
+      "gloss": "八月",
+      "first_ch": 1
+    },
+    {
+      "word": "auntie",
+      "gloss": "阿姨",
+      "first_ch": 1
+    },
+    {
+      "word": "banana",
+      "gloss": "香蕉",
+      "first_ch": 2
+    },
+    {
+      "word": "beaten",
+      "gloss": "被打败了的",
+      "first_ch": 1
+    },
+    {
+      "word": "beauty",
+      "gloss": "美",
+      "first_ch": 1
+    },
+    {
+      "word": "betray",
+      "gloss": "出卖",
+      "first_ch": 1
+    },
+    {
+      "word": "bitter",
+      "gloss": "苦的",
+      "first_ch": 1
+    },
+    {
+      "word": "boring",
+      "gloss": "烦人的",
+      "first_ch": 1
+    },
+    {
+      "word": "bother",
+      "gloss": "烦扰",
+      "first_ch": 1
+    },
+    {
+      "word": "broken",
+      "gloss": "坏掉的",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 2
+    },
+    {
+      "word": "desire",
+      "gloss": "欲望",
+      "first_ch": 1
+    }
+  ]
+}

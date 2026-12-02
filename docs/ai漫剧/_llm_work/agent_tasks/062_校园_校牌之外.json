@@ -1,0 +1,583 @@
+{
+  "file": "062_校园_校牌之外.md",
+  "book_id": "lilinji_777061c29cf2f4f1",
+  "book_title": "新概念英语青少版5A",
+  "novel_title": "校牌之外",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": true,
+          "mark": "【bomber 轰炸机】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": true,
+          "mark": "【crafty 狡猾的】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": true,
+          "mark": "【detest 厌恶】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": true,
+          "mark": "【poland 波兰】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": true,
+          "mark": "【rumour 谣言】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": true,
+          "mark": "【sticky 粘的】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": true,
+          "mark": "【beeswax 蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": true,
+          "mark": "【chimney 烟囱】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": true,
+          "mark": "【congo 刚果】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": true,
+          "mark": "【unhurt 没有受伤的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "congo",
+          "gloss": "刚果",
+          "first": false,
+          "mark": "congo【刚果】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "rumour",
+          "gloss": "谣言",
+          "first": false,
+          "mark": "rumour【谣言】"
+        },
+        {
+          "word": "unhurt",
+          "gloss": "没有受伤的",
+          "first": false,
+          "mark": "unhurt【没有受伤的】"
+        },
+        {
+          "word": "beeswax",
+          "gloss": "蜂蜡",
+          "first": false,
+          "mark": "beeswax【蜂蜡】"
+        },
+        {
+          "word": "chimney",
+          "gloss": "烟囱",
+          "first": false,
+          "mark": "chimney【烟囱】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "congo",
+      "gloss": "刚果",
+      "first_ch": 2
+    },
+    {
+      "word": "bomber",
+      "gloss": "轰炸机",
+      "first_ch": 1
+    },
+    {
+      "word": "crafty",
+      "gloss": "狡猾的",
+      "first_ch": 1
+    },
+    {
+      "word": "detest",
+      "gloss": "厌恶",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "poland",
+      "gloss": "波兰",
+      "first_ch": 1
+    },
+    {
+      "word": "rumour",
+      "gloss": "谣言",
+      "first_ch": 1
+    },
+    {
+      "word": "sticky",
+      "gloss": "粘的",
+      "first_ch": 1
+    },
+    {
+      "word": "unhurt",
+      "gloss": "没有受伤的",
+      "first_ch": 2
+    },
+    {
+      "word": "beeswax",
+      "gloss": "蜂蜡",
+      "first_ch": 1
+    },
+    {
+      "word": "chimney",
+      "gloss": "烟囱",
+      "first_ch": 1
+    }
+  ]
+}

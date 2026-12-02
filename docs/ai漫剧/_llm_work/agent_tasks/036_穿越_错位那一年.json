@@ -1,0 +1,1100 @@
+{
+  "file": "036_穿越_错位那一年.md",
+  "book_id": "lilinji_3e1806c653112e02",
+  "book_title": "14天攻克KET核心词汇",
+  "novel_title": "错位那一年",
+  "genre": "穿越",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "穿越题材，围绕22个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": true,
+          "mark": "【friday 星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": true,
+          "mark": "【hockey 曲棍球】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": true,
+          "mark": "【monday 星期一】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": true,
+          "mark": "【museum 博物馆】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": true,
+          "mark": "【petrol 汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": true,
+          "mark": "【picnic 野餐】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": true,
+          "mark": "【potato 土豆】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": true,
+          "mark": "【shorts 短裤】"
+        },
+        {
+          "word": "tights",
+          "gloss": "紧身裤袜",
+          "first": true,
+          "mark": "【tights 紧身裤袜】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": true,
+          "mark": "【tomato 番茄】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": true,
+          "mark": "【waiter 服务员】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": true,
+          "mark": "【wallet 钱包】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": true,
+          "mark": "【winner 胜利者】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": true,
+          "mark": "【burger 汉堡包】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": true,
+          "mark": "【gramme 克】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": true,
+          "mark": "【sunday 星期日】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "tights",
+          "gloss": "紧身裤袜",
+          "first": false,
+          "mark": "tights【紧身裤袜】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "tights",
+          "gloss": "紧身裤袜",
+          "first": false,
+          "mark": "tights【紧身裤袜】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "tights",
+          "gloss": "紧身裤袜",
+          "first": false,
+          "mark": "tights【紧身裤袜】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "tights",
+          "gloss": "紧身裤袜",
+          "first": false,
+          "mark": "tights【紧身裤袜】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "tights",
+          "gloss": "紧身裤袜",
+          "first": false,
+          "mark": "tights【紧身裤袜】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "tights",
+          "gloss": "紧身裤袜",
+          "first": false,
+          "mark": "tights【紧身裤袜】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "burger",
+      "gloss": "汉堡包",
+      "first_ch": 2
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "friday",
+      "gloss": "星期五",
+      "first_ch": 1
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "gramme",
+      "gloss": "克",
+      "first_ch": 2
+    },
+    {
+      "word": "hockey",
+      "gloss": "曲棍球",
+      "first_ch": 1
+    },
+    {
+      "word": "monday",
+      "gloss": "星期一",
+      "first_ch": 1
+    },
+    {
+      "word": "museum",
+      "gloss": "博物馆",
+      "first_ch": 1
+    },
+    {
+      "word": "petrol",
+      "gloss": "汽油",
+      "first_ch": 1
+    },
+    {
+      "word": "picnic",
+      "gloss": "野餐",
+      "first_ch": 1
+    },
+    {
+      "word": "potato",
+      "gloss": "土豆",
+      "first_ch": 1
+    },
+    {
+      "word": "shorts",
+      "gloss": "短裤",
+      "first_ch": 1
+    },
+    {
+      "word": "sunday",
+      "gloss": "星期日",
+      "first_ch": 2
+    },
+    {
+      "word": "tights",
+      "gloss": "紧身裤袜",
+      "first_ch": 1
+    },
+    {
+      "word": "tomato",
+      "gloss": "番茄",
+      "first_ch": 1
+    },
+    {
+      "word": "waiter",
+      "gloss": "服务员",
+      "first_ch": 1
+    },
+    {
+      "word": "wallet",
+      "gloss": "钱包",
+      "first_ch": 1
+    },
+    {
+      "word": "winner",
+      "gloss": "胜利者",
+      "first_ch": 1
+    }
+  ]
+}

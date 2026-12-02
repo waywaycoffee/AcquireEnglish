@@ -1,0 +1,583 @@
+{
+  "file": "001_职场_会议室名单.md",
+  "book_id": "chunks_conversational_1000",
+  "book_title": "口语常用语块 1000",
+  "novel_title": "会议室名单",
+  "genre": "职场",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "职场题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": true,
+          "mark": "【hurry 匆忙】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": true,
+          "mark": "【maybe 也许】"
+        },
+        {
+          "word": "i know",
+          "gloss": "我",
+          "first": true,
+          "mark": "【i know 我】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": true,
+          "mark": "【really 实际上】"
+        },
+        {
+          "word": "try it",
+          "gloss": "尝试",
+          "first": true,
+          "mark": "【try it 尝试】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "侍者",
+          "first": true,
+          "mark": "【waiter 侍者】"
+        },
+        {
+          "word": "all day",
+          "gloss": "所有的",
+          "first": true,
+          "mark": "【all day 所有的】"
+        },
+        {
+          "word": "call me",
+          "gloss": "呼叫",
+          "first": true,
+          "mark": "【call me 呼叫】"
+        },
+        {
+          "word": "i agree",
+          "gloss": "我",
+          "first": true,
+          "mark": "【i agree 我】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": true,
+          "mark": "【great 大的】"
+        },
+        {
+          "word": "and you",
+          "gloss": "和",
+          "first": true,
+          "mark": "【and you 和】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "i know",
+          "gloss": "我",
+          "first": false,
+          "mark": "i know【我】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "try it",
+          "gloss": "尝试",
+          "first": false,
+          "mark": "try it【尝试】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "侍者",
+          "first": false,
+          "mark": "waiter【侍者】"
+        },
+        {
+          "word": "all day",
+          "gloss": "所有的",
+          "first": false,
+          "mark": "all day【所有的】"
+        },
+        {
+          "word": "i agree",
+          "gloss": "我",
+          "first": false,
+          "mark": "i agree【我】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "i know",
+          "gloss": "我",
+          "first": false,
+          "mark": "i know【我】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "try it",
+          "gloss": "尝试",
+          "first": false,
+          "mark": "try it【尝试】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "侍者",
+          "first": false,
+          "mark": "waiter【侍者】"
+        },
+        {
+          "word": "all day",
+          "gloss": "所有的",
+          "first": false,
+          "mark": "all day【所有的】"
+        },
+        {
+          "word": "and you",
+          "gloss": "和",
+          "first": false,
+          "mark": "and you【和】"
+        },
+        {
+          "word": "call me",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call me【呼叫】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "try it",
+          "gloss": "尝试",
+          "first": false,
+          "mark": "try it【尝试】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "侍者",
+          "first": false,
+          "mark": "waiter【侍者】"
+        },
+        {
+          "word": "all day",
+          "gloss": "所有的",
+          "first": false,
+          "mark": "all day【所有的】"
+        },
+        {
+          "word": "and you",
+          "gloss": "和",
+          "first": false,
+          "mark": "and you【和】"
+        },
+        {
+          "word": "call me",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call me【呼叫】"
+        },
+        {
+          "word": "i agree",
+          "gloss": "我",
+          "first": false,
+          "mark": "i agree【我】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "i know",
+          "gloss": "我",
+          "first": false,
+          "mark": "i know【我】"
+        },
+        {
+          "word": "try it",
+          "gloss": "尝试",
+          "first": false,
+          "mark": "try it【尝试】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "侍者",
+          "first": false,
+          "mark": "waiter【侍者】"
+        },
+        {
+          "word": "all day",
+          "gloss": "所有的",
+          "first": false,
+          "mark": "all day【所有的】"
+        },
+        {
+          "word": "and you",
+          "gloss": "和",
+          "first": false,
+          "mark": "and you【和】"
+        },
+        {
+          "word": "call me",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call me【呼叫】"
+        },
+        {
+          "word": "i agree",
+          "gloss": "我",
+          "first": false,
+          "mark": "i agree【我】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "i know",
+          "gloss": "我",
+          "first": false,
+          "mark": "i know【我】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "侍者",
+          "first": false,
+          "mark": "waiter【侍者】"
+        },
+        {
+          "word": "all day",
+          "gloss": "所有的",
+          "first": false,
+          "mark": "all day【所有的】"
+        },
+        {
+          "word": "and you",
+          "gloss": "和",
+          "first": false,
+          "mark": "and you【和】"
+        },
+        {
+          "word": "call me",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call me【呼叫】"
+        },
+        {
+          "word": "i agree",
+          "gloss": "我",
+          "first": false,
+          "mark": "i agree【我】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "i know",
+          "gloss": "我",
+          "first": false,
+          "mark": "i know【我】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "try it",
+          "gloss": "尝试",
+          "first": false,
+          "mark": "try it【尝试】"
+        },
+        {
+          "word": "all day",
+          "gloss": "所有的",
+          "first": false,
+          "mark": "all day【所有的】"
+        },
+        {
+          "word": "and you",
+          "gloss": "和",
+          "first": false,
+          "mark": "and you【和】"
+        },
+        {
+          "word": "call me",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call me【呼叫】"
+        },
+        {
+          "word": "i agree",
+          "gloss": "我",
+          "first": false,
+          "mark": "i agree【我】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "great",
+          "gloss": "大的",
+          "first": false,
+          "mark": "great【大的】"
+        },
+        {
+          "word": "hurry",
+          "gloss": "匆忙",
+          "first": false,
+          "mark": "hurry【匆忙】"
+        },
+        {
+          "word": "maybe",
+          "gloss": "也许",
+          "first": false,
+          "mark": "maybe【也许】"
+        },
+        {
+          "word": "i know",
+          "gloss": "我",
+          "first": false,
+          "mark": "i know【我】"
+        },
+        {
+          "word": "really",
+          "gloss": "实际上",
+          "first": false,
+          "mark": "really【实际上】"
+        },
+        {
+          "word": "try it",
+          "gloss": "尝试",
+          "first": false,
+          "mark": "try it【尝试】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "侍者",
+          "first": false,
+          "mark": "waiter【侍者】"
+        },
+        {
+          "word": "and you",
+          "gloss": "和",
+          "first": false,
+          "mark": "and you【和】"
+        },
+        {
+          "word": "call me",
+          "gloss": "呼叫",
+          "first": false,
+          "mark": "call me【呼叫】"
+        },
+        {
+          "word": "i agree",
+          "gloss": "我",
+          "first": false,
+          "mark": "i agree【我】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "great",
+      "gloss": "大的",
+      "first_ch": 2
+    },
+    {
+      "word": "hurry",
+      "gloss": "匆忙",
+      "first_ch": 1
+    },
+    {
+      "word": "maybe",
+      "gloss": "也许",
+      "first_ch": 1
+    },
+    {
+      "word": "i know",
+      "gloss": "我",
+      "first_ch": 1
+    },
+    {
+      "word": "really",
+      "gloss": "实际上",
+      "first_ch": 1
+    },
+    {
+      "word": "try it",
+      "gloss": "尝试",
+      "first_ch": 1
+    },
+    {
+      "word": "waiter",
+      "gloss": "侍者",
+      "first_ch": 1
+    },
+    {
+      "word": "all day",
+      "gloss": "所有的",
+      "first_ch": 1
+    },
+    {
+      "word": "and you",
+      "gloss": "和",
+      "first_ch": 2
+    },
+    {
+      "word": "call me",
+      "gloss": "呼叫",
+      "first_ch": 1
+    },
+    {
+      "word": "i agree",
+      "gloss": "我",
+      "first_ch": 1
+    }
+  ]
+}

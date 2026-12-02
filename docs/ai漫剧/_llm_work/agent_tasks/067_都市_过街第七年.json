@@ -1,0 +1,1664 @@
+{
+  "file": "067_都市_过街第七年.md",
+  "book_id": "lilinji_87f7900cd51e65c9",
+  "book_title": "新概念英语第一册（新版）",
+  "novel_title": "过街第七年",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "都市题材，围绕34个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": true,
+          "mark": "【athens 雅典】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": true,
+          "mark": "【berlin 柏林】"
+        },
+        {
+          "word": "bombay",
+          "gloss": "孟买",
+          "first": true,
+          "mark": "【bombay 孟买】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": true,
+          "mark": "【brazil 巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": true,
+          "mark": "【canada 加拿大】"
+        },
+        {
+          "word": "daewoo",
+          "gloss": "大宇",
+          "first": true,
+          "mark": "【daewoo 大宇】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": true,
+          "mark": "【friday 星期五】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": true,
+          "mark": "【greece 希腊】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": true,
+          "mark": "【grocer 杂货店】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": true,
+          "mark": "【hostel 旅社】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": true,
+          "mark": "【london 伦敦】"
+        },
+        {
+          "word": "madrid",
+          "gloss": "马德里",
+          "first": true,
+          "mark": "【madrid 马德里】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": true,
+          "mark": "【monday 星期一】"
+        },
+        {
+          "word": "moscow",
+          "gloss": "莫斯科",
+          "first": true,
+          "mark": "【moscow 莫斯科】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": true,
+          "mark": "【poland 波兰】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": true,
+          "mark": "【potato 土豆】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": true,
+          "mark": "【russia 俄罗斯】"
+        },
+        {
+          "word": "slowly",
+          "gloss": "缓慢地",
+          "first": true,
+          "mark": "【slowly 缓慢地】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": true,
+          "mark": "【sunday 星期日】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": true,
+          "mark": "【sweden 瑞典】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": true,
+          "mark": "【sydney 悉尼】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": true,
+          "mark": "【tomato 番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": true,
+          "mark": "【turkey 土耳其】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": true,
+          "mark": "【urgent 紧急的】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": true,
+          "mark": "【window 窗】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": true,
+          "mark": "【winner 胜利者】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": true,
+          "mark": "【actress 女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": true,
+          "mark": "【aspirin 阿司匹林】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": true,
+          "mark": "【april 四月】"
+        },
+        {
+          "word": "geneva",
+          "gloss": "日内瓦",
+          "first": true,
+          "mark": "【geneva 日内瓦】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": true,
+          "mark": "【phrase 短语】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": true,
+          "mark": "【teapot 茶壶】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": true,
+          "mark": "【austria 奥地利】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "bombay",
+          "gloss": "孟买",
+          "first": false,
+          "mark": "bombay【孟买】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "daewoo",
+          "gloss": "大宇",
+          "first": false,
+          "mark": "daewoo【大宇】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "madrid",
+          "gloss": "马德里",
+          "first": false,
+          "mark": "madrid【马德里】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "moscow",
+          "gloss": "莫斯科",
+          "first": false,
+          "mark": "moscow【莫斯科】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "slowly",
+          "gloss": "缓慢地",
+          "first": false,
+          "mark": "slowly【缓慢地】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "bombay",
+          "gloss": "孟买",
+          "first": false,
+          "mark": "bombay【孟买】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "daewoo",
+          "gloss": "大宇",
+          "first": false,
+          "mark": "daewoo【大宇】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "geneva",
+          "gloss": "日内瓦",
+          "first": false,
+          "mark": "geneva【日内瓦】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "madrid",
+          "gloss": "马德里",
+          "first": false,
+          "mark": "madrid【马德里】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "moscow",
+          "gloss": "莫斯科",
+          "first": false,
+          "mark": "moscow【莫斯科】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "slowly",
+          "gloss": "缓慢地",
+          "first": false,
+          "mark": "slowly【缓慢地】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "daewoo",
+          "gloss": "大宇",
+          "first": false,
+          "mark": "daewoo【大宇】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "geneva",
+          "gloss": "日内瓦",
+          "first": false,
+          "mark": "geneva【日内瓦】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "madrid",
+          "gloss": "马德里",
+          "first": false,
+          "mark": "madrid【马德里】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "moscow",
+          "gloss": "莫斯科",
+          "first": false,
+          "mark": "moscow【莫斯科】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "slowly",
+          "gloss": "缓慢地",
+          "first": false,
+          "mark": "slowly【缓慢地】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "bombay",
+          "gloss": "孟买",
+          "first": false,
+          "mark": "bombay【孟买】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "daewoo",
+          "gloss": "大宇",
+          "first": false,
+          "mark": "daewoo【大宇】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "geneva",
+          "gloss": "日内瓦",
+          "first": false,
+          "mark": "geneva【日内瓦】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "madrid",
+          "gloss": "马德里",
+          "first": false,
+          "mark": "madrid【马德里】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "moscow",
+          "gloss": "莫斯科",
+          "first": false,
+          "mark": "moscow【莫斯科】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "bombay",
+          "gloss": "孟买",
+          "first": false,
+          "mark": "bombay【孟买】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "daewoo",
+          "gloss": "大宇",
+          "first": false,
+          "mark": "daewoo【大宇】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "geneva",
+          "gloss": "日内瓦",
+          "first": false,
+          "mark": "geneva【日内瓦】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "moscow",
+          "gloss": "莫斯科",
+          "first": false,
+          "mark": "moscow【莫斯科】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "slowly",
+          "gloss": "缓慢地",
+          "first": false,
+          "mark": "slowly【缓慢地】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "bombay",
+          "gloss": "孟买",
+          "first": false,
+          "mark": "bombay【孟买】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "geneva",
+          "gloss": "日内瓦",
+          "first": false,
+          "mark": "geneva【日内瓦】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "madrid",
+          "gloss": "马德里",
+          "first": false,
+          "mark": "madrid【马德里】"
+        },
+        {
+          "word": "moscow",
+          "gloss": "莫斯科",
+          "first": false,
+          "mark": "moscow【莫斯科】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "slowly",
+          "gloss": "缓慢地",
+          "first": false,
+          "mark": "slowly【缓慢地】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "aspirin",
+          "gloss": "阿司匹林",
+          "first": false,
+          "mark": "aspirin【阿司匹林】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "april",
+          "gloss": "四月",
+          "first": false,
+          "mark": "april【四月】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "bombay",
+          "gloss": "孟买",
+          "first": false,
+          "mark": "bombay【孟买】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "daewoo",
+          "gloss": "大宇",
+          "first": false,
+          "mark": "daewoo【大宇】"
+        },
+        {
+          "word": "geneva",
+          "gloss": "日内瓦",
+          "first": false,
+          "mark": "geneva【日内瓦】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "madrid",
+          "gloss": "马德里",
+          "first": false,
+          "mark": "madrid【马德里】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "poland",
+          "gloss": "波兰",
+          "first": false,
+          "mark": "poland【波兰】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "slowly",
+          "gloss": "缓慢地",
+          "first": false,
+          "mark": "slowly【缓慢地】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "turkey",
+          "gloss": "土耳其",
+          "first": false,
+          "mark": "turkey【土耳其】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "austria",
+          "gloss": "奥地利",
+          "first": false,
+          "mark": "austria【奥地利】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "april",
+      "gloss": "四月",
+      "first_ch": 2
+    },
+    {
+      "word": "athens",
+      "gloss": "雅典",
+      "first_ch": 1
+    },
+    {
+      "word": "berlin",
+      "gloss": "柏林",
+      "first_ch": 1
+    },
+    {
+      "word": "bombay",
+      "gloss": "孟买",
+      "first_ch": 1
+    },
+    {
+      "word": "brazil",
+      "gloss": "巴西",
+      "first_ch": 1
+    },
+    {
+      "word": "canada",
+      "gloss": "加拿大",
+      "first_ch": 1
+    },
+    {
+      "word": "daewoo",
+      "gloss": "大宇",
+      "first_ch": 1
+    },
+    {
+      "word": "friday",
+      "gloss": "星期五",
+      "first_ch": 1
+    },
+    {
+      "word": "geneva",
+      "gloss": "日内瓦",
+      "first_ch": 2
+    },
+    {
+      "word": "greece",
+      "gloss": "希腊",
+      "first_ch": 1
+    },
+    {
+      "word": "grocer",
+      "gloss": "杂货店",
+      "first_ch": 1
+    },
+    {
+      "word": "hostel",
+      "gloss": "旅社",
+      "first_ch": 1
+    },
+    {
+      "word": "london",
+      "gloss": "伦敦",
+      "first_ch": 1
+    },
+    {
+      "word": "madrid",
+      "gloss": "马德里",
+      "first_ch": 1
+    },
+    {
+      "word": "monday",
+      "gloss": "星期一",
+      "first_ch": 1
+    },
+    {
+      "word": "moscow",
+      "gloss": "莫斯科",
+      "first_ch": 1
+    },
+    {
+      "word": "phrase",
+      "gloss": "短语",
+      "first_ch": 2
+    },
+    {
+      "word": "poland",
+      "gloss": "波兰",
+      "first_ch": 1
+    },
+    {
+      "word": "potato",
+      "gloss": "土豆",
+      "first_ch": 1
+    },
+    {
+      "word": "russia",
+      "gloss": "俄罗斯",
+      "first_ch": 1
+    },
+    {
+      "word": "slowly",
+      "gloss": "缓慢地",
+      "first_ch": 1
+    },
+    {
+      "word": "sunday",
+      "gloss": "星期日",
+      "first_ch": 1
+    },
+    {
+      "word": "sweden",
+      "gloss": "瑞典",
+      "first_ch": 1
+    },
+    {
+      "word": "sydney",
+      "gloss": "悉尼",
+      "first_ch": 1
+    },
+    {
+      "word": "teapot",
+      "gloss": "茶壶",
+      "first_ch": 2
+    },
+    {
+      "word": "tomato",
+      "gloss": "番茄",
+      "first_ch": 1
+    },
+    {
+      "word": "turkey",
+      "gloss": "土耳其",
+      "first_ch": 1
+    },
+    {
+      "word": "urgent",
+      "gloss": "紧急的",
+      "first_ch": 1
+    },
+    {
+      "word": "window",
+      "gloss": "窗",
+      "first_ch": 1
+    },
+    {
+      "word": "winner",
+      "gloss": "胜利者",
+      "first_ch": 1
+    },
+    {
+      "word": "actress",
+      "gloss": "女演员",
+      "first_ch": 1
+    },
+    {
+      "word": "aspirin",
+      "gloss": "阿司匹林",
+      "first_ch": 1
+    },
+    {
+      "word": "austria",
+      "gloss": "奥地利",
+      "first_ch": 2
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 1
+    }
+  ]
+}

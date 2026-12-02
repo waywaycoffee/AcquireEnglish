@@ -1,0 +1,1100 @@
+{
+  "file": "013_穿越_隔世身份.md",
+  "book_id": "ket_core",
+  "book_title": "剑桥 KET 适配",
+  "novel_title": "隔世身份",
+  "genre": "穿越",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "穿越题材，围绕22个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": true,
+          "mark": "【across 越过】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【afraid 害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": true,
+          "mark": "【almost 几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": true,
+          "mark": "【always 总是】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": true,
+          "mark": "【answer 答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": true,
+          "mark": "【anyone 任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": true,
+          "mark": "【anyway 无论如何】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": true,
+          "mark": "【asking 请求】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": true,
+          "mark": "【bloody 血腥的】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": true,
+          "mark": "【called 被呼叫的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": true,
+          "mark": "【change 变化】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": true,
+          "mark": "【choice 选择】"
+        },
+        {
+          "word": "christ",
+          "gloss": "基督",
+          "first": true,
+          "mark": "【christ 基督】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": true,
+          "mark": "【crying 叫喊的】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": true,
+          "mark": "【doctor 医生】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": true,
+          "mark": "【ground 土地】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": true,
+          "mark": "【handle 柄】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": true,
+          "mark": "【master 主人】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": true,
+          "mark": "【accept 接受】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": true,
+          "mark": "【around 包围】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": true,
+          "mark": "【coffee 咖啡】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "christ",
+          "gloss": "基督",
+          "first": false,
+          "mark": "christ【基督】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "christ",
+          "gloss": "基督",
+          "first": false,
+          "mark": "christ【基督】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "christ",
+          "gloss": "基督",
+          "first": false,
+          "mark": "christ【基督】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "christ",
+          "gloss": "基督",
+          "first": false,
+          "mark": "christ【基督】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "christ",
+          "gloss": "基督",
+          "first": false,
+          "mark": "christ【基督】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "christ",
+          "gloss": "基督",
+          "first": false,
+          "mark": "christ【基督】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "任何人",
+          "first": false,
+          "mark": "anyone【任何人】"
+        },
+        {
+          "word": "around",
+          "gloss": "包围",
+          "first": false,
+          "mark": "around【包围】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "called",
+          "gloss": "被呼叫的",
+          "first": false,
+          "mark": "called【被呼叫的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "change",
+          "gloss": "变化",
+          "first": false,
+          "mark": "change【变化】"
+        },
+        {
+          "word": "choice",
+          "gloss": "选择",
+          "first": false,
+          "mark": "choice【选择】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "crying",
+          "gloss": "叫喊的",
+          "first": false,
+          "mark": "crying【叫喊的】"
+        },
+        {
+          "word": "doctor",
+          "gloss": "医生",
+          "first": false,
+          "mark": "doctor【医生】"
+        },
+        {
+          "word": "ground",
+          "gloss": "土地",
+          "first": false,
+          "mark": "ground【土地】"
+        },
+        {
+          "word": "handle",
+          "gloss": "柄",
+          "first": false,
+          "mark": "handle【柄】"
+        },
+        {
+          "word": "master",
+          "gloss": "主人",
+          "first": false,
+          "mark": "master【主人】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "accept",
+      "gloss": "接受",
+      "first_ch": 2
+    },
+    {
+      "word": "across",
+      "gloss": "越过",
+      "first_ch": 1
+    },
+    {
+      "word": "afraid",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "几乎",
+      "first_ch": 1
+    },
+    {
+      "word": "always",
+      "gloss": "总是",
+      "first_ch": 1
+    },
+    {
+      "word": "answer",
+      "gloss": "答案",
+      "first_ch": 1
+    },
+    {
+      "word": "anyone",
+      "gloss": "任何人",
+      "first_ch": 1
+    },
+    {
+      "word": "anyway",
+      "gloss": "无论如何",
+      "first_ch": 1
+    },
+    {
+      "word": "around",
+      "gloss": "包围",
+      "first_ch": 2
+    },
+    {
+      "word": "asking",
+      "gloss": "请求",
+      "first_ch": 1
+    },
+    {
+      "word": "bloody",
+      "gloss": "血腥的",
+      "first_ch": 1
+    },
+    {
+      "word": "called",
+      "gloss": "被呼叫的",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "change",
+      "gloss": "变化",
+      "first_ch": 1
+    },
+    {
+      "word": "choice",
+      "gloss": "选择",
+      "first_ch": 1
+    },
+    {
+      "word": "christ",
+      "gloss": "基督",
+      "first_ch": 1
+    },
+    {
+      "word": "coffee",
+      "gloss": "咖啡",
+      "first_ch": 2
+    },
+    {
+      "word": "crying",
+      "gloss": "叫喊的",
+      "first_ch": 1
+    },
+    {
+      "word": "doctor",
+      "gloss": "医生",
+      "first_ch": 1
+    },
+    {
+      "word": "ground",
+      "gloss": "土地",
+      "first_ch": 1
+    },
+    {
+      "word": "handle",
+      "gloss": "柄",
+      "first_ch": 1
+    },
+    {
+      "word": "master",
+      "gloss": "主人",
+      "first_ch": 1
+    }
+  ]
+}

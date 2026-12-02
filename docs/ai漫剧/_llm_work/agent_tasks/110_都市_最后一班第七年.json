@@ -1,0 +1,1664 @@
+{
+  "file": "110_都市_最后一班第七年.md",
+  "book_id": "nce3_band",
+  "book_title": "新概念三册适配",
+  "novel_title": "最后一班第七年",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "都市题材，围绕34个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": true,
+          "mark": "【access 通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": true,
+          "mark": "【across 越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": true,
+          "mark": "【acting 演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": true,
+          "mark": "【action 行动】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": true,
+          "mark": "【actual 真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": true,
+          "mark": "【advice 忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": true,
+          "mark": "【affair 事件】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": true,
+          "mark": "【agency 代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": true,
+          "mark": "【almost 几乎】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": true,
+          "mark": "【amount 总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": true,
+          "mark": "【answer 答案】"
+        },
+        {
+          "word": "appear",
+          "gloss": "出现",
+          "first": true,
+          "mark": "【appear 出现】"
+        },
+        {
+          "word": "arrive",
+          "gloss": "到达",
+          "first": true,
+          "mark": "【arrive 到达】"
+        },
+        {
+          "word": "artist",
+          "gloss": "艺术家",
+          "first": true,
+          "mark": "【artist 艺术家】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": true,
+          "mark": "【asking 请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": true,
+          "mark": "【asleep 睡着的】"
+        },
+        {
+          "word": "assume",
+          "gloss": "假定",
+          "first": true,
+          "mark": "【assume 假定】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": true,
+          "mark": "【attack 攻击】"
+        },
+        {
+          "word": "barely",
+          "gloss": "几乎不",
+          "first": true,
+          "mark": "【barely 几乎不】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": true,
+          "mark": "【beauty 美】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": true,
+          "mark": "【become 变成】"
+        },
+        {
+          "word": "belong",
+          "gloss": "属于",
+          "first": true,
+          "mark": "【belong 属于】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": true,
+          "mark": "【beyond 超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": true,
+          "mark": "【bloody 血腥的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": true,
+          "mark": "【border 边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": true,
+          "mark": "【boring 烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": true,
+          "mark": "【bother 烦扰】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": true,
+          "mark": "【accept 接受】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": true,
+          "mark": "【afford 买得起】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": true,
+          "mark": "【arrest 逮捕】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": true,
+          "mark": "【battle 战役】"
+        },
+        {
+          "word": "borrow",
+          "gloss": "借",
+          "first": true,
+          "mark": "【borrow 借】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "appear",
+          "gloss": "出现",
+          "first": false,
+          "mark": "appear【出现】"
+        },
+        {
+          "word": "artist",
+          "gloss": "艺术家",
+          "first": false,
+          "mark": "artist【艺术家】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "assume",
+          "gloss": "假定",
+          "first": false,
+          "mark": "assume【假定】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "barely",
+          "gloss": "几乎不",
+          "first": false,
+          "mark": "barely【几乎不】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "belong",
+          "gloss": "属于",
+          "first": false,
+          "mark": "belong【属于】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "appear",
+          "gloss": "出现",
+          "first": false,
+          "mark": "appear【出现】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "arrive",
+          "gloss": "到达",
+          "first": false,
+          "mark": "arrive【到达】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "assume",
+          "gloss": "假定",
+          "first": false,
+          "mark": "assume【假定】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "barely",
+          "gloss": "几乎不",
+          "first": false,
+          "mark": "barely【几乎不】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "belong",
+          "gloss": "属于",
+          "first": false,
+          "mark": "belong【属于】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "borrow",
+          "gloss": "借",
+          "first": false,
+          "mark": "borrow【借】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "appear",
+          "gloss": "出现",
+          "first": false,
+          "mark": "appear【出现】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "arrive",
+          "gloss": "到达",
+          "first": false,
+          "mark": "arrive【到达】"
+        },
+        {
+          "word": "artist",
+          "gloss": "艺术家",
+          "first": false,
+          "mark": "artist【艺术家】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "assume",
+          "gloss": "假定",
+          "first": false,
+          "mark": "assume【假定】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "barely",
+          "gloss": "几乎不",
+          "first": false,
+          "mark": "barely【几乎不】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "borrow",
+          "gloss": "借",
+          "first": false,
+          "mark": "borrow【借】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "appear",
+          "gloss": "出现",
+          "first": false,
+          "mark": "appear【出现】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "arrive",
+          "gloss": "到达",
+          "first": false,
+          "mark": "arrive【到达】"
+        },
+        {
+          "word": "artist",
+          "gloss": "艺术家",
+          "first": false,
+          "mark": "artist【艺术家】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "assume",
+          "gloss": "假定",
+          "first": false,
+          "mark": "assume【假定】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "barely",
+          "gloss": "几乎不",
+          "first": false,
+          "mark": "barely【几乎不】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "belong",
+          "gloss": "属于",
+          "first": false,
+          "mark": "belong【属于】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "borrow",
+          "gloss": "借",
+          "first": false,
+          "mark": "borrow【借】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "appear",
+          "gloss": "出现",
+          "first": false,
+          "mark": "appear【出现】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "arrive",
+          "gloss": "到达",
+          "first": false,
+          "mark": "arrive【到达】"
+        },
+        {
+          "word": "artist",
+          "gloss": "艺术家",
+          "first": false,
+          "mark": "artist【艺术家】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "barely",
+          "gloss": "几乎不",
+          "first": false,
+          "mark": "barely【几乎不】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "belong",
+          "gloss": "属于",
+          "first": false,
+          "mark": "belong【属于】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "borrow",
+          "gloss": "借",
+          "first": false,
+          "mark": "borrow【借】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "appear",
+          "gloss": "出现",
+          "first": false,
+          "mark": "appear【出现】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "arrive",
+          "gloss": "到达",
+          "first": false,
+          "mark": "arrive【到达】"
+        },
+        {
+          "word": "artist",
+          "gloss": "艺术家",
+          "first": false,
+          "mark": "artist【艺术家】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "assume",
+          "gloss": "假定",
+          "first": false,
+          "mark": "assume【假定】"
+        },
+        {
+          "word": "barely",
+          "gloss": "几乎不",
+          "first": false,
+          "mark": "barely【几乎不】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "belong",
+          "gloss": "属于",
+          "first": false,
+          "mark": "belong【属于】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "borrow",
+          "gloss": "借",
+          "first": false,
+          "mark": "borrow【借】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "arrive",
+          "gloss": "到达",
+          "first": false,
+          "mark": "arrive【到达】"
+        },
+        {
+          "word": "artist",
+          "gloss": "艺术家",
+          "first": false,
+          "mark": "artist【艺术家】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "assume",
+          "gloss": "假定",
+          "first": false,
+          "mark": "assume【假定】"
+        },
+        {
+          "word": "attack",
+          "gloss": "攻击",
+          "first": false,
+          "mark": "attack【攻击】"
+        },
+        {
+          "word": "battle",
+          "gloss": "战役",
+          "first": false,
+          "mark": "battle【战役】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "become",
+          "gloss": "变成",
+          "first": false,
+          "mark": "become【变成】"
+        },
+        {
+          "word": "belong",
+          "gloss": "属于",
+          "first": false,
+          "mark": "belong【属于】"
+        },
+        {
+          "word": "beyond",
+          "gloss": "超过",
+          "first": false,
+          "mark": "beyond【超过】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "borrow",
+          "gloss": "借",
+          "first": false,
+          "mark": "borrow【借】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "accept",
+      "gloss": "接受",
+      "first_ch": 2
+    },
+    {
+      "word": "access",
+      "gloss": "通路",
+      "first_ch": 1
+    },
+    {
+      "word": "across",
+      "gloss": "越过",
+      "first_ch": 1
+    },
+    {
+      "word": "acting",
+      "gloss": "演戏",
+      "first_ch": 1
+    },
+    {
+      "word": "action",
+      "gloss": "行动",
+      "first_ch": 1
+    },
+    {
+      "word": "actual",
+      "gloss": "真实的",
+      "first_ch": 1
+    },
+    {
+      "word": "advice",
+      "gloss": "忠告",
+      "first_ch": 1
+    },
+    {
+      "word": "affair",
+      "gloss": "事件",
+      "first_ch": 1
+    },
+    {
+      "word": "afford",
+      "gloss": "买得起",
+      "first_ch": 2
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "agency",
+      "gloss": "代理机构",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "几乎",
+      "first_ch": 1
+    },
+    {
+      "word": "amount",
+      "gloss": "总数",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "answer",
+      "gloss": "答案",
+      "first_ch": 1
+    },
+    {
+      "word": "appear",
+      "gloss": "出现",
+      "first_ch": 1
+    },
+    {
+      "word": "arrest",
+      "gloss": "逮捕",
+      "first_ch": 2
+    },
+    {
+      "word": "arrive",
+      "gloss": "到达",
+      "first_ch": 1
+    },
+    {
+      "word": "artist",
+      "gloss": "艺术家",
+      "first_ch": 1
+    },
+    {
+      "word": "asking",
+      "gloss": "请求",
+      "first_ch": 1
+    },
+    {
+      "word": "asleep",
+      "gloss": "睡着的",
+      "first_ch": 1
+    },
+    {
+      "word": "assume",
+      "gloss": "假定",
+      "first_ch": 1
+    },
+    {
+      "word": "attack",
+      "gloss": "攻击",
+      "first_ch": 1
+    },
+    {
+      "word": "barely",
+      "gloss": "几乎不",
+      "first_ch": 1
+    },
+    {
+      "word": "battle",
+      "gloss": "战役",
+      "first_ch": 2
+    },
+    {
+      "word": "beauty",
+      "gloss": "美",
+      "first_ch": 1
+    },
+    {
+      "word": "become",
+      "gloss": "变成",
+      "first_ch": 1
+    },
+    {
+      "word": "belong",
+      "gloss": "属于",
+      "first_ch": 1
+    },
+    {
+      "word": "beyond",
+      "gloss": "超过",
+      "first_ch": 1
+    },
+    {
+      "word": "bloody",
+      "gloss": "血腥的",
+      "first_ch": 1
+    },
+    {
+      "word": "border",
+      "gloss": "边缘",
+      "first_ch": 1
+    },
+    {
+      "word": "boring",
+      "gloss": "烦人的",
+      "first_ch": 1
+    },
+    {
+      "word": "borrow",
+      "gloss": "借",
+      "first_ch": 2
+    },
+    {
+      "word": "bother",
+      "gloss": "烦扰",
+      "first_ch": 1
+    }
+  ]
+}

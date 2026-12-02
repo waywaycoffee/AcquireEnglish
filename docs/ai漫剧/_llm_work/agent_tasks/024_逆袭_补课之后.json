@@ -1,0 +1,1100 @@
+{
+  "file": "024_逆袭_补课之后.md",
+  "book_id": "lilinji_1c9967098e1a2bd2",
+  "book_title": "初中考点精练英语词汇（中考）",
+  "novel_title": "补课之后",
+  "genre": "逆袭",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "逆袭题材，围绕22个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": true,
+          "mark": "【awoken 唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": true,
+          "mark": "【bought 买】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": true,
+          "mark": "【canada 加拿大】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": true,
+          "mark": "【caught 捕捉】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": true,
+          "mark": "【dialog 对话】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": true,
+          "mark": "【easily 容易地】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": true,
+          "mark": "【ending 结局】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": true,
+          "mark": "【farmer 农夫】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": true,
+          "mark": "【fought 战斗】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": true,
+          "mark": "【friday 星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": true,
+          "mark": "【gotten 得到】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": true,
+          "mark": "【abacus 算盘】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": true,
+          "mark": "【europe 欧洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "awoken",
+          "gloss": "唤醒",
+          "first": false,
+          "mark": "awoken【唤醒】"
+        },
+        {
+          "word": "bought",
+          "gloss": "买",
+          "first": false,
+          "mark": "bought【买】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "caught",
+          "gloss": "捕捉",
+          "first": false,
+          "mark": "caught【捕捉】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "fought",
+          "gloss": "战斗",
+          "first": false,
+          "mark": "fought【战斗】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "gotten",
+          "gloss": "得到",
+          "first": false,
+          "mark": "gotten【得到】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "abacus",
+      "gloss": "算盘",
+      "first_ch": 2
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "awoken",
+      "gloss": "唤醒",
+      "first_ch": 1
+    },
+    {
+      "word": "bought",
+      "gloss": "买",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "canada",
+      "gloss": "加拿大",
+      "first_ch": 1
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 2
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "caught",
+      "gloss": "捕捉",
+      "first_ch": 1
+    },
+    {
+      "word": "dialog",
+      "gloss": "对话",
+      "first_ch": 1
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "easily",
+      "gloss": "容易地",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "ending",
+      "gloss": "结局",
+      "first_ch": 1
+    },
+    {
+      "word": "europe",
+      "gloss": "欧洲",
+      "first_ch": 2
+    },
+    {
+      "word": "farmer",
+      "gloss": "农夫",
+      "first_ch": 1
+    },
+    {
+      "word": "fought",
+      "gloss": "战斗",
+      "first_ch": 1
+    },
+    {
+      "word": "friday",
+      "gloss": "星期五",
+      "first_ch": 1
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "gotten",
+      "gloss": "得到",
+      "first_ch": 1
+    }
+  ]
+}

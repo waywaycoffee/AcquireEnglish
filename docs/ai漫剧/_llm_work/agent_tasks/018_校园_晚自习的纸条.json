@@ -1,0 +1,583 @@
+{
+  "file": "018_校园_晚自习的纸条.md",
+  "book_id": "lilinji_083704578d326c3e",
+  "book_title": "新概念英语青少版3B",
+  "novel_title": "晚自习的纸条",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【injure 伤害】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": true,
+          "mark": "【itself 它自己】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": true,
+          "mark": "【remind 提醒】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": true,
+          "mark": "【waiter 服务员】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": true,
+          "mark": "【cheaply 便宜地】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": true,
+          "mark": "【gambler 赌徒】"
+        },
+        {
+          "word": "learner",
+          "gloss": "初学者",
+          "first": true,
+          "mark": "【learner 初学者】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": true,
+          "mark": "【as usual 照常】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": true,
+          "mark": "【niece 外甥女】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": true,
+          "mark": "【garbage 垃圾】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "learner",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "learner【初学者】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "learner",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "learner【初学者】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "learner",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "learner【初学者】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "learner",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "learner【初学者】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "gambler",
+          "gloss": "赌徒",
+          "first": false,
+          "mark": "gambler【赌徒】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "learner",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "learner【初学者】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "niece",
+          "gloss": "外甥女",
+          "first": false,
+          "mark": "niece【外甥女】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "itself",
+          "gloss": "它自己",
+          "first": false,
+          "mark": "itself【它自己】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "waiter",
+          "gloss": "服务员",
+          "first": false,
+          "mark": "waiter【服务员】"
+        },
+        {
+          "word": "cheaply",
+          "gloss": "便宜地",
+          "first": false,
+          "mark": "cheaply【便宜地】"
+        },
+        {
+          "word": "garbage",
+          "gloss": "垃圾",
+          "first": false,
+          "mark": "garbage【垃圾】"
+        },
+        {
+          "word": "learner",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "learner【初学者】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "niece",
+      "gloss": "外甥女",
+      "first_ch": 2
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "injure",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "itself",
+      "gloss": "它自己",
+      "first_ch": 1
+    },
+    {
+      "word": "remind",
+      "gloss": "提醒",
+      "first_ch": 1
+    },
+    {
+      "word": "waiter",
+      "gloss": "服务员",
+      "first_ch": 1
+    },
+    {
+      "word": "cheaply",
+      "gloss": "便宜地",
+      "first_ch": 1
+    },
+    {
+      "word": "gambler",
+      "gloss": "赌徒",
+      "first_ch": 1
+    },
+    {
+      "word": "garbage",
+      "gloss": "垃圾",
+      "first_ch": 2
+    },
+    {
+      "word": "learner",
+      "gloss": "初学者",
+      "first_ch": 1
+    },
+    {
+      "word": "as usual",
+      "gloss": "照常",
+      "first_ch": 1
+    }
+  ]
+}

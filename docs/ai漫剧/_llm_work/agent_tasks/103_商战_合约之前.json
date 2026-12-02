@@ -1,0 +1,2745 @@
+{
+  "file": "103_商战_合约之前.md",
+  "book_id": "lilinji_f3a033220e46c6c5",
+  "book_title": "GMAT词汇精选",
+  "novel_title": "合约之前",
+  "genre": "商战",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "商战题材，围绕57个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": true,
+          "mark": "【anole 变色龙】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": true,
+          "mark": "【argon 氩】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": true,
+          "mark": "【anemia 贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": true,
+          "mark": "【asthma 哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": true,
+          "mark": "【aurora 极光】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": true,
+          "mark": "【avidly 贪心地】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": true,
+          "mark": "【canary 金丝雀】"
+        },
+        {
+          "word": "chaise",
+          "gloss": "一种轻马车",
+          "first": true,
+          "mark": "【chaise 一种轻马车】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": true,
+          "mark": "【cosmic 宇宙的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": true,
+          "mark": "【debris 碎片】"
+        },
+        {
+          "word": "dengue",
+          "gloss": "登革热",
+          "first": true,
+          "mark": "【dengue 登革热】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": true,
+          "mark": "【denote 表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": true,
+          "mark": "【devoid 缺乏的】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": true,
+          "mark": "【dosage 剂量】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": true,
+          "mark": "【effigy 雕像】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": true,
+          "mark": "【entice 诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": true,
+          "mark": "【enzyme 酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": true,
+          "mark": "【ethnic 种族的】"
+        },
+        {
+          "word": "gemini",
+          "gloss": "双子座",
+          "first": true,
+          "mark": "【gemini 双子座】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": true,
+          "mark": "【helium 氦】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": true,
+          "mark": "【ironic 讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": true,
+          "mark": "【lactic 乳的】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": true,
+          "mark": "【laxity 松驰】"
+        },
+        {
+          "word": "marshy",
+          "gloss": "沼泽的",
+          "first": true,
+          "mark": "【marshy 沼泽的】"
+        },
+        {
+          "word": "micron",
+          "gloss": "微米",
+          "first": true,
+          "mark": "【micron 微米】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": true,
+          "mark": "【morale 士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": true,
+          "mark": "【mosque 清真寺】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": true,
+          "mark": "【nebula 星云】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": true,
+          "mark": "【novice 初学者】"
+        },
+        {
+          "word": "osprey",
+          "gloss": "鹗",
+          "first": true,
+          "mark": "【osprey 鹗】"
+        },
+        {
+          "word": "pelvic",
+          "gloss": "骨盆的",
+          "first": true,
+          "mark": "【pelvic 骨盆的】"
+        },
+        {
+          "word": "pelvis",
+          "gloss": "骨盆",
+          "first": true,
+          "mark": "【pelvis 骨盆】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": true,
+          "mark": "【prepay 预付】"
+        },
+        {
+          "word": "pretax",
+          "gloss": "纳税前的",
+          "first": true,
+          "mark": "【pretax 纳税前的】"
+        },
+        {
+          "word": "psyche",
+          "gloss": "灵魂",
+          "first": true,
+          "mark": "【psyche 灵魂】"
+        },
+        {
+          "word": "pulsar",
+          "gloss": "脉冲星",
+          "first": true,
+          "mark": "【pulsar 脉冲星】"
+        },
+        {
+          "word": "radian",
+          "gloss": "弧度",
+          "first": true,
+          "mark": "【radian 弧度】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": true,
+          "mark": "【reside 住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": true,
+          "mark": "【retain 保持】"
+        },
+        {
+          "word": "sniper",
+          "gloss": "狙击兵",
+          "first": true,
+          "mark": "【sniper 狙击兵】"
+        },
+        {
+          "word": "sodium",
+          "gloss": "钠",
+          "first": true,
+          "mark": "【sodium 钠】"
+        },
+        {
+          "word": "tenths",
+          "gloss": "十分位",
+          "first": true,
+          "mark": "【tenths 十分位】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": true,
+          "mark": "【timber 木材】"
+        },
+        {
+          "word": "tribal",
+          "gloss": "部落的",
+          "first": true,
+          "mark": "【tribal 部落的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": true,
+          "mark": "【verify 核实】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": true,
+          "mark": "【acreage 面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": true,
+          "mark": "【ailment 小病】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": true,
+          "mark": "【artisan 工匠】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": true,
+          "mark": "【amass 积聚】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": true,
+          "mark": "【diatom 硅藻】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": true,
+          "mark": "【mythic 神话的】"
+        },
+        {
+          "word": "proton",
+          "gloss": "质子",
+          "first": true,
+          "mark": "【proton 质子】"
+        },
+        {
+          "word": "sparse",
+          "gloss": "稀疏的",
+          "first": true,
+          "mark": "【sparse 稀疏的】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": true,
+          "mark": "【ascribe 归因于】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "dengue",
+          "gloss": "登革热",
+          "first": false,
+          "mark": "dengue【登革热】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "gemini",
+          "gloss": "双子座",
+          "first": false,
+          "mark": "gemini【双子座】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "marshy",
+          "gloss": "沼泽的",
+          "first": false,
+          "mark": "marshy【沼泽的】"
+        },
+        {
+          "word": "micron",
+          "gloss": "微米",
+          "first": false,
+          "mark": "micron【微米】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "osprey",
+          "gloss": "鹗",
+          "first": false,
+          "mark": "osprey【鹗】"
+        },
+        {
+          "word": "pelvic",
+          "gloss": "骨盆的",
+          "first": false,
+          "mark": "pelvic【骨盆的】"
+        },
+        {
+          "word": "pelvis",
+          "gloss": "骨盆",
+          "first": false,
+          "mark": "pelvis【骨盆】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "pretax",
+          "gloss": "纳税前的",
+          "first": false,
+          "mark": "pretax【纳税前的】"
+        },
+        {
+          "word": "pulsar",
+          "gloss": "脉冲星",
+          "first": false,
+          "mark": "pulsar【脉冲星】"
+        },
+        {
+          "word": "radian",
+          "gloss": "弧度",
+          "first": false,
+          "mark": "radian【弧度】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "sniper",
+          "gloss": "狙击兵",
+          "first": false,
+          "mark": "sniper【狙击兵】"
+        },
+        {
+          "word": "sodium",
+          "gloss": "钠",
+          "first": false,
+          "mark": "sodium【钠】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "tribal",
+          "gloss": "部落的",
+          "first": false,
+          "mark": "tribal【部落的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chaise",
+          "gloss": "一种轻马车",
+          "first": false,
+          "mark": "chaise【一种轻马车】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "dengue",
+          "gloss": "登革热",
+          "first": false,
+          "mark": "dengue【登革热】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "gemini",
+          "gloss": "双子座",
+          "first": false,
+          "mark": "gemini【双子座】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "marshy",
+          "gloss": "沼泽的",
+          "first": false,
+          "mark": "marshy【沼泽的】"
+        },
+        {
+          "word": "micron",
+          "gloss": "微米",
+          "first": false,
+          "mark": "micron【微米】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "osprey",
+          "gloss": "鹗",
+          "first": false,
+          "mark": "osprey【鹗】"
+        },
+        {
+          "word": "pelvic",
+          "gloss": "骨盆的",
+          "first": false,
+          "mark": "pelvic【骨盆的】"
+        },
+        {
+          "word": "pelvis",
+          "gloss": "骨盆",
+          "first": false,
+          "mark": "pelvis【骨盆】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "pretax",
+          "gloss": "纳税前的",
+          "first": false,
+          "mark": "pretax【纳税前的】"
+        },
+        {
+          "word": "proton",
+          "gloss": "质子",
+          "first": false,
+          "mark": "proton【质子】"
+        },
+        {
+          "word": "psyche",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "psyche【灵魂】"
+        },
+        {
+          "word": "radian",
+          "gloss": "弧度",
+          "first": false,
+          "mark": "radian【弧度】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "sniper",
+          "gloss": "狙击兵",
+          "first": false,
+          "mark": "sniper【狙击兵】"
+        },
+        {
+          "word": "sodium",
+          "gloss": "钠",
+          "first": false,
+          "mark": "sodium【钠】"
+        },
+        {
+          "word": "sparse",
+          "gloss": "稀疏的",
+          "first": false,
+          "mark": "sparse【稀疏的】"
+        },
+        {
+          "word": "tenths",
+          "gloss": "十分位",
+          "first": false,
+          "mark": "tenths【十分位】"
+        },
+        {
+          "word": "tribal",
+          "gloss": "部落的",
+          "first": false,
+          "mark": "tribal【部落的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chaise",
+          "gloss": "一种轻马车",
+          "first": false,
+          "mark": "chaise【一种轻马车】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "dengue",
+          "gloss": "登革热",
+          "first": false,
+          "mark": "dengue【登革热】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "gemini",
+          "gloss": "双子座",
+          "first": false,
+          "mark": "gemini【双子座】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "marshy",
+          "gloss": "沼泽的",
+          "first": false,
+          "mark": "marshy【沼泽的】"
+        },
+        {
+          "word": "micron",
+          "gloss": "微米",
+          "first": false,
+          "mark": "micron【微米】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "pelvic",
+          "gloss": "骨盆的",
+          "first": false,
+          "mark": "pelvic【骨盆的】"
+        },
+        {
+          "word": "pelvis",
+          "gloss": "骨盆",
+          "first": false,
+          "mark": "pelvis【骨盆】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "pretax",
+          "gloss": "纳税前的",
+          "first": false,
+          "mark": "pretax【纳税前的】"
+        },
+        {
+          "word": "proton",
+          "gloss": "质子",
+          "first": false,
+          "mark": "proton【质子】"
+        },
+        {
+          "word": "psyche",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "psyche【灵魂】"
+        },
+        {
+          "word": "pulsar",
+          "gloss": "脉冲星",
+          "first": false,
+          "mark": "pulsar【脉冲星】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "sniper",
+          "gloss": "狙击兵",
+          "first": false,
+          "mark": "sniper【狙击兵】"
+        },
+        {
+          "word": "sodium",
+          "gloss": "钠",
+          "first": false,
+          "mark": "sodium【钠】"
+        },
+        {
+          "word": "sparse",
+          "gloss": "稀疏的",
+          "first": false,
+          "mark": "sparse【稀疏的】"
+        },
+        {
+          "word": "tenths",
+          "gloss": "十分位",
+          "first": false,
+          "mark": "tenths【十分位】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chaise",
+          "gloss": "一种轻马车",
+          "first": false,
+          "mark": "chaise【一种轻马车】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "gemini",
+          "gloss": "双子座",
+          "first": false,
+          "mark": "gemini【双子座】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "micron",
+          "gloss": "微米",
+          "first": false,
+          "mark": "micron【微米】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "osprey",
+          "gloss": "鹗",
+          "first": false,
+          "mark": "osprey【鹗】"
+        },
+        {
+          "word": "pelvis",
+          "gloss": "骨盆",
+          "first": false,
+          "mark": "pelvis【骨盆】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "pretax",
+          "gloss": "纳税前的",
+          "first": false,
+          "mark": "pretax【纳税前的】"
+        },
+        {
+          "word": "proton",
+          "gloss": "质子",
+          "first": false,
+          "mark": "proton【质子】"
+        },
+        {
+          "word": "psyche",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "psyche【灵魂】"
+        },
+        {
+          "word": "pulsar",
+          "gloss": "脉冲星",
+          "first": false,
+          "mark": "pulsar【脉冲星】"
+        },
+        {
+          "word": "radian",
+          "gloss": "弧度",
+          "first": false,
+          "mark": "radian【弧度】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "sniper",
+          "gloss": "狙击兵",
+          "first": false,
+          "mark": "sniper【狙击兵】"
+        },
+        {
+          "word": "sodium",
+          "gloss": "钠",
+          "first": false,
+          "mark": "sodium【钠】"
+        },
+        {
+          "word": "sparse",
+          "gloss": "稀疏的",
+          "first": false,
+          "mark": "sparse【稀疏的】"
+        },
+        {
+          "word": "tenths",
+          "gloss": "十分位",
+          "first": false,
+          "mark": "tenths【十分位】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "tribal",
+          "gloss": "部落的",
+          "first": false,
+          "mark": "tribal【部落的】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chaise",
+          "gloss": "一种轻马车",
+          "first": false,
+          "mark": "chaise【一种轻马车】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "dengue",
+          "gloss": "登革热",
+          "first": false,
+          "mark": "dengue【登革热】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "gemini",
+          "gloss": "双子座",
+          "first": false,
+          "mark": "gemini【双子座】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "marshy",
+          "gloss": "沼泽的",
+          "first": false,
+          "mark": "marshy【沼泽的】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "osprey",
+          "gloss": "鹗",
+          "first": false,
+          "mark": "osprey【鹗】"
+        },
+        {
+          "word": "pelvic",
+          "gloss": "骨盆的",
+          "first": false,
+          "mark": "pelvic【骨盆的】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "pretax",
+          "gloss": "纳税前的",
+          "first": false,
+          "mark": "pretax【纳税前的】"
+        },
+        {
+          "word": "proton",
+          "gloss": "质子",
+          "first": false,
+          "mark": "proton【质子】"
+        },
+        {
+          "word": "psyche",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "psyche【灵魂】"
+        },
+        {
+          "word": "pulsar",
+          "gloss": "脉冲星",
+          "first": false,
+          "mark": "pulsar【脉冲星】"
+        },
+        {
+          "word": "radian",
+          "gloss": "弧度",
+          "first": false,
+          "mark": "radian【弧度】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "sniper",
+          "gloss": "狙击兵",
+          "first": false,
+          "mark": "sniper【狙击兵】"
+        },
+        {
+          "word": "sodium",
+          "gloss": "钠",
+          "first": false,
+          "mark": "sodium【钠】"
+        },
+        {
+          "word": "sparse",
+          "gloss": "稀疏的",
+          "first": false,
+          "mark": "sparse【稀疏的】"
+        },
+        {
+          "word": "tenths",
+          "gloss": "十分位",
+          "first": false,
+          "mark": "tenths【十分位】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "tribal",
+          "gloss": "部落的",
+          "first": false,
+          "mark": "tribal【部落的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chaise",
+          "gloss": "一种轻马车",
+          "first": false,
+          "mark": "chaise【一种轻马车】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "dengue",
+          "gloss": "登革热",
+          "first": false,
+          "mark": "dengue【登革热】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "helium",
+          "gloss": "氦",
+          "first": false,
+          "mark": "helium【氦】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "marshy",
+          "gloss": "沼泽的",
+          "first": false,
+          "mark": "marshy【沼泽的】"
+        },
+        {
+          "word": "micron",
+          "gloss": "微米",
+          "first": false,
+          "mark": "micron【微米】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "osprey",
+          "gloss": "鹗",
+          "first": false,
+          "mark": "osprey【鹗】"
+        },
+        {
+          "word": "pelvic",
+          "gloss": "骨盆的",
+          "first": false,
+          "mark": "pelvic【骨盆的】"
+        },
+        {
+          "word": "pelvis",
+          "gloss": "骨盆",
+          "first": false,
+          "mark": "pelvis【骨盆】"
+        },
+        {
+          "word": "pretax",
+          "gloss": "纳税前的",
+          "first": false,
+          "mark": "pretax【纳税前的】"
+        },
+        {
+          "word": "proton",
+          "gloss": "质子",
+          "first": false,
+          "mark": "proton【质子】"
+        },
+        {
+          "word": "psyche",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "psyche【灵魂】"
+        },
+        {
+          "word": "pulsar",
+          "gloss": "脉冲星",
+          "first": false,
+          "mark": "pulsar【脉冲星】"
+        },
+        {
+          "word": "radian",
+          "gloss": "弧度",
+          "first": false,
+          "mark": "radian【弧度】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "sodium",
+          "gloss": "钠",
+          "first": false,
+          "mark": "sodium【钠】"
+        },
+        {
+          "word": "sparse",
+          "gloss": "稀疏的",
+          "first": false,
+          "mark": "sparse【稀疏的】"
+        },
+        {
+          "word": "tenths",
+          "gloss": "十分位",
+          "first": false,
+          "mark": "tenths【十分位】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "tribal",
+          "gloss": "部落的",
+          "first": false,
+          "mark": "tribal【部落的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "artisan",
+          "gloss": "工匠",
+          "first": false,
+          "mark": "artisan【工匠】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "anole",
+          "gloss": "变色龙",
+          "first": false,
+          "mark": "anole【变色龙】"
+        },
+        {
+          "word": "argon",
+          "gloss": "氩",
+          "first": false,
+          "mark": "argon【氩】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "avidly",
+          "gloss": "贪心地",
+          "first": false,
+          "mark": "avidly【贪心地】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chaise",
+          "gloss": "一种轻马车",
+          "first": false,
+          "mark": "chaise【一种轻马车】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "dengue",
+          "gloss": "登革热",
+          "first": false,
+          "mark": "dengue【登革热】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "gemini",
+          "gloss": "双子座",
+          "first": false,
+          "mark": "gemini【双子座】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "lactic",
+          "gloss": "乳的",
+          "first": false,
+          "mark": "lactic【乳的】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "marshy",
+          "gloss": "沼泽的",
+          "first": false,
+          "mark": "marshy【沼泽的】"
+        },
+        {
+          "word": "micron",
+          "gloss": "微米",
+          "first": false,
+          "mark": "micron【微米】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "mythic",
+          "gloss": "神话的",
+          "first": false,
+          "mark": "mythic【神话的】"
+        },
+        {
+          "word": "nebula",
+          "gloss": "星云",
+          "first": false,
+          "mark": "nebula【星云】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "osprey",
+          "gloss": "鹗",
+          "first": false,
+          "mark": "osprey【鹗】"
+        },
+        {
+          "word": "pelvic",
+          "gloss": "骨盆的",
+          "first": false,
+          "mark": "pelvic【骨盆的】"
+        },
+        {
+          "word": "pelvis",
+          "gloss": "骨盆",
+          "first": false,
+          "mark": "pelvis【骨盆】"
+        },
+        {
+          "word": "prepay",
+          "gloss": "预付",
+          "first": false,
+          "mark": "prepay【预付】"
+        },
+        {
+          "word": "proton",
+          "gloss": "质子",
+          "first": false,
+          "mark": "proton【质子】"
+        },
+        {
+          "word": "psyche",
+          "gloss": "灵魂",
+          "first": false,
+          "mark": "psyche【灵魂】"
+        },
+        {
+          "word": "pulsar",
+          "gloss": "脉冲星",
+          "first": false,
+          "mark": "pulsar【脉冲星】"
+        },
+        {
+          "word": "radian",
+          "gloss": "弧度",
+          "first": false,
+          "mark": "radian【弧度】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "sniper",
+          "gloss": "狙击兵",
+          "first": false,
+          "mark": "sniper【狙击兵】"
+        },
+        {
+          "word": "sparse",
+          "gloss": "稀疏的",
+          "first": false,
+          "mark": "sparse【稀疏的】"
+        },
+        {
+          "word": "tenths",
+          "gloss": "十分位",
+          "first": false,
+          "mark": "tenths【十分位】"
+        },
+        {
+          "word": "timber",
+          "gloss": "木材",
+          "first": false,
+          "mark": "timber【木材】"
+        },
+        {
+          "word": "tribal",
+          "gloss": "部落的",
+          "first": false,
+          "mark": "tribal【部落的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "acreage",
+          "gloss": "面积",
+          "first": false,
+          "mark": "acreage【面积】"
+        },
+        {
+          "word": "ailment",
+          "gloss": "小病",
+          "first": false,
+          "mark": "ailment【小病】"
+        },
+        {
+          "word": "ascribe",
+          "gloss": "归因于",
+          "first": false,
+          "mark": "ascribe【归因于】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "amass",
+      "gloss": "积聚",
+      "first_ch": 2
+    },
+    {
+      "word": "anole",
+      "gloss": "变色龙",
+      "first_ch": 1
+    },
+    {
+      "word": "argon",
+      "gloss": "氩",
+      "first_ch": 1
+    },
+    {
+      "word": "anemia",
+      "gloss": "贫血",
+      "first_ch": 1
+    },
+    {
+      "word": "asthma",
+      "gloss": "哮喘",
+      "first_ch": 1
+    },
+    {
+      "word": "aurora",
+      "gloss": "极光",
+      "first_ch": 1
+    },
+    {
+      "word": "avidly",
+      "gloss": "贪心地",
+      "first_ch": 1
+    },
+    {
+      "word": "canary",
+      "gloss": "金丝雀",
+      "first_ch": 1
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 2
+    },
+    {
+      "word": "chaise",
+      "gloss": "一种轻马车",
+      "first_ch": 1
+    },
+    {
+      "word": "cosmic",
+      "gloss": "宇宙的",
+      "first_ch": 1
+    },
+    {
+      "word": "debris",
+      "gloss": "碎片",
+      "first_ch": 1
+    },
+    {
+      "word": "dengue",
+      "gloss": "登革热",
+      "first_ch": 1
+    },
+    {
+      "word": "denote",
+      "gloss": "表示",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "devoid",
+      "gloss": "缺乏的",
+      "first_ch": 1
+    },
+    {
+      "word": "diatom",
+      "gloss": "硅藻",
+      "first_ch": 2
+    },
+    {
+      "word": "dosage",
+      "gloss": "剂量",
+      "first_ch": 1
+    },
+    {
+      "word": "effigy",
+      "gloss": "雕像",
+      "first_ch": 1
+    },
+    {
+      "word": "entice",
+      "gloss": "诱使",
+      "first_ch": 1
+    },
+    {
+      "word": "enzyme",
+      "gloss": "酶",
+      "first_ch": 1
+    },
+    {
+      "word": "ethnic",
+      "gloss": "种族的",
+      "first_ch": 1
+    },
+    {
+      "word": "gemini",
+      "gloss": "双子座",
+      "first_ch": 1
+    },
+    {
+      "word": "helium",
+      "gloss": "氦",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 2
+    },
+    {
+      "word": "ironic",
+      "gloss": "讽刺的",
+      "first_ch": 1
+    },
+    {
+      "word": "lactic",
+      "gloss": "乳的",
+      "first_ch": 1
+    },
+    {
+      "word": "laxity",
+      "gloss": "松驰",
+      "first_ch": 1
+    },
+    {
+      "word": "marshy",
+      "gloss": "沼泽的",
+      "first_ch": 1
+    },
+    {
+      "word": "micron",
+      "gloss": "微米",
+      "first_ch": 1
+    },
+    {
+      "word": "morale",
+      "gloss": "士气",
+      "first_ch": 1
+    },
+    {
+      "word": "mosque",
+      "gloss": "清真寺",
+      "first_ch": 1
+    },
+    {
+      "word": "mythic",
+      "gloss": "神话的",
+      "first_ch": 2
+    },
+    {
+      "word": "nebula",
+      "gloss": "星云",
+      "first_ch": 1
+    },
+    {
+      "word": "novice",
+      "gloss": "初学者",
+      "first_ch": 1
+    },
+    {
+      "word": "osprey",
+      "gloss": "鹗",
+      "first_ch": 1
+    },
+    {
+      "word": "pelvic",
+      "gloss": "骨盆的",
+      "first_ch": 1
+    },
+    {
+      "word": "pelvis",
+      "gloss": "骨盆",
+      "first_ch": 1
+    },
+    {
+      "word": "prepay",
+      "gloss": "预付",
+      "first_ch": 1
+    },
+    {
+      "word": "pretax",
+      "gloss": "纳税前的",
+      "first_ch": 1
+    },
+    {
+      "word": "proton",
+      "gloss": "质子",
+      "first_ch": 2
+    },
+    {
+      "word": "psyche",
+      "gloss": "灵魂",
+      "first_ch": 1
+    },
+    {
+      "word": "pulsar",
+      "gloss": "脉冲星",
+      "first_ch": 1
+    },
+    {
+      "word": "radian",
+      "gloss": "弧度",
+      "first_ch": 1
+    },
+    {
+      "word": "reside",
+      "gloss": "住",
+      "first_ch": 1
+    },
+    {
+      "word": "retain",
+      "gloss": "保持",
+      "first_ch": 1
+    },
+    {
+      "word": "sniper",
+      "gloss": "狙击兵",
+      "first_ch": 1
+    },
+    {
+      "word": "sodium",
+      "gloss": "钠",
+      "first_ch": 1
+    },
+    {
+      "word": "sparse",
+      "gloss": "稀疏的",
+      "first_ch": 2
+    },
+    {
+      "word": "tenths",
+      "gloss": "十分位",
+      "first_ch": 1
+    },
+    {
+      "word": "timber",
+      "gloss": "木材",
+      "first_ch": 1
+    },
+    {
+      "word": "tribal",
+      "gloss": "部落的",
+      "first_ch": 1
+    },
+    {
+      "word": "verify",
+      "gloss": "核实",
+      "first_ch": 1
+    },
+    {
+      "word": "acreage",
+      "gloss": "面积",
+      "first_ch": 1
+    },
+    {
+      "word": "ailment",
+      "gloss": "小病",
+      "first_ch": 1
+    },
+    {
+      "word": "artisan",
+      "gloss": "工匠",
+      "first_ch": 1
+    },
+    {
+      "word": "ascribe",
+      "gloss": "归因于",
+      "first_ch": 2
+    }
+  ]
+}

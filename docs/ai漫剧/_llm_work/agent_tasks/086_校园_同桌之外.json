@@ -1,0 +1,583 @@
+{
+  "file": "086_校园_同桌之外.md",
+  "book_id": "lilinji_c8c0651ffb19f364",
+  "book_title": "新概念英语青少版2B",
+  "novel_title": "同桌之外",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": true,
+          "mark": "【easily 容易地】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【loudly 大声地】"
+        },
+        {
+          "word": "out of",
+          "gloss": "来自",
+          "first": true,
+          "mark": "【out of 来自】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": true,
+          "mark": "【robber 强盗】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": true,
+          "mark": "【singer 歌手】"
+        },
+        {
+          "word": "webcam",
+          "gloss": "网络摄像头",
+          "first": true,
+          "mark": "【webcam 网络摄像头】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": true,
+          "mark": "【ceiling 天花板】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": true,
+          "mark": "【density 密度】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "a lot",
+          "gloss": "许多",
+          "first": true,
+          "mark": "【a lot 许多】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": true,
+          "mark": "【be over 结束了】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "out of",
+          "gloss": "来自",
+          "first": false,
+          "mark": "out of【来自】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "webcam",
+          "gloss": "网络摄像头",
+          "first": false,
+          "mark": "webcam【网络摄像头】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "a lot",
+          "gloss": "许多",
+          "first": false,
+          "mark": "a lot【许多】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "out of",
+          "gloss": "来自",
+          "first": false,
+          "mark": "out of【来自】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "webcam",
+          "gloss": "网络摄像头",
+          "first": false,
+          "mark": "webcam【网络摄像头】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "a lot",
+          "gloss": "许多",
+          "first": false,
+          "mark": "a lot【许多】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "out of",
+          "gloss": "来自",
+          "first": false,
+          "mark": "out of【来自】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "webcam",
+          "gloss": "网络摄像头",
+          "first": false,
+          "mark": "webcam【网络摄像头】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "a lot",
+          "gloss": "许多",
+          "first": false,
+          "mark": "a lot【许多】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "webcam",
+          "gloss": "网络摄像头",
+          "first": false,
+          "mark": "webcam【网络摄像头】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "a lot",
+          "gloss": "许多",
+          "first": false,
+          "mark": "a lot【许多】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "out of",
+          "gloss": "来自",
+          "first": false,
+          "mark": "out of【来自】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "webcam",
+          "gloss": "网络摄像头",
+          "first": false,
+          "mark": "webcam【网络摄像头】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "a lot",
+          "gloss": "许多",
+          "first": false,
+          "mark": "a lot【许多】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "out of",
+          "gloss": "来自",
+          "first": false,
+          "mark": "out of【来自】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "webcam",
+          "gloss": "网络摄像头",
+          "first": false,
+          "mark": "webcam【网络摄像头】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "a lot",
+          "gloss": "许多",
+          "first": false,
+          "mark": "a lot【许多】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "out of",
+          "gloss": "来自",
+          "first": false,
+          "mark": "out of【来自】"
+        },
+        {
+          "word": "robber",
+          "gloss": "强盗",
+          "first": false,
+          "mark": "robber【强盗】"
+        },
+        {
+          "word": "singer",
+          "gloss": "歌手",
+          "first": false,
+          "mark": "singer【歌手】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        },
+        {
+          "word": "ceiling",
+          "gloss": "天花板",
+          "first": false,
+          "mark": "ceiling【天花板】"
+        },
+        {
+          "word": "density",
+          "gloss": "密度",
+          "first": false,
+          "mark": "density【密度】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "a lot",
+      "gloss": "许多",
+      "first_ch": 2
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "easily",
+      "gloss": "容易地",
+      "first_ch": 1
+    },
+    {
+      "word": "loudly",
+      "gloss": "大声地",
+      "first_ch": 1
+    },
+    {
+      "word": "out of",
+      "gloss": "来自",
+      "first_ch": 1
+    },
+    {
+      "word": "robber",
+      "gloss": "强盗",
+      "first_ch": 1
+    },
+    {
+      "word": "singer",
+      "gloss": "歌手",
+      "first_ch": 1
+    },
+    {
+      "word": "webcam",
+      "gloss": "网络摄像头",
+      "first_ch": 1
+    },
+    {
+      "word": "be over",
+      "gloss": "结束了",
+      "first_ch": 2
+    },
+    {
+      "word": "ceiling",
+      "gloss": "天花板",
+      "first_ch": 1
+    },
+    {
+      "word": "density",
+      "gloss": "密度",
+      "first_ch": 1
+    }
+  ]
+}

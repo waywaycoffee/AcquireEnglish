@@ -1,0 +1,2745 @@
+{
+  "file": "083_商战_交货的人.md",
+  "book_id": "lilinji_bbd5e897c52b6f51",
+  "book_title": "专四词汇词以类记",
+  "novel_title": "交货的人",
+  "genre": "商战",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "商战题材，围绕57个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": true,
+          "mark": "【armpit 腋窝】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": true,
+          "mark": "【bakery 面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": true,
+          "mark": "【bishop 主教】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": true,
+          "mark": "【brandy 白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": true,
+          "mark": "【brooch 胸针】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": true,
+          "mark": "【chilli 红辣椒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": true,
+          "mark": "【coffin 棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": true,
+          "mark": "【cookie 饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": true,
+          "mark": "【cornea 角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": true,
+          "mark": "【corpse 尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": true,
+          "mark": "【cosmic 宇宙的】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": true,
+          "mark": "【debtor 债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": true,
+          "mark": "【delete 删除】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": true,
+          "mark": "【denote 表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": true,
+          "mark": "【devour 吞食】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": true,
+          "mark": "【dosage 剂量】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": true,
+          "mark": "【dreary 沉闷的】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": true,
+          "mark": "【ending 结局】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": true,
+          "mark": "【enrage 激怒】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": true,
+          "mark": "【ethnic 种族的】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": true,
+          "mark": "【gallon 加仑】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "gunman",
+          "gloss": "枪手",
+          "first": true,
+          "mark": "【gunman 枪手】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": true,
+          "mark": "【hermit 隐士】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": true,
+          "mark": "【hoarse 嘶哑的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": true,
+          "mark": "【inject 注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【injure 伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": true,
+          "mark": "【karate 空手道】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": true,
+          "mark": "【labour 工党】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": true,
+          "mark": "【legacy 遗赠】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": true,
+          "mark": "【liking 嗜好】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": true,
+          "mark": "【mammal 哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": true,
+          "mark": "【meadow 草地】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": true,
+          "mark": "【morale 士气】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": true,
+          "mark": "【nephew 侄子】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": true,
+          "mark": "【optics 光学】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": true,
+          "mark": "【oxygen 氧气】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": true,
+          "mark": "【plural 复数】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": true,
+          "mark": "【racial 种族的】"
+        },
+        {
+          "word": "raider",
+          "gloss": "袭击者",
+          "first": true,
+          "mark": "【raider 袭击者】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": true,
+          "mark": "【reside 住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": true,
+          "mark": "【retain 保持】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": true,
+          "mark": "【retina 视网膜】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": true,
+          "mark": "【abound 富于】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": true,
+          "mark": "【celery 芹菜】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": true,
+          "mark": "【crafty 狡猾的】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": true,
+          "mark": "【easily 容易地】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": true,
+          "mark": "【heroin 海洛因】"
+        },
+        {
+          "word": "lastly",
+          "gloss": "最后",
+          "first": true,
+          "mark": "【lastly 最后】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": true,
+          "mark": "【outset 开始】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": true,
+          "mark": "【rhythm 节奏】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "gunman",
+          "gloss": "枪手",
+          "first": false,
+          "mark": "gunman【枪手】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "raider",
+          "gloss": "袭击者",
+          "first": false,
+          "mark": "raider【袭击者】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "gunman",
+          "gloss": "枪手",
+          "first": false,
+          "mark": "gunman【枪手】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lastly",
+          "gloss": "最后",
+          "first": false,
+          "mark": "lastly【最后】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "raider",
+          "gloss": "袭击者",
+          "first": false,
+          "mark": "raider【袭击者】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "gunman",
+          "gloss": "枪手",
+          "first": false,
+          "mark": "gunman【枪手】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lastly",
+          "gloss": "最后",
+          "first": false,
+          "mark": "lastly【最后】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "raider",
+          "gloss": "袭击者",
+          "first": false,
+          "mark": "raider【袭击者】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "gunman",
+          "gloss": "枪手",
+          "first": false,
+          "mark": "gunman【枪手】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lastly",
+          "gloss": "最后",
+          "first": false,
+          "mark": "lastly【最后】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "gunman",
+          "gloss": "枪手",
+          "first": false,
+          "mark": "gunman【枪手】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lastly",
+          "gloss": "最后",
+          "first": false,
+          "mark": "lastly【最后】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "raider",
+          "gloss": "袭击者",
+          "first": false,
+          "mark": "raider【袭击者】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lastly",
+          "gloss": "最后",
+          "first": false,
+          "mark": "lastly【最后】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "optics",
+          "gloss": "光学",
+          "first": false,
+          "mark": "optics【光学】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "raider",
+          "gloss": "袭击者",
+          "first": false,
+          "mark": "raider【袭击者】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "retina",
+          "gloss": "视网膜",
+          "first": false,
+          "mark": "retina【视网膜】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dosage",
+          "gloss": "剂量",
+          "first": false,
+          "mark": "dosage【剂量】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "gunman",
+          "gloss": "枪手",
+          "first": false,
+          "mark": "gunman【枪手】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "lastly",
+          "gloss": "最后",
+          "first": false,
+          "mark": "lastly【最后】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "liking",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "liking【嗜好】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "plural",
+          "gloss": "复数",
+          "first": false,
+          "mark": "plural【复数】"
+        },
+        {
+          "word": "racial",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "racial【种族的】"
+        },
+        {
+          "word": "raider",
+          "gloss": "袭击者",
+          "first": false,
+          "mark": "raider【袭击者】"
+        },
+        {
+          "word": "reside",
+          "gloss": "住",
+          "first": false,
+          "mark": "reside【住】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "abound",
+      "gloss": "富于",
+      "first_ch": 2
+    },
+    {
+      "word": "armpit",
+      "gloss": "腋窝",
+      "first_ch": 1
+    },
+    {
+      "word": "bakery",
+      "gloss": "面包店",
+      "first_ch": 1
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "bishop",
+      "gloss": "主教",
+      "first_ch": 1
+    },
+    {
+      "word": "brandy",
+      "gloss": "白兰地酒",
+      "first_ch": 1
+    },
+    {
+      "word": "brooch",
+      "gloss": "胸针",
+      "first_ch": 1
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 1
+    },
+    {
+      "word": "celery",
+      "gloss": "芹菜",
+      "first_ch": 2
+    },
+    {
+      "word": "chilli",
+      "gloss": "红辣椒",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "coffin",
+      "gloss": "棺材",
+      "first_ch": 1
+    },
+    {
+      "word": "cookie",
+      "gloss": "饼干",
+      "first_ch": 1
+    },
+    {
+      "word": "cornea",
+      "gloss": "角膜",
+      "first_ch": 1
+    },
+    {
+      "word": "corpse",
+      "gloss": "尸体",
+      "first_ch": 1
+    },
+    {
+      "word": "cosmic",
+      "gloss": "宇宙的",
+      "first_ch": 1
+    },
+    {
+      "word": "crafty",
+      "gloss": "狡猾的",
+      "first_ch": 2
+    },
+    {
+      "word": "debtor",
+      "gloss": "债务人",
+      "first_ch": 1
+    },
+    {
+      "word": "delete",
+      "gloss": "删除",
+      "first_ch": 1
+    },
+    {
+      "word": "denote",
+      "gloss": "表示",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "devour",
+      "gloss": "吞食",
+      "first_ch": 1
+    },
+    {
+      "word": "dosage",
+      "gloss": "剂量",
+      "first_ch": 1
+    },
+    {
+      "word": "dreary",
+      "gloss": "沉闷的",
+      "first_ch": 1
+    },
+    {
+      "word": "easily",
+      "gloss": "容易地",
+      "first_ch": 2
+    },
+    {
+      "word": "ending",
+      "gloss": "结局",
+      "first_ch": 1
+    },
+    {
+      "word": "enrage",
+      "gloss": "激怒",
+      "first_ch": 1
+    },
+    {
+      "word": "ethnic",
+      "gloss": "种族的",
+      "first_ch": 1
+    },
+    {
+      "word": "gallon",
+      "gloss": "加仑",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "gunman",
+      "gloss": "枪手",
+      "first_ch": 1
+    },
+    {
+      "word": "hermit",
+      "gloss": "隐士",
+      "first_ch": 1
+    },
+    {
+      "word": "heroin",
+      "gloss": "海洛因",
+      "first_ch": 2
+    },
+    {
+      "word": "hoarse",
+      "gloss": "嘶哑的",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 1
+    },
+    {
+      "word": "inject",
+      "gloss": "注入",
+      "first_ch": 1
+    },
+    {
+      "word": "injure",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 1
+    },
+    {
+      "word": "karate",
+      "gloss": "空手道",
+      "first_ch": 1
+    },
+    {
+      "word": "labour",
+      "gloss": "工党",
+      "first_ch": 1
+    },
+    {
+      "word": "lastly",
+      "gloss": "最后",
+      "first_ch": 2
+    },
+    {
+      "word": "legacy",
+      "gloss": "遗赠",
+      "first_ch": 1
+    },
+    {
+      "word": "liking",
+      "gloss": "嗜好",
+      "first_ch": 1
+    },
+    {
+      "word": "mammal",
+      "gloss": "哺乳动物",
+      "first_ch": 1
+    },
+    {
+      "word": "meadow",
+      "gloss": "草地",
+      "first_ch": 1
+    },
+    {
+      "word": "morale",
+      "gloss": "士气",
+      "first_ch": 1
+    },
+    {
+      "word": "nephew",
+      "gloss": "侄子",
+      "first_ch": 1
+    },
+    {
+      "word": "optics",
+      "gloss": "光学",
+      "first_ch": 1
+    },
+    {
+      "word": "outset",
+      "gloss": "开始",
+      "first_ch": 2
+    },
+    {
+      "word": "oxygen",
+      "gloss": "氧气",
+      "first_ch": 1
+    },
+    {
+      "word": "plural",
+      "gloss": "复数",
+      "first_ch": 1
+    },
+    {
+      "word": "racial",
+      "gloss": "种族的",
+      "first_ch": 1
+    },
+    {
+      "word": "raider",
+      "gloss": "袭击者",
+      "first_ch": 1
+    },
+    {
+      "word": "reside",
+      "gloss": "住",
+      "first_ch": 1
+    },
+    {
+      "word": "retain",
+      "gloss": "保持",
+      "first_ch": 1
+    },
+    {
+      "word": "retina",
+      "gloss": "视网膜",
+      "first_ch": 1
+    },
+    {
+      "word": "rhythm",
+      "gloss": "节奏",
+      "first_ch": 2
+    }
+  ]
+}

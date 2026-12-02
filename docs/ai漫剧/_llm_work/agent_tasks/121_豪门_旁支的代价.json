@@ -1,0 +1,4343 @@
+{
+  "file": "121_豪门_旁支的代价.md",
+  "book_id": "word_atlas_c2",
+  "book_title": "情景插画词书 · C2",
+  "novel_title": "旁支的代价",
+  "genre": "豪门",
+  "level": "C2",
+  "cap": 80,
+  "target_words": 91,
+  "actual_words": 91,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "豪门题材，围绕91个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "lest",
+          "gloss": "以免",
+          "first": true,
+          "mark": "【lest 以免】"
+        },
+        {
+          "word": "maim",
+          "gloss": "使重伤致残",
+          "first": true,
+          "mark": "【maim 使重伤致残】"
+        },
+        {
+          "word": "mien",
+          "gloss": "仪态",
+          "first": true,
+          "mark": "【mien 仪态】"
+        },
+        {
+          "word": "opal",
+          "gloss": "蛋白石",
+          "first": true,
+          "mark": "【opal 蛋白石】"
+        },
+        {
+          "word": "slay",
+          "gloss": "杀死",
+          "first": true,
+          "mark": "【slay 杀死】"
+        },
+        {
+          "word": "axial",
+          "gloss": "轴的",
+          "first": true,
+          "mark": "【axial 轴的】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": true,
+          "mark": "【bough 大树枝】"
+        },
+        {
+          "word": "ingot",
+          "gloss": "金属锭",
+          "first": true,
+          "mark": "【ingot 金属锭】"
+        },
+        {
+          "word": "mumps",
+          "gloss": "流行性腮腺炎",
+          "first": true,
+          "mark": "【mumps 流行性腮腺炎】"
+        },
+        {
+          "word": "strew",
+          "gloss": "撒",
+          "first": true,
+          "mark": "【strew 撒】"
+        },
+        {
+          "word": "tibia",
+          "gloss": "胫骨",
+          "first": true,
+          "mark": "【tibia 胫骨】"
+        },
+        {
+          "word": "trite",
+          "gloss": "陈腐的",
+          "first": true,
+          "mark": "【trite 陈腐的】"
+        },
+        {
+          "word": "ulcer",
+          "gloss": "溃疡",
+          "first": true,
+          "mark": "【ulcer 溃疡】"
+        },
+        {
+          "word": "bestow",
+          "gloss": "授予",
+          "first": true,
+          "mark": "【bestow 授予】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": true,
+          "mark": "【cervix 子宫颈】"
+        },
+        {
+          "word": "cosset",
+          "gloss": "悉心呵护",
+          "first": true,
+          "mark": "【cosset 悉心呵护】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支付",
+          "first": true,
+          "mark": "【defray 支付】"
+        },
+        {
+          "word": "depute",
+          "gloss": "委派",
+          "first": true,
+          "mark": "【depute 委派】"
+        },
+        {
+          "word": "exhort",
+          "gloss": "力劝",
+          "first": true,
+          "mark": "【exhort 力劝】"
+        },
+        {
+          "word": "herein",
+          "gloss": "在本文中",
+          "first": true,
+          "mark": "【herein 在本文中】"
+        },
+        {
+          "word": "impost",
+          "gloss": "税",
+          "first": true,
+          "mark": "【impost 税】"
+        },
+        {
+          "word": "modish",
+          "gloss": "时髦的",
+          "first": true,
+          "mark": "【modish 时髦的】"
+        },
+        {
+          "word": "penury",
+          "gloss": "赤贫",
+          "first": true,
+          "mark": "【penury 赤贫】"
+        },
+        {
+          "word": "peruse",
+          "gloss": "仔细阅读",
+          "first": true,
+          "mark": "【peruse 仔细阅读】"
+        },
+        {
+          "word": "pyrite",
+          "gloss": "黄铁矿",
+          "first": true,
+          "mark": "【pyrite 黄铁矿】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": true,
+          "mark": "【radium 镭】"
+        },
+        {
+          "word": "repent",
+          "gloss": "悔过",
+          "first": true,
+          "mark": "【repent 悔过】"
+        },
+        {
+          "word": "strife",
+          "gloss": "冲突",
+          "first": true,
+          "mark": "【strife 冲突】"
+        },
+        {
+          "word": "annuity",
+          "gloss": "年金",
+          "first": true,
+          "mark": "【annuity 年金】"
+        },
+        {
+          "word": "apprise",
+          "gloss": "告知",
+          "first": true,
+          "mark": "【apprise 告知】"
+        },
+        {
+          "word": "benzene",
+          "gloss": "苯",
+          "first": true,
+          "mark": "【benzene 苯】"
+        },
+        {
+          "word": "deplore",
+          "gloss": "强烈谴责",
+          "first": true,
+          "mark": "【deplore 强烈谴责】"
+        },
+        {
+          "word": "distend",
+          "gloss": "使膨胀",
+          "first": true,
+          "mark": "【distend 使膨胀】"
+        },
+        {
+          "word": "mariner",
+          "gloss": "海员",
+          "first": true,
+          "mark": "【mariner 海员】"
+        },
+        {
+          "word": "needful",
+          "gloss": "必要的",
+          "first": true,
+          "mark": "【needful 必要的】"
+        },
+        {
+          "word": "pervade",
+          "gloss": "弥漫",
+          "first": true,
+          "mark": "【pervade 弥漫】"
+        },
+        {
+          "word": "pervert",
+          "gloss": "歪曲",
+          "first": true,
+          "mark": "【pervert 歪曲】"
+        },
+        {
+          "word": "profuse",
+          "gloss": "大量的",
+          "first": true,
+          "mark": "【profuse 大量的】"
+        },
+        {
+          "word": "rapture",
+          "gloss": "狂喜",
+          "first": true,
+          "mark": "【rapture 狂喜】"
+        },
+        {
+          "word": "raucous",
+          "gloss": "刺耳的",
+          "first": true,
+          "mark": "【raucous 刺耳的】"
+        },
+        {
+          "word": "rescind",
+          "gloss": "正式撤销",
+          "first": true,
+          "mark": "【rescind 正式撤销】"
+        },
+        {
+          "word": "seclude",
+          "gloss": "使隔绝",
+          "first": true,
+          "mark": "【seclude 使隔绝】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "正式废除",
+          "first": true,
+          "mark": "【abrogate 正式废除】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": true,
+          "mark": "【alluvial 冲积的】"
+        },
+        {
+          "word": "arboreal",
+          "gloss": "树栖的",
+          "first": true,
+          "mark": "【arboreal 树栖的】"
+        },
+        {
+          "word": "delusive",
+          "gloss": "使人产生错觉",
+          "first": true,
+          "mark": "【delusive 使人产生错觉】"
+        },
+        {
+          "word": "disburse",
+          "gloss": "支付",
+          "first": true,
+          "mark": "【disburse 支付】"
+        },
+        {
+          "word": "glycerin",
+          "gloss": "甘油",
+          "first": true,
+          "mark": "【glycerin 甘油】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": true,
+          "mark": "【hitherto 迄今】"
+        },
+        {
+          "word": "insolent",
+          "gloss": "傲慢无礼的",
+          "first": true,
+          "mark": "【insolent 傲慢无礼的】"
+        },
+        {
+          "word": "leninism",
+          "gloss": "列宁主义",
+          "first": true,
+          "mark": "【leninism 列宁主义】"
+        },
+        {
+          "word": "neurosis",
+          "gloss": "神经症",
+          "first": true,
+          "mark": "【neurosis 神经症】"
+        },
+        {
+          "word": "occident",
+          "gloss": "西方",
+          "first": true,
+          "mark": "【occident 西方】"
+        },
+        {
+          "word": "odometer",
+          "gloss": "车辆里程表",
+          "first": true,
+          "mark": "【odometer 车辆里程表】"
+        },
+        {
+          "word": "prophesy",
+          "gloss": "预言",
+          "first": true,
+          "mark": "【prophesy 预言】"
+        },
+        {
+          "word": "pursuant",
+          "gloss": "依照的",
+          "first": true,
+          "mark": "【pursuant 依照的】"
+        },
+        {
+          "word": "vehement",
+          "gloss": "激烈的",
+          "first": true,
+          "mark": "【vehement 激烈的】"
+        },
+        {
+          "word": "venerate",
+          "gloss": "崇敬",
+          "first": true,
+          "mark": "【venerate 崇敬】"
+        },
+        {
+          "word": "woodside",
+          "gloss": "林边",
+          "first": true,
+          "mark": "【woodside 林边】"
+        },
+        {
+          "word": "actuality",
+          "gloss": "实际情况",
+          "first": true,
+          "mark": "【actuality 实际情况】"
+        },
+        {
+          "word": "aforesaid",
+          "gloss": "上述的",
+          "first": true,
+          "mark": "【aforesaid 上述的】"
+        },
+        {
+          "word": "eminently",
+          "gloss": "极其",
+          "first": true,
+          "mark": "【eminently 极其】"
+        },
+        {
+          "word": "excrement",
+          "gloss": "粪便",
+          "first": true,
+          "mark": "【excrement 粪便】"
+        },
+        {
+          "word": "foregoing",
+          "gloss": "前述的",
+          "first": true,
+          "mark": "【foregoing 前述的】"
+        },
+        {
+          "word": "ingenuous",
+          "gloss": "天真坦率的",
+          "first": true,
+          "mark": "【ingenuous 天真坦率的】"
+        },
+        {
+          "word": "matrimony",
+          "gloss": "婚姻",
+          "first": true,
+          "mark": "【matrimony 婚姻】"
+        },
+        {
+          "word": "plaintive",
+          "gloss": "哀怨的",
+          "first": true,
+          "mark": "【plaintive 哀怨的】"
+        },
+        {
+          "word": "pneumatic",
+          "gloss": "气动的",
+          "first": true,
+          "mark": "【pneumatic 气动的】"
+        },
+        {
+          "word": "reverence",
+          "gloss": "崇敬",
+          "first": true,
+          "mark": "【reverence 崇敬】"
+        },
+        {
+          "word": "transship",
+          "gloss": "转运",
+          "first": true,
+          "mark": "【transship 转运】"
+        },
+        {
+          "word": "eucalyptus",
+          "gloss": "桉树",
+          "first": true,
+          "mark": "【eucalyptus 桉树】"
+        },
+        {
+          "word": "exhilarate",
+          "gloss": "使兴奋",
+          "first": true,
+          "mark": "【exhilarate 使兴奋】"
+        },
+        {
+          "word": "hinterland",
+          "gloss": "内陆",
+          "first": true,
+          "mark": "【hinterland 内陆】"
+        },
+        {
+          "word": "intimation",
+          "gloss": "暗示",
+          "first": true,
+          "mark": "【intimation 暗示】"
+        },
+        {
+          "word": "obliterate",
+          "gloss": "彻底毁灭",
+          "first": true,
+          "mark": "【obliterate 彻底毁灭】"
+        },
+        {
+          "word": "pertinence",
+          "gloss": "相关性",
+          "first": true,
+          "mark": "【pertinence 相关性】"
+        },
+        {
+          "word": "subliminal",
+          "gloss": "潜意识感知的",
+          "first": true,
+          "mark": "【subliminal 潜意识感知的】"
+        },
+        {
+          "word": "transgress",
+          "gloss": "违反",
+          "first": true,
+          "mark": "【transgress 违反】"
+        },
+        {
+          "word": "tyrannical",
+          "gloss": "暴虐的",
+          "first": true,
+          "mark": "【tyrannical 暴虐的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "藻",
+          "first": true,
+          "mark": "【alga 藻】"
+        },
+        {
+          "word": "genus",
+          "gloss": "属",
+          "first": true,
+          "mark": "【genus 属】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": true,
+          "mark": "【bushel 蒲式耳】"
+        },
+        {
+          "word": "mincer",
+          "gloss": "绞肉机",
+          "first": true,
+          "mark": "【mincer 绞肉机】"
+        },
+        {
+          "word": "abridge",
+          "gloss": "删节",
+          "first": true,
+          "mark": "【abridge 删节】"
+        },
+        {
+          "word": "noxious",
+          "gloss": "有害的",
+          "first": true,
+          "mark": "【noxious 有害的】"
+        },
+        {
+          "word": "wreathe",
+          "gloss": "环绕",
+          "first": true,
+          "mark": "【wreathe 环绕】"
+        },
+        {
+          "word": "infantry",
+          "gloss": "步兵",
+          "first": true,
+          "mark": "【infantry 步兵】"
+        },
+        {
+          "word": "treatise",
+          "gloss": "专题论著",
+          "first": true,
+          "mark": "【treatise 专题论著】"
+        },
+        {
+          "word": "flagstone",
+          "gloss": "铺地石板",
+          "first": true,
+          "mark": "【flagstone 铺地石板】"
+        },
+        {
+          "word": "disgustful",
+          "gloss": "令人厌恶的",
+          "first": true,
+          "mark": "【disgustful 令人厌恶的】"
+        },
+        {
+          "word": "terminable",
+          "gloss": "可终止的",
+          "first": true,
+          "mark": "【terminable 可终止的】"
+        },
+        {
+          "word": "maim",
+          "gloss": "使重伤致残",
+          "first": false,
+          "mark": "maim【使重伤致残】"
+        },
+        {
+          "word": "mien",
+          "gloss": "仪态",
+          "first": false,
+          "mark": "mien【仪态】"
+        },
+        {
+          "word": "opal",
+          "gloss": "蛋白石",
+          "first": false,
+          "mark": "opal【蛋白石】"
+        },
+        {
+          "word": "slay",
+          "gloss": "杀死",
+          "first": false,
+          "mark": "slay【杀死】"
+        },
+        {
+          "word": "axial",
+          "gloss": "轴的",
+          "first": false,
+          "mark": "axial【轴的】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "mumps",
+          "gloss": "流行性腮腺炎",
+          "first": false,
+          "mark": "mumps【流行性腮腺炎】"
+        },
+        {
+          "word": "strew",
+          "gloss": "撒",
+          "first": false,
+          "mark": "strew【撒】"
+        },
+        {
+          "word": "tibia",
+          "gloss": "胫骨",
+          "first": false,
+          "mark": "tibia【胫骨】"
+        },
+        {
+          "word": "trite",
+          "gloss": "陈腐的",
+          "first": false,
+          "mark": "trite【陈腐的】"
+        },
+        {
+          "word": "ulcer",
+          "gloss": "溃疡",
+          "first": false,
+          "mark": "ulcer【溃疡】"
+        },
+        {
+          "word": "bestow",
+          "gloss": "授予",
+          "first": false,
+          "mark": "bestow【授予】"
+        },
+        {
+          "word": "cosset",
+          "gloss": "悉心呵护",
+          "first": false,
+          "mark": "cosset【悉心呵护】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支付",
+          "first": false,
+          "mark": "defray【支付】"
+        },
+        {
+          "word": "depute",
+          "gloss": "委派",
+          "first": false,
+          "mark": "depute【委派】"
+        },
+        {
+          "word": "exhort",
+          "gloss": "力劝",
+          "first": false,
+          "mark": "exhort【力劝】"
+        },
+        {
+          "word": "herein",
+          "gloss": "在本文中",
+          "first": false,
+          "mark": "herein【在本文中】"
+        },
+        {
+          "word": "impost",
+          "gloss": "税",
+          "first": false,
+          "mark": "impost【税】"
+        },
+        {
+          "word": "penury",
+          "gloss": "赤贫",
+          "first": false,
+          "mark": "penury【赤贫】"
+        },
+        {
+          "word": "peruse",
+          "gloss": "仔细阅读",
+          "first": false,
+          "mark": "peruse【仔细阅读】"
+        },
+        {
+          "word": "pyrite",
+          "gloss": "黄铁矿",
+          "first": false,
+          "mark": "pyrite【黄铁矿】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "repent",
+          "gloss": "悔过",
+          "first": false,
+          "mark": "repent【悔过】"
+        },
+        {
+          "word": "strife",
+          "gloss": "冲突",
+          "first": false,
+          "mark": "strife【冲突】"
+        },
+        {
+          "word": "apprise",
+          "gloss": "告知",
+          "first": false,
+          "mark": "apprise【告知】"
+        },
+        {
+          "word": "benzene",
+          "gloss": "苯",
+          "first": false,
+          "mark": "benzene【苯】"
+        },
+        {
+          "word": "deplore",
+          "gloss": "强烈谴责",
+          "first": false,
+          "mark": "deplore【强烈谴责】"
+        },
+        {
+          "word": "distend",
+          "gloss": "使膨胀",
+          "first": false,
+          "mark": "distend【使膨胀】"
+        },
+        {
+          "word": "mariner",
+          "gloss": "海员",
+          "first": false,
+          "mark": "mariner【海员】"
+        },
+        {
+          "word": "needful",
+          "gloss": "必要的",
+          "first": false,
+          "mark": "needful【必要的】"
+        },
+        {
+          "word": "pervert",
+          "gloss": "歪曲",
+          "first": false,
+          "mark": "pervert【歪曲】"
+        },
+        {
+          "word": "profuse",
+          "gloss": "大量的",
+          "first": false,
+          "mark": "profuse【大量的】"
+        },
+        {
+          "word": "rapture",
+          "gloss": "狂喜",
+          "first": false,
+          "mark": "rapture【狂喜】"
+        },
+        {
+          "word": "raucous",
+          "gloss": "刺耳的",
+          "first": false,
+          "mark": "raucous【刺耳的】"
+        },
+        {
+          "word": "rescind",
+          "gloss": "正式撤销",
+          "first": false,
+          "mark": "rescind【正式撤销】"
+        },
+        {
+          "word": "seclude",
+          "gloss": "使隔绝",
+          "first": false,
+          "mark": "seclude【使隔绝】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "arboreal",
+          "gloss": "树栖的",
+          "first": false,
+          "mark": "arboreal【树栖的】"
+        },
+        {
+          "word": "delusive",
+          "gloss": "使人产生错觉",
+          "first": false,
+          "mark": "delusive【使人产生错觉】"
+        },
+        {
+          "word": "disburse",
+          "gloss": "支付",
+          "first": false,
+          "mark": "disburse【支付】"
+        },
+        {
+          "word": "glycerin",
+          "gloss": "甘油",
+          "first": false,
+          "mark": "glycerin【甘油】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "leninism",
+          "gloss": "列宁主义",
+          "first": false,
+          "mark": "leninism【列宁主义】"
+        },
+        {
+          "word": "neurosis",
+          "gloss": "神经症",
+          "first": false,
+          "mark": "neurosis【神经症】"
+        },
+        {
+          "word": "occident",
+          "gloss": "西方",
+          "first": false,
+          "mark": "occident【西方】"
+        },
+        {
+          "word": "odometer",
+          "gloss": "车辆里程表",
+          "first": false,
+          "mark": "odometer【车辆里程表】"
+        },
+        {
+          "word": "prophesy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophesy【预言】"
+        },
+        {
+          "word": "pursuant",
+          "gloss": "依照的",
+          "first": false,
+          "mark": "pursuant【依照的】"
+        },
+        {
+          "word": "venerate",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "venerate【崇敬】"
+        },
+        {
+          "word": "woodside",
+          "gloss": "林边",
+          "first": false,
+          "mark": "woodside【林边】"
+        },
+        {
+          "word": "actuality",
+          "gloss": "实际情况",
+          "first": false,
+          "mark": "actuality【实际情况】"
+        },
+        {
+          "word": "aforesaid",
+          "gloss": "上述的",
+          "first": false,
+          "mark": "aforesaid【上述的】"
+        },
+        {
+          "word": "eminently",
+          "gloss": "极其",
+          "first": false,
+          "mark": "eminently【极其】"
+        },
+        {
+          "word": "excrement",
+          "gloss": "粪便",
+          "first": false,
+          "mark": "excrement【粪便】"
+        },
+        {
+          "word": "ingenuous",
+          "gloss": "天真坦率的",
+          "first": false,
+          "mark": "ingenuous【天真坦率的】"
+        },
+        {
+          "word": "matrimony",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "matrimony【婚姻】"
+        },
+        {
+          "word": "plaintive",
+          "gloss": "哀怨的",
+          "first": false,
+          "mark": "plaintive【哀怨的】"
+        },
+        {
+          "word": "pneumatic",
+          "gloss": "气动的",
+          "first": false,
+          "mark": "pneumatic【气动的】"
+        },
+        {
+          "word": "reverence",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "reverence【崇敬】"
+        },
+        {
+          "word": "transship",
+          "gloss": "转运",
+          "first": false,
+          "mark": "transship【转运】"
+        },
+        {
+          "word": "exhilarate",
+          "gloss": "使兴奋",
+          "first": false,
+          "mark": "exhilarate【使兴奋】"
+        },
+        {
+          "word": "hinterland",
+          "gloss": "内陆",
+          "first": false,
+          "mark": "hinterland【内陆】"
+        },
+        {
+          "word": "intimation",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "intimation【暗示】"
+        },
+        {
+          "word": "obliterate",
+          "gloss": "彻底毁灭",
+          "first": false,
+          "mark": "obliterate【彻底毁灭】"
+        },
+        {
+          "word": "pertinence",
+          "gloss": "相关性",
+          "first": false,
+          "mark": "pertinence【相关性】"
+        },
+        {
+          "word": "subliminal",
+          "gloss": "潜意识感知的",
+          "first": false,
+          "mark": "subliminal【潜意识感知的】"
+        },
+        {
+          "word": "tyrannical",
+          "gloss": "暴虐的",
+          "first": false,
+          "mark": "tyrannical【暴虐的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "藻",
+          "first": false,
+          "mark": "alga【藻】"
+        },
+        {
+          "word": "lest",
+          "gloss": "以免",
+          "first": false,
+          "mark": "lest【以免】"
+        },
+        {
+          "word": "mien",
+          "gloss": "仪态",
+          "first": false,
+          "mark": "mien【仪态】"
+        },
+        {
+          "word": "opal",
+          "gloss": "蛋白石",
+          "first": false,
+          "mark": "opal【蛋白石】"
+        },
+        {
+          "word": "slay",
+          "gloss": "杀死",
+          "first": false,
+          "mark": "slay【杀死】"
+        },
+        {
+          "word": "axial",
+          "gloss": "轴的",
+          "first": false,
+          "mark": "axial【轴的】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "genus",
+          "gloss": "属",
+          "first": false,
+          "mark": "genus【属】"
+        },
+        {
+          "word": "ingot",
+          "gloss": "金属锭",
+          "first": false,
+          "mark": "ingot【金属锭】"
+        },
+        {
+          "word": "strew",
+          "gloss": "撒",
+          "first": false,
+          "mark": "strew【撒】"
+        },
+        {
+          "word": "tibia",
+          "gloss": "胫骨",
+          "first": false,
+          "mark": "tibia【胫骨】"
+        },
+        {
+          "word": "trite",
+          "gloss": "陈腐的",
+          "first": false,
+          "mark": "trite【陈腐的】"
+        },
+        {
+          "word": "ulcer",
+          "gloss": "溃疡",
+          "first": false,
+          "mark": "ulcer【溃疡】"
+        },
+        {
+          "word": "bestow",
+          "gloss": "授予",
+          "first": false,
+          "mark": "bestow【授予】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支付",
+          "first": false,
+          "mark": "defray【支付】"
+        },
+        {
+          "word": "depute",
+          "gloss": "委派",
+          "first": false,
+          "mark": "depute【委派】"
+        },
+        {
+          "word": "exhort",
+          "gloss": "力劝",
+          "first": false,
+          "mark": "exhort【力劝】"
+        },
+        {
+          "word": "herein",
+          "gloss": "在本文中",
+          "first": false,
+          "mark": "herein【在本文中】"
+        },
+        {
+          "word": "impost",
+          "gloss": "税",
+          "first": false,
+          "mark": "impost【税】"
+        },
+        {
+          "word": "mincer",
+          "gloss": "绞肉机",
+          "first": false,
+          "mark": "mincer【绞肉机】"
+        },
+        {
+          "word": "modish",
+          "gloss": "时髦的",
+          "first": false,
+          "mark": "modish【时髦的】"
+        },
+        {
+          "word": "peruse",
+          "gloss": "仔细阅读",
+          "first": false,
+          "mark": "peruse【仔细阅读】"
+        },
+        {
+          "word": "pyrite",
+          "gloss": "黄铁矿",
+          "first": false,
+          "mark": "pyrite【黄铁矿】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "repent",
+          "gloss": "悔过",
+          "first": false,
+          "mark": "repent【悔过】"
+        },
+        {
+          "word": "strife",
+          "gloss": "冲突",
+          "first": false,
+          "mark": "strife【冲突】"
+        },
+        {
+          "word": "abridge",
+          "gloss": "删节",
+          "first": false,
+          "mark": "abridge【删节】"
+        },
+        {
+          "word": "annuity",
+          "gloss": "年金",
+          "first": false,
+          "mark": "annuity【年金】"
+        },
+        {
+          "word": "benzene",
+          "gloss": "苯",
+          "first": false,
+          "mark": "benzene【苯】"
+        },
+        {
+          "word": "deplore",
+          "gloss": "强烈谴责",
+          "first": false,
+          "mark": "deplore【强烈谴责】"
+        },
+        {
+          "word": "distend",
+          "gloss": "使膨胀",
+          "first": false,
+          "mark": "distend【使膨胀】"
+        },
+        {
+          "word": "mariner",
+          "gloss": "海员",
+          "first": false,
+          "mark": "mariner【海员】"
+        },
+        {
+          "word": "needful",
+          "gloss": "必要的",
+          "first": false,
+          "mark": "needful【必要的】"
+        },
+        {
+          "word": "noxious",
+          "gloss": "有害的",
+          "first": false,
+          "mark": "noxious【有害的】"
+        },
+        {
+          "word": "pervade",
+          "gloss": "弥漫",
+          "first": false,
+          "mark": "pervade【弥漫】"
+        },
+        {
+          "word": "profuse",
+          "gloss": "大量的",
+          "first": false,
+          "mark": "profuse【大量的】"
+        },
+        {
+          "word": "rapture",
+          "gloss": "狂喜",
+          "first": false,
+          "mark": "rapture【狂喜】"
+        },
+        {
+          "word": "raucous",
+          "gloss": "刺耳的",
+          "first": false,
+          "mark": "raucous【刺耳的】"
+        },
+        {
+          "word": "rescind",
+          "gloss": "正式撤销",
+          "first": false,
+          "mark": "rescind【正式撤销】"
+        },
+        {
+          "word": "seclude",
+          "gloss": "使隔绝",
+          "first": false,
+          "mark": "seclude【使隔绝】"
+        },
+        {
+          "word": "wreathe",
+          "gloss": "环绕",
+          "first": false,
+          "mark": "wreathe【环绕】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "正式废除",
+          "first": false,
+          "mark": "abrogate【正式废除】"
+        },
+        {
+          "word": "arboreal",
+          "gloss": "树栖的",
+          "first": false,
+          "mark": "arboreal【树栖的】"
+        },
+        {
+          "word": "delusive",
+          "gloss": "使人产生错觉",
+          "first": false,
+          "mark": "delusive【使人产生错觉】"
+        },
+        {
+          "word": "disburse",
+          "gloss": "支付",
+          "first": false,
+          "mark": "disburse【支付】"
+        },
+        {
+          "word": "glycerin",
+          "gloss": "甘油",
+          "first": false,
+          "mark": "glycerin【甘油】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "infantry",
+          "gloss": "步兵",
+          "first": false,
+          "mark": "infantry【步兵】"
+        },
+        {
+          "word": "insolent",
+          "gloss": "傲慢无礼的",
+          "first": false,
+          "mark": "insolent【傲慢无礼的】"
+        },
+        {
+          "word": "neurosis",
+          "gloss": "神经症",
+          "first": false,
+          "mark": "neurosis【神经症】"
+        },
+        {
+          "word": "occident",
+          "gloss": "西方",
+          "first": false,
+          "mark": "occident【西方】"
+        },
+        {
+          "word": "odometer",
+          "gloss": "车辆里程表",
+          "first": false,
+          "mark": "odometer【车辆里程表】"
+        },
+        {
+          "word": "prophesy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophesy【预言】"
+        },
+        {
+          "word": "pursuant",
+          "gloss": "依照的",
+          "first": false,
+          "mark": "pursuant【依照的】"
+        },
+        {
+          "word": "treatise",
+          "gloss": "专题论著",
+          "first": false,
+          "mark": "treatise【专题论著】"
+        },
+        {
+          "word": "vehement",
+          "gloss": "激烈的",
+          "first": false,
+          "mark": "vehement【激烈的】"
+        },
+        {
+          "word": "woodside",
+          "gloss": "林边",
+          "first": false,
+          "mark": "woodside【林边】"
+        },
+        {
+          "word": "actuality",
+          "gloss": "实际情况",
+          "first": false,
+          "mark": "actuality【实际情况】"
+        },
+        {
+          "word": "aforesaid",
+          "gloss": "上述的",
+          "first": false,
+          "mark": "aforesaid【上述的】"
+        },
+        {
+          "word": "eminently",
+          "gloss": "极其",
+          "first": false,
+          "mark": "eminently【极其】"
+        },
+        {
+          "word": "excrement",
+          "gloss": "粪便",
+          "first": false,
+          "mark": "excrement【粪便】"
+        },
+        {
+          "word": "flagstone",
+          "gloss": "铺地石板",
+          "first": false,
+          "mark": "flagstone【铺地石板】"
+        },
+        {
+          "word": "foregoing",
+          "gloss": "前述的",
+          "first": false,
+          "mark": "foregoing【前述的】"
+        },
+        {
+          "word": "matrimony",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "matrimony【婚姻】"
+        },
+        {
+          "word": "plaintive",
+          "gloss": "哀怨的",
+          "first": false,
+          "mark": "plaintive【哀怨的】"
+        },
+        {
+          "word": "pneumatic",
+          "gloss": "气动的",
+          "first": false,
+          "mark": "pneumatic【气动的】"
+        },
+        {
+          "word": "reverence",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "reverence【崇敬】"
+        },
+        {
+          "word": "transship",
+          "gloss": "转运",
+          "first": false,
+          "mark": "transship【转运】"
+        },
+        {
+          "word": "disgustful",
+          "gloss": "令人厌恶的",
+          "first": false,
+          "mark": "disgustful【令人厌恶的】"
+        },
+        {
+          "word": "eucalyptus",
+          "gloss": "桉树",
+          "first": false,
+          "mark": "eucalyptus【桉树】"
+        },
+        {
+          "word": "hinterland",
+          "gloss": "内陆",
+          "first": false,
+          "mark": "hinterland【内陆】"
+        },
+        {
+          "word": "intimation",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "intimation【暗示】"
+        },
+        {
+          "word": "obliterate",
+          "gloss": "彻底毁灭",
+          "first": false,
+          "mark": "obliterate【彻底毁灭】"
+        },
+        {
+          "word": "pertinence",
+          "gloss": "相关性",
+          "first": false,
+          "mark": "pertinence【相关性】"
+        },
+        {
+          "word": "subliminal",
+          "gloss": "潜意识感知的",
+          "first": false,
+          "mark": "subliminal【潜意识感知的】"
+        },
+        {
+          "word": "terminable",
+          "gloss": "可终止的",
+          "first": false,
+          "mark": "terminable【可终止的】"
+        },
+        {
+          "word": "transgress",
+          "gloss": "违反",
+          "first": false,
+          "mark": "transgress【违反】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "藻",
+          "first": false,
+          "mark": "alga【藻】"
+        },
+        {
+          "word": "lest",
+          "gloss": "以免",
+          "first": false,
+          "mark": "lest【以免】"
+        },
+        {
+          "word": "maim",
+          "gloss": "使重伤致残",
+          "first": false,
+          "mark": "maim【使重伤致残】"
+        },
+        {
+          "word": "opal",
+          "gloss": "蛋白石",
+          "first": false,
+          "mark": "opal【蛋白石】"
+        },
+        {
+          "word": "slay",
+          "gloss": "杀死",
+          "first": false,
+          "mark": "slay【杀死】"
+        },
+        {
+          "word": "axial",
+          "gloss": "轴的",
+          "first": false,
+          "mark": "axial【轴的】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "genus",
+          "gloss": "属",
+          "first": false,
+          "mark": "genus【属】"
+        },
+        {
+          "word": "ingot",
+          "gloss": "金属锭",
+          "first": false,
+          "mark": "ingot【金属锭】"
+        },
+        {
+          "word": "mumps",
+          "gloss": "流行性腮腺炎",
+          "first": false,
+          "mark": "mumps【流行性腮腺炎】"
+        },
+        {
+          "word": "tibia",
+          "gloss": "胫骨",
+          "first": false,
+          "mark": "tibia【胫骨】"
+        },
+        {
+          "word": "trite",
+          "gloss": "陈腐的",
+          "first": false,
+          "mark": "trite【陈腐的】"
+        },
+        {
+          "word": "ulcer",
+          "gloss": "溃疡",
+          "first": false,
+          "mark": "ulcer【溃疡】"
+        },
+        {
+          "word": "bestow",
+          "gloss": "授予",
+          "first": false,
+          "mark": "bestow【授予】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "cosset",
+          "gloss": "悉心呵护",
+          "first": false,
+          "mark": "cosset【悉心呵护】"
+        },
+        {
+          "word": "depute",
+          "gloss": "委派",
+          "first": false,
+          "mark": "depute【委派】"
+        },
+        {
+          "word": "exhort",
+          "gloss": "力劝",
+          "first": false,
+          "mark": "exhort【力劝】"
+        },
+        {
+          "word": "herein",
+          "gloss": "在本文中",
+          "first": false,
+          "mark": "herein【在本文中】"
+        },
+        {
+          "word": "impost",
+          "gloss": "税",
+          "first": false,
+          "mark": "impost【税】"
+        },
+        {
+          "word": "mincer",
+          "gloss": "绞肉机",
+          "first": false,
+          "mark": "mincer【绞肉机】"
+        },
+        {
+          "word": "modish",
+          "gloss": "时髦的",
+          "first": false,
+          "mark": "modish【时髦的】"
+        },
+        {
+          "word": "penury",
+          "gloss": "赤贫",
+          "first": false,
+          "mark": "penury【赤贫】"
+        },
+        {
+          "word": "pyrite",
+          "gloss": "黄铁矿",
+          "first": false,
+          "mark": "pyrite【黄铁矿】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "repent",
+          "gloss": "悔过",
+          "first": false,
+          "mark": "repent【悔过】"
+        },
+        {
+          "word": "strife",
+          "gloss": "冲突",
+          "first": false,
+          "mark": "strife【冲突】"
+        },
+        {
+          "word": "abridge",
+          "gloss": "删节",
+          "first": false,
+          "mark": "abridge【删节】"
+        },
+        {
+          "word": "annuity",
+          "gloss": "年金",
+          "first": false,
+          "mark": "annuity【年金】"
+        },
+        {
+          "word": "apprise",
+          "gloss": "告知",
+          "first": false,
+          "mark": "apprise【告知】"
+        },
+        {
+          "word": "deplore",
+          "gloss": "强烈谴责",
+          "first": false,
+          "mark": "deplore【强烈谴责】"
+        },
+        {
+          "word": "distend",
+          "gloss": "使膨胀",
+          "first": false,
+          "mark": "distend【使膨胀】"
+        },
+        {
+          "word": "mariner",
+          "gloss": "海员",
+          "first": false,
+          "mark": "mariner【海员】"
+        },
+        {
+          "word": "needful",
+          "gloss": "必要的",
+          "first": false,
+          "mark": "needful【必要的】"
+        },
+        {
+          "word": "noxious",
+          "gloss": "有害的",
+          "first": false,
+          "mark": "noxious【有害的】"
+        },
+        {
+          "word": "pervade",
+          "gloss": "弥漫",
+          "first": false,
+          "mark": "pervade【弥漫】"
+        },
+        {
+          "word": "pervert",
+          "gloss": "歪曲",
+          "first": false,
+          "mark": "pervert【歪曲】"
+        },
+        {
+          "word": "rapture",
+          "gloss": "狂喜",
+          "first": false,
+          "mark": "rapture【狂喜】"
+        },
+        {
+          "word": "raucous",
+          "gloss": "刺耳的",
+          "first": false,
+          "mark": "raucous【刺耳的】"
+        },
+        {
+          "word": "rescind",
+          "gloss": "正式撤销",
+          "first": false,
+          "mark": "rescind【正式撤销】"
+        },
+        {
+          "word": "seclude",
+          "gloss": "使隔绝",
+          "first": false,
+          "mark": "seclude【使隔绝】"
+        },
+        {
+          "word": "wreathe",
+          "gloss": "环绕",
+          "first": false,
+          "mark": "wreathe【环绕】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "正式废除",
+          "first": false,
+          "mark": "abrogate【正式废除】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "delusive",
+          "gloss": "使人产生错觉",
+          "first": false,
+          "mark": "delusive【使人产生错觉】"
+        },
+        {
+          "word": "disburse",
+          "gloss": "支付",
+          "first": false,
+          "mark": "disburse【支付】"
+        },
+        {
+          "word": "glycerin",
+          "gloss": "甘油",
+          "first": false,
+          "mark": "glycerin【甘油】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "infantry",
+          "gloss": "步兵",
+          "first": false,
+          "mark": "infantry【步兵】"
+        },
+        {
+          "word": "insolent",
+          "gloss": "傲慢无礼的",
+          "first": false,
+          "mark": "insolent【傲慢无礼的】"
+        },
+        {
+          "word": "leninism",
+          "gloss": "列宁主义",
+          "first": false,
+          "mark": "leninism【列宁主义】"
+        },
+        {
+          "word": "occident",
+          "gloss": "西方",
+          "first": false,
+          "mark": "occident【西方】"
+        },
+        {
+          "word": "odometer",
+          "gloss": "车辆里程表",
+          "first": false,
+          "mark": "odometer【车辆里程表】"
+        },
+        {
+          "word": "prophesy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophesy【预言】"
+        },
+        {
+          "word": "pursuant",
+          "gloss": "依照的",
+          "first": false,
+          "mark": "pursuant【依照的】"
+        },
+        {
+          "word": "treatise",
+          "gloss": "专题论著",
+          "first": false,
+          "mark": "treatise【专题论著】"
+        },
+        {
+          "word": "vehement",
+          "gloss": "激烈的",
+          "first": false,
+          "mark": "vehement【激烈的】"
+        },
+        {
+          "word": "venerate",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "venerate【崇敬】"
+        },
+        {
+          "word": "actuality",
+          "gloss": "实际情况",
+          "first": false,
+          "mark": "actuality【实际情况】"
+        },
+        {
+          "word": "aforesaid",
+          "gloss": "上述的",
+          "first": false,
+          "mark": "aforesaid【上述的】"
+        },
+        {
+          "word": "eminently",
+          "gloss": "极其",
+          "first": false,
+          "mark": "eminently【极其】"
+        },
+        {
+          "word": "excrement",
+          "gloss": "粪便",
+          "first": false,
+          "mark": "excrement【粪便】"
+        },
+        {
+          "word": "flagstone",
+          "gloss": "铺地石板",
+          "first": false,
+          "mark": "flagstone【铺地石板】"
+        },
+        {
+          "word": "foregoing",
+          "gloss": "前述的",
+          "first": false,
+          "mark": "foregoing【前述的】"
+        },
+        {
+          "word": "ingenuous",
+          "gloss": "天真坦率的",
+          "first": false,
+          "mark": "ingenuous【天真坦率的】"
+        },
+        {
+          "word": "plaintive",
+          "gloss": "哀怨的",
+          "first": false,
+          "mark": "plaintive【哀怨的】"
+        },
+        {
+          "word": "pneumatic",
+          "gloss": "气动的",
+          "first": false,
+          "mark": "pneumatic【气动的】"
+        },
+        {
+          "word": "reverence",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "reverence【崇敬】"
+        },
+        {
+          "word": "transship",
+          "gloss": "转运",
+          "first": false,
+          "mark": "transship【转运】"
+        },
+        {
+          "word": "disgustful",
+          "gloss": "令人厌恶的",
+          "first": false,
+          "mark": "disgustful【令人厌恶的】"
+        },
+        {
+          "word": "eucalyptus",
+          "gloss": "桉树",
+          "first": false,
+          "mark": "eucalyptus【桉树】"
+        },
+        {
+          "word": "exhilarate",
+          "gloss": "使兴奋",
+          "first": false,
+          "mark": "exhilarate【使兴奋】"
+        },
+        {
+          "word": "intimation",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "intimation【暗示】"
+        },
+        {
+          "word": "obliterate",
+          "gloss": "彻底毁灭",
+          "first": false,
+          "mark": "obliterate【彻底毁灭】"
+        },
+        {
+          "word": "pertinence",
+          "gloss": "相关性",
+          "first": false,
+          "mark": "pertinence【相关性】"
+        },
+        {
+          "word": "subliminal",
+          "gloss": "潜意识感知的",
+          "first": false,
+          "mark": "subliminal【潜意识感知的】"
+        },
+        {
+          "word": "terminable",
+          "gloss": "可终止的",
+          "first": false,
+          "mark": "terminable【可终止的】"
+        },
+        {
+          "word": "transgress",
+          "gloss": "违反",
+          "first": false,
+          "mark": "transgress【违反】"
+        },
+        {
+          "word": "tyrannical",
+          "gloss": "暴虐的",
+          "first": false,
+          "mark": "tyrannical【暴虐的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "藻",
+          "first": false,
+          "mark": "alga【藻】"
+        },
+        {
+          "word": "lest",
+          "gloss": "以免",
+          "first": false,
+          "mark": "lest【以免】"
+        },
+        {
+          "word": "maim",
+          "gloss": "使重伤致残",
+          "first": false,
+          "mark": "maim【使重伤致残】"
+        },
+        {
+          "word": "mien",
+          "gloss": "仪态",
+          "first": false,
+          "mark": "mien【仪态】"
+        },
+        {
+          "word": "slay",
+          "gloss": "杀死",
+          "first": false,
+          "mark": "slay【杀死】"
+        },
+        {
+          "word": "axial",
+          "gloss": "轴的",
+          "first": false,
+          "mark": "axial【轴的】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "genus",
+          "gloss": "属",
+          "first": false,
+          "mark": "genus【属】"
+        },
+        {
+          "word": "ingot",
+          "gloss": "金属锭",
+          "first": false,
+          "mark": "ingot【金属锭】"
+        },
+        {
+          "word": "mumps",
+          "gloss": "流行性腮腺炎",
+          "first": false,
+          "mark": "mumps【流行性腮腺炎】"
+        },
+        {
+          "word": "strew",
+          "gloss": "撒",
+          "first": false,
+          "mark": "strew【撒】"
+        },
+        {
+          "word": "trite",
+          "gloss": "陈腐的",
+          "first": false,
+          "mark": "trite【陈腐的】"
+        },
+        {
+          "word": "ulcer",
+          "gloss": "溃疡",
+          "first": false,
+          "mark": "ulcer【溃疡】"
+        },
+        {
+          "word": "bestow",
+          "gloss": "授予",
+          "first": false,
+          "mark": "bestow【授予】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "cosset",
+          "gloss": "悉心呵护",
+          "first": false,
+          "mark": "cosset【悉心呵护】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支付",
+          "first": false,
+          "mark": "defray【支付】"
+        },
+        {
+          "word": "exhort",
+          "gloss": "力劝",
+          "first": false,
+          "mark": "exhort【力劝】"
+        },
+        {
+          "word": "herein",
+          "gloss": "在本文中",
+          "first": false,
+          "mark": "herein【在本文中】"
+        },
+        {
+          "word": "impost",
+          "gloss": "税",
+          "first": false,
+          "mark": "impost【税】"
+        },
+        {
+          "word": "mincer",
+          "gloss": "绞肉机",
+          "first": false,
+          "mark": "mincer【绞肉机】"
+        },
+        {
+          "word": "modish",
+          "gloss": "时髦的",
+          "first": false,
+          "mark": "modish【时髦的】"
+        },
+        {
+          "word": "penury",
+          "gloss": "赤贫",
+          "first": false,
+          "mark": "penury【赤贫】"
+        },
+        {
+          "word": "peruse",
+          "gloss": "仔细阅读",
+          "first": false,
+          "mark": "peruse【仔细阅读】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "repent",
+          "gloss": "悔过",
+          "first": false,
+          "mark": "repent【悔过】"
+        },
+        {
+          "word": "strife",
+          "gloss": "冲突",
+          "first": false,
+          "mark": "strife【冲突】"
+        },
+        {
+          "word": "abridge",
+          "gloss": "删节",
+          "first": false,
+          "mark": "abridge【删节】"
+        },
+        {
+          "word": "annuity",
+          "gloss": "年金",
+          "first": false,
+          "mark": "annuity【年金】"
+        },
+        {
+          "word": "apprise",
+          "gloss": "告知",
+          "first": false,
+          "mark": "apprise【告知】"
+        },
+        {
+          "word": "benzene",
+          "gloss": "苯",
+          "first": false,
+          "mark": "benzene【苯】"
+        },
+        {
+          "word": "distend",
+          "gloss": "使膨胀",
+          "first": false,
+          "mark": "distend【使膨胀】"
+        },
+        {
+          "word": "mariner",
+          "gloss": "海员",
+          "first": false,
+          "mark": "mariner【海员】"
+        },
+        {
+          "word": "needful",
+          "gloss": "必要的",
+          "first": false,
+          "mark": "needful【必要的】"
+        },
+        {
+          "word": "noxious",
+          "gloss": "有害的",
+          "first": false,
+          "mark": "noxious【有害的】"
+        },
+        {
+          "word": "pervade",
+          "gloss": "弥漫",
+          "first": false,
+          "mark": "pervade【弥漫】"
+        },
+        {
+          "word": "pervert",
+          "gloss": "歪曲",
+          "first": false,
+          "mark": "pervert【歪曲】"
+        },
+        {
+          "word": "profuse",
+          "gloss": "大量的",
+          "first": false,
+          "mark": "profuse【大量的】"
+        },
+        {
+          "word": "raucous",
+          "gloss": "刺耳的",
+          "first": false,
+          "mark": "raucous【刺耳的】"
+        },
+        {
+          "word": "rescind",
+          "gloss": "正式撤销",
+          "first": false,
+          "mark": "rescind【正式撤销】"
+        },
+        {
+          "word": "seclude",
+          "gloss": "使隔绝",
+          "first": false,
+          "mark": "seclude【使隔绝】"
+        },
+        {
+          "word": "wreathe",
+          "gloss": "环绕",
+          "first": false,
+          "mark": "wreathe【环绕】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "正式废除",
+          "first": false,
+          "mark": "abrogate【正式废除】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "arboreal",
+          "gloss": "树栖的",
+          "first": false,
+          "mark": "arboreal【树栖的】"
+        },
+        {
+          "word": "disburse",
+          "gloss": "支付",
+          "first": false,
+          "mark": "disburse【支付】"
+        },
+        {
+          "word": "glycerin",
+          "gloss": "甘油",
+          "first": false,
+          "mark": "glycerin【甘油】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "infantry",
+          "gloss": "步兵",
+          "first": false,
+          "mark": "infantry【步兵】"
+        },
+        {
+          "word": "insolent",
+          "gloss": "傲慢无礼的",
+          "first": false,
+          "mark": "insolent【傲慢无礼的】"
+        },
+        {
+          "word": "leninism",
+          "gloss": "列宁主义",
+          "first": false,
+          "mark": "leninism【列宁主义】"
+        },
+        {
+          "word": "neurosis",
+          "gloss": "神经症",
+          "first": false,
+          "mark": "neurosis【神经症】"
+        },
+        {
+          "word": "odometer",
+          "gloss": "车辆里程表",
+          "first": false,
+          "mark": "odometer【车辆里程表】"
+        },
+        {
+          "word": "prophesy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophesy【预言】"
+        },
+        {
+          "word": "pursuant",
+          "gloss": "依照的",
+          "first": false,
+          "mark": "pursuant【依照的】"
+        },
+        {
+          "word": "treatise",
+          "gloss": "专题论著",
+          "first": false,
+          "mark": "treatise【专题论著】"
+        },
+        {
+          "word": "vehement",
+          "gloss": "激烈的",
+          "first": false,
+          "mark": "vehement【激烈的】"
+        },
+        {
+          "word": "venerate",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "venerate【崇敬】"
+        },
+        {
+          "word": "woodside",
+          "gloss": "林边",
+          "first": false,
+          "mark": "woodside【林边】"
+        },
+        {
+          "word": "aforesaid",
+          "gloss": "上述的",
+          "first": false,
+          "mark": "aforesaid【上述的】"
+        },
+        {
+          "word": "eminently",
+          "gloss": "极其",
+          "first": false,
+          "mark": "eminently【极其】"
+        },
+        {
+          "word": "excrement",
+          "gloss": "粪便",
+          "first": false,
+          "mark": "excrement【粪便】"
+        },
+        {
+          "word": "flagstone",
+          "gloss": "铺地石板",
+          "first": false,
+          "mark": "flagstone【铺地石板】"
+        },
+        {
+          "word": "foregoing",
+          "gloss": "前述的",
+          "first": false,
+          "mark": "foregoing【前述的】"
+        },
+        {
+          "word": "ingenuous",
+          "gloss": "天真坦率的",
+          "first": false,
+          "mark": "ingenuous【天真坦率的】"
+        },
+        {
+          "word": "matrimony",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "matrimony【婚姻】"
+        },
+        {
+          "word": "pneumatic",
+          "gloss": "气动的",
+          "first": false,
+          "mark": "pneumatic【气动的】"
+        },
+        {
+          "word": "reverence",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "reverence【崇敬】"
+        },
+        {
+          "word": "transship",
+          "gloss": "转运",
+          "first": false,
+          "mark": "transship【转运】"
+        },
+        {
+          "word": "disgustful",
+          "gloss": "令人厌恶的",
+          "first": false,
+          "mark": "disgustful【令人厌恶的】"
+        },
+        {
+          "word": "eucalyptus",
+          "gloss": "桉树",
+          "first": false,
+          "mark": "eucalyptus【桉树】"
+        },
+        {
+          "word": "exhilarate",
+          "gloss": "使兴奋",
+          "first": false,
+          "mark": "exhilarate【使兴奋】"
+        },
+        {
+          "word": "hinterland",
+          "gloss": "内陆",
+          "first": false,
+          "mark": "hinterland【内陆】"
+        },
+        {
+          "word": "obliterate",
+          "gloss": "彻底毁灭",
+          "first": false,
+          "mark": "obliterate【彻底毁灭】"
+        },
+        {
+          "word": "pertinence",
+          "gloss": "相关性",
+          "first": false,
+          "mark": "pertinence【相关性】"
+        },
+        {
+          "word": "subliminal",
+          "gloss": "潜意识感知的",
+          "first": false,
+          "mark": "subliminal【潜意识感知的】"
+        },
+        {
+          "word": "terminable",
+          "gloss": "可终止的",
+          "first": false,
+          "mark": "terminable【可终止的】"
+        },
+        {
+          "word": "transgress",
+          "gloss": "违反",
+          "first": false,
+          "mark": "transgress【违反】"
+        },
+        {
+          "word": "tyrannical",
+          "gloss": "暴虐的",
+          "first": false,
+          "mark": "tyrannical【暴虐的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "藻",
+          "first": false,
+          "mark": "alga【藻】"
+        },
+        {
+          "word": "lest",
+          "gloss": "以免",
+          "first": false,
+          "mark": "lest【以免】"
+        },
+        {
+          "word": "maim",
+          "gloss": "使重伤致残",
+          "first": false,
+          "mark": "maim【使重伤致残】"
+        },
+        {
+          "word": "mien",
+          "gloss": "仪态",
+          "first": false,
+          "mark": "mien【仪态】"
+        },
+        {
+          "word": "opal",
+          "gloss": "蛋白石",
+          "first": false,
+          "mark": "opal【蛋白石】"
+        },
+        {
+          "word": "axial",
+          "gloss": "轴的",
+          "first": false,
+          "mark": "axial【轴的】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "genus",
+          "gloss": "属",
+          "first": false,
+          "mark": "genus【属】"
+        },
+        {
+          "word": "ingot",
+          "gloss": "金属锭",
+          "first": false,
+          "mark": "ingot【金属锭】"
+        },
+        {
+          "word": "mumps",
+          "gloss": "流行性腮腺炎",
+          "first": false,
+          "mark": "mumps【流行性腮腺炎】"
+        },
+        {
+          "word": "strew",
+          "gloss": "撒",
+          "first": false,
+          "mark": "strew【撒】"
+        },
+        {
+          "word": "tibia",
+          "gloss": "胫骨",
+          "first": false,
+          "mark": "tibia【胫骨】"
+        },
+        {
+          "word": "ulcer",
+          "gloss": "溃疡",
+          "first": false,
+          "mark": "ulcer【溃疡】"
+        },
+        {
+          "word": "bestow",
+          "gloss": "授予",
+          "first": false,
+          "mark": "bestow【授予】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "cosset",
+          "gloss": "悉心呵护",
+          "first": false,
+          "mark": "cosset【悉心呵护】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支付",
+          "first": false,
+          "mark": "defray【支付】"
+        },
+        {
+          "word": "depute",
+          "gloss": "委派",
+          "first": false,
+          "mark": "depute【委派】"
+        },
+        {
+          "word": "herein",
+          "gloss": "在本文中",
+          "first": false,
+          "mark": "herein【在本文中】"
+        },
+        {
+          "word": "impost",
+          "gloss": "税",
+          "first": false,
+          "mark": "impost【税】"
+        },
+        {
+          "word": "mincer",
+          "gloss": "绞肉机",
+          "first": false,
+          "mark": "mincer【绞肉机】"
+        },
+        {
+          "word": "modish",
+          "gloss": "时髦的",
+          "first": false,
+          "mark": "modish【时髦的】"
+        },
+        {
+          "word": "penury",
+          "gloss": "赤贫",
+          "first": false,
+          "mark": "penury【赤贫】"
+        },
+        {
+          "word": "peruse",
+          "gloss": "仔细阅读",
+          "first": false,
+          "mark": "peruse【仔细阅读】"
+        },
+        {
+          "word": "pyrite",
+          "gloss": "黄铁矿",
+          "first": false,
+          "mark": "pyrite【黄铁矿】"
+        },
+        {
+          "word": "repent",
+          "gloss": "悔过",
+          "first": false,
+          "mark": "repent【悔过】"
+        },
+        {
+          "word": "strife",
+          "gloss": "冲突",
+          "first": false,
+          "mark": "strife【冲突】"
+        },
+        {
+          "word": "abridge",
+          "gloss": "删节",
+          "first": false,
+          "mark": "abridge【删节】"
+        },
+        {
+          "word": "annuity",
+          "gloss": "年金",
+          "first": false,
+          "mark": "annuity【年金】"
+        },
+        {
+          "word": "apprise",
+          "gloss": "告知",
+          "first": false,
+          "mark": "apprise【告知】"
+        },
+        {
+          "word": "benzene",
+          "gloss": "苯",
+          "first": false,
+          "mark": "benzene【苯】"
+        },
+        {
+          "word": "deplore",
+          "gloss": "强烈谴责",
+          "first": false,
+          "mark": "deplore【强烈谴责】"
+        },
+        {
+          "word": "mariner",
+          "gloss": "海员",
+          "first": false,
+          "mark": "mariner【海员】"
+        },
+        {
+          "word": "needful",
+          "gloss": "必要的",
+          "first": false,
+          "mark": "needful【必要的】"
+        },
+        {
+          "word": "noxious",
+          "gloss": "有害的",
+          "first": false,
+          "mark": "noxious【有害的】"
+        },
+        {
+          "word": "pervade",
+          "gloss": "弥漫",
+          "first": false,
+          "mark": "pervade【弥漫】"
+        },
+        {
+          "word": "pervert",
+          "gloss": "歪曲",
+          "first": false,
+          "mark": "pervert【歪曲】"
+        },
+        {
+          "word": "profuse",
+          "gloss": "大量的",
+          "first": false,
+          "mark": "profuse【大量的】"
+        },
+        {
+          "word": "rapture",
+          "gloss": "狂喜",
+          "first": false,
+          "mark": "rapture【狂喜】"
+        },
+        {
+          "word": "rescind",
+          "gloss": "正式撤销",
+          "first": false,
+          "mark": "rescind【正式撤销】"
+        },
+        {
+          "word": "seclude",
+          "gloss": "使隔绝",
+          "first": false,
+          "mark": "seclude【使隔绝】"
+        },
+        {
+          "word": "wreathe",
+          "gloss": "环绕",
+          "first": false,
+          "mark": "wreathe【环绕】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "正式废除",
+          "first": false,
+          "mark": "abrogate【正式废除】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "arboreal",
+          "gloss": "树栖的",
+          "first": false,
+          "mark": "arboreal【树栖的】"
+        },
+        {
+          "word": "delusive",
+          "gloss": "使人产生错觉",
+          "first": false,
+          "mark": "delusive【使人产生错觉】"
+        },
+        {
+          "word": "glycerin",
+          "gloss": "甘油",
+          "first": false,
+          "mark": "glycerin【甘油】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "infantry",
+          "gloss": "步兵",
+          "first": false,
+          "mark": "infantry【步兵】"
+        },
+        {
+          "word": "insolent",
+          "gloss": "傲慢无礼的",
+          "first": false,
+          "mark": "insolent【傲慢无礼的】"
+        },
+        {
+          "word": "leninism",
+          "gloss": "列宁主义",
+          "first": false,
+          "mark": "leninism【列宁主义】"
+        },
+        {
+          "word": "neurosis",
+          "gloss": "神经症",
+          "first": false,
+          "mark": "neurosis【神经症】"
+        },
+        {
+          "word": "occident",
+          "gloss": "西方",
+          "first": false,
+          "mark": "occident【西方】"
+        },
+        {
+          "word": "prophesy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophesy【预言】"
+        },
+        {
+          "word": "pursuant",
+          "gloss": "依照的",
+          "first": false,
+          "mark": "pursuant【依照的】"
+        },
+        {
+          "word": "treatise",
+          "gloss": "专题论著",
+          "first": false,
+          "mark": "treatise【专题论著】"
+        },
+        {
+          "word": "vehement",
+          "gloss": "激烈的",
+          "first": false,
+          "mark": "vehement【激烈的】"
+        },
+        {
+          "word": "venerate",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "venerate【崇敬】"
+        },
+        {
+          "word": "woodside",
+          "gloss": "林边",
+          "first": false,
+          "mark": "woodside【林边】"
+        },
+        {
+          "word": "actuality",
+          "gloss": "实际情况",
+          "first": false,
+          "mark": "actuality【实际情况】"
+        },
+        {
+          "word": "eminently",
+          "gloss": "极其",
+          "first": false,
+          "mark": "eminently【极其】"
+        },
+        {
+          "word": "excrement",
+          "gloss": "粪便",
+          "first": false,
+          "mark": "excrement【粪便】"
+        },
+        {
+          "word": "flagstone",
+          "gloss": "铺地石板",
+          "first": false,
+          "mark": "flagstone【铺地石板】"
+        },
+        {
+          "word": "foregoing",
+          "gloss": "前述的",
+          "first": false,
+          "mark": "foregoing【前述的】"
+        },
+        {
+          "word": "ingenuous",
+          "gloss": "天真坦率的",
+          "first": false,
+          "mark": "ingenuous【天真坦率的】"
+        },
+        {
+          "word": "matrimony",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "matrimony【婚姻】"
+        },
+        {
+          "word": "plaintive",
+          "gloss": "哀怨的",
+          "first": false,
+          "mark": "plaintive【哀怨的】"
+        },
+        {
+          "word": "reverence",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "reverence【崇敬】"
+        },
+        {
+          "word": "transship",
+          "gloss": "转运",
+          "first": false,
+          "mark": "transship【转运】"
+        },
+        {
+          "word": "disgustful",
+          "gloss": "令人厌恶的",
+          "first": false,
+          "mark": "disgustful【令人厌恶的】"
+        },
+        {
+          "word": "eucalyptus",
+          "gloss": "桉树",
+          "first": false,
+          "mark": "eucalyptus【桉树】"
+        },
+        {
+          "word": "exhilarate",
+          "gloss": "使兴奋",
+          "first": false,
+          "mark": "exhilarate【使兴奋】"
+        },
+        {
+          "word": "hinterland",
+          "gloss": "内陆",
+          "first": false,
+          "mark": "hinterland【内陆】"
+        },
+        {
+          "word": "intimation",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "intimation【暗示】"
+        },
+        {
+          "word": "pertinence",
+          "gloss": "相关性",
+          "first": false,
+          "mark": "pertinence【相关性】"
+        },
+        {
+          "word": "subliminal",
+          "gloss": "潜意识感知的",
+          "first": false,
+          "mark": "subliminal【潜意识感知的】"
+        },
+        {
+          "word": "terminable",
+          "gloss": "可终止的",
+          "first": false,
+          "mark": "terminable【可终止的】"
+        },
+        {
+          "word": "transgress",
+          "gloss": "违反",
+          "first": false,
+          "mark": "transgress【违反】"
+        },
+        {
+          "word": "tyrannical",
+          "gloss": "暴虐的",
+          "first": false,
+          "mark": "tyrannical【暴虐的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "藻",
+          "first": false,
+          "mark": "alga【藻】"
+        },
+        {
+          "word": "lest",
+          "gloss": "以免",
+          "first": false,
+          "mark": "lest【以免】"
+        },
+        {
+          "word": "maim",
+          "gloss": "使重伤致残",
+          "first": false,
+          "mark": "maim【使重伤致残】"
+        },
+        {
+          "word": "mien",
+          "gloss": "仪态",
+          "first": false,
+          "mark": "mien【仪态】"
+        },
+        {
+          "word": "opal",
+          "gloss": "蛋白石",
+          "first": false,
+          "mark": "opal【蛋白石】"
+        },
+        {
+          "word": "slay",
+          "gloss": "杀死",
+          "first": false,
+          "mark": "slay【杀死】"
+        },
+        {
+          "word": "bough",
+          "gloss": "大树枝",
+          "first": false,
+          "mark": "bough【大树枝】"
+        },
+        {
+          "word": "genus",
+          "gloss": "属",
+          "first": false,
+          "mark": "genus【属】"
+        },
+        {
+          "word": "ingot",
+          "gloss": "金属锭",
+          "first": false,
+          "mark": "ingot【金属锭】"
+        },
+        {
+          "word": "mumps",
+          "gloss": "流行性腮腺炎",
+          "first": false,
+          "mark": "mumps【流行性腮腺炎】"
+        },
+        {
+          "word": "strew",
+          "gloss": "撒",
+          "first": false,
+          "mark": "strew【撒】"
+        },
+        {
+          "word": "tibia",
+          "gloss": "胫骨",
+          "first": false,
+          "mark": "tibia【胫骨】"
+        },
+        {
+          "word": "trite",
+          "gloss": "陈腐的",
+          "first": false,
+          "mark": "trite【陈腐的】"
+        },
+        {
+          "word": "bestow",
+          "gloss": "授予",
+          "first": false,
+          "mark": "bestow【授予】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "cosset",
+          "gloss": "悉心呵护",
+          "first": false,
+          "mark": "cosset【悉心呵护】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支付",
+          "first": false,
+          "mark": "defray【支付】"
+        },
+        {
+          "word": "depute",
+          "gloss": "委派",
+          "first": false,
+          "mark": "depute【委派】"
+        },
+        {
+          "word": "exhort",
+          "gloss": "力劝",
+          "first": false,
+          "mark": "exhort【力劝】"
+        },
+        {
+          "word": "impost",
+          "gloss": "税",
+          "first": false,
+          "mark": "impost【税】"
+        },
+        {
+          "word": "mincer",
+          "gloss": "绞肉机",
+          "first": false,
+          "mark": "mincer【绞肉机】"
+        },
+        {
+          "word": "modish",
+          "gloss": "时髦的",
+          "first": false,
+          "mark": "modish【时髦的】"
+        },
+        {
+          "word": "penury",
+          "gloss": "赤贫",
+          "first": false,
+          "mark": "penury【赤贫】"
+        },
+        {
+          "word": "peruse",
+          "gloss": "仔细阅读",
+          "first": false,
+          "mark": "peruse【仔细阅读】"
+        },
+        {
+          "word": "pyrite",
+          "gloss": "黄铁矿",
+          "first": false,
+          "mark": "pyrite【黄铁矿】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "strife",
+          "gloss": "冲突",
+          "first": false,
+          "mark": "strife【冲突】"
+        },
+        {
+          "word": "abridge",
+          "gloss": "删节",
+          "first": false,
+          "mark": "abridge【删节】"
+        },
+        {
+          "word": "annuity",
+          "gloss": "年金",
+          "first": false,
+          "mark": "annuity【年金】"
+        },
+        {
+          "word": "apprise",
+          "gloss": "告知",
+          "first": false,
+          "mark": "apprise【告知】"
+        },
+        {
+          "word": "benzene",
+          "gloss": "苯",
+          "first": false,
+          "mark": "benzene【苯】"
+        },
+        {
+          "word": "deplore",
+          "gloss": "强烈谴责",
+          "first": false,
+          "mark": "deplore【强烈谴责】"
+        },
+        {
+          "word": "distend",
+          "gloss": "使膨胀",
+          "first": false,
+          "mark": "distend【使膨胀】"
+        },
+        {
+          "word": "needful",
+          "gloss": "必要的",
+          "first": false,
+          "mark": "needful【必要的】"
+        },
+        {
+          "word": "noxious",
+          "gloss": "有害的",
+          "first": false,
+          "mark": "noxious【有害的】"
+        },
+        {
+          "word": "pervade",
+          "gloss": "弥漫",
+          "first": false,
+          "mark": "pervade【弥漫】"
+        },
+        {
+          "word": "pervert",
+          "gloss": "歪曲",
+          "first": false,
+          "mark": "pervert【歪曲】"
+        },
+        {
+          "word": "profuse",
+          "gloss": "大量的",
+          "first": false,
+          "mark": "profuse【大量的】"
+        },
+        {
+          "word": "rapture",
+          "gloss": "狂喜",
+          "first": false,
+          "mark": "rapture【狂喜】"
+        },
+        {
+          "word": "raucous",
+          "gloss": "刺耳的",
+          "first": false,
+          "mark": "raucous【刺耳的】"
+        },
+        {
+          "word": "seclude",
+          "gloss": "使隔绝",
+          "first": false,
+          "mark": "seclude【使隔绝】"
+        },
+        {
+          "word": "wreathe",
+          "gloss": "环绕",
+          "first": false,
+          "mark": "wreathe【环绕】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "正式废除",
+          "first": false,
+          "mark": "abrogate【正式废除】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "arboreal",
+          "gloss": "树栖的",
+          "first": false,
+          "mark": "arboreal【树栖的】"
+        },
+        {
+          "word": "delusive",
+          "gloss": "使人产生错觉",
+          "first": false,
+          "mark": "delusive【使人产生错觉】"
+        },
+        {
+          "word": "disburse",
+          "gloss": "支付",
+          "first": false,
+          "mark": "disburse【支付】"
+        },
+        {
+          "word": "hitherto",
+          "gloss": "迄今",
+          "first": false,
+          "mark": "hitherto【迄今】"
+        },
+        {
+          "word": "infantry",
+          "gloss": "步兵",
+          "first": false,
+          "mark": "infantry【步兵】"
+        },
+        {
+          "word": "insolent",
+          "gloss": "傲慢无礼的",
+          "first": false,
+          "mark": "insolent【傲慢无礼的】"
+        },
+        {
+          "word": "leninism",
+          "gloss": "列宁主义",
+          "first": false,
+          "mark": "leninism【列宁主义】"
+        },
+        {
+          "word": "neurosis",
+          "gloss": "神经症",
+          "first": false,
+          "mark": "neurosis【神经症】"
+        },
+        {
+          "word": "occident",
+          "gloss": "西方",
+          "first": false,
+          "mark": "occident【西方】"
+        },
+        {
+          "word": "odometer",
+          "gloss": "车辆里程表",
+          "first": false,
+          "mark": "odometer【车辆里程表】"
+        },
+        {
+          "word": "pursuant",
+          "gloss": "依照的",
+          "first": false,
+          "mark": "pursuant【依照的】"
+        },
+        {
+          "word": "treatise",
+          "gloss": "专题论著",
+          "first": false,
+          "mark": "treatise【专题论著】"
+        },
+        {
+          "word": "vehement",
+          "gloss": "激烈的",
+          "first": false,
+          "mark": "vehement【激烈的】"
+        },
+        {
+          "word": "venerate",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "venerate【崇敬】"
+        },
+        {
+          "word": "woodside",
+          "gloss": "林边",
+          "first": false,
+          "mark": "woodside【林边】"
+        },
+        {
+          "word": "actuality",
+          "gloss": "实际情况",
+          "first": false,
+          "mark": "actuality【实际情况】"
+        },
+        {
+          "word": "aforesaid",
+          "gloss": "上述的",
+          "first": false,
+          "mark": "aforesaid【上述的】"
+        },
+        {
+          "word": "excrement",
+          "gloss": "粪便",
+          "first": false,
+          "mark": "excrement【粪便】"
+        },
+        {
+          "word": "flagstone",
+          "gloss": "铺地石板",
+          "first": false,
+          "mark": "flagstone【铺地石板】"
+        },
+        {
+          "word": "foregoing",
+          "gloss": "前述的",
+          "first": false,
+          "mark": "foregoing【前述的】"
+        },
+        {
+          "word": "ingenuous",
+          "gloss": "天真坦率的",
+          "first": false,
+          "mark": "ingenuous【天真坦率的】"
+        },
+        {
+          "word": "matrimony",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "matrimony【婚姻】"
+        },
+        {
+          "word": "plaintive",
+          "gloss": "哀怨的",
+          "first": false,
+          "mark": "plaintive【哀怨的】"
+        },
+        {
+          "word": "pneumatic",
+          "gloss": "气动的",
+          "first": false,
+          "mark": "pneumatic【气动的】"
+        },
+        {
+          "word": "transship",
+          "gloss": "转运",
+          "first": false,
+          "mark": "transship【转运】"
+        },
+        {
+          "word": "disgustful",
+          "gloss": "令人厌恶的",
+          "first": false,
+          "mark": "disgustful【令人厌恶的】"
+        },
+        {
+          "word": "eucalyptus",
+          "gloss": "桉树",
+          "first": false,
+          "mark": "eucalyptus【桉树】"
+        },
+        {
+          "word": "exhilarate",
+          "gloss": "使兴奋",
+          "first": false,
+          "mark": "exhilarate【使兴奋】"
+        },
+        {
+          "word": "hinterland",
+          "gloss": "内陆",
+          "first": false,
+          "mark": "hinterland【内陆】"
+        },
+        {
+          "word": "intimation",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "intimation【暗示】"
+        },
+        {
+          "word": "obliterate",
+          "gloss": "彻底毁灭",
+          "first": false,
+          "mark": "obliterate【彻底毁灭】"
+        },
+        {
+          "word": "subliminal",
+          "gloss": "潜意识感知的",
+          "first": false,
+          "mark": "subliminal【潜意识感知的】"
+        },
+        {
+          "word": "terminable",
+          "gloss": "可终止的",
+          "first": false,
+          "mark": "terminable【可终止的】"
+        },
+        {
+          "word": "transgress",
+          "gloss": "违反",
+          "first": false,
+          "mark": "transgress【违反】"
+        },
+        {
+          "word": "tyrannical",
+          "gloss": "暴虐的",
+          "first": false,
+          "mark": "tyrannical【暴虐的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "藻",
+          "first": false,
+          "mark": "alga【藻】"
+        },
+        {
+          "word": "lest",
+          "gloss": "以免",
+          "first": false,
+          "mark": "lest【以免】"
+        },
+        {
+          "word": "maim",
+          "gloss": "使重伤致残",
+          "first": false,
+          "mark": "maim【使重伤致残】"
+        },
+        {
+          "word": "mien",
+          "gloss": "仪态",
+          "first": false,
+          "mark": "mien【仪态】"
+        },
+        {
+          "word": "opal",
+          "gloss": "蛋白石",
+          "first": false,
+          "mark": "opal【蛋白石】"
+        },
+        {
+          "word": "slay",
+          "gloss": "杀死",
+          "first": false,
+          "mark": "slay【杀死】"
+        },
+        {
+          "word": "axial",
+          "gloss": "轴的",
+          "first": false,
+          "mark": "axial【轴的】"
+        },
+        {
+          "word": "genus",
+          "gloss": "属",
+          "first": false,
+          "mark": "genus【属】"
+        },
+        {
+          "word": "ingot",
+          "gloss": "金属锭",
+          "first": false,
+          "mark": "ingot【金属锭】"
+        },
+        {
+          "word": "mumps",
+          "gloss": "流行性腮腺炎",
+          "first": false,
+          "mark": "mumps【流行性腮腺炎】"
+        },
+        {
+          "word": "strew",
+          "gloss": "撒",
+          "first": false,
+          "mark": "strew【撒】"
+        },
+        {
+          "word": "tibia",
+          "gloss": "胫骨",
+          "first": false,
+          "mark": "tibia【胫骨】"
+        },
+        {
+          "word": "trite",
+          "gloss": "陈腐的",
+          "first": false,
+          "mark": "trite【陈腐的】"
+        },
+        {
+          "word": "ulcer",
+          "gloss": "溃疡",
+          "first": false,
+          "mark": "ulcer【溃疡】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "cosset",
+          "gloss": "悉心呵护",
+          "first": false,
+          "mark": "cosset【悉心呵护】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支付",
+          "first": false,
+          "mark": "defray【支付】"
+        },
+        {
+          "word": "depute",
+          "gloss": "委派",
+          "first": false,
+          "mark": "depute【委派】"
+        },
+        {
+          "word": "exhort",
+          "gloss": "力劝",
+          "first": false,
+          "mark": "exhort【力劝】"
+        },
+        {
+          "word": "herein",
+          "gloss": "在本文中",
+          "first": false,
+          "mark": "herein【在本文中】"
+        },
+        {
+          "word": "mincer",
+          "gloss": "绞肉机",
+          "first": false,
+          "mark": "mincer【绞肉机】"
+        },
+        {
+          "word": "modish",
+          "gloss": "时髦的",
+          "first": false,
+          "mark": "modish【时髦的】"
+        },
+        {
+          "word": "penury",
+          "gloss": "赤贫",
+          "first": false,
+          "mark": "penury【赤贫】"
+        },
+        {
+          "word": "peruse",
+          "gloss": "仔细阅读",
+          "first": false,
+          "mark": "peruse【仔细阅读】"
+        },
+        {
+          "word": "pyrite",
+          "gloss": "黄铁矿",
+          "first": false,
+          "mark": "pyrite【黄铁矿】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "repent",
+          "gloss": "悔过",
+          "first": false,
+          "mark": "repent【悔过】"
+        },
+        {
+          "word": "abridge",
+          "gloss": "删节",
+          "first": false,
+          "mark": "abridge【删节】"
+        },
+        {
+          "word": "annuity",
+          "gloss": "年金",
+          "first": false,
+          "mark": "annuity【年金】"
+        },
+        {
+          "word": "apprise",
+          "gloss": "告知",
+          "first": false,
+          "mark": "apprise【告知】"
+        },
+        {
+          "word": "benzene",
+          "gloss": "苯",
+          "first": false,
+          "mark": "benzene【苯】"
+        },
+        {
+          "word": "deplore",
+          "gloss": "强烈谴责",
+          "first": false,
+          "mark": "deplore【强烈谴责】"
+        },
+        {
+          "word": "distend",
+          "gloss": "使膨胀",
+          "first": false,
+          "mark": "distend【使膨胀】"
+        },
+        {
+          "word": "mariner",
+          "gloss": "海员",
+          "first": false,
+          "mark": "mariner【海员】"
+        },
+        {
+          "word": "noxious",
+          "gloss": "有害的",
+          "first": false,
+          "mark": "noxious【有害的】"
+        },
+        {
+          "word": "pervade",
+          "gloss": "弥漫",
+          "first": false,
+          "mark": "pervade【弥漫】"
+        },
+        {
+          "word": "pervert",
+          "gloss": "歪曲",
+          "first": false,
+          "mark": "pervert【歪曲】"
+        },
+        {
+          "word": "profuse",
+          "gloss": "大量的",
+          "first": false,
+          "mark": "profuse【大量的】"
+        },
+        {
+          "word": "rapture",
+          "gloss": "狂喜",
+          "first": false,
+          "mark": "rapture【狂喜】"
+        },
+        {
+          "word": "raucous",
+          "gloss": "刺耳的",
+          "first": false,
+          "mark": "raucous【刺耳的】"
+        },
+        {
+          "word": "rescind",
+          "gloss": "正式撤销",
+          "first": false,
+          "mark": "rescind【正式撤销】"
+        },
+        {
+          "word": "wreathe",
+          "gloss": "环绕",
+          "first": false,
+          "mark": "wreathe【环绕】"
+        },
+        {
+          "word": "abrogate",
+          "gloss": "正式废除",
+          "first": false,
+          "mark": "abrogate【正式废除】"
+        },
+        {
+          "word": "alluvial",
+          "gloss": "冲积的",
+          "first": false,
+          "mark": "alluvial【冲积的】"
+        },
+        {
+          "word": "arboreal",
+          "gloss": "树栖的",
+          "first": false,
+          "mark": "arboreal【树栖的】"
+        },
+        {
+          "word": "delusive",
+          "gloss": "使人产生错觉",
+          "first": false,
+          "mark": "delusive【使人产生错觉】"
+        },
+        {
+          "word": "disburse",
+          "gloss": "支付",
+          "first": false,
+          "mark": "disburse【支付】"
+        },
+        {
+          "word": "glycerin",
+          "gloss": "甘油",
+          "first": false,
+          "mark": "glycerin【甘油】"
+        },
+        {
+          "word": "infantry",
+          "gloss": "步兵",
+          "first": false,
+          "mark": "infantry【步兵】"
+        },
+        {
+          "word": "insolent",
+          "gloss": "傲慢无礼的",
+          "first": false,
+          "mark": "insolent【傲慢无礼的】"
+        },
+        {
+          "word": "leninism",
+          "gloss": "列宁主义",
+          "first": false,
+          "mark": "leninism【列宁主义】"
+        },
+        {
+          "word": "neurosis",
+          "gloss": "神经症",
+          "first": false,
+          "mark": "neurosis【神经症】"
+        },
+        {
+          "word": "occident",
+          "gloss": "西方",
+          "first": false,
+          "mark": "occident【西方】"
+        },
+        {
+          "word": "odometer",
+          "gloss": "车辆里程表",
+          "first": false,
+          "mark": "odometer【车辆里程表】"
+        },
+        {
+          "word": "prophesy",
+          "gloss": "预言",
+          "first": false,
+          "mark": "prophesy【预言】"
+        },
+        {
+          "word": "treatise",
+          "gloss": "专题论著",
+          "first": false,
+          "mark": "treatise【专题论著】"
+        },
+        {
+          "word": "vehement",
+          "gloss": "激烈的",
+          "first": false,
+          "mark": "vehement【激烈的】"
+        },
+        {
+          "word": "venerate",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "venerate【崇敬】"
+        },
+        {
+          "word": "woodside",
+          "gloss": "林边",
+          "first": false,
+          "mark": "woodside【林边】"
+        },
+        {
+          "word": "actuality",
+          "gloss": "实际情况",
+          "first": false,
+          "mark": "actuality【实际情况】"
+        },
+        {
+          "word": "aforesaid",
+          "gloss": "上述的",
+          "first": false,
+          "mark": "aforesaid【上述的】"
+        },
+        {
+          "word": "eminently",
+          "gloss": "极其",
+          "first": false,
+          "mark": "eminently【极其】"
+        },
+        {
+          "word": "flagstone",
+          "gloss": "铺地石板",
+          "first": false,
+          "mark": "flagstone【铺地石板】"
+        },
+        {
+          "word": "foregoing",
+          "gloss": "前述的",
+          "first": false,
+          "mark": "foregoing【前述的】"
+        },
+        {
+          "word": "ingenuous",
+          "gloss": "天真坦率的",
+          "first": false,
+          "mark": "ingenuous【天真坦率的】"
+        },
+        {
+          "word": "matrimony",
+          "gloss": "婚姻",
+          "first": false,
+          "mark": "matrimony【婚姻】"
+        },
+        {
+          "word": "plaintive",
+          "gloss": "哀怨的",
+          "first": false,
+          "mark": "plaintive【哀怨的】"
+        },
+        {
+          "word": "pneumatic",
+          "gloss": "气动的",
+          "first": false,
+          "mark": "pneumatic【气动的】"
+        },
+        {
+          "word": "reverence",
+          "gloss": "崇敬",
+          "first": false,
+          "mark": "reverence【崇敬】"
+        },
+        {
+          "word": "disgustful",
+          "gloss": "令人厌恶的",
+          "first": false,
+          "mark": "disgustful【令人厌恶的】"
+        },
+        {
+          "word": "eucalyptus",
+          "gloss": "桉树",
+          "first": false,
+          "mark": "eucalyptus【桉树】"
+        },
+        {
+          "word": "exhilarate",
+          "gloss": "使兴奋",
+          "first": false,
+          "mark": "exhilarate【使兴奋】"
+        },
+        {
+          "word": "hinterland",
+          "gloss": "内陆",
+          "first": false,
+          "mark": "hinterland【内陆】"
+        },
+        {
+          "word": "intimation",
+          "gloss": "暗示",
+          "first": false,
+          "mark": "intimation【暗示】"
+        },
+        {
+          "word": "obliterate",
+          "gloss": "彻底毁灭",
+          "first": false,
+          "mark": "obliterate【彻底毁灭】"
+        },
+        {
+          "word": "pertinence",
+          "gloss": "相关性",
+          "first": false,
+          "mark": "pertinence【相关性】"
+        },
+        {
+          "word": "terminable",
+          "gloss": "可终止的",
+          "first": false,
+          "mark": "terminable【可终止的】"
+        },
+        {
+          "word": "transgress",
+          "gloss": "违反",
+          "first": false,
+          "mark": "transgress【违反】"
+        },
+        {
+          "word": "tyrannical",
+          "gloss": "暴虐的",
+          "first": false,
+          "mark": "tyrannical【暴虐的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "alga",
+      "gloss": "藻",
+      "first_ch": 2
+    },
+    {
+      "word": "lest",
+      "gloss": "以免",
+      "first_ch": 1
+    },
+    {
+      "word": "maim",
+      "gloss": "使重伤致残",
+      "first_ch": 1
+    },
+    {
+      "word": "mien",
+      "gloss": "仪态",
+      "first_ch": 1
+    },
+    {
+      "word": "opal",
+      "gloss": "蛋白石",
+      "first_ch": 1
+    },
+    {
+      "word": "slay",
+      "gloss": "杀死",
+      "first_ch": 1
+    },
+    {
+      "word": "axial",
+      "gloss": "轴的",
+      "first_ch": 1
+    },
+    {
+      "word": "bough",
+      "gloss": "大树枝",
+      "first_ch": 1
+    },
+    {
+      "word": "genus",
+      "gloss": "属",
+      "first_ch": 2
+    },
+    {
+      "word": "ingot",
+      "gloss": "金属锭",
+      "first_ch": 1
+    },
+    {
+      "word": "mumps",
+      "gloss": "流行性腮腺炎",
+      "first_ch": 1
+    },
+    {
+      "word": "strew",
+      "gloss": "撒",
+      "first_ch": 1
+    },
+    {
+      "word": "tibia",
+      "gloss": "胫骨",
+      "first_ch": 1
+    },
+    {
+      "word": "trite",
+      "gloss": "陈腐的",
+      "first_ch": 1
+    },
+    {
+      "word": "ulcer",
+      "gloss": "溃疡",
+      "first_ch": 1
+    },
+    {
+      "word": "bestow",
+      "gloss": "授予",
+      "first_ch": 1
+    },
+    {
+      "word": "bushel",
+      "gloss": "蒲式耳",
+      "first_ch": 2
+    },
+    {
+      "word": "cervix",
+      "gloss": "子宫颈",
+      "first_ch": 1
+    },
+    {
+      "word": "cosset",
+      "gloss": "悉心呵护",
+      "first_ch": 1
+    },
+    {
+      "word": "defray",
+      "gloss": "支付",
+      "first_ch": 1
+    },
+    {
+      "word": "depute",
+      "gloss": "委派",
+      "first_ch": 1
+    },
+    {
+      "word": "exhort",
+      "gloss": "力劝",
+      "first_ch": 1
+    },
+    {
+      "word": "herein",
+      "gloss": "在本文中",
+      "first_ch": 1
+    },
+    {
+      "word": "impost",
+      "gloss": "税",
+      "first_ch": 1
+    },
+    {
+      "word": "mincer",
+      "gloss": "绞肉机",
+      "first_ch": 2
+    },
+    {
+      "word": "modish",
+      "gloss": "时髦的",
+      "first_ch": 1
+    },
+    {
+      "word": "penury",
+      "gloss": "赤贫",
+      "first_ch": 1
+    },
+    {
+      "word": "peruse",
+      "gloss": "仔细阅读",
+      "first_ch": 1
+    },
+    {
+      "word": "pyrite",
+      "gloss": "黄铁矿",
+      "first_ch": 1
+    },
+    {
+      "word": "radium",
+      "gloss": "镭",
+      "first_ch": 1
+    },
+    {
+      "word": "repent",
+      "gloss": "悔过",
+      "first_ch": 1
+    },
+    {
+      "word": "strife",
+      "gloss": "冲突",
+      "first_ch": 1
+    },
+    {
+      "word": "abridge",
+      "gloss": "删节",
+      "first_ch": 2
+    },
+    {
+      "word": "annuity",
+      "gloss": "年金",
+      "first_ch": 1
+    },
+    {
+      "word": "apprise",
+      "gloss": "告知",
+      "first_ch": 1
+    },
+    {
+      "word": "benzene",
+      "gloss": "苯",
+      "first_ch": 1
+    },
+    {
+      "word": "deplore",
+      "gloss": "强烈谴责",
+      "first_ch": 1
+    },
+    {
+      "word": "distend",
+      "gloss": "使膨胀",
+      "first_ch": 1
+    },
+    {
+      "word": "mariner",
+      "gloss": "海员",
+      "first_ch": 1
+    },
+    {
+      "word": "needful",
+      "gloss": "必要的",
+      "first_ch": 1
+    },
+    {
+      "word": "noxious",
+      "gloss": "有害的",
+      "first_ch": 2
+    },
+    {
+      "word": "pervade",
+      "gloss": "弥漫",
+      "first_ch": 1
+    },
+    {
+      "word": "pervert",
+      "gloss": "歪曲",
+      "first_ch": 1
+    },
+    {
+      "word": "profuse",
+      "gloss": "大量的",
+      "first_ch": 1
+    },
+    {
+      "word": "rapture",
+      "gloss": "狂喜",
+      "first_ch": 1
+    },
+    {
+      "word": "raucous",
+      "gloss": "刺耳的",
+      "first_ch": 1
+    },
+    {
+      "word": "rescind",
+      "gloss": "正式撤销",
+      "first_ch": 1
+    },
+    {
+      "word": "seclude",
+      "gloss": "使隔绝",
+      "first_ch": 1
+    },
+    {
+      "word": "wreathe",
+      "gloss": "环绕",
+      "first_ch": 2
+    },
+    {
+      "word": "abrogate",
+      "gloss": "正式废除",
+      "first_ch": 1
+    },
+    {
+      "word": "alluvial",
+      "gloss": "冲积的",
+      "first_ch": 1
+    },
+    {
+      "word": "arboreal",
+      "gloss": "树栖的",
+      "first_ch": 1
+    },
+    {
+      "word": "delusive",
+      "gloss": "使人产生错觉",
+      "first_ch": 1
+    },
+    {
+      "word": "disburse",
+      "gloss": "支付",
+      "first_ch": 1
+    },
+    {
+      "word": "glycerin",
+      "gloss": "甘油",
+      "first_ch": 1
+    },
+    {
+      "word": "hitherto",
+      "gloss": "迄今",
+      "first_ch": 1
+    },
+    {
+      "word": "infantry",
+      "gloss": "步兵",
+      "first_ch": 2
+    },
+    {
+      "word": "insolent",
+      "gloss": "傲慢无礼的",
+      "first_ch": 1
+    },
+    {
+      "word": "leninism",
+      "gloss": "列宁主义",
+      "first_ch": 1
+    },
+    {
+      "word": "neurosis",
+      "gloss": "神经症",
+      "first_ch": 1
+    },
+    {
+      "word": "occident",
+      "gloss": "西方",
+      "first_ch": 1
+    },
+    {
+      "word": "odometer",
+      "gloss": "车辆里程表",
+      "first_ch": 1
+    },
+    {
+      "word": "prophesy",
+      "gloss": "预言",
+      "first_ch": 1
+    },
+    {
+      "word": "pursuant",
+      "gloss": "依照的",
+      "first_ch": 1
+    },
+    {
+      "word": "treatise",
+      "gloss": "专题论著",
+      "first_ch": 2
+    },
+    {
+      "word": "vehement",
+      "gloss": "激烈的",
+      "first_ch": 1
+    },
+    {
+      "word": "venerate",
+      "gloss": "崇敬",
+      "first_ch": 1
+    },
+    {
+      "word": "woodside",
+      "gloss": "林边",
+      "first_ch": 1
+    },
+    {
+      "word": "actuality",
+      "gloss": "实际情况",
+      "first_ch": 1
+    },
+    {
+      "word": "aforesaid",
+      "gloss": "上述的",
+      "first_ch": 1
+    },
+    {
+      "word": "eminently",
+      "gloss": "极其",
+      "first_ch": 1
+    },
+    {
+      "word": "excrement",
+      "gloss": "粪便",
+      "first_ch": 1
+    },
+    {
+      "word": "flagstone",
+      "gloss": "铺地石板",
+      "first_ch": 2
+    },
+    {
+      "word": "foregoing",
+      "gloss": "前述的",
+      "first_ch": 1
+    },
+    {
+      "word": "ingenuous",
+      "gloss": "天真坦率的",
+      "first_ch": 1
+    },
+    {
+      "word": "matrimony",
+      "gloss": "婚姻",
+      "first_ch": 1
+    },
+    {
+      "word": "plaintive",
+      "gloss": "哀怨的",
+      "first_ch": 1
+    },
+    {
+      "word": "pneumatic",
+      "gloss": "气动的",
+      "first_ch": 1
+    },
+    {
+      "word": "reverence",
+      "gloss": "崇敬",
+      "first_ch": 1
+    },
+    {
+      "word": "transship",
+      "gloss": "转运",
+      "first_ch": 1
+    },
+    {
+      "word": "disgustful",
+      "gloss": "令人厌恶的",
+      "first_ch": 2
+    },
+    {
+      "word": "eucalyptus",
+      "gloss": "桉树",
+      "first_ch": 1
+    },
+    {
+      "word": "exhilarate",
+      "gloss": "使兴奋",
+      "first_ch": 1
+    },
+    {
+      "word": "hinterland",
+      "gloss": "内陆",
+      "first_ch": 1
+    },
+    {
+      "word": "intimation",
+      "gloss": "暗示",
+      "first_ch": 1
+    },
+    {
+      "word": "obliterate",
+      "gloss": "彻底毁灭",
+      "first_ch": 1
+    },
+    {
+      "word": "pertinence",
+      "gloss": "相关性",
+      "first_ch": 1
+    },
+    {
+      "word": "subliminal",
+      "gloss": "潜意识感知的",
+      "first_ch": 1
+    },
+    {
+      "word": "terminable",
+      "gloss": "可终止的",
+      "first_ch": 2
+    },
+    {
+      "word": "transgress",
+      "gloss": "违反",
+      "first_ch": 1
+    },
+    {
+      "word": "tyrannical",
+      "gloss": "暴虐的",
+      "first_ch": 1
+    }
+  ]
+}

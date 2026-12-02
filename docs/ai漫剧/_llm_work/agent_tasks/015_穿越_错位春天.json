@@ -1,0 +1,2181 @@
+{
+  "file": "015_穿越_错位春天.md",
+  "book_id": "lilinji_052cb5d62f1d44c7",
+  "book_title": "托业词汇正序版",
+  "novel_title": "错位春天",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "穿越题材，围绕45个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": true,
+          "mark": "【amply 充足地】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": true,
+          "mark": "【cargo 货物】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": true,
+          "mark": "【chilly 寒冷的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": true,
+          "mark": "【clause 条款】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": true,
+          "mark": "【clinic 临床】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": true,
+          "mark": "【demote 使降级】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": true,
+          "mark": "【detest 厌恶】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": true,
+          "mark": "【entice 诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": true,
+          "mark": "【inject 注入】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": true,
+          "mark": "【jetlag 时差综合症】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": true,
+          "mark": "【morale 士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": true,
+          "mark": "【mosque 清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": true,
+          "mark": "【novice 初学者】"
+        },
+        {
+          "word": "overly",
+          "gloss": "过度地",
+          "first": true,
+          "mark": "【overly 过度地】"
+        },
+        {
+          "word": "ratify",
+          "gloss": "批准",
+          "first": true,
+          "mark": "【ratify 批准】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": true,
+          "mark": "【recent 最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": true,
+          "mark": "【remind 提醒】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": true,
+          "mark": "【seldom 很少】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": true,
+          "mark": "【slogan 标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": true,
+          "mark": "【sneeze 喷嚏】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": true,
+          "mark": "【soccer 英式足球】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": true,
+          "mark": "【suburb 郊区】"
+        },
+        {
+          "word": "trauma",
+          "gloss": "创伤",
+          "first": true,
+          "mark": "【trauma 创伤】"
+        },
+        {
+          "word": "tripod",
+          "gloss": "三脚架",
+          "first": true,
+          "mark": "【tripod 三脚架】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": true,
+          "mark": "【urgent 紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": true,
+          "mark": "【verify 核实】"
+        },
+        {
+          "word": "airfare",
+          "gloss": "飞机票价",
+          "first": true,
+          "mark": "【airfare 飞机票价】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": true,
+          "mark": "【airmail 航空邮件】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": true,
+          "mark": "【alcohol 酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【baggage 行李】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": true,
+          "mark": "【base on 根据】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": true,
+          "mark": "【burglar 夜贼】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": true,
+          "mark": "【certify 证明】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": true,
+          "mark": "【coastal 沿海的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": true,
+          "mark": "【conceal 隐藏】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": true,
+          "mark": "【amaze 使吃惊】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": true,
+          "mark": "【denote 表示】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": true,
+          "mark": "【lately 近来】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": true,
+          "mark": "【retain 保持】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": true,
+          "mark": "【typist 打字员】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": true,
+          "mark": "【booklet 小册子】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "overly",
+          "gloss": "过度地",
+          "first": false,
+          "mark": "overly【过度地】"
+        },
+        {
+          "word": "ratify",
+          "gloss": "批准",
+          "first": false,
+          "mark": "ratify【批准】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "trauma",
+          "gloss": "创伤",
+          "first": false,
+          "mark": "trauma【创伤】"
+        },
+        {
+          "word": "tripod",
+          "gloss": "三脚架",
+          "first": false,
+          "mark": "tripod【三脚架】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "airfare",
+          "gloss": "飞机票价",
+          "first": false,
+          "mark": "airfare【飞机票价】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "overly",
+          "gloss": "过度地",
+          "first": false,
+          "mark": "overly【过度地】"
+        },
+        {
+          "word": "ratify",
+          "gloss": "批准",
+          "first": false,
+          "mark": "ratify【批准】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "trauma",
+          "gloss": "创伤",
+          "first": false,
+          "mark": "trauma【创伤】"
+        },
+        {
+          "word": "tripod",
+          "gloss": "三脚架",
+          "first": false,
+          "mark": "tripod【三脚架】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "airfare",
+          "gloss": "飞机票价",
+          "first": false,
+          "mark": "airfare【飞机票价】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "overly",
+          "gloss": "过度地",
+          "first": false,
+          "mark": "overly【过度地】"
+        },
+        {
+          "word": "ratify",
+          "gloss": "批准",
+          "first": false,
+          "mark": "ratify【批准】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "trauma",
+          "gloss": "创伤",
+          "first": false,
+          "mark": "trauma【创伤】"
+        },
+        {
+          "word": "tripod",
+          "gloss": "三脚架",
+          "first": false,
+          "mark": "tripod【三脚架】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "ratify",
+          "gloss": "批准",
+          "first": false,
+          "mark": "ratify【批准】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "trauma",
+          "gloss": "创伤",
+          "first": false,
+          "mark": "trauma【创伤】"
+        },
+        {
+          "word": "tripod",
+          "gloss": "三脚架",
+          "first": false,
+          "mark": "tripod【三脚架】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "airfare",
+          "gloss": "飞机票价",
+          "first": false,
+          "mark": "airfare【飞机票价】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "overly",
+          "gloss": "过度地",
+          "first": false,
+          "mark": "overly【过度地】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "trauma",
+          "gloss": "创伤",
+          "first": false,
+          "mark": "trauma【创伤】"
+        },
+        {
+          "word": "tripod",
+          "gloss": "三脚架",
+          "first": false,
+          "mark": "tripod【三脚架】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "airfare",
+          "gloss": "飞机票价",
+          "first": false,
+          "mark": "airfare【飞机票价】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "jetlag",
+          "gloss": "时差综合症",
+          "first": false,
+          "mark": "jetlag【时差综合症】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "overly",
+          "gloss": "过度地",
+          "first": false,
+          "mark": "overly【过度地】"
+        },
+        {
+          "word": "ratify",
+          "gloss": "批准",
+          "first": false,
+          "mark": "ratify【批准】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "tripod",
+          "gloss": "三脚架",
+          "first": false,
+          "mark": "tripod【三脚架】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "airfare",
+          "gloss": "飞机票价",
+          "first": false,
+          "mark": "airfare【飞机票价】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "base on",
+          "gloss": "根据",
+          "first": false,
+          "mark": "base on【根据】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "amaze",
+          "gloss": "使吃惊",
+          "first": false,
+          "mark": "amaze【使吃惊】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "overly",
+          "gloss": "过度地",
+          "first": false,
+          "mark": "overly【过度地】"
+        },
+        {
+          "word": "ratify",
+          "gloss": "批准",
+          "first": false,
+          "mark": "ratify【批准】"
+        },
+        {
+          "word": "recent",
+          "gloss": "最近的",
+          "first": false,
+          "mark": "recent【最近的】"
+        },
+        {
+          "word": "retain",
+          "gloss": "保持",
+          "first": false,
+          "mark": "retain【保持】"
+        },
+        {
+          "word": "seldom",
+          "gloss": "很少",
+          "first": false,
+          "mark": "seldom【很少】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "soccer",
+          "gloss": "英式足球",
+          "first": false,
+          "mark": "soccer【英式足球】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "trauma",
+          "gloss": "创伤",
+          "first": false,
+          "mark": "trauma【创伤】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        },
+        {
+          "word": "urgent",
+          "gloss": "紧急的",
+          "first": false,
+          "mark": "urgent【紧急的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "airfare",
+          "gloss": "飞机票价",
+          "first": false,
+          "mark": "airfare【飞机票价】"
+        },
+        {
+          "word": "airmail",
+          "gloss": "航空邮件",
+          "first": false,
+          "mark": "airmail【航空邮件】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "booklet",
+          "gloss": "小册子",
+          "first": false,
+          "mark": "booklet【小册子】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "coastal",
+          "gloss": "沿海的",
+          "first": false,
+          "mark": "coastal【沿海的】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "amaze",
+      "gloss": "使吃惊",
+      "first_ch": 2
+    },
+    {
+      "word": "amply",
+      "gloss": "充足地",
+      "first_ch": 1
+    },
+    {
+      "word": "cargo",
+      "gloss": "货物",
+      "first_ch": 1
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 1
+    },
+    {
+      "word": "chilly",
+      "gloss": "寒冷的",
+      "first_ch": 1
+    },
+    {
+      "word": "clause",
+      "gloss": "条款",
+      "first_ch": 1
+    },
+    {
+      "word": "clinic",
+      "gloss": "临床",
+      "first_ch": 1
+    },
+    {
+      "word": "demote",
+      "gloss": "使降级",
+      "first_ch": 1
+    },
+    {
+      "word": "denote",
+      "gloss": "表示",
+      "first_ch": 2
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "detest",
+      "gloss": "厌恶",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "entice",
+      "gloss": "诱使",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 1
+    },
+    {
+      "word": "inject",
+      "gloss": "注入",
+      "first_ch": 1
+    },
+    {
+      "word": "jetlag",
+      "gloss": "时差综合症",
+      "first_ch": 1
+    },
+    {
+      "word": "lately",
+      "gloss": "近来",
+      "first_ch": 2
+    },
+    {
+      "word": "morale",
+      "gloss": "士气",
+      "first_ch": 1
+    },
+    {
+      "word": "mosque",
+      "gloss": "清真寺",
+      "first_ch": 1
+    },
+    {
+      "word": "novice",
+      "gloss": "初学者",
+      "first_ch": 1
+    },
+    {
+      "word": "overly",
+      "gloss": "过度地",
+      "first_ch": 1
+    },
+    {
+      "word": "ratify",
+      "gloss": "批准",
+      "first_ch": 1
+    },
+    {
+      "word": "recent",
+      "gloss": "最近的",
+      "first_ch": 1
+    },
+    {
+      "word": "remind",
+      "gloss": "提醒",
+      "first_ch": 1
+    },
+    {
+      "word": "retain",
+      "gloss": "保持",
+      "first_ch": 2
+    },
+    {
+      "word": "seldom",
+      "gloss": "很少",
+      "first_ch": 1
+    },
+    {
+      "word": "slogan",
+      "gloss": "标语",
+      "first_ch": 1
+    },
+    {
+      "word": "sneeze",
+      "gloss": "喷嚏",
+      "first_ch": 1
+    },
+    {
+      "word": "soccer",
+      "gloss": "英式足球",
+      "first_ch": 1
+    },
+    {
+      "word": "suburb",
+      "gloss": "郊区",
+      "first_ch": 1
+    },
+    {
+      "word": "trauma",
+      "gloss": "创伤",
+      "first_ch": 1
+    },
+    {
+      "word": "tripod",
+      "gloss": "三脚架",
+      "first_ch": 1
+    },
+    {
+      "word": "typist",
+      "gloss": "打字员",
+      "first_ch": 2
+    },
+    {
+      "word": "urgent",
+      "gloss": "紧急的",
+      "first_ch": 1
+    },
+    {
+      "word": "verify",
+      "gloss": "核实",
+      "first_ch": 1
+    },
+    {
+      "word": "airfare",
+      "gloss": "飞机票价",
+      "first_ch": 1
+    },
+    {
+      "word": "airmail",
+      "gloss": "航空邮件",
+      "first_ch": 1
+    },
+    {
+      "word": "alcohol",
+      "gloss": "酒精",
+      "first_ch": 1
+    },
+    {
+      "word": "baggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "base on",
+      "gloss": "根据",
+      "first_ch": 1
+    },
+    {
+      "word": "booklet",
+      "gloss": "小册子",
+      "first_ch": 2
+    },
+    {
+      "word": "burglar",
+      "gloss": "夜贼",
+      "first_ch": 1
+    },
+    {
+      "word": "certify",
+      "gloss": "证明",
+      "first_ch": 1
+    },
+    {
+      "word": "coastal",
+      "gloss": "沿海的",
+      "first_ch": 1
+    },
+    {
+      "word": "conceal",
+      "gloss": "隐藏",
+      "first_ch": 1
+    }
+  ]
+}

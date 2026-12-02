@@ -1,0 +1,1100 @@
+{
+  "file": "055_逆袭_第七名最后一页.md",
+  "book_id": "lilinji_6adf556a612c89df",
+  "book_title": "初中英语常考短语",
+  "novel_title": "第七名最后一页",
+  "genre": "逆袭",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "逆袭题材，围绕22个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "day off",
+          "gloss": "休假日",
+          "first": true,
+          "mark": "【day off 休假日】"
+        },
+        {
+          "word": "how old",
+          "gloss": "多少岁",
+          "first": true,
+          "mark": "【how old 多少岁】"
+        },
+        {
+          "word": "lots of",
+          "gloss": "许多",
+          "first": true,
+          "mark": "【lots of 许多】"
+        },
+        {
+          "word": "most of",
+          "gloss": "大多数",
+          "first": true,
+          "mark": "【most of 大多数】"
+        },
+        {
+          "word": "part of",
+          "gloss": "部分",
+          "first": true,
+          "mark": "【part of 部分】"
+        },
+        {
+          "word": "rely on",
+          "gloss": "依靠",
+          "first": true,
+          "mark": "【rely on 依靠】"
+        },
+        {
+          "word": "so that",
+          "gloss": "因此",
+          "first": true,
+          "mark": "【so that 因此】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": true,
+          "mark": "【turn up 朝上翻】"
+        },
+        {
+          "word": "what if",
+          "gloss": "应如何",
+          "first": true,
+          "mark": "【what if 应如何】"
+        },
+        {
+          "word": "all over",
+          "gloss": "满",
+          "first": true,
+          "mark": "【all over 满】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": true,
+          "mark": "【as usual 照常】"
+        },
+        {
+          "word": "both and",
+          "gloss": "既",
+          "first": true,
+          "mark": "【both and 既】"
+        },
+        {
+          "word": "cheer up",
+          "gloss": "鼓舞",
+          "first": true,
+          "mark": "【cheer up 鼓舞】"
+        },
+        {
+          "word": "dream of",
+          "gloss": "梦想",
+          "first": true,
+          "mark": "【dream of 梦想】"
+        },
+        {
+          "word": "how long",
+          "gloss": "多长时间",
+          "first": true,
+          "mark": "【how long 多长时间】"
+        },
+        {
+          "word": "long for",
+          "gloss": "渴望",
+          "first": true,
+          "mark": "【long for 渴望】"
+        },
+        {
+          "word": "major in",
+          "gloss": "主修",
+          "first": true,
+          "mark": "【major in 主修】"
+        },
+        {
+          "word": "point to",
+          "gloss": "指向",
+          "first": true,
+          "mark": "【point to 指向】"
+        },
+        {
+          "word": "refer to",
+          "gloss": "查阅",
+          "first": true,
+          "mark": "【refer to 查阅】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "aim at",
+          "gloss": "目的在于",
+          "first": true,
+          "mark": "【aim at 目的在于】"
+        },
+        {
+          "word": "tidy up",
+          "gloss": "整理干净",
+          "first": true,
+          "mark": "【tidy up 整理干净】"
+        },
+        {
+          "word": "for sure",
+          "gloss": "确实",
+          "first": true,
+          "mark": "【for sure 确实】"
+        },
+        {
+          "word": "how old",
+          "gloss": "多少岁",
+          "first": false,
+          "mark": "how old【多少岁】"
+        },
+        {
+          "word": "lots of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "lots of【许多】"
+        },
+        {
+          "word": "most of",
+          "gloss": "大多数",
+          "first": false,
+          "mark": "most of【大多数】"
+        },
+        {
+          "word": "part of",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part of【部分】"
+        },
+        {
+          "word": "rely on",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely on【依靠】"
+        },
+        {
+          "word": "so that",
+          "gloss": "因此",
+          "first": false,
+          "mark": "so that【因此】"
+        },
+        {
+          "word": "what if",
+          "gloss": "应如何",
+          "first": false,
+          "mark": "what if【应如何】"
+        },
+        {
+          "word": "all over",
+          "gloss": "满",
+          "first": false,
+          "mark": "all over【满】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        },
+        {
+          "word": "both and",
+          "gloss": "既",
+          "first": false,
+          "mark": "both and【既】"
+        },
+        {
+          "word": "cheer up",
+          "gloss": "鼓舞",
+          "first": false,
+          "mark": "cheer up【鼓舞】"
+        },
+        {
+          "word": "dream of",
+          "gloss": "梦想",
+          "first": false,
+          "mark": "dream of【梦想】"
+        },
+        {
+          "word": "long for",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "long for【渴望】"
+        },
+        {
+          "word": "major in",
+          "gloss": "主修",
+          "first": false,
+          "mark": "major in【主修】"
+        },
+        {
+          "word": "point to",
+          "gloss": "指向",
+          "first": false,
+          "mark": "point to【指向】"
+        },
+        {
+          "word": "refer to",
+          "gloss": "查阅",
+          "first": false,
+          "mark": "refer to【查阅】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "aim at",
+          "gloss": "目的在于",
+          "first": false,
+          "mark": "aim at【目的在于】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休假日",
+          "first": false,
+          "mark": "day off【休假日】"
+        },
+        {
+          "word": "lots of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "lots of【许多】"
+        },
+        {
+          "word": "most of",
+          "gloss": "大多数",
+          "first": false,
+          "mark": "most of【大多数】"
+        },
+        {
+          "word": "part of",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part of【部分】"
+        },
+        {
+          "word": "rely on",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely on【依靠】"
+        },
+        {
+          "word": "so that",
+          "gloss": "因此",
+          "first": false,
+          "mark": "so that【因此】"
+        },
+        {
+          "word": "tidy up",
+          "gloss": "整理干净",
+          "first": false,
+          "mark": "tidy up【整理干净】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "all over",
+          "gloss": "满",
+          "first": false,
+          "mark": "all over【满】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        },
+        {
+          "word": "both and",
+          "gloss": "既",
+          "first": false,
+          "mark": "both and【既】"
+        },
+        {
+          "word": "cheer up",
+          "gloss": "鼓舞",
+          "first": false,
+          "mark": "cheer up【鼓舞】"
+        },
+        {
+          "word": "dream of",
+          "gloss": "梦想",
+          "first": false,
+          "mark": "dream of【梦想】"
+        },
+        {
+          "word": "for sure",
+          "gloss": "确实",
+          "first": false,
+          "mark": "for sure【确实】"
+        },
+        {
+          "word": "how long",
+          "gloss": "多长时间",
+          "first": false,
+          "mark": "how long【多长时间】"
+        },
+        {
+          "word": "major in",
+          "gloss": "主修",
+          "first": false,
+          "mark": "major in【主修】"
+        },
+        {
+          "word": "point to",
+          "gloss": "指向",
+          "first": false,
+          "mark": "point to【指向】"
+        },
+        {
+          "word": "refer to",
+          "gloss": "查阅",
+          "first": false,
+          "mark": "refer to【查阅】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "aim at",
+          "gloss": "目的在于",
+          "first": false,
+          "mark": "aim at【目的在于】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休假日",
+          "first": false,
+          "mark": "day off【休假日】"
+        },
+        {
+          "word": "how old",
+          "gloss": "多少岁",
+          "first": false,
+          "mark": "how old【多少岁】"
+        },
+        {
+          "word": "most of",
+          "gloss": "大多数",
+          "first": false,
+          "mark": "most of【大多数】"
+        },
+        {
+          "word": "part of",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part of【部分】"
+        },
+        {
+          "word": "rely on",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely on【依靠】"
+        },
+        {
+          "word": "so that",
+          "gloss": "因此",
+          "first": false,
+          "mark": "so that【因此】"
+        },
+        {
+          "word": "tidy up",
+          "gloss": "整理干净",
+          "first": false,
+          "mark": "tidy up【整理干净】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "what if",
+          "gloss": "应如何",
+          "first": false,
+          "mark": "what if【应如何】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        },
+        {
+          "word": "both and",
+          "gloss": "既",
+          "first": false,
+          "mark": "both and【既】"
+        },
+        {
+          "word": "cheer up",
+          "gloss": "鼓舞",
+          "first": false,
+          "mark": "cheer up【鼓舞】"
+        },
+        {
+          "word": "dream of",
+          "gloss": "梦想",
+          "first": false,
+          "mark": "dream of【梦想】"
+        },
+        {
+          "word": "for sure",
+          "gloss": "确实",
+          "first": false,
+          "mark": "for sure【确实】"
+        },
+        {
+          "word": "how long",
+          "gloss": "多长时间",
+          "first": false,
+          "mark": "how long【多长时间】"
+        },
+        {
+          "word": "long for",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "long for【渴望】"
+        },
+        {
+          "word": "point to",
+          "gloss": "指向",
+          "first": false,
+          "mark": "point to【指向】"
+        },
+        {
+          "word": "refer to",
+          "gloss": "查阅",
+          "first": false,
+          "mark": "refer to【查阅】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "aim at",
+          "gloss": "目的在于",
+          "first": false,
+          "mark": "aim at【目的在于】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休假日",
+          "first": false,
+          "mark": "day off【休假日】"
+        },
+        {
+          "word": "how old",
+          "gloss": "多少岁",
+          "first": false,
+          "mark": "how old【多少岁】"
+        },
+        {
+          "word": "lots of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "lots of【许多】"
+        },
+        {
+          "word": "part of",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part of【部分】"
+        },
+        {
+          "word": "rely on",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely on【依靠】"
+        },
+        {
+          "word": "so that",
+          "gloss": "因此",
+          "first": false,
+          "mark": "so that【因此】"
+        },
+        {
+          "word": "tidy up",
+          "gloss": "整理干净",
+          "first": false,
+          "mark": "tidy up【整理干净】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "what if",
+          "gloss": "应如何",
+          "first": false,
+          "mark": "what if【应如何】"
+        },
+        {
+          "word": "all over",
+          "gloss": "满",
+          "first": false,
+          "mark": "all over【满】"
+        },
+        {
+          "word": "both and",
+          "gloss": "既",
+          "first": false,
+          "mark": "both and【既】"
+        },
+        {
+          "word": "cheer up",
+          "gloss": "鼓舞",
+          "first": false,
+          "mark": "cheer up【鼓舞】"
+        },
+        {
+          "word": "dream of",
+          "gloss": "梦想",
+          "first": false,
+          "mark": "dream of【梦想】"
+        },
+        {
+          "word": "for sure",
+          "gloss": "确实",
+          "first": false,
+          "mark": "for sure【确实】"
+        },
+        {
+          "word": "how long",
+          "gloss": "多长时间",
+          "first": false,
+          "mark": "how long【多长时间】"
+        },
+        {
+          "word": "long for",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "long for【渴望】"
+        },
+        {
+          "word": "major in",
+          "gloss": "主修",
+          "first": false,
+          "mark": "major in【主修】"
+        },
+        {
+          "word": "refer to",
+          "gloss": "查阅",
+          "first": false,
+          "mark": "refer to【查阅】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "aim at",
+          "gloss": "目的在于",
+          "first": false,
+          "mark": "aim at【目的在于】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休假日",
+          "first": false,
+          "mark": "day off【休假日】"
+        },
+        {
+          "word": "how old",
+          "gloss": "多少岁",
+          "first": false,
+          "mark": "how old【多少岁】"
+        },
+        {
+          "word": "lots of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "lots of【许多】"
+        },
+        {
+          "word": "most of",
+          "gloss": "大多数",
+          "first": false,
+          "mark": "most of【大多数】"
+        },
+        {
+          "word": "rely on",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely on【依靠】"
+        },
+        {
+          "word": "so that",
+          "gloss": "因此",
+          "first": false,
+          "mark": "so that【因此】"
+        },
+        {
+          "word": "tidy up",
+          "gloss": "整理干净",
+          "first": false,
+          "mark": "tidy up【整理干净】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "what if",
+          "gloss": "应如何",
+          "first": false,
+          "mark": "what if【应如何】"
+        },
+        {
+          "word": "all over",
+          "gloss": "满",
+          "first": false,
+          "mark": "all over【满】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        },
+        {
+          "word": "cheer up",
+          "gloss": "鼓舞",
+          "first": false,
+          "mark": "cheer up【鼓舞】"
+        },
+        {
+          "word": "dream of",
+          "gloss": "梦想",
+          "first": false,
+          "mark": "dream of【梦想】"
+        },
+        {
+          "word": "for sure",
+          "gloss": "确实",
+          "first": false,
+          "mark": "for sure【确实】"
+        },
+        {
+          "word": "how long",
+          "gloss": "多长时间",
+          "first": false,
+          "mark": "how long【多长时间】"
+        },
+        {
+          "word": "long for",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "long for【渴望】"
+        },
+        {
+          "word": "major in",
+          "gloss": "主修",
+          "first": false,
+          "mark": "major in【主修】"
+        },
+        {
+          "word": "point to",
+          "gloss": "指向",
+          "first": false,
+          "mark": "point to【指向】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "aim at",
+          "gloss": "目的在于",
+          "first": false,
+          "mark": "aim at【目的在于】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休假日",
+          "first": false,
+          "mark": "day off【休假日】"
+        },
+        {
+          "word": "how old",
+          "gloss": "多少岁",
+          "first": false,
+          "mark": "how old【多少岁】"
+        },
+        {
+          "word": "lots of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "lots of【许多】"
+        },
+        {
+          "word": "most of",
+          "gloss": "大多数",
+          "first": false,
+          "mark": "most of【大多数】"
+        },
+        {
+          "word": "part of",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part of【部分】"
+        },
+        {
+          "word": "so that",
+          "gloss": "因此",
+          "first": false,
+          "mark": "so that【因此】"
+        },
+        {
+          "word": "tidy up",
+          "gloss": "整理干净",
+          "first": false,
+          "mark": "tidy up【整理干净】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "what if",
+          "gloss": "应如何",
+          "first": false,
+          "mark": "what if【应如何】"
+        },
+        {
+          "word": "all over",
+          "gloss": "满",
+          "first": false,
+          "mark": "all over【满】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        },
+        {
+          "word": "both and",
+          "gloss": "既",
+          "first": false,
+          "mark": "both and【既】"
+        },
+        {
+          "word": "dream of",
+          "gloss": "梦想",
+          "first": false,
+          "mark": "dream of【梦想】"
+        },
+        {
+          "word": "for sure",
+          "gloss": "确实",
+          "first": false,
+          "mark": "for sure【确实】"
+        },
+        {
+          "word": "how long",
+          "gloss": "多长时间",
+          "first": false,
+          "mark": "how long【多长时间】"
+        },
+        {
+          "word": "long for",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "long for【渴望】"
+        },
+        {
+          "word": "major in",
+          "gloss": "主修",
+          "first": false,
+          "mark": "major in【主修】"
+        },
+        {
+          "word": "point to",
+          "gloss": "指向",
+          "first": false,
+          "mark": "point to【指向】"
+        },
+        {
+          "word": "refer to",
+          "gloss": "查阅",
+          "first": false,
+          "mark": "refer to【查阅】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "aim at",
+          "gloss": "目的在于",
+          "first": false,
+          "mark": "aim at【目的在于】"
+        },
+        {
+          "word": "day off",
+          "gloss": "休假日",
+          "first": false,
+          "mark": "day off【休假日】"
+        },
+        {
+          "word": "how old",
+          "gloss": "多少岁",
+          "first": false,
+          "mark": "how old【多少岁】"
+        },
+        {
+          "word": "lots of",
+          "gloss": "许多",
+          "first": false,
+          "mark": "lots of【许多】"
+        },
+        {
+          "word": "most of",
+          "gloss": "大多数",
+          "first": false,
+          "mark": "most of【大多数】"
+        },
+        {
+          "word": "part of",
+          "gloss": "部分",
+          "first": false,
+          "mark": "part of【部分】"
+        },
+        {
+          "word": "rely on",
+          "gloss": "依靠",
+          "first": false,
+          "mark": "rely on【依靠】"
+        },
+        {
+          "word": "tidy up",
+          "gloss": "整理干净",
+          "first": false,
+          "mark": "tidy up【整理干净】"
+        },
+        {
+          "word": "turn up",
+          "gloss": "朝上翻",
+          "first": false,
+          "mark": "turn up【朝上翻】"
+        },
+        {
+          "word": "what if",
+          "gloss": "应如何",
+          "first": false,
+          "mark": "what if【应如何】"
+        },
+        {
+          "word": "all over",
+          "gloss": "满",
+          "first": false,
+          "mark": "all over【满】"
+        },
+        {
+          "word": "as usual",
+          "gloss": "照常",
+          "first": false,
+          "mark": "as usual【照常】"
+        },
+        {
+          "word": "both and",
+          "gloss": "既",
+          "first": false,
+          "mark": "both and【既】"
+        },
+        {
+          "word": "cheer up",
+          "gloss": "鼓舞",
+          "first": false,
+          "mark": "cheer up【鼓舞】"
+        },
+        {
+          "word": "for sure",
+          "gloss": "确实",
+          "first": false,
+          "mark": "for sure【确实】"
+        },
+        {
+          "word": "how long",
+          "gloss": "多长时间",
+          "first": false,
+          "mark": "how long【多长时间】"
+        },
+        {
+          "word": "long for",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "long for【渴望】"
+        },
+        {
+          "word": "major in",
+          "gloss": "主修",
+          "first": false,
+          "mark": "major in【主修】"
+        },
+        {
+          "word": "point to",
+          "gloss": "指向",
+          "first": false,
+          "mark": "point to【指向】"
+        },
+        {
+          "word": "refer to",
+          "gloss": "查阅",
+          "first": false,
+          "mark": "refer to【查阅】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "aim at",
+      "gloss": "目的在于",
+      "first_ch": 2
+    },
+    {
+      "word": "day off",
+      "gloss": "休假日",
+      "first_ch": 1
+    },
+    {
+      "word": "how old",
+      "gloss": "多少岁",
+      "first_ch": 1
+    },
+    {
+      "word": "lots of",
+      "gloss": "许多",
+      "first_ch": 1
+    },
+    {
+      "word": "most of",
+      "gloss": "大多数",
+      "first_ch": 1
+    },
+    {
+      "word": "part of",
+      "gloss": "部分",
+      "first_ch": 1
+    },
+    {
+      "word": "rely on",
+      "gloss": "依靠",
+      "first_ch": 1
+    },
+    {
+      "word": "so that",
+      "gloss": "因此",
+      "first_ch": 1
+    },
+    {
+      "word": "tidy up",
+      "gloss": "整理干净",
+      "first_ch": 2
+    },
+    {
+      "word": "turn up",
+      "gloss": "朝上翻",
+      "first_ch": 1
+    },
+    {
+      "word": "what if",
+      "gloss": "应如何",
+      "first_ch": 1
+    },
+    {
+      "word": "all over",
+      "gloss": "满",
+      "first_ch": 1
+    },
+    {
+      "word": "as usual",
+      "gloss": "照常",
+      "first_ch": 1
+    },
+    {
+      "word": "both and",
+      "gloss": "既",
+      "first_ch": 1
+    },
+    {
+      "word": "cheer up",
+      "gloss": "鼓舞",
+      "first_ch": 1
+    },
+    {
+      "word": "dream of",
+      "gloss": "梦想",
+      "first_ch": 1
+    },
+    {
+      "word": "for sure",
+      "gloss": "确实",
+      "first_ch": 2
+    },
+    {
+      "word": "how long",
+      "gloss": "多长时间",
+      "first_ch": 1
+    },
+    {
+      "word": "long for",
+      "gloss": "渴望",
+      "first_ch": 1
+    },
+    {
+      "word": "major in",
+      "gloss": "主修",
+      "first_ch": 1
+    },
+    {
+      "word": "point to",
+      "gloss": "指向",
+      "first_ch": 1
+    },
+    {
+      "word": "refer to",
+      "gloss": "查阅",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,1664 @@
+{
+  "file": "092_悬疑_第七考场那天.md",
+  "book_id": "lilinji_dbd8b25593059c82",
+  "book_title": "高中英语词汇高一版",
+  "novel_title": "第七考场那天",
+  "genre": "悬疑",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "悬疑题材，围绕34个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": true,
+          "mark": "【beaver 海狸】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": true,
+          "mark": "【clinic 临床】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": true,
+          "mark": "【coffin 棺材】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": true,
+          "mark": "【county 郡】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": true,
+          "mark": "【easter 复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": true,
+          "mark": "【ending 结局】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": true,
+          "mark": "【garlic 大蒜】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": true,
+          "mark": "【greece 希腊】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": true,
+          "mark": "【helmet 钢盔】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": true,
+          "mark": "【hostel 旅社】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": true,
+          "mark": "【inject 注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【injure 伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": true,
+          "mark": "【labour 工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": true,
+          "mark": "【lawyer 律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": true,
+          "mark": "【loudly 大声地】"
+        },
+        {
+          "word": "mascot",
+          "gloss": "吉祥物",
+          "first": true,
+          "mark": "【mascot 吉祥物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": true,
+          "mark": "【mexico 墨西哥】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": true,
+          "mark": "【mutton 羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": true,
+          "mark": "【nephew 侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": true,
+          "mark": "【oxygen 氧气】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": true,
+          "mark": "【peanut 花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": true,
+          "mark": "【petrol 汽油】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": true,
+          "mark": "【pigeon 鸽子】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": true,
+          "mark": "【abacus 算盘】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": true,
+          "mark": "【cookie 饼干】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": true,
+          "mark": "【helper 助手】"
+        },
+        {
+          "word": "lyrics",
+          "gloss": "歌词",
+          "first": true,
+          "mark": "【lyrics 歌词】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": true,
+          "mark": "【phrase 短语】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "lyrics",
+          "gloss": "歌词",
+          "first": false,
+          "mark": "lyrics【歌词】"
+        },
+        {
+          "word": "mascot",
+          "gloss": "吉祥物",
+          "first": false,
+          "mark": "mascot【吉祥物】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "lyrics",
+          "gloss": "歌词",
+          "first": false,
+          "mark": "lyrics【歌词】"
+        },
+        {
+          "word": "mascot",
+          "gloss": "吉祥物",
+          "first": false,
+          "mark": "mascot【吉祥物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "lyrics",
+          "gloss": "歌词",
+          "first": false,
+          "mark": "lyrics【歌词】"
+        },
+        {
+          "word": "mascot",
+          "gloss": "吉祥物",
+          "first": false,
+          "mark": "mascot【吉祥物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "lyrics",
+          "gloss": "歌词",
+          "first": false,
+          "mark": "lyrics【歌词】"
+        },
+        {
+          "word": "mascot",
+          "gloss": "吉祥物",
+          "first": false,
+          "mark": "mascot【吉祥物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "loudly",
+          "gloss": "大声地",
+          "first": false,
+          "mark": "loudly【大声地】"
+        },
+        {
+          "word": "lyrics",
+          "gloss": "歌词",
+          "first": false,
+          "mark": "lyrics【歌词】"
+        },
+        {
+          "word": "mascot",
+          "gloss": "吉祥物",
+          "first": false,
+          "mark": "mascot【吉祥物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "labour",
+          "gloss": "工党",
+          "first": false,
+          "mark": "labour【工党】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "lyrics",
+          "gloss": "歌词",
+          "first": false,
+          "mark": "lyrics【歌词】"
+        },
+        {
+          "word": "mascot",
+          "gloss": "吉祥物",
+          "first": false,
+          "mark": "mascot【吉祥物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "mutton",
+          "gloss": "羊肉",
+          "first": false,
+          "mark": "mutton【羊肉】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "peanut",
+          "gloss": "花生",
+          "first": false,
+          "mark": "peanut【花生】"
+        },
+        {
+          "word": "phrase",
+          "gloss": "短语",
+          "first": false,
+          "mark": "phrase【短语】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "abacus",
+      "gloss": "算盘",
+      "first_ch": 2
+    },
+    {
+      "word": "beaver",
+      "gloss": "海狸",
+      "first_ch": 1
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "clinic",
+      "gloss": "临床",
+      "first_ch": 1
+    },
+    {
+      "word": "coffin",
+      "gloss": "棺材",
+      "first_ch": 1
+    },
+    {
+      "word": "cookie",
+      "gloss": "饼干",
+      "first_ch": 2
+    },
+    {
+      "word": "county",
+      "gloss": "郡",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "easter",
+      "gloss": "复活节",
+      "first_ch": 1
+    },
+    {
+      "word": "ending",
+      "gloss": "结局",
+      "first_ch": 1
+    },
+    {
+      "word": "garlic",
+      "gloss": "大蒜",
+      "first_ch": 1
+    },
+    {
+      "word": "greece",
+      "gloss": "希腊",
+      "first_ch": 1
+    },
+    {
+      "word": "helmet",
+      "gloss": "钢盔",
+      "first_ch": 1
+    },
+    {
+      "word": "helper",
+      "gloss": "助手",
+      "first_ch": 2
+    },
+    {
+      "word": "hostel",
+      "gloss": "旅社",
+      "first_ch": 1
+    },
+    {
+      "word": "inject",
+      "gloss": "注入",
+      "first_ch": 1
+    },
+    {
+      "word": "injure",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 1
+    },
+    {
+      "word": "labour",
+      "gloss": "工党",
+      "first_ch": 1
+    },
+    {
+      "word": "lawyer",
+      "gloss": "律师",
+      "first_ch": 1
+    },
+    {
+      "word": "loudly",
+      "gloss": "大声地",
+      "first_ch": 1
+    },
+    {
+      "word": "lyrics",
+      "gloss": "歌词",
+      "first_ch": 2
+    },
+    {
+      "word": "mascot",
+      "gloss": "吉祥物",
+      "first_ch": 1
+    },
+    {
+      "word": "mexico",
+      "gloss": "墨西哥",
+      "first_ch": 1
+    },
+    {
+      "word": "mutton",
+      "gloss": "羊肉",
+      "first_ch": 1
+    },
+    {
+      "word": "nephew",
+      "gloss": "侄子",
+      "first_ch": 1
+    },
+    {
+      "word": "oxygen",
+      "gloss": "氧气",
+      "first_ch": 1
+    },
+    {
+      "word": "peanut",
+      "gloss": "花生",
+      "first_ch": 1
+    },
+    {
+      "word": "petrol",
+      "gloss": "汽油",
+      "first_ch": 1
+    },
+    {
+      "word": "phrase",
+      "gloss": "短语",
+      "first_ch": 2
+    },
+    {
+      "word": "pigeon",
+      "gloss": "鸽子",
+      "first_ch": 1
+    }
+  ]
+}

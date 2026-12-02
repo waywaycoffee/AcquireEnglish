@@ -1,0 +1,536 @@
+{
+  "file": "043_校园_同桌三分钟.md",
+  "book_id": "lilinji_4eaab380528ab85b",
+  "book_title": "新概念英语青少版入门级A",
+  "novel_title": "同桌三分钟",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 10,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕10个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 8,
+      "words": [
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": true,
+          "mark": "【pizza 比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": true,
+          "mark": "【salad 色拉】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": true,
+          "mark": "【tomato 番茄】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": true,
+          "mark": "【window 窗】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": true,
+          "mark": "【postman 邮递员】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": true,
+          "mark": "【teacher 教师】"
+        },
+        {
+          "word": "pencil case",
+          "gloss": "铅笔盒",
+          "first": true,
+          "mark": "【pencil case 铅笔盒】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 8,
+      "words": [
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": true,
+          "mark": "【panda 熊猫】"
+        },
+        {
+          "word": "xylophone",
+          "gloss": "木琴",
+          "first": true,
+          "mark": "【xylophone 木琴】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "xylophone",
+          "gloss": "木琴",
+          "first": false,
+          "mark": "xylophone【木琴】"
+        },
+        {
+          "word": "pencil case",
+          "gloss": "铅笔盒",
+          "first": false,
+          "mark": "pencil case【铅笔盒】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "xylophone",
+          "gloss": "木琴",
+          "first": false,
+          "mark": "xylophone【木琴】"
+        },
+        {
+          "word": "pencil case",
+          "gloss": "铅笔盒",
+          "first": false,
+          "mark": "pencil case【铅笔盒】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "xylophone",
+          "gloss": "木琴",
+          "first": false,
+          "mark": "xylophone【木琴】"
+        },
+        {
+          "word": "pencil case",
+          "gloss": "铅笔盒",
+          "first": false,
+          "mark": "pencil case【铅笔盒】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "xylophone",
+          "gloss": "木琴",
+          "first": false,
+          "mark": "xylophone【木琴】"
+        },
+        {
+          "word": "pencil case",
+          "gloss": "铅笔盒",
+          "first": false,
+          "mark": "pencil case【铅笔盒】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "teacher",
+          "gloss": "教师",
+          "first": false,
+          "mark": "teacher【教师】"
+        },
+        {
+          "word": "xylophone",
+          "gloss": "木琴",
+          "first": false,
+          "mark": "xylophone【木琴】"
+        },
+        {
+          "word": "pencil case",
+          "gloss": "铅笔盒",
+          "first": false,
+          "mark": "pencil case【铅笔盒】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "panda",
+          "gloss": "熊猫",
+          "first": false,
+          "mark": "panda【熊猫】"
+        },
+        {
+          "word": "pizza",
+          "gloss": "比萨饼",
+          "first": false,
+          "mark": "pizza【比萨饼】"
+        },
+        {
+          "word": "salad",
+          "gloss": "色拉",
+          "first": false,
+          "mark": "salad【色拉】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "tomato",
+          "gloss": "番茄",
+          "first": false,
+          "mark": "tomato【番茄】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "postman",
+          "gloss": "邮递员",
+          "first": false,
+          "mark": "postman【邮递员】"
+        },
+        {
+          "word": "xylophone",
+          "gloss": "木琴",
+          "first": false,
+          "mark": "xylophone【木琴】"
+        },
+        {
+          "word": "pencil case",
+          "gloss": "铅笔盒",
+          "first": false,
+          "mark": "pencil case【铅笔盒】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "panda",
+      "gloss": "熊猫",
+      "first_ch": 2
+    },
+    {
+      "word": "pizza",
+      "gloss": "比萨饼",
+      "first_ch": 1
+    },
+    {
+      "word": "salad",
+      "gloss": "色拉",
+      "first_ch": 1
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 1
+    },
+    {
+      "word": "tomato",
+      "gloss": "番茄",
+      "first_ch": 1
+    },
+    {
+      "word": "window",
+      "gloss": "窗",
+      "first_ch": 1
+    },
+    {
+      "word": "postman",
+      "gloss": "邮递员",
+      "first_ch": 1
+    },
+    {
+      "word": "teacher",
+      "gloss": "教师",
+      "first_ch": 1
+    },
+    {
+      "word": "xylophone",
+      "gloss": "木琴",
+      "first_ch": 2
+    },
+    {
+      "word": "pencil case",
+      "gloss": "铅笔盒",
+      "first_ch": 1
+    }
+  ]
+}

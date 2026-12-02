@@ -1,0 +1,2745 @@
+{
+  "file": "076_商战_样品之外.md",
+  "book_id": "lilinji_b1aa8ce2a1543c17",
+  "book_title": "英语专业八级大纲词汇",
+  "novel_title": "样品之外",
+  "genre": "商战",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "商战题材，围绕57个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": true,
+          "mark": "【abound 富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": true,
+          "mark": "【acumen 聪明】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": true,
+          "mark": "【adverb 副词】"
+        },
+        {
+          "word": "afresh",
+          "gloss": "重新",
+          "first": true,
+          "mark": "【afresh 重新】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "airily",
+          "gloss": "轻盈地",
+          "first": true,
+          "mark": "【airily 轻盈地】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": true,
+          "mark": "【almond 扁桃仁】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": true,
+          "mark": "【amidst 在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": true,
+          "mark": "【ampere 安培】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": true,
+          "mark": "【anemia 贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": true,
+          "mark": "【arabia 阿拉伯半岛】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": true,
+          "mark": "【archer 弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": true,
+          "mark": "【armada 无敌舰队】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": true,
+          "mark": "【asthma 哮喘】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": true,
+          "mark": "【bakery 面包店】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": true,
+          "mark": "【banish 放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": true,
+          "mark": "【banter 无恶意的玩笑】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": true,
+          "mark": "【barley 大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": true,
+          "mark": "【basics 基础】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": true,
+          "mark": "【beaker 烧杯】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": true,
+          "mark": "【bishop 主教】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": true,
+          "mark": "【bomber 轰炸机】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": true,
+          "mark": "【brandy 白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": true,
+          "mark": "【brooch 胸针】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": true,
+          "mark": "【brunch 早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": true,
+          "mark": "【buddha 佛陀】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": true,
+          "mark": "【bushel 蒲式耳】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": true,
+          "mark": "【cactus 仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": true,
+          "mark": "【canary 金丝雀】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": true,
+          "mark": "【caviar 鱼子酱】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": true,
+          "mark": "【celery 芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": true,
+          "mark": "【chilli 红辣椒】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": true,
+          "mark": "【chilly 寒冷的】"
+        },
+        {
+          "word": "chubby",
+          "gloss": "圆胖的",
+          "first": true,
+          "mark": "【chubby 圆胖的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": true,
+          "mark": "【clause 条款】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": true,
+          "mark": "【coerce 强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": true,
+          "mark": "【coffin 棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": true,
+          "mark": "【condom 避孕套】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": true,
+          "mark": "【cookie 饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": true,
+          "mark": "【cornea 角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": true,
+          "mark": "【corpse 尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": true,
+          "mark": "【cosmic 宇宙的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": true,
+          "mark": "【abacus 算盘】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": true,
+          "mark": "【armpit 腋窝】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": true,
+          "mark": "【butler 男管家】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": true,
+          "mark": "【cavity 腔】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": true,
+          "mark": "【clinic 临床】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": true,
+          "mark": "【county 郡】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "afresh",
+          "gloss": "重新",
+          "first": false,
+          "mark": "afresh【重新】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "airily",
+          "gloss": "轻盈地",
+          "first": false,
+          "mark": "airily【轻盈地】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "chubby",
+          "gloss": "圆胖的",
+          "first": false,
+          "mark": "chubby【圆胖的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "afresh",
+          "gloss": "重新",
+          "first": false,
+          "mark": "afresh【重新】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "airily",
+          "gloss": "轻盈地",
+          "first": false,
+          "mark": "airily【轻盈地】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "chubby",
+          "gloss": "圆胖的",
+          "first": false,
+          "mark": "chubby【圆胖的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "afresh",
+          "gloss": "重新",
+          "first": false,
+          "mark": "afresh【重新】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "airily",
+          "gloss": "轻盈地",
+          "first": false,
+          "mark": "airily【轻盈地】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "chubby",
+          "gloss": "圆胖的",
+          "first": false,
+          "mark": "chubby【圆胖的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "airily",
+          "gloss": "轻盈地",
+          "first": false,
+          "mark": "airily【轻盈地】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "chubby",
+          "gloss": "圆胖的",
+          "first": false,
+          "mark": "chubby【圆胖的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "afresh",
+          "gloss": "重新",
+          "first": false,
+          "mark": "afresh【重新】"
+        },
+        {
+          "word": "airily",
+          "gloss": "轻盈地",
+          "first": false,
+          "mark": "airily【轻盈地】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "afresh",
+          "gloss": "重新",
+          "first": false,
+          "mark": "afresh【重新】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "beaker",
+          "gloss": "烧杯",
+          "first": false,
+          "mark": "beaker【烧杯】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "caviar",
+          "gloss": "鱼子酱",
+          "first": false,
+          "mark": "caviar【鱼子酱】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "chubby",
+          "gloss": "圆胖的",
+          "first": false,
+          "mark": "chubby【圆胖的】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "afresh",
+          "gloss": "重新",
+          "first": false,
+          "mark": "afresh【重新】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "airily",
+          "gloss": "轻盈地",
+          "first": false,
+          "mark": "airily【轻盈地】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "arabia",
+          "gloss": "阿拉伯半岛",
+          "first": false,
+          "mark": "arabia【阿拉伯半岛】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "basics",
+          "gloss": "基础",
+          "first": false,
+          "mark": "basics【基础】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bomber",
+          "gloss": "轰炸机",
+          "first": false,
+          "mark": "bomber【轰炸机】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "celery",
+          "gloss": "芹菜",
+          "first": false,
+          "mark": "celery【芹菜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilli",
+          "gloss": "红辣椒",
+          "first": false,
+          "mark": "chilli【红辣椒】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "chubby",
+          "gloss": "圆胖的",
+          "first": false,
+          "mark": "chubby【圆胖的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clinic",
+          "gloss": "临床",
+          "first": false,
+          "mark": "clinic【临床】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "abacus",
+      "gloss": "算盘",
+      "first_ch": 2
+    },
+    {
+      "word": "abound",
+      "gloss": "富于",
+      "first_ch": 1
+    },
+    {
+      "word": "acumen",
+      "gloss": "聪明",
+      "first_ch": 1
+    },
+    {
+      "word": "adverb",
+      "gloss": "副词",
+      "first_ch": 1
+    },
+    {
+      "word": "afresh",
+      "gloss": "重新",
+      "first_ch": 1
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "airily",
+      "gloss": "轻盈地",
+      "first_ch": 1
+    },
+    {
+      "word": "almond",
+      "gloss": "扁桃仁",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 2
+    },
+    {
+      "word": "amidst",
+      "gloss": "在",
+      "first_ch": 1
+    },
+    {
+      "word": "ampere",
+      "gloss": "安培",
+      "first_ch": 1
+    },
+    {
+      "word": "anemia",
+      "gloss": "贫血",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "arabia",
+      "gloss": "阿拉伯半岛",
+      "first_ch": 1
+    },
+    {
+      "word": "archer",
+      "gloss": "弓箭手",
+      "first_ch": 1
+    },
+    {
+      "word": "armada",
+      "gloss": "无敌舰队",
+      "first_ch": 1
+    },
+    {
+      "word": "armpit",
+      "gloss": "腋窝",
+      "first_ch": 2
+    },
+    {
+      "word": "asthma",
+      "gloss": "哮喘",
+      "first_ch": 1
+    },
+    {
+      "word": "bakery",
+      "gloss": "面包店",
+      "first_ch": 1
+    },
+    {
+      "word": "banish",
+      "gloss": "放逐",
+      "first_ch": 1
+    },
+    {
+      "word": "banter",
+      "gloss": "无恶意的玩笑",
+      "first_ch": 1
+    },
+    {
+      "word": "barley",
+      "gloss": "大麦",
+      "first_ch": 1
+    },
+    {
+      "word": "basics",
+      "gloss": "基础",
+      "first_ch": 1
+    },
+    {
+      "word": "beaker",
+      "gloss": "烧杯",
+      "first_ch": 1
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 2
+    },
+    {
+      "word": "bishop",
+      "gloss": "主教",
+      "first_ch": 1
+    },
+    {
+      "word": "bomber",
+      "gloss": "轰炸机",
+      "first_ch": 1
+    },
+    {
+      "word": "brandy",
+      "gloss": "白兰地酒",
+      "first_ch": 1
+    },
+    {
+      "word": "brooch",
+      "gloss": "胸针",
+      "first_ch": 1
+    },
+    {
+      "word": "brunch",
+      "gloss": "早午餐",
+      "first_ch": 1
+    },
+    {
+      "word": "buddha",
+      "gloss": "佛陀",
+      "first_ch": 1
+    },
+    {
+      "word": "bushel",
+      "gloss": "蒲式耳",
+      "first_ch": 1
+    },
+    {
+      "word": "butler",
+      "gloss": "男管家",
+      "first_ch": 2
+    },
+    {
+      "word": "cactus",
+      "gloss": "仙人掌",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "canary",
+      "gloss": "金丝雀",
+      "first_ch": 1
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 1
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "caviar",
+      "gloss": "鱼子酱",
+      "first_ch": 1
+    },
+    {
+      "word": "cavity",
+      "gloss": "腔",
+      "first_ch": 2
+    },
+    {
+      "word": "celery",
+      "gloss": "芹菜",
+      "first_ch": 1
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "chilli",
+      "gloss": "红辣椒",
+      "first_ch": 1
+    },
+    {
+      "word": "chilly",
+      "gloss": "寒冷的",
+      "first_ch": 1
+    },
+    {
+      "word": "chubby",
+      "gloss": "圆胖的",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "clause",
+      "gloss": "条款",
+      "first_ch": 1
+    },
+    {
+      "word": "clinic",
+      "gloss": "临床",
+      "first_ch": 2
+    },
+    {
+      "word": "coerce",
+      "gloss": "强制",
+      "first_ch": 1
+    },
+    {
+      "word": "coffin",
+      "gloss": "棺材",
+      "first_ch": 1
+    },
+    {
+      "word": "condom",
+      "gloss": "避孕套",
+      "first_ch": 1
+    },
+    {
+      "word": "cookie",
+      "gloss": "饼干",
+      "first_ch": 1
+    },
+    {
+      "word": "cornea",
+      "gloss": "角膜",
+      "first_ch": 1
+    },
+    {
+      "word": "corpse",
+      "gloss": "尸体",
+      "first_ch": 1
+    },
+    {
+      "word": "cosmic",
+      "gloss": "宇宙的",
+      "first_ch": 1
+    },
+    {
+      "word": "county",
+      "gloss": "郡",
+      "first_ch": 2
+    }
+  ]
+}

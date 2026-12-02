@@ -1,0 +1,583 @@
+{
+  "file": "090_校园_晚自习三分钟.md",
+  "book_id": "lilinji_d93ae7f30cfd4c5c",
+  "book_title": "新概念英语青少版入门级B",
+  "novel_title": "晚自习三分钟",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": true,
+          "mark": "【jeans 牛仔裤】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": true,
+          "mark": "【river 河】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": true,
+          "mark": "【potato 土豆】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": true,
+          "mark": "【biscuit 小点心】"
+        },
+        {
+          "word": "frisbee",
+          "gloss": "飞盘",
+          "first": true,
+          "mark": "【frisbee 飞盘】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": true,
+          "mark": "【trousers 裤子】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": true,
+          "mark": "【afternoon 午后】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": true,
+          "mark": "【strawberry 草莓】"
+        },
+        {
+          "word": "dining room",
+          "gloss": "饭厅",
+          "first": true,
+          "mark": "【dining room 饭厅】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": true,
+          "mark": "【food 食物】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": true,
+          "mark": "【spaceship 宇宙飞船】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "frisbee",
+          "gloss": "飞盘",
+          "first": false,
+          "mark": "frisbee【飞盘】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "dining room",
+          "gloss": "饭厅",
+          "first": false,
+          "mark": "dining room【饭厅】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "frisbee",
+          "gloss": "飞盘",
+          "first": false,
+          "mark": "frisbee【飞盘】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "frisbee",
+          "gloss": "飞盘",
+          "first": false,
+          "mark": "frisbee【飞盘】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "dining room",
+          "gloss": "饭厅",
+          "first": false,
+          "mark": "dining room【饭厅】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "frisbee",
+          "gloss": "飞盘",
+          "first": false,
+          "mark": "frisbee【飞盘】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "dining room",
+          "gloss": "饭厅",
+          "first": false,
+          "mark": "dining room【饭厅】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "dining room",
+          "gloss": "饭厅",
+          "first": false,
+          "mark": "dining room【饭厅】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "frisbee",
+          "gloss": "飞盘",
+          "first": false,
+          "mark": "frisbee【飞盘】"
+        },
+        {
+          "word": "afternoon",
+          "gloss": "午后",
+          "first": false,
+          "mark": "afternoon【午后】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "dining room",
+          "gloss": "饭厅",
+          "first": false,
+          "mark": "dining room【饭厅】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "food",
+          "gloss": "食物",
+          "first": false,
+          "mark": "food【食物】"
+        },
+        {
+          "word": "jeans",
+          "gloss": "牛仔裤",
+          "first": false,
+          "mark": "jeans【牛仔裤】"
+        },
+        {
+          "word": "river",
+          "gloss": "河",
+          "first": false,
+          "mark": "river【河】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "biscuit",
+          "gloss": "小点心",
+          "first": false,
+          "mark": "biscuit【小点心】"
+        },
+        {
+          "word": "frisbee",
+          "gloss": "飞盘",
+          "first": false,
+          "mark": "frisbee【飞盘】"
+        },
+        {
+          "word": "trousers",
+          "gloss": "裤子",
+          "first": false,
+          "mark": "trousers【裤子】"
+        },
+        {
+          "word": "spaceship",
+          "gloss": "宇宙飞船",
+          "first": false,
+          "mark": "spaceship【宇宙飞船】"
+        },
+        {
+          "word": "strawberry",
+          "gloss": "草莓",
+          "first": false,
+          "mark": "strawberry【草莓】"
+        },
+        {
+          "word": "dining room",
+          "gloss": "饭厅",
+          "first": false,
+          "mark": "dining room【饭厅】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "food",
+      "gloss": "食物",
+      "first_ch": 2
+    },
+    {
+      "word": "jeans",
+      "gloss": "牛仔裤",
+      "first_ch": 1
+    },
+    {
+      "word": "river",
+      "gloss": "河",
+      "first_ch": 1
+    },
+    {
+      "word": "potato",
+      "gloss": "土豆",
+      "first_ch": 1
+    },
+    {
+      "word": "biscuit",
+      "gloss": "小点心",
+      "first_ch": 1
+    },
+    {
+      "word": "frisbee",
+      "gloss": "飞盘",
+      "first_ch": 1
+    },
+    {
+      "word": "trousers",
+      "gloss": "裤子",
+      "first_ch": 1
+    },
+    {
+      "word": "afternoon",
+      "gloss": "午后",
+      "first_ch": 1
+    },
+    {
+      "word": "spaceship",
+      "gloss": "宇宙飞船",
+      "first_ch": 2
+    },
+    {
+      "word": "strawberry",
+      "gloss": "草莓",
+      "first_ch": 1
+    },
+    {
+      "word": "dining room",
+      "gloss": "饭厅",
+      "first_ch": 1
+    }
+  ]
+}

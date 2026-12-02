@@ -1,0 +1,2181 @@
+{
+  "file": "069_职场_试用期三分钟.md",
+  "book_id": "lilinji_8f5bbc12e12b1093",
+  "book_title": "医学英语词汇",
+  "novel_title": "试用期三分钟",
+  "genre": "职场",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "职场题材，围绕45个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": true,
+          "mark": "【acetic 醋的】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": true,
+          "mark": "【acetyl 乙酰】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": true,
+          "mark": "【acinar 腺泡的】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": true,
+          "mark": "【acumen 聪明】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": true,
+          "mark": "【adnexa 附件】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": true,
+          "mark": "【aerobe 需氧菌】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": true,
+          "mark": "【ainhum 阿洪病】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": true,
+          "mark": "【almond 扁桃仁】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": true,
+          "mark": "【amnion 羊膜】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": true,
+          "mark": "【anemia 贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "anoxia",
+          "gloss": "缺氧症",
+          "first": true,
+          "mark": "【anoxia 缺氧症】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": true,
+          "mark": "【anoxic 缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": true,
+          "mark": "【antral 窦的】"
+        },
+        {
+          "word": "anuria",
+          "gloss": "无尿",
+          "first": true,
+          "mark": "【anuria 无尿】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": true,
+          "mark": "【aortic 大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": true,
+          "mark": "【armpit 腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": true,
+          "mark": "【asthma 哮喘】"
+        },
+        {
+          "word": "atonic",
+          "gloss": "无口音的",
+          "first": true,
+          "mark": "【atonic 无口音的】"
+        },
+        {
+          "word": "atoxic",
+          "gloss": "非毒的",
+          "first": true,
+          "mark": "【atoxic 非毒的】"
+        },
+        {
+          "word": "atrial",
+          "gloss": "心房的",
+          "first": true,
+          "mark": "【atrial 心房的】"
+        },
+        {
+          "word": "bezoar",
+          "gloss": "胃石",
+          "first": true,
+          "mark": "【bezoar 胃石】"
+        },
+        {
+          "word": "biogas",
+          "gloss": "生物气",
+          "first": true,
+          "mark": "【biogas 生物气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "capsid",
+          "gloss": "衣壳",
+          "first": true,
+          "mark": "【capsid 衣壳】"
+        },
+        {
+          "word": "cardia",
+          "gloss": "贲门",
+          "first": true,
+          "mark": "【cardia 贲门】"
+        },
+        {
+          "word": "carpus",
+          "gloss": "手腕子",
+          "first": true,
+          "mark": "【carpus 手腕子】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": true,
+          "mark": "【cavity 腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": true,
+          "mark": "【cervix 子宫颈】"
+        },
+        {
+          "word": "chorea",
+          "gloss": "舞蹈病",
+          "first": true,
+          "mark": "【chorea 舞蹈病】"
+        },
+        {
+          "word": "cilium",
+          "gloss": "纤毛",
+          "first": true,
+          "mark": "【cilium 纤毛】"
+        },
+        {
+          "word": "clonus",
+          "gloss": "阵挛",
+          "first": true,
+          "mark": "【clonus 阵挛】"
+        },
+        {
+          "word": "coccyx",
+          "gloss": "尾骨",
+          "first": true,
+          "mark": "【coccyx 尾骨】"
+        },
+        {
+          "word": "coitus",
+          "gloss": "性交",
+          "first": true,
+          "mark": "【coitus 性交】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": true,
+          "mark": "【cornea 角膜】"
+        },
+        {
+          "word": "coryza",
+          "gloss": "鼻炎",
+          "first": true,
+          "mark": "【coryza 鼻炎】"
+        },
+        {
+          "word": "cowpox",
+          "gloss": "牛痘",
+          "first": true,
+          "mark": "【cowpox 牛痘】"
+        },
+        {
+          "word": "cresol",
+          "gloss": "甲酚",
+          "first": true,
+          "mark": "【cresol 甲酚】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": true,
+          "mark": "【abound 富于】"
+        },
+        {
+          "word": "allele",
+          "gloss": "等位基因",
+          "first": true,
+          "mark": "【allele 等位基因】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": true,
+          "mark": "【antrum 腔】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": true,
+          "mark": "【barium 钡】"
+        },
+        {
+          "word": "casein",
+          "gloss": "酪蛋白",
+          "first": true,
+          "mark": "【casein 酪蛋白】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": true,
+          "mark": "【condom 避孕套】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anoxia",
+          "gloss": "缺氧症",
+          "first": false,
+          "mark": "anoxia【缺氧症】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "atonic",
+          "gloss": "无口音的",
+          "first": false,
+          "mark": "atonic【无口音的】"
+        },
+        {
+          "word": "atoxic",
+          "gloss": "非毒的",
+          "first": false,
+          "mark": "atoxic【非毒的】"
+        },
+        {
+          "word": "atrial",
+          "gloss": "心房的",
+          "first": false,
+          "mark": "atrial【心房的】"
+        },
+        {
+          "word": "biogas",
+          "gloss": "生物气",
+          "first": false,
+          "mark": "biogas【生物气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "capsid",
+          "gloss": "衣壳",
+          "first": false,
+          "mark": "capsid【衣壳】"
+        },
+        {
+          "word": "cardia",
+          "gloss": "贲门",
+          "first": false,
+          "mark": "cardia【贲门】"
+        },
+        {
+          "word": "carpus",
+          "gloss": "手腕子",
+          "first": false,
+          "mark": "carpus【手腕子】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "chorea",
+          "gloss": "舞蹈病",
+          "first": false,
+          "mark": "chorea【舞蹈病】"
+        },
+        {
+          "word": "cilium",
+          "gloss": "纤毛",
+          "first": false,
+          "mark": "cilium【纤毛】"
+        },
+        {
+          "word": "clonus",
+          "gloss": "阵挛",
+          "first": false,
+          "mark": "clonus【阵挛】"
+        },
+        {
+          "word": "coccyx",
+          "gloss": "尾骨",
+          "first": false,
+          "mark": "coccyx【尾骨】"
+        },
+        {
+          "word": "coitus",
+          "gloss": "性交",
+          "first": false,
+          "mark": "coitus【性交】"
+        },
+        {
+          "word": "coryza",
+          "gloss": "鼻炎",
+          "first": false,
+          "mark": "coryza【鼻炎】"
+        },
+        {
+          "word": "cowpox",
+          "gloss": "牛痘",
+          "first": false,
+          "mark": "cowpox【牛痘】"
+        },
+        {
+          "word": "cresol",
+          "gloss": "甲酚",
+          "first": false,
+          "mark": "cresol【甲酚】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "allele",
+          "gloss": "等位基因",
+          "first": false,
+          "mark": "allele【等位基因】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anoxia",
+          "gloss": "缺氧症",
+          "first": false,
+          "mark": "anoxia【缺氧症】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "anuria",
+          "gloss": "无尿",
+          "first": false,
+          "mark": "anuria【无尿】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "atonic",
+          "gloss": "无口音的",
+          "first": false,
+          "mark": "atonic【无口音的】"
+        },
+        {
+          "word": "atoxic",
+          "gloss": "非毒的",
+          "first": false,
+          "mark": "atoxic【非毒的】"
+        },
+        {
+          "word": "atrial",
+          "gloss": "心房的",
+          "first": false,
+          "mark": "atrial【心房的】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "bezoar",
+          "gloss": "胃石",
+          "first": false,
+          "mark": "bezoar【胃石】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "capsid",
+          "gloss": "衣壳",
+          "first": false,
+          "mark": "capsid【衣壳】"
+        },
+        {
+          "word": "cardia",
+          "gloss": "贲门",
+          "first": false,
+          "mark": "cardia【贲门】"
+        },
+        {
+          "word": "carpus",
+          "gloss": "手腕子",
+          "first": false,
+          "mark": "carpus【手腕子】"
+        },
+        {
+          "word": "casein",
+          "gloss": "酪蛋白",
+          "first": false,
+          "mark": "casein【酪蛋白】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "chorea",
+          "gloss": "舞蹈病",
+          "first": false,
+          "mark": "chorea【舞蹈病】"
+        },
+        {
+          "word": "cilium",
+          "gloss": "纤毛",
+          "first": false,
+          "mark": "cilium【纤毛】"
+        },
+        {
+          "word": "clonus",
+          "gloss": "阵挛",
+          "first": false,
+          "mark": "clonus【阵挛】"
+        },
+        {
+          "word": "coccyx",
+          "gloss": "尾骨",
+          "first": false,
+          "mark": "coccyx【尾骨】"
+        },
+        {
+          "word": "coitus",
+          "gloss": "性交",
+          "first": false,
+          "mark": "coitus【性交】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "cowpox",
+          "gloss": "牛痘",
+          "first": false,
+          "mark": "cowpox【牛痘】"
+        },
+        {
+          "word": "cresol",
+          "gloss": "甲酚",
+          "first": false,
+          "mark": "cresol【甲酚】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "allele",
+          "gloss": "等位基因",
+          "first": false,
+          "mark": "allele【等位基因】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anoxia",
+          "gloss": "缺氧症",
+          "first": false,
+          "mark": "anoxia【缺氧症】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "anuria",
+          "gloss": "无尿",
+          "first": false,
+          "mark": "anuria【无尿】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "atonic",
+          "gloss": "无口音的",
+          "first": false,
+          "mark": "atonic【无口音的】"
+        },
+        {
+          "word": "atoxic",
+          "gloss": "非毒的",
+          "first": false,
+          "mark": "atoxic【非毒的】"
+        },
+        {
+          "word": "atrial",
+          "gloss": "心房的",
+          "first": false,
+          "mark": "atrial【心房的】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "bezoar",
+          "gloss": "胃石",
+          "first": false,
+          "mark": "bezoar【胃石】"
+        },
+        {
+          "word": "biogas",
+          "gloss": "生物气",
+          "first": false,
+          "mark": "biogas【生物气】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "capsid",
+          "gloss": "衣壳",
+          "first": false,
+          "mark": "capsid【衣壳】"
+        },
+        {
+          "word": "cardia",
+          "gloss": "贲门",
+          "first": false,
+          "mark": "cardia【贲门】"
+        },
+        {
+          "word": "carpus",
+          "gloss": "手腕子",
+          "first": false,
+          "mark": "carpus【手腕子】"
+        },
+        {
+          "word": "casein",
+          "gloss": "酪蛋白",
+          "first": false,
+          "mark": "casein【酪蛋白】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "cilium",
+          "gloss": "纤毛",
+          "first": false,
+          "mark": "cilium【纤毛】"
+        },
+        {
+          "word": "clonus",
+          "gloss": "阵挛",
+          "first": false,
+          "mark": "clonus【阵挛】"
+        },
+        {
+          "word": "coccyx",
+          "gloss": "尾骨",
+          "first": false,
+          "mark": "coccyx【尾骨】"
+        },
+        {
+          "word": "coitus",
+          "gloss": "性交",
+          "first": false,
+          "mark": "coitus【性交】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "coryza",
+          "gloss": "鼻炎",
+          "first": false,
+          "mark": "coryza【鼻炎】"
+        },
+        {
+          "word": "cresol",
+          "gloss": "甲酚",
+          "first": false,
+          "mark": "cresol【甲酚】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "allele",
+          "gloss": "等位基因",
+          "first": false,
+          "mark": "allele【等位基因】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "anoxia",
+          "gloss": "缺氧症",
+          "first": false,
+          "mark": "anoxia【缺氧症】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "anuria",
+          "gloss": "无尿",
+          "first": false,
+          "mark": "anuria【无尿】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "atonic",
+          "gloss": "无口音的",
+          "first": false,
+          "mark": "atonic【无口音的】"
+        },
+        {
+          "word": "atoxic",
+          "gloss": "非毒的",
+          "first": false,
+          "mark": "atoxic【非毒的】"
+        },
+        {
+          "word": "atrial",
+          "gloss": "心房的",
+          "first": false,
+          "mark": "atrial【心房的】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "bezoar",
+          "gloss": "胃石",
+          "first": false,
+          "mark": "bezoar【胃石】"
+        },
+        {
+          "word": "biogas",
+          "gloss": "生物气",
+          "first": false,
+          "mark": "biogas【生物气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "capsid",
+          "gloss": "衣壳",
+          "first": false,
+          "mark": "capsid【衣壳】"
+        },
+        {
+          "word": "cardia",
+          "gloss": "贲门",
+          "first": false,
+          "mark": "cardia【贲门】"
+        },
+        {
+          "word": "carpus",
+          "gloss": "手腕子",
+          "first": false,
+          "mark": "carpus【手腕子】"
+        },
+        {
+          "word": "casein",
+          "gloss": "酪蛋白",
+          "first": false,
+          "mark": "casein【酪蛋白】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "chorea",
+          "gloss": "舞蹈病",
+          "first": false,
+          "mark": "chorea【舞蹈病】"
+        },
+        {
+          "word": "clonus",
+          "gloss": "阵挛",
+          "first": false,
+          "mark": "clonus【阵挛】"
+        },
+        {
+          "word": "coccyx",
+          "gloss": "尾骨",
+          "first": false,
+          "mark": "coccyx【尾骨】"
+        },
+        {
+          "word": "coitus",
+          "gloss": "性交",
+          "first": false,
+          "mark": "coitus【性交】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "coryza",
+          "gloss": "鼻炎",
+          "first": false,
+          "mark": "coryza【鼻炎】"
+        },
+        {
+          "word": "cowpox",
+          "gloss": "牛痘",
+          "first": false,
+          "mark": "cowpox【牛痘】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "allele",
+          "gloss": "等位基因",
+          "first": false,
+          "mark": "allele【等位基因】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "anuria",
+          "gloss": "无尿",
+          "first": false,
+          "mark": "anuria【无尿】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "atoxic",
+          "gloss": "非毒的",
+          "first": false,
+          "mark": "atoxic【非毒的】"
+        },
+        {
+          "word": "atrial",
+          "gloss": "心房的",
+          "first": false,
+          "mark": "atrial【心房的】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "bezoar",
+          "gloss": "胃石",
+          "first": false,
+          "mark": "bezoar【胃石】"
+        },
+        {
+          "word": "biogas",
+          "gloss": "生物气",
+          "first": false,
+          "mark": "biogas【生物气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cardia",
+          "gloss": "贲门",
+          "first": false,
+          "mark": "cardia【贲门】"
+        },
+        {
+          "word": "carpus",
+          "gloss": "手腕子",
+          "first": false,
+          "mark": "carpus【手腕子】"
+        },
+        {
+          "word": "casein",
+          "gloss": "酪蛋白",
+          "first": false,
+          "mark": "casein【酪蛋白】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "chorea",
+          "gloss": "舞蹈病",
+          "first": false,
+          "mark": "chorea【舞蹈病】"
+        },
+        {
+          "word": "cilium",
+          "gloss": "纤毛",
+          "first": false,
+          "mark": "cilium【纤毛】"
+        },
+        {
+          "word": "coccyx",
+          "gloss": "尾骨",
+          "first": false,
+          "mark": "coccyx【尾骨】"
+        },
+        {
+          "word": "coitus",
+          "gloss": "性交",
+          "first": false,
+          "mark": "coitus【性交】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "coryza",
+          "gloss": "鼻炎",
+          "first": false,
+          "mark": "coryza【鼻炎】"
+        },
+        {
+          "word": "cowpox",
+          "gloss": "牛痘",
+          "first": false,
+          "mark": "cowpox【牛痘】"
+        },
+        {
+          "word": "cresol",
+          "gloss": "甲酚",
+          "first": false,
+          "mark": "cresol【甲酚】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "ainhum",
+          "gloss": "阿洪病",
+          "first": false,
+          "mark": "ainhum【阿洪病】"
+        },
+        {
+          "word": "allele",
+          "gloss": "等位基因",
+          "first": false,
+          "mark": "allele【等位基因】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anoxia",
+          "gloss": "缺氧症",
+          "first": false,
+          "mark": "anoxia【缺氧症】"
+        },
+        {
+          "word": "antral",
+          "gloss": "窦的",
+          "first": false,
+          "mark": "antral【窦的】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "anuria",
+          "gloss": "无尿",
+          "first": false,
+          "mark": "anuria【无尿】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "atonic",
+          "gloss": "无口音的",
+          "first": false,
+          "mark": "atonic【无口音的】"
+        },
+        {
+          "word": "atrial",
+          "gloss": "心房的",
+          "first": false,
+          "mark": "atrial【心房的】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "bezoar",
+          "gloss": "胃石",
+          "first": false,
+          "mark": "bezoar【胃石】"
+        },
+        {
+          "word": "biogas",
+          "gloss": "生物气",
+          "first": false,
+          "mark": "biogas【生物气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "capsid",
+          "gloss": "衣壳",
+          "first": false,
+          "mark": "capsid【衣壳】"
+        },
+        {
+          "word": "carpus",
+          "gloss": "手腕子",
+          "first": false,
+          "mark": "carpus【手腕子】"
+        },
+        {
+          "word": "casein",
+          "gloss": "酪蛋白",
+          "first": false,
+          "mark": "casein【酪蛋白】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "chorea",
+          "gloss": "舞蹈病",
+          "first": false,
+          "mark": "chorea【舞蹈病】"
+        },
+        {
+          "word": "cilium",
+          "gloss": "纤毛",
+          "first": false,
+          "mark": "cilium【纤毛】"
+        },
+        {
+          "word": "clonus",
+          "gloss": "阵挛",
+          "first": false,
+          "mark": "clonus【阵挛】"
+        },
+        {
+          "word": "coitus",
+          "gloss": "性交",
+          "first": false,
+          "mark": "coitus【性交】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "coryza",
+          "gloss": "鼻炎",
+          "first": false,
+          "mark": "coryza【鼻炎】"
+        },
+        {
+          "word": "cowpox",
+          "gloss": "牛痘",
+          "first": false,
+          "mark": "cowpox【牛痘】"
+        },
+        {
+          "word": "cresol",
+          "gloss": "甲酚",
+          "first": false,
+          "mark": "cresol【甲酚】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acetic",
+          "gloss": "醋的",
+          "first": false,
+          "mark": "acetic【醋的】"
+        },
+        {
+          "word": "acetyl",
+          "gloss": "乙酰",
+          "first": false,
+          "mark": "acetyl【乙酰】"
+        },
+        {
+          "word": "acinar",
+          "gloss": "腺泡的",
+          "first": false,
+          "mark": "acinar【腺泡的】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adnexa",
+          "gloss": "附件",
+          "first": false,
+          "mark": "adnexa【附件】"
+        },
+        {
+          "word": "aerobe",
+          "gloss": "需氧菌",
+          "first": false,
+          "mark": "aerobe【需氧菌】"
+        },
+        {
+          "word": "allele",
+          "gloss": "等位基因",
+          "first": false,
+          "mark": "allele【等位基因】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amnion",
+          "gloss": "羊膜",
+          "first": false,
+          "mark": "amnion【羊膜】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anoxia",
+          "gloss": "缺氧症",
+          "first": false,
+          "mark": "anoxia【缺氧症】"
+        },
+        {
+          "word": "anoxic",
+          "gloss": "缺氧的",
+          "first": false,
+          "mark": "anoxic【缺氧的】"
+        },
+        {
+          "word": "antrum",
+          "gloss": "腔",
+          "first": false,
+          "mark": "antrum【腔】"
+        },
+        {
+          "word": "anuria",
+          "gloss": "无尿",
+          "first": false,
+          "mark": "anuria【无尿】"
+        },
+        {
+          "word": "aortic",
+          "gloss": "大动脉的",
+          "first": false,
+          "mark": "aortic【大动脉的】"
+        },
+        {
+          "word": "armpit",
+          "gloss": "腋窝",
+          "first": false,
+          "mark": "armpit【腋窝】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "atonic",
+          "gloss": "无口音的",
+          "first": false,
+          "mark": "atonic【无口音的】"
+        },
+        {
+          "word": "atoxic",
+          "gloss": "非毒的",
+          "first": false,
+          "mark": "atoxic【非毒的】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "bezoar",
+          "gloss": "胃石",
+          "first": false,
+          "mark": "bezoar【胃石】"
+        },
+        {
+          "word": "biogas",
+          "gloss": "生物气",
+          "first": false,
+          "mark": "biogas【生物气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "capsid",
+          "gloss": "衣壳",
+          "first": false,
+          "mark": "capsid【衣壳】"
+        },
+        {
+          "word": "cardia",
+          "gloss": "贲门",
+          "first": false,
+          "mark": "cardia【贲门】"
+        },
+        {
+          "word": "casein",
+          "gloss": "酪蛋白",
+          "first": false,
+          "mark": "casein【酪蛋白】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "chorea",
+          "gloss": "舞蹈病",
+          "first": false,
+          "mark": "chorea【舞蹈病】"
+        },
+        {
+          "word": "cilium",
+          "gloss": "纤毛",
+          "first": false,
+          "mark": "cilium【纤毛】"
+        },
+        {
+          "word": "clonus",
+          "gloss": "阵挛",
+          "first": false,
+          "mark": "clonus【阵挛】"
+        },
+        {
+          "word": "coccyx",
+          "gloss": "尾骨",
+          "first": false,
+          "mark": "coccyx【尾骨】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cornea",
+          "gloss": "角膜",
+          "first": false,
+          "mark": "cornea【角膜】"
+        },
+        {
+          "word": "coryza",
+          "gloss": "鼻炎",
+          "first": false,
+          "mark": "coryza【鼻炎】"
+        },
+        {
+          "word": "cowpox",
+          "gloss": "牛痘",
+          "first": false,
+          "mark": "cowpox【牛痘】"
+        },
+        {
+          "word": "cresol",
+          "gloss": "甲酚",
+          "first": false,
+          "mark": "cresol【甲酚】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "abound",
+      "gloss": "富于",
+      "first_ch": 2
+    },
+    {
+      "word": "acetic",
+      "gloss": "醋的",
+      "first_ch": 1
+    },
+    {
+      "word": "acetyl",
+      "gloss": "乙酰",
+      "first_ch": 1
+    },
+    {
+      "word": "acinar",
+      "gloss": "腺泡的",
+      "first_ch": 1
+    },
+    {
+      "word": "acumen",
+      "gloss": "聪明",
+      "first_ch": 1
+    },
+    {
+      "word": "adnexa",
+      "gloss": "附件",
+      "first_ch": 1
+    },
+    {
+      "word": "aerobe",
+      "gloss": "需氧菌",
+      "first_ch": 1
+    },
+    {
+      "word": "ainhum",
+      "gloss": "阿洪病",
+      "first_ch": 1
+    },
+    {
+      "word": "allele",
+      "gloss": "等位基因",
+      "first_ch": 2
+    },
+    {
+      "word": "almond",
+      "gloss": "扁桃仁",
+      "first_ch": 1
+    },
+    {
+      "word": "amnion",
+      "gloss": "羊膜",
+      "first_ch": 1
+    },
+    {
+      "word": "anemia",
+      "gloss": "贫血",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "anoxia",
+      "gloss": "缺氧症",
+      "first_ch": 1
+    },
+    {
+      "word": "anoxic",
+      "gloss": "缺氧的",
+      "first_ch": 1
+    },
+    {
+      "word": "antral",
+      "gloss": "窦的",
+      "first_ch": 1
+    },
+    {
+      "word": "antrum",
+      "gloss": "腔",
+      "first_ch": 2
+    },
+    {
+      "word": "anuria",
+      "gloss": "无尿",
+      "first_ch": 1
+    },
+    {
+      "word": "aortic",
+      "gloss": "大动脉的",
+      "first_ch": 1
+    },
+    {
+      "word": "armpit",
+      "gloss": "腋窝",
+      "first_ch": 1
+    },
+    {
+      "word": "asthma",
+      "gloss": "哮喘",
+      "first_ch": 1
+    },
+    {
+      "word": "atonic",
+      "gloss": "无口音的",
+      "first_ch": 1
+    },
+    {
+      "word": "atoxic",
+      "gloss": "非毒的",
+      "first_ch": 1
+    },
+    {
+      "word": "atrial",
+      "gloss": "心房的",
+      "first_ch": 1
+    },
+    {
+      "word": "barium",
+      "gloss": "钡",
+      "first_ch": 2
+    },
+    {
+      "word": "bezoar",
+      "gloss": "胃石",
+      "first_ch": 1
+    },
+    {
+      "word": "biogas",
+      "gloss": "生物气",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 1
+    },
+    {
+      "word": "capsid",
+      "gloss": "衣壳",
+      "first_ch": 1
+    },
+    {
+      "word": "cardia",
+      "gloss": "贲门",
+      "first_ch": 1
+    },
+    {
+      "word": "carpus",
+      "gloss": "手腕子",
+      "first_ch": 1
+    },
+    {
+      "word": "casein",
+      "gloss": "酪蛋白",
+      "first_ch": 2
+    },
+    {
+      "word": "cavity",
+      "gloss": "腔",
+      "first_ch": 1
+    },
+    {
+      "word": "cervix",
+      "gloss": "子宫颈",
+      "first_ch": 1
+    },
+    {
+      "word": "chorea",
+      "gloss": "舞蹈病",
+      "first_ch": 1
+    },
+    {
+      "word": "cilium",
+      "gloss": "纤毛",
+      "first_ch": 1
+    },
+    {
+      "word": "clonus",
+      "gloss": "阵挛",
+      "first_ch": 1
+    },
+    {
+      "word": "coccyx",
+      "gloss": "尾骨",
+      "first_ch": 1
+    },
+    {
+      "word": "coitus",
+      "gloss": "性交",
+      "first_ch": 1
+    },
+    {
+      "word": "condom",
+      "gloss": "避孕套",
+      "first_ch": 2
+    },
+    {
+      "word": "cornea",
+      "gloss": "角膜",
+      "first_ch": 1
+    },
+    {
+      "word": "coryza",
+      "gloss": "鼻炎",
+      "first_ch": 1
+    },
+    {
+      "word": "cowpox",
+      "gloss": "牛痘",
+      "first_ch": 1
+    },
+    {
+      "word": "cresol",
+      "gloss": "甲酚",
+      "first_ch": 1
+    }
+  ]
+}

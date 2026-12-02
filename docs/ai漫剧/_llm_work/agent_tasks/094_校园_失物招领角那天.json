@@ -1,0 +1,583 @@
+{
+  "file": "094_校园_失物招领角那天.md",
+  "book_id": "lilinji_e267bdea41cd68ca",
+  "book_title": "新概念英语青少版4A",
+  "novel_title": "失物招领角那天",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": true,
+          "mark": "【lately 近来】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": true,
+          "mark": "【picnic 野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": true,
+          "mark": "【pigeon 鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": true,
+          "mark": "【remind 提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": true,
+          "mark": "【rudely 无礼地】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": true,
+          "mark": "【angrily 愤怒地】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": true,
+          "mark": "【be over 结束了】"
+        },
+        {
+          "word": "dickens",
+          "gloss": "魔鬼",
+          "first": true,
+          "mark": "【dickens 魔鬼】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": true,
+          "mark": "【boxer 拳师】"
+        },
+        {
+          "word": "babysit",
+          "gloss": "照看婴孩",
+          "first": true,
+          "mark": "【babysit 照看婴孩】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "dickens",
+          "gloss": "魔鬼",
+          "first": false,
+          "mark": "dickens【魔鬼】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "babysit",
+          "gloss": "照看婴孩",
+          "first": false,
+          "mark": "babysit【照看婴孩】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "babysit",
+          "gloss": "照看婴孩",
+          "first": false,
+          "mark": "babysit【照看婴孩】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        },
+        {
+          "word": "dickens",
+          "gloss": "魔鬼",
+          "first": false,
+          "mark": "dickens【魔鬼】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "babysit",
+          "gloss": "照看婴孩",
+          "first": false,
+          "mark": "babysit【照看婴孩】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        },
+        {
+          "word": "dickens",
+          "gloss": "魔鬼",
+          "first": false,
+          "mark": "dickens【魔鬼】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "babysit",
+          "gloss": "照看婴孩",
+          "first": false,
+          "mark": "babysit【照看婴孩】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        },
+        {
+          "word": "dickens",
+          "gloss": "魔鬼",
+          "first": false,
+          "mark": "dickens【魔鬼】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "angrily",
+          "gloss": "愤怒地",
+          "first": false,
+          "mark": "angrily【愤怒地】"
+        },
+        {
+          "word": "babysit",
+          "gloss": "照看婴孩",
+          "first": false,
+          "mark": "babysit【照看婴孩】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        },
+        {
+          "word": "dickens",
+          "gloss": "魔鬼",
+          "first": false,
+          "mark": "dickens【魔鬼】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "lately",
+          "gloss": "近来",
+          "first": false,
+          "mark": "lately【近来】"
+        },
+        {
+          "word": "picnic",
+          "gloss": "野餐",
+          "first": false,
+          "mark": "picnic【野餐】"
+        },
+        {
+          "word": "pigeon",
+          "gloss": "鸽子",
+          "first": false,
+          "mark": "pigeon【鸽子】"
+        },
+        {
+          "word": "remind",
+          "gloss": "提醒",
+          "first": false,
+          "mark": "remind【提醒】"
+        },
+        {
+          "word": "rudely",
+          "gloss": "无礼地",
+          "first": false,
+          "mark": "rudely【无礼地】"
+        },
+        {
+          "word": "babysit",
+          "gloss": "照看婴孩",
+          "first": false,
+          "mark": "babysit【照看婴孩】"
+        },
+        {
+          "word": "be over",
+          "gloss": "结束了",
+          "first": false,
+          "mark": "be over【结束了】"
+        },
+        {
+          "word": "dickens",
+          "gloss": "魔鬼",
+          "first": false,
+          "mark": "dickens【魔鬼】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "boxer",
+      "gloss": "拳师",
+      "first_ch": 2
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "lately",
+      "gloss": "近来",
+      "first_ch": 1
+    },
+    {
+      "word": "picnic",
+      "gloss": "野餐",
+      "first_ch": 1
+    },
+    {
+      "word": "pigeon",
+      "gloss": "鸽子",
+      "first_ch": 1
+    },
+    {
+      "word": "remind",
+      "gloss": "提醒",
+      "first_ch": 1
+    },
+    {
+      "word": "rudely",
+      "gloss": "无礼地",
+      "first_ch": 1
+    },
+    {
+      "word": "angrily",
+      "gloss": "愤怒地",
+      "first_ch": 1
+    },
+    {
+      "word": "babysit",
+      "gloss": "照看婴孩",
+      "first_ch": 2
+    },
+    {
+      "word": "be over",
+      "gloss": "结束了",
+      "first_ch": 1
+    },
+    {
+      "word": "dickens",
+      "gloss": "魔鬼",
+      "first_ch": 1
+    }
+  ]
+}

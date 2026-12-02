@@ -1,0 +1,583 @@
+{
+  "file": "041_校园_校牌那天.md",
+  "book_id": "lilinji_4c79080e7257e474",
+  "book_title": "新概念英语青少版3A",
+  "novel_title": "校牌那天",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": true,
+          "mark": "【owner 所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": true,
+          "mark": "【thief 小偷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": true,
+          "mark": "【farmer 农夫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": true,
+          "mark": "【karate 空手道】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": true,
+          "mark": "【lawyer 律师】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": true,
+          "mark": "【oxygen 氧气】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": true,
+          "mark": "【cyclist 骑自行车的人】"
+        },
+        {
+          "word": "admiring",
+          "gloss": "赞赏的",
+          "first": true,
+          "mark": "【admiring 赞赏的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": true,
+          "mark": "【crowd 群众】"
+        },
+        {
+          "word": "peahen",
+          "gloss": "雌孔雀",
+          "first": true,
+          "mark": "【peahen 雌孔雀】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "admiring",
+          "gloss": "赞赏的",
+          "first": false,
+          "mark": "admiring【赞赏的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "peahen",
+          "gloss": "雌孔雀",
+          "first": false,
+          "mark": "peahen【雌孔雀】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "peahen",
+          "gloss": "雌孔雀",
+          "first": false,
+          "mark": "peahen【雌孔雀】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "admiring",
+          "gloss": "赞赏的",
+          "first": false,
+          "mark": "admiring【赞赏的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "peahen",
+          "gloss": "雌孔雀",
+          "first": false,
+          "mark": "peahen【雌孔雀】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "admiring",
+          "gloss": "赞赏的",
+          "first": false,
+          "mark": "admiring【赞赏的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "peahen",
+          "gloss": "雌孔雀",
+          "first": false,
+          "mark": "peahen【雌孔雀】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "admiring",
+          "gloss": "赞赏的",
+          "first": false,
+          "mark": "admiring【赞赏的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "peahen",
+          "gloss": "雌孔雀",
+          "first": false,
+          "mark": "peahen【雌孔雀】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "admiring",
+          "gloss": "赞赏的",
+          "first": false,
+          "mark": "admiring【赞赏的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "crowd",
+          "gloss": "群众",
+          "first": false,
+          "mark": "crowd【群众】"
+        },
+        {
+          "word": "owner",
+          "gloss": "所有者",
+          "first": false,
+          "mark": "owner【所有者】"
+        },
+        {
+          "word": "thief",
+          "gloss": "小偷",
+          "first": false,
+          "mark": "thief【小偷】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农夫",
+          "first": false,
+          "mark": "farmer【农夫】"
+        },
+        {
+          "word": "karate",
+          "gloss": "空手道",
+          "first": false,
+          "mark": "karate【空手道】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "peahen",
+          "gloss": "雌孔雀",
+          "first": false,
+          "mark": "peahen【雌孔雀】"
+        },
+        {
+          "word": "cyclist",
+          "gloss": "骑自行车的人",
+          "first": false,
+          "mark": "cyclist【骑自行车的人】"
+        },
+        {
+          "word": "admiring",
+          "gloss": "赞赏的",
+          "first": false,
+          "mark": "admiring【赞赏的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "crowd",
+      "gloss": "群众",
+      "first_ch": 2
+    },
+    {
+      "word": "owner",
+      "gloss": "所有者",
+      "first_ch": 1
+    },
+    {
+      "word": "thief",
+      "gloss": "小偷",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "farmer",
+      "gloss": "农夫",
+      "first_ch": 1
+    },
+    {
+      "word": "karate",
+      "gloss": "空手道",
+      "first_ch": 1
+    },
+    {
+      "word": "lawyer",
+      "gloss": "律师",
+      "first_ch": 1
+    },
+    {
+      "word": "oxygen",
+      "gloss": "氧气",
+      "first_ch": 1
+    },
+    {
+      "word": "peahen",
+      "gloss": "雌孔雀",
+      "first_ch": 2
+    },
+    {
+      "word": "cyclist",
+      "gloss": "骑自行车的人",
+      "first_ch": 1
+    },
+    {
+      "word": "admiring",
+      "gloss": "赞赏的",
+      "first_ch": 1
+    }
+  ]
+}

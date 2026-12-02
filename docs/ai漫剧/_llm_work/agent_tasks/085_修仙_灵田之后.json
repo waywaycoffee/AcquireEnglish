@@ -1,0 +1,2181 @@
+{
+  "file": "085_修仙_灵田之后.md",
+  "book_id": "lilinji_c81ba8de52eeada6",
+  "book_title": "FCE核心词 巧记速练",
+  "novel_title": "灵田之后",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "修仙题材，围绕45个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": true,
+          "mark": "【athens 雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": true,
+          "mark": "【brazil 巴西】"
+        },
+        {
+          "word": "calory",
+          "gloss": "卡路里",
+          "first": true,
+          "mark": "【calory 卡路里】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": true,
+          "mark": "【camper 露营者】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": true,
+          "mark": "【canada 加拿大】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": true,
+          "mark": "【clause 条款】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": true,
+          "mark": "【condor 秃鹫】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": true,
+          "mark": "【cookie 饼干】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": true,
+          "mark": "【detest 厌恶】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": true,
+          "mark": "【enmesh 使绊住】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": true,
+          "mark": "【europe 欧洲】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": true,
+          "mark": "【friday 星期五】"
+        },
+        {
+          "word": "gingko",
+          "gloss": "银杏",
+          "first": true,
+          "mark": "【gingko 银杏】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": true,
+          "mark": "【greece 希腊】"
+        },
+        {
+          "word": "heathy",
+          "gloss": "石南的",
+          "first": true,
+          "mark": "【heathy 石南的】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": true,
+          "mark": "【helmet 钢盔】"
+        },
+        {
+          "word": "hiking",
+          "gloss": "徒步旅行",
+          "first": true,
+          "mark": "【hiking 徒步旅行】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": true,
+          "mark": "【hockey 曲棍球】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": true,
+          "mark": "【hostel 旅社】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": true,
+          "mark": "【icecap 冰冠】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": true,
+          "mark": "【indoor 室内的】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【injure 伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": true,
+          "mark": "【lawyer 律师】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": true,
+          "mark": "【london 伦敦】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": true,
+          "mark": "【mammal 哺乳动物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": true,
+          "mark": "【mexico 墨西哥】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": true,
+          "mark": "【monday 星期一】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": true,
+          "mark": "【museum 博物馆】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": true,
+          "mark": "【nephew 侄子】"
+        },
+        {
+          "word": "ottawa",
+          "gloss": "渥太华",
+          "first": true,
+          "mark": "【ottawa 渥太华】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": true,
+          "mark": "【outset 开始】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": true,
+          "mark": "【mosque 清真寺】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "calory",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calory【卡路里】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gingko",
+          "gloss": "银杏",
+          "first": false,
+          "mark": "gingko【银杏】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hiking",
+          "gloss": "徒步旅行",
+          "first": false,
+          "mark": "hiking【徒步旅行】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "ottawa",
+          "gloss": "渥太华",
+          "first": false,
+          "mark": "ottawa【渥太华】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "calory",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calory【卡路里】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gingko",
+          "gloss": "银杏",
+          "first": false,
+          "mark": "gingko【银杏】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "heathy",
+          "gloss": "石南的",
+          "first": false,
+          "mark": "heathy【石南的】"
+        },
+        {
+          "word": "hiking",
+          "gloss": "徒步旅行",
+          "first": false,
+          "mark": "hiking【徒步旅行】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "ottawa",
+          "gloss": "渥太华",
+          "first": false,
+          "mark": "ottawa【渥太华】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "calory",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calory【卡路里】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gingko",
+          "gloss": "银杏",
+          "first": false,
+          "mark": "gingko【银杏】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "heathy",
+          "gloss": "石南的",
+          "first": false,
+          "mark": "heathy【石南的】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "calory",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calory【卡路里】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gingko",
+          "gloss": "银杏",
+          "first": false,
+          "mark": "gingko【银杏】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "heathy",
+          "gloss": "石南的",
+          "first": false,
+          "mark": "heathy【石南的】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hiking",
+          "gloss": "徒步旅行",
+          "first": false,
+          "mark": "hiking【徒步旅行】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "ottawa",
+          "gloss": "渥太华",
+          "first": false,
+          "mark": "ottawa【渥太华】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "gingko",
+          "gloss": "银杏",
+          "first": false,
+          "mark": "gingko【银杏】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "heathy",
+          "gloss": "石南的",
+          "first": false,
+          "mark": "heathy【石南的】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hiking",
+          "gloss": "徒步旅行",
+          "first": false,
+          "mark": "hiking【徒步旅行】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "ottawa",
+          "gloss": "渥太华",
+          "first": false,
+          "mark": "ottawa【渥太华】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "calory",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calory【卡路里】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "greece",
+          "gloss": "希腊",
+          "first": false,
+          "mark": "greece【希腊】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "heathy",
+          "gloss": "石南的",
+          "first": false,
+          "mark": "heathy【石南的】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hiking",
+          "gloss": "徒步旅行",
+          "first": false,
+          "mark": "hiking【徒步旅行】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "ottawa",
+          "gloss": "渥太华",
+          "first": false,
+          "mark": "ottawa【渥太华】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "athens",
+          "gloss": "雅典",
+          "first": false,
+          "mark": "athens【雅典】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "calory",
+          "gloss": "卡路里",
+          "first": false,
+          "mark": "calory【卡路里】"
+        },
+        {
+          "word": "camper",
+          "gloss": "露营者",
+          "first": false,
+          "mark": "camper【露营者】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "europe",
+          "gloss": "欧洲",
+          "first": false,
+          "mark": "europe【欧洲】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "gingko",
+          "gloss": "银杏",
+          "first": false,
+          "mark": "gingko【银杏】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "heathy",
+          "gloss": "石南的",
+          "first": false,
+          "mark": "heathy【石南的】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hiking",
+          "gloss": "徒步旅行",
+          "first": false,
+          "mark": "hiking【徒步旅行】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "hostel",
+          "gloss": "旅社",
+          "first": false,
+          "mark": "hostel【旅社】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "mexico",
+          "gloss": "墨西哥",
+          "first": false,
+          "mark": "mexico【墨西哥】"
+        },
+        {
+          "word": "mosque",
+          "gloss": "清真寺",
+          "first": false,
+          "mark": "mosque【清真寺】"
+        },
+        {
+          "word": "museum",
+          "gloss": "博物馆",
+          "first": false,
+          "mark": "museum【博物馆】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "ottawa",
+          "gloss": "渥太华",
+          "first": false,
+          "mark": "ottawa【渥太华】"
+        },
+        {
+          "word": "outset",
+          "gloss": "开始",
+          "first": false,
+          "mark": "outset【开始】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 2
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "athens",
+      "gloss": "雅典",
+      "first_ch": 1
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "brazil",
+      "gloss": "巴西",
+      "first_ch": 1
+    },
+    {
+      "word": "calory",
+      "gloss": "卡路里",
+      "first_ch": 1
+    },
+    {
+      "word": "camper",
+      "gloss": "露营者",
+      "first_ch": 1
+    },
+    {
+      "word": "canada",
+      "gloss": "加拿大",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 2
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "clause",
+      "gloss": "条款",
+      "first_ch": 1
+    },
+    {
+      "word": "condor",
+      "gloss": "秃鹫",
+      "first_ch": 1
+    },
+    {
+      "word": "cookie",
+      "gloss": "饼干",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "detest",
+      "gloss": "厌恶",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 2
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "enmesh",
+      "gloss": "使绊住",
+      "first_ch": 1
+    },
+    {
+      "word": "europe",
+      "gloss": "欧洲",
+      "first_ch": 1
+    },
+    {
+      "word": "friday",
+      "gloss": "星期五",
+      "first_ch": 1
+    },
+    {
+      "word": "gingko",
+      "gloss": "银杏",
+      "first_ch": 1
+    },
+    {
+      "word": "greece",
+      "gloss": "希腊",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 2
+    },
+    {
+      "word": "heathy",
+      "gloss": "石南的",
+      "first_ch": 1
+    },
+    {
+      "word": "helmet",
+      "gloss": "钢盔",
+      "first_ch": 1
+    },
+    {
+      "word": "hiking",
+      "gloss": "徒步旅行",
+      "first_ch": 1
+    },
+    {
+      "word": "hockey",
+      "gloss": "曲棍球",
+      "first_ch": 1
+    },
+    {
+      "word": "hostel",
+      "gloss": "旅社",
+      "first_ch": 1
+    },
+    {
+      "word": "icecap",
+      "gloss": "冰冠",
+      "first_ch": 1
+    },
+    {
+      "word": "indoor",
+      "gloss": "室内的",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 2
+    },
+    {
+      "word": "injure",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 1
+    },
+    {
+      "word": "lawyer",
+      "gloss": "律师",
+      "first_ch": 1
+    },
+    {
+      "word": "london",
+      "gloss": "伦敦",
+      "first_ch": 1
+    },
+    {
+      "word": "mammal",
+      "gloss": "哺乳动物",
+      "first_ch": 1
+    },
+    {
+      "word": "mexico",
+      "gloss": "墨西哥",
+      "first_ch": 1
+    },
+    {
+      "word": "monday",
+      "gloss": "星期一",
+      "first_ch": 1
+    },
+    {
+      "word": "mosque",
+      "gloss": "清真寺",
+      "first_ch": 2
+    },
+    {
+      "word": "museum",
+      "gloss": "博物馆",
+      "first_ch": 1
+    },
+    {
+      "word": "nephew",
+      "gloss": "侄子",
+      "first_ch": 1
+    },
+    {
+      "word": "ottawa",
+      "gloss": "渥太华",
+      "first_ch": 1
+    },
+    {
+      "word": "outset",
+      "gloss": "开始",
+      "first_ch": 1
+    }
+  ]
+}

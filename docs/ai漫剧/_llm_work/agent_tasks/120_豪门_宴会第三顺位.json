@@ -1,0 +1,2745 @@
+{
+  "file": "120_豪门_宴会第三顺位.md",
+  "book_id": "word_atlas_c1",
+  "book_title": "情景插画词书 · C1",
+  "novel_title": "宴会第三顺位",
+  "genre": "豪门",
+  "level": "C1",
+  "cap": 50,
+  "target_words": 57,
+  "actual_words": 57,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "豪门题材，围绕57个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 49,
+      "words": [
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": true,
+          "mark": "【aural 听觉的】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": true,
+          "mark": "【wharf 码头】"
+        },
+        {
+          "word": "abound",
+          "gloss": "大量存在",
+          "first": true,
+          "mark": "【abound 大量存在】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": true,
+          "mark": "【advent 出现】"
+        },
+        {
+          "word": "affirm",
+          "gloss": "肯定",
+          "first": true,
+          "mark": "【affirm 肯定】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": true,
+          "mark": "【allude 间接提及】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": true,
+          "mark": "【amends 赔罪】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": true,
+          "mark": "【ampere 安培】"
+        },
+        {
+          "word": "aspire",
+          "gloss": "渴望",
+          "first": true,
+          "mark": "【aspire 渴望】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": true,
+          "mark": "【brandy 白兰地酒】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": true,
+          "mark": "【cavern 大洞穴】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": true,
+          "mark": "【census 人口普查】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": true,
+          "mark": "【chisel 凿子】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": true,
+          "mark": "【clench 握紧】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": true,
+          "mark": "【concur 同意】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": true,
+          "mark": "【consul 领事】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": true,
+          "mark": "【cosmos 宇宙】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": true,
+          "mark": "【cubism 立体主义】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": true,
+          "mark": "【dagger 匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": true,
+          "mark": "【deafen 使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": true,
+          "mark": "【denote 表示】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": true,
+          "mark": "【detest 厌恶】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": true,
+          "mark": "【disuse 闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": true,
+          "mark": "【drench 使湿透】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": true,
+          "mark": "【elapse 时间流逝】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": true,
+          "mark": "【elicit 引出】"
+        },
+        {
+          "word": "entail",
+          "gloss": "必然涉及",
+          "first": true,
+          "mark": "【entail 必然涉及】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": true,
+          "mark": "【finite 有限的】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": true,
+          "mark": "【hereby 特此】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": true,
+          "mark": "【lethal 致命的】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": true,
+          "mark": "【malice 恶意】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": true,
+          "mark": "【morale 士气】"
+        },
+        {
+          "word": "nuance",
+          "gloss": "细微差别",
+          "first": true,
+          "mark": "【nuance 细微差别】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": true,
+          "mark": "【offset 抵消】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": true,
+          "mark": "【outlay 支出】"
+        },
+        {
+          "word": "ponder",
+          "gloss": "仔细考虑",
+          "first": true,
+          "mark": "【ponder 仔细考虑】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": true,
+          "mark": "【potion 魔法药水】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": true,
+          "mark": "【thrift 节俭】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": true,
+          "mark": "【truant 逃学者】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "肿瘤",
+          "first": true,
+          "mark": "【tumour 肿瘤】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": true,
+          "mark": "【compute 计算】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": true,
+          "mark": "【dungeon 地牢】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": true,
+          "mark": "【manhole 检修孔】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": true,
+          "mark": "【adjacent 相邻的】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": true,
+          "mark": "【aviation 航空】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": true,
+          "mark": "【dwelling 住所】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": true,
+          "mark": "【nautical 航海的】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": true,
+          "mark": "【endurance 耐力】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": true,
+          "mark": "【reiterate 重申】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": true,
+          "mark": "【feat 壮举】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": true,
+          "mark": "【amidst 在】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": true,
+          "mark": "【compel 迫使】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": true,
+          "mark": "【depict 描绘】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": true,
+          "mark": "【gratis 免费地】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": true,
+          "mark": "【piston 活塞】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": true,
+          "mark": "【hectare 公顷】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": true,
+          "mark": "【victorious 获胜的】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "abound",
+          "gloss": "大量存在",
+          "first": false,
+          "mark": "abound【大量存在】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "affirm",
+          "gloss": "肯定",
+          "first": false,
+          "mark": "affirm【肯定】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "aspire",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "aspire【渴望】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "entail",
+          "gloss": "必然涉及",
+          "first": false,
+          "mark": "entail【必然涉及】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "nuance",
+          "gloss": "细微差别",
+          "first": false,
+          "mark": "nuance【细微差别】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "肿瘤",
+          "first": false,
+          "mark": "tumour【肿瘤】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "abound",
+          "gloss": "大量存在",
+          "first": false,
+          "mark": "abound【大量存在】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "affirm",
+          "gloss": "肯定",
+          "first": false,
+          "mark": "affirm【肯定】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "entail",
+          "gloss": "必然涉及",
+          "first": false,
+          "mark": "entail【必然涉及】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "nuance",
+          "gloss": "细微差别",
+          "first": false,
+          "mark": "nuance【细微差别】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "ponder",
+          "gloss": "仔细考虑",
+          "first": false,
+          "mark": "ponder【仔细考虑】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "肿瘤",
+          "first": false,
+          "mark": "tumour【肿瘤】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "affirm",
+          "gloss": "肯定",
+          "first": false,
+          "mark": "affirm【肯定】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "aspire",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "aspire【渴望】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "entail",
+          "gloss": "必然涉及",
+          "first": false,
+          "mark": "entail【必然涉及】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "nuance",
+          "gloss": "细微差别",
+          "first": false,
+          "mark": "nuance【细微差别】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "ponder",
+          "gloss": "仔细考虑",
+          "first": false,
+          "mark": "ponder【仔细考虑】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "肿瘤",
+          "first": false,
+          "mark": "tumour【肿瘤】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "abound",
+          "gloss": "大量存在",
+          "first": false,
+          "mark": "abound【大量存在】"
+        },
+        {
+          "word": "affirm",
+          "gloss": "肯定",
+          "first": false,
+          "mark": "affirm【肯定】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "aspire",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "aspire【渴望】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "entail",
+          "gloss": "必然涉及",
+          "first": false,
+          "mark": "entail【必然涉及】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "nuance",
+          "gloss": "细微差别",
+          "first": false,
+          "mark": "nuance【细微差别】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "ponder",
+          "gloss": "仔细考虑",
+          "first": false,
+          "mark": "ponder【仔细考虑】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "肿瘤",
+          "first": false,
+          "mark": "tumour【肿瘤】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "abound",
+          "gloss": "大量存在",
+          "first": false,
+          "mark": "abound【大量存在】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "aspire",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "aspire【渴望】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "entail",
+          "gloss": "必然涉及",
+          "first": false,
+          "mark": "entail【必然涉及】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "ponder",
+          "gloss": "仔细考虑",
+          "first": false,
+          "mark": "ponder【仔细考虑】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "abound",
+          "gloss": "大量存在",
+          "first": false,
+          "mark": "abound【大量存在】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "affirm",
+          "gloss": "肯定",
+          "first": false,
+          "mark": "affirm【肯定】"
+        },
+        {
+          "word": "amends",
+          "gloss": "赔罪",
+          "first": false,
+          "mark": "amends【赔罪】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "aspire",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "aspire【渴望】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "clench",
+          "gloss": "握紧",
+          "first": false,
+          "mark": "clench【握紧】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "finite",
+          "gloss": "有限的",
+          "first": false,
+          "mark": "finite【有限的】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "nuance",
+          "gloss": "细微差别",
+          "first": false,
+          "mark": "nuance【细微差别】"
+        },
+        {
+          "word": "outlay",
+          "gloss": "支出",
+          "first": false,
+          "mark": "outlay【支出】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "ponder",
+          "gloss": "仔细考虑",
+          "first": false,
+          "mark": "ponder【仔细考虑】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "肿瘤",
+          "first": false,
+          "mark": "tumour【肿瘤】"
+        },
+        {
+          "word": "dungeon",
+          "gloss": "地牢",
+          "first": false,
+          "mark": "dungeon【地牢】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "reiterate",
+          "gloss": "重申",
+          "first": false,
+          "mark": "reiterate【重申】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 50,
+      "words": [
+        {
+          "word": "feat",
+          "gloss": "壮举",
+          "first": false,
+          "mark": "feat【壮举】"
+        },
+        {
+          "word": "aural",
+          "gloss": "听觉的",
+          "first": false,
+          "mark": "aural【听觉的】"
+        },
+        {
+          "word": "wharf",
+          "gloss": "码头",
+          "first": false,
+          "mark": "wharf【码头】"
+        },
+        {
+          "word": "abound",
+          "gloss": "大量存在",
+          "first": false,
+          "mark": "abound【大量存在】"
+        },
+        {
+          "word": "advent",
+          "gloss": "出现",
+          "first": false,
+          "mark": "advent【出现】"
+        },
+        {
+          "word": "affirm",
+          "gloss": "肯定",
+          "first": false,
+          "mark": "affirm【肯定】"
+        },
+        {
+          "word": "allude",
+          "gloss": "间接提及",
+          "first": false,
+          "mark": "allude【间接提及】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "ampere",
+          "gloss": "安培",
+          "first": false,
+          "mark": "ampere【安培】"
+        },
+        {
+          "word": "aspire",
+          "gloss": "渴望",
+          "first": false,
+          "mark": "aspire【渴望】"
+        },
+        {
+          "word": "brandy",
+          "gloss": "白兰地酒",
+          "first": false,
+          "mark": "brandy【白兰地酒】"
+        },
+        {
+          "word": "cavern",
+          "gloss": "大洞穴",
+          "first": false,
+          "mark": "cavern【大洞穴】"
+        },
+        {
+          "word": "census",
+          "gloss": "人口普查",
+          "first": false,
+          "mark": "census【人口普查】"
+        },
+        {
+          "word": "chisel",
+          "gloss": "凿子",
+          "first": false,
+          "mark": "chisel【凿子】"
+        },
+        {
+          "word": "compel",
+          "gloss": "迫使",
+          "first": false,
+          "mark": "compel【迫使】"
+        },
+        {
+          "word": "concur",
+          "gloss": "同意",
+          "first": false,
+          "mark": "concur【同意】"
+        },
+        {
+          "word": "consul",
+          "gloss": "领事",
+          "first": false,
+          "mark": "consul【领事】"
+        },
+        {
+          "word": "cosmos",
+          "gloss": "宇宙",
+          "first": false,
+          "mark": "cosmos【宇宙】"
+        },
+        {
+          "word": "cubism",
+          "gloss": "立体主义",
+          "first": false,
+          "mark": "cubism【立体主义】"
+        },
+        {
+          "word": "dagger",
+          "gloss": "匕首",
+          "first": false,
+          "mark": "dagger【匕首】"
+        },
+        {
+          "word": "deafen",
+          "gloss": "使听不见",
+          "first": false,
+          "mark": "deafen【使听不见】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描绘",
+          "first": false,
+          "mark": "depict【描绘】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "disuse",
+          "gloss": "闲置",
+          "first": false,
+          "mark": "disuse【闲置】"
+        },
+        {
+          "word": "drench",
+          "gloss": "使湿透",
+          "first": false,
+          "mark": "drench【使湿透】"
+        },
+        {
+          "word": "elapse",
+          "gloss": "时间流逝",
+          "first": false,
+          "mark": "elapse【时间流逝】"
+        },
+        {
+          "word": "elicit",
+          "gloss": "引出",
+          "first": false,
+          "mark": "elicit【引出】"
+        },
+        {
+          "word": "entail",
+          "gloss": "必然涉及",
+          "first": false,
+          "mark": "entail【必然涉及】"
+        },
+        {
+          "word": "gratis",
+          "gloss": "免费地",
+          "first": false,
+          "mark": "gratis【免费地】"
+        },
+        {
+          "word": "hereby",
+          "gloss": "特此",
+          "first": false,
+          "mark": "hereby【特此】"
+        },
+        {
+          "word": "lethal",
+          "gloss": "致命的",
+          "first": false,
+          "mark": "lethal【致命的】"
+        },
+        {
+          "word": "malice",
+          "gloss": "恶意",
+          "first": false,
+          "mark": "malice【恶意】"
+        },
+        {
+          "word": "morale",
+          "gloss": "士气",
+          "first": false,
+          "mark": "morale【士气】"
+        },
+        {
+          "word": "nuance",
+          "gloss": "细微差别",
+          "first": false,
+          "mark": "nuance【细微差别】"
+        },
+        {
+          "word": "offset",
+          "gloss": "抵消",
+          "first": false,
+          "mark": "offset【抵消】"
+        },
+        {
+          "word": "piston",
+          "gloss": "活塞",
+          "first": false,
+          "mark": "piston【活塞】"
+        },
+        {
+          "word": "ponder",
+          "gloss": "仔细考虑",
+          "first": false,
+          "mark": "ponder【仔细考虑】"
+        },
+        {
+          "word": "potion",
+          "gloss": "魔法药水",
+          "first": false,
+          "mark": "potion【魔法药水】"
+        },
+        {
+          "word": "thrift",
+          "gloss": "节俭",
+          "first": false,
+          "mark": "thrift【节俭】"
+        },
+        {
+          "word": "truant",
+          "gloss": "逃学者",
+          "first": false,
+          "mark": "truant【逃学者】"
+        },
+        {
+          "word": "tumour",
+          "gloss": "肿瘤",
+          "first": false,
+          "mark": "tumour【肿瘤】"
+        },
+        {
+          "word": "compute",
+          "gloss": "计算",
+          "first": false,
+          "mark": "compute【计算】"
+        },
+        {
+          "word": "hectare",
+          "gloss": "公顷",
+          "first": false,
+          "mark": "hectare【公顷】"
+        },
+        {
+          "word": "manhole",
+          "gloss": "检修孔",
+          "first": false,
+          "mark": "manhole【检修孔】"
+        },
+        {
+          "word": "adjacent",
+          "gloss": "相邻的",
+          "first": false,
+          "mark": "adjacent【相邻的】"
+        },
+        {
+          "word": "aviation",
+          "gloss": "航空",
+          "first": false,
+          "mark": "aviation【航空】"
+        },
+        {
+          "word": "dwelling",
+          "gloss": "住所",
+          "first": false,
+          "mark": "dwelling【住所】"
+        },
+        {
+          "word": "nautical",
+          "gloss": "航海的",
+          "first": false,
+          "mark": "nautical【航海的】"
+        },
+        {
+          "word": "endurance",
+          "gloss": "耐力",
+          "first": false,
+          "mark": "endurance【耐力】"
+        },
+        {
+          "word": "victorious",
+          "gloss": "获胜的",
+          "first": false,
+          "mark": "victorious【获胜的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "feat",
+      "gloss": "壮举",
+      "first_ch": 2
+    },
+    {
+      "word": "aural",
+      "gloss": "听觉的",
+      "first_ch": 1
+    },
+    {
+      "word": "wharf",
+      "gloss": "码头",
+      "first_ch": 1
+    },
+    {
+      "word": "abound",
+      "gloss": "大量存在",
+      "first_ch": 1
+    },
+    {
+      "word": "advent",
+      "gloss": "出现",
+      "first_ch": 1
+    },
+    {
+      "word": "affirm",
+      "gloss": "肯定",
+      "first_ch": 1
+    },
+    {
+      "word": "allude",
+      "gloss": "间接提及",
+      "first_ch": 1
+    },
+    {
+      "word": "amends",
+      "gloss": "赔罪",
+      "first_ch": 1
+    },
+    {
+      "word": "amidst",
+      "gloss": "在",
+      "first_ch": 2
+    },
+    {
+      "word": "ampere",
+      "gloss": "安培",
+      "first_ch": 1
+    },
+    {
+      "word": "aspire",
+      "gloss": "渴望",
+      "first_ch": 1
+    },
+    {
+      "word": "brandy",
+      "gloss": "白兰地酒",
+      "first_ch": 1
+    },
+    {
+      "word": "cavern",
+      "gloss": "大洞穴",
+      "first_ch": 1
+    },
+    {
+      "word": "census",
+      "gloss": "人口普查",
+      "first_ch": 1
+    },
+    {
+      "word": "chisel",
+      "gloss": "凿子",
+      "first_ch": 1
+    },
+    {
+      "word": "clench",
+      "gloss": "握紧",
+      "first_ch": 1
+    },
+    {
+      "word": "compel",
+      "gloss": "迫使",
+      "first_ch": 2
+    },
+    {
+      "word": "concur",
+      "gloss": "同意",
+      "first_ch": 1
+    },
+    {
+      "word": "consul",
+      "gloss": "领事",
+      "first_ch": 1
+    },
+    {
+      "word": "cosmos",
+      "gloss": "宇宙",
+      "first_ch": 1
+    },
+    {
+      "word": "cubism",
+      "gloss": "立体主义",
+      "first_ch": 1
+    },
+    {
+      "word": "dagger",
+      "gloss": "匕首",
+      "first_ch": 1
+    },
+    {
+      "word": "deafen",
+      "gloss": "使听不见",
+      "first_ch": 1
+    },
+    {
+      "word": "denote",
+      "gloss": "表示",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描绘",
+      "first_ch": 2
+    },
+    {
+      "word": "detest",
+      "gloss": "厌恶",
+      "first_ch": 1
+    },
+    {
+      "word": "disuse",
+      "gloss": "闲置",
+      "first_ch": 1
+    },
+    {
+      "word": "drench",
+      "gloss": "使湿透",
+      "first_ch": 1
+    },
+    {
+      "word": "elapse",
+      "gloss": "时间流逝",
+      "first_ch": 1
+    },
+    {
+      "word": "elicit",
+      "gloss": "引出",
+      "first_ch": 1
+    },
+    {
+      "word": "entail",
+      "gloss": "必然涉及",
+      "first_ch": 1
+    },
+    {
+      "word": "finite",
+      "gloss": "有限的",
+      "first_ch": 1
+    },
+    {
+      "word": "gratis",
+      "gloss": "免费地",
+      "first_ch": 2
+    },
+    {
+      "word": "hereby",
+      "gloss": "特此",
+      "first_ch": 1
+    },
+    {
+      "word": "lethal",
+      "gloss": "致命的",
+      "first_ch": 1
+    },
+    {
+      "word": "malice",
+      "gloss": "恶意",
+      "first_ch": 1
+    },
+    {
+      "word": "morale",
+      "gloss": "士气",
+      "first_ch": 1
+    },
+    {
+      "word": "nuance",
+      "gloss": "细微差别",
+      "first_ch": 1
+    },
+    {
+      "word": "offset",
+      "gloss": "抵消",
+      "first_ch": 1
+    },
+    {
+      "word": "outlay",
+      "gloss": "支出",
+      "first_ch": 1
+    },
+    {
+      "word": "piston",
+      "gloss": "活塞",
+      "first_ch": 2
+    },
+    {
+      "word": "ponder",
+      "gloss": "仔细考虑",
+      "first_ch": 1
+    },
+    {
+      "word": "potion",
+      "gloss": "魔法药水",
+      "first_ch": 1
+    },
+    {
+      "word": "thrift",
+      "gloss": "节俭",
+      "first_ch": 1
+    },
+    {
+      "word": "truant",
+      "gloss": "逃学者",
+      "first_ch": 1
+    },
+    {
+      "word": "tumour",
+      "gloss": "肿瘤",
+      "first_ch": 1
+    },
+    {
+      "word": "compute",
+      "gloss": "计算",
+      "first_ch": 1
+    },
+    {
+      "word": "dungeon",
+      "gloss": "地牢",
+      "first_ch": 1
+    },
+    {
+      "word": "hectare",
+      "gloss": "公顷",
+      "first_ch": 2
+    },
+    {
+      "word": "manhole",
+      "gloss": "检修孔",
+      "first_ch": 1
+    },
+    {
+      "word": "adjacent",
+      "gloss": "相邻的",
+      "first_ch": 1
+    },
+    {
+      "word": "aviation",
+      "gloss": "航空",
+      "first_ch": 1
+    },
+    {
+      "word": "dwelling",
+      "gloss": "住所",
+      "first_ch": 1
+    },
+    {
+      "word": "nautical",
+      "gloss": "航海的",
+      "first_ch": 1
+    },
+    {
+      "word": "endurance",
+      "gloss": "耐力",
+      "first_ch": 1
+    },
+    {
+      "word": "reiterate",
+      "gloss": "重申",
+      "first_ch": 1
+    },
+    {
+      "word": "victorious",
+      "gloss": "获胜的",
+      "first_ch": 2
+    }
+  ]
+}

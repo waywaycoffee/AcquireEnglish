@@ -1,0 +1,160 @@
+{
+  "file": "002_职场_电梯之后.md",
+  "book_id": "chunks_programmer_speak",
+  "book_title": "程序员口语句型（Crazily Speak）",
+  "novel_title": "电梯之后",
+  "genre": "职场",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 2,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "职场题材，围绕2个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 1,
+      "words": [
+        {
+          "word": "don't say a word",
+          "gloss": "保密",
+          "first": true,
+          "mark": "【don't say a word 保密】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 1,
+      "words": [
+        {
+          "word": "i'm starving",
+          "gloss": "要饿死了",
+          "first": true,
+          "mark": "【i'm starving 要饿死了】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 2,
+      "words": [
+        {
+          "word": "i'm starving",
+          "gloss": "要饿死了",
+          "first": false,
+          "mark": "i'm starving【要饿死了】"
+        },
+        {
+          "word": "don't say a word",
+          "gloss": "保密",
+          "first": false,
+          "mark": "don't say a word【保密】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 2,
+      "words": [
+        {
+          "word": "i'm starving",
+          "gloss": "要饿死了",
+          "first": false,
+          "mark": "i'm starving【要饿死了】"
+        },
+        {
+          "word": "don't say a word",
+          "gloss": "保密",
+          "first": false,
+          "mark": "don't say a word【保密】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 2,
+      "words": [
+        {
+          "word": "i'm starving",
+          "gloss": "要饿死了",
+          "first": false,
+          "mark": "i'm starving【要饿死了】"
+        },
+        {
+          "word": "don't say a word",
+          "gloss": "保密",
+          "first": false,
+          "mark": "don't say a word【保密】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 2,
+      "words": [
+        {
+          "word": "i'm starving",
+          "gloss": "要饿死了",
+          "first": false,
+          "mark": "i'm starving【要饿死了】"
+        },
+        {
+          "word": "don't say a word",
+          "gloss": "保密",
+          "first": false,
+          "mark": "don't say a word【保密】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 2,
+      "words": [
+        {
+          "word": "i'm starving",
+          "gloss": "要饿死了",
+          "first": false,
+          "mark": "i'm starving【要饿死了】"
+        },
+        {
+          "word": "don't say a word",
+          "gloss": "保密",
+          "first": false,
+          "mark": "don't say a word【保密】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 2,
+      "words": [
+        {
+          "word": "i'm starving",
+          "gloss": "要饿死了",
+          "first": false,
+          "mark": "i'm starving【要饿死了】"
+        },
+        {
+          "word": "don't say a word",
+          "gloss": "保密",
+          "first": false,
+          "mark": "don't say a word【保密】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "i'm starving",
+      "gloss": "要饿死了",
+      "first_ch": 2
+    },
+    {
+      "word": "don't say a word",
+      "gloss": "保密",
+      "first_ch": 1
+    }
+  ]
+}

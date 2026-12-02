@@ -1,0 +1,1100 @@
+{
+  "file": "004_职场_会议室之前.md",
+  "book_id": "chunks_superword_safe",
+  "book_title": "短句习语精选",
+  "novel_title": "会议室之前",
+  "genre": "职场",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "职场题材，围绕22个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "trick or treat",
+          "gloss": "不给糖就捣蛋",
+          "first": true,
+          "mark": "【trick or treat 不给糖就捣蛋】"
+        },
+        {
+          "word": "he's a crackpot",
+          "gloss": "他真是朵奇葩",
+          "first": true,
+          "mark": "【he's a crackpot 他真是朵奇葩】"
+        },
+        {
+          "word": "i am behind you",
+          "gloss": "我挺你",
+          "first": true,
+          "mark": "【i am behind you 我挺你】"
+        },
+        {
+          "word": "go with the flow",
+          "gloss": "顺其自然",
+          "first": true,
+          "mark": "【go with the flow 顺其自然】"
+        },
+        {
+          "word": "it's almost here",
+          "gloss": "它",
+          "first": true,
+          "mark": "【it's almost here 它】"
+        },
+        {
+          "word": "you are gorgeous",
+          "gloss": "你真漂亮",
+          "first": true,
+          "mark": "【you are gorgeous 你真漂亮】"
+        },
+        {
+          "word": "come on be honest",
+          "gloss": "拜托",
+          "first": true,
+          "mark": "【come on be honest 拜托】"
+        },
+        {
+          "word": "he has big muscles",
+          "gloss": "他肌肉很发达",
+          "first": true,
+          "mark": "【he has big muscles 他肌肉很发达】"
+        },
+        {
+          "word": "keep your shirt on",
+          "gloss": "要淡定",
+          "first": true,
+          "mark": "【keep your shirt on 要淡定】"
+        },
+        {
+          "word": "speak of the devil",
+          "gloss": "说曹操曹操到",
+          "first": true,
+          "mark": "【speak of the devil 说曹操曹操到】"
+        },
+        {
+          "word": "you're in the pink",
+          "gloss": "你的气色真好",
+          "first": true,
+          "mark": "【you're in the pink 你的气色真好】"
+        },
+        {
+          "word": "don't boil the ocean",
+          "gloss": "不要好高骛远",
+          "first": true,
+          "mark": "【don't boil the ocean 不要好高骛远】"
+        },
+        {
+          "word": "inspire a generation",
+          "gloss": "激励一代人",
+          "first": true,
+          "mark": "【inspire a generation 激励一代人】"
+        },
+        {
+          "word": "labor vanquishes all",
+          "gloss": "劳动征服一切",
+          "first": true,
+          "mark": "【labor vanquishes all 劳动征服一切】"
+        },
+        {
+          "word": "my mouth is watering",
+          "gloss": "我要流口水了",
+          "first": true,
+          "mark": "【my mouth is watering 我要流口水了】"
+        },
+        {
+          "word": "more haste less speed",
+          "gloss": "欲速则不达",
+          "first": true,
+          "mark": "【more haste less speed 欲速则不达】"
+        },
+        {
+          "word": "she's so honey lipped",
+          "gloss": "她嘴特别甜",
+          "first": true,
+          "mark": "【she's so honey lipped 她嘴特别甜】"
+        },
+        {
+          "word": "the weather is rotten",
+          "gloss": "天气真糟糕",
+          "first": true,
+          "mark": "【the weather is rotten 天气真糟糕】"
+        },
+        {
+          "word": "practice makes perfect",
+          "gloss": "熟能生巧",
+          "first": true,
+          "mark": "【practice makes perfect 熟能生巧】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "it's a deal",
+          "gloss": "一言为定",
+          "first": true,
+          "mark": "【it's a deal 一言为定】"
+        },
+        {
+          "word": "it's sink or swim",
+          "gloss": "成败全靠自己",
+          "first": true,
+          "mark": "【it's sink or swim 成败全靠自己】"
+        },
+        {
+          "word": "look before you leap",
+          "gloss": "三思而后行",
+          "first": true,
+          "mark": "【look before you leap 三思而后行】"
+        },
+        {
+          "word": "he's a crackpot",
+          "gloss": "他真是朵奇葩",
+          "first": false,
+          "mark": "he's a crackpot【他真是朵奇葩】"
+        },
+        {
+          "word": "i am behind you",
+          "gloss": "我挺你",
+          "first": false,
+          "mark": "i am behind you【我挺你】"
+        },
+        {
+          "word": "go with the flow",
+          "gloss": "顺其自然",
+          "first": false,
+          "mark": "go with the flow【顺其自然】"
+        },
+        {
+          "word": "it's almost here",
+          "gloss": "它",
+          "first": false,
+          "mark": "it's almost here【它】"
+        },
+        {
+          "word": "you are gorgeous",
+          "gloss": "你真漂亮",
+          "first": false,
+          "mark": "you are gorgeous【你真漂亮】"
+        },
+        {
+          "word": "come on be honest",
+          "gloss": "拜托",
+          "first": false,
+          "mark": "come on be honest【拜托】"
+        },
+        {
+          "word": "keep your shirt on",
+          "gloss": "要淡定",
+          "first": false,
+          "mark": "keep your shirt on【要淡定】"
+        },
+        {
+          "word": "speak of the devil",
+          "gloss": "说曹操曹操到",
+          "first": false,
+          "mark": "speak of the devil【说曹操曹操到】"
+        },
+        {
+          "word": "you're in the pink",
+          "gloss": "你的气色真好",
+          "first": false,
+          "mark": "you're in the pink【你的气色真好】"
+        },
+        {
+          "word": "don't boil the ocean",
+          "gloss": "不要好高骛远",
+          "first": false,
+          "mark": "don't boil the ocean【不要好高骛远】"
+        },
+        {
+          "word": "inspire a generation",
+          "gloss": "激励一代人",
+          "first": false,
+          "mark": "inspire a generation【激励一代人】"
+        },
+        {
+          "word": "labor vanquishes all",
+          "gloss": "劳动征服一切",
+          "first": false,
+          "mark": "labor vanquishes all【劳动征服一切】"
+        },
+        {
+          "word": "more haste less speed",
+          "gloss": "欲速则不达",
+          "first": false,
+          "mark": "more haste less speed【欲速则不达】"
+        },
+        {
+          "word": "she's so honey lipped",
+          "gloss": "她嘴特别甜",
+          "first": false,
+          "mark": "she's so honey lipped【她嘴特别甜】"
+        },
+        {
+          "word": "the weather is rotten",
+          "gloss": "天气真糟糕",
+          "first": false,
+          "mark": "the weather is rotten【天气真糟糕】"
+        },
+        {
+          "word": "practice makes perfect",
+          "gloss": "熟能生巧",
+          "first": false,
+          "mark": "practice makes perfect【熟能生巧】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "it's a deal",
+          "gloss": "一言为定",
+          "first": false,
+          "mark": "it's a deal【一言为定】"
+        },
+        {
+          "word": "trick or treat",
+          "gloss": "不给糖就捣蛋",
+          "first": false,
+          "mark": "trick or treat【不给糖就捣蛋】"
+        },
+        {
+          "word": "i am behind you",
+          "gloss": "我挺你",
+          "first": false,
+          "mark": "i am behind you【我挺你】"
+        },
+        {
+          "word": "go with the flow",
+          "gloss": "顺其自然",
+          "first": false,
+          "mark": "go with the flow【顺其自然】"
+        },
+        {
+          "word": "it's almost here",
+          "gloss": "它",
+          "first": false,
+          "mark": "it's almost here【它】"
+        },
+        {
+          "word": "you are gorgeous",
+          "gloss": "你真漂亮",
+          "first": false,
+          "mark": "you are gorgeous【你真漂亮】"
+        },
+        {
+          "word": "come on be honest",
+          "gloss": "拜托",
+          "first": false,
+          "mark": "come on be honest【拜托】"
+        },
+        {
+          "word": "it's sink or swim",
+          "gloss": "成败全靠自己",
+          "first": false,
+          "mark": "it's sink or swim【成败全靠自己】"
+        },
+        {
+          "word": "he has big muscles",
+          "gloss": "他肌肉很发达",
+          "first": false,
+          "mark": "he has big muscles【他肌肉很发达】"
+        },
+        {
+          "word": "speak of the devil",
+          "gloss": "说曹操曹操到",
+          "first": false,
+          "mark": "speak of the devil【说曹操曹操到】"
+        },
+        {
+          "word": "you're in the pink",
+          "gloss": "你的气色真好",
+          "first": false,
+          "mark": "you're in the pink【你的气色真好】"
+        },
+        {
+          "word": "don't boil the ocean",
+          "gloss": "不要好高骛远",
+          "first": false,
+          "mark": "don't boil the ocean【不要好高骛远】"
+        },
+        {
+          "word": "inspire a generation",
+          "gloss": "激励一代人",
+          "first": false,
+          "mark": "inspire a generation【激励一代人】"
+        },
+        {
+          "word": "labor vanquishes all",
+          "gloss": "劳动征服一切",
+          "first": false,
+          "mark": "labor vanquishes all【劳动征服一切】"
+        },
+        {
+          "word": "look before you leap",
+          "gloss": "三思而后行",
+          "first": false,
+          "mark": "look before you leap【三思而后行】"
+        },
+        {
+          "word": "my mouth is watering",
+          "gloss": "我要流口水了",
+          "first": false,
+          "mark": "my mouth is watering【我要流口水了】"
+        },
+        {
+          "word": "she's so honey lipped",
+          "gloss": "她嘴特别甜",
+          "first": false,
+          "mark": "she's so honey lipped【她嘴特别甜】"
+        },
+        {
+          "word": "the weather is rotten",
+          "gloss": "天气真糟糕",
+          "first": false,
+          "mark": "the weather is rotten【天气真糟糕】"
+        },
+        {
+          "word": "practice makes perfect",
+          "gloss": "熟能生巧",
+          "first": false,
+          "mark": "practice makes perfect【熟能生巧】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "it's a deal",
+          "gloss": "一言为定",
+          "first": false,
+          "mark": "it's a deal【一言为定】"
+        },
+        {
+          "word": "trick or treat",
+          "gloss": "不给糖就捣蛋",
+          "first": false,
+          "mark": "trick or treat【不给糖就捣蛋】"
+        },
+        {
+          "word": "he's a crackpot",
+          "gloss": "他真是朵奇葩",
+          "first": false,
+          "mark": "he's a crackpot【他真是朵奇葩】"
+        },
+        {
+          "word": "go with the flow",
+          "gloss": "顺其自然",
+          "first": false,
+          "mark": "go with the flow【顺其自然】"
+        },
+        {
+          "word": "it's almost here",
+          "gloss": "它",
+          "first": false,
+          "mark": "it's almost here【它】"
+        },
+        {
+          "word": "you are gorgeous",
+          "gloss": "你真漂亮",
+          "first": false,
+          "mark": "you are gorgeous【你真漂亮】"
+        },
+        {
+          "word": "come on be honest",
+          "gloss": "拜托",
+          "first": false,
+          "mark": "come on be honest【拜托】"
+        },
+        {
+          "word": "it's sink or swim",
+          "gloss": "成败全靠自己",
+          "first": false,
+          "mark": "it's sink or swim【成败全靠自己】"
+        },
+        {
+          "word": "he has big muscles",
+          "gloss": "他肌肉很发达",
+          "first": false,
+          "mark": "he has big muscles【他肌肉很发达】"
+        },
+        {
+          "word": "keep your shirt on",
+          "gloss": "要淡定",
+          "first": false,
+          "mark": "keep your shirt on【要淡定】"
+        },
+        {
+          "word": "you're in the pink",
+          "gloss": "你的气色真好",
+          "first": false,
+          "mark": "you're in the pink【你的气色真好】"
+        },
+        {
+          "word": "don't boil the ocean",
+          "gloss": "不要好高骛远",
+          "first": false,
+          "mark": "don't boil the ocean【不要好高骛远】"
+        },
+        {
+          "word": "inspire a generation",
+          "gloss": "激励一代人",
+          "first": false,
+          "mark": "inspire a generation【激励一代人】"
+        },
+        {
+          "word": "labor vanquishes all",
+          "gloss": "劳动征服一切",
+          "first": false,
+          "mark": "labor vanquishes all【劳动征服一切】"
+        },
+        {
+          "word": "look before you leap",
+          "gloss": "三思而后行",
+          "first": false,
+          "mark": "look before you leap【三思而后行】"
+        },
+        {
+          "word": "my mouth is watering",
+          "gloss": "我要流口水了",
+          "first": false,
+          "mark": "my mouth is watering【我要流口水了】"
+        },
+        {
+          "word": "more haste less speed",
+          "gloss": "欲速则不达",
+          "first": false,
+          "mark": "more haste less speed【欲速则不达】"
+        },
+        {
+          "word": "the weather is rotten",
+          "gloss": "天气真糟糕",
+          "first": false,
+          "mark": "the weather is rotten【天气真糟糕】"
+        },
+        {
+          "word": "practice makes perfect",
+          "gloss": "熟能生巧",
+          "first": false,
+          "mark": "practice makes perfect【熟能生巧】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "it's a deal",
+          "gloss": "一言为定",
+          "first": false,
+          "mark": "it's a deal【一言为定】"
+        },
+        {
+          "word": "trick or treat",
+          "gloss": "不给糖就捣蛋",
+          "first": false,
+          "mark": "trick or treat【不给糖就捣蛋】"
+        },
+        {
+          "word": "he's a crackpot",
+          "gloss": "他真是朵奇葩",
+          "first": false,
+          "mark": "he's a crackpot【他真是朵奇葩】"
+        },
+        {
+          "word": "i am behind you",
+          "gloss": "我挺你",
+          "first": false,
+          "mark": "i am behind you【我挺你】"
+        },
+        {
+          "word": "it's almost here",
+          "gloss": "它",
+          "first": false,
+          "mark": "it's almost here【它】"
+        },
+        {
+          "word": "you are gorgeous",
+          "gloss": "你真漂亮",
+          "first": false,
+          "mark": "you are gorgeous【你真漂亮】"
+        },
+        {
+          "word": "come on be honest",
+          "gloss": "拜托",
+          "first": false,
+          "mark": "come on be honest【拜托】"
+        },
+        {
+          "word": "it's sink or swim",
+          "gloss": "成败全靠自己",
+          "first": false,
+          "mark": "it's sink or swim【成败全靠自己】"
+        },
+        {
+          "word": "he has big muscles",
+          "gloss": "他肌肉很发达",
+          "first": false,
+          "mark": "he has big muscles【他肌肉很发达】"
+        },
+        {
+          "word": "keep your shirt on",
+          "gloss": "要淡定",
+          "first": false,
+          "mark": "keep your shirt on【要淡定】"
+        },
+        {
+          "word": "speak of the devil",
+          "gloss": "说曹操曹操到",
+          "first": false,
+          "mark": "speak of the devil【说曹操曹操到】"
+        },
+        {
+          "word": "don't boil the ocean",
+          "gloss": "不要好高骛远",
+          "first": false,
+          "mark": "don't boil the ocean【不要好高骛远】"
+        },
+        {
+          "word": "inspire a generation",
+          "gloss": "激励一代人",
+          "first": false,
+          "mark": "inspire a generation【激励一代人】"
+        },
+        {
+          "word": "labor vanquishes all",
+          "gloss": "劳动征服一切",
+          "first": false,
+          "mark": "labor vanquishes all【劳动征服一切】"
+        },
+        {
+          "word": "look before you leap",
+          "gloss": "三思而后行",
+          "first": false,
+          "mark": "look before you leap【三思而后行】"
+        },
+        {
+          "word": "my mouth is watering",
+          "gloss": "我要流口水了",
+          "first": false,
+          "mark": "my mouth is watering【我要流口水了】"
+        },
+        {
+          "word": "more haste less speed",
+          "gloss": "欲速则不达",
+          "first": false,
+          "mark": "more haste less speed【欲速则不达】"
+        },
+        {
+          "word": "she's so honey lipped",
+          "gloss": "她嘴特别甜",
+          "first": false,
+          "mark": "she's so honey lipped【她嘴特别甜】"
+        },
+        {
+          "word": "practice makes perfect",
+          "gloss": "熟能生巧",
+          "first": false,
+          "mark": "practice makes perfect【熟能生巧】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "it's a deal",
+          "gloss": "一言为定",
+          "first": false,
+          "mark": "it's a deal【一言为定】"
+        },
+        {
+          "word": "trick or treat",
+          "gloss": "不给糖就捣蛋",
+          "first": false,
+          "mark": "trick or treat【不给糖就捣蛋】"
+        },
+        {
+          "word": "he's a crackpot",
+          "gloss": "他真是朵奇葩",
+          "first": false,
+          "mark": "he's a crackpot【他真是朵奇葩】"
+        },
+        {
+          "word": "i am behind you",
+          "gloss": "我挺你",
+          "first": false,
+          "mark": "i am behind you【我挺你】"
+        },
+        {
+          "word": "go with the flow",
+          "gloss": "顺其自然",
+          "first": false,
+          "mark": "go with the flow【顺其自然】"
+        },
+        {
+          "word": "you are gorgeous",
+          "gloss": "你真漂亮",
+          "first": false,
+          "mark": "you are gorgeous【你真漂亮】"
+        },
+        {
+          "word": "come on be honest",
+          "gloss": "拜托",
+          "first": false,
+          "mark": "come on be honest【拜托】"
+        },
+        {
+          "word": "it's sink or swim",
+          "gloss": "成败全靠自己",
+          "first": false,
+          "mark": "it's sink or swim【成败全靠自己】"
+        },
+        {
+          "word": "he has big muscles",
+          "gloss": "他肌肉很发达",
+          "first": false,
+          "mark": "he has big muscles【他肌肉很发达】"
+        },
+        {
+          "word": "keep your shirt on",
+          "gloss": "要淡定",
+          "first": false,
+          "mark": "keep your shirt on【要淡定】"
+        },
+        {
+          "word": "speak of the devil",
+          "gloss": "说曹操曹操到",
+          "first": false,
+          "mark": "speak of the devil【说曹操曹操到】"
+        },
+        {
+          "word": "you're in the pink",
+          "gloss": "你的气色真好",
+          "first": false,
+          "mark": "you're in the pink【你的气色真好】"
+        },
+        {
+          "word": "inspire a generation",
+          "gloss": "激励一代人",
+          "first": false,
+          "mark": "inspire a generation【激励一代人】"
+        },
+        {
+          "word": "labor vanquishes all",
+          "gloss": "劳动征服一切",
+          "first": false,
+          "mark": "labor vanquishes all【劳动征服一切】"
+        },
+        {
+          "word": "look before you leap",
+          "gloss": "三思而后行",
+          "first": false,
+          "mark": "look before you leap【三思而后行】"
+        },
+        {
+          "word": "my mouth is watering",
+          "gloss": "我要流口水了",
+          "first": false,
+          "mark": "my mouth is watering【我要流口水了】"
+        },
+        {
+          "word": "more haste less speed",
+          "gloss": "欲速则不达",
+          "first": false,
+          "mark": "more haste less speed【欲速则不达】"
+        },
+        {
+          "word": "she's so honey lipped",
+          "gloss": "她嘴特别甜",
+          "first": false,
+          "mark": "she's so honey lipped【她嘴特别甜】"
+        },
+        {
+          "word": "the weather is rotten",
+          "gloss": "天气真糟糕",
+          "first": false,
+          "mark": "the weather is rotten【天气真糟糕】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "it's a deal",
+          "gloss": "一言为定",
+          "first": false,
+          "mark": "it's a deal【一言为定】"
+        },
+        {
+          "word": "trick or treat",
+          "gloss": "不给糖就捣蛋",
+          "first": false,
+          "mark": "trick or treat【不给糖就捣蛋】"
+        },
+        {
+          "word": "he's a crackpot",
+          "gloss": "他真是朵奇葩",
+          "first": false,
+          "mark": "he's a crackpot【他真是朵奇葩】"
+        },
+        {
+          "word": "i am behind you",
+          "gloss": "我挺你",
+          "first": false,
+          "mark": "i am behind you【我挺你】"
+        },
+        {
+          "word": "go with the flow",
+          "gloss": "顺其自然",
+          "first": false,
+          "mark": "go with the flow【顺其自然】"
+        },
+        {
+          "word": "it's almost here",
+          "gloss": "它",
+          "first": false,
+          "mark": "it's almost here【它】"
+        },
+        {
+          "word": "come on be honest",
+          "gloss": "拜托",
+          "first": false,
+          "mark": "come on be honest【拜托】"
+        },
+        {
+          "word": "it's sink or swim",
+          "gloss": "成败全靠自己",
+          "first": false,
+          "mark": "it's sink or swim【成败全靠自己】"
+        },
+        {
+          "word": "he has big muscles",
+          "gloss": "他肌肉很发达",
+          "first": false,
+          "mark": "he has big muscles【他肌肉很发达】"
+        },
+        {
+          "word": "keep your shirt on",
+          "gloss": "要淡定",
+          "first": false,
+          "mark": "keep your shirt on【要淡定】"
+        },
+        {
+          "word": "speak of the devil",
+          "gloss": "说曹操曹操到",
+          "first": false,
+          "mark": "speak of the devil【说曹操曹操到】"
+        },
+        {
+          "word": "you're in the pink",
+          "gloss": "你的气色真好",
+          "first": false,
+          "mark": "you're in the pink【你的气色真好】"
+        },
+        {
+          "word": "don't boil the ocean",
+          "gloss": "不要好高骛远",
+          "first": false,
+          "mark": "don't boil the ocean【不要好高骛远】"
+        },
+        {
+          "word": "labor vanquishes all",
+          "gloss": "劳动征服一切",
+          "first": false,
+          "mark": "labor vanquishes all【劳动征服一切】"
+        },
+        {
+          "word": "look before you leap",
+          "gloss": "三思而后行",
+          "first": false,
+          "mark": "look before you leap【三思而后行】"
+        },
+        {
+          "word": "my mouth is watering",
+          "gloss": "我要流口水了",
+          "first": false,
+          "mark": "my mouth is watering【我要流口水了】"
+        },
+        {
+          "word": "more haste less speed",
+          "gloss": "欲速则不达",
+          "first": false,
+          "mark": "more haste less speed【欲速则不达】"
+        },
+        {
+          "word": "she's so honey lipped",
+          "gloss": "她嘴特别甜",
+          "first": false,
+          "mark": "she's so honey lipped【她嘴特别甜】"
+        },
+        {
+          "word": "the weather is rotten",
+          "gloss": "天气真糟糕",
+          "first": false,
+          "mark": "the weather is rotten【天气真糟糕】"
+        },
+        {
+          "word": "practice makes perfect",
+          "gloss": "熟能生巧",
+          "first": false,
+          "mark": "practice makes perfect【熟能生巧】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "it's a deal",
+          "gloss": "一言为定",
+          "first": false,
+          "mark": "it's a deal【一言为定】"
+        },
+        {
+          "word": "trick or treat",
+          "gloss": "不给糖就捣蛋",
+          "first": false,
+          "mark": "trick or treat【不给糖就捣蛋】"
+        },
+        {
+          "word": "he's a crackpot",
+          "gloss": "他真是朵奇葩",
+          "first": false,
+          "mark": "he's a crackpot【他真是朵奇葩】"
+        },
+        {
+          "word": "i am behind you",
+          "gloss": "我挺你",
+          "first": false,
+          "mark": "i am behind you【我挺你】"
+        },
+        {
+          "word": "go with the flow",
+          "gloss": "顺其自然",
+          "first": false,
+          "mark": "go with the flow【顺其自然】"
+        },
+        {
+          "word": "it's almost here",
+          "gloss": "它",
+          "first": false,
+          "mark": "it's almost here【它】"
+        },
+        {
+          "word": "you are gorgeous",
+          "gloss": "你真漂亮",
+          "first": false,
+          "mark": "you are gorgeous【你真漂亮】"
+        },
+        {
+          "word": "it's sink or swim",
+          "gloss": "成败全靠自己",
+          "first": false,
+          "mark": "it's sink or swim【成败全靠自己】"
+        },
+        {
+          "word": "he has big muscles",
+          "gloss": "他肌肉很发达",
+          "first": false,
+          "mark": "he has big muscles【他肌肉很发达】"
+        },
+        {
+          "word": "keep your shirt on",
+          "gloss": "要淡定",
+          "first": false,
+          "mark": "keep your shirt on【要淡定】"
+        },
+        {
+          "word": "speak of the devil",
+          "gloss": "说曹操曹操到",
+          "first": false,
+          "mark": "speak of the devil【说曹操曹操到】"
+        },
+        {
+          "word": "you're in the pink",
+          "gloss": "你的气色真好",
+          "first": false,
+          "mark": "you're in the pink【你的气色真好】"
+        },
+        {
+          "word": "don't boil the ocean",
+          "gloss": "不要好高骛远",
+          "first": false,
+          "mark": "don't boil the ocean【不要好高骛远】"
+        },
+        {
+          "word": "inspire a generation",
+          "gloss": "激励一代人",
+          "first": false,
+          "mark": "inspire a generation【激励一代人】"
+        },
+        {
+          "word": "look before you leap",
+          "gloss": "三思而后行",
+          "first": false,
+          "mark": "look before you leap【三思而后行】"
+        },
+        {
+          "word": "my mouth is watering",
+          "gloss": "我要流口水了",
+          "first": false,
+          "mark": "my mouth is watering【我要流口水了】"
+        },
+        {
+          "word": "more haste less speed",
+          "gloss": "欲速则不达",
+          "first": false,
+          "mark": "more haste less speed【欲速则不达】"
+        },
+        {
+          "word": "she's so honey lipped",
+          "gloss": "她嘴特别甜",
+          "first": false,
+          "mark": "she's so honey lipped【她嘴特别甜】"
+        },
+        {
+          "word": "the weather is rotten",
+          "gloss": "天气真糟糕",
+          "first": false,
+          "mark": "the weather is rotten【天气真糟糕】"
+        },
+        {
+          "word": "practice makes perfect",
+          "gloss": "熟能生巧",
+          "first": false,
+          "mark": "practice makes perfect【熟能生巧】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "it's a deal",
+      "gloss": "一言为定",
+      "first_ch": 2
+    },
+    {
+      "word": "trick or treat",
+      "gloss": "不给糖就捣蛋",
+      "first_ch": 1
+    },
+    {
+      "word": "he's a crackpot",
+      "gloss": "他真是朵奇葩",
+      "first_ch": 1
+    },
+    {
+      "word": "i am behind you",
+      "gloss": "我挺你",
+      "first_ch": 1
+    },
+    {
+      "word": "go with the flow",
+      "gloss": "顺其自然",
+      "first_ch": 1
+    },
+    {
+      "word": "it's almost here",
+      "gloss": "它",
+      "first_ch": 1
+    },
+    {
+      "word": "you are gorgeous",
+      "gloss": "你真漂亮",
+      "first_ch": 1
+    },
+    {
+      "word": "come on be honest",
+      "gloss": "拜托",
+      "first_ch": 1
+    },
+    {
+      "word": "it's sink or swim",
+      "gloss": "成败全靠自己",
+      "first_ch": 2
+    },
+    {
+      "word": "he has big muscles",
+      "gloss": "他肌肉很发达",
+      "first_ch": 1
+    },
+    {
+      "word": "keep your shirt on",
+      "gloss": "要淡定",
+      "first_ch": 1
+    },
+    {
+      "word": "speak of the devil",
+      "gloss": "说曹操曹操到",
+      "first_ch": 1
+    },
+    {
+      "word": "you're in the pink",
+      "gloss": "你的气色真好",
+      "first_ch": 1
+    },
+    {
+      "word": "don't boil the ocean",
+      "gloss": "不要好高骛远",
+      "first_ch": 1
+    },
+    {
+      "word": "inspire a generation",
+      "gloss": "激励一代人",
+      "first_ch": 1
+    },
+    {
+      "word": "labor vanquishes all",
+      "gloss": "劳动征服一切",
+      "first_ch": 1
+    },
+    {
+      "word": "look before you leap",
+      "gloss": "三思而后行",
+      "first_ch": 2
+    },
+    {
+      "word": "my mouth is watering",
+      "gloss": "我要流口水了",
+      "first_ch": 1
+    },
+    {
+      "word": "more haste less speed",
+      "gloss": "欲速则不达",
+      "first_ch": 1
+    },
+    {
+      "word": "she's so honey lipped",
+      "gloss": "她嘴特别甜",
+      "first_ch": 1
+    },
+    {
+      "word": "the weather is rotten",
+      "gloss": "天气真糟糕",
+      "first_ch": 1
+    },
+    {
+      "word": "practice makes perfect",
+      "gloss": "熟能生巧",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,583 @@
+{
+  "file": "035_校园_失物招领角名单.md",
+  "book_id": "lilinji_3ddbd66eaecbfa93",
+  "book_title": "新概念英语青少版1A",
+  "novel_title": "失物招领角名单",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": true,
+          "mark": "【london 伦敦】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": true,
+          "mark": "【nephew 侄子】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": true,
+          "mark": "【street 街道】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "多谢",
+          "first": true,
+          "mark": "【thanks 多谢】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": true,
+          "mark": "【window 窗】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": true,
+          "mark": "【actress 女演员】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": true,
+          "mark": "【burglar 夜贼】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": true,
+          "mark": "【daddy 爸爸】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": true,
+          "mark": "【writer 作家】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "多谢",
+          "first": false,
+          "mark": "thanks【多谢】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "多谢",
+          "first": false,
+          "mark": "thanks【多谢】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "多谢",
+          "first": false,
+          "mark": "thanks【多谢】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "多谢",
+          "first": false,
+          "mark": "thanks【多谢】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "多谢",
+          "first": false,
+          "mark": "thanks【多谢】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "window",
+          "gloss": "窗",
+          "first": false,
+          "mark": "window【窗】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "daddy",
+          "gloss": "爸爸",
+          "first": false,
+          "mark": "daddy【爸爸】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "street",
+          "gloss": "街道",
+          "first": false,
+          "mark": "street【街道】"
+        },
+        {
+          "word": "thanks",
+          "gloss": "多谢",
+          "first": false,
+          "mark": "thanks【多谢】"
+        },
+        {
+          "word": "writer",
+          "gloss": "作家",
+          "first": false,
+          "mark": "writer【作家】"
+        },
+        {
+          "word": "actress",
+          "gloss": "女演员",
+          "first": false,
+          "mark": "actress【女演员】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "daddy",
+      "gloss": "爸爸",
+      "first_ch": 2
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "london",
+      "gloss": "伦敦",
+      "first_ch": 1
+    },
+    {
+      "word": "nephew",
+      "gloss": "侄子",
+      "first_ch": 1
+    },
+    {
+      "word": "street",
+      "gloss": "街道",
+      "first_ch": 1
+    },
+    {
+      "word": "thanks",
+      "gloss": "多谢",
+      "first_ch": 1
+    },
+    {
+      "word": "window",
+      "gloss": "窗",
+      "first_ch": 1
+    },
+    {
+      "word": "writer",
+      "gloss": "作家",
+      "first_ch": 2
+    },
+    {
+      "word": "actress",
+      "gloss": "女演员",
+      "first_ch": 1
+    },
+    {
+      "word": "burglar",
+      "gloss": "夜贼",
+      "first_ch": 1
+    }
+  ]
+}

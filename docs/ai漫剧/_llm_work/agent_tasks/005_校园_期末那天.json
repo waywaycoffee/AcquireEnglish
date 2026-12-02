@@ -1,0 +1,583 @@
+{
+  "file": "005_校园_期末那天.md",
+  "book_id": "curriculum_k12",
+  "book_title": "义务教育课标适配",
+  "novel_title": "期末那天",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": true,
+          "mark": "【accept 接受】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": true,
+          "mark": "【acting 演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": true,
+          "mark": "【action 行动】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【afraid 害怕的】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": true,
+          "mark": "【agency 代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": true,
+          "mark": "【almost 几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": true,
+          "mark": "【always 总是】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": true,
+          "mark": "【asking 请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": true,
+          "mark": "【asleep 睡着的】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": true,
+          "mark": "【aboard 在船上】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "always",
+          "gloss": "总是",
+          "first": false,
+          "mark": "always【总是】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "aboard",
+      "gloss": "在船上",
+      "first_ch": 2
+    },
+    {
+      "word": "accept",
+      "gloss": "接受",
+      "first_ch": 1
+    },
+    {
+      "word": "acting",
+      "gloss": "演戏",
+      "first_ch": 1
+    },
+    {
+      "word": "action",
+      "gloss": "行动",
+      "first_ch": 1
+    },
+    {
+      "word": "afraid",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "agency",
+      "gloss": "代理机构",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "几乎",
+      "first_ch": 1
+    },
+    {
+      "word": "always",
+      "gloss": "总是",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 2
+    },
+    {
+      "word": "asking",
+      "gloss": "请求",
+      "first_ch": 1
+    },
+    {
+      "word": "asleep",
+      "gloss": "睡着的",
+      "first_ch": 1
+    }
+  ]
+}

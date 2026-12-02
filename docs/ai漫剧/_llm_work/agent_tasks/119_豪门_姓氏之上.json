@@ -1,0 +1,2181 @@
+{
+  "file": "119_豪门_姓氏之上.md",
+  "book_id": "word_atlas_b2",
+  "book_title": "情景插画词书 · B2",
+  "novel_title": "姓氏之上",
+  "genre": "豪门",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "豪门题材，围绕45个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": true,
+          "mark": "【radar 雷达】"
+        },
+        {
+          "word": "actual",
+          "gloss": "实际的",
+          "first": true,
+          "mark": "【actual 实际的】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": true,
+          "mark": "【almond 扁桃仁】"
+        },
+        {
+          "word": "apiece",
+          "gloss": "每个",
+          "first": true,
+          "mark": "【apiece 每个】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": true,
+          "mark": "【ashore 向岸上】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": true,
+          "mark": "【assist 帮助】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": true,
+          "mark": "【asthma 哮喘】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": true,
+          "mark": "【beetle 甲虫】"
+        },
+        {
+          "word": "beware",
+          "gloss": "当心",
+          "first": true,
+          "mark": "【beware 当心】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": true,
+          "mark": "【bungee 弹力绳】"
+        },
+        {
+          "word": "burial",
+          "gloss": "埋葬",
+          "first": true,
+          "mark": "【burial 埋葬】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": true,
+          "mark": "【cannon 大炮】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": true,
+          "mark": "【coffin 棺材】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": true,
+          "mark": "【county 郡】"
+        },
+        {
+          "word": "coward",
+          "gloss": "胆小鬼",
+          "first": true,
+          "mark": "【coward 胆小鬼】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": true,
+          "mark": "【crisis 危机】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": true,
+          "mark": "【curved 弯曲的】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": true,
+          "mark": "【dental 牙齿的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": true,
+          "mark": "【devote 投入】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": true,
+          "mark": "【ensure 确保】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": true,
+          "mark": "【extent 程度】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": true,
+          "mark": "【forbid 禁止】"
+        },
+        {
+          "word": "fossil",
+          "gloss": "化石",
+          "first": true,
+          "mark": "【fossil 化石】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": true,
+          "mark": "【gadget 小器具】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": true,
+          "mark": "【hurrah 好哇】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": true,
+          "mark": "【layout 布局】"
+        },
+        {
+          "word": "liking",
+          "gloss": "喜爱",
+          "first": true,
+          "mark": "【liking 喜爱】"
+        },
+        {
+          "word": "merely",
+          "gloss": "仅仅",
+          "first": true,
+          "mark": "【merely 仅仅】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": true,
+          "mark": "【novice 新手】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": true,
+          "mark": "【plough 犁】"
+        },
+        {
+          "word": "prefix",
+          "gloss": "前缀",
+          "first": true,
+          "mark": "【prefix 前缀】"
+        },
+        {
+          "word": "scarce",
+          "gloss": "稀缺的",
+          "first": true,
+          "mark": "【scarce 稀缺的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": true,
+          "mark": "【slogan 口号】"
+        },
+        {
+          "word": "suffix",
+          "gloss": "后缀",
+          "first": true,
+          "mark": "【suffix 后缀】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": true,
+          "mark": "【trader 商人】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": true,
+          "mark": "【archery 射箭】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": true,
+          "mark": "【emperor 皇帝】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": true,
+          "mark": "【wording 措辞】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": true,
+          "mark": "【cargo 货物】"
+        },
+        {
+          "word": "bamboo",
+          "gloss": "竹",
+          "first": true,
+          "mark": "【bamboo 竹】"
+        },
+        {
+          "word": "copper",
+          "gloss": "铜",
+          "first": true,
+          "mark": "【copper 铜】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": true,
+          "mark": "【exceed 超过】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": true,
+          "mark": "【marble 大理石】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": true,
+          "mark": "【tenant 房客】"
+        },
+        {
+          "word": "actual",
+          "gloss": "实际的",
+          "first": false,
+          "mark": "actual【实际的】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "apiece",
+          "gloss": "每个",
+          "first": false,
+          "mark": "apiece【每个】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "beware",
+          "gloss": "当心",
+          "first": false,
+          "mark": "beware【当心】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "burial",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "burial【埋葬】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "coward",
+          "gloss": "胆小鬼",
+          "first": false,
+          "mark": "coward【胆小鬼】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "fossil",
+          "gloss": "化石",
+          "first": false,
+          "mark": "fossil【化石】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "liking",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "liking【喜爱】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "prefix",
+          "gloss": "前缀",
+          "first": false,
+          "mark": "prefix【前缀】"
+        },
+        {
+          "word": "scarce",
+          "gloss": "稀缺的",
+          "first": false,
+          "mark": "scarce【稀缺的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "suffix",
+          "gloss": "后缀",
+          "first": false,
+          "mark": "suffix【后缀】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "apiece",
+          "gloss": "每个",
+          "first": false,
+          "mark": "apiece【每个】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "bamboo",
+          "gloss": "竹",
+          "first": false,
+          "mark": "bamboo【竹】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "burial",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "burial【埋葬】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "copper",
+          "gloss": "铜",
+          "first": false,
+          "mark": "copper【铜】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "fossil",
+          "gloss": "化石",
+          "first": false,
+          "mark": "fossil【化石】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "liking",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "liking【喜爱】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "merely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "merely【仅仅】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "prefix",
+          "gloss": "前缀",
+          "first": false,
+          "mark": "prefix【前缀】"
+        },
+        {
+          "word": "scarce",
+          "gloss": "稀缺的",
+          "first": false,
+          "mark": "scarce【稀缺的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "suffix",
+          "gloss": "后缀",
+          "first": false,
+          "mark": "suffix【后缀】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "actual",
+          "gloss": "实际的",
+          "first": false,
+          "mark": "actual【实际的】"
+        },
+        {
+          "word": "apiece",
+          "gloss": "每个",
+          "first": false,
+          "mark": "apiece【每个】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "bamboo",
+          "gloss": "竹",
+          "first": false,
+          "mark": "bamboo【竹】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "beware",
+          "gloss": "当心",
+          "first": false,
+          "mark": "beware【当心】"
+        },
+        {
+          "word": "burial",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "burial【埋葬】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "copper",
+          "gloss": "铜",
+          "first": false,
+          "mark": "copper【铜】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "coward",
+          "gloss": "胆小鬼",
+          "first": false,
+          "mark": "coward【胆小鬼】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "liking",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "liking【喜爱】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "merely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "merely【仅仅】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "prefix",
+          "gloss": "前缀",
+          "first": false,
+          "mark": "prefix【前缀】"
+        },
+        {
+          "word": "scarce",
+          "gloss": "稀缺的",
+          "first": false,
+          "mark": "scarce【稀缺的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "suffix",
+          "gloss": "后缀",
+          "first": false,
+          "mark": "suffix【后缀】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "actual",
+          "gloss": "实际的",
+          "first": false,
+          "mark": "actual【实际的】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "bamboo",
+          "gloss": "竹",
+          "first": false,
+          "mark": "bamboo【竹】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "beware",
+          "gloss": "当心",
+          "first": false,
+          "mark": "beware【当心】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "copper",
+          "gloss": "铜",
+          "first": false,
+          "mark": "copper【铜】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "coward",
+          "gloss": "胆小鬼",
+          "first": false,
+          "mark": "coward【胆小鬼】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "fossil",
+          "gloss": "化石",
+          "first": false,
+          "mark": "fossil【化石】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "liking",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "liking【喜爱】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "merely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "merely【仅仅】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "scarce",
+          "gloss": "稀缺的",
+          "first": false,
+          "mark": "scarce【稀缺的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "suffix",
+          "gloss": "后缀",
+          "first": false,
+          "mark": "suffix【后缀】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "actual",
+          "gloss": "实际的",
+          "first": false,
+          "mark": "actual【实际的】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "apiece",
+          "gloss": "每个",
+          "first": false,
+          "mark": "apiece【每个】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "bamboo",
+          "gloss": "竹",
+          "first": false,
+          "mark": "bamboo【竹】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "beware",
+          "gloss": "当心",
+          "first": false,
+          "mark": "beware【当心】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "burial",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "burial【埋葬】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "copper",
+          "gloss": "铜",
+          "first": false,
+          "mark": "copper【铜】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "coward",
+          "gloss": "胆小鬼",
+          "first": false,
+          "mark": "coward【胆小鬼】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "fossil",
+          "gloss": "化石",
+          "first": false,
+          "mark": "fossil【化石】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "liking",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "liking【喜爱】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "merely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "merely【仅仅】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "prefix",
+          "gloss": "前缀",
+          "first": false,
+          "mark": "prefix【前缀】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "suffix",
+          "gloss": "后缀",
+          "first": false,
+          "mark": "suffix【后缀】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "actual",
+          "gloss": "实际的",
+          "first": false,
+          "mark": "actual【实际的】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "apiece",
+          "gloss": "每个",
+          "first": false,
+          "mark": "apiece【每个】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "bamboo",
+          "gloss": "竹",
+          "first": false,
+          "mark": "bamboo【竹】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "beware",
+          "gloss": "当心",
+          "first": false,
+          "mark": "beware【当心】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "burial",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "burial【埋葬】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "copper",
+          "gloss": "铜",
+          "first": false,
+          "mark": "copper【铜】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "coward",
+          "gloss": "胆小鬼",
+          "first": false,
+          "mark": "coward【胆小鬼】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "ensure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "ensure【确保】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "fossil",
+          "gloss": "化石",
+          "first": false,
+          "mark": "fossil【化石】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "liking",
+          "gloss": "喜爱",
+          "first": false,
+          "mark": "liking【喜爱】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "merely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "merely【仅仅】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "prefix",
+          "gloss": "前缀",
+          "first": false,
+          "mark": "prefix【前缀】"
+        },
+        {
+          "word": "scarce",
+          "gloss": "稀缺的",
+          "first": false,
+          "mark": "scarce【稀缺的】"
+        },
+        {
+          "word": "suffix",
+          "gloss": "后缀",
+          "first": false,
+          "mark": "suffix【后缀】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "radar",
+          "gloss": "雷达",
+          "first": false,
+          "mark": "radar【雷达】"
+        },
+        {
+          "word": "actual",
+          "gloss": "实际的",
+          "first": false,
+          "mark": "actual【实际的】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "apiece",
+          "gloss": "每个",
+          "first": false,
+          "mark": "apiece【每个】"
+        },
+        {
+          "word": "ashore",
+          "gloss": "向岸上",
+          "first": false,
+          "mark": "ashore【向岸上】"
+        },
+        {
+          "word": "assist",
+          "gloss": "帮助",
+          "first": false,
+          "mark": "assist【帮助】"
+        },
+        {
+          "word": "bamboo",
+          "gloss": "竹",
+          "first": false,
+          "mark": "bamboo【竹】"
+        },
+        {
+          "word": "beetle",
+          "gloss": "甲虫",
+          "first": false,
+          "mark": "beetle【甲虫】"
+        },
+        {
+          "word": "beware",
+          "gloss": "当心",
+          "first": false,
+          "mark": "beware【当心】"
+        },
+        {
+          "word": "bungee",
+          "gloss": "弹力绳",
+          "first": false,
+          "mark": "bungee【弹力绳】"
+        },
+        {
+          "word": "burial",
+          "gloss": "埋葬",
+          "first": false,
+          "mark": "burial【埋葬】"
+        },
+        {
+          "word": "cannon",
+          "gloss": "大炮",
+          "first": false,
+          "mark": "cannon【大炮】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "copper",
+          "gloss": "铜",
+          "first": false,
+          "mark": "copper【铜】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "coward",
+          "gloss": "胆小鬼",
+          "first": false,
+          "mark": "coward【胆小鬼】"
+        },
+        {
+          "word": "crisis",
+          "gloss": "危机",
+          "first": false,
+          "mark": "crisis【危机】"
+        },
+        {
+          "word": "curved",
+          "gloss": "弯曲的",
+          "first": false,
+          "mark": "curved【弯曲的】"
+        },
+        {
+          "word": "dental",
+          "gloss": "牙齿的",
+          "first": false,
+          "mark": "dental【牙齿的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "投入",
+          "first": false,
+          "mark": "devote【投入】"
+        },
+        {
+          "word": "exceed",
+          "gloss": "超过",
+          "first": false,
+          "mark": "exceed【超过】"
+        },
+        {
+          "word": "extent",
+          "gloss": "程度",
+          "first": false,
+          "mark": "extent【程度】"
+        },
+        {
+          "word": "forbid",
+          "gloss": "禁止",
+          "first": false,
+          "mark": "forbid【禁止】"
+        },
+        {
+          "word": "fossil",
+          "gloss": "化石",
+          "first": false,
+          "mark": "fossil【化石】"
+        },
+        {
+          "word": "gadget",
+          "gloss": "小器具",
+          "first": false,
+          "mark": "gadget【小器具】"
+        },
+        {
+          "word": "hurrah",
+          "gloss": "好哇",
+          "first": false,
+          "mark": "hurrah【好哇】"
+        },
+        {
+          "word": "layout",
+          "gloss": "布局",
+          "first": false,
+          "mark": "layout【布局】"
+        },
+        {
+          "word": "marble",
+          "gloss": "大理石",
+          "first": false,
+          "mark": "marble【大理石】"
+        },
+        {
+          "word": "merely",
+          "gloss": "仅仅",
+          "first": false,
+          "mark": "merely【仅仅】"
+        },
+        {
+          "word": "novice",
+          "gloss": "新手",
+          "first": false,
+          "mark": "novice【新手】"
+        },
+        {
+          "word": "plough",
+          "gloss": "犁",
+          "first": false,
+          "mark": "plough【犁】"
+        },
+        {
+          "word": "prefix",
+          "gloss": "前缀",
+          "first": false,
+          "mark": "prefix【前缀】"
+        },
+        {
+          "word": "scarce",
+          "gloss": "稀缺的",
+          "first": false,
+          "mark": "scarce【稀缺的】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "口号",
+          "first": false,
+          "mark": "slogan【口号】"
+        },
+        {
+          "word": "tenant",
+          "gloss": "房客",
+          "first": false,
+          "mark": "tenant【房客】"
+        },
+        {
+          "word": "trader",
+          "gloss": "商人",
+          "first": false,
+          "mark": "trader【商人】"
+        },
+        {
+          "word": "archery",
+          "gloss": "射箭",
+          "first": false,
+          "mark": "archery【射箭】"
+        },
+        {
+          "word": "emperor",
+          "gloss": "皇帝",
+          "first": false,
+          "mark": "emperor【皇帝】"
+        },
+        {
+          "word": "wording",
+          "gloss": "措辞",
+          "first": false,
+          "mark": "wording【措辞】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cargo",
+      "gloss": "货物",
+      "first_ch": 2
+    },
+    {
+      "word": "radar",
+      "gloss": "雷达",
+      "first_ch": 1
+    },
+    {
+      "word": "actual",
+      "gloss": "实际的",
+      "first_ch": 1
+    },
+    {
+      "word": "almond",
+      "gloss": "扁桃仁",
+      "first_ch": 1
+    },
+    {
+      "word": "apiece",
+      "gloss": "每个",
+      "first_ch": 1
+    },
+    {
+      "word": "ashore",
+      "gloss": "向岸上",
+      "first_ch": 1
+    },
+    {
+      "word": "assist",
+      "gloss": "帮助",
+      "first_ch": 1
+    },
+    {
+      "word": "asthma",
+      "gloss": "哮喘",
+      "first_ch": 1
+    },
+    {
+      "word": "bamboo",
+      "gloss": "竹",
+      "first_ch": 2
+    },
+    {
+      "word": "beetle",
+      "gloss": "甲虫",
+      "first_ch": 1
+    },
+    {
+      "word": "beware",
+      "gloss": "当心",
+      "first_ch": 1
+    },
+    {
+      "word": "bungee",
+      "gloss": "弹力绳",
+      "first_ch": 1
+    },
+    {
+      "word": "burial",
+      "gloss": "埋葬",
+      "first_ch": 1
+    },
+    {
+      "word": "cannon",
+      "gloss": "大炮",
+      "first_ch": 1
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 1
+    },
+    {
+      "word": "coffin",
+      "gloss": "棺材",
+      "first_ch": 1
+    },
+    {
+      "word": "copper",
+      "gloss": "铜",
+      "first_ch": 2
+    },
+    {
+      "word": "county",
+      "gloss": "郡",
+      "first_ch": 1
+    },
+    {
+      "word": "coward",
+      "gloss": "胆小鬼",
+      "first_ch": 1
+    },
+    {
+      "word": "crisis",
+      "gloss": "危机",
+      "first_ch": 1
+    },
+    {
+      "word": "curved",
+      "gloss": "弯曲的",
+      "first_ch": 1
+    },
+    {
+      "word": "dental",
+      "gloss": "牙齿的",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "投入",
+      "first_ch": 1
+    },
+    {
+      "word": "ensure",
+      "gloss": "确保",
+      "first_ch": 1
+    },
+    {
+      "word": "exceed",
+      "gloss": "超过",
+      "first_ch": 2
+    },
+    {
+      "word": "extent",
+      "gloss": "程度",
+      "first_ch": 1
+    },
+    {
+      "word": "forbid",
+      "gloss": "禁止",
+      "first_ch": 1
+    },
+    {
+      "word": "fossil",
+      "gloss": "化石",
+      "first_ch": 1
+    },
+    {
+      "word": "gadget",
+      "gloss": "小器具",
+      "first_ch": 1
+    },
+    {
+      "word": "hurrah",
+      "gloss": "好哇",
+      "first_ch": 1
+    },
+    {
+      "word": "layout",
+      "gloss": "布局",
+      "first_ch": 1
+    },
+    {
+      "word": "liking",
+      "gloss": "喜爱",
+      "first_ch": 1
+    },
+    {
+      "word": "marble",
+      "gloss": "大理石",
+      "first_ch": 2
+    },
+    {
+      "word": "merely",
+      "gloss": "仅仅",
+      "first_ch": 1
+    },
+    {
+      "word": "novice",
+      "gloss": "新手",
+      "first_ch": 1
+    },
+    {
+      "word": "plough",
+      "gloss": "犁",
+      "first_ch": 1
+    },
+    {
+      "word": "prefix",
+      "gloss": "前缀",
+      "first_ch": 1
+    },
+    {
+      "word": "scarce",
+      "gloss": "稀缺的",
+      "first_ch": 1
+    },
+    {
+      "word": "slogan",
+      "gloss": "口号",
+      "first_ch": 1
+    },
+    {
+      "word": "suffix",
+      "gloss": "后缀",
+      "first_ch": 1
+    },
+    {
+      "word": "tenant",
+      "gloss": "房客",
+      "first_ch": 2
+    },
+    {
+      "word": "trader",
+      "gloss": "商人",
+      "first_ch": 1
+    },
+    {
+      "word": "archery",
+      "gloss": "射箭",
+      "first_ch": 1
+    },
+    {
+      "word": "emperor",
+      "gloss": "皇帝",
+      "first_ch": 1
+    },
+    {
+      "word": "wording",
+      "gloss": "措辞",
+      "first_ch": 1
+    }
+  ]
+}

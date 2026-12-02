@@ -1,0 +1,4343 @@
+{
+  "file": "101_修仙_灵田之外.md",
+  "book_id": "lilinji_f0625c53a7930122",
+  "book_title": "2019考博词汇周计划",
+  "novel_title": "灵田之外",
+  "genre": "修仙",
+  "level": "C2",
+  "cap": 80,
+  "target_words": 91,
+  "actual_words": 91,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "修仙题材，围绕91个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": true,
+          "mark": "【abound 富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": true,
+          "mark": "【adverb 副词】"
+        },
+        {
+          "word": "ageism",
+          "gloss": "对老年人的歧",
+          "first": true,
+          "mark": "【ageism 对老年人的歧】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": true,
+          "mark": "【amidst 在】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": true,
+          "mark": "【bakery 面包店】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": true,
+          "mark": "【banish 放逐】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": true,
+          "mark": "【barium 钡】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": true,
+          "mark": "【berate 严责】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": true,
+          "mark": "【bishop 主教】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": true,
+          "mark": "【bourse 交易所】"
+        },
+        {
+          "word": "bruges",
+          "gloss": "布鲁日",
+          "first": true,
+          "mark": "【bruges 布鲁日】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": true,
+          "mark": "【brunch 早午餐】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": true,
+          "mark": "【buyout 全部买下】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": true,
+          "mark": "【cactus 仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": true,
+          "mark": "【cavity 腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": true,
+          "mark": "【cervix 子宫颈】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": true,
+          "mark": "【chilly 寒冷的】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": true,
+          "mark": "【choosy 好挑剔的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": true,
+          "mark": "【circus 马戏】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": true,
+          "mark": "【coerce 强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": true,
+          "mark": "【coffin 棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": true,
+          "mark": "【condom 避孕套】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": true,
+          "mark": "【corpse 尸体】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": true,
+          "mark": "【debris 碎片】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": true,
+          "mark": "【demote 使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": true,
+          "mark": "【denote 表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": true,
+          "mark": "【devour 吞食】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": true,
+          "mark": "【dialog 对话】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "dorado",
+          "gloss": "剑鱼",
+          "first": true,
+          "mark": "【dorado 剑鱼】"
+        },
+        {
+          "word": "dorian",
+          "gloss": "多里斯",
+          "first": true,
+          "mark": "【dorian 多里斯】"
+        },
+        {
+          "word": "drafty",
+          "gloss": "通风良好的",
+          "first": true,
+          "mark": "【drafty 通风良好的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": true,
+          "mark": "【dreary 沉闷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": true,
+          "mark": "【easter 复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": true,
+          "mark": "【ending 结局】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": true,
+          "mark": "【enzyme 酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": true,
+          "mark": "【ethnic 种族的】"
+        },
+        {
+          "word": "facula",
+          "gloss": "光斑",
+          "first": true,
+          "mark": "【facula 光斑】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": true,
+          "mark": "【felony 重罪】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": true,
+          "mark": "【forger 铁匠】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": true,
+          "mark": "【friday 星期五】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": true,
+          "mark": "【garlic 大蒜】"
+        },
+        {
+          "word": "graver",
+          "gloss": "雕刻师",
+          "first": true,
+          "mark": "【graver 雕刻师】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": true,
+          "mark": "【grower 栽培者】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": true,
+          "mark": "【heroin 海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": true,
+          "mark": "【hoarse 嘶哑的】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": true,
+          "mark": "【hockey 曲棍球】"
+        },
+        {
+          "word": "holism",
+          "gloss": "整体论",
+          "first": true,
+          "mark": "【holism 整体论】"
+        },
+        {
+          "word": "iconic",
+          "gloss": "图标的",
+          "first": true,
+          "mark": "【iconic 图标的】"
+        },
+        {
+          "word": "impend",
+          "gloss": "迫近",
+          "first": true,
+          "mark": "【impend 迫近】"
+        },
+        {
+          "word": "inborn",
+          "gloss": "天生的",
+          "first": true,
+          "mark": "【inborn 天生的】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": true,
+          "mark": "【indoor 室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": true,
+          "mark": "【inject 注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": true,
+          "mark": "【injure 伤害】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": true,
+          "mark": "【ironic 讽刺的】"
+        },
+        {
+          "word": "irvine",
+          "gloss": "警官",
+          "first": true,
+          "mark": "【irvine 警官】"
+        },
+        {
+          "word": "kinder",
+          "gloss": "有几分",
+          "first": true,
+          "mark": "【kinder 有几分】"
+        },
+        {
+          "word": "lapful",
+          "gloss": "满膝",
+          "first": true,
+          "mark": "【lapful 满膝】"
+        },
+        {
+          "word": "latvia",
+          "gloss": "拉脱维亚",
+          "first": true,
+          "mark": "【latvia 拉脱维亚】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": true,
+          "mark": "【lawyer 律师】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": true,
+          "mark": "【laxity 松驰】"
+        },
+        {
+          "word": "limner",
+          "gloss": "画匠",
+          "first": true,
+          "mark": "【limner 画匠】"
+        },
+        {
+          "word": "lingam",
+          "gloss": "男性生殖器像",
+          "first": true,
+          "mark": "【lingam 男性生殖器像】"
+        },
+        {
+          "word": "loathe",
+          "gloss": "讨厌",
+          "first": true,
+          "mark": "【loathe 讨厌】"
+        },
+        {
+          "word": "locale",
+          "gloss": "场所",
+          "first": true,
+          "mark": "【locale 场所】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": true,
+          "mark": "【locust 蝗虫】"
+        },
+        {
+          "word": "looter",
+          "gloss": "抢劫者",
+          "first": true,
+          "mark": "【looter 抢劫者】"
+        },
+        {
+          "word": "magnum",
+          "gloss": "大酒瓶",
+          "first": true,
+          "mark": "【magnum 大酒瓶】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": true,
+          "mark": "【meadow 草地】"
+        },
+        {
+          "word": "minnow",
+          "gloss": "鲦鱼",
+          "first": true,
+          "mark": "【minnow 鲦鱼】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": true,
+          "mark": "【abacus 算盘】"
+        },
+        {
+          "word": "balkan",
+          "gloss": "巴尔干半岛的",
+          "first": true,
+          "mark": "【balkan 巴尔干半岛的】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": true,
+          "mark": "【burger 汉堡包】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": true,
+          "mark": "【cheque 支票】"
+        },
+        {
+          "word": "cruder",
+          "gloss": "粗鲁的",
+          "first": true,
+          "mark": "【cruder 粗鲁的】"
+        },
+        {
+          "word": "dieter",
+          "gloss": "节食者",
+          "first": true,
+          "mark": "【dieter 节食者】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": true,
+          "mark": "【enrage 激怒】"
+        },
+        {
+          "word": "genera",
+          "gloss": "属",
+          "first": true,
+          "mark": "【genera 属】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": true,
+          "mark": "【icecap 冰冠】"
+        },
+        {
+          "word": "ireful",
+          "gloss": "忿怒的",
+          "first": true,
+          "mark": "【ireful 忿怒的】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": true,
+          "mark": "【legacy 遗赠】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": true,
+          "mark": "【mammal 哺乳动物】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "ageism",
+          "gloss": "对老年人的歧",
+          "first": false,
+          "mark": "ageism【对老年人的歧】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "bruges",
+          "gloss": "布鲁日",
+          "first": false,
+          "mark": "bruges【布鲁日】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "dorado",
+          "gloss": "剑鱼",
+          "first": false,
+          "mark": "dorado【剑鱼】"
+        },
+        {
+          "word": "dorian",
+          "gloss": "多里斯",
+          "first": false,
+          "mark": "dorian【多里斯】"
+        },
+        {
+          "word": "drafty",
+          "gloss": "通风良好的",
+          "first": false,
+          "mark": "drafty【通风良好的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "facula",
+          "gloss": "光斑",
+          "first": false,
+          "mark": "facula【光斑】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "holism",
+          "gloss": "整体论",
+          "first": false,
+          "mark": "holism【整体论】"
+        },
+        {
+          "word": "impend",
+          "gloss": "迫近",
+          "first": false,
+          "mark": "impend【迫近】"
+        },
+        {
+          "word": "inborn",
+          "gloss": "天生的",
+          "first": false,
+          "mark": "inborn【天生的】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "irvine",
+          "gloss": "警官",
+          "first": false,
+          "mark": "irvine【警官】"
+        },
+        {
+          "word": "kinder",
+          "gloss": "有几分",
+          "first": false,
+          "mark": "kinder【有几分】"
+        },
+        {
+          "word": "lapful",
+          "gloss": "满膝",
+          "first": false,
+          "mark": "lapful【满膝】"
+        },
+        {
+          "word": "latvia",
+          "gloss": "拉脱维亚",
+          "first": false,
+          "mark": "latvia【拉脱维亚】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "lingam",
+          "gloss": "男性生殖器像",
+          "first": false,
+          "mark": "lingam【男性生殖器像】"
+        },
+        {
+          "word": "loathe",
+          "gloss": "讨厌",
+          "first": false,
+          "mark": "loathe【讨厌】"
+        },
+        {
+          "word": "locale",
+          "gloss": "场所",
+          "first": false,
+          "mark": "locale【场所】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "looter",
+          "gloss": "抢劫者",
+          "first": false,
+          "mark": "looter【抢劫者】"
+        },
+        {
+          "word": "magnum",
+          "gloss": "大酒瓶",
+          "first": false,
+          "mark": "magnum【大酒瓶】"
+        },
+        {
+          "word": "minnow",
+          "gloss": "鲦鱼",
+          "first": false,
+          "mark": "minnow【鲦鱼】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "ageism",
+          "gloss": "对老年人的歧",
+          "first": false,
+          "mark": "ageism【对老年人的歧】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "balkan",
+          "gloss": "巴尔干半岛的",
+          "first": false,
+          "mark": "balkan【巴尔干半岛的】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "bruges",
+          "gloss": "布鲁日",
+          "first": false,
+          "mark": "bruges【布鲁日】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cruder",
+          "gloss": "粗鲁的",
+          "first": false,
+          "mark": "cruder【粗鲁的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "dieter",
+          "gloss": "节食者",
+          "first": false,
+          "mark": "dieter【节食者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "dorian",
+          "gloss": "多里斯",
+          "first": false,
+          "mark": "dorian【多里斯】"
+        },
+        {
+          "word": "drafty",
+          "gloss": "通风良好的",
+          "first": false,
+          "mark": "drafty【通风良好的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "facula",
+          "gloss": "光斑",
+          "first": false,
+          "mark": "facula【光斑】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "genera",
+          "gloss": "属",
+          "first": false,
+          "mark": "genera【属】"
+        },
+        {
+          "word": "graver",
+          "gloss": "雕刻师",
+          "first": false,
+          "mark": "graver【雕刻师】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "holism",
+          "gloss": "整体论",
+          "first": false,
+          "mark": "holism【整体论】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "iconic",
+          "gloss": "图标的",
+          "first": false,
+          "mark": "iconic【图标的】"
+        },
+        {
+          "word": "inborn",
+          "gloss": "天生的",
+          "first": false,
+          "mark": "inborn【天生的】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "ireful",
+          "gloss": "忿怒的",
+          "first": false,
+          "mark": "ireful【忿怒的】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "kinder",
+          "gloss": "有几分",
+          "first": false,
+          "mark": "kinder【有几分】"
+        },
+        {
+          "word": "lapful",
+          "gloss": "满膝",
+          "first": false,
+          "mark": "lapful【满膝】"
+        },
+        {
+          "word": "latvia",
+          "gloss": "拉脱维亚",
+          "first": false,
+          "mark": "latvia【拉脱维亚】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "limner",
+          "gloss": "画匠",
+          "first": false,
+          "mark": "limner【画匠】"
+        },
+        {
+          "word": "loathe",
+          "gloss": "讨厌",
+          "first": false,
+          "mark": "loathe【讨厌】"
+        },
+        {
+          "word": "locale",
+          "gloss": "场所",
+          "first": false,
+          "mark": "locale【场所】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "looter",
+          "gloss": "抢劫者",
+          "first": false,
+          "mark": "looter【抢劫者】"
+        },
+        {
+          "word": "magnum",
+          "gloss": "大酒瓶",
+          "first": false,
+          "mark": "magnum【大酒瓶】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "balkan",
+          "gloss": "巴尔干半岛的",
+          "first": false,
+          "mark": "balkan【巴尔干半岛的】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "bruges",
+          "gloss": "布鲁日",
+          "first": false,
+          "mark": "bruges【布鲁日】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cruder",
+          "gloss": "粗鲁的",
+          "first": false,
+          "mark": "cruder【粗鲁的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "dieter",
+          "gloss": "节食者",
+          "first": false,
+          "mark": "dieter【节食者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "dorado",
+          "gloss": "剑鱼",
+          "first": false,
+          "mark": "dorado【剑鱼】"
+        },
+        {
+          "word": "drafty",
+          "gloss": "通风良好的",
+          "first": false,
+          "mark": "drafty【通风良好的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "genera",
+          "gloss": "属",
+          "first": false,
+          "mark": "genera【属】"
+        },
+        {
+          "word": "graver",
+          "gloss": "雕刻师",
+          "first": false,
+          "mark": "graver【雕刻师】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "holism",
+          "gloss": "整体论",
+          "first": false,
+          "mark": "holism【整体论】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "iconic",
+          "gloss": "图标的",
+          "first": false,
+          "mark": "iconic【图标的】"
+        },
+        {
+          "word": "impend",
+          "gloss": "迫近",
+          "first": false,
+          "mark": "impend【迫近】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "ireful",
+          "gloss": "忿怒的",
+          "first": false,
+          "mark": "ireful【忿怒的】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "irvine",
+          "gloss": "警官",
+          "first": false,
+          "mark": "irvine【警官】"
+        },
+        {
+          "word": "lapful",
+          "gloss": "满膝",
+          "first": false,
+          "mark": "lapful【满膝】"
+        },
+        {
+          "word": "latvia",
+          "gloss": "拉脱维亚",
+          "first": false,
+          "mark": "latvia【拉脱维亚】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "limner",
+          "gloss": "画匠",
+          "first": false,
+          "mark": "limner【画匠】"
+        },
+        {
+          "word": "lingam",
+          "gloss": "男性生殖器像",
+          "first": false,
+          "mark": "lingam【男性生殖器像】"
+        },
+        {
+          "word": "locale",
+          "gloss": "场所",
+          "first": false,
+          "mark": "locale【场所】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "looter",
+          "gloss": "抢劫者",
+          "first": false,
+          "mark": "looter【抢劫者】"
+        },
+        {
+          "word": "magnum",
+          "gloss": "大酒瓶",
+          "first": false,
+          "mark": "magnum【大酒瓶】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "minnow",
+          "gloss": "鲦鱼",
+          "first": false,
+          "mark": "minnow【鲦鱼】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "ageism",
+          "gloss": "对老年人的歧",
+          "first": false,
+          "mark": "ageism【对老年人的歧】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "balkan",
+          "gloss": "巴尔干半岛的",
+          "first": false,
+          "mark": "balkan【巴尔干半岛的】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "bruges",
+          "gloss": "布鲁日",
+          "first": false,
+          "mark": "bruges【布鲁日】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cruder",
+          "gloss": "粗鲁的",
+          "first": false,
+          "mark": "cruder【粗鲁的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "dieter",
+          "gloss": "节食者",
+          "first": false,
+          "mark": "dieter【节食者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "dorado",
+          "gloss": "剑鱼",
+          "first": false,
+          "mark": "dorado【剑鱼】"
+        },
+        {
+          "word": "dorian",
+          "gloss": "多里斯",
+          "first": false,
+          "mark": "dorian【多里斯】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "facula",
+          "gloss": "光斑",
+          "first": false,
+          "mark": "facula【光斑】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "genera",
+          "gloss": "属",
+          "first": false,
+          "mark": "genera【属】"
+        },
+        {
+          "word": "graver",
+          "gloss": "雕刻师",
+          "first": false,
+          "mark": "graver【雕刻师】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "holism",
+          "gloss": "整体论",
+          "first": false,
+          "mark": "holism【整体论】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "iconic",
+          "gloss": "图标的",
+          "first": false,
+          "mark": "iconic【图标的】"
+        },
+        {
+          "word": "impend",
+          "gloss": "迫近",
+          "first": false,
+          "mark": "impend【迫近】"
+        },
+        {
+          "word": "inborn",
+          "gloss": "天生的",
+          "first": false,
+          "mark": "inborn【天生的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "ireful",
+          "gloss": "忿怒的",
+          "first": false,
+          "mark": "ireful【忿怒的】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "irvine",
+          "gloss": "警官",
+          "first": false,
+          "mark": "irvine【警官】"
+        },
+        {
+          "word": "kinder",
+          "gloss": "有几分",
+          "first": false,
+          "mark": "kinder【有几分】"
+        },
+        {
+          "word": "latvia",
+          "gloss": "拉脱维亚",
+          "first": false,
+          "mark": "latvia【拉脱维亚】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "limner",
+          "gloss": "画匠",
+          "first": false,
+          "mark": "limner【画匠】"
+        },
+        {
+          "word": "lingam",
+          "gloss": "男性生殖器像",
+          "first": false,
+          "mark": "lingam【男性生殖器像】"
+        },
+        {
+          "word": "loathe",
+          "gloss": "讨厌",
+          "first": false,
+          "mark": "loathe【讨厌】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "looter",
+          "gloss": "抢劫者",
+          "first": false,
+          "mark": "looter【抢劫者】"
+        },
+        {
+          "word": "magnum",
+          "gloss": "大酒瓶",
+          "first": false,
+          "mark": "magnum【大酒瓶】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "minnow",
+          "gloss": "鲦鱼",
+          "first": false,
+          "mark": "minnow【鲦鱼】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "ageism",
+          "gloss": "对老年人的歧",
+          "first": false,
+          "mark": "ageism【对老年人的歧】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "balkan",
+          "gloss": "巴尔干半岛的",
+          "first": false,
+          "mark": "balkan【巴尔干半岛的】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bruges",
+          "gloss": "布鲁日",
+          "first": false,
+          "mark": "bruges【布鲁日】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cruder",
+          "gloss": "粗鲁的",
+          "first": false,
+          "mark": "cruder【粗鲁的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "dieter",
+          "gloss": "节食者",
+          "first": false,
+          "mark": "dieter【节食者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "dorado",
+          "gloss": "剑鱼",
+          "first": false,
+          "mark": "dorado【剑鱼】"
+        },
+        {
+          "word": "dorian",
+          "gloss": "多里斯",
+          "first": false,
+          "mark": "dorian【多里斯】"
+        },
+        {
+          "word": "drafty",
+          "gloss": "通风良好的",
+          "first": false,
+          "mark": "drafty【通风良好的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "facula",
+          "gloss": "光斑",
+          "first": false,
+          "mark": "facula【光斑】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "genera",
+          "gloss": "属",
+          "first": false,
+          "mark": "genera【属】"
+        },
+        {
+          "word": "graver",
+          "gloss": "雕刻师",
+          "first": false,
+          "mark": "graver【雕刻师】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "holism",
+          "gloss": "整体论",
+          "first": false,
+          "mark": "holism【整体论】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "iconic",
+          "gloss": "图标的",
+          "first": false,
+          "mark": "iconic【图标的】"
+        },
+        {
+          "word": "impend",
+          "gloss": "迫近",
+          "first": false,
+          "mark": "impend【迫近】"
+        },
+        {
+          "word": "inborn",
+          "gloss": "天生的",
+          "first": false,
+          "mark": "inborn【天生的】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "ireful",
+          "gloss": "忿怒的",
+          "first": false,
+          "mark": "ireful【忿怒的】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "irvine",
+          "gloss": "警官",
+          "first": false,
+          "mark": "irvine【警官】"
+        },
+        {
+          "word": "kinder",
+          "gloss": "有几分",
+          "first": false,
+          "mark": "kinder【有几分】"
+        },
+        {
+          "word": "lapful",
+          "gloss": "满膝",
+          "first": false,
+          "mark": "lapful【满膝】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "limner",
+          "gloss": "画匠",
+          "first": false,
+          "mark": "limner【画匠】"
+        },
+        {
+          "word": "lingam",
+          "gloss": "男性生殖器像",
+          "first": false,
+          "mark": "lingam【男性生殖器像】"
+        },
+        {
+          "word": "loathe",
+          "gloss": "讨厌",
+          "first": false,
+          "mark": "loathe【讨厌】"
+        },
+        {
+          "word": "locale",
+          "gloss": "场所",
+          "first": false,
+          "mark": "locale【场所】"
+        },
+        {
+          "word": "looter",
+          "gloss": "抢劫者",
+          "first": false,
+          "mark": "looter【抢劫者】"
+        },
+        {
+          "word": "magnum",
+          "gloss": "大酒瓶",
+          "first": false,
+          "mark": "magnum【大酒瓶】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "minnow",
+          "gloss": "鲦鱼",
+          "first": false,
+          "mark": "minnow【鲦鱼】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "ageism",
+          "gloss": "对老年人的歧",
+          "first": false,
+          "mark": "ageism【对老年人的歧】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "balkan",
+          "gloss": "巴尔干半岛的",
+          "first": false,
+          "mark": "balkan【巴尔干半岛的】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cervix",
+          "gloss": "子宫颈",
+          "first": false,
+          "mark": "cervix【子宫颈】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cruder",
+          "gloss": "粗鲁的",
+          "first": false,
+          "mark": "cruder【粗鲁的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "dialog",
+          "gloss": "对话",
+          "first": false,
+          "mark": "dialog【对话】"
+        },
+        {
+          "word": "dieter",
+          "gloss": "节食者",
+          "first": false,
+          "mark": "dieter【节食者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "dorado",
+          "gloss": "剑鱼",
+          "first": false,
+          "mark": "dorado【剑鱼】"
+        },
+        {
+          "word": "dorian",
+          "gloss": "多里斯",
+          "first": false,
+          "mark": "dorian【多里斯】"
+        },
+        {
+          "word": "drafty",
+          "gloss": "通风良好的",
+          "first": false,
+          "mark": "drafty【通风良好的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "facula",
+          "gloss": "光斑",
+          "first": false,
+          "mark": "facula【光斑】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "genera",
+          "gloss": "属",
+          "first": false,
+          "mark": "genera【属】"
+        },
+        {
+          "word": "graver",
+          "gloss": "雕刻师",
+          "first": false,
+          "mark": "graver【雕刻师】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "holism",
+          "gloss": "整体论",
+          "first": false,
+          "mark": "holism【整体论】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "iconic",
+          "gloss": "图标的",
+          "first": false,
+          "mark": "iconic【图标的】"
+        },
+        {
+          "word": "impend",
+          "gloss": "迫近",
+          "first": false,
+          "mark": "impend【迫近】"
+        },
+        {
+          "word": "inborn",
+          "gloss": "天生的",
+          "first": false,
+          "mark": "inborn【天生的】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "injure",
+          "gloss": "伤害",
+          "first": false,
+          "mark": "injure【伤害】"
+        },
+        {
+          "word": "ireful",
+          "gloss": "忿怒的",
+          "first": false,
+          "mark": "ireful【忿怒的】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "irvine",
+          "gloss": "警官",
+          "first": false,
+          "mark": "irvine【警官】"
+        },
+        {
+          "word": "kinder",
+          "gloss": "有几分",
+          "first": false,
+          "mark": "kinder【有几分】"
+        },
+        {
+          "word": "lapful",
+          "gloss": "满膝",
+          "first": false,
+          "mark": "lapful【满膝】"
+        },
+        {
+          "word": "latvia",
+          "gloss": "拉脱维亚",
+          "first": false,
+          "mark": "latvia【拉脱维亚】"
+        },
+        {
+          "word": "laxity",
+          "gloss": "松驰",
+          "first": false,
+          "mark": "laxity【松驰】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "limner",
+          "gloss": "画匠",
+          "first": false,
+          "mark": "limner【画匠】"
+        },
+        {
+          "word": "lingam",
+          "gloss": "男性生殖器像",
+          "first": false,
+          "mark": "lingam【男性生殖器像】"
+        },
+        {
+          "word": "loathe",
+          "gloss": "讨厌",
+          "first": false,
+          "mark": "loathe【讨厌】"
+        },
+        {
+          "word": "locale",
+          "gloss": "场所",
+          "first": false,
+          "mark": "locale【场所】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "magnum",
+          "gloss": "大酒瓶",
+          "first": false,
+          "mark": "magnum【大酒瓶】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "minnow",
+          "gloss": "鲦鱼",
+          "first": false,
+          "mark": "minnow【鲦鱼】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "abacus",
+          "gloss": "算盘",
+          "first": false,
+          "mark": "abacus【算盘】"
+        },
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "adverb",
+          "gloss": "副词",
+          "first": false,
+          "mark": "adverb【副词】"
+        },
+        {
+          "word": "ageism",
+          "gloss": "对老年人的歧",
+          "first": false,
+          "mark": "ageism【对老年人的歧】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "amidst",
+          "gloss": "在",
+          "first": false,
+          "mark": "amidst【在】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "balkan",
+          "gloss": "巴尔干半岛的",
+          "first": false,
+          "mark": "balkan【巴尔干半岛的】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "barium",
+          "gloss": "钡",
+          "first": false,
+          "mark": "barium【钡】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bourse",
+          "gloss": "交易所",
+          "first": false,
+          "mark": "bourse【交易所】"
+        },
+        {
+          "word": "bruges",
+          "gloss": "布鲁日",
+          "first": false,
+          "mark": "bruges【布鲁日】"
+        },
+        {
+          "word": "burger",
+          "gloss": "汉堡包",
+          "first": false,
+          "mark": "burger【汉堡包】"
+        },
+        {
+          "word": "buyout",
+          "gloss": "全部买下",
+          "first": false,
+          "mark": "buyout【全部买下】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cheque",
+          "gloss": "支票",
+          "first": false,
+          "mark": "cheque【支票】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "choosy",
+          "gloss": "好挑剔的",
+          "first": false,
+          "mark": "choosy【好挑剔的】"
+        },
+        {
+          "word": "circus",
+          "gloss": "马戏",
+          "first": false,
+          "mark": "circus【马戏】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "condom",
+          "gloss": "避孕套",
+          "first": false,
+          "mark": "condom【避孕套】"
+        },
+        {
+          "word": "cruder",
+          "gloss": "粗鲁的",
+          "first": false,
+          "mark": "cruder【粗鲁的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dieter",
+          "gloss": "节食者",
+          "first": false,
+          "mark": "dieter【节食者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "dorado",
+          "gloss": "剑鱼",
+          "first": false,
+          "mark": "dorado【剑鱼】"
+        },
+        {
+          "word": "dorian",
+          "gloss": "多里斯",
+          "first": false,
+          "mark": "dorian【多里斯】"
+        },
+        {
+          "word": "drafty",
+          "gloss": "通风良好的",
+          "first": false,
+          "mark": "drafty【通风良好的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "facula",
+          "gloss": "光斑",
+          "first": false,
+          "mark": "facula【光斑】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "genera",
+          "gloss": "属",
+          "first": false,
+          "mark": "genera【属】"
+        },
+        {
+          "word": "graver",
+          "gloss": "雕刻师",
+          "first": false,
+          "mark": "graver【雕刻师】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "heroin",
+          "gloss": "海洛因",
+          "first": false,
+          "mark": "heroin【海洛因】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "icecap",
+          "gloss": "冰冠",
+          "first": false,
+          "mark": "icecap【冰冠】"
+        },
+        {
+          "word": "iconic",
+          "gloss": "图标的",
+          "first": false,
+          "mark": "iconic【图标的】"
+        },
+        {
+          "word": "impend",
+          "gloss": "迫近",
+          "first": false,
+          "mark": "impend【迫近】"
+        },
+        {
+          "word": "inborn",
+          "gloss": "天生的",
+          "first": false,
+          "mark": "inborn【天生的】"
+        },
+        {
+          "word": "indoor",
+          "gloss": "室内的",
+          "first": false,
+          "mark": "indoor【室内的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "ireful",
+          "gloss": "忿怒的",
+          "first": false,
+          "mark": "ireful【忿怒的】"
+        },
+        {
+          "word": "ironic",
+          "gloss": "讽刺的",
+          "first": false,
+          "mark": "ironic【讽刺的】"
+        },
+        {
+          "word": "irvine",
+          "gloss": "警官",
+          "first": false,
+          "mark": "irvine【警官】"
+        },
+        {
+          "word": "kinder",
+          "gloss": "有几分",
+          "first": false,
+          "mark": "kinder【有几分】"
+        },
+        {
+          "word": "lapful",
+          "gloss": "满膝",
+          "first": false,
+          "mark": "lapful【满膝】"
+        },
+        {
+          "word": "latvia",
+          "gloss": "拉脱维亚",
+          "first": false,
+          "mark": "latvia【拉脱维亚】"
+        },
+        {
+          "word": "lawyer",
+          "gloss": "律师",
+          "first": false,
+          "mark": "lawyer【律师】"
+        },
+        {
+          "word": "legacy",
+          "gloss": "遗赠",
+          "first": false,
+          "mark": "legacy【遗赠】"
+        },
+        {
+          "word": "limner",
+          "gloss": "画匠",
+          "first": false,
+          "mark": "limner【画匠】"
+        },
+        {
+          "word": "lingam",
+          "gloss": "男性生殖器像",
+          "first": false,
+          "mark": "lingam【男性生殖器像】"
+        },
+        {
+          "word": "loathe",
+          "gloss": "讨厌",
+          "first": false,
+          "mark": "loathe【讨厌】"
+        },
+        {
+          "word": "locale",
+          "gloss": "场所",
+          "first": false,
+          "mark": "locale【场所】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "looter",
+          "gloss": "抢劫者",
+          "first": false,
+          "mark": "looter【抢劫者】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "minnow",
+          "gloss": "鲦鱼",
+          "first": false,
+          "mark": "minnow【鲦鱼】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "abacus",
+      "gloss": "算盘",
+      "first_ch": 2
+    },
+    {
+      "word": "abound",
+      "gloss": "富于",
+      "first_ch": 1
+    },
+    {
+      "word": "adverb",
+      "gloss": "副词",
+      "first_ch": 1
+    },
+    {
+      "word": "ageism",
+      "gloss": "对老年人的歧",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "amidst",
+      "gloss": "在",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "bakery",
+      "gloss": "面包店",
+      "first_ch": 1
+    },
+    {
+      "word": "balkan",
+      "gloss": "巴尔干半岛的",
+      "first_ch": 2
+    },
+    {
+      "word": "banish",
+      "gloss": "放逐",
+      "first_ch": 1
+    },
+    {
+      "word": "barium",
+      "gloss": "钡",
+      "first_ch": 1
+    },
+    {
+      "word": "berate",
+      "gloss": "严责",
+      "first_ch": 1
+    },
+    {
+      "word": "bishop",
+      "gloss": "主教",
+      "first_ch": 1
+    },
+    {
+      "word": "bourse",
+      "gloss": "交易所",
+      "first_ch": 1
+    },
+    {
+      "word": "bruges",
+      "gloss": "布鲁日",
+      "first_ch": 1
+    },
+    {
+      "word": "brunch",
+      "gloss": "早午餐",
+      "first_ch": 1
+    },
+    {
+      "word": "burger",
+      "gloss": "汉堡包",
+      "first_ch": 2
+    },
+    {
+      "word": "buyout",
+      "gloss": "全部买下",
+      "first_ch": 1
+    },
+    {
+      "word": "cactus",
+      "gloss": "仙人掌",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "cavity",
+      "gloss": "腔",
+      "first_ch": 1
+    },
+    {
+      "word": "cervix",
+      "gloss": "子宫颈",
+      "first_ch": 1
+    },
+    {
+      "word": "cheque",
+      "gloss": "支票",
+      "first_ch": 2
+    },
+    {
+      "word": "chilly",
+      "gloss": "寒冷的",
+      "first_ch": 1
+    },
+    {
+      "word": "choosy",
+      "gloss": "好挑剔的",
+      "first_ch": 1
+    },
+    {
+      "word": "circus",
+      "gloss": "马戏",
+      "first_ch": 1
+    },
+    {
+      "word": "coerce",
+      "gloss": "强制",
+      "first_ch": 1
+    },
+    {
+      "word": "coffin",
+      "gloss": "棺材",
+      "first_ch": 1
+    },
+    {
+      "word": "condom",
+      "gloss": "避孕套",
+      "first_ch": 1
+    },
+    {
+      "word": "corpse",
+      "gloss": "尸体",
+      "first_ch": 1
+    },
+    {
+      "word": "cruder",
+      "gloss": "粗鲁的",
+      "first_ch": 2
+    },
+    {
+      "word": "debris",
+      "gloss": "碎片",
+      "first_ch": 1
+    },
+    {
+      "word": "demote",
+      "gloss": "使降级",
+      "first_ch": 1
+    },
+    {
+      "word": "denote",
+      "gloss": "表示",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "devour",
+      "gloss": "吞食",
+      "first_ch": 1
+    },
+    {
+      "word": "dialog",
+      "gloss": "对话",
+      "first_ch": 1
+    },
+    {
+      "word": "dieter",
+      "gloss": "节食者",
+      "first_ch": 2
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "dorado",
+      "gloss": "剑鱼",
+      "first_ch": 1
+    },
+    {
+      "word": "dorian",
+      "gloss": "多里斯",
+      "first_ch": 1
+    },
+    {
+      "word": "drafty",
+      "gloss": "通风良好的",
+      "first_ch": 1
+    },
+    {
+      "word": "dreary",
+      "gloss": "沉闷的",
+      "first_ch": 1
+    },
+    {
+      "word": "easter",
+      "gloss": "复活节",
+      "first_ch": 1
+    },
+    {
+      "word": "ending",
+      "gloss": "结局",
+      "first_ch": 1
+    },
+    {
+      "word": "enrage",
+      "gloss": "激怒",
+      "first_ch": 2
+    },
+    {
+      "word": "enzyme",
+      "gloss": "酶",
+      "first_ch": 1
+    },
+    {
+      "word": "ethnic",
+      "gloss": "种族的",
+      "first_ch": 1
+    },
+    {
+      "word": "facula",
+      "gloss": "光斑",
+      "first_ch": 1
+    },
+    {
+      "word": "felony",
+      "gloss": "重罪",
+      "first_ch": 1
+    },
+    {
+      "word": "forger",
+      "gloss": "铁匠",
+      "first_ch": 1
+    },
+    {
+      "word": "friday",
+      "gloss": "星期五",
+      "first_ch": 1
+    },
+    {
+      "word": "garlic",
+      "gloss": "大蒜",
+      "first_ch": 1
+    },
+    {
+      "word": "genera",
+      "gloss": "属",
+      "first_ch": 2
+    },
+    {
+      "word": "graver",
+      "gloss": "雕刻师",
+      "first_ch": 1
+    },
+    {
+      "word": "grower",
+      "gloss": "栽培者",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "heroin",
+      "gloss": "海洛因",
+      "first_ch": 1
+    },
+    {
+      "word": "hoarse",
+      "gloss": "嘶哑的",
+      "first_ch": 1
+    },
+    {
+      "word": "hockey",
+      "gloss": "曲棍球",
+      "first_ch": 1
+    },
+    {
+      "word": "holism",
+      "gloss": "整体论",
+      "first_ch": 1
+    },
+    {
+      "word": "icecap",
+      "gloss": "冰冠",
+      "first_ch": 2
+    },
+    {
+      "word": "iconic",
+      "gloss": "图标的",
+      "first_ch": 1
+    },
+    {
+      "word": "impend",
+      "gloss": "迫近",
+      "first_ch": 1
+    },
+    {
+      "word": "inborn",
+      "gloss": "天生的",
+      "first_ch": 1
+    },
+    {
+      "word": "indoor",
+      "gloss": "室内的",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 1
+    },
+    {
+      "word": "inject",
+      "gloss": "注入",
+      "first_ch": 1
+    },
+    {
+      "word": "injure",
+      "gloss": "伤害",
+      "first_ch": 1
+    },
+    {
+      "word": "ireful",
+      "gloss": "忿怒的",
+      "first_ch": 2
+    },
+    {
+      "word": "ironic",
+      "gloss": "讽刺的",
+      "first_ch": 1
+    },
+    {
+      "word": "irvine",
+      "gloss": "警官",
+      "first_ch": 1
+    },
+    {
+      "word": "kinder",
+      "gloss": "有几分",
+      "first_ch": 1
+    },
+    {
+      "word": "lapful",
+      "gloss": "满膝",
+      "first_ch": 1
+    },
+    {
+      "word": "latvia",
+      "gloss": "拉脱维亚",
+      "first_ch": 1
+    },
+    {
+      "word": "lawyer",
+      "gloss": "律师",
+      "first_ch": 1
+    },
+    {
+      "word": "laxity",
+      "gloss": "松驰",
+      "first_ch": 1
+    },
+    {
+      "word": "legacy",
+      "gloss": "遗赠",
+      "first_ch": 2
+    },
+    {
+      "word": "limner",
+      "gloss": "画匠",
+      "first_ch": 1
+    },
+    {
+      "word": "lingam",
+      "gloss": "男性生殖器像",
+      "first_ch": 1
+    },
+    {
+      "word": "loathe",
+      "gloss": "讨厌",
+      "first_ch": 1
+    },
+    {
+      "word": "locale",
+      "gloss": "场所",
+      "first_ch": 1
+    },
+    {
+      "word": "locust",
+      "gloss": "蝗虫",
+      "first_ch": 1
+    },
+    {
+      "word": "looter",
+      "gloss": "抢劫者",
+      "first_ch": 1
+    },
+    {
+      "word": "magnum",
+      "gloss": "大酒瓶",
+      "first_ch": 1
+    },
+    {
+      "word": "mammal",
+      "gloss": "哺乳动物",
+      "first_ch": 2
+    },
+    {
+      "word": "meadow",
+      "gloss": "草地",
+      "first_ch": 1
+    },
+    {
+      "word": "minnow",
+      "gloss": "鲦鱼",
+      "first_ch": 1
+    }
+  ]
+}

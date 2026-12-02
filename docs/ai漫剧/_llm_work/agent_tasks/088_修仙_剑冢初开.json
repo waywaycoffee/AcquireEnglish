@@ -1,0 +1,2181 @@
+{
+  "file": "088_修仙_剑冢初开.md",
+  "book_id": "lilinji_d1945cdd2b446471",
+  "book_title": "猴哥托福词频蓝宝书",
+  "novel_title": "剑冢初开",
+  "genre": "修仙",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "修仙题材，围绕45个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": true,
+          "mark": "【albeit 虽然】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": true,
+          "mark": "【almost 差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": true,
+          "mark": "【asthma 哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": true,
+          "mark": "【aurora 极光】"
+        },
+        {
+          "word": "baboon",
+          "gloss": "狒狒",
+          "first": true,
+          "mark": "【baboon 狒狒】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": true,
+          "mark": "【bakery 面包店】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": true,
+          "mark": "【barley 大麦】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": true,
+          "mark": "【beaver 海狸】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": true,
+          "mark": "【bushel 蒲式耳】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": true,
+          "mark": "【butler 男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": true,
+          "mark": "【cactus 仙人掌】"
+        },
+        {
+          "word": "caiman",
+          "gloss": "凯门鳄",
+          "first": true,
+          "mark": "【caiman 凯门鳄】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": true,
+          "mark": "【carrot 胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": true,
+          "mark": "【cavity 腔】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": true,
+          "mark": "【cheery 愉快的】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": true,
+          "mark": "【chilly 寒冷的】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": true,
+          "mark": "【coerce 强制】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": true,
+          "mark": "【cookie 饼干】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": true,
+          "mark": "【cosmic 宇宙的】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": true,
+          "mark": "【county 郡】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": true,
+          "mark": "【debris 碎片】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": true,
+          "mark": "【debtor 债务人】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": true,
+          "mark": "【denude 剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": true,
+          "mark": "【devoid 缺乏的】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": true,
+          "mark": "【devour 吞食】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": true,
+          "mark": "【diatom 硅藻】"
+        },
+        {
+          "word": "dimply",
+          "gloss": "有酒窝的",
+          "first": true,
+          "mark": "【dimply 有酒窝的】"
+        },
+        {
+          "word": "dodger",
+          "gloss": "欺瞒者",
+          "first": true,
+          "mark": "【dodger 欺瞒者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": true,
+          "mark": "【dollar 美元】"
+        },
+        {
+          "word": "earner",
+          "gloss": "赚钱的人",
+          "first": true,
+          "mark": "【earner 赚钱的人】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": true,
+          "mark": "【easily 容易地】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": true,
+          "mark": "【ejecta 喷出物】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": true,
+          "mark": "【ending 结局】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": true,
+          "mark": "【entice 诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": true,
+          "mark": "【enzyme 酶】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": true,
+          "mark": "【abound 富于】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": true,
+          "mark": "【baleen 鲸须】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": true,
+          "mark": "【cancer 巨蟹座】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": true,
+          "mark": "【corpse 尸体】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "baboon",
+          "gloss": "狒狒",
+          "first": false,
+          "mark": "baboon【狒狒】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "caiman",
+          "gloss": "凯门鳄",
+          "first": false,
+          "mark": "caiman【凯门鳄】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dimply",
+          "gloss": "有酒窝的",
+          "first": false,
+          "mark": "dimply【有酒窝的】"
+        },
+        {
+          "word": "dodger",
+          "gloss": "欺瞒者",
+          "first": false,
+          "mark": "dodger【欺瞒者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "earner",
+          "gloss": "赚钱的人",
+          "first": false,
+          "mark": "earner【赚钱的人】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "baboon",
+          "gloss": "狒狒",
+          "first": false,
+          "mark": "baboon【狒狒】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "caiman",
+          "gloss": "凯门鳄",
+          "first": false,
+          "mark": "caiman【凯门鳄】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dimply",
+          "gloss": "有酒窝的",
+          "first": false,
+          "mark": "dimply【有酒窝的】"
+        },
+        {
+          "word": "dodger",
+          "gloss": "欺瞒者",
+          "first": false,
+          "mark": "dodger【欺瞒者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "earner",
+          "gloss": "赚钱的人",
+          "first": false,
+          "mark": "earner【赚钱的人】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "baboon",
+          "gloss": "狒狒",
+          "first": false,
+          "mark": "baboon【狒狒】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "caiman",
+          "gloss": "凯门鳄",
+          "first": false,
+          "mark": "caiman【凯门鳄】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dodger",
+          "gloss": "欺瞒者",
+          "first": false,
+          "mark": "dodger【欺瞒者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "earner",
+          "gloss": "赚钱的人",
+          "first": false,
+          "mark": "earner【赚钱的人】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "baboon",
+          "gloss": "狒狒",
+          "first": false,
+          "mark": "baboon【狒狒】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "caiman",
+          "gloss": "凯门鳄",
+          "first": false,
+          "mark": "caiman【凯门鳄】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dimply",
+          "gloss": "有酒窝的",
+          "first": false,
+          "mark": "dimply【有酒窝的】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "earner",
+          "gloss": "赚钱的人",
+          "first": false,
+          "mark": "earner【赚钱的人】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "baboon",
+          "gloss": "狒狒",
+          "first": false,
+          "mark": "baboon【狒狒】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "caiman",
+          "gloss": "凯门鳄",
+          "first": false,
+          "mark": "caiman【凯门鳄】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dimply",
+          "gloss": "有酒窝的",
+          "first": false,
+          "mark": "dimply【有酒窝的】"
+        },
+        {
+          "word": "dodger",
+          "gloss": "欺瞒者",
+          "first": false,
+          "mark": "dodger【欺瞒者】"
+        },
+        {
+          "word": "earner",
+          "gloss": "赚钱的人",
+          "first": false,
+          "mark": "earner【赚钱的人】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "cookie",
+          "gloss": "饼干",
+          "first": false,
+          "mark": "cookie【饼干】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dimply",
+          "gloss": "有酒窝的",
+          "first": false,
+          "mark": "dimply【有酒窝的】"
+        },
+        {
+          "word": "dodger",
+          "gloss": "欺瞒者",
+          "first": false,
+          "mark": "dodger【欺瞒者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "easily",
+          "gloss": "容易地",
+          "first": false,
+          "mark": "easily【容易地】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "almost",
+          "gloss": "差不多",
+          "first": false,
+          "mark": "almost【差不多】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "baboon",
+          "gloss": "狒狒",
+          "first": false,
+          "mark": "baboon【狒狒】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "barley",
+          "gloss": "大麦",
+          "first": false,
+          "mark": "barley【大麦】"
+        },
+        {
+          "word": "beaver",
+          "gloss": "海狸",
+          "first": false,
+          "mark": "beaver【海狸】"
+        },
+        {
+          "word": "bushel",
+          "gloss": "蒲式耳",
+          "first": false,
+          "mark": "bushel【蒲式耳】"
+        },
+        {
+          "word": "butler",
+          "gloss": "男管家",
+          "first": false,
+          "mark": "butler【男管家】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "caiman",
+          "gloss": "凯门鳄",
+          "first": false,
+          "mark": "caiman【凯门鳄】"
+        },
+        {
+          "word": "cancer",
+          "gloss": "巨蟹座",
+          "first": false,
+          "mark": "cancer【巨蟹座】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carrot",
+          "gloss": "胡萝卜",
+          "first": false,
+          "mark": "carrot【胡萝卜】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "cheery",
+          "gloss": "愉快的",
+          "first": false,
+          "mark": "cheery【愉快的】"
+        },
+        {
+          "word": "chilly",
+          "gloss": "寒冷的",
+          "first": false,
+          "mark": "chilly【寒冷的】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "county",
+          "gloss": "郡",
+          "first": false,
+          "mark": "county【郡】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "debtor",
+          "gloss": "债务人",
+          "first": false,
+          "mark": "debtor【债务人】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "diatom",
+          "gloss": "硅藻",
+          "first": false,
+          "mark": "diatom【硅藻】"
+        },
+        {
+          "word": "dimply",
+          "gloss": "有酒窝的",
+          "first": false,
+          "mark": "dimply【有酒窝的】"
+        },
+        {
+          "word": "dodger",
+          "gloss": "欺瞒者",
+          "first": false,
+          "mark": "dodger【欺瞒者】"
+        },
+        {
+          "word": "dollar",
+          "gloss": "美元",
+          "first": false,
+          "mark": "dollar【美元】"
+        },
+        {
+          "word": "earner",
+          "gloss": "赚钱的人",
+          "first": false,
+          "mark": "earner【赚钱的人】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "ejecta",
+          "gloss": "喷出物",
+          "first": false,
+          "mark": "ejecta【喷出物】"
+        },
+        {
+          "word": "ending",
+          "gloss": "结局",
+          "first": false,
+          "mark": "ending【结局】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "abound",
+      "gloss": "富于",
+      "first_ch": 2
+    },
+    {
+      "word": "albeit",
+      "gloss": "虽然",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "差不多",
+      "first_ch": 1
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "asthma",
+      "gloss": "哮喘",
+      "first_ch": 1
+    },
+    {
+      "word": "aurora",
+      "gloss": "极光",
+      "first_ch": 1
+    },
+    {
+      "word": "baboon",
+      "gloss": "狒狒",
+      "first_ch": 1
+    },
+    {
+      "word": "bakery",
+      "gloss": "面包店",
+      "first_ch": 1
+    },
+    {
+      "word": "baleen",
+      "gloss": "鲸须",
+      "first_ch": 2
+    },
+    {
+      "word": "barley",
+      "gloss": "大麦",
+      "first_ch": 1
+    },
+    {
+      "word": "beaver",
+      "gloss": "海狸",
+      "first_ch": 1
+    },
+    {
+      "word": "bushel",
+      "gloss": "蒲式耳",
+      "first_ch": 1
+    },
+    {
+      "word": "butler",
+      "gloss": "男管家",
+      "first_ch": 1
+    },
+    {
+      "word": "cactus",
+      "gloss": "仙人掌",
+      "first_ch": 1
+    },
+    {
+      "word": "caiman",
+      "gloss": "凯门鳄",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "cancer",
+      "gloss": "巨蟹座",
+      "first_ch": 2
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 1
+    },
+    {
+      "word": "carrot",
+      "gloss": "胡萝卜",
+      "first_ch": 1
+    },
+    {
+      "word": "cavity",
+      "gloss": "腔",
+      "first_ch": 1
+    },
+    {
+      "word": "cheery",
+      "gloss": "愉快的",
+      "first_ch": 1
+    },
+    {
+      "word": "chilly",
+      "gloss": "寒冷的",
+      "first_ch": 1
+    },
+    {
+      "word": "coerce",
+      "gloss": "强制",
+      "first_ch": 1
+    },
+    {
+      "word": "cookie",
+      "gloss": "饼干",
+      "first_ch": 1
+    },
+    {
+      "word": "corpse",
+      "gloss": "尸体",
+      "first_ch": 2
+    },
+    {
+      "word": "cosmic",
+      "gloss": "宇宙的",
+      "first_ch": 1
+    },
+    {
+      "word": "county",
+      "gloss": "郡",
+      "first_ch": 1
+    },
+    {
+      "word": "debris",
+      "gloss": "碎片",
+      "first_ch": 1
+    },
+    {
+      "word": "debtor",
+      "gloss": "债务人",
+      "first_ch": 1
+    },
+    {
+      "word": "denude",
+      "gloss": "剥夺",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "devoid",
+      "gloss": "缺乏的",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 2
+    },
+    {
+      "word": "devour",
+      "gloss": "吞食",
+      "first_ch": 1
+    },
+    {
+      "word": "diatom",
+      "gloss": "硅藻",
+      "first_ch": 1
+    },
+    {
+      "word": "dimply",
+      "gloss": "有酒窝的",
+      "first_ch": 1
+    },
+    {
+      "word": "dodger",
+      "gloss": "欺瞒者",
+      "first_ch": 1
+    },
+    {
+      "word": "dollar",
+      "gloss": "美元",
+      "first_ch": 1
+    },
+    {
+      "word": "earner",
+      "gloss": "赚钱的人",
+      "first_ch": 1
+    },
+    {
+      "word": "easily",
+      "gloss": "容易地",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 2
+    },
+    {
+      "word": "ejecta",
+      "gloss": "喷出物",
+      "first_ch": 1
+    },
+    {
+      "word": "ending",
+      "gloss": "结局",
+      "first_ch": 1
+    },
+    {
+      "word": "entice",
+      "gloss": "诱使",
+      "first_ch": 1
+    },
+    {
+      "word": "enzyme",
+      "gloss": "酶",
+      "first_ch": 1
+    }
+  ]
+}

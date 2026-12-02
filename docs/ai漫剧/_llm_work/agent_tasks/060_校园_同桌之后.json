@@ -1,0 +1,583 @@
+{
+  "file": "060_校园_同桌之后.md",
+  "book_id": "lilinji_6fb2f7d694276fa7",
+  "book_title": "新概念英语青少版4B",
+  "novel_title": "同桌之后",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "chopin",
+          "gloss": "肖邦",
+          "first": true,
+          "mark": "【chopin 肖邦】"
+        },
+        {
+          "word": "danube",
+          "gloss": "多瑙河",
+          "first": true,
+          "mark": "【danube 多瑙河】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": true,
+          "mark": "【helper 助手】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": true,
+          "mark": "【medusa 水母】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": true,
+          "mark": "【shorts 短裤】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": true,
+          "mark": "【wallet 钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": true,
+          "mark": "【weapon 武器】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": true,
+          "mark": "【confine 界限】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": true,
+          "mark": "【confuse 使混乱】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": true,
+          "mark": "【cliff 悬崖】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": true,
+          "mark": "【builder 建筑者】"
+        },
+        {
+          "word": "danube",
+          "gloss": "多瑙河",
+          "first": false,
+          "mark": "danube【多瑙河】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "chopin",
+          "gloss": "肖邦",
+          "first": false,
+          "mark": "chopin【肖邦】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "chopin",
+          "gloss": "肖邦",
+          "first": false,
+          "mark": "chopin【肖邦】"
+        },
+        {
+          "word": "danube",
+          "gloss": "多瑙河",
+          "first": false,
+          "mark": "danube【多瑙河】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "chopin",
+          "gloss": "肖邦",
+          "first": false,
+          "mark": "chopin【肖邦】"
+        },
+        {
+          "word": "danube",
+          "gloss": "多瑙河",
+          "first": false,
+          "mark": "danube【多瑙河】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "chopin",
+          "gloss": "肖邦",
+          "first": false,
+          "mark": "chopin【肖邦】"
+        },
+        {
+          "word": "danube",
+          "gloss": "多瑙河",
+          "first": false,
+          "mark": "danube【多瑙河】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "chopin",
+          "gloss": "肖邦",
+          "first": false,
+          "mark": "chopin【肖邦】"
+        },
+        {
+          "word": "danube",
+          "gloss": "多瑙河",
+          "first": false,
+          "mark": "danube【多瑙河】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "weapon",
+          "gloss": "武器",
+          "first": false,
+          "mark": "weapon【武器】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "cliff",
+          "gloss": "悬崖",
+          "first": false,
+          "mark": "cliff【悬崖】"
+        },
+        {
+          "word": "chopin",
+          "gloss": "肖邦",
+          "first": false,
+          "mark": "chopin【肖邦】"
+        },
+        {
+          "word": "danube",
+          "gloss": "多瑙河",
+          "first": false,
+          "mark": "danube【多瑙河】"
+        },
+        {
+          "word": "helper",
+          "gloss": "助手",
+          "first": false,
+          "mark": "helper【助手】"
+        },
+        {
+          "word": "medusa",
+          "gloss": "水母",
+          "first": false,
+          "mark": "medusa【水母】"
+        },
+        {
+          "word": "shorts",
+          "gloss": "短裤",
+          "first": false,
+          "mark": "shorts【短裤】"
+        },
+        {
+          "word": "wallet",
+          "gloss": "钱包",
+          "first": false,
+          "mark": "wallet【钱包】"
+        },
+        {
+          "word": "builder",
+          "gloss": "建筑者",
+          "first": false,
+          "mark": "builder【建筑者】"
+        },
+        {
+          "word": "confine",
+          "gloss": "界限",
+          "first": false,
+          "mark": "confine【界限】"
+        },
+        {
+          "word": "confuse",
+          "gloss": "使混乱",
+          "first": false,
+          "mark": "confuse【使混乱】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cliff",
+      "gloss": "悬崖",
+      "first_ch": 2
+    },
+    {
+      "word": "chopin",
+      "gloss": "肖邦",
+      "first_ch": 1
+    },
+    {
+      "word": "danube",
+      "gloss": "多瑙河",
+      "first_ch": 1
+    },
+    {
+      "word": "helper",
+      "gloss": "助手",
+      "first_ch": 1
+    },
+    {
+      "word": "medusa",
+      "gloss": "水母",
+      "first_ch": 1
+    },
+    {
+      "word": "shorts",
+      "gloss": "短裤",
+      "first_ch": 1
+    },
+    {
+      "word": "wallet",
+      "gloss": "钱包",
+      "first_ch": 1
+    },
+    {
+      "word": "weapon",
+      "gloss": "武器",
+      "first_ch": 1
+    },
+    {
+      "word": "builder",
+      "gloss": "建筑者",
+      "first_ch": 2
+    },
+    {
+      "word": "confine",
+      "gloss": "界限",
+      "first_ch": 1
+    },
+    {
+      "word": "confuse",
+      "gloss": "使混乱",
+      "first_ch": 1
+    }
+  ]
+}

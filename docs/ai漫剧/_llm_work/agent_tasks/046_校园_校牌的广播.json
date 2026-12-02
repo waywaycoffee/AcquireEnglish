@@ -1,0 +1,583 @@
+{
+  "file": "046_校园_校牌的广播.md",
+  "book_id": "lilinji_5a8af56e6c252c0d",
+  "book_title": "新概念英语青少版1B",
+  "novel_title": "校牌的广播",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": true,
+          "mark": "【berlin 柏林】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": true,
+          "mark": "【brazil 巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": true,
+          "mark": "【canada 加拿大】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": true,
+          "mark": "【friday 星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": true,
+          "mark": "【fridge 电冰箱】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": true,
+          "mark": "【monday 星期一】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": true,
+          "mark": "【potato 土豆】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": true,
+          "mark": "【sunday 星期日】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": true,
+          "mark": "【sydney 悉尼】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": true,
+          "mark": "【russia 俄罗斯】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "potato",
+          "gloss": "土豆",
+          "first": false,
+          "mark": "potato【土豆】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "berlin",
+          "gloss": "柏林",
+          "first": false,
+          "mark": "berlin【柏林】"
+        },
+        {
+          "word": "brazil",
+          "gloss": "巴西",
+          "first": false,
+          "mark": "brazil【巴西】"
+        },
+        {
+          "word": "canada",
+          "gloss": "加拿大",
+          "first": false,
+          "mark": "canada【加拿大】"
+        },
+        {
+          "word": "friday",
+          "gloss": "星期五",
+          "first": false,
+          "mark": "friday【星期五】"
+        },
+        {
+          "word": "fridge",
+          "gloss": "电冰箱",
+          "first": false,
+          "mark": "fridge【电冰箱】"
+        },
+        {
+          "word": "monday",
+          "gloss": "星期一",
+          "first": false,
+          "mark": "monday【星期一】"
+        },
+        {
+          "word": "russia",
+          "gloss": "俄罗斯",
+          "first": false,
+          "mark": "russia【俄罗斯】"
+        },
+        {
+          "word": "sunday",
+          "gloss": "星期日",
+          "first": false,
+          "mark": "sunday【星期日】"
+        },
+        {
+          "word": "sydney",
+          "gloss": "悉尼",
+          "first": false,
+          "mark": "sydney【悉尼】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 2
+    },
+    {
+      "word": "berlin",
+      "gloss": "柏林",
+      "first_ch": 1
+    },
+    {
+      "word": "brazil",
+      "gloss": "巴西",
+      "first_ch": 1
+    },
+    {
+      "word": "canada",
+      "gloss": "加拿大",
+      "first_ch": 1
+    },
+    {
+      "word": "friday",
+      "gloss": "星期五",
+      "first_ch": 1
+    },
+    {
+      "word": "fridge",
+      "gloss": "电冰箱",
+      "first_ch": 1
+    },
+    {
+      "word": "monday",
+      "gloss": "星期一",
+      "first_ch": 1
+    },
+    {
+      "word": "potato",
+      "gloss": "土豆",
+      "first_ch": 1
+    },
+    {
+      "word": "russia",
+      "gloss": "俄罗斯",
+      "first_ch": 2
+    },
+    {
+      "word": "sunday",
+      "gloss": "星期日",
+      "first_ch": 1
+    },
+    {
+      "word": "sydney",
+      "gloss": "悉尼",
+      "first_ch": 1
+    }
+  ]
+}

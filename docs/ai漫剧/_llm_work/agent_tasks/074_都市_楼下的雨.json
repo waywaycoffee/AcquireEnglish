@@ -1,0 +1,1664 @@
+{
+  "file": "074_都市_楼下的雨.md",
+  "book_id": "lilinji_a6312006bdf55e5e",
+  "book_title": "新概念英语第三册（新版）",
+  "novel_title": "楼下的雨",
+  "genre": "都市",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "都市题材，围绕34个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": true,
+          "mark": "【amass 积聚】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": true,
+          "mark": "【amply 充足地】"
+        },
+        {
+          "word": "aphid",
+          "gloss": "蚜虫",
+          "first": true,
+          "mark": "【aphid 蚜虫】"
+        },
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": true,
+          "mark": "【boxer 拳师】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": true,
+          "mark": "【cargo 货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": true,
+          "mark": "【chaos 混沌】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": true,
+          "mark": "【dinghy 小艇】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": true,
+          "mark": "【easter 复活节】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": true,
+          "mark": "【fresco 壁画】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": true,
+          "mark": "【hawser 粗缆】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": true,
+          "mark": "【meadow 草地】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": true,
+          "mark": "【novice 初学者】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": true,
+          "mark": "【oxygen 氧气】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": true,
+          "mark": "【petrol 汽油】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": true,
+          "mark": "【rhythm 节奏】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": true,
+          "mark": "【solely 单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": true,
+          "mark": "【sticky 粘的】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": true,
+          "mark": "【suburb 郊区】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": true,
+          "mark": "【archway 拱门】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": true,
+          "mark": "【ashtray 烟灰缸】"
+        },
+        {
+          "word": "astound",
+          "gloss": "使惊骇",
+          "first": true,
+          "mark": "【astound 使惊骇】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": true,
+          "mark": "【baggage 行李】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": true,
+          "mark": "【burglar 夜贼】"
+        },
+        {
+          "word": "caveman",
+          "gloss": "穴居人",
+          "first": true,
+          "mark": "【caveman 穴居人】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": true,
+          "mark": "【conceal 隐藏】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": true,
+          "mark": "【despise 轻视】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": true,
+          "mark": "【adorn 装饰】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": true,
+          "mark": "【devour 吞食】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": true,
+          "mark": "【nephew 侄子】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": true,
+          "mark": "【verify 核实】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": true,
+          "mark": "【concept 观念】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "aphid",
+          "gloss": "蚜虫",
+          "first": false,
+          "mark": "aphid【蚜虫】"
+        },
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "astound",
+          "gloss": "使惊骇",
+          "first": false,
+          "mark": "astound【使惊骇】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "caveman",
+          "gloss": "穴居人",
+          "first": false,
+          "mark": "caveman【穴居人】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "aphid",
+          "gloss": "蚜虫",
+          "first": false,
+          "mark": "aphid【蚜虫】"
+        },
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "astound",
+          "gloss": "使惊骇",
+          "first": false,
+          "mark": "astound【使惊骇】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "caveman",
+          "gloss": "穴居人",
+          "first": false,
+          "mark": "caveman【穴居人】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "caveman",
+          "gloss": "穴居人",
+          "first": false,
+          "mark": "caveman【穴居人】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "aphid",
+          "gloss": "蚜虫",
+          "first": false,
+          "mark": "aphid【蚜虫】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "astound",
+          "gloss": "使惊骇",
+          "first": false,
+          "mark": "astound【使惊骇】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "caveman",
+          "gloss": "穴居人",
+          "first": false,
+          "mark": "caveman【穴居人】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "aphid",
+          "gloss": "蚜虫",
+          "first": false,
+          "mark": "aphid【蚜虫】"
+        },
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "astound",
+          "gloss": "使惊骇",
+          "first": false,
+          "mark": "astound【使惊骇】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "caveman",
+          "gloss": "穴居人",
+          "first": false,
+          "mark": "caveman【穴居人】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "aphid",
+          "gloss": "蚜虫",
+          "first": false,
+          "mark": "aphid【蚜虫】"
+        },
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "meadow",
+          "gloss": "草地",
+          "first": false,
+          "mark": "meadow【草地】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "suburb",
+          "gloss": "郊区",
+          "first": false,
+          "mark": "suburb【郊区】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "astound",
+          "gloss": "使惊骇",
+          "first": false,
+          "mark": "astound【使惊骇】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "conceal",
+          "gloss": "隐藏",
+          "first": false,
+          "mark": "conceal【隐藏】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "adorn",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "adorn【装饰】"
+        },
+        {
+          "word": "amass",
+          "gloss": "积聚",
+          "first": false,
+          "mark": "amass【积聚】"
+        },
+        {
+          "word": "amply",
+          "gloss": "充足地",
+          "first": false,
+          "mark": "amply【充足地】"
+        },
+        {
+          "word": "aphid",
+          "gloss": "蚜虫",
+          "first": false,
+          "mark": "aphid【蚜虫】"
+        },
+        {
+          "word": "boxer",
+          "gloss": "拳师",
+          "first": false,
+          "mark": "boxer【拳师】"
+        },
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "chaos",
+          "gloss": "混沌",
+          "first": false,
+          "mark": "chaos【混沌】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "nephew",
+          "gloss": "侄子",
+          "first": false,
+          "mark": "nephew【侄子】"
+        },
+        {
+          "word": "novice",
+          "gloss": "初学者",
+          "first": false,
+          "mark": "novice【初学者】"
+        },
+        {
+          "word": "oxygen",
+          "gloss": "氧气",
+          "first": false,
+          "mark": "oxygen【氧气】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "solely",
+          "gloss": "单独地",
+          "first": false,
+          "mark": "solely【单独地】"
+        },
+        {
+          "word": "sticky",
+          "gloss": "粘的",
+          "first": false,
+          "mark": "sticky【粘的】"
+        },
+        {
+          "word": "verify",
+          "gloss": "核实",
+          "first": false,
+          "mark": "verify【核实】"
+        },
+        {
+          "word": "archway",
+          "gloss": "拱门",
+          "first": false,
+          "mark": "archway【拱门】"
+        },
+        {
+          "word": "ashtray",
+          "gloss": "烟灰缸",
+          "first": false,
+          "mark": "ashtray【烟灰缸】"
+        },
+        {
+          "word": "astound",
+          "gloss": "使惊骇",
+          "first": false,
+          "mark": "astound【使惊骇】"
+        },
+        {
+          "word": "baggage",
+          "gloss": "行李",
+          "first": false,
+          "mark": "baggage【行李】"
+        },
+        {
+          "word": "burglar",
+          "gloss": "夜贼",
+          "first": false,
+          "mark": "burglar【夜贼】"
+        },
+        {
+          "word": "caveman",
+          "gloss": "穴居人",
+          "first": false,
+          "mark": "caveman【穴居人】"
+        },
+        {
+          "word": "concept",
+          "gloss": "观念",
+          "first": false,
+          "mark": "concept【观念】"
+        },
+        {
+          "word": "despise",
+          "gloss": "轻视",
+          "first": false,
+          "mark": "despise【轻视】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "adorn",
+      "gloss": "装饰",
+      "first_ch": 2
+    },
+    {
+      "word": "amass",
+      "gloss": "积聚",
+      "first_ch": 1
+    },
+    {
+      "word": "amply",
+      "gloss": "充足地",
+      "first_ch": 1
+    },
+    {
+      "word": "aphid",
+      "gloss": "蚜虫",
+      "first_ch": 1
+    },
+    {
+      "word": "boxer",
+      "gloss": "拳师",
+      "first_ch": 1
+    },
+    {
+      "word": "cargo",
+      "gloss": "货物",
+      "first_ch": 1
+    },
+    {
+      "word": "chaos",
+      "gloss": "混沌",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "devour",
+      "gloss": "吞食",
+      "first_ch": 2
+    },
+    {
+      "word": "dinghy",
+      "gloss": "小艇",
+      "first_ch": 1
+    },
+    {
+      "word": "easter",
+      "gloss": "复活节",
+      "first_ch": 1
+    },
+    {
+      "word": "fresco",
+      "gloss": "壁画",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "hawser",
+      "gloss": "粗缆",
+      "first_ch": 1
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 1
+    },
+    {
+      "word": "meadow",
+      "gloss": "草地",
+      "first_ch": 1
+    },
+    {
+      "word": "nephew",
+      "gloss": "侄子",
+      "first_ch": 2
+    },
+    {
+      "word": "novice",
+      "gloss": "初学者",
+      "first_ch": 1
+    },
+    {
+      "word": "oxygen",
+      "gloss": "氧气",
+      "first_ch": 1
+    },
+    {
+      "word": "petrol",
+      "gloss": "汽油",
+      "first_ch": 1
+    },
+    {
+      "word": "rhythm",
+      "gloss": "节奏",
+      "first_ch": 1
+    },
+    {
+      "word": "solely",
+      "gloss": "单独地",
+      "first_ch": 1
+    },
+    {
+      "word": "sticky",
+      "gloss": "粘的",
+      "first_ch": 1
+    },
+    {
+      "word": "suburb",
+      "gloss": "郊区",
+      "first_ch": 1
+    },
+    {
+      "word": "verify",
+      "gloss": "核实",
+      "first_ch": 2
+    },
+    {
+      "word": "archway",
+      "gloss": "拱门",
+      "first_ch": 1
+    },
+    {
+      "word": "ashtray",
+      "gloss": "烟灰缸",
+      "first_ch": 1
+    },
+    {
+      "word": "astound",
+      "gloss": "使惊骇",
+      "first_ch": 1
+    },
+    {
+      "word": "baggage",
+      "gloss": "行李",
+      "first_ch": 1
+    },
+    {
+      "word": "burglar",
+      "gloss": "夜贼",
+      "first_ch": 1
+    },
+    {
+      "word": "caveman",
+      "gloss": "穴居人",
+      "first_ch": 1
+    },
+    {
+      "word": "conceal",
+      "gloss": "隐藏",
+      "first_ch": 1
+    },
+    {
+      "word": "concept",
+      "gloss": "观念",
+      "first_ch": 2
+    },
+    {
+      "word": "despise",
+      "gloss": "轻视",
+      "first_ch": 1
+    }
+  ]
+}

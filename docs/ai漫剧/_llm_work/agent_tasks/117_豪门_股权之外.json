@@ -1,0 +1,1100 @@
+{
+  "file": "117_豪门_股权之外.md",
+  "book_id": "word_atlas_a2",
+  "book_title": "情景插画词书 · A2",
+  "novel_title": "股权之外",
+  "genre": "豪门",
+  "level": "A2",
+  "cap": 20,
+  "target_words": 22,
+  "actual_words": 22,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "豪门题材，围绕22个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": true,
+          "mark": "【noise 噪音】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "在国外",
+          "first": true,
+          "mark": "【abroad 在国外】"
+        },
+        {
+          "word": "advice",
+          "gloss": "建议",
+          "first": true,
+          "mark": "【advice 建议】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": true,
+          "mark": "【almost 几乎】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": true,
+          "mark": "【asleep 睡着的】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": true,
+          "mark": "【bakery 面包店】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": true,
+          "mark": "【barber 理发师】"
+        },
+        {
+          "word": "dancer",
+          "gloss": "舞者",
+          "first": true,
+          "mark": "【dancer 舞者】"
+        },
+        {
+          "word": "donkey",
+          "gloss": "驴",
+          "first": true,
+          "mark": "【donkey 驴】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": true,
+          "mark": "【easter 复活节】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": true,
+          "mark": "【gramme 克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": true,
+          "mark": "【hockey 曲棍球】"
+        },
+        {
+          "word": "laptop",
+          "gloss": "笔记本电脑",
+          "first": true,
+          "mark": "【laptop 笔记本电脑】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": true,
+          "mark": "【poster 海报】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【scared 害怕的】"
+        },
+        {
+          "word": "selfie",
+          "gloss": "自拍照",
+          "first": true,
+          "mark": "【selfie 自拍照】"
+        },
+        {
+          "word": "violin",
+          "gloss": "小提琴",
+          "first": true,
+          "mark": "【violin 小提琴】"
+        },
+        {
+          "word": "ability",
+          "gloss": "能力",
+          "first": true,
+          "mark": "【ability 能力】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": true,
+          "mark": "【percent 百分之】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": true,
+          "mark": "【king 国王】"
+        },
+        {
+          "word": "castle",
+          "gloss": "城堡",
+          "first": true,
+          "mark": "【castle 城堡】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": true,
+          "mark": "【prefer 更喜欢】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "在国外",
+          "first": false,
+          "mark": "abroad【在国外】"
+        },
+        {
+          "word": "advice",
+          "gloss": "建议",
+          "first": false,
+          "mark": "advice【建议】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "donkey",
+          "gloss": "驴",
+          "first": false,
+          "mark": "donkey【驴】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "laptop",
+          "gloss": "笔记本电脑",
+          "first": false,
+          "mark": "laptop【笔记本电脑】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "selfie",
+          "gloss": "自拍照",
+          "first": false,
+          "mark": "selfie【自拍照】"
+        },
+        {
+          "word": "violin",
+          "gloss": "小提琴",
+          "first": false,
+          "mark": "violin【小提琴】"
+        },
+        {
+          "word": "ability",
+          "gloss": "能力",
+          "first": false,
+          "mark": "ability【能力】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "advice",
+          "gloss": "建议",
+          "first": false,
+          "mark": "advice【建议】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "castle",
+          "gloss": "城堡",
+          "first": false,
+          "mark": "castle【城堡】"
+        },
+        {
+          "word": "dancer",
+          "gloss": "舞者",
+          "first": false,
+          "mark": "dancer【舞者】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "laptop",
+          "gloss": "笔记本电脑",
+          "first": false,
+          "mark": "laptop【笔记本电脑】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "violin",
+          "gloss": "小提琴",
+          "first": false,
+          "mark": "violin【小提琴】"
+        },
+        {
+          "word": "ability",
+          "gloss": "能力",
+          "first": false,
+          "mark": "ability【能力】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "在国外",
+          "first": false,
+          "mark": "abroad【在国外】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "castle",
+          "gloss": "城堡",
+          "first": false,
+          "mark": "castle【城堡】"
+        },
+        {
+          "word": "dancer",
+          "gloss": "舞者",
+          "first": false,
+          "mark": "dancer【舞者】"
+        },
+        {
+          "word": "donkey",
+          "gloss": "驴",
+          "first": false,
+          "mark": "donkey【驴】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "laptop",
+          "gloss": "笔记本电脑",
+          "first": false,
+          "mark": "laptop【笔记本电脑】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "selfie",
+          "gloss": "自拍照",
+          "first": false,
+          "mark": "selfie【自拍照】"
+        },
+        {
+          "word": "ability",
+          "gloss": "能力",
+          "first": false,
+          "mark": "ability【能力】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "在国外",
+          "first": false,
+          "mark": "abroad【在国外】"
+        },
+        {
+          "word": "advice",
+          "gloss": "建议",
+          "first": false,
+          "mark": "advice【建议】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "castle",
+          "gloss": "城堡",
+          "first": false,
+          "mark": "castle【城堡】"
+        },
+        {
+          "word": "dancer",
+          "gloss": "舞者",
+          "first": false,
+          "mark": "dancer【舞者】"
+        },
+        {
+          "word": "donkey",
+          "gloss": "驴",
+          "first": false,
+          "mark": "donkey【驴】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "laptop",
+          "gloss": "笔记本电脑",
+          "first": false,
+          "mark": "laptop【笔记本电脑】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "selfie",
+          "gloss": "自拍照",
+          "first": false,
+          "mark": "selfie【自拍照】"
+        },
+        {
+          "word": "violin",
+          "gloss": "小提琴",
+          "first": false,
+          "mark": "violin【小提琴】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 19,
+      "words": [
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "在国外",
+          "first": false,
+          "mark": "abroad【在国外】"
+        },
+        {
+          "word": "advice",
+          "gloss": "建议",
+          "first": false,
+          "mark": "advice【建议】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "castle",
+          "gloss": "城堡",
+          "first": false,
+          "mark": "castle【城堡】"
+        },
+        {
+          "word": "dancer",
+          "gloss": "舞者",
+          "first": false,
+          "mark": "dancer【舞者】"
+        },
+        {
+          "word": "donkey",
+          "gloss": "驴",
+          "first": false,
+          "mark": "donkey【驴】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "laptop",
+          "gloss": "笔记本电脑",
+          "first": false,
+          "mark": "laptop【笔记本电脑】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "selfie",
+          "gloss": "自拍照",
+          "first": false,
+          "mark": "selfie【自拍照】"
+        },
+        {
+          "word": "violin",
+          "gloss": "小提琴",
+          "first": false,
+          "mark": "violin【小提琴】"
+        },
+        {
+          "word": "ability",
+          "gloss": "能力",
+          "first": false,
+          "mark": "ability【能力】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "在国外",
+          "first": false,
+          "mark": "abroad【在国外】"
+        },
+        {
+          "word": "advice",
+          "gloss": "建议",
+          "first": false,
+          "mark": "advice【建议】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "barber",
+          "gloss": "理发师",
+          "first": false,
+          "mark": "barber【理发师】"
+        },
+        {
+          "word": "castle",
+          "gloss": "城堡",
+          "first": false,
+          "mark": "castle【城堡】"
+        },
+        {
+          "word": "dancer",
+          "gloss": "舞者",
+          "first": false,
+          "mark": "dancer【舞者】"
+        },
+        {
+          "word": "donkey",
+          "gloss": "驴",
+          "first": false,
+          "mark": "donkey【驴】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "poster",
+          "gloss": "海报",
+          "first": false,
+          "mark": "poster【海报】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "selfie",
+          "gloss": "自拍照",
+          "first": false,
+          "mark": "selfie【自拍照】"
+        },
+        {
+          "word": "violin",
+          "gloss": "小提琴",
+          "first": false,
+          "mark": "violin【小提琴】"
+        },
+        {
+          "word": "ability",
+          "gloss": "能力",
+          "first": false,
+          "mark": "ability【能力】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 20,
+      "words": [
+        {
+          "word": "king",
+          "gloss": "国王",
+          "first": false,
+          "mark": "king【国王】"
+        },
+        {
+          "word": "noise",
+          "gloss": "噪音",
+          "first": false,
+          "mark": "noise【噪音】"
+        },
+        {
+          "word": "abroad",
+          "gloss": "在国外",
+          "first": false,
+          "mark": "abroad【在国外】"
+        },
+        {
+          "word": "advice",
+          "gloss": "建议",
+          "first": false,
+          "mark": "advice【建议】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "castle",
+          "gloss": "城堡",
+          "first": false,
+          "mark": "castle【城堡】"
+        },
+        {
+          "word": "dancer",
+          "gloss": "舞者",
+          "first": false,
+          "mark": "dancer【舞者】"
+        },
+        {
+          "word": "donkey",
+          "gloss": "驴",
+          "first": false,
+          "mark": "donkey【驴】"
+        },
+        {
+          "word": "easter",
+          "gloss": "复活节",
+          "first": false,
+          "mark": "easter【复活节】"
+        },
+        {
+          "word": "gramme",
+          "gloss": "克",
+          "first": false,
+          "mark": "gramme【克】"
+        },
+        {
+          "word": "hockey",
+          "gloss": "曲棍球",
+          "first": false,
+          "mark": "hockey【曲棍球】"
+        },
+        {
+          "word": "laptop",
+          "gloss": "笔记本电脑",
+          "first": false,
+          "mark": "laptop【笔记本电脑】"
+        },
+        {
+          "word": "prefer",
+          "gloss": "更喜欢",
+          "first": false,
+          "mark": "prefer【更喜欢】"
+        },
+        {
+          "word": "scared",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "scared【害怕的】"
+        },
+        {
+          "word": "selfie",
+          "gloss": "自拍照",
+          "first": false,
+          "mark": "selfie【自拍照】"
+        },
+        {
+          "word": "violin",
+          "gloss": "小提琴",
+          "first": false,
+          "mark": "violin【小提琴】"
+        },
+        {
+          "word": "ability",
+          "gloss": "能力",
+          "first": false,
+          "mark": "ability【能力】"
+        },
+        {
+          "word": "percent",
+          "gloss": "百分之",
+          "first": false,
+          "mark": "percent【百分之】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "king",
+      "gloss": "国王",
+      "first_ch": 2
+    },
+    {
+      "word": "noise",
+      "gloss": "噪音",
+      "first_ch": 1
+    },
+    {
+      "word": "abroad",
+      "gloss": "在国外",
+      "first_ch": 1
+    },
+    {
+      "word": "advice",
+      "gloss": "建议",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "几乎",
+      "first_ch": 1
+    },
+    {
+      "word": "asleep",
+      "gloss": "睡着的",
+      "first_ch": 1
+    },
+    {
+      "word": "bakery",
+      "gloss": "面包店",
+      "first_ch": 1
+    },
+    {
+      "word": "barber",
+      "gloss": "理发师",
+      "first_ch": 1
+    },
+    {
+      "word": "castle",
+      "gloss": "城堡",
+      "first_ch": 2
+    },
+    {
+      "word": "dancer",
+      "gloss": "舞者",
+      "first_ch": 1
+    },
+    {
+      "word": "donkey",
+      "gloss": "驴",
+      "first_ch": 1
+    },
+    {
+      "word": "easter",
+      "gloss": "复活节",
+      "first_ch": 1
+    },
+    {
+      "word": "gramme",
+      "gloss": "克",
+      "first_ch": 1
+    },
+    {
+      "word": "hockey",
+      "gloss": "曲棍球",
+      "first_ch": 1
+    },
+    {
+      "word": "laptop",
+      "gloss": "笔记本电脑",
+      "first_ch": 1
+    },
+    {
+      "word": "poster",
+      "gloss": "海报",
+      "first_ch": 1
+    },
+    {
+      "word": "prefer",
+      "gloss": "更喜欢",
+      "first_ch": 2
+    },
+    {
+      "word": "scared",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "selfie",
+      "gloss": "自拍照",
+      "first_ch": 1
+    },
+    {
+      "word": "violin",
+      "gloss": "小提琴",
+      "first_ch": 1
+    },
+    {
+      "word": "ability",
+      "gloss": "能力",
+      "first_ch": 1
+    },
+    {
+      "word": "percent",
+      "gloss": "百分之",
+      "first_ch": 1
+    }
+  ]
+}

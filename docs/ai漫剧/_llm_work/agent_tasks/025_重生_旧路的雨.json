@@ -1,0 +1,1664 @@
+{
+  "file": "025_重生_旧路的雨.md",
+  "book_id": "lilinji_219ee14ee4e63810",
+  "book_title": "高级英语2（第三版）",
+  "novel_title": "旧路的雨",
+  "genre": "重生",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "重生题材，围绕34个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": true,
+          "mark": "【alga 水藻】"
+        },
+        {
+          "word": "lynx",
+          "gloss": "猞猁",
+          "first": true,
+          "mark": "【lynx 猞猁】"
+        },
+        {
+          "word": "polo",
+          "gloss": "马球",
+          "first": true,
+          "mark": "【polo 马球】"
+        },
+        {
+          "word": "credo",
+          "gloss": "信条",
+          "first": true,
+          "mark": "【credo 信条】"
+        },
+        {
+          "word": "edict",
+          "gloss": "法令",
+          "first": true,
+          "mark": "【edict 法令】"
+        },
+        {
+          "word": "ember",
+          "gloss": "灰烬",
+          "first": true,
+          "mark": "【ember 灰烬】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": true,
+          "mark": "【franc 法郎】"
+        },
+        {
+          "word": "stork",
+          "gloss": "鹳",
+          "first": true,
+          "mark": "【stork 鹳】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": true,
+          "mark": "【albeit 虽然】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": true,
+          "mark": "【coffin 棺材】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": true,
+          "mark": "【corpse 尸体】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": true,
+          "mark": "【enzyme 酶】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": true,
+          "mark": "【fracas 吵闹】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": true,
+          "mark": "【radium 镭】"
+        },
+        {
+          "word": "alfalfa",
+          "gloss": "苜蓿",
+          "first": true,
+          "mark": "【alfalfa 苜蓿】"
+        },
+        {
+          "word": "biofuel",
+          "gloss": "生物燃料",
+          "first": true,
+          "mark": "【biofuel 生物燃料】"
+        },
+        {
+          "word": "condone",
+          "gloss": "宽恕",
+          "first": true,
+          "mark": "【condone 宽恕】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": true,
+          "mark": "【ethanol 乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": true,
+          "mark": "【excrete 排泄】"
+        },
+        {
+          "word": "lucerne",
+          "gloss": "苜蓿",
+          "first": true,
+          "mark": "【lucerne 苜蓿】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": true,
+          "mark": "【mansion 大厦】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": true,
+          "mark": "【treason 叛国罪】"
+        },
+        {
+          "word": "ululate",
+          "gloss": "啼",
+          "first": true,
+          "mark": "【ululate 啼】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": true,
+          "mark": "【bacteria 细菌】"
+        },
+        {
+          "word": "cerebral",
+          "gloss": "大脑的",
+          "first": true,
+          "mark": "【cerebral 大脑的】"
+        },
+        {
+          "word": "forebear",
+          "gloss": "祖先",
+          "first": true,
+          "mark": "【forebear 祖先】"
+        },
+        {
+          "word": "genitals",
+          "gloss": "生殖器",
+          "first": true,
+          "mark": "【genitals 生殖器】"
+        },
+        {
+          "word": "helmsman",
+          "gloss": "舵手",
+          "first": true,
+          "mark": "【helmsman 舵手】"
+        },
+        {
+          "word": "syphilis",
+          "gloss": "梅毒",
+          "first": true,
+          "mark": "【syphilis 梅毒】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "aeon",
+          "gloss": "万古",
+          "first": true,
+          "mark": "【aeon 万古】"
+        },
+        {
+          "word": "moose",
+          "gloss": "驼鹿",
+          "first": true,
+          "mark": "【moose 驼鹿】"
+        },
+        {
+          "word": "alchemy",
+          "gloss": "点金术",
+          "first": true,
+          "mark": "【alchemy 点金术】"
+        },
+        {
+          "word": "raccoon",
+          "gloss": "浣熊",
+          "first": true,
+          "mark": "【raccoon 浣熊】"
+        },
+        {
+          "word": "stallion",
+          "gloss": "种马",
+          "first": true,
+          "mark": "【stallion 种马】"
+        },
+        {
+          "word": "lynx",
+          "gloss": "猞猁",
+          "first": false,
+          "mark": "lynx【猞猁】"
+        },
+        {
+          "word": "polo",
+          "gloss": "马球",
+          "first": false,
+          "mark": "polo【马球】"
+        },
+        {
+          "word": "credo",
+          "gloss": "信条",
+          "first": false,
+          "mark": "credo【信条】"
+        },
+        {
+          "word": "edict",
+          "gloss": "法令",
+          "first": false,
+          "mark": "edict【法令】"
+        },
+        {
+          "word": "ember",
+          "gloss": "灰烬",
+          "first": false,
+          "mark": "ember【灰烬】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "biofuel",
+          "gloss": "生物燃料",
+          "first": false,
+          "mark": "biofuel【生物燃料】"
+        },
+        {
+          "word": "condone",
+          "gloss": "宽恕",
+          "first": false,
+          "mark": "condone【宽恕】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "lucerne",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "lucerne【苜蓿】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "ululate",
+          "gloss": "啼",
+          "first": false,
+          "mark": "ululate【啼】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "cerebral",
+          "gloss": "大脑的",
+          "first": false,
+          "mark": "cerebral【大脑的】"
+        },
+        {
+          "word": "forebear",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "forebear【祖先】"
+        },
+        {
+          "word": "genitals",
+          "gloss": "生殖器",
+          "first": false,
+          "mark": "genitals【生殖器】"
+        },
+        {
+          "word": "helmsman",
+          "gloss": "舵手",
+          "first": false,
+          "mark": "helmsman【舵手】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aeon",
+          "gloss": "万古",
+          "first": false,
+          "mark": "aeon【万古】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "polo",
+          "gloss": "马球",
+          "first": false,
+          "mark": "polo【马球】"
+        },
+        {
+          "word": "credo",
+          "gloss": "信条",
+          "first": false,
+          "mark": "credo【信条】"
+        },
+        {
+          "word": "edict",
+          "gloss": "法令",
+          "first": false,
+          "mark": "edict【法令】"
+        },
+        {
+          "word": "ember",
+          "gloss": "灰烬",
+          "first": false,
+          "mark": "ember【灰烬】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "moose",
+          "gloss": "驼鹿",
+          "first": false,
+          "mark": "moose【驼鹿】"
+        },
+        {
+          "word": "stork",
+          "gloss": "鹳",
+          "first": false,
+          "mark": "stork【鹳】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "alchemy",
+          "gloss": "点金术",
+          "first": false,
+          "mark": "alchemy【点金术】"
+        },
+        {
+          "word": "alfalfa",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "alfalfa【苜蓿】"
+        },
+        {
+          "word": "condone",
+          "gloss": "宽恕",
+          "first": false,
+          "mark": "condone【宽恕】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "lucerne",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "lucerne【苜蓿】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "raccoon",
+          "gloss": "浣熊",
+          "first": false,
+          "mark": "raccoon【浣熊】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "cerebral",
+          "gloss": "大脑的",
+          "first": false,
+          "mark": "cerebral【大脑的】"
+        },
+        {
+          "word": "forebear",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "forebear【祖先】"
+        },
+        {
+          "word": "genitals",
+          "gloss": "生殖器",
+          "first": false,
+          "mark": "genitals【生殖器】"
+        },
+        {
+          "word": "helmsman",
+          "gloss": "舵手",
+          "first": false,
+          "mark": "helmsman【舵手】"
+        },
+        {
+          "word": "stallion",
+          "gloss": "种马",
+          "first": false,
+          "mark": "stallion【种马】"
+        },
+        {
+          "word": "syphilis",
+          "gloss": "梅毒",
+          "first": false,
+          "mark": "syphilis【梅毒】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aeon",
+          "gloss": "万古",
+          "first": false,
+          "mark": "aeon【万古】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "lynx",
+          "gloss": "猞猁",
+          "first": false,
+          "mark": "lynx【猞猁】"
+        },
+        {
+          "word": "credo",
+          "gloss": "信条",
+          "first": false,
+          "mark": "credo【信条】"
+        },
+        {
+          "word": "edict",
+          "gloss": "法令",
+          "first": false,
+          "mark": "edict【法令】"
+        },
+        {
+          "word": "ember",
+          "gloss": "灰烬",
+          "first": false,
+          "mark": "ember【灰烬】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "moose",
+          "gloss": "驼鹿",
+          "first": false,
+          "mark": "moose【驼鹿】"
+        },
+        {
+          "word": "stork",
+          "gloss": "鹳",
+          "first": false,
+          "mark": "stork【鹳】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "alchemy",
+          "gloss": "点金术",
+          "first": false,
+          "mark": "alchemy【点金术】"
+        },
+        {
+          "word": "alfalfa",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "alfalfa【苜蓿】"
+        },
+        {
+          "word": "biofuel",
+          "gloss": "生物燃料",
+          "first": false,
+          "mark": "biofuel【生物燃料】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "lucerne",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "lucerne【苜蓿】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "raccoon",
+          "gloss": "浣熊",
+          "first": false,
+          "mark": "raccoon【浣熊】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "ululate",
+          "gloss": "啼",
+          "first": false,
+          "mark": "ululate【啼】"
+        },
+        {
+          "word": "cerebral",
+          "gloss": "大脑的",
+          "first": false,
+          "mark": "cerebral【大脑的】"
+        },
+        {
+          "word": "forebear",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "forebear【祖先】"
+        },
+        {
+          "word": "genitals",
+          "gloss": "生殖器",
+          "first": false,
+          "mark": "genitals【生殖器】"
+        },
+        {
+          "word": "helmsman",
+          "gloss": "舵手",
+          "first": false,
+          "mark": "helmsman【舵手】"
+        },
+        {
+          "word": "stallion",
+          "gloss": "种马",
+          "first": false,
+          "mark": "stallion【种马】"
+        },
+        {
+          "word": "syphilis",
+          "gloss": "梅毒",
+          "first": false,
+          "mark": "syphilis【梅毒】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aeon",
+          "gloss": "万古",
+          "first": false,
+          "mark": "aeon【万古】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "lynx",
+          "gloss": "猞猁",
+          "first": false,
+          "mark": "lynx【猞猁】"
+        },
+        {
+          "word": "polo",
+          "gloss": "马球",
+          "first": false,
+          "mark": "polo【马球】"
+        },
+        {
+          "word": "edict",
+          "gloss": "法令",
+          "first": false,
+          "mark": "edict【法令】"
+        },
+        {
+          "word": "ember",
+          "gloss": "灰烬",
+          "first": false,
+          "mark": "ember【灰烬】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "moose",
+          "gloss": "驼鹿",
+          "first": false,
+          "mark": "moose【驼鹿】"
+        },
+        {
+          "word": "stork",
+          "gloss": "鹳",
+          "first": false,
+          "mark": "stork【鹳】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "alchemy",
+          "gloss": "点金术",
+          "first": false,
+          "mark": "alchemy【点金术】"
+        },
+        {
+          "word": "alfalfa",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "alfalfa【苜蓿】"
+        },
+        {
+          "word": "biofuel",
+          "gloss": "生物燃料",
+          "first": false,
+          "mark": "biofuel【生物燃料】"
+        },
+        {
+          "word": "condone",
+          "gloss": "宽恕",
+          "first": false,
+          "mark": "condone【宽恕】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "lucerne",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "lucerne【苜蓿】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "raccoon",
+          "gloss": "浣熊",
+          "first": false,
+          "mark": "raccoon【浣熊】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "ululate",
+          "gloss": "啼",
+          "first": false,
+          "mark": "ululate【啼】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "forebear",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "forebear【祖先】"
+        },
+        {
+          "word": "genitals",
+          "gloss": "生殖器",
+          "first": false,
+          "mark": "genitals【生殖器】"
+        },
+        {
+          "word": "helmsman",
+          "gloss": "舵手",
+          "first": false,
+          "mark": "helmsman【舵手】"
+        },
+        {
+          "word": "stallion",
+          "gloss": "种马",
+          "first": false,
+          "mark": "stallion【种马】"
+        },
+        {
+          "word": "syphilis",
+          "gloss": "梅毒",
+          "first": false,
+          "mark": "syphilis【梅毒】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aeon",
+          "gloss": "万古",
+          "first": false,
+          "mark": "aeon【万古】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "lynx",
+          "gloss": "猞猁",
+          "first": false,
+          "mark": "lynx【猞猁】"
+        },
+        {
+          "word": "polo",
+          "gloss": "马球",
+          "first": false,
+          "mark": "polo【马球】"
+        },
+        {
+          "word": "credo",
+          "gloss": "信条",
+          "first": false,
+          "mark": "credo【信条】"
+        },
+        {
+          "word": "ember",
+          "gloss": "灰烬",
+          "first": false,
+          "mark": "ember【灰烬】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "moose",
+          "gloss": "驼鹿",
+          "first": false,
+          "mark": "moose【驼鹿】"
+        },
+        {
+          "word": "stork",
+          "gloss": "鹳",
+          "first": false,
+          "mark": "stork【鹳】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "alchemy",
+          "gloss": "点金术",
+          "first": false,
+          "mark": "alchemy【点金术】"
+        },
+        {
+          "word": "alfalfa",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "alfalfa【苜蓿】"
+        },
+        {
+          "word": "biofuel",
+          "gloss": "生物燃料",
+          "first": false,
+          "mark": "biofuel【生物燃料】"
+        },
+        {
+          "word": "condone",
+          "gloss": "宽恕",
+          "first": false,
+          "mark": "condone【宽恕】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "lucerne",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "lucerne【苜蓿】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "raccoon",
+          "gloss": "浣熊",
+          "first": false,
+          "mark": "raccoon【浣熊】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "ululate",
+          "gloss": "啼",
+          "first": false,
+          "mark": "ululate【啼】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "cerebral",
+          "gloss": "大脑的",
+          "first": false,
+          "mark": "cerebral【大脑的】"
+        },
+        {
+          "word": "genitals",
+          "gloss": "生殖器",
+          "first": false,
+          "mark": "genitals【生殖器】"
+        },
+        {
+          "word": "helmsman",
+          "gloss": "舵手",
+          "first": false,
+          "mark": "helmsman【舵手】"
+        },
+        {
+          "word": "stallion",
+          "gloss": "种马",
+          "first": false,
+          "mark": "stallion【种马】"
+        },
+        {
+          "word": "syphilis",
+          "gloss": "梅毒",
+          "first": false,
+          "mark": "syphilis【梅毒】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aeon",
+          "gloss": "万古",
+          "first": false,
+          "mark": "aeon【万古】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "lynx",
+          "gloss": "猞猁",
+          "first": false,
+          "mark": "lynx【猞猁】"
+        },
+        {
+          "word": "polo",
+          "gloss": "马球",
+          "first": false,
+          "mark": "polo【马球】"
+        },
+        {
+          "word": "credo",
+          "gloss": "信条",
+          "first": false,
+          "mark": "credo【信条】"
+        },
+        {
+          "word": "edict",
+          "gloss": "法令",
+          "first": false,
+          "mark": "edict【法令】"
+        },
+        {
+          "word": "franc",
+          "gloss": "法郎",
+          "first": false,
+          "mark": "franc【法郎】"
+        },
+        {
+          "word": "moose",
+          "gloss": "驼鹿",
+          "first": false,
+          "mark": "moose【驼鹿】"
+        },
+        {
+          "word": "stork",
+          "gloss": "鹳",
+          "first": false,
+          "mark": "stork【鹳】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "alchemy",
+          "gloss": "点金术",
+          "first": false,
+          "mark": "alchemy【点金术】"
+        },
+        {
+          "word": "alfalfa",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "alfalfa【苜蓿】"
+        },
+        {
+          "word": "biofuel",
+          "gloss": "生物燃料",
+          "first": false,
+          "mark": "biofuel【生物燃料】"
+        },
+        {
+          "word": "condone",
+          "gloss": "宽恕",
+          "first": false,
+          "mark": "condone【宽恕】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "mansion",
+          "gloss": "大厦",
+          "first": false,
+          "mark": "mansion【大厦】"
+        },
+        {
+          "word": "raccoon",
+          "gloss": "浣熊",
+          "first": false,
+          "mark": "raccoon【浣熊】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "ululate",
+          "gloss": "啼",
+          "first": false,
+          "mark": "ululate【啼】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "cerebral",
+          "gloss": "大脑的",
+          "first": false,
+          "mark": "cerebral【大脑的】"
+        },
+        {
+          "word": "forebear",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "forebear【祖先】"
+        },
+        {
+          "word": "helmsman",
+          "gloss": "舵手",
+          "first": false,
+          "mark": "helmsman【舵手】"
+        },
+        {
+          "word": "stallion",
+          "gloss": "种马",
+          "first": false,
+          "mark": "stallion【种马】"
+        },
+        {
+          "word": "syphilis",
+          "gloss": "梅毒",
+          "first": false,
+          "mark": "syphilis【梅毒】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "aeon",
+          "gloss": "万古",
+          "first": false,
+          "mark": "aeon【万古】"
+        },
+        {
+          "word": "alga",
+          "gloss": "水藻",
+          "first": false,
+          "mark": "alga【水藻】"
+        },
+        {
+          "word": "lynx",
+          "gloss": "猞猁",
+          "first": false,
+          "mark": "lynx【猞猁】"
+        },
+        {
+          "word": "polo",
+          "gloss": "马球",
+          "first": false,
+          "mark": "polo【马球】"
+        },
+        {
+          "word": "credo",
+          "gloss": "信条",
+          "first": false,
+          "mark": "credo【信条】"
+        },
+        {
+          "word": "edict",
+          "gloss": "法令",
+          "first": false,
+          "mark": "edict【法令】"
+        },
+        {
+          "word": "ember",
+          "gloss": "灰烬",
+          "first": false,
+          "mark": "ember【灰烬】"
+        },
+        {
+          "word": "moose",
+          "gloss": "驼鹿",
+          "first": false,
+          "mark": "moose【驼鹿】"
+        },
+        {
+          "word": "stork",
+          "gloss": "鹳",
+          "first": false,
+          "mark": "stork【鹳】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "coffin",
+          "gloss": "棺材",
+          "first": false,
+          "mark": "coffin【棺材】"
+        },
+        {
+          "word": "corpse",
+          "gloss": "尸体",
+          "first": false,
+          "mark": "corpse【尸体】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "alchemy",
+          "gloss": "点金术",
+          "first": false,
+          "mark": "alchemy【点金术】"
+        },
+        {
+          "word": "alfalfa",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "alfalfa【苜蓿】"
+        },
+        {
+          "word": "biofuel",
+          "gloss": "生物燃料",
+          "first": false,
+          "mark": "biofuel【生物燃料】"
+        },
+        {
+          "word": "condone",
+          "gloss": "宽恕",
+          "first": false,
+          "mark": "condone【宽恕】"
+        },
+        {
+          "word": "ethanol",
+          "gloss": "乙醇",
+          "first": false,
+          "mark": "ethanol【乙醇】"
+        },
+        {
+          "word": "excrete",
+          "gloss": "排泄",
+          "first": false,
+          "mark": "excrete【排泄】"
+        },
+        {
+          "word": "lucerne",
+          "gloss": "苜蓿",
+          "first": false,
+          "mark": "lucerne【苜蓿】"
+        },
+        {
+          "word": "raccoon",
+          "gloss": "浣熊",
+          "first": false,
+          "mark": "raccoon【浣熊】"
+        },
+        {
+          "word": "treason",
+          "gloss": "叛国罪",
+          "first": false,
+          "mark": "treason【叛国罪】"
+        },
+        {
+          "word": "ululate",
+          "gloss": "啼",
+          "first": false,
+          "mark": "ululate【啼】"
+        },
+        {
+          "word": "bacteria",
+          "gloss": "细菌",
+          "first": false,
+          "mark": "bacteria【细菌】"
+        },
+        {
+          "word": "cerebral",
+          "gloss": "大脑的",
+          "first": false,
+          "mark": "cerebral【大脑的】"
+        },
+        {
+          "word": "forebear",
+          "gloss": "祖先",
+          "first": false,
+          "mark": "forebear【祖先】"
+        },
+        {
+          "word": "genitals",
+          "gloss": "生殖器",
+          "first": false,
+          "mark": "genitals【生殖器】"
+        },
+        {
+          "word": "stallion",
+          "gloss": "种马",
+          "first": false,
+          "mark": "stallion【种马】"
+        },
+        {
+          "word": "syphilis",
+          "gloss": "梅毒",
+          "first": false,
+          "mark": "syphilis【梅毒】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "aeon",
+      "gloss": "万古",
+      "first_ch": 2
+    },
+    {
+      "word": "alga",
+      "gloss": "水藻",
+      "first_ch": 1
+    },
+    {
+      "word": "lynx",
+      "gloss": "猞猁",
+      "first_ch": 1
+    },
+    {
+      "word": "polo",
+      "gloss": "马球",
+      "first_ch": 1
+    },
+    {
+      "word": "credo",
+      "gloss": "信条",
+      "first_ch": 1
+    },
+    {
+      "word": "edict",
+      "gloss": "法令",
+      "first_ch": 1
+    },
+    {
+      "word": "ember",
+      "gloss": "灰烬",
+      "first_ch": 1
+    },
+    {
+      "word": "franc",
+      "gloss": "法郎",
+      "first_ch": 1
+    },
+    {
+      "word": "moose",
+      "gloss": "驼鹿",
+      "first_ch": 2
+    },
+    {
+      "word": "stork",
+      "gloss": "鹳",
+      "first_ch": 1
+    },
+    {
+      "word": "albeit",
+      "gloss": "虽然",
+      "first_ch": 1
+    },
+    {
+      "word": "coffin",
+      "gloss": "棺材",
+      "first_ch": 1
+    },
+    {
+      "word": "corpse",
+      "gloss": "尸体",
+      "first_ch": 1
+    },
+    {
+      "word": "enzyme",
+      "gloss": "酶",
+      "first_ch": 1
+    },
+    {
+      "word": "fracas",
+      "gloss": "吵闹",
+      "first_ch": 1
+    },
+    {
+      "word": "radium",
+      "gloss": "镭",
+      "first_ch": 1
+    },
+    {
+      "word": "alchemy",
+      "gloss": "点金术",
+      "first_ch": 2
+    },
+    {
+      "word": "alfalfa",
+      "gloss": "苜蓿",
+      "first_ch": 1
+    },
+    {
+      "word": "biofuel",
+      "gloss": "生物燃料",
+      "first_ch": 1
+    },
+    {
+      "word": "condone",
+      "gloss": "宽恕",
+      "first_ch": 1
+    },
+    {
+      "word": "ethanol",
+      "gloss": "乙醇",
+      "first_ch": 1
+    },
+    {
+      "word": "excrete",
+      "gloss": "排泄",
+      "first_ch": 1
+    },
+    {
+      "word": "lucerne",
+      "gloss": "苜蓿",
+      "first_ch": 1
+    },
+    {
+      "word": "mansion",
+      "gloss": "大厦",
+      "first_ch": 1
+    },
+    {
+      "word": "raccoon",
+      "gloss": "浣熊",
+      "first_ch": 2
+    },
+    {
+      "word": "treason",
+      "gloss": "叛国罪",
+      "first_ch": 1
+    },
+    {
+      "word": "ululate",
+      "gloss": "啼",
+      "first_ch": 1
+    },
+    {
+      "word": "bacteria",
+      "gloss": "细菌",
+      "first_ch": 1
+    },
+    {
+      "word": "cerebral",
+      "gloss": "大脑的",
+      "first_ch": 1
+    },
+    {
+      "word": "forebear",
+      "gloss": "祖先",
+      "first_ch": 1
+    },
+    {
+      "word": "genitals",
+      "gloss": "生殖器",
+      "first_ch": 1
+    },
+    {
+      "word": "helmsman",
+      "gloss": "舵手",
+      "first_ch": 1
+    },
+    {
+      "word": "stallion",
+      "gloss": "种马",
+      "first_ch": 2
+    },
+    {
+      "word": "syphilis",
+      "gloss": "梅毒",
+      "first_ch": 1
+    }
+  ]
+}

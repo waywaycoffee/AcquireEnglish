@@ -1,0 +1,583 @@
+{
+  "file": "116_豪门_老宅那一夜.md",
+  "book_id": "word_atlas_a1",
+  "book_title": "情景插画词书 · A1",
+  "novel_title": "老宅那一夜",
+  "genre": "豪门",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "豪门题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": true,
+          "mark": "【august 八月】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": true,
+          "mark": "【boring 无聊的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "eraser",
+          "gloss": "橡皮擦",
+          "first": true,
+          "mark": "【eraser 橡皮擦】"
+        },
+        {
+          "word": "famous",
+          "gloss": "著名的",
+          "first": true,
+          "mark": "【famous 著名的】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农民",
+          "first": true,
+          "mark": "【farmer 农民】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": true,
+          "mark": "【london 伦敦】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": true,
+          "mark": "【magazine 杂志】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": true,
+          "mark": "【guitar 吉他】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "eraser",
+          "gloss": "橡皮擦",
+          "first": false,
+          "mark": "eraser【橡皮擦】"
+        },
+        {
+          "word": "famous",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "famous【著名的】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农民",
+          "first": false,
+          "mark": "farmer【农民】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "eraser",
+          "gloss": "橡皮擦",
+          "first": false,
+          "mark": "eraser【橡皮擦】"
+        },
+        {
+          "word": "famous",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "famous【著名的】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农民",
+          "first": false,
+          "mark": "farmer【农民】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "eraser",
+          "gloss": "橡皮擦",
+          "first": false,
+          "mark": "eraser【橡皮擦】"
+        },
+        {
+          "word": "famous",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "famous【著名的】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农民",
+          "first": false,
+          "mark": "farmer【农民】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "eraser",
+          "gloss": "橡皮擦",
+          "first": false,
+          "mark": "eraser【橡皮擦】"
+        },
+        {
+          "word": "famous",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "famous【著名的】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农民",
+          "first": false,
+          "mark": "farmer【农民】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "famous",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "famous【著名的】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农民",
+          "first": false,
+          "mark": "farmer【农民】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "eraser",
+          "gloss": "橡皮擦",
+          "first": false,
+          "mark": "eraser【橡皮擦】"
+        },
+        {
+          "word": "farmer",
+          "gloss": "农民",
+          "first": false,
+          "mark": "farmer【农民】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "boring",
+          "gloss": "无聊的",
+          "first": false,
+          "mark": "boring【无聊的】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "eraser",
+          "gloss": "橡皮擦",
+          "first": false,
+          "mark": "eraser【橡皮擦】"
+        },
+        {
+          "word": "famous",
+          "gloss": "著名的",
+          "first": false,
+          "mark": "famous【著名的】"
+        },
+        {
+          "word": "guitar",
+          "gloss": "吉他",
+          "first": false,
+          "mark": "guitar【吉他】"
+        },
+        {
+          "word": "london",
+          "gloss": "伦敦",
+          "first": false,
+          "mark": "london【伦敦】"
+        },
+        {
+          "word": "magazine",
+          "gloss": "杂志",
+          "first": false,
+          "mark": "magazine【杂志】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 2
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "august",
+      "gloss": "八月",
+      "first_ch": 1
+    },
+    {
+      "word": "boring",
+      "gloss": "无聊的",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "eraser",
+      "gloss": "橡皮擦",
+      "first_ch": 1
+    },
+    {
+      "word": "famous",
+      "gloss": "著名的",
+      "first_ch": 1
+    },
+    {
+      "word": "farmer",
+      "gloss": "农民",
+      "first_ch": 1
+    },
+    {
+      "word": "guitar",
+      "gloss": "吉他",
+      "first_ch": 2
+    },
+    {
+      "word": "london",
+      "gloss": "伦敦",
+      "first_ch": 1
+    },
+    {
+      "word": "magazine",
+      "gloss": "杂志",
+      "first_ch": 1
+    }
+  ]
+}

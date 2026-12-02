@@ -1,0 +1,583 @@
+{
+  "file": "059_校园_校牌名单.md",
+  "book_id": "lilinji_6e7b2806c090dc47",
+  "book_title": "新概念英语青少版5B",
+  "novel_title": "校牌名单",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": true,
+          "mark": "【hobby 嗜好】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": true,
+          "mark": "【devote 致力于】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": true,
+          "mark": "【garlic 大蒜】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": true,
+          "mark": "【grower 栽培者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": true,
+          "mark": "【petrol 汽油】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": true,
+          "mark": "【sweden 瑞典】"
+        },
+        {
+          "word": "thebes",
+          "gloss": "底比斯",
+          "first": true,
+          "mark": "【thebes 底比斯】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": true,
+          "mark": "【certify 证明】"
+        },
+        {
+          "word": "oarfish",
+          "gloss": "皇带鱼",
+          "first": true,
+          "mark": "【oarfish 皇带鱼】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": true,
+          "mark": "【cargo 货物】"
+        },
+        {
+          "word": "wilful",
+          "gloss": "故意的",
+          "first": true,
+          "mark": "【wilful 故意的】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "thebes",
+          "gloss": "底比斯",
+          "first": false,
+          "mark": "thebes【底比斯】"
+        },
+        {
+          "word": "oarfish",
+          "gloss": "皇带鱼",
+          "first": false,
+          "mark": "oarfish【皇带鱼】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "thebes",
+          "gloss": "底比斯",
+          "first": false,
+          "mark": "thebes【底比斯】"
+        },
+        {
+          "word": "wilful",
+          "gloss": "故意的",
+          "first": false,
+          "mark": "wilful【故意的】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "thebes",
+          "gloss": "底比斯",
+          "first": false,
+          "mark": "thebes【底比斯】"
+        },
+        {
+          "word": "wilful",
+          "gloss": "故意的",
+          "first": false,
+          "mark": "wilful【故意的】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "oarfish",
+          "gloss": "皇带鱼",
+          "first": false,
+          "mark": "oarfish【皇带鱼】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "thebes",
+          "gloss": "底比斯",
+          "first": false,
+          "mark": "thebes【底比斯】"
+        },
+        {
+          "word": "wilful",
+          "gloss": "故意的",
+          "first": false,
+          "mark": "wilful【故意的】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "oarfish",
+          "gloss": "皇带鱼",
+          "first": false,
+          "mark": "oarfish【皇带鱼】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "thebes",
+          "gloss": "底比斯",
+          "first": false,
+          "mark": "thebes【底比斯】"
+        },
+        {
+          "word": "wilful",
+          "gloss": "故意的",
+          "first": false,
+          "mark": "wilful【故意的】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "oarfish",
+          "gloss": "皇带鱼",
+          "first": false,
+          "mark": "oarfish【皇带鱼】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "thebes",
+          "gloss": "底比斯",
+          "first": false,
+          "mark": "thebes【底比斯】"
+        },
+        {
+          "word": "wilful",
+          "gloss": "故意的",
+          "first": false,
+          "mark": "wilful【故意的】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "oarfish",
+          "gloss": "皇带鱼",
+          "first": false,
+          "mark": "oarfish【皇带鱼】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "cargo",
+          "gloss": "货物",
+          "first": false,
+          "mark": "cargo【货物】"
+        },
+        {
+          "word": "hobby",
+          "gloss": "嗜好",
+          "first": false,
+          "mark": "hobby【嗜好】"
+        },
+        {
+          "word": "devote",
+          "gloss": "致力于",
+          "first": false,
+          "mark": "devote【致力于】"
+        },
+        {
+          "word": "garlic",
+          "gloss": "大蒜",
+          "first": false,
+          "mark": "garlic【大蒜】"
+        },
+        {
+          "word": "grower",
+          "gloss": "栽培者",
+          "first": false,
+          "mark": "grower【栽培者】"
+        },
+        {
+          "word": "petrol",
+          "gloss": "汽油",
+          "first": false,
+          "mark": "petrol【汽油】"
+        },
+        {
+          "word": "sweden",
+          "gloss": "瑞典",
+          "first": false,
+          "mark": "sweden【瑞典】"
+        },
+        {
+          "word": "wilful",
+          "gloss": "故意的",
+          "first": false,
+          "mark": "wilful【故意的】"
+        },
+        {
+          "word": "certify",
+          "gloss": "证明",
+          "first": false,
+          "mark": "certify【证明】"
+        },
+        {
+          "word": "oarfish",
+          "gloss": "皇带鱼",
+          "first": false,
+          "mark": "oarfish【皇带鱼】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "cargo",
+      "gloss": "货物",
+      "first_ch": 2
+    },
+    {
+      "word": "hobby",
+      "gloss": "嗜好",
+      "first_ch": 1
+    },
+    {
+      "word": "devote",
+      "gloss": "致力于",
+      "first_ch": 1
+    },
+    {
+      "word": "garlic",
+      "gloss": "大蒜",
+      "first_ch": 1
+    },
+    {
+      "word": "grower",
+      "gloss": "栽培者",
+      "first_ch": 1
+    },
+    {
+      "word": "petrol",
+      "gloss": "汽油",
+      "first_ch": 1
+    },
+    {
+      "word": "sweden",
+      "gloss": "瑞典",
+      "first_ch": 1
+    },
+    {
+      "word": "thebes",
+      "gloss": "底比斯",
+      "first_ch": 1
+    },
+    {
+      "word": "wilful",
+      "gloss": "故意的",
+      "first_ch": 2
+    },
+    {
+      "word": "certify",
+      "gloss": "证明",
+      "first_ch": 1
+    },
+    {
+      "word": "oarfish",
+      "gloss": "皇带鱼",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,583 @@
+{
+  "file": "006_职场_第一课风暴.md",
+  "book_id": "daily_patterns",
+  "book_title": "日常口语句型",
+  "novel_title": "第一课风暴",
+  "genre": "职场",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "职场题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "in case",
+          "gloss": "以防",
+          "first": true,
+          "mark": "【in case 以防】"
+        },
+        {
+          "word": "so that",
+          "gloss": "以便",
+          "first": true,
+          "mark": "【so that 以便】"
+        },
+        {
+          "word": "used to",
+          "gloss": "过去常常",
+          "first": true,
+          "mark": "【used to 过去常常】"
+        },
+        {
+          "word": "what if",
+          "gloss": "要是",
+          "first": true,
+          "mark": "【what if 要是】"
+        },
+        {
+          "word": "feel like",
+          "gloss": "想要",
+          "first": true,
+          "mark": "【feel like 想要】"
+        },
+        {
+          "word": "make sure",
+          "gloss": "确保",
+          "first": true,
+          "mark": "【make sure 确保】"
+        },
+        {
+          "word": "as long as",
+          "gloss": "只要",
+          "first": true,
+          "mark": "【as long as 只要】"
+        },
+        {
+          "word": "by the way",
+          "gloss": "顺便说一下",
+          "first": true,
+          "mark": "【by the way 顺便说一下】"
+        },
+        {
+          "word": "figure out",
+          "gloss": "弄明白",
+          "first": true,
+          "mark": "【figure out 弄明白】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "end up",
+          "gloss": "最终",
+          "first": true,
+          "mark": "【end up 最终】"
+        },
+        {
+          "word": "as soon as",
+          "gloss": "一",
+          "first": true,
+          "mark": "【as soon as 一】"
+        },
+        {
+          "word": "so that",
+          "gloss": "以便",
+          "first": false,
+          "mark": "so that【以便】"
+        },
+        {
+          "word": "used to",
+          "gloss": "过去常常",
+          "first": false,
+          "mark": "used to【过去常常】"
+        },
+        {
+          "word": "what if",
+          "gloss": "要是",
+          "first": false,
+          "mark": "what if【要是】"
+        },
+        {
+          "word": "feel like",
+          "gloss": "想要",
+          "first": false,
+          "mark": "feel like【想要】"
+        },
+        {
+          "word": "make sure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "make sure【确保】"
+        },
+        {
+          "word": "as long as",
+          "gloss": "只要",
+          "first": false,
+          "mark": "as long as【只要】"
+        },
+        {
+          "word": "figure out",
+          "gloss": "弄明白",
+          "first": false,
+          "mark": "figure out【弄明白】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "end up",
+          "gloss": "最终",
+          "first": false,
+          "mark": "end up【最终】"
+        },
+        {
+          "word": "in case",
+          "gloss": "以防",
+          "first": false,
+          "mark": "in case【以防】"
+        },
+        {
+          "word": "used to",
+          "gloss": "过去常常",
+          "first": false,
+          "mark": "used to【过去常常】"
+        },
+        {
+          "word": "what if",
+          "gloss": "要是",
+          "first": false,
+          "mark": "what if【要是】"
+        },
+        {
+          "word": "feel like",
+          "gloss": "想要",
+          "first": false,
+          "mark": "feel like【想要】"
+        },
+        {
+          "word": "make sure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "make sure【确保】"
+        },
+        {
+          "word": "as long as",
+          "gloss": "只要",
+          "first": false,
+          "mark": "as long as【只要】"
+        },
+        {
+          "word": "as soon as",
+          "gloss": "一",
+          "first": false,
+          "mark": "as soon as【一】"
+        },
+        {
+          "word": "by the way",
+          "gloss": "顺便说一下",
+          "first": false,
+          "mark": "by the way【顺便说一下】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "end up",
+          "gloss": "最终",
+          "first": false,
+          "mark": "end up【最终】"
+        },
+        {
+          "word": "in case",
+          "gloss": "以防",
+          "first": false,
+          "mark": "in case【以防】"
+        },
+        {
+          "word": "so that",
+          "gloss": "以便",
+          "first": false,
+          "mark": "so that【以便】"
+        },
+        {
+          "word": "what if",
+          "gloss": "要是",
+          "first": false,
+          "mark": "what if【要是】"
+        },
+        {
+          "word": "feel like",
+          "gloss": "想要",
+          "first": false,
+          "mark": "feel like【想要】"
+        },
+        {
+          "word": "make sure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "make sure【确保】"
+        },
+        {
+          "word": "as long as",
+          "gloss": "只要",
+          "first": false,
+          "mark": "as long as【只要】"
+        },
+        {
+          "word": "as soon as",
+          "gloss": "一",
+          "first": false,
+          "mark": "as soon as【一】"
+        },
+        {
+          "word": "by the way",
+          "gloss": "顺便说一下",
+          "first": false,
+          "mark": "by the way【顺便说一下】"
+        },
+        {
+          "word": "figure out",
+          "gloss": "弄明白",
+          "first": false,
+          "mark": "figure out【弄明白】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "end up",
+          "gloss": "最终",
+          "first": false,
+          "mark": "end up【最终】"
+        },
+        {
+          "word": "in case",
+          "gloss": "以防",
+          "first": false,
+          "mark": "in case【以防】"
+        },
+        {
+          "word": "so that",
+          "gloss": "以便",
+          "first": false,
+          "mark": "so that【以便】"
+        },
+        {
+          "word": "used to",
+          "gloss": "过去常常",
+          "first": false,
+          "mark": "used to【过去常常】"
+        },
+        {
+          "word": "feel like",
+          "gloss": "想要",
+          "first": false,
+          "mark": "feel like【想要】"
+        },
+        {
+          "word": "make sure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "make sure【确保】"
+        },
+        {
+          "word": "as long as",
+          "gloss": "只要",
+          "first": false,
+          "mark": "as long as【只要】"
+        },
+        {
+          "word": "as soon as",
+          "gloss": "一",
+          "first": false,
+          "mark": "as soon as【一】"
+        },
+        {
+          "word": "by the way",
+          "gloss": "顺便说一下",
+          "first": false,
+          "mark": "by the way【顺便说一下】"
+        },
+        {
+          "word": "figure out",
+          "gloss": "弄明白",
+          "first": false,
+          "mark": "figure out【弄明白】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "end up",
+          "gloss": "最终",
+          "first": false,
+          "mark": "end up【最终】"
+        },
+        {
+          "word": "in case",
+          "gloss": "以防",
+          "first": false,
+          "mark": "in case【以防】"
+        },
+        {
+          "word": "so that",
+          "gloss": "以便",
+          "first": false,
+          "mark": "so that【以便】"
+        },
+        {
+          "word": "used to",
+          "gloss": "过去常常",
+          "first": false,
+          "mark": "used to【过去常常】"
+        },
+        {
+          "word": "what if",
+          "gloss": "要是",
+          "first": false,
+          "mark": "what if【要是】"
+        },
+        {
+          "word": "make sure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "make sure【确保】"
+        },
+        {
+          "word": "as long as",
+          "gloss": "只要",
+          "first": false,
+          "mark": "as long as【只要】"
+        },
+        {
+          "word": "as soon as",
+          "gloss": "一",
+          "first": false,
+          "mark": "as soon as【一】"
+        },
+        {
+          "word": "by the way",
+          "gloss": "顺便说一下",
+          "first": false,
+          "mark": "by the way【顺便说一下】"
+        },
+        {
+          "word": "figure out",
+          "gloss": "弄明白",
+          "first": false,
+          "mark": "figure out【弄明白】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "end up",
+          "gloss": "最终",
+          "first": false,
+          "mark": "end up【最终】"
+        },
+        {
+          "word": "in case",
+          "gloss": "以防",
+          "first": false,
+          "mark": "in case【以防】"
+        },
+        {
+          "word": "so that",
+          "gloss": "以便",
+          "first": false,
+          "mark": "so that【以便】"
+        },
+        {
+          "word": "used to",
+          "gloss": "过去常常",
+          "first": false,
+          "mark": "used to【过去常常】"
+        },
+        {
+          "word": "what if",
+          "gloss": "要是",
+          "first": false,
+          "mark": "what if【要是】"
+        },
+        {
+          "word": "feel like",
+          "gloss": "想要",
+          "first": false,
+          "mark": "feel like【想要】"
+        },
+        {
+          "word": "as long as",
+          "gloss": "只要",
+          "first": false,
+          "mark": "as long as【只要】"
+        },
+        {
+          "word": "as soon as",
+          "gloss": "一",
+          "first": false,
+          "mark": "as soon as【一】"
+        },
+        {
+          "word": "by the way",
+          "gloss": "顺便说一下",
+          "first": false,
+          "mark": "by the way【顺便说一下】"
+        },
+        {
+          "word": "figure out",
+          "gloss": "弄明白",
+          "first": false,
+          "mark": "figure out【弄明白】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "end up",
+          "gloss": "最终",
+          "first": false,
+          "mark": "end up【最终】"
+        },
+        {
+          "word": "in case",
+          "gloss": "以防",
+          "first": false,
+          "mark": "in case【以防】"
+        },
+        {
+          "word": "so that",
+          "gloss": "以便",
+          "first": false,
+          "mark": "so that【以便】"
+        },
+        {
+          "word": "used to",
+          "gloss": "过去常常",
+          "first": false,
+          "mark": "used to【过去常常】"
+        },
+        {
+          "word": "what if",
+          "gloss": "要是",
+          "first": false,
+          "mark": "what if【要是】"
+        },
+        {
+          "word": "feel like",
+          "gloss": "想要",
+          "first": false,
+          "mark": "feel like【想要】"
+        },
+        {
+          "word": "make sure",
+          "gloss": "确保",
+          "first": false,
+          "mark": "make sure【确保】"
+        },
+        {
+          "word": "as soon as",
+          "gloss": "一",
+          "first": false,
+          "mark": "as soon as【一】"
+        },
+        {
+          "word": "by the way",
+          "gloss": "顺便说一下",
+          "first": false,
+          "mark": "by the way【顺便说一下】"
+        },
+        {
+          "word": "figure out",
+          "gloss": "弄明白",
+          "first": false,
+          "mark": "figure out【弄明白】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "end up",
+      "gloss": "最终",
+      "first_ch": 2
+    },
+    {
+      "word": "in case",
+      "gloss": "以防",
+      "first_ch": 1
+    },
+    {
+      "word": "so that",
+      "gloss": "以便",
+      "first_ch": 1
+    },
+    {
+      "word": "used to",
+      "gloss": "过去常常",
+      "first_ch": 1
+    },
+    {
+      "word": "what if",
+      "gloss": "要是",
+      "first_ch": 1
+    },
+    {
+      "word": "feel like",
+      "gloss": "想要",
+      "first_ch": 1
+    },
+    {
+      "word": "make sure",
+      "gloss": "确保",
+      "first_ch": 1
+    },
+    {
+      "word": "as long as",
+      "gloss": "只要",
+      "first_ch": 1
+    },
+    {
+      "word": "as soon as",
+      "gloss": "一",
+      "first_ch": 2
+    },
+    {
+      "word": "by the way",
+      "gloss": "顺便说一下",
+      "first_ch": 1
+    },
+    {
+      "word": "figure out",
+      "gloss": "弄明白",
+      "first_ch": 1
+    }
+  ]
+}

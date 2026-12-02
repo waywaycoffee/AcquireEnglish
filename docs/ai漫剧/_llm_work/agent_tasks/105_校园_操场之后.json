@@ -1,0 +1,583 @@
+{
+  "file": "105_校园_操场之后.md",
+  "book_id": "lilinji_f8dd323ffbc01510",
+  "book_title": "新概念英语青少版2A",
+  "novel_title": "操场之后",
+  "genre": "校园",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 11,
+  "actual_words": 11,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "校园题材，围绕11个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": true,
+          "mark": "【twice 两次】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": true,
+          "mark": "【insect 昆虫】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": true,
+          "mark": "【winner 胜利者】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": true,
+          "mark": "【airport 机场】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": true,
+          "mark": "【alcohol 酒精】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": true,
+          "mark": "【because 因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": true,
+          "mark": "【clothes 衣服】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": true,
+          "mark": "【stretch 伸展】"
+        },
+        {
+          "word": "webpage",
+          "gloss": "网页",
+          "first": true,
+          "mark": "【webpage 网页】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "metre",
+          "gloss": "米",
+          "first": true,
+          "mark": "【metre 米】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": true,
+          "mark": "【haircut 理发】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "webpage",
+          "gloss": "网页",
+          "first": false,
+          "mark": "webpage【网页】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 9,
+      "words": [
+        {
+          "word": "metre",
+          "gloss": "米",
+          "first": false,
+          "mark": "metre【米】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "metre",
+          "gloss": "米",
+          "first": false,
+          "mark": "metre【米】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "webpage",
+          "gloss": "网页",
+          "first": false,
+          "mark": "webpage【网页】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "metre",
+          "gloss": "米",
+          "first": false,
+          "mark": "metre【米】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "webpage",
+          "gloss": "网页",
+          "first": false,
+          "mark": "webpage【网页】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "metre",
+          "gloss": "米",
+          "first": false,
+          "mark": "metre【米】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "webpage",
+          "gloss": "网页",
+          "first": false,
+          "mark": "webpage【网页】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "metre",
+          "gloss": "米",
+          "first": false,
+          "mark": "metre【米】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "clothes",
+          "gloss": "衣服",
+          "first": false,
+          "mark": "clothes【衣服】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "webpage",
+          "gloss": "网页",
+          "first": false,
+          "mark": "webpage【网页】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 10,
+      "words": [
+        {
+          "word": "metre",
+          "gloss": "米",
+          "first": false,
+          "mark": "metre【米】"
+        },
+        {
+          "word": "twice",
+          "gloss": "两次",
+          "first": false,
+          "mark": "twice【两次】"
+        },
+        {
+          "word": "insect",
+          "gloss": "昆虫",
+          "first": false,
+          "mark": "insect【昆虫】"
+        },
+        {
+          "word": "winner",
+          "gloss": "胜利者",
+          "first": false,
+          "mark": "winner【胜利者】"
+        },
+        {
+          "word": "airport",
+          "gloss": "机场",
+          "first": false,
+          "mark": "airport【机场】"
+        },
+        {
+          "word": "alcohol",
+          "gloss": "酒精",
+          "first": false,
+          "mark": "alcohol【酒精】"
+        },
+        {
+          "word": "because",
+          "gloss": "因为",
+          "first": false,
+          "mark": "because【因为】"
+        },
+        {
+          "word": "haircut",
+          "gloss": "理发",
+          "first": false,
+          "mark": "haircut【理发】"
+        },
+        {
+          "word": "stretch",
+          "gloss": "伸展",
+          "first": false,
+          "mark": "stretch【伸展】"
+        },
+        {
+          "word": "webpage",
+          "gloss": "网页",
+          "first": false,
+          "mark": "webpage【网页】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "metre",
+      "gloss": "米",
+      "first_ch": 2
+    },
+    {
+      "word": "twice",
+      "gloss": "两次",
+      "first_ch": 1
+    },
+    {
+      "word": "insect",
+      "gloss": "昆虫",
+      "first_ch": 1
+    },
+    {
+      "word": "winner",
+      "gloss": "胜利者",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "机场",
+      "first_ch": 1
+    },
+    {
+      "word": "alcohol",
+      "gloss": "酒精",
+      "first_ch": 1
+    },
+    {
+      "word": "because",
+      "gloss": "因为",
+      "first_ch": 1
+    },
+    {
+      "word": "clothes",
+      "gloss": "衣服",
+      "first_ch": 1
+    },
+    {
+      "word": "haircut",
+      "gloss": "理发",
+      "first_ch": 2
+    },
+    {
+      "word": "stretch",
+      "gloss": "伸展",
+      "first_ch": 1
+    },
+    {
+      "word": "webpage",
+      "gloss": "网页",
+      "first_ch": 1
+    }
+  ]
+}

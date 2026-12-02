@@ -1,0 +1,4343 @@
+{
+  "file": "066_修仙_石阶之下.md",
+  "book_id": "lilinji_877a2eec40188153",
+  "book_title": "GRE词汇 词以类记",
+  "novel_title": "石阶之下",
+  "genre": "修仙",
+  "level": "C2",
+  "cap": 80,
+  "target_words": 91,
+  "actual_words": 91,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "修仙题材，围绕91个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": true,
+          "mark": "【acumen 聪明】"
+        },
+        {
+          "word": "adduce",
+          "gloss": "举出",
+          "first": true,
+          "mark": "【adduce 举出】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": true,
+          "mark": "【albeit 虽然】"
+        },
+        {
+          "word": "alcove",
+          "gloss": "凹室",
+          "first": true,
+          "mark": "【alcove 凹室】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": true,
+          "mark": "【almond 扁桃仁】"
+        },
+        {
+          "word": "amulet",
+          "gloss": "护身符",
+          "first": true,
+          "mark": "【amulet 护身符】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": true,
+          "mark": "【anemia 贫血】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": true,
+          "mark": "【appall 使胆寒】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": true,
+          "mark": "【archer 弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": true,
+          "mark": "【armada 无敌舰队】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": true,
+          "mark": "【asthma 哮喘】"
+        },
+        {
+          "word": "atonal",
+          "gloss": "无调的",
+          "first": true,
+          "mark": "【atonal 无调的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": true,
+          "mark": "【aurora 极光】"
+        },
+        {
+          "word": "avulse",
+          "gloss": "抽出",
+          "first": true,
+          "mark": "【avulse 抽出】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": true,
+          "mark": "【banter 无恶意的玩笑】"
+        },
+        {
+          "word": "bedeck",
+          "gloss": "装饰",
+          "first": true,
+          "mark": "【bedeck 装饰】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": true,
+          "mark": "【berate 严责】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": true,
+          "mark": "【brooch 胸针】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": true,
+          "mark": "【cactus 仙人掌】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": true,
+          "mark": "【canary 金丝雀】"
+        },
+        {
+          "word": "candor",
+          "gloss": "坦白",
+          "first": true,
+          "mark": "【candor 坦白】"
+        },
+        {
+          "word": "carafe",
+          "gloss": "玻璃水瓶",
+          "first": true,
+          "mark": "【carafe 玻璃水瓶】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": true,
+          "mark": "【cavity 腔】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": true,
+          "mark": "【clause 条款】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": true,
+          "mark": "【coerce 强制】"
+        },
+        {
+          "word": "comely",
+          "gloss": "清秀的",
+          "first": true,
+          "mark": "【comely 清秀的】"
+        },
+        {
+          "word": "comity",
+          "gloss": "礼让",
+          "first": true,
+          "mark": "【comity 礼让】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": true,
+          "mark": "【condor 秃鹫】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": true,
+          "mark": "【crafty 狡猾的】"
+        },
+        {
+          "word": "curdle",
+          "gloss": "使凝结",
+          "first": true,
+          "mark": "【curdle 使凝结】"
+        },
+        {
+          "word": "cygnet",
+          "gloss": "小天鹅",
+          "first": true,
+          "mark": "【cygnet 小天鹅】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": true,
+          "mark": "【debris 碎片】"
+        },
+        {
+          "word": "deface",
+          "gloss": "损伤外观",
+          "first": true,
+          "mark": "【deface 损伤外观】"
+        },
+        {
+          "word": "defame",
+          "gloss": "诽谤",
+          "first": true,
+          "mark": "【defame 诽谤】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支出",
+          "first": true,
+          "mark": "【defray 支出】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": true,
+          "mark": "【demote 使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": true,
+          "mark": "【denote 表示】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": true,
+          "mark": "【denude 剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": true,
+          "mark": "【depict 描述】"
+        },
+        {
+          "word": "deride",
+          "gloss": "嘲笑",
+          "first": true,
+          "mark": "【deride 嘲笑】"
+        },
+        {
+          "word": "deseam",
+          "gloss": "除去表面的瑕",
+          "first": true,
+          "mark": "【deseam 除去表面的瑕】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": true,
+          "mark": "【detest 厌恶】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": true,
+          "mark": "【devour 吞食】"
+        },
+        {
+          "word": "devout",
+          "gloss": "虔诚的",
+          "first": true,
+          "mark": "【devout 虔诚的】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": true,
+          "mark": "【dinghy 小艇】"
+        },
+        {
+          "word": "disbar",
+          "gloss": "剥夺律师资格",
+          "first": true,
+          "mark": "【disbar 剥夺律师资格】"
+        },
+        {
+          "word": "distal",
+          "gloss": "末梢的",
+          "first": true,
+          "mark": "【distal 末梢的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": true,
+          "mark": "【dreary 沉闷的】"
+        },
+        {
+          "word": "duress",
+          "gloss": "强迫",
+          "first": true,
+          "mark": "【duress 强迫】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": true,
+          "mark": "【effigy 雕像】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": true,
+          "mark": "【enmesh 使绊住】"
+        },
+        {
+          "word": "enmity",
+          "gloss": "敌意",
+          "first": true,
+          "mark": "【enmity 敌意】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": true,
+          "mark": "【enrage 激怒】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": true,
+          "mark": "【entice 诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": true,
+          "mark": "【enzyme 酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": true,
+          "mark": "【ethnic 种族的】"
+        },
+        {
+          "word": "extant",
+          "gloss": "现存的",
+          "first": true,
+          "mark": "【extant 现存的】"
+        },
+        {
+          "word": "falcon",
+          "gloss": "猎鹰",
+          "first": true,
+          "mark": "【falcon 猎鹰】"
+        },
+        {
+          "word": "famish",
+          "gloss": "使挨饿",
+          "first": true,
+          "mark": "【famish 使挨饿】"
+        },
+        {
+          "word": "fealty",
+          "gloss": "忠诚",
+          "first": true,
+          "mark": "【fealty 忠诚】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": true,
+          "mark": "【felony 重罪】"
+        },
+        {
+          "word": "fervid",
+          "gloss": "热的",
+          "first": true,
+          "mark": "【fervid 热的】"
+        },
+        {
+          "word": "fiasco",
+          "gloss": "惨败",
+          "first": true,
+          "mark": "【fiasco 惨败】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": true,
+          "mark": "【fracas 吵闹】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": true,
+          "mark": "【fresco 壁画】"
+        },
+        {
+          "word": "frisky",
+          "gloss": "活泼的",
+          "first": true,
+          "mark": "【frisky 活泼的】"
+        },
+        {
+          "word": "gadfly",
+          "gloss": "牛虻",
+          "first": true,
+          "mark": "【gadfly 牛虻】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": true,
+          "mark": "【gallon 加仑】"
+        },
+        {
+          "word": "gamely",
+          "gloss": "勇敢地",
+          "first": true,
+          "mark": "【gamely 勇敢地】"
+        },
+        {
+          "word": "gangly",
+          "gloss": "身材瘦长的",
+          "first": true,
+          "mark": "【gangly 身材瘦长的】"
+        },
+        {
+          "word": "girder",
+          "gloss": "大梁",
+          "first": true,
+          "mark": "【girder 大梁】"
+        },
+        {
+          "word": "goblet",
+          "gloss": "酒杯",
+          "first": true,
+          "mark": "【goblet 酒杯】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "hangar",
+          "gloss": "飞机库",
+          "first": true,
+          "mark": "【hangar 飞机库】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": true,
+          "mark": "【hawser 粗缆】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": true,
+          "mark": "【helmet 钢盔】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": true,
+          "mark": "【hermit 隐士】"
+        },
+        {
+          "word": "homily",
+          "gloss": "说教",
+          "first": true,
+          "mark": "【homily 说教】"
+        },
+        {
+          "word": "hubbub",
+          "gloss": "喧哗",
+          "first": true,
+          "mark": "【hubbub 喧哗】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": true,
+          "mark": "【abound 富于】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": true,
+          "mark": "【apiary 蜂房】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": true,
+          "mark": "【banish 放逐】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": true,
+          "mark": "【canyon 峡谷】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": true,
+          "mark": "【cosmic 宇宙的】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": true,
+          "mark": "【delete 删除】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": true,
+          "mark": "【devoid 缺乏的】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": true,
+          "mark": "【eaglet 小鹰】"
+        },
+        {
+          "word": "exhume",
+          "gloss": "发掘",
+          "first": true,
+          "mark": "【exhume 发掘】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": true,
+          "mark": "【forger 铁匠】"
+        },
+        {
+          "word": "garret",
+          "gloss": "阁楼",
+          "first": true,
+          "mark": "【garret 阁楼】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": true,
+          "mark": "【hoarse 嘶哑的】"
+        },
+        {
+          "word": "adduce",
+          "gloss": "举出",
+          "first": false,
+          "mark": "adduce【举出】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "alcove",
+          "gloss": "凹室",
+          "first": false,
+          "mark": "alcove【凹室】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amulet",
+          "gloss": "护身符",
+          "first": false,
+          "mark": "amulet【护身符】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "atonal",
+          "gloss": "无调的",
+          "first": false,
+          "mark": "atonal【无调的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "avulse",
+          "gloss": "抽出",
+          "first": false,
+          "mark": "avulse【抽出】"
+        },
+        {
+          "word": "bedeck",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "bedeck【装饰】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "candor",
+          "gloss": "坦白",
+          "first": false,
+          "mark": "candor【坦白】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "comely",
+          "gloss": "清秀的",
+          "first": false,
+          "mark": "comely【清秀的】"
+        },
+        {
+          "word": "comity",
+          "gloss": "礼让",
+          "first": false,
+          "mark": "comity【礼让】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "curdle",
+          "gloss": "使凝结",
+          "first": false,
+          "mark": "curdle【使凝结】"
+        },
+        {
+          "word": "cygnet",
+          "gloss": "小天鹅",
+          "first": false,
+          "mark": "cygnet【小天鹅】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "deface",
+          "gloss": "损伤外观",
+          "first": false,
+          "mark": "deface【损伤外观】"
+        },
+        {
+          "word": "defame",
+          "gloss": "诽谤",
+          "first": false,
+          "mark": "defame【诽谤】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支出",
+          "first": false,
+          "mark": "defray【支出】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "deride",
+          "gloss": "嘲笑",
+          "first": false,
+          "mark": "deride【嘲笑】"
+        },
+        {
+          "word": "deseam",
+          "gloss": "除去表面的瑕",
+          "first": false,
+          "mark": "deseam【除去表面的瑕】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "devout",
+          "gloss": "虔诚的",
+          "first": false,
+          "mark": "devout【虔诚的】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "disbar",
+          "gloss": "剥夺律师资格",
+          "first": false,
+          "mark": "disbar【剥夺律师资格】"
+        },
+        {
+          "word": "distal",
+          "gloss": "末梢的",
+          "first": false,
+          "mark": "distal【末梢的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "duress",
+          "gloss": "强迫",
+          "first": false,
+          "mark": "duress【强迫】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "enmity",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "enmity【敌意】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "falcon",
+          "gloss": "猎鹰",
+          "first": false,
+          "mark": "falcon【猎鹰】"
+        },
+        {
+          "word": "famish",
+          "gloss": "使挨饿",
+          "first": false,
+          "mark": "famish【使挨饿】"
+        },
+        {
+          "word": "fealty",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "fealty【忠诚】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "fervid",
+          "gloss": "热的",
+          "first": false,
+          "mark": "fervid【热的】"
+        },
+        {
+          "word": "fiasco",
+          "gloss": "惨败",
+          "first": false,
+          "mark": "fiasco【惨败】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "frisky",
+          "gloss": "活泼的",
+          "first": false,
+          "mark": "frisky【活泼的】"
+        },
+        {
+          "word": "gadfly",
+          "gloss": "牛虻",
+          "first": false,
+          "mark": "gadfly【牛虻】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "gamely",
+          "gloss": "勇敢地",
+          "first": false,
+          "mark": "gamely【勇敢地】"
+        },
+        {
+          "word": "gangly",
+          "gloss": "身材瘦长的",
+          "first": false,
+          "mark": "gangly【身材瘦长的】"
+        },
+        {
+          "word": "goblet",
+          "gloss": "酒杯",
+          "first": false,
+          "mark": "goblet【酒杯】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hangar",
+          "gloss": "飞机库",
+          "first": false,
+          "mark": "hangar【飞机库】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "hubbub",
+          "gloss": "喧哗",
+          "first": false,
+          "mark": "hubbub【喧哗】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 79,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "alcove",
+          "gloss": "凹室",
+          "first": false,
+          "mark": "alcove【凹室】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amulet",
+          "gloss": "护身符",
+          "first": false,
+          "mark": "amulet【护身符】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "atonal",
+          "gloss": "无调的",
+          "first": false,
+          "mark": "atonal【无调的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "avulse",
+          "gloss": "抽出",
+          "first": false,
+          "mark": "avulse【抽出】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "candor",
+          "gloss": "坦白",
+          "first": false,
+          "mark": "candor【坦白】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carafe",
+          "gloss": "玻璃水瓶",
+          "first": false,
+          "mark": "carafe【玻璃水瓶】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "comely",
+          "gloss": "清秀的",
+          "first": false,
+          "mark": "comely【清秀的】"
+        },
+        {
+          "word": "comity",
+          "gloss": "礼让",
+          "first": false,
+          "mark": "comity【礼让】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "cygnet",
+          "gloss": "小天鹅",
+          "first": false,
+          "mark": "cygnet【小天鹅】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "deface",
+          "gloss": "损伤外观",
+          "first": false,
+          "mark": "deface【损伤外观】"
+        },
+        {
+          "word": "defame",
+          "gloss": "诽谤",
+          "first": false,
+          "mark": "defame【诽谤】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支出",
+          "first": false,
+          "mark": "defray【支出】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "deride",
+          "gloss": "嘲笑",
+          "first": false,
+          "mark": "deride【嘲笑】"
+        },
+        {
+          "word": "deseam",
+          "gloss": "除去表面的瑕",
+          "first": false,
+          "mark": "deseam【除去表面的瑕】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "disbar",
+          "gloss": "剥夺律师资格",
+          "first": false,
+          "mark": "disbar【剥夺律师资格】"
+        },
+        {
+          "word": "distal",
+          "gloss": "末梢的",
+          "first": false,
+          "mark": "distal【末梢的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "duress",
+          "gloss": "强迫",
+          "first": false,
+          "mark": "duress【强迫】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "enmity",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "enmity【敌意】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "exhume",
+          "gloss": "发掘",
+          "first": false,
+          "mark": "exhume【发掘】"
+        },
+        {
+          "word": "extant",
+          "gloss": "现存的",
+          "first": false,
+          "mark": "extant【现存的】"
+        },
+        {
+          "word": "famish",
+          "gloss": "使挨饿",
+          "first": false,
+          "mark": "famish【使挨饿】"
+        },
+        {
+          "word": "fealty",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "fealty【忠诚】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "fervid",
+          "gloss": "热的",
+          "first": false,
+          "mark": "fervid【热的】"
+        },
+        {
+          "word": "fiasco",
+          "gloss": "惨败",
+          "first": false,
+          "mark": "fiasco【惨败】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "frisky",
+          "gloss": "活泼的",
+          "first": false,
+          "mark": "frisky【活泼的】"
+        },
+        {
+          "word": "gadfly",
+          "gloss": "牛虻",
+          "first": false,
+          "mark": "gadfly【牛虻】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "gamely",
+          "gloss": "勇敢地",
+          "first": false,
+          "mark": "gamely【勇敢地】"
+        },
+        {
+          "word": "gangly",
+          "gloss": "身材瘦长的",
+          "first": false,
+          "mark": "gangly【身材瘦长的】"
+        },
+        {
+          "word": "garret",
+          "gloss": "阁楼",
+          "first": false,
+          "mark": "garret【阁楼】"
+        },
+        {
+          "word": "girder",
+          "gloss": "大梁",
+          "first": false,
+          "mark": "girder【大梁】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hangar",
+          "gloss": "飞机库",
+          "first": false,
+          "mark": "hangar【飞机库】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "homily",
+          "gloss": "说教",
+          "first": false,
+          "mark": "homily【说教】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adduce",
+          "gloss": "举出",
+          "first": false,
+          "mark": "adduce【举出】"
+        },
+        {
+          "word": "alcove",
+          "gloss": "凹室",
+          "first": false,
+          "mark": "alcove【凹室】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amulet",
+          "gloss": "护身符",
+          "first": false,
+          "mark": "amulet【护身符】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "atonal",
+          "gloss": "无调的",
+          "first": false,
+          "mark": "atonal【无调的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "avulse",
+          "gloss": "抽出",
+          "first": false,
+          "mark": "avulse【抽出】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "bedeck",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "bedeck【装饰】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "candor",
+          "gloss": "坦白",
+          "first": false,
+          "mark": "candor【坦白】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carafe",
+          "gloss": "玻璃水瓶",
+          "first": false,
+          "mark": "carafe【玻璃水瓶】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "comely",
+          "gloss": "清秀的",
+          "first": false,
+          "mark": "comely【清秀的】"
+        },
+        {
+          "word": "comity",
+          "gloss": "礼让",
+          "first": false,
+          "mark": "comity【礼让】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "curdle",
+          "gloss": "使凝结",
+          "first": false,
+          "mark": "curdle【使凝结】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "deface",
+          "gloss": "损伤外观",
+          "first": false,
+          "mark": "deface【损伤外观】"
+        },
+        {
+          "word": "defame",
+          "gloss": "诽谤",
+          "first": false,
+          "mark": "defame【诽谤】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支出",
+          "first": false,
+          "mark": "defray【支出】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "deride",
+          "gloss": "嘲笑",
+          "first": false,
+          "mark": "deride【嘲笑】"
+        },
+        {
+          "word": "deseam",
+          "gloss": "除去表面的瑕",
+          "first": false,
+          "mark": "deseam【除去表面的瑕】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "devout",
+          "gloss": "虔诚的",
+          "first": false,
+          "mark": "devout【虔诚的】"
+        },
+        {
+          "word": "disbar",
+          "gloss": "剥夺律师资格",
+          "first": false,
+          "mark": "disbar【剥夺律师资格】"
+        },
+        {
+          "word": "distal",
+          "gloss": "末梢的",
+          "first": false,
+          "mark": "distal【末梢的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "duress",
+          "gloss": "强迫",
+          "first": false,
+          "mark": "duress【强迫】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "exhume",
+          "gloss": "发掘",
+          "first": false,
+          "mark": "exhume【发掘】"
+        },
+        {
+          "word": "extant",
+          "gloss": "现存的",
+          "first": false,
+          "mark": "extant【现存的】"
+        },
+        {
+          "word": "falcon",
+          "gloss": "猎鹰",
+          "first": false,
+          "mark": "falcon【猎鹰】"
+        },
+        {
+          "word": "fealty",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "fealty【忠诚】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "fervid",
+          "gloss": "热的",
+          "first": false,
+          "mark": "fervid【热的】"
+        },
+        {
+          "word": "fiasco",
+          "gloss": "惨败",
+          "first": false,
+          "mark": "fiasco【惨败】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "gadfly",
+          "gloss": "牛虻",
+          "first": false,
+          "mark": "gadfly【牛虻】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "gamely",
+          "gloss": "勇敢地",
+          "first": false,
+          "mark": "gamely【勇敢地】"
+        },
+        {
+          "word": "gangly",
+          "gloss": "身材瘦长的",
+          "first": false,
+          "mark": "gangly【身材瘦长的】"
+        },
+        {
+          "word": "garret",
+          "gloss": "阁楼",
+          "first": false,
+          "mark": "garret【阁楼】"
+        },
+        {
+          "word": "girder",
+          "gloss": "大梁",
+          "first": false,
+          "mark": "girder【大梁】"
+        },
+        {
+          "word": "goblet",
+          "gloss": "酒杯",
+          "first": false,
+          "mark": "goblet【酒杯】"
+        },
+        {
+          "word": "hangar",
+          "gloss": "飞机库",
+          "first": false,
+          "mark": "hangar【飞机库】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "homily",
+          "gloss": "说教",
+          "first": false,
+          "mark": "homily【说教】"
+        },
+        {
+          "word": "hubbub",
+          "gloss": "喧哗",
+          "first": false,
+          "mark": "hubbub【喧哗】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adduce",
+          "gloss": "举出",
+          "first": false,
+          "mark": "adduce【举出】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amulet",
+          "gloss": "护身符",
+          "first": false,
+          "mark": "amulet【护身符】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "atonal",
+          "gloss": "无调的",
+          "first": false,
+          "mark": "atonal【无调的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "avulse",
+          "gloss": "抽出",
+          "first": false,
+          "mark": "avulse【抽出】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "bedeck",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "bedeck【装饰】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "candor",
+          "gloss": "坦白",
+          "first": false,
+          "mark": "candor【坦白】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carafe",
+          "gloss": "玻璃水瓶",
+          "first": false,
+          "mark": "carafe【玻璃水瓶】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "comely",
+          "gloss": "清秀的",
+          "first": false,
+          "mark": "comely【清秀的】"
+        },
+        {
+          "word": "comity",
+          "gloss": "礼让",
+          "first": false,
+          "mark": "comity【礼让】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "curdle",
+          "gloss": "使凝结",
+          "first": false,
+          "mark": "curdle【使凝结】"
+        },
+        {
+          "word": "cygnet",
+          "gloss": "小天鹅",
+          "first": false,
+          "mark": "cygnet【小天鹅】"
+        },
+        {
+          "word": "deface",
+          "gloss": "损伤外观",
+          "first": false,
+          "mark": "deface【损伤外观】"
+        },
+        {
+          "word": "defame",
+          "gloss": "诽谤",
+          "first": false,
+          "mark": "defame【诽谤】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支出",
+          "first": false,
+          "mark": "defray【支出】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "deride",
+          "gloss": "嘲笑",
+          "first": false,
+          "mark": "deride【嘲笑】"
+        },
+        {
+          "word": "deseam",
+          "gloss": "除去表面的瑕",
+          "first": false,
+          "mark": "deseam【除去表面的瑕】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "devout",
+          "gloss": "虔诚的",
+          "first": false,
+          "mark": "devout【虔诚的】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "distal",
+          "gloss": "末梢的",
+          "first": false,
+          "mark": "distal【末梢的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "duress",
+          "gloss": "强迫",
+          "first": false,
+          "mark": "duress【强迫】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "enmity",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "enmity【敌意】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "exhume",
+          "gloss": "发掘",
+          "first": false,
+          "mark": "exhume【发掘】"
+        },
+        {
+          "word": "extant",
+          "gloss": "现存的",
+          "first": false,
+          "mark": "extant【现存的】"
+        },
+        {
+          "word": "falcon",
+          "gloss": "猎鹰",
+          "first": false,
+          "mark": "falcon【猎鹰】"
+        },
+        {
+          "word": "famish",
+          "gloss": "使挨饿",
+          "first": false,
+          "mark": "famish【使挨饿】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "fervid",
+          "gloss": "热的",
+          "first": false,
+          "mark": "fervid【热的】"
+        },
+        {
+          "word": "fiasco",
+          "gloss": "惨败",
+          "first": false,
+          "mark": "fiasco【惨败】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "frisky",
+          "gloss": "活泼的",
+          "first": false,
+          "mark": "frisky【活泼的】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "gamely",
+          "gloss": "勇敢地",
+          "first": false,
+          "mark": "gamely【勇敢地】"
+        },
+        {
+          "word": "gangly",
+          "gloss": "身材瘦长的",
+          "first": false,
+          "mark": "gangly【身材瘦长的】"
+        },
+        {
+          "word": "garret",
+          "gloss": "阁楼",
+          "first": false,
+          "mark": "garret【阁楼】"
+        },
+        {
+          "word": "girder",
+          "gloss": "大梁",
+          "first": false,
+          "mark": "girder【大梁】"
+        },
+        {
+          "word": "goblet",
+          "gloss": "酒杯",
+          "first": false,
+          "mark": "goblet【酒杯】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "homily",
+          "gloss": "说教",
+          "first": false,
+          "mark": "homily【说教】"
+        },
+        {
+          "word": "hubbub",
+          "gloss": "喧哗",
+          "first": false,
+          "mark": "hubbub【喧哗】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adduce",
+          "gloss": "举出",
+          "first": false,
+          "mark": "adduce【举出】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "alcove",
+          "gloss": "凹室",
+          "first": false,
+          "mark": "alcove【凹室】"
+        },
+        {
+          "word": "amulet",
+          "gloss": "护身符",
+          "first": false,
+          "mark": "amulet【护身符】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "avulse",
+          "gloss": "抽出",
+          "first": false,
+          "mark": "avulse【抽出】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "bedeck",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "bedeck【装饰】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "candor",
+          "gloss": "坦白",
+          "first": false,
+          "mark": "candor【坦白】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carafe",
+          "gloss": "玻璃水瓶",
+          "first": false,
+          "mark": "carafe【玻璃水瓶】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "comity",
+          "gloss": "礼让",
+          "first": false,
+          "mark": "comity【礼让】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "curdle",
+          "gloss": "使凝结",
+          "first": false,
+          "mark": "curdle【使凝结】"
+        },
+        {
+          "word": "cygnet",
+          "gloss": "小天鹅",
+          "first": false,
+          "mark": "cygnet【小天鹅】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "defame",
+          "gloss": "诽谤",
+          "first": false,
+          "mark": "defame【诽谤】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支出",
+          "first": false,
+          "mark": "defray【支出】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "deseam",
+          "gloss": "除去表面的瑕",
+          "first": false,
+          "mark": "deseam【除去表面的瑕】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "devout",
+          "gloss": "虔诚的",
+          "first": false,
+          "mark": "devout【虔诚的】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "disbar",
+          "gloss": "剥夺律师资格",
+          "first": false,
+          "mark": "disbar【剥夺律师资格】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "duress",
+          "gloss": "强迫",
+          "first": false,
+          "mark": "duress【强迫】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "enmity",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "enmity【敌意】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "exhume",
+          "gloss": "发掘",
+          "first": false,
+          "mark": "exhume【发掘】"
+        },
+        {
+          "word": "extant",
+          "gloss": "现存的",
+          "first": false,
+          "mark": "extant【现存的】"
+        },
+        {
+          "word": "falcon",
+          "gloss": "猎鹰",
+          "first": false,
+          "mark": "falcon【猎鹰】"
+        },
+        {
+          "word": "famish",
+          "gloss": "使挨饿",
+          "first": false,
+          "mark": "famish【使挨饿】"
+        },
+        {
+          "word": "fealty",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "fealty【忠诚】"
+        },
+        {
+          "word": "fervid",
+          "gloss": "热的",
+          "first": false,
+          "mark": "fervid【热的】"
+        },
+        {
+          "word": "fiasco",
+          "gloss": "惨败",
+          "first": false,
+          "mark": "fiasco【惨败】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "frisky",
+          "gloss": "活泼的",
+          "first": false,
+          "mark": "frisky【活泼的】"
+        },
+        {
+          "word": "gadfly",
+          "gloss": "牛虻",
+          "first": false,
+          "mark": "gadfly【牛虻】"
+        },
+        {
+          "word": "gamely",
+          "gloss": "勇敢地",
+          "first": false,
+          "mark": "gamely【勇敢地】"
+        },
+        {
+          "word": "gangly",
+          "gloss": "身材瘦长的",
+          "first": false,
+          "mark": "gangly【身材瘦长的】"
+        },
+        {
+          "word": "garret",
+          "gloss": "阁楼",
+          "first": false,
+          "mark": "garret【阁楼】"
+        },
+        {
+          "word": "girder",
+          "gloss": "大梁",
+          "first": false,
+          "mark": "girder【大梁】"
+        },
+        {
+          "word": "goblet",
+          "gloss": "酒杯",
+          "first": false,
+          "mark": "goblet【酒杯】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hangar",
+          "gloss": "飞机库",
+          "first": false,
+          "mark": "hangar【飞机库】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "homily",
+          "gloss": "说教",
+          "first": false,
+          "mark": "homily【说教】"
+        },
+        {
+          "word": "hubbub",
+          "gloss": "喧哗",
+          "first": false,
+          "mark": "hubbub【喧哗】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adduce",
+          "gloss": "举出",
+          "first": false,
+          "mark": "adduce【举出】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "alcove",
+          "gloss": "凹室",
+          "first": false,
+          "mark": "alcove【凹室】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "anemia",
+          "gloss": "贫血",
+          "first": false,
+          "mark": "anemia【贫血】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "atonal",
+          "gloss": "无调的",
+          "first": false,
+          "mark": "atonal【无调的】"
+        },
+        {
+          "word": "avulse",
+          "gloss": "抽出",
+          "first": false,
+          "mark": "avulse【抽出】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "bedeck",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "bedeck【装饰】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "candor",
+          "gloss": "坦白",
+          "first": false,
+          "mark": "candor【坦白】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carafe",
+          "gloss": "玻璃水瓶",
+          "first": false,
+          "mark": "carafe【玻璃水瓶】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "comely",
+          "gloss": "清秀的",
+          "first": false,
+          "mark": "comely【清秀的】"
+        },
+        {
+          "word": "condor",
+          "gloss": "秃鹫",
+          "first": false,
+          "mark": "condor【秃鹫】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "curdle",
+          "gloss": "使凝结",
+          "first": false,
+          "mark": "curdle【使凝结】"
+        },
+        {
+          "word": "cygnet",
+          "gloss": "小天鹅",
+          "first": false,
+          "mark": "cygnet【小天鹅】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "deface",
+          "gloss": "损伤外观",
+          "first": false,
+          "mark": "deface【损伤外观】"
+        },
+        {
+          "word": "defray",
+          "gloss": "支出",
+          "first": false,
+          "mark": "defray【支出】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "deride",
+          "gloss": "嘲笑",
+          "first": false,
+          "mark": "deride【嘲笑】"
+        },
+        {
+          "word": "detest",
+          "gloss": "厌恶",
+          "first": false,
+          "mark": "detest【厌恶】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "devout",
+          "gloss": "虔诚的",
+          "first": false,
+          "mark": "devout【虔诚的】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "disbar",
+          "gloss": "剥夺律师资格",
+          "first": false,
+          "mark": "disbar【剥夺律师资格】"
+        },
+        {
+          "word": "distal",
+          "gloss": "末梢的",
+          "first": false,
+          "mark": "distal【末梢的】"
+        },
+        {
+          "word": "duress",
+          "gloss": "强迫",
+          "first": false,
+          "mark": "duress【强迫】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "enmity",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "enmity【敌意】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "exhume",
+          "gloss": "发掘",
+          "first": false,
+          "mark": "exhume【发掘】"
+        },
+        {
+          "word": "extant",
+          "gloss": "现存的",
+          "first": false,
+          "mark": "extant【现存的】"
+        },
+        {
+          "word": "falcon",
+          "gloss": "猎鹰",
+          "first": false,
+          "mark": "falcon【猎鹰】"
+        },
+        {
+          "word": "famish",
+          "gloss": "使挨饿",
+          "first": false,
+          "mark": "famish【使挨饿】"
+        },
+        {
+          "word": "fealty",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "fealty【忠诚】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "fiasco",
+          "gloss": "惨败",
+          "first": false,
+          "mark": "fiasco【惨败】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "frisky",
+          "gloss": "活泼的",
+          "first": false,
+          "mark": "frisky【活泼的】"
+        },
+        {
+          "word": "gadfly",
+          "gloss": "牛虻",
+          "first": false,
+          "mark": "gadfly【牛虻】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "gangly",
+          "gloss": "身材瘦长的",
+          "first": false,
+          "mark": "gangly【身材瘦长的】"
+        },
+        {
+          "word": "garret",
+          "gloss": "阁楼",
+          "first": false,
+          "mark": "garret【阁楼】"
+        },
+        {
+          "word": "girder",
+          "gloss": "大梁",
+          "first": false,
+          "mark": "girder【大梁】"
+        },
+        {
+          "word": "goblet",
+          "gloss": "酒杯",
+          "first": false,
+          "mark": "goblet【酒杯】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hangar",
+          "gloss": "飞机库",
+          "first": false,
+          "mark": "hangar【飞机库】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "hermit",
+          "gloss": "隐士",
+          "first": false,
+          "mark": "hermit【隐士】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "homily",
+          "gloss": "说教",
+          "first": false,
+          "mark": "homily【说教】"
+        },
+        {
+          "word": "hubbub",
+          "gloss": "喧哗",
+          "first": false,
+          "mark": "hubbub【喧哗】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 80,
+      "words": [
+        {
+          "word": "abound",
+          "gloss": "富于",
+          "first": false,
+          "mark": "abound【富于】"
+        },
+        {
+          "word": "acumen",
+          "gloss": "聪明",
+          "first": false,
+          "mark": "acumen【聪明】"
+        },
+        {
+          "word": "adduce",
+          "gloss": "举出",
+          "first": false,
+          "mark": "adduce【举出】"
+        },
+        {
+          "word": "albeit",
+          "gloss": "虽然",
+          "first": false,
+          "mark": "albeit【虽然】"
+        },
+        {
+          "word": "alcove",
+          "gloss": "凹室",
+          "first": false,
+          "mark": "alcove【凹室】"
+        },
+        {
+          "word": "almond",
+          "gloss": "扁桃仁",
+          "first": false,
+          "mark": "almond【扁桃仁】"
+        },
+        {
+          "word": "amulet",
+          "gloss": "护身符",
+          "first": false,
+          "mark": "amulet【护身符】"
+        },
+        {
+          "word": "apiary",
+          "gloss": "蜂房",
+          "first": false,
+          "mark": "apiary【蜂房】"
+        },
+        {
+          "word": "appall",
+          "gloss": "使胆寒",
+          "first": false,
+          "mark": "appall【使胆寒】"
+        },
+        {
+          "word": "archer",
+          "gloss": "弓箭手",
+          "first": false,
+          "mark": "archer【弓箭手】"
+        },
+        {
+          "word": "armada",
+          "gloss": "无敌舰队",
+          "first": false,
+          "mark": "armada【无敌舰队】"
+        },
+        {
+          "word": "asthma",
+          "gloss": "哮喘",
+          "first": false,
+          "mark": "asthma【哮喘】"
+        },
+        {
+          "word": "atonal",
+          "gloss": "无调的",
+          "first": false,
+          "mark": "atonal【无调的】"
+        },
+        {
+          "word": "aurora",
+          "gloss": "极光",
+          "first": false,
+          "mark": "aurora【极光】"
+        },
+        {
+          "word": "banish",
+          "gloss": "放逐",
+          "first": false,
+          "mark": "banish【放逐】"
+        },
+        {
+          "word": "banter",
+          "gloss": "无恶意的玩笑",
+          "first": false,
+          "mark": "banter【无恶意的玩笑】"
+        },
+        {
+          "word": "bedeck",
+          "gloss": "装饰",
+          "first": false,
+          "mark": "bedeck【装饰】"
+        },
+        {
+          "word": "berate",
+          "gloss": "严责",
+          "first": false,
+          "mark": "berate【严责】"
+        },
+        {
+          "word": "brooch",
+          "gloss": "胸针",
+          "first": false,
+          "mark": "brooch【胸针】"
+        },
+        {
+          "word": "cactus",
+          "gloss": "仙人掌",
+          "first": false,
+          "mark": "cactus【仙人掌】"
+        },
+        {
+          "word": "canary",
+          "gloss": "金丝雀",
+          "first": false,
+          "mark": "canary【金丝雀】"
+        },
+        {
+          "word": "canyon",
+          "gloss": "峡谷",
+          "first": false,
+          "mark": "canyon【峡谷】"
+        },
+        {
+          "word": "carafe",
+          "gloss": "玻璃水瓶",
+          "first": false,
+          "mark": "carafe【玻璃水瓶】"
+        },
+        {
+          "word": "cavity",
+          "gloss": "腔",
+          "first": false,
+          "mark": "cavity【腔】"
+        },
+        {
+          "word": "clause",
+          "gloss": "条款",
+          "first": false,
+          "mark": "clause【条款】"
+        },
+        {
+          "word": "coerce",
+          "gloss": "强制",
+          "first": false,
+          "mark": "coerce【强制】"
+        },
+        {
+          "word": "comely",
+          "gloss": "清秀的",
+          "first": false,
+          "mark": "comely【清秀的】"
+        },
+        {
+          "word": "comity",
+          "gloss": "礼让",
+          "first": false,
+          "mark": "comity【礼让】"
+        },
+        {
+          "word": "cosmic",
+          "gloss": "宇宙的",
+          "first": false,
+          "mark": "cosmic【宇宙的】"
+        },
+        {
+          "word": "crafty",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "crafty【狡猾的】"
+        },
+        {
+          "word": "curdle",
+          "gloss": "使凝结",
+          "first": false,
+          "mark": "curdle【使凝结】"
+        },
+        {
+          "word": "cygnet",
+          "gloss": "小天鹅",
+          "first": false,
+          "mark": "cygnet【小天鹅】"
+        },
+        {
+          "word": "debris",
+          "gloss": "碎片",
+          "first": false,
+          "mark": "debris【碎片】"
+        },
+        {
+          "word": "deface",
+          "gloss": "损伤外观",
+          "first": false,
+          "mark": "deface【损伤外观】"
+        },
+        {
+          "word": "defame",
+          "gloss": "诽谤",
+          "first": false,
+          "mark": "defame【诽谤】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "demote",
+          "gloss": "使降级",
+          "first": false,
+          "mark": "demote【使降级】"
+        },
+        {
+          "word": "denote",
+          "gloss": "表示",
+          "first": false,
+          "mark": "denote【表示】"
+        },
+        {
+          "word": "denude",
+          "gloss": "剥夺",
+          "first": false,
+          "mark": "denude【剥夺】"
+        },
+        {
+          "word": "depict",
+          "gloss": "描述",
+          "first": false,
+          "mark": "depict【描述】"
+        },
+        {
+          "word": "deride",
+          "gloss": "嘲笑",
+          "first": false,
+          "mark": "deride【嘲笑】"
+        },
+        {
+          "word": "deseam",
+          "gloss": "除去表面的瑕",
+          "first": false,
+          "mark": "deseam【除去表面的瑕】"
+        },
+        {
+          "word": "devoid",
+          "gloss": "缺乏的",
+          "first": false,
+          "mark": "devoid【缺乏的】"
+        },
+        {
+          "word": "devour",
+          "gloss": "吞食",
+          "first": false,
+          "mark": "devour【吞食】"
+        },
+        {
+          "word": "devout",
+          "gloss": "虔诚的",
+          "first": false,
+          "mark": "devout【虔诚的】"
+        },
+        {
+          "word": "dinghy",
+          "gloss": "小艇",
+          "first": false,
+          "mark": "dinghy【小艇】"
+        },
+        {
+          "word": "disbar",
+          "gloss": "剥夺律师资格",
+          "first": false,
+          "mark": "disbar【剥夺律师资格】"
+        },
+        {
+          "word": "distal",
+          "gloss": "末梢的",
+          "first": false,
+          "mark": "distal【末梢的】"
+        },
+        {
+          "word": "dreary",
+          "gloss": "沉闷的",
+          "first": false,
+          "mark": "dreary【沉闷的】"
+        },
+        {
+          "word": "eaglet",
+          "gloss": "小鹰",
+          "first": false,
+          "mark": "eaglet【小鹰】"
+        },
+        {
+          "word": "effigy",
+          "gloss": "雕像",
+          "first": false,
+          "mark": "effigy【雕像】"
+        },
+        {
+          "word": "enmesh",
+          "gloss": "使绊住",
+          "first": false,
+          "mark": "enmesh【使绊住】"
+        },
+        {
+          "word": "enmity",
+          "gloss": "敌意",
+          "first": false,
+          "mark": "enmity【敌意】"
+        },
+        {
+          "word": "enrage",
+          "gloss": "激怒",
+          "first": false,
+          "mark": "enrage【激怒】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "exhume",
+          "gloss": "发掘",
+          "first": false,
+          "mark": "exhume【发掘】"
+        },
+        {
+          "word": "extant",
+          "gloss": "现存的",
+          "first": false,
+          "mark": "extant【现存的】"
+        },
+        {
+          "word": "falcon",
+          "gloss": "猎鹰",
+          "first": false,
+          "mark": "falcon【猎鹰】"
+        },
+        {
+          "word": "famish",
+          "gloss": "使挨饿",
+          "first": false,
+          "mark": "famish【使挨饿】"
+        },
+        {
+          "word": "fealty",
+          "gloss": "忠诚",
+          "first": false,
+          "mark": "fealty【忠诚】"
+        },
+        {
+          "word": "felony",
+          "gloss": "重罪",
+          "first": false,
+          "mark": "felony【重罪】"
+        },
+        {
+          "word": "fervid",
+          "gloss": "热的",
+          "first": false,
+          "mark": "fervid【热的】"
+        },
+        {
+          "word": "forger",
+          "gloss": "铁匠",
+          "first": false,
+          "mark": "forger【铁匠】"
+        },
+        {
+          "word": "fracas",
+          "gloss": "吵闹",
+          "first": false,
+          "mark": "fracas【吵闹】"
+        },
+        {
+          "word": "fresco",
+          "gloss": "壁画",
+          "first": false,
+          "mark": "fresco【壁画】"
+        },
+        {
+          "word": "frisky",
+          "gloss": "活泼的",
+          "first": false,
+          "mark": "frisky【活泼的】"
+        },
+        {
+          "word": "gadfly",
+          "gloss": "牛虻",
+          "first": false,
+          "mark": "gadfly【牛虻】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "gamely",
+          "gloss": "勇敢地",
+          "first": false,
+          "mark": "gamely【勇敢地】"
+        },
+        {
+          "word": "garret",
+          "gloss": "阁楼",
+          "first": false,
+          "mark": "garret【阁楼】"
+        },
+        {
+          "word": "girder",
+          "gloss": "大梁",
+          "first": false,
+          "mark": "girder【大梁】"
+        },
+        {
+          "word": "goblet",
+          "gloss": "酒杯",
+          "first": false,
+          "mark": "goblet【酒杯】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "hangar",
+          "gloss": "飞机库",
+          "first": false,
+          "mark": "hangar【飞机库】"
+        },
+        {
+          "word": "hawser",
+          "gloss": "粗缆",
+          "first": false,
+          "mark": "hawser【粗缆】"
+        },
+        {
+          "word": "helmet",
+          "gloss": "钢盔",
+          "first": false,
+          "mark": "helmet【钢盔】"
+        },
+        {
+          "word": "hoarse",
+          "gloss": "嘶哑的",
+          "first": false,
+          "mark": "hoarse【嘶哑的】"
+        },
+        {
+          "word": "homily",
+          "gloss": "说教",
+          "first": false,
+          "mark": "homily【说教】"
+        },
+        {
+          "word": "hubbub",
+          "gloss": "喧哗",
+          "first": false,
+          "mark": "hubbub【喧哗】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "abound",
+      "gloss": "富于",
+      "first_ch": 2
+    },
+    {
+      "word": "acumen",
+      "gloss": "聪明",
+      "first_ch": 1
+    },
+    {
+      "word": "adduce",
+      "gloss": "举出",
+      "first_ch": 1
+    },
+    {
+      "word": "albeit",
+      "gloss": "虽然",
+      "first_ch": 1
+    },
+    {
+      "word": "alcove",
+      "gloss": "凹室",
+      "first_ch": 1
+    },
+    {
+      "word": "almond",
+      "gloss": "扁桃仁",
+      "first_ch": 1
+    },
+    {
+      "word": "amulet",
+      "gloss": "护身符",
+      "first_ch": 1
+    },
+    {
+      "word": "anemia",
+      "gloss": "贫血",
+      "first_ch": 1
+    },
+    {
+      "word": "apiary",
+      "gloss": "蜂房",
+      "first_ch": 2
+    },
+    {
+      "word": "appall",
+      "gloss": "使胆寒",
+      "first_ch": 1
+    },
+    {
+      "word": "archer",
+      "gloss": "弓箭手",
+      "first_ch": 1
+    },
+    {
+      "word": "armada",
+      "gloss": "无敌舰队",
+      "first_ch": 1
+    },
+    {
+      "word": "asthma",
+      "gloss": "哮喘",
+      "first_ch": 1
+    },
+    {
+      "word": "atonal",
+      "gloss": "无调的",
+      "first_ch": 1
+    },
+    {
+      "word": "aurora",
+      "gloss": "极光",
+      "first_ch": 1
+    },
+    {
+      "word": "avulse",
+      "gloss": "抽出",
+      "first_ch": 1
+    },
+    {
+      "word": "banish",
+      "gloss": "放逐",
+      "first_ch": 2
+    },
+    {
+      "word": "banter",
+      "gloss": "无恶意的玩笑",
+      "first_ch": 1
+    },
+    {
+      "word": "bedeck",
+      "gloss": "装饰",
+      "first_ch": 1
+    },
+    {
+      "word": "berate",
+      "gloss": "严责",
+      "first_ch": 1
+    },
+    {
+      "word": "brooch",
+      "gloss": "胸针",
+      "first_ch": 1
+    },
+    {
+      "word": "cactus",
+      "gloss": "仙人掌",
+      "first_ch": 1
+    },
+    {
+      "word": "canary",
+      "gloss": "金丝雀",
+      "first_ch": 1
+    },
+    {
+      "word": "candor",
+      "gloss": "坦白",
+      "first_ch": 1
+    },
+    {
+      "word": "canyon",
+      "gloss": "峡谷",
+      "first_ch": 2
+    },
+    {
+      "word": "carafe",
+      "gloss": "玻璃水瓶",
+      "first_ch": 1
+    },
+    {
+      "word": "cavity",
+      "gloss": "腔",
+      "first_ch": 1
+    },
+    {
+      "word": "clause",
+      "gloss": "条款",
+      "first_ch": 1
+    },
+    {
+      "word": "coerce",
+      "gloss": "强制",
+      "first_ch": 1
+    },
+    {
+      "word": "comely",
+      "gloss": "清秀的",
+      "first_ch": 1
+    },
+    {
+      "word": "comity",
+      "gloss": "礼让",
+      "first_ch": 1
+    },
+    {
+      "word": "condor",
+      "gloss": "秃鹫",
+      "first_ch": 1
+    },
+    {
+      "word": "cosmic",
+      "gloss": "宇宙的",
+      "first_ch": 2
+    },
+    {
+      "word": "crafty",
+      "gloss": "狡猾的",
+      "first_ch": 1
+    },
+    {
+      "word": "curdle",
+      "gloss": "使凝结",
+      "first_ch": 1
+    },
+    {
+      "word": "cygnet",
+      "gloss": "小天鹅",
+      "first_ch": 1
+    },
+    {
+      "word": "debris",
+      "gloss": "碎片",
+      "first_ch": 1
+    },
+    {
+      "word": "deface",
+      "gloss": "损伤外观",
+      "first_ch": 1
+    },
+    {
+      "word": "defame",
+      "gloss": "诽谤",
+      "first_ch": 1
+    },
+    {
+      "word": "defray",
+      "gloss": "支出",
+      "first_ch": 1
+    },
+    {
+      "word": "delete",
+      "gloss": "删除",
+      "first_ch": 2
+    },
+    {
+      "word": "demote",
+      "gloss": "使降级",
+      "first_ch": 1
+    },
+    {
+      "word": "denote",
+      "gloss": "表示",
+      "first_ch": 1
+    },
+    {
+      "word": "denude",
+      "gloss": "剥夺",
+      "first_ch": 1
+    },
+    {
+      "word": "depict",
+      "gloss": "描述",
+      "first_ch": 1
+    },
+    {
+      "word": "deride",
+      "gloss": "嘲笑",
+      "first_ch": 1
+    },
+    {
+      "word": "deseam",
+      "gloss": "除去表面的瑕",
+      "first_ch": 1
+    },
+    {
+      "word": "detest",
+      "gloss": "厌恶",
+      "first_ch": 1
+    },
+    {
+      "word": "devoid",
+      "gloss": "缺乏的",
+      "first_ch": 2
+    },
+    {
+      "word": "devour",
+      "gloss": "吞食",
+      "first_ch": 1
+    },
+    {
+      "word": "devout",
+      "gloss": "虔诚的",
+      "first_ch": 1
+    },
+    {
+      "word": "dinghy",
+      "gloss": "小艇",
+      "first_ch": 1
+    },
+    {
+      "word": "disbar",
+      "gloss": "剥夺律师资格",
+      "first_ch": 1
+    },
+    {
+      "word": "distal",
+      "gloss": "末梢的",
+      "first_ch": 1
+    },
+    {
+      "word": "dreary",
+      "gloss": "沉闷的",
+      "first_ch": 1
+    },
+    {
+      "word": "duress",
+      "gloss": "强迫",
+      "first_ch": 1
+    },
+    {
+      "word": "eaglet",
+      "gloss": "小鹰",
+      "first_ch": 2
+    },
+    {
+      "word": "effigy",
+      "gloss": "雕像",
+      "first_ch": 1
+    },
+    {
+      "word": "enmesh",
+      "gloss": "使绊住",
+      "first_ch": 1
+    },
+    {
+      "word": "enmity",
+      "gloss": "敌意",
+      "first_ch": 1
+    },
+    {
+      "word": "enrage",
+      "gloss": "激怒",
+      "first_ch": 1
+    },
+    {
+      "word": "entice",
+      "gloss": "诱使",
+      "first_ch": 1
+    },
+    {
+      "word": "enzyme",
+      "gloss": "酶",
+      "first_ch": 1
+    },
+    {
+      "word": "ethnic",
+      "gloss": "种族的",
+      "first_ch": 1
+    },
+    {
+      "word": "exhume",
+      "gloss": "发掘",
+      "first_ch": 2
+    },
+    {
+      "word": "extant",
+      "gloss": "现存的",
+      "first_ch": 1
+    },
+    {
+      "word": "falcon",
+      "gloss": "猎鹰",
+      "first_ch": 1
+    },
+    {
+      "word": "famish",
+      "gloss": "使挨饿",
+      "first_ch": 1
+    },
+    {
+      "word": "fealty",
+      "gloss": "忠诚",
+      "first_ch": 1
+    },
+    {
+      "word": "felony",
+      "gloss": "重罪",
+      "first_ch": 1
+    },
+    {
+      "word": "fervid",
+      "gloss": "热的",
+      "first_ch": 1
+    },
+    {
+      "word": "fiasco",
+      "gloss": "惨败",
+      "first_ch": 1
+    },
+    {
+      "word": "forger",
+      "gloss": "铁匠",
+      "first_ch": 2
+    },
+    {
+      "word": "fracas",
+      "gloss": "吵闹",
+      "first_ch": 1
+    },
+    {
+      "word": "fresco",
+      "gloss": "壁画",
+      "first_ch": 1
+    },
+    {
+      "word": "frisky",
+      "gloss": "活泼的",
+      "first_ch": 1
+    },
+    {
+      "word": "gadfly",
+      "gloss": "牛虻",
+      "first_ch": 1
+    },
+    {
+      "word": "gallon",
+      "gloss": "加仑",
+      "first_ch": 1
+    },
+    {
+      "word": "gamely",
+      "gloss": "勇敢地",
+      "first_ch": 1
+    },
+    {
+      "word": "gangly",
+      "gloss": "身材瘦长的",
+      "first_ch": 1
+    },
+    {
+      "word": "garret",
+      "gloss": "阁楼",
+      "first_ch": 2
+    },
+    {
+      "word": "girder",
+      "gloss": "大梁",
+      "first_ch": 1
+    },
+    {
+      "word": "goblet",
+      "gloss": "酒杯",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "hangar",
+      "gloss": "飞机库",
+      "first_ch": 1
+    },
+    {
+      "word": "hawser",
+      "gloss": "粗缆",
+      "first_ch": 1
+    },
+    {
+      "word": "helmet",
+      "gloss": "钢盔",
+      "first_ch": 1
+    },
+    {
+      "word": "hermit",
+      "gloss": "隐士",
+      "first_ch": 1
+    },
+    {
+      "word": "hoarse",
+      "gloss": "嘶哑的",
+      "first_ch": 2
+    },
+    {
+      "word": "homily",
+      "gloss": "说教",
+      "first_ch": 1
+    },
+    {
+      "word": "hubbub",
+      "gloss": "喧哗",
+      "first_ch": 1
+    }
+  ]
+}

@@ -1,0 +1,2181 @@
+{
+  "file": "007_穿越_借来账册.md",
+  "book_id": "fce_core",
+  "book_title": "剑桥 FCE 适配",
+  "novel_title": "借来账册",
+  "genre": "穿越",
+  "level": "B2",
+  "cap": 40,
+  "target_words": 45,
+  "actual_words": 45,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "穿越题材，围绕45个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": true,
+          "mark": "【accent 重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": true,
+          "mark": "【accept 接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": true,
+          "mark": "【access 通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": true,
+          "mark": "【across 越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": true,
+          "mark": "【acting 演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": true,
+          "mark": "【action 行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": true,
+          "mark": "【active 活跃的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": true,
+          "mark": "【advice 忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": true,
+          "mark": "【affair 事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": true,
+          "mark": "【afford 买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": true,
+          "mark": "【afraid 害怕的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": true,
+          "mark": "【africa 非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": true,
+          "mark": "【agency 代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": true,
+          "mark": "【almost 几乎】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": true,
+          "mark": "【animal 动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": true,
+          "mark": "【answer 答案】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": true,
+          "mark": "【anyway 无论如何】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": true,
+          "mark": "【arrest 逮捕】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": true,
+          "mark": "【asking 请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": true,
+          "mark": "【asleep 睡着的】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": true,
+          "mark": "【attend 参加】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": true,
+          "mark": "【auntie 阿姨】"
+        },
+        {
+          "word": "backup",
+          "gloss": "倒车",
+          "first": true,
+          "mark": "【backup 倒车】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": true,
+          "mark": "【beaten 被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": true,
+          "mark": "【beauty 美】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": true,
+          "mark": "【bishop 主教】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": true,
+          "mark": "【bitter 苦的】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": true,
+          "mark": "【bloody 血腥的】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": true,
+          "mark": "【boring 烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": true,
+          "mark": "【bother 烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": true,
+          "mark": "【broken 坏掉的】"
+        },
+        {
+          "word": "bullet",
+          "gloss": "子弹",
+          "first": true,
+          "mark": "【bullet 子弹】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": true,
+          "mark": "【buying 买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": true,
+          "mark": "【camera 照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": true,
+          "mark": "【career 事业】"
+        },
+        {
+          "word": "cooked",
+          "gloss": "精疲力竭的",
+          "first": true,
+          "mark": "【cooked 精疲力竭的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": true,
+          "mark": "【desire 欲望】"
+        },
+        {
+          "word": "detail",
+          "gloss": "细节",
+          "first": true,
+          "mark": "【detail 细节】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": true,
+          "mark": "【during 在】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": true,
+          "mark": "【aboard 在船上】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": true,
+          "mark": "【actual 真实的】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": true,
+          "mark": "【amount 总数】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": true,
+          "mark": "【august 八月】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": true,
+          "mark": "【border 边缘】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": true,
+          "mark": "【coffee 咖啡】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "backup",
+          "gloss": "倒车",
+          "first": false,
+          "mark": "backup【倒车】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        },
+        {
+          "word": "bullet",
+          "gloss": "子弹",
+          "first": false,
+          "mark": "bullet【子弹】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "detail",
+          "gloss": "细节",
+          "first": false,
+          "mark": "detail【细节】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        },
+        {
+          "word": "bullet",
+          "gloss": "子弹",
+          "first": false,
+          "mark": "bullet【子弹】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "cooked",
+          "gloss": "精疲力竭的",
+          "first": false,
+          "mark": "cooked【精疲力竭的】"
+        },
+        {
+          "word": "detail",
+          "gloss": "细节",
+          "first": false,
+          "mark": "detail【细节】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "backup",
+          "gloss": "倒车",
+          "first": false,
+          "mark": "backup【倒车】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "bullet",
+          "gloss": "子弹",
+          "first": false,
+          "mark": "bullet【子弹】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "cooked",
+          "gloss": "精疲力竭的",
+          "first": false,
+          "mark": "cooked【精疲力竭的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 39,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "backup",
+          "gloss": "倒车",
+          "first": false,
+          "mark": "backup【倒车】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "cooked",
+          "gloss": "精疲力竭的",
+          "first": false,
+          "mark": "cooked【精疲力竭的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "detail",
+          "gloss": "细节",
+          "first": false,
+          "mark": "detail【细节】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "backup",
+          "gloss": "倒车",
+          "first": false,
+          "mark": "backup【倒车】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        },
+        {
+          "word": "bullet",
+          "gloss": "子弹",
+          "first": false,
+          "mark": "bullet【子弹】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "cooked",
+          "gloss": "精疲力竭的",
+          "first": false,
+          "mark": "cooked【精疲力竭的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "detail",
+          "gloss": "细节",
+          "first": false,
+          "mark": "detail【细节】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "active",
+          "gloss": "活跃的",
+          "first": false,
+          "mark": "active【活跃的】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "almost",
+          "gloss": "几乎",
+          "first": false,
+          "mark": "almost【几乎】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "attend",
+          "gloss": "参加",
+          "first": false,
+          "mark": "attend【参加】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "backup",
+          "gloss": "倒车",
+          "first": false,
+          "mark": "backup【倒车】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bloody",
+          "gloss": "血腥的",
+          "first": false,
+          "mark": "bloody【血腥的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        },
+        {
+          "word": "bullet",
+          "gloss": "子弹",
+          "first": false,
+          "mark": "bullet【子弹】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "career",
+          "gloss": "事业",
+          "first": false,
+          "mark": "career【事业】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "cooked",
+          "gloss": "精疲力竭的",
+          "first": false,
+          "mark": "cooked【精疲力竭的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "detail",
+          "gloss": "细节",
+          "first": false,
+          "mark": "detail【细节】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 40,
+      "words": [
+        {
+          "word": "aboard",
+          "gloss": "在船上",
+          "first": false,
+          "mark": "aboard【在船上】"
+        },
+        {
+          "word": "accent",
+          "gloss": "重音",
+          "first": false,
+          "mark": "accent【重音】"
+        },
+        {
+          "word": "accept",
+          "gloss": "接受",
+          "first": false,
+          "mark": "accept【接受】"
+        },
+        {
+          "word": "access",
+          "gloss": "通路",
+          "first": false,
+          "mark": "access【通路】"
+        },
+        {
+          "word": "across",
+          "gloss": "越过",
+          "first": false,
+          "mark": "across【越过】"
+        },
+        {
+          "word": "acting",
+          "gloss": "演戏",
+          "first": false,
+          "mark": "acting【演戏】"
+        },
+        {
+          "word": "action",
+          "gloss": "行动",
+          "first": false,
+          "mark": "action【行动】"
+        },
+        {
+          "word": "actual",
+          "gloss": "真实的",
+          "first": false,
+          "mark": "actual【真实的】"
+        },
+        {
+          "word": "advice",
+          "gloss": "忠告",
+          "first": false,
+          "mark": "advice【忠告】"
+        },
+        {
+          "word": "affair",
+          "gloss": "事件",
+          "first": false,
+          "mark": "affair【事件】"
+        },
+        {
+          "word": "afford",
+          "gloss": "买得起",
+          "first": false,
+          "mark": "afford【买得起】"
+        },
+        {
+          "word": "afraid",
+          "gloss": "害怕的",
+          "first": false,
+          "mark": "afraid【害怕的】"
+        },
+        {
+          "word": "africa",
+          "gloss": "非洲",
+          "first": false,
+          "mark": "africa【非洲】"
+        },
+        {
+          "word": "agency",
+          "gloss": "代理机构",
+          "first": false,
+          "mark": "agency【代理机构】"
+        },
+        {
+          "word": "amount",
+          "gloss": "总数",
+          "first": false,
+          "mark": "amount【总数】"
+        },
+        {
+          "word": "animal",
+          "gloss": "动物",
+          "first": false,
+          "mark": "animal【动物】"
+        },
+        {
+          "word": "answer",
+          "gloss": "答案",
+          "first": false,
+          "mark": "answer【答案】"
+        },
+        {
+          "word": "anyway",
+          "gloss": "无论如何",
+          "first": false,
+          "mark": "anyway【无论如何】"
+        },
+        {
+          "word": "arrest",
+          "gloss": "逮捕",
+          "first": false,
+          "mark": "arrest【逮捕】"
+        },
+        {
+          "word": "asking",
+          "gloss": "请求",
+          "first": false,
+          "mark": "asking【请求】"
+        },
+        {
+          "word": "asleep",
+          "gloss": "睡着的",
+          "first": false,
+          "mark": "asleep【睡着的】"
+        },
+        {
+          "word": "august",
+          "gloss": "八月",
+          "first": false,
+          "mark": "august【八月】"
+        },
+        {
+          "word": "auntie",
+          "gloss": "阿姨",
+          "first": false,
+          "mark": "auntie【阿姨】"
+        },
+        {
+          "word": "backup",
+          "gloss": "倒车",
+          "first": false,
+          "mark": "backup【倒车】"
+        },
+        {
+          "word": "beaten",
+          "gloss": "被打败了的",
+          "first": false,
+          "mark": "beaten【被打败了的】"
+        },
+        {
+          "word": "beauty",
+          "gloss": "美",
+          "first": false,
+          "mark": "beauty【美】"
+        },
+        {
+          "word": "bishop",
+          "gloss": "主教",
+          "first": false,
+          "mark": "bishop【主教】"
+        },
+        {
+          "word": "bitter",
+          "gloss": "苦的",
+          "first": false,
+          "mark": "bitter【苦的】"
+        },
+        {
+          "word": "border",
+          "gloss": "边缘",
+          "first": false,
+          "mark": "border【边缘】"
+        },
+        {
+          "word": "boring",
+          "gloss": "烦人的",
+          "first": false,
+          "mark": "boring【烦人的】"
+        },
+        {
+          "word": "bother",
+          "gloss": "烦扰",
+          "first": false,
+          "mark": "bother【烦扰】"
+        },
+        {
+          "word": "broken",
+          "gloss": "坏掉的",
+          "first": false,
+          "mark": "broken【坏掉的】"
+        },
+        {
+          "word": "bullet",
+          "gloss": "子弹",
+          "first": false,
+          "mark": "bullet【子弹】"
+        },
+        {
+          "word": "buying",
+          "gloss": "买气",
+          "first": false,
+          "mark": "buying【买气】"
+        },
+        {
+          "word": "camera",
+          "gloss": "照相机",
+          "first": false,
+          "mark": "camera【照相机】"
+        },
+        {
+          "word": "coffee",
+          "gloss": "咖啡",
+          "first": false,
+          "mark": "coffee【咖啡】"
+        },
+        {
+          "word": "cooked",
+          "gloss": "精疲力竭的",
+          "first": false,
+          "mark": "cooked【精疲力竭的】"
+        },
+        {
+          "word": "desire",
+          "gloss": "欲望",
+          "first": false,
+          "mark": "desire【欲望】"
+        },
+        {
+          "word": "detail",
+          "gloss": "细节",
+          "first": false,
+          "mark": "detail【细节】"
+        },
+        {
+          "word": "during",
+          "gloss": "在",
+          "first": false,
+          "mark": "during【在】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "aboard",
+      "gloss": "在船上",
+      "first_ch": 2
+    },
+    {
+      "word": "accent",
+      "gloss": "重音",
+      "first_ch": 1
+    },
+    {
+      "word": "accept",
+      "gloss": "接受",
+      "first_ch": 1
+    },
+    {
+      "word": "access",
+      "gloss": "通路",
+      "first_ch": 1
+    },
+    {
+      "word": "across",
+      "gloss": "越过",
+      "first_ch": 1
+    },
+    {
+      "word": "acting",
+      "gloss": "演戏",
+      "first_ch": 1
+    },
+    {
+      "word": "action",
+      "gloss": "行动",
+      "first_ch": 1
+    },
+    {
+      "word": "active",
+      "gloss": "活跃的",
+      "first_ch": 1
+    },
+    {
+      "word": "actual",
+      "gloss": "真实的",
+      "first_ch": 2
+    },
+    {
+      "word": "advice",
+      "gloss": "忠告",
+      "first_ch": 1
+    },
+    {
+      "word": "affair",
+      "gloss": "事件",
+      "first_ch": 1
+    },
+    {
+      "word": "afford",
+      "gloss": "买得起",
+      "first_ch": 1
+    },
+    {
+      "word": "afraid",
+      "gloss": "害怕的",
+      "first_ch": 1
+    },
+    {
+      "word": "africa",
+      "gloss": "非洲",
+      "first_ch": 1
+    },
+    {
+      "word": "agency",
+      "gloss": "代理机构",
+      "first_ch": 1
+    },
+    {
+      "word": "almost",
+      "gloss": "几乎",
+      "first_ch": 1
+    },
+    {
+      "word": "amount",
+      "gloss": "总数",
+      "first_ch": 2
+    },
+    {
+      "word": "animal",
+      "gloss": "动物",
+      "first_ch": 1
+    },
+    {
+      "word": "answer",
+      "gloss": "答案",
+      "first_ch": 1
+    },
+    {
+      "word": "anyway",
+      "gloss": "无论如何",
+      "first_ch": 1
+    },
+    {
+      "word": "arrest",
+      "gloss": "逮捕",
+      "first_ch": 1
+    },
+    {
+      "word": "asking",
+      "gloss": "请求",
+      "first_ch": 1
+    },
+    {
+      "word": "asleep",
+      "gloss": "睡着的",
+      "first_ch": 1
+    },
+    {
+      "word": "attend",
+      "gloss": "参加",
+      "first_ch": 1
+    },
+    {
+      "word": "august",
+      "gloss": "八月",
+      "first_ch": 2
+    },
+    {
+      "word": "auntie",
+      "gloss": "阿姨",
+      "first_ch": 1
+    },
+    {
+      "word": "backup",
+      "gloss": "倒车",
+      "first_ch": 1
+    },
+    {
+      "word": "beaten",
+      "gloss": "被打败了的",
+      "first_ch": 1
+    },
+    {
+      "word": "beauty",
+      "gloss": "美",
+      "first_ch": 1
+    },
+    {
+      "word": "bishop",
+      "gloss": "主教",
+      "first_ch": 1
+    },
+    {
+      "word": "bitter",
+      "gloss": "苦的",
+      "first_ch": 1
+    },
+    {
+      "word": "bloody",
+      "gloss": "血腥的",
+      "first_ch": 1
+    },
+    {
+      "word": "border",
+      "gloss": "边缘",
+      "first_ch": 2
+    },
+    {
+      "word": "boring",
+      "gloss": "烦人的",
+      "first_ch": 1
+    },
+    {
+      "word": "bother",
+      "gloss": "烦扰",
+      "first_ch": 1
+    },
+    {
+      "word": "broken",
+      "gloss": "坏掉的",
+      "first_ch": 1
+    },
+    {
+      "word": "bullet",
+      "gloss": "子弹",
+      "first_ch": 1
+    },
+    {
+      "word": "buying",
+      "gloss": "买气",
+      "first_ch": 1
+    },
+    {
+      "word": "camera",
+      "gloss": "照相机",
+      "first_ch": 1
+    },
+    {
+      "word": "career",
+      "gloss": "事业",
+      "first_ch": 1
+    },
+    {
+      "word": "coffee",
+      "gloss": "咖啡",
+      "first_ch": 2
+    },
+    {
+      "word": "cooked",
+      "gloss": "精疲力竭的",
+      "first_ch": 1
+    },
+    {
+      "word": "desire",
+      "gloss": "欲望",
+      "first_ch": 1
+    },
+    {
+      "word": "detail",
+      "gloss": "细节",
+      "first_ch": 1
+    },
+    {
+      "word": "during",
+      "gloss": "在",
+      "first_ch": 1
+    }
+  ]
+}

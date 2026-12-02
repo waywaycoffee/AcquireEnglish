@@ -1,0 +1,1664 @@
+{
+  "file": "032_重生_错过的的雨.md",
+  "book_id": "lilinji_393f5218cc6f2588",
+  "book_title": "高中英语词汇高二版",
+  "novel_title": "错过的的雨",
+  "genre": "重生",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 34,
+  "actual_words": 34,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "重生题材，围绕34个核心词展开的连载故事",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": true,
+          "mark": "【baleen 鲸须】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": true,
+          "mark": "【behalf 代表】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": true,
+          "mark": "【brunch 早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": true,
+          "mark": "【buddha 佛陀】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": true,
+          "mark": "【delete 删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": true,
+          "mark": "【effort 努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": true,
+          "mark": "【entice 诱使】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": true,
+          "mark": "【ethnic 种族的】"
+        },
+        {
+          "word": "fix on",
+          "gloss": "把",
+          "first": true,
+          "mark": "【fix on 把】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": true,
+          "mark": "【gallon 加仑】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": true,
+          "mark": "【grocer 杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": true,
+          "mark": "【guilty 有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": true,
+          "mark": "【infect 感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": true,
+          "mark": "【inject 注入】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": true,
+          "mark": "【mammal 哺乳动物】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": true,
+          "mark": "【planet 行星】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": true,
+          "mark": "【radium 镭】"
+        },
+        {
+          "word": "reggae",
+          "gloss": "瑞格舞",
+          "first": true,
+          "mark": "【reggae 瑞格舞】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": true,
+          "mark": "【rhythm 节奏】"
+        },
+        {
+          "word": "saliva",
+          "gloss": "唾液",
+          "first": true,
+          "mark": "【saliva 唾液】"
+        },
+        {
+          "word": "samosa",
+          "gloss": "萨莫萨三角饺",
+          "first": true,
+          "mark": "【samosa 萨莫萨三角饺】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": true,
+          "mark": "【slogan 标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": true,
+          "mark": "【sneeze 喷嚏】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": true,
+          "mark": "【sprain 扭伤】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": true,
+          "mark": "【sunset 日落】"
+        },
+        {
+          "word": "sweets",
+          "gloss": "糖果",
+          "first": true,
+          "mark": "【sweets 糖果】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": true,
+          "mark": "【teapot 茶壶】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": true,
+          "mark": "【tricky 狡猾的】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": true,
+          "mark": "【typist 打字员】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 29,
+      "words": [
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": true,
+          "mark": "【bakery 面包店】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": true,
+          "mark": "【enzyme 酶】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": true,
+          "mark": "【locust 蝗虫】"
+        },
+        {
+          "word": "saturn",
+          "gloss": "土星",
+          "first": true,
+          "mark": "【saturn 土星】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": true,
+          "mark": "【turtle 龟】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "fix on",
+          "gloss": "把",
+          "first": false,
+          "mark": "fix on【把】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "reggae",
+          "gloss": "瑞格舞",
+          "first": false,
+          "mark": "reggae【瑞格舞】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "saliva",
+          "gloss": "唾液",
+          "first": false,
+          "mark": "saliva【唾液】"
+        },
+        {
+          "word": "samosa",
+          "gloss": "萨莫萨三角饺",
+          "first": false,
+          "mark": "samosa【萨莫萨三角饺】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "sweets",
+          "gloss": "糖果",
+          "first": false,
+          "mark": "sweets【糖果】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "reggae",
+          "gloss": "瑞格舞",
+          "first": false,
+          "mark": "reggae【瑞格舞】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "saliva",
+          "gloss": "唾液",
+          "first": false,
+          "mark": "saliva【唾液】"
+        },
+        {
+          "word": "samosa",
+          "gloss": "萨莫萨三角饺",
+          "first": false,
+          "mark": "samosa【萨莫萨三角饺】"
+        },
+        {
+          "word": "saturn",
+          "gloss": "土星",
+          "first": false,
+          "mark": "saturn【土星】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "sweets",
+          "gloss": "糖果",
+          "first": false,
+          "mark": "sweets【糖果】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "fix on",
+          "gloss": "把",
+          "first": false,
+          "mark": "fix on【把】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "reggae",
+          "gloss": "瑞格舞",
+          "first": false,
+          "mark": "reggae【瑞格舞】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "saliva",
+          "gloss": "唾液",
+          "first": false,
+          "mark": "saliva【唾液】"
+        },
+        {
+          "word": "samosa",
+          "gloss": "萨莫萨三角饺",
+          "first": false,
+          "mark": "samosa【萨莫萨三角饺】"
+        },
+        {
+          "word": "saturn",
+          "gloss": "土星",
+          "first": false,
+          "mark": "saturn【土星】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "sweets",
+          "gloss": "糖果",
+          "first": false,
+          "mark": "sweets【糖果】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "fix on",
+          "gloss": "把",
+          "first": false,
+          "mark": "fix on【把】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "saliva",
+          "gloss": "唾液",
+          "first": false,
+          "mark": "saliva【唾液】"
+        },
+        {
+          "word": "samosa",
+          "gloss": "萨莫萨三角饺",
+          "first": false,
+          "mark": "samosa【萨莫萨三角饺】"
+        },
+        {
+          "word": "saturn",
+          "gloss": "土星",
+          "first": false,
+          "mark": "saturn【土星】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "sweets",
+          "gloss": "糖果",
+          "first": false,
+          "mark": "sweets【糖果】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "fix on",
+          "gloss": "把",
+          "first": false,
+          "mark": "fix on【把】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "reggae",
+          "gloss": "瑞格舞",
+          "first": false,
+          "mark": "reggae【瑞格舞】"
+        },
+        {
+          "word": "saliva",
+          "gloss": "唾液",
+          "first": false,
+          "mark": "saliva【唾液】"
+        },
+        {
+          "word": "samosa",
+          "gloss": "萨莫萨三角饺",
+          "first": false,
+          "mark": "samosa【萨莫萨三角饺】"
+        },
+        {
+          "word": "saturn",
+          "gloss": "土星",
+          "first": false,
+          "mark": "saturn【土星】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "entice",
+          "gloss": "诱使",
+          "first": false,
+          "mark": "entice【诱使】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "fix on",
+          "gloss": "把",
+          "first": false,
+          "mark": "fix on【把】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "inject",
+          "gloss": "注入",
+          "first": false,
+          "mark": "inject【注入】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "reggae",
+          "gloss": "瑞格舞",
+          "first": false,
+          "mark": "reggae【瑞格舞】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "samosa",
+          "gloss": "萨莫萨三角饺",
+          "first": false,
+          "mark": "samosa【萨莫萨三角饺】"
+        },
+        {
+          "word": "saturn",
+          "gloss": "土星",
+          "first": false,
+          "mark": "saturn【土星】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "sweets",
+          "gloss": "糖果",
+          "first": false,
+          "mark": "sweets【糖果】"
+        },
+        {
+          "word": "tricky",
+          "gloss": "狡猾的",
+          "first": false,
+          "mark": "tricky【狡猾的】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 30,
+      "words": [
+        {
+          "word": "bakery",
+          "gloss": "面包店",
+          "first": false,
+          "mark": "bakery【面包店】"
+        },
+        {
+          "word": "baleen",
+          "gloss": "鲸须",
+          "first": false,
+          "mark": "baleen【鲸须】"
+        },
+        {
+          "word": "behalf",
+          "gloss": "代表",
+          "first": false,
+          "mark": "behalf【代表】"
+        },
+        {
+          "word": "brunch",
+          "gloss": "早午餐",
+          "first": false,
+          "mark": "brunch【早午餐】"
+        },
+        {
+          "word": "buddha",
+          "gloss": "佛陀",
+          "first": false,
+          "mark": "buddha【佛陀】"
+        },
+        {
+          "word": "delete",
+          "gloss": "删除",
+          "first": false,
+          "mark": "delete【删除】"
+        },
+        {
+          "word": "effort",
+          "gloss": "努力",
+          "first": false,
+          "mark": "effort【努力】"
+        },
+        {
+          "word": "enzyme",
+          "gloss": "酶",
+          "first": false,
+          "mark": "enzyme【酶】"
+        },
+        {
+          "word": "ethnic",
+          "gloss": "种族的",
+          "first": false,
+          "mark": "ethnic【种族的】"
+        },
+        {
+          "word": "fix on",
+          "gloss": "把",
+          "first": false,
+          "mark": "fix on【把】"
+        },
+        {
+          "word": "gallon",
+          "gloss": "加仑",
+          "first": false,
+          "mark": "gallon【加仑】"
+        },
+        {
+          "word": "grocer",
+          "gloss": "杂货店",
+          "first": false,
+          "mark": "grocer【杂货店】"
+        },
+        {
+          "word": "guilty",
+          "gloss": "有罪的",
+          "first": false,
+          "mark": "guilty【有罪的】"
+        },
+        {
+          "word": "infect",
+          "gloss": "感染",
+          "first": false,
+          "mark": "infect【感染】"
+        },
+        {
+          "word": "locust",
+          "gloss": "蝗虫",
+          "first": false,
+          "mark": "locust【蝗虫】"
+        },
+        {
+          "word": "mammal",
+          "gloss": "哺乳动物",
+          "first": false,
+          "mark": "mammal【哺乳动物】"
+        },
+        {
+          "word": "planet",
+          "gloss": "行星",
+          "first": false,
+          "mark": "planet【行星】"
+        },
+        {
+          "word": "radium",
+          "gloss": "镭",
+          "first": false,
+          "mark": "radium【镭】"
+        },
+        {
+          "word": "reggae",
+          "gloss": "瑞格舞",
+          "first": false,
+          "mark": "reggae【瑞格舞】"
+        },
+        {
+          "word": "rhythm",
+          "gloss": "节奏",
+          "first": false,
+          "mark": "rhythm【节奏】"
+        },
+        {
+          "word": "saliva",
+          "gloss": "唾液",
+          "first": false,
+          "mark": "saliva【唾液】"
+        },
+        {
+          "word": "saturn",
+          "gloss": "土星",
+          "first": false,
+          "mark": "saturn【土星】"
+        },
+        {
+          "word": "slogan",
+          "gloss": "标语",
+          "first": false,
+          "mark": "slogan【标语】"
+        },
+        {
+          "word": "sneeze",
+          "gloss": "喷嚏",
+          "first": false,
+          "mark": "sneeze【喷嚏】"
+        },
+        {
+          "word": "sprain",
+          "gloss": "扭伤",
+          "first": false,
+          "mark": "sprain【扭伤】"
+        },
+        {
+          "word": "sunset",
+          "gloss": "日落",
+          "first": false,
+          "mark": "sunset【日落】"
+        },
+        {
+          "word": "sweets",
+          "gloss": "糖果",
+          "first": false,
+          "mark": "sweets【糖果】"
+        },
+        {
+          "word": "teapot",
+          "gloss": "茶壶",
+          "first": false,
+          "mark": "teapot【茶壶】"
+        },
+        {
+          "word": "turtle",
+          "gloss": "龟",
+          "first": false,
+          "mark": "turtle【龟】"
+        },
+        {
+          "word": "typist",
+          "gloss": "打字员",
+          "first": false,
+          "mark": "typist【打字员】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "bakery",
+      "gloss": "面包店",
+      "first_ch": 2
+    },
+    {
+      "word": "baleen",
+      "gloss": "鲸须",
+      "first_ch": 1
+    },
+    {
+      "word": "behalf",
+      "gloss": "代表",
+      "first_ch": 1
+    },
+    {
+      "word": "brunch",
+      "gloss": "早午餐",
+      "first_ch": 1
+    },
+    {
+      "word": "buddha",
+      "gloss": "佛陀",
+      "first_ch": 1
+    },
+    {
+      "word": "delete",
+      "gloss": "删除",
+      "first_ch": 1
+    },
+    {
+      "word": "effort",
+      "gloss": "努力",
+      "first_ch": 1
+    },
+    {
+      "word": "entice",
+      "gloss": "诱使",
+      "first_ch": 1
+    },
+    {
+      "word": "enzyme",
+      "gloss": "酶",
+      "first_ch": 2
+    },
+    {
+      "word": "ethnic",
+      "gloss": "种族的",
+      "first_ch": 1
+    },
+    {
+      "word": "fix on",
+      "gloss": "把",
+      "first_ch": 1
+    },
+    {
+      "word": "gallon",
+      "gloss": "加仑",
+      "first_ch": 1
+    },
+    {
+      "word": "grocer",
+      "gloss": "杂货店",
+      "first_ch": 1
+    },
+    {
+      "word": "guilty",
+      "gloss": "有罪的",
+      "first_ch": 1
+    },
+    {
+      "word": "infect",
+      "gloss": "感染",
+      "first_ch": 1
+    },
+    {
+      "word": "inject",
+      "gloss": "注入",
+      "first_ch": 1
+    },
+    {
+      "word": "locust",
+      "gloss": "蝗虫",
+      "first_ch": 2
+    },
+    {
+      "word": "mammal",
+      "gloss": "哺乳动物",
+      "first_ch": 1
+    },
+    {
+      "word": "planet",
+      "gloss": "行星",
+      "first_ch": 1
+    },
+    {
+      "word": "radium",
+      "gloss": "镭",
+      "first_ch": 1
+    },
+    {
+      "word": "reggae",
+      "gloss": "瑞格舞",
+      "first_ch": 1
+    },
+    {
+      "word": "rhythm",
+      "gloss": "节奏",
+      "first_ch": 1
+    },
+    {
+      "word": "saliva",
+      "gloss": "唾液",
+      "first_ch": 1
+    },
+    {
+      "word": "samosa",
+      "gloss": "萨莫萨三角饺",
+      "first_ch": 1
+    },
+    {
+      "word": "saturn",
+      "gloss": "土星",
+      "first_ch": 2
+    },
+    {
+      "word": "slogan",
+      "gloss": "标语",
+      "first_ch": 1
+    },
+    {
+      "word": "sneeze",
+      "gloss": "喷嚏",
+      "first_ch": 1
+    },
+    {
+      "word": "sprain",
+      "gloss": "扭伤",
+      "first_ch": 1
+    },
+    {
+      "word": "sunset",
+      "gloss": "日落",
+      "first_ch": 1
+    },
+    {
+      "word": "sweets",
+      "gloss": "糖果",
+      "first_ch": 1
+    },
+    {
+      "word": "teapot",
+      "gloss": "茶壶",
+      "first_ch": 1
+    },
+    {
+      "word": "tricky",
+      "gloss": "狡猾的",
+      "first_ch": 1
+    },
+    {
+      "word": "turtle",
+      "gloss": "龟",
+      "first_ch": 2
+    },
+    {
+      "word": "typist",
+      "gloss": "打字员",
+      "first_ch": 1
+    }
+  ]
+}
