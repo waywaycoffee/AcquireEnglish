@@ -15,6 +15,7 @@ void main() {
         '口语',
         '阅读',
         '背词',
+        '语法',
         '私教',
         '漫剧',
         '绘本',
@@ -38,8 +39,9 @@ void main() {
     expect(
       AppNavDestination.sidebarRailDestinations
           .contains(AppNavDestination.grammar),
-      isFalse,
+      isTrue,
     );
+    expect(AppNavDestination.grammar.showInNav, isTrue);
     expect(AppNavDestination.settings.label, '我的');
     expect(AppNavDestination.reading.title, '阅读');
     expect(AppNavDestination.library.label, '视频');
@@ -103,6 +105,7 @@ void main() {
     expect(find.text('视频'), findsOneWidget);
     expect(find.text('口语'), findsOneWidget);
     expect(find.text('阅读'), findsOneWidget);
+    expect(find.text('语法'), findsOneWidget);
     expect(find.text('绘本'), findsOneWidget);
     expect(find.text('应试'), findsOneWidget);
     expect(find.text('社区'), findsOneWidget);
