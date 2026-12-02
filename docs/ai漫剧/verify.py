@@ -1,20 +1,30 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""校验 books/ 下全部漫剧：出现次数、标注格式、词汇来源。"""
+"""校验 books/ 下全部漫剧（新规则版）。
 
+- 每词跨 >=7 个不同章出现（同章多次只算 1）——适用于「每词跨 ≥7 章出现」标记的新稿
+- 旧稿（按出现次数）：每词全书出现 >=7 次
+- 每章不同词数 <= 词书 CEFR 上限（仅校验新稿）
+- 标注格式：首现【word 中文】、复现 word【中文】
+- 词汇来源：词表词必须在该书挂载词书里
+"""
 import json
 import os
 import re
 import glob
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SYL = os.path.join(ROOT, "services/api/data/syllabus")
+sys.path.insert(0, HERE)
+from cefr import level_of, per_chapter_cap  # noqa: E402
 
 BAD_EMPTY = re.compile(r"【\s*】")
 BAD_DOUBLE = re.compile(r"】\s*【")
-FIRST_MARK = re.compile(r"【([a-z][a-z' -]*?)\s+([^】]{1,12})】")
-SHORT_MARK = re.compile(r"(?<![a-zA-Z])([a-z][a-z' -]*?)【([^】]{1,12})】")
+
+CH_SPLIT = re.compile(r"^## \d+章(?:[ \t]+.*)?$", re.M)
+ROW = re.compile(r"^\| ([a-z][a-z' -]*) \| ([^|]*) \| 第(\d+)章 \| (\d+) \|$")
 
 
 def main():
@@ -37,8 +47,12 @@ def main():
     total_ch = 0
     for nov in idx["novels"]:
         path = os.path.join(HERE, "books", nov["file"])
+        if not os.path.exists(path):
+            errs.append((nov["file"], "文件缺失"))
+            continue
         text = open(path, encoding="utf-8").read()
-        body = text.split("---\n\n### 词表")[0]
+        marker = "### 词表"
+        body = text.split(marker)[0]
         total_ch += len(body)
         pool = by_id.get(nov["book_id"], set())
 
@@ -47,21 +61,41 @@ def main():
         if BAD_DOUBLE.search(body):
             errs.append((nov["file"], "标注叠加"))
 
-        # 词表行
-        rows = re.findall(r"^\| ([a-z][a-z' -]*) \| ([^|]*) \| 第(\d+)章 \| (\d+) \|$", text, re.M)
-        if len(rows) != nov["core_words"]:
-            errs.append((nov["file"], "词表行数不符 %d/%d" % (len(rows), nov["core_words"])))
+        rows = ROW.findall(text)
+        expect = nov.get("core_words", len(rows))
+        if len(rows) != expect:
+            errs.append((nov["file"], "词表行数不符 %d/%d" % (len(rows), expect)))
+
+        is_new = "每词跨 ≥" in text
+        ch_bodies = CH_SPLIT.split(body)[1:] if "## " in body else []
+        if is_new and ch_bodies:
+            book_path = os.path.join(SYL, nov["book_id"] + ".json")
+            if os.path.exists(book_path):
+                lvl = level_of(json.load(open(book_path, encoding="utf-8")))
+                cap = per_chapter_cap(lvl)
+                core = {w for w, *_ in rows}
+                for ci, cb in enumerate(ch_bodies, 1):
+                    n_diff = len({w for w in core
+                                  if re.search(r"(?<![a-zA-Z])%s(?![a-zA-Z])" % re.escape(w), cb.lower())})
+                    if n_diff > cap:
+                        errs.append((nov["file"], "第%d章 %d 词超 %s 上限 %d" % (ci, n_diff, lvl, cap)))
+
         for w, zh, first, cnt in rows:
-            actual = len(re.findall(r"(?<![a-zA-Z])%s(?![a-zA-Z])" % re.escape(w), body.lower()))
-            if actual < 7:
-                errs.append((nov["file"], "%s 仅出现 %d 次" % (w, actual)))
+            if is_new and ch_bodies:
+                actual = sum(1 for cb in ch_bodies
+                             if re.search(r"(?<![a-zA-Z])%s(?![a-zA-Z])" % re.escape(w), cb.lower()))
+                if actual < 7:
+                    errs.append((nov["file"], "%s 仅跨 %d 章" % (w, actual)))
+            else:
+                total = len(re.findall(r"(?<![a-zA-Z])%s(?![a-zA-Z])" % re.escape(w), body.lower()))
+                if total < 7:
+                    errs.append((nov["file"], "%s 仅出现 %d 次" % (w, total)))
             if w not in pool:
                 errs.append((nov["file"], "%s 不在词书" % w))
-            # 首次标注格式
             fm = re.search(r"【%s\s+%s】" % (re.escape(w), re.escape(zh)), body)
             if not fm:
                 errs.append((nov["file"], "%s 缺少首次完整标注" % w))
-        # 括号内词形合法
+
         for m in re.finditer(r"【([^】]+)】", body):
             inner = m.group(1).strip()
             ok_first = re.match(r"^[a-zA-Z][a-zA-Z' -]{1,68}\s+[\u4e00-\u9fff、，]{1,14}$", inner)
@@ -74,6 +108,8 @@ def main():
     print("errors:", len(errs))
     for e in errs[:40]:
         print("  ", e)
+    if len(errs) > 40:
+        print("   ... 其余 %d 条省略" % (len(errs) - 40))
     if not errs:
         print("ALL PASS")
 
