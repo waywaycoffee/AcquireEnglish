@@ -11,6 +11,7 @@ import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/scene_word_recognizer.dart';
 import '../../digital_human/domain/coach_explain_style.dart';
 import '../../digital_human/domain/scene_word_label.dart';
+import '../../digital_human/domain/scene_word_label_layout.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../navigation/presentation/navigation_destination.dart';
@@ -256,7 +257,29 @@ class _AiTutorPhotoChatScreenState
                   borderRadius: BorderRadius.circular(18),
                   child: Material(
                     color: AppDesignTokens.appWhite,
-                    child: Stack(
+                    child: LayoutBuilder(
+                      builder:
+                          (BuildContext context, BoxConstraints constraints) {
+                        final Size canvas = Size(
+                          constraints.maxWidth,
+                          constraints.maxHeight,
+                        );
+                        final List<PlacedSceneWordLabel> placed =
+                            _imagePath != null && _labels.isNotEmpty
+                                ? layoutSceneWordLabels(
+                                    labels: _labels,
+                                    canvasSize: canvas,
+                                    measure: _measurePhotoChatChip,
+                                    gap: 6,
+                                    padding: const EdgeInsetsLike(
+                                      8,
+                                      8,
+                                      8,
+                                      56,
+                                    ),
+                                  )
+                                : const <PlacedSceneWordLabel>[];
+                        return Stack(
                       fit: StackFit.expand,
                       children: <Widget>[
                         if (_imagePath != null)
@@ -358,39 +381,77 @@ class _AiTutorPhotoChatScreenState
                               ],
                             ),
                           ),
-                        if (_imagePath != null)
-                          for (final SceneWordLabel label in _labels)
-                            Positioned(
-                              left: (label.anchorX.clamp(0.08, 0.85)) *
-                                  MediaQuery.sizeOf(context).width *
-                                  0.55,
-                              top: (label.anchorY.clamp(0.1, 0.8)) * 180,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 5,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppDesignTokens.navAccent
-                                      .withValues(alpha: 0.88),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: AppDesignTokens.navAccent,
-                                    width: 1.2,
+                        if (placed.isNotEmpty)
+                          CustomPaint(
+                            painter: _SceneLabelLeaderPainter(
+                              placed: placed,
+                              color: AppDesignTokens.navAccent
+                                  .withValues(alpha: 0.7),
+                            ),
+                          ),
+                        for (final PlacedSceneWordLabel item in placed)
+                          Positioned(
+                            left: item.rect.left,
+                            top: item.rect.top,
+                            width: item.rect.width,
+                            height: item.rect.height,
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                onTap: _busy
+                                    ? null
+                                    : () {
+                                        setState(() {
+                                          if (_saved.contains(
+                                            item.label.word,
+                                          )) {
+                                            _saved.remove(item.label.word);
+                                          } else {
+                                            _saved.add(item.label.word);
+                                          }
+                                        });
+                                      },
+                                borderRadius: BorderRadius.circular(12),
+                                child: Container(
+                                  alignment: Alignment.center,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 4,
                                   ),
-                                ),
-                                child: Text(
-                                  label.chinese.isEmpty
-                                      ? label.word
-                                      : '${label.word} · ${label.chinese}',
-                                  style: TextStyle(
-                                    color: AppDesignTokens.onAccent,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 12,
+                                  decoration: BoxDecoration(
+                                    color: AppDesignTokens.navAccent
+                                        .withValues(
+                                      alpha: _saved.contains(item.label.word)
+                                          ? 0.95
+                                          : 0.82,
+                                    ),
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
+                                      color: _saved.contains(item.label.word)
+                                          ? AppDesignTokens.onAccent
+                                          : AppDesignTokens.navAccent,
+                                      width: _saved.contains(item.label.word)
+                                          ? 1.6
+                                          : 1.2,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    item.label.chinese.isEmpty
+                                        ? item.label.word
+                                        : '${item.label.word} · ${item.label.chinese}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: AppDesignTokens.onAccent,
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 12,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
+                          ),
                         if (_imagePath != null)
                           Positioned(
                             left: 12,
@@ -475,6 +536,8 @@ class _AiTutorPhotoChatScreenState
                             ),
                           ),
                       ],
+                        );
+                      },
                     ),
                   ),
                 ),
@@ -651,6 +714,66 @@ class _AiTutorPhotoChatScreenState
         ),
       ),
     );
+  }
+}
+
+Size _measurePhotoChatChip(SceneWordLabel label) {
+  final String text = label.chinese.isEmpty
+      ? label.word
+      : '${label.word} · ${label.chinese}';
+  final TextPainter painter = TextPainter(
+    text: TextSpan(
+      text: text,
+      style: const TextStyle(
+        fontWeight: FontWeight.w800,
+        fontSize: 12,
+      ),
+    ),
+    textDirection: TextDirection.ltr,
+    maxLines: 1,
+  )..layout(maxWidth: 220);
+  return Size(
+    (painter.width + 20).clamp(48, 220),
+    (painter.height + 10).clamp(24, 36),
+  );
+}
+
+class _SceneLabelLeaderPainter extends CustomPainter {
+  const _SceneLabelLeaderPainter({
+    required this.placed,
+    required this.color,
+  });
+
+  final List<PlacedSceneWordLabel> placed;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.2
+      ..style = PaintingStyle.stroke;
+    final Paint dot = Paint()..color = color;
+    for (final PlacedSceneWordLabel item in placed) {
+      if (!item.needsLeader) continue;
+      final Offset tip = _nearestPointOnRect(item.rect, item.anchor);
+      canvas.drawLine(item.anchor, tip, paint);
+      canvas.drawCircle(item.anchor, 2.4, dot);
+    }
+  }
+
+  Offset _nearestPointOnRect(Rect rect, Offset point) {
+    final double x = point.dx.clamp(rect.left, rect.right);
+    final double y = point.dy.clamp(rect.top, rect.bottom);
+    if (x > rect.left && x < rect.right && y > rect.top && y < rect.bottom) {
+      return rect.center;
+    }
+    return Offset(x, y);
+  }
+
+  @override
+  bool shouldRepaint(covariant _SceneLabelLeaderPainter oldDelegate) {
+    return oldDelegate.placed != placed || oldDelegate.color != color;
   }
 }
 

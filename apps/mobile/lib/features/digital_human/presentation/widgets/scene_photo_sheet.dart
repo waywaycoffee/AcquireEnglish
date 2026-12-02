@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../domain/scene_word_label.dart';
+import '../../domain/scene_word_label_layout.dart';
 
 /// Live-style photo overlay with floating word chips (word / IPA / Chinese).
 class ScenePhotoSheet extends StatefulWidget {
@@ -54,14 +55,33 @@ class _ScenePhotoSheetState extends State<ScenePhotoSheet> {
   void didUpdateWidget(covariant ScenePhotoSheet oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.imagePath != widget.imagePath) _labelPositions.clear();
+    if (!_sameLabelWords(oldWidget.labels, widget.labels)) {
+      _labelPositions.clear();
+    }
     if (oldWidget.savedWords != widget.savedWords) {
       _saved = <String>{...widget.savedWords};
     }
   }
 
-  void _moveLabel(SceneWordLabel label, Offset delta, Offset available) {
-    final Offset current =
-        _labelPositions[label.word] ?? Offset(label.anchorX, label.anchorY);
+  bool _sameLabelWords(
+    List<SceneWordLabel> a,
+    List<SceneWordLabel> b,
+  ) {
+    if (identical(a, b)) return true;
+    if (a.length != b.length) return false;
+    for (int i = 0; i < a.length; i++) {
+      if (a[i].word != b[i].word) return false;
+    }
+    return true;
+  }
+
+  void _moveLabel(
+    SceneWordLabel label,
+    Offset delta,
+    Offset available,
+    Offset fallback,
+  ) {
+    final Offset current = _labelPositions[label.word] ?? fallback;
     setState(() {
       _labelPositions[label.word] = Offset(
         available.dx > 0
@@ -144,15 +164,52 @@ class _ScenePhotoSheetState extends State<ScenePhotoSheet> {
                   borderRadius: BorderRadius.circular(18),
                   child: LayoutBuilder(
                     builder: (BuildContext context, BoxConstraints constraints) {
+                      final Size canvas = Size(
+                        constraints.maxWidth,
+                        constraints.maxHeight,
+                      );
+                      final List<PlacedSceneWordLabel> autoPlaced =
+                          _showLabels && widget.labels.isNotEmpty
+                              ? layoutSceneWordLabels(
+                                  labels: widget.labels,
+                                  canvasSize: canvas,
+                                  measure: (SceneWordLabel label) =>
+                                      _estimateFloatingChipSize(
+                                    label,
+                                    showPhonetic: _showPhonetic,
+                                  ),
+                                  gap: 8,
+                                  padding: const EdgeInsetsLike(10, 10, 10, 10),
+                                )
+                              : const <PlacedSceneWordLabel>[];
+                      final Map<String, Offset> autoCenters =
+                          <String, Offset>{
+                        for (final PlacedSceneWordLabel item in autoPlaced)
+                          item.label.word: Offset(
+                            (item.rect.center.dx / canvas.width)
+                                .clamp(0.0, 1.0),
+                            (item.rect.center.dy / canvas.height)
+                                .clamp(0.0, 1.0),
+                          ),
+                      };
                       return Stack(
                         fit: StackFit.expand,
                         children: <Widget>[
                           Image.file(File(widget.imagePath), fit: BoxFit.cover),
+                          if (_showLabels && autoPlaced.isNotEmpty)
+                            CustomPaint(
+                              painter: _SceneSheetLeaderPainter(
+                                placed: autoPlaced,
+                                overrides: _labelPositions,
+                                canvasSize: canvas,
+                              ),
+                            ),
                           if (_showLabels)
                             ...widget.labels.map((SceneWordLabel label) {
                               final bool saved = _saved.contains(label.word);
                               final Offset position =
                                   _labelPositions[label.word] ??
+                                  autoCenters[label.word] ??
                                   Offset(label.anchorX, label.anchorY);
                               return Align(
                                 key: ValueKey<String>(label.word),
@@ -177,6 +234,7 @@ class _ScenePhotoSheetState extends State<ScenePhotoSheet> {
                                                     constraints.maxHeight -
                                                         chipSize.height,
                                                   ),
+                                                  position,
                                                 );
                                               },
                                         child: _FloatingWordChip(
@@ -298,6 +356,72 @@ class _ScenePhotoSheetState extends State<ScenePhotoSheet> {
         ),
       ),
     );
+  }
+}
+
+Size _estimateFloatingChipSize(
+  SceneWordLabel label, {
+  required bool showPhonetic,
+}) {
+  double width = 12 + 10 + 8 + 20;
+  double height = 8 + 8;
+  width += (label.word.length * 9.5).clamp(40, 160);
+  height += 18;
+  if (showPhonetic && label.phonetic.isNotEmpty) {
+    width = width < 12 + 10 + label.phonetic.length * 6.5 + 28
+        ? 12 + 10 + label.phonetic.length * 6.5 + 28
+        : width;
+    height += 14;
+  }
+  if (label.chinese.isNotEmpty) {
+    width = width < 12 + 10 + label.chinese.length * 12 + 28
+        ? 12 + 10 + label.chinese.length * 12 + 28
+        : width;
+    height += 15;
+  }
+  height += 13;
+  return Size(width.clamp(88, 220), height.clamp(56, 110));
+}
+
+class _SceneSheetLeaderPainter extends CustomPainter {
+  const _SceneSheetLeaderPainter({
+    required this.placed,
+    required this.overrides,
+    required this.canvasSize,
+  });
+
+  final List<PlacedSceneWordLabel> placed;
+  final Map<String, Offset> overrides;
+  final Size canvasSize;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint paint = Paint()
+      ..color = const Color(0xCCF97316)
+      ..strokeWidth = 1.2
+      ..style = PaintingStyle.stroke;
+    final Paint dot = Paint()..color = const Color(0xCCF97316);
+    for (final PlacedSceneWordLabel item in placed) {
+      final Offset? override = overrides[item.label.word];
+      final Offset center = override == null
+          ? item.rect.center
+          : Offset(
+              override.dx * canvasSize.width,
+              override.dy * canvasSize.height,
+            );
+      final double dx = center.dx - item.anchor.dx;
+      final double dy = center.dy - item.anchor.dy;
+      if (dx * dx + dy * dy <= 28 * 28) continue;
+      canvas.drawLine(item.anchor, center, paint);
+      canvas.drawCircle(item.anchor, 2.4, dot);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _SceneSheetLeaderPainter oldDelegate) {
+    return oldDelegate.placed != placed ||
+        oldDelegate.overrides != overrides ||
+        oldDelegate.canvasSize != canvasSize;
   }
 }
 
