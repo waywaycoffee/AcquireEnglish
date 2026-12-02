@@ -132,17 +132,27 @@ class AdaptivePlacementEngine {
     return false;
   }
 
-  /// Soft cap so easy-only evidence cannot keep an inflated CEFR prior.
+  /// Soft cap on live / final V until stretch evidence accumulates.
+  ///
+  /// - Easy-only corrects must deflate an inflated CEFR prior (proven≪start).
+  /// - A single rare-word hit must not treat frequency rank as vocab size
+  ///   (B1 + indomitable@18k must not jump to ~24k on Q2–Q3).
   double get _evidenceCeiling {
     final int? proven = maxCorrectRank;
     if (proven == null) {
       return math.max(300, _startEstimate * 0.55);
     }
     if (stretchProbes < 2) {
-      return proven * 1.35;
+      final double provenCeil = proven * 1.35;
+      if (proven < _startEstimate * 0.75) {
+        // Only easy evidence → pull the prior down toward proven.
+        return math.max(provenCeil, _startEstimate * 0.45);
+      }
+      // Hard hit too early → climb at most ~1.8× the CEFR prior.
+      return math.min(_startEstimate * 1.8, provenCeil);
     }
     if (stretchProbes < 3) {
-      return proven * 1.55;
+      return math.min(proven * 1.55, _startEstimate * 3.5);
     }
     return kPlacementEstimateMax.toDouble();
   }
@@ -262,8 +272,11 @@ class AdaptivePlacementEngine {
     );
   }
 
+  /// Delay forced hard probes until enough near-prior evidence exists.
+  /// Previously `asked >= 1` made Q2 a stretch leap (often 10k+ ranks).
   bool get _shouldForceStretch =>
-      asked >= 1 && (asked % 2 == 1 || easyCorrectStreak >= 2);
+      (asked >= 5 && asked.isOdd) ||
+      (asked >= 3 && easyCorrectStreak >= 2);
 
   PlacementBandPool? _pickBandNearEstimate() {
     if (bands.isEmpty) return null;

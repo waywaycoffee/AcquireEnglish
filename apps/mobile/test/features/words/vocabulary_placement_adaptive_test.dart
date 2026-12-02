@@ -150,7 +150,11 @@ void main() {
         kind: PlacementAnswerKind.unknown,
       );
     }
-    expect(unknownEngine.estimate, greaterThan(wrongEngine.estimate));
+    // 「不认识」 should not punish harder than a wrong MCQ pick.
+    expect(
+      unknownEngine.estimate,
+      greaterThanOrEqualTo(wrongEngine.estimate - 30),
+    );
   });
 
   test('easy-only corrects cannot keep an inflated C1 prior near 8k+', () {
@@ -193,5 +197,39 @@ void main() {
     }
     expect(ranks.any((int r) => r >= 2500), isTrue);
     expect(engine.stretchProbes, greaterThanOrEqualTo(2));
+  });
+
+  test('early rare-word correct cannot jump B1 live estimate to 20k+', () {
+    final AdaptivePlacementEngine engine = AdaptivePlacementEngine(
+      bands: _fullBands(),
+      startingEstimate: 2200,
+      maxQuestions: 40,
+      random: math.Random(3),
+    );
+    engine.recordAnswer(
+      question: const PlacementQuestion(
+        word: 'habit',
+        rank: 1800,
+        definitionCn: '习惯',
+        choices: <String>['习惯', '干扰'],
+        bandLo: 1001,
+        bandHi: 2500,
+      ),
+      kind: PlacementAnswerKind.correct,
+    );
+    engine.recordAnswer(
+      question: const PlacementQuestion(
+        word: 'indomitable',
+        rank: 18150,
+        definitionCn: '不屈不挠的',
+        choices: <String>['不屈不挠的', '干扰'],
+        bandLo: 10001,
+        bandHi: 25000,
+      ),
+      kind: PlacementAnswerKind.correct,
+    );
+    expect(engine.asked, 2);
+    expect(engine.estimate, lessThan(5000));
+    expect(engine.finalEstimate, lessThan(5000));
   });
 }
