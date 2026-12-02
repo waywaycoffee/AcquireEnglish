@@ -37,7 +37,7 @@ class CartoonCoachSprite extends StatelessWidget {
   final int cols;
   final int rows;
 
-  /// Current 3×3 atlas cell — loops existing action frames via [phase].
+  /// Current 3×3 atlas cell from coach intent ([motion]) / speech [mouth].
   int get frame => coachAtlasFrame(
         motion: motion,
         mouth: mouth,

@@ -143,8 +143,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     _askMode = _companionMode.isAskAnytime || _contextExcerpt.isNotEmpty;
     _pulse = AnimationController(
       vsync: this,
-      // Faster pulse so idle/think atlas loops feel continuous.
-      duration: const Duration(milliseconds: 900),
+      duration: const Duration(milliseconds: 1600),
     )..repeat(reverse: true);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {

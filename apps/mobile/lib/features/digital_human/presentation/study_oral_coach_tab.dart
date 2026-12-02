@@ -391,8 +391,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     super.initState();
     _orbPulse = AnimationController(
       vsync: this,
-      // Faster pulse so idle/listen atlas loops feel continuous.
-      duration: const Duration(milliseconds: 900),
+      duration: const Duration(milliseconds: 1400),
     )..repeat(reverse: true);
     _microphone = ref.read(pronunciationMicrophoneFactoryProvider)();
     _talkTopics = _localHeuristicTalkTopics();

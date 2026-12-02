@@ -39,42 +39,44 @@ void main() {
     );
   });
 
-  test('idle and listen loops walk existing action frames with phase', () {
-    expect(
-      coachAtlasFrame(
-        motion: CoachMotion.idle,
-        mouth: CoachViseme.closed,
-        phase: 0,
-      ),
-      0,
-    );
-    expect(
-      coachAtlasFrame(
-        motion: CoachMotion.idle,
-        mouth: CoachViseme.closed,
-        phase: 0.4,
-      ),
-      5,
-    );
-    expect(
-      coachAtlasFrame(
-        motion: CoachMotion.listening,
-        mouth: CoachViseme.closed,
-        phase: 1,
-      ),
-      4,
-    );
-    expect(
-      coachAtlasFrame(
-        motion: CoachMotion.encouraging,
-        mouth: CoachViseme.closed,
-        phase: 0.5,
-      ),
-      2,
-    );
+  test('non-speech intents hold still across phase (no atlas loop)', () {
+    for (final double phase in <double>[0, 0.25, 0.5, 0.75, 1]) {
+      expect(
+        coachAtlasFrame(
+          motion: CoachMotion.idle,
+          mouth: CoachViseme.closed,
+          phase: phase,
+        ),
+        0,
+      );
+      expect(
+        coachAtlasFrame(
+          motion: CoachMotion.listening,
+          mouth: CoachViseme.closed,
+          phase: phase,
+        ),
+        6,
+      );
+      expect(
+        coachAtlasFrame(
+          motion: CoachMotion.thinking,
+          mouth: CoachViseme.closed,
+          phase: phase,
+        ),
+        7,
+      );
+      expect(
+        coachAtlasFrame(
+          motion: CoachMotion.encouraging,
+          mouth: CoachViseme.closed,
+          phase: phase,
+        ),
+        8,
+      );
+    }
   });
 
-  test('speech estimate cycles open mouth shapes for continuous lips', () {
+  test('speech estimate uses stable closed/open beats only', () {
     final CoachAnimationTimeline timeline = CoachAnimationTimeline.estimate(
       'Hello there friend',
       const Duration(milliseconds: 1200),
@@ -84,9 +86,7 @@ void main() {
         .toSet();
     expect(shapes.contains(CoachViseme.closed), isTrue);
     expect(shapes.contains(CoachViseme.open), isTrue);
-    expect(
-      shapes.contains(CoachViseme.wide) || shapes.contains(CoachViseme.rounded),
-      isTrue,
-    );
+    expect(shapes.contains(CoachViseme.wide), isFalse);
+    expect(shapes.contains(CoachViseme.rounded), isFalse);
   });
 }

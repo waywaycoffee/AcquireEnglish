@@ -14,20 +14,24 @@ class CoachMouthCue {
   final CoachViseme shape;
 }
 
-/// GIF-like atlas playback from the existing 3×3 action sheet.
+/// Intent → single atlas cell (or mouth cell while speaking).
 ///
 /// Cells (row-major): 0 closed · 1 open · 2 wide · 3 rounded · 4 playful ·
-/// 5 blink · 6 listen · 7 think · 8 encourage. [phase] is 0..1 from the stage
-/// pulse (often ping-pong); we walk each motion's frame sequence for continuity
-/// instead of freezing on a single still.
+/// 5 blink · 6 listen · 7 think · 8 encourage.
+///
+/// Coach / dialog FSM owns which [motion] is active (listen while the learner
+/// speaks, think while processing, encourage on praise, speaking while TTS
+/// plays). Non-speech intents hold their pose — no pulse-driven GIF loop.
+/// [phase] is kept for API compatibility (stage scale/glow) and ignored here.
 int coachAtlasFrame({
   required CoachMotion motion,
   required CoachViseme mouth,
   required double phase,
 }) {
+  // [phase] reserved for callers that still drive stage pulse/glow.
+  assert(phase.isFinite || phase.isNaN);
   switch (motion) {
     case CoachMotion.speaking:
-      // Mouth timeline owns lip beats; map each viseme to its atlas cell.
       switch (mouth) {
         case CoachViseme.closed:
           return 0;
@@ -41,28 +45,14 @@ int coachAtlasFrame({
           return 4;
       }
     case CoachMotion.thinking:
-      return _phasePick(const <int>[7, 4, 7, 0], phase);
+      return 7;
     case CoachMotion.encouraging:
-      return _phasePick(const <int>[8, 2, 8], phase);
+      return 8;
     case CoachMotion.listening:
-      return _phasePick(const <int>[6, 0, 6, 4], phase);
+      return 6;
     case CoachMotion.idle:
-      // Soft blink + glance loop — keeps the coach alive between turns.
-      return _phasePick(const <int>[0, 0, 5, 0, 6, 0], phase);
+      return 0;
   }
-}
-
-int _phasePick(List<int> frames, double phase) {
-  if (frames.isEmpty) {
-    return 0;
-  }
-  if (frames.length == 1) {
-    return frames.first;
-  }
-  final double t = phase.isNaN ? 0.0 : phase.clamp(0.0, 1.0);
-  final int idx =
-      (t * (frames.length - 1)).round().clamp(0, frames.length - 1);
-  return frames[idx];
 }
 
 /// Accepts timestamped mouth shapes from TTS/phoneme alignment. It deliberately
@@ -80,20 +70,16 @@ class CoachAnimationTimeline {
       previousEnd = cue.endMs;
     }
   }
-  /// Closed beats alternate with open/wide/rounded so lips walk the atlas
-  /// like a short GIF instead of flipping a single still.
+
+  /// Coarse closed/open only. Atlas cells are not position-locked; using all
+  /// five visemes makes every coach look like it is shaking.
   factory CoachAnimationTimeline.estimate(String text, Duration duration) {
     final int totalMs = duration.inMilliseconds.clamp(400, 20000);
-    final int beatMs = text.trim().length > 80 ? 160 : 200;
-    const List<CoachViseme> openShapes = <CoachViseme>[
-      CoachViseme.open,
-      CoachViseme.wide,
-      CoachViseme.rounded,
-    ];
+    // Slightly snappier beats so closed↔open lips stay visible while speaking.
+    final int beatMs = text.trim().length > 80 ? 200 : 240;
     final List<CoachMouthCue> cues = <CoachMouthCue>[];
     int startMs = 0;
     bool open = true;
-    int openIdx = 0;
     while (startMs < totalMs) {
       final int endMs = (startMs + beatMs).clamp(0, totalMs);
       if (endMs > startMs) {
@@ -101,14 +87,9 @@ class CoachAnimationTimeline {
           CoachMouthCue(
             startMs: startMs,
             endMs: endMs,
-            shape: open
-                ? openShapes[openIdx % openShapes.length]
-                : CoachViseme.closed,
+            shape: open ? CoachViseme.open : CoachViseme.closed,
           ),
         );
-      }
-      if (open) {
-        openIdx++;
       }
       startMs = endMs;
       open = !open;
