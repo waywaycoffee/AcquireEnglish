@@ -131,18 +131,17 @@ def load_user_bg() -> Image.Image:
 
 
 def mask_ai_watermark(img: Image.Image) -> Image.Image:
-    """Cover burned-in 「AI生成」 with nearby sky pixels — no scene redraw."""
+    """Cover burned-in watermarks with nearby pixels — no scene redraw."""
     out = img.copy()
-    # Top-left corner where the watermark sits on fig2.
-    patch = out.crop((24, 8, 72, 28)).resize((88, 28), Image.Resampling.BILINEAR)
-    out.paste(patch, (2, 2))
-    # Soft blend so the patch edge is less obvious.
-    blur = out.crop((0, 0, 96, 36)).filter(ImageFilter.GaussianBlur(1.2))
-    out.paste(blur, (0, 0))
-    # Second pass: solid-ish sky sample from a clean nearby region.
-    sample = out.getpixel((48, 40))
     d = ImageDraw.Draw(out)
-    d.rectangle((0, 0, 78, 26), fill=sample)
+    # Top-left 「AI生成」
+    sky = out.getpixel((56, 48))
+    d.rectangle((0, 0, 86, 28), fill=sky)
+    # Bottom-right 「千问」 badge on fig2
+    grass = out.getpixel((W - 90, H - 40))
+    d.ellipse((W - 78, H - 78, W - 8, H - 12), fill=grass)
+    edge = out.crop((W - 90, H - 90, W, H)).filter(ImageFilter.GaussianBlur(2.0))
+    out.paste(edge, (W - 90, H - 90))
     return out
 
 
