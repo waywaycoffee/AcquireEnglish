@@ -105,12 +105,13 @@ class _SidebarEdgeHandle extends StatelessWidget {
         label: label,
         child: Material(
           key: CollapsibleSidebarLayout.handleKey,
-          color: AppDesignTokens.appWhite.withValues(alpha: 0.92),
+          // Always a light coral so the edge slider stays noticeable on dark UI.
+          color: const Color(0xFFFFD6CF),
           elevation: 1.5,
-          shadowColor: Colors.black.withValues(alpha: 0.35),
+          shadowColor: Colors.black.withValues(alpha: 0.28),
           shape: RoundedRectangleBorder(
             side: BorderSide(
-              color: AppDesignTokens.borderGray.withValues(alpha: 0.8),
+              color: const Color(0xFFF26D5B).withValues(alpha: 0.55),
             ),
             borderRadius: const BorderRadius.horizontal(
               right: Radius.circular(12),
@@ -126,7 +127,7 @@ class _SidebarEdgeHandle extends StatelessWidget {
                     ? Icons.chevron_right_rounded
                     : Icons.chevron_left_rounded,
                 size: 20,
-                color: AppDesignTokens.navAccent,
+                color: const Color(0xFFD94838),
               ),
             ),
           ),
