@@ -129,7 +129,9 @@ class PadTopBar extends ConsumerWidget {
           if (actions.isNotEmpty)
             ConstrainedBox(
               constraints: BoxConstraints(
-                maxWidth: width * (compact ? 0.52 : 0.60),
+                // Phone word/vocab bars pack many actions; keep title readable.
+                maxWidth: width *
+                    (width < 600 ? 0.42 : (compact ? 0.52 : 0.60)),
               ),
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -145,28 +147,39 @@ class PadTopBar extends ConsumerWidget {
                 child: trailing!,
               ),
             )
-          else
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: compact ? 10 : 12,
-                vertical: compact ? 8 : 10,
+          else if (width >= 420)
+            // Hide streak/timer chips on very narrow phones so action rows
+            // (词书) do not RenderFlex-overflow the top bar.
+            Flexible(
+              fit: FlexFit.loose,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: compact ? 10 : 12,
+                      vertical: compact ? 8 : 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppDesignTokens.appWhite.withValues(alpha: 0.92),
+                      borderRadius: BorderRadius.circular(999),
+                      boxShadow: AppDesignTokens.toyCardShadow,
+                    ),
+                    child: _DefaultStatusChips(
+                      streakLabel: '${dashboard.streakDays}',
+                      timerLabel: '${dashboard.todayStudyMinutes}m',
+                      onStreakPressed:
+                          onStreakPressed ??
+                          () => _showLearningStatus(context, dashboard),
+                      onTimerPressed:
+                          onTimerPressed ??
+                          () => _showLearningStatus(context, dashboard),
+                    ),
+                  ),
+                ),
               ),
-              decoration: BoxDecoration(
-                color: AppDesignTokens.appWhite.withValues(alpha: 0.92),
-                borderRadius: BorderRadius.circular(999),
-                boxShadow: AppDesignTokens.toyCardShadow,
-              ),
-              child: _DefaultStatusChips(
-                streakLabel: '${dashboard.streakDays}',
-                timerLabel: '${dashboard.todayStudyMinutes}m',
-                onStreakPressed:
-                    onStreakPressed ??
-                    () => _showLearningStatus(context, dashboard),
-                onTimerPressed:
-                    onTimerPressed ??
-                    () => _showLearningStatus(context, dashboard),
-              ),
-            ),
+            )
         ],
       ),
     );

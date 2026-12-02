@@ -1292,6 +1292,11 @@ class _WordCard extends ConsumerWidget {
         : (phonetic ?? translation);
     final String secondaryLine =
         phonetic != null || reviews > 0 ? translation : '';
+    final String statusLabel = entry.favorite
+        ? (entry.scheduleStatus == VocabScheduleStatus.active
+            ? fsrsWordPhaseLabel(phase)
+            : entry.scheduleStatus.label)
+        : '';
     // Material (not DecoratedBox) so InkWell splash paints correctly.
     // Fixed-height parent clips; keep two text lines max for stable extent.
     return Material(
@@ -1302,7 +1307,7 @@ class _WordCard extends ConsumerWidget {
         borderRadius: BorderRadius.circular(14),
         onTap: () => _openDetails(context),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 6, 8, 6),
+          padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
           child: Row(
             children: <Widget>[
               Expanded(
@@ -1371,45 +1376,47 @@ class _WordCard extends ConsumerWidget {
                             ),
                           ),
                         ],
-                        if (entry.favorite) ...<Widget>[
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppDesignTokens.softGray,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Text(
-                              entry.scheduleStatus == VocabScheduleStatus.active
-                                  ? fsrsWordPhaseLabel(phase)
-                                  : entry.scheduleStatus.label,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                                color: AppDesignTokens.textSecondary,
+                        if (statusLabel.isNotEmpty) ...<Widget>[
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppDesignTokens.softGray,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                statusLabel,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppDesignTokens.textSecondary,
+                                ),
                               ),
                             ),
                           ),
-                          if ((entry.cefr ?? '').isNotEmpty) ...<Widget>[
-                            const SizedBox(width: 6),
-                            Text(
-                              entry.cefr!,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                                color: AppDesignTokens.primaryBlueDark,
-                              ),
+                        ],
+                        if ((entry.cefr ?? '').isNotEmpty) ...<Widget>[
+                          const SizedBox(width: 6),
+                          Text(
+                            entry.cefr!,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                              color: AppDesignTokens.primaryBlueDark,
                             ),
-                          ],
+                          ),
                         ],
                       ],
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      subtitle,
+                      '$subtitle · ${entry.occurrenceCount}次/${entry.videoCount}视频',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -1435,29 +1442,6 @@ class _WordCard extends ConsumerWidget {
                   ],
                 ),
               ),
-              SizedBox(
-                width: 66,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Text(
-                      '${entry.occurrenceCount} 次',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: AppDesignTokens.textPrimary,
-                      ),
-                    ),
-                    Text(
-                      '${entry.videoCount} 个视频',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: AppDesignTokens.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
               if (entry.favorite &&
                   entry.scheduleStatus == VocabScheduleStatus.pending)
                 IconButton(
@@ -1466,6 +1450,11 @@ class _WordCard extends ConsumerWidget {
                     showVocabPreviewSheet(context, word: entry.word),
                   ),
                   visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(
+                    minWidth: 36,
+                    minHeight: 36,
+                  ),
                   color: AppDesignTokens.navAccent,
                   icon: const Icon(Icons.playlist_add_check_rounded),
                 ),
@@ -1479,6 +1468,11 @@ class _WordCard extends ConsumerWidget {
                     .read(wordBookProvider.notifier)
                     .toggleFavorite(entry.word),
                 visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(
+                  minWidth: 36,
+                  minHeight: 36,
+                ),
                 color: AppDesignTokens.textPrimary,
                 icon: Icon(
                   entry.favorite
@@ -1488,6 +1482,7 @@ class _WordCard extends ConsumerWidget {
               ),
               PopupMenuButton<_WordAction>(
                 tooltip: '更多操作',
+                padding: EdgeInsets.zero,
                 onSelected: (_WordAction action) {
                   switch (action) {
                     case _WordAction.details:
