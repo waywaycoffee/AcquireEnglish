@@ -175,6 +175,8 @@ flutter:
     - assets/webview/nce_player/samples/
     - assets/webview/word_guard/
     - assets/webview/word_guard/sprites/
+    - assets/webview/forest_guard/
+    - assets/webview/forest_guard/assets/
     - assets/webview/tutor_papermorph/
     - assets/word_guard/
 

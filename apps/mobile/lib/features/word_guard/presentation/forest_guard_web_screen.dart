@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
@@ -18,6 +20,7 @@ class _ForestGuardWebScreenState extends State<ForestGuardWebScreen>
   late final WebViewController _controller;
   String? _error;
   bool _ready = false;
+  HttpServer? _assetServer;
 
   @override
   void initState() {
@@ -44,14 +47,65 @@ class _ForestGuardWebScreenState extends State<ForestGuardWebScreen>
   }
 
   Future<void> _bootstrap() async {
+    setState(() {
+      _ready = false;
+      _error = null;
+    });
     try {
-      await _controller.loadFlutterAsset(
-        'assets/webview/forest_guard/index.html',
+      // A loopback origin lets the WebView load ES modules and relative art.
+      final HttpServer server =
+          _assetServer ??
+          await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      if (!mounted) {
+        await server.close(force: true);
+        return;
+      }
+      if (_assetServer == null) {
+        _assetServer = server;
+        server.listen(_serveAsset);
+      } else if (!identical(_assetServer, server)) {
+        await server.close(force: true);
+        return;
+      }
+      await _controller.loadRequest(
+        Uri.http('127.0.0.1:${server.port}', '/index.html'),
       );
     } catch (error) {
       if (!mounted) return;
       setState(() => _error = '无法加载森林守卫：$error');
     }
+  }
+
+  Future<void> _serveAsset(HttpRequest request) async {
+    final String path = request.uri.path;
+    if (request.method != 'GET' ||
+        !RegExp(
+          r'^/(index\.html|game\.js|api\.js|assets/[\w.-]+\.(png|jpg|webp))$',
+        ).hasMatch(path)) {
+      request.response.statusCode = HttpStatus.notFound;
+      await request.response.close();
+      return;
+    }
+    try {
+      final ByteData data = await rootBundle.load(
+        'assets/webview/forest_guard$path',
+      );
+      request.response.headers.contentType = switch (path.split('.').last) {
+        'html' => ContentType.html,
+        'js' => ContentType('text', 'javascript', charset: 'utf-8'),
+        'jpg' => ContentType('image', 'jpeg'),
+        'webp' => ContentType('image', 'webp'),
+        _ => ContentType('image', 'png'),
+      };
+      request.response.add(
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+      );
+    // AssetBundle reports a missing image (including optional fallbacks) as FlutterError.
+    // ignore: avoid_catching_errors
+    } on FlutterError {
+      request.response.statusCode = HttpStatus.notFound;
+    }
+    await request.response.close();
   }
 
   Future<void> _runGuardJs(String call) async {
@@ -80,6 +134,7 @@ class _ForestGuardWebScreenState extends State<ForestGuardWebScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_runGuardJs('dispose()'));
+    unawaited(_assetServer?.close(force: true));
     super.dispose();
   }
 
