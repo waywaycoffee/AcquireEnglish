@@ -7,14 +7,31 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../shared/presentation/tab_switch_placeholder.dart';
+import '../../words/presentation/favorite_word_book_screen.dart';
 import '../domain/growth_badge_catalog.dart';
 import '../domain/learning_milestone_progress.dart';
 import 'growth_badge_controller.dart';
 import 'growth_provider.dart';
 import 'learning_milestone_provider.dart';
 
+/// In-page tabs on `/growth` (情景记忆 / 成长可视化).
+enum GrowthHubTab { scene, viz }
+
+GrowthHubTab growthHubTabFromQuery(String? raw) {
+  final String key = (raw ?? '').trim().toLowerCase();
+  return switch (key) {
+    'viz' || 'visual' || 'growth' || 'stats' || '可视化' => GrowthHubTab.viz,
+    _ => GrowthHubTab.scene,
+  };
+}
+
+String growthHubTabQuery(GrowthHubTab tab) =>
+    tab == GrowthHubTab.viz ? 'viz' : 'scene';
+
 class GrowthScreen extends ConsumerStatefulWidget {
-  const GrowthScreen({super.key});
+  const GrowthScreen({super.key, this.tab = GrowthHubTab.scene});
+
+  final GrowthHubTab tab;
 
   @override
   ConsumerState<GrowthScreen> createState() => _GrowthScreenState();
@@ -50,6 +67,15 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
     }
   }
 
+  void _selectTab(GrowthHubTab tab) {
+    if (tab == widget.tab) return;
+    try {
+      context.go('/growth?tab=${growthHubTabQuery(tab)}');
+    } catch (_) {
+      // Tests may mount without GoRouter; ignore URL sync.
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!_paintReady) {
@@ -59,91 +85,205 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
       );
     }
     final UserGrowth growth = ref.watch(userGrowthProvider);
-    final GrowthBadgeUiState badgeState =
-        ref.watch(growthBadgeControllerProvider);
+    final bool sceneTab = widget.tab == GrowthHubTab.scene;
     return PadScaffold(
       currentDestination: AppNavDestination.growth,
       backgroundColor: AppDesignTokens.softWhite,
       topBar: PadTopBar(
         title: '成长',
-        description: '看投入与收获，水平另算',
+        description: sceneTab
+            ? '视频 · 阅读 · 拍照 收藏可回原句'
+            : '投入轨迹、收获与勋章；水平另算',
         leading: padSidebarRevealLeading(ref),
         actions: <Widget>[
-          IconButton(
-            tooltip: '分享打卡',
-            onPressed: () => context.push(
-              '/share/moments?kind=growth&heroTitle=${Uri.encodeComponent('今日成长轨迹')}&heroSubtitle=${Uri.encodeComponent('投入与收获已更新')}&words=${growth.totalSavedWords}&phrases=${growth.savedPhraseCount}',
+          if (sceneTab)
+            TextButton(
+              onPressed: () => context.push('/phrases/library'),
+              style: TextButton.styleFrom(
+                foregroundColor: AppDesignTokens.textSecondary,
+              ),
+              child: const Text('短语库'),
+            )
+          else
+            IconButton(
+              tooltip: '分享打卡',
+              onPressed: () => context.push(
+                '/share/moments?kind=growth&heroTitle=${Uri.encodeComponent('今日成长轨迹')}&heroSubtitle=${Uri.encodeComponent('投入与收获已更新')}&words=${growth.totalSavedWords}&phrases=${growth.savedPhraseCount}',
+              ),
+              icon: Icon(
+                Icons.ios_share_rounded,
+                color: AppDesignTokens.textSecondary,
+              ),
             ),
-            icon: Icon(
-              Icons.ios_share_rounded,
-              color: AppDesignTokens.textSecondary,
+        ],
+      ),
+      body: Column(
+        children: <Widget>[
+          _GrowthHubTabBar(value: widget.tab, onChanged: _selectTab),
+          Expanded(
+            child: sceneTab
+                ? const FavoriteWordBookScreen(embedded: true)
+                : _GrowthVisualizationBody(badgeKey: _badgeKey),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GrowthHubTabBar extends StatelessWidget {
+  const _GrowthHubTabBar({required this.value, required this.onChanged});
+
+  final GrowthHubTab value;
+  final ValueChanged<GrowthHubTab> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: _GrowthTabButton(
+              label: '情景记忆',
+              selected: value == GrowthHubTab.scene,
+              onTap: () => onChanged(GrowthHubTab.scene),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: _GrowthTabButton(
+              label: '成长可视化',
+              selected: value == GrowthHubTab.viz,
+              onTap: () => onChanged(GrowthHubTab.viz),
             ),
           ),
         ],
       ),
-      body: LayoutBuilder(
-        builder: (BuildContext context, BoxConstraints constraints) {
-          final bool compact = constraints.maxWidth < 760;
-          final double horizontalPadding = compact ? 16 : 28;
-          return ListView(
-            padding: EdgeInsets.fromLTRB(
-              horizontalPadding,
-              8,
-              horizontalPadding,
-              40,
+    );
+  }
+}
+
+class _GrowthTabButton extends StatelessWidget {
+  const _GrowthTabButton({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppDesignTokens.brandGreen : AppDesignTokens.appWhite,
+      elevation: selected ? 2 : 0,
+      shadowColor: const Color(0x33000000),
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: selected
+                ? null
+                : Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: selected
+                    ? AppDesignTokens.onAccent
+                    : AppDesignTokens.textPrimary,
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+              ),
             ),
-            children: <Widget>[
-              Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 720),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      _WeekHero(growth: growth),
-                      const SizedBox(height: 14),
-                      _JourneyEntryCard(
-                        onOpen: () => context.push('/growth/milestones'),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GrowthVisualizationBody extends ConsumerWidget {
+  const _GrowthVisualizationBody({required this.badgeKey});
+
+  final GlobalKey badgeKey;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final UserGrowth growth = ref.watch(userGrowthProvider);
+    final GrowthBadgeUiState badgeState =
+        ref.watch(growthBadgeControllerProvider);
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final bool compact = constraints.maxWidth < 760;
+        final double horizontalPadding = compact ? 16 : 28;
+        return ListView(
+          padding: EdgeInsets.fromLTRB(
+            horizontalPadding,
+            8,
+            horizontalPadding,
+            40,
+          ),
+          children: <Widget>[
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    _WeekHero(growth: growth),
+                    const SizedBox(height: 14),
+                    _JourneyEntryCard(
+                      onOpen: () => context.push('/growth/milestones'),
+                    ),
+                    const SizedBox(height: 14),
+                    _PreferenceCard(shares: growth.moduleShares),
+                    const SizedBox(height: 14),
+                    _HarvestCard(growth: growth),
+                    const SizedBox(height: 14),
+                    KeyedSubtree(
+                      key: badgeKey,
+                      child: _BadgePreview(
+                        litCount: badgeState.litCount,
+                        total: badgeState.badges.length,
+                        badges: badgeState.badges.take(5).toList(),
+                        onOpenWall: () => context.push('/growth/badges'),
                       ),
-                      const SizedBox(height: 14),
-                      _PreferenceCard(shares: growth.moduleShares),
-                      const SizedBox(height: 14),
-                      _HarvestCard(growth: growth),
-                      const SizedBox(height: 14),
-                      KeyedSubtree(
-                        key: _badgeKey,
-                        child: _BadgePreview(
-                          litCount: badgeState.litCount,
-                          total: badgeState.badges.length,
-                          badges: badgeState.badges.take(5).toList(),
-                          onOpenWall: () => context.push('/growth/badges'),
+                    ),
+                    const SizedBox(height: 14),
+                    _LevelGoalCard(
+                      onSetGoal: () => context.push('/learning-goal'),
+                    ),
+                    const SizedBox(height: 14),
+                    _StickinessStrip(growth: growth),
+                    const SizedBox(height: 12),
+                    TextButton(
+                      onPressed: () =>
+                          context.go(AppNavDestination.library.route),
+                      child: Text(
+                        growth.today.checkedIn ? '今日已点亮 · 继续学习' : '去学习',
+                        style: TextStyle(
+                          color: AppDesignTokens.brandGreen,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
-                      const SizedBox(height: 14),
-                      _LevelGoalCard(
-                        onSetGoal: () => context.push('/learning-goal'),
-                      ),
-                      const SizedBox(height: 14),
-                      _StickinessStrip(growth: growth),
-                      const SizedBox(height: 12),
-                      TextButton(
-                        onPressed: () =>
-                            context.go(AppNavDestination.library.route),
-                        child: Text(
-                          growth.today.checkedIn ? '今日已点亮 · 继续学习' : '去学习',
-                          style: TextStyle(
-                            color: AppDesignTokens.brandGreen,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          );
-        },
-      ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

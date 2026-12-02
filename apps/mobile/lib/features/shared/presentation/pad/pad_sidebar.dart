@@ -166,8 +166,10 @@ class _PadSidebarState extends ConsumerState<PadSidebar> {
                     final bool selected = destination == widget.current ||
                         (destination == AppNavDestination.discover &&
                             widget.current.route.startsWith('/discover')) ||
-                        (destination == AppNavDestination.phrases &&
-                            widget.current.route.startsWith('/phrases')) ||
+                        (destination == AppNavDestination.growth &&
+                            (widget.current.route.startsWith('/growth') ||
+                                widget.current.route
+                                    .startsWith('/phrases'))) ||
                         (destination == AppNavDestination.oralCoach &&
                             (widget.current.route.startsWith('/oral') ||
                                 widget.current.route

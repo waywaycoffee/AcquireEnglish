@@ -28,8 +28,12 @@ import 'word_book_provider.dart';
 import 'word_video_relink.dart';
 
 /// 《情景记忆》— favorites hub for words / phrases / sentences with source.
+///
+/// When [embedded] is true (Growth hub tab), skips [PadScaffold] chrome.
 class FavoriteWordBookScreen extends ConsumerStatefulWidget {
-  const FavoriteWordBookScreen({super.key});
+  const FavoriteWordBookScreen({super.key, this.embedded = false});
+
+  final bool embedded;
 
   @override
   ConsumerState<FavoriteWordBookScreen> createState() =>
@@ -342,13 +346,91 @@ class _FavoriteWordBookScreenState
   @override
   Widget build(BuildContext context) {
     if (!_paintReady) {
-      return const TabSwitchPlaceholder(
-        destination: AppNavDestination.phrases,
+      return TabSwitchPlaceholder(
+        destination: widget.embedded
+            ? AppNavDestination.growth
+            : AppNavDestination.phrases,
         title: '情景记忆',
       );
     }
     final List<_SavedItem> items = _buildItems();
     final MaterialLocalizations locale = MaterialLocalizations.of(context);
+    final Widget body = ListView.builder(
+      padding: EdgeInsets.fromLTRB(
+        16,
+        widget.embedded ? 0 : 8,
+        16,
+        28,
+      ),
+      itemCount: items.isEmpty ? 2 : items.length + 1,
+      itemBuilder: (BuildContext context, int index) {
+        if (index == 0) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              TextField(
+                onChanged: (String value) => setState(() => _query = value),
+                style: TextStyle(color: AppDesignTokens.textPrimary),
+                decoration: InputDecoration(
+                  hintText: '搜索收藏的内容',
+                  hintStyle: TextStyle(color: AppDesignTokens.textSecondary),
+                  prefixIcon: Icon(
+                    Icons.search_rounded,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                  filled: true,
+                  fillColor: AppDesignTokens.appWhite,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: AppDesignTokens.borderGray),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: AppDesignTokens.borderGray),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              _ChipRow(
+                labels: const <String>['全部', '单词', '短语', '句子'],
+                selected: _kind,
+                onSelect: (String value) => setState(() => _kind = value),
+              ),
+              const SizedBox(height: 8),
+              _SceneSourceRow(
+                selected: _scene,
+                onSelect: (String value) => setState(() => _scene = value),
+              ),
+              const SizedBox(height: 14),
+              _StartStrip(
+                count: items.length,
+                onStart:
+                    items.isEmpty ? null : () => unawaited(_startMemorize()),
+              ),
+              const SizedBox(height: 14),
+            ],
+          );
+        }
+        if (items.isEmpty) {
+          return const _EmptyState();
+        }
+        final _SavedItem item = items[index - 1];
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _MemoryCard(
+            item: item,
+            dateLabel: item.date == null
+                ? ''
+                : locale.formatShortDate(item.date!.toLocal()),
+            onTap: () => _openItem(item),
+          ),
+        );
+      },
+    );
+
+    if (widget.embedded) {
+      return body;
+    }
 
     return PadScaffold(
       currentDestination: AppNavDestination.phrases,
@@ -365,72 +447,7 @@ class _FavoriteWordBookScreenState
           ),
         ],
       ),
-      body: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
-        itemCount: items.isEmpty ? 2 : items.length + 1,
-        itemBuilder: (BuildContext context, int index) {
-          if (index == 0) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                TextField(
-                  onChanged: (String value) => setState(() => _query = value),
-                  style: TextStyle(color: AppDesignTokens.textPrimary),
-                  decoration: InputDecoration(
-                    hintText: '搜索收藏的内容',
-                    hintStyle: TextStyle(color: AppDesignTokens.textSecondary),
-                    prefixIcon: Icon(
-                      Icons.search_rounded,
-                      color: AppDesignTokens.textSecondary,
-                    ),
-                    filled: true,
-                    fillColor: AppDesignTokens.appWhite,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide(color: AppDesignTokens.borderGray),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide(color: AppDesignTokens.borderGray),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                _ChipRow(
-                  labels: const <String>['全部', '单词', '短语', '句子'],
-                  selected: _kind,
-                  onSelect: (String value) => setState(() => _kind = value),
-                ),
-                const SizedBox(height: 8),
-                _SceneSourceRow(
-                  selected: _scene,
-                  onSelect: (String value) => setState(() => _scene = value),
-                ),
-                const SizedBox(height: 14),
-                _StartStrip(
-                  count: items.length,
-                  onStart: items.isEmpty ? null : () => unawaited(_startMemorize()),
-                ),
-                const SizedBox(height: 14),
-              ],
-            );
-          }
-          if (items.isEmpty) {
-            return const _EmptyState();
-          }
-          final _SavedItem item = items[index - 1];
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: _MemoryCard(
-              item: item,
-              dateLabel: item.date == null
-                  ? ''
-                  : locale.formatShortDate(item.date!.toLocal()),
-              onTap: () => _openItem(item),
-            ),
-          );
-        },
-      ),
+      body: body,
     );
   }
 }

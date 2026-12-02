@@ -255,7 +255,7 @@ class _PadHomeScreenState extends ConsumerState<PadHomeScreen> {
             _SectionTitle(title: '我的收藏', compact: compact),
             SizedBox(height: compact ? 12 : 14),
             _SavedCollectionCard(
-              onTap: () => context.push(AppNavDestination.phrases.route),
+              onTap: () => context.push('/growth?tab=scene'),
             ),
             SizedBox(height: compact ? 26 : 30),
             _SectionTitle(title: '最近学习的课程', compact: compact),

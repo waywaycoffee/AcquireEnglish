@@ -15,6 +15,34 @@ void main() {
     sessionBetaNoticeDismissed.value = true;
   });
 
+  test('growth hub tab query maps scene and viz', () {
+    expect(growthHubTabFromQuery(null), GrowthHubTab.scene);
+    expect(growthHubTabFromQuery('scene'), GrowthHubTab.scene);
+    expect(growthHubTabFromQuery('viz'), GrowthHubTab.viz);
+    expect(growthHubTabFromQuery('visual'), GrowthHubTab.viz);
+    expect(growthHubTabQuery(GrowthHubTab.scene), 'scene');
+    expect(growthHubTabQuery(GrowthHubTab.viz), 'viz');
+  });
+
+  testWidgets('growth hub shows scene and viz tabs', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: MaterialApp(home: GrowthScreen(tab: GrowthHubTab.scene)),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pumpAndSettle();
+
+    expect(find.text('情景记忆'), findsWidgets);
+    expect(find.text('成长可视化'), findsOneWidget);
+    expect(find.text('搜索收藏的内容'), findsOneWidget);
+  });
+
   testWidgets('growth screen shows effort visualization and stickiness strip', (
     WidgetTester tester,
   ) async {
@@ -23,13 +51,17 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: GrowthScreen())),
+      const ProviderScope(
+        child: MaterialApp(home: GrowthScreen(tab: GrowthHubTab.viz)),
+      ),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
     await tester.pumpAndSettle();
 
     expect(find.text('成长'), findsWidgets);
+    expect(find.text('情景记忆'), findsOneWidget);
+    expect(find.text('成长可视化'), findsOneWidget);
     expect(find.text('本周投入'), findsOneWidget);
     expect(find.text('学习偏好'), findsOneWidget);
     expect(find.text('收获'), findsOneWidget);
@@ -51,7 +83,9 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: GrowthScreen())),
+      const ProviderScope(
+        child: MaterialApp(home: GrowthScreen(tab: GrowthHubTab.viz)),
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -94,9 +128,14 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final GoRouter router = GoRouter(
-      initialLocation: '/growth',
+      initialLocation: '/growth?tab=viz',
       routes: <RouteBase>[
-        GoRoute(path: '/growth', builder: (_, _) => const GrowthScreen()),
+        GoRoute(
+          path: '/growth',
+          builder: (_, GoRouterState state) => GrowthScreen(
+            tab: growthHubTabFromQuery(state.uri.queryParameters['tab']),
+          ),
+        ),
         GoRoute(
           path: '/library',
           builder: (_, _) => const Scaffold(body: Text('library destination')),

@@ -15,7 +15,6 @@ void main() {
         '口语',
         '阅读',
         '背词',
-        '情景记忆',
         '伴读',
         '私教',
         '漫剧',
@@ -29,9 +28,14 @@ void main() {
     expect(
       AppNavDestination.sidebarRailDestinations
           .contains(AppNavDestination.phrases),
+      isFalse,
+    );
+    expect(AppNavDestination.phrases.showInNav, isFalse);
+    expect(
+      AppNavDestination.sidebarRailDestinations
+          .contains(AppNavDestination.growth),
       isTrue,
     );
-    expect(AppNavDestination.phrases.showInNav, isTrue);
     expect(
       AppNavDestination.sidebarRailDestinations
           .contains(AppNavDestination.grammar),

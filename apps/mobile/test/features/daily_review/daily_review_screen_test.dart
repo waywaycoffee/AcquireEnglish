@@ -419,10 +419,14 @@ void main() {
     );
     expect(AppNavDestination.review.showInBottomNav, isFalse);
     expect(AppNavDestination.review.showInNav, isFalse);
-    // 情景记忆 is a primary rail hub bridging video / reading / photo / oral.
+    // 情景记忆 lives under 成长 tabs, not as a primary rail item.
     expect(
       AppNavDestination.sidebarRailDestinations,
-      contains(AppNavDestination.phrases),
+      isNot(contains(AppNavDestination.phrases)),
+    );
+    expect(
+      AppNavDestination.sidebarRailDestinations,
+      contains(AppNavDestination.growth),
     );
   });
 

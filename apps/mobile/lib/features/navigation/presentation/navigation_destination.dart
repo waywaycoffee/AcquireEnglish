@@ -108,15 +108,17 @@ enum AppNavDestination {
     route: '/phrases',
     label: '情景记忆',
     title: '情景记忆',
-    subtitle: '视频 · 阅读 · 拍照 · 口语收藏，可回原句现场。',
+    subtitle: '已并入「成长」页签；深链 /phrases → /growth?tab=scene。',
     icon: Icons.auto_stories_outlined,
     activeIcon: Icons.auto_stories_rounded,
+    showInNav: false,
+    showInBottomNav: false,
   ),
   growth(
     route: '/growth',
     label: '成长',
     title: '成长',
-    subtitle: '投入轨迹、分钟偏好、词文收获与勋章；坚持等级另算。',
+    subtitle: '情景记忆与成长可视化：收藏回原句，看投入与收获。',
     icon: Icons.trending_up_rounded,
     activeIcon: Icons.trending_up_rounded,
     showInBottomNav: false,
@@ -205,8 +207,8 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习、视频、口语、阅读、背词、情景记忆、伴读、私教、漫剧、绘本、应试、游戏、社区、成长.
-  /// 情景记忆串联视频 / 阅读 / 拍照 / 口语收藏回原句。
+  /// Primary left-rail: 学习、视频、口语、阅读、背词、伴读、私教、漫剧、绘本、应试、游戏、社区、成长.
+  /// 「成长」内页签：情景记忆 · 成长可视化（原「历史」并入成长）。
   /// 学习/推荐/配置 are in-page tabs on `/home` (not separate rail items).
   /// Footer 我的 stays outside this list.
   static const List<AppNavDestination> sidebarRailDestinations =
@@ -216,7 +218,6 @@ enum AppNavDestination {
         oralCoach,
         reading,
         words,
-        phrases,
         aiTutor,
         privateTutor,
         serialManga,

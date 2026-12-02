@@ -60,7 +60,7 @@ class SyllabusBookBrowseScreen extends ConsumerWidget {
         actions: <Widget>[
           if (scene)
             TextButton(
-              onPressed: () => context.push('/phrases'),
+              onPressed: () => context.push('/growth?tab=scene'),
               child: const Text('情景详情'),
             ),
         ],

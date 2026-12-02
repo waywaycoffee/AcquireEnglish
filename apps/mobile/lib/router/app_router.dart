@@ -109,7 +109,6 @@ import '../features/digital_human/presentation/peer_oral_practice_screen.dart';
 import '../features/words/presentation/server_syllabus_catalog_screen.dart';
 import '../features/words/presentation/syllabus_books_screen.dart';
 import '../features/words/presentation/syllabus_book_browse_screen.dart';
-import '../features/words/presentation/favorite_word_book_screen.dart';
 import '../features/words/presentation/word_root_explorer_screen.dart';
 import '../features/words/presentation/words_screen.dart';
 import '../features/words/presentation/vocabulary_placement_screen.dart';
@@ -713,14 +712,20 @@ GoRouter goRouter(Ref ref) {
           const PhrasesScreen(),
     ).fade(),
     GoRoute(
+      path: SGRoute.phrases.route,
+      name: SGRoute.phrases.name,
+      redirect: (BuildContext context, GoRouterState state) =>
+          '/growth?tab=scene',
+    ),
+    GoRoute(
       path: SGRoute.words.route,
       builder: (BuildContext context, GoRouterState state) {
         final bool favoritesOnly =
             state.uri.queryParameters['favorites'] == '1' ||
             state.uri.queryParameters['favorites'] == 'true';
-        // Legacy deep link →《情景记忆》hub (also the 收藏 tab).
+        // Legacy deep link → 成长 · 情景记忆.
         if (favoritesOnly) {
-          return const FavoriteWordBookScreen();
+          return const GrowthScreen(tab: GrowthHubTab.scene);
         }
         return const WordsScreen();
       },
@@ -1249,17 +1254,6 @@ StatefulShellRoute _primaryRailShell() {
       StatefulShellBranch(
         routes: <RouteBase>[
           GoRoute(
-            path: SGRoute.phrases.route,
-            name: SGRoute.phrases.name,
-            pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(state, const FavoriteWordBookScreen());
-            },
-          ),
-        ],
-      ),
-      StatefulShellBranch(
-        routes: <RouteBase>[
-          GoRoute(
             path: AppNavDestination.aiTutor.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
               return _railPage(
@@ -1340,7 +1334,14 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: SGRoute.growth.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(state, const GrowthScreen());
+              return _railPage(
+                state,
+                GrowthScreen(
+                  tab: growthHubTabFromQuery(
+                    state.uri.queryParameters['tab'],
+                  ),
+                ),
+              );
             },
             routes: <RouteBase>[
               GoRoute(

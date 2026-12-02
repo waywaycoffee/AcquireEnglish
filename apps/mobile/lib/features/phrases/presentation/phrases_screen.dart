@@ -64,10 +64,10 @@ class _PhrasesScreenState extends ConsumerState<PhrasesScreen> {
       showContinueLearning: false,
       topBar: PadTopBar(
         title: '短语库',
-        description: '手动添加与 Anki 导出（收藏页签主入口为情景记忆）',
+        description: '手动添加与 Anki 导出（主入口在成长 · 情景记忆）',
         leading: IconButton(
           tooltip: '返回情景记忆',
-          onPressed: () => context.go(AppNavDestination.phrases.route),
+          onPressed: () => context.go('/growth?tab=scene'),
           icon: const Icon(Icons.arrow_back_rounded),
         ),
         actions: const <Widget>[AnkiExportButton()],
