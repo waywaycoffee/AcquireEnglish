@@ -254,12 +254,12 @@ class _AiTutorPhotoChatScreenState
         tutorPersonaDisplayName(persona.id, persona.displayName);
     final bool hasWords = _labels.isNotEmpty;
     final bool useCartoon =
-        settings.cartoonDigitalHuman && persona.hasCartoonAtlas;
+        settings.cartoonDigitalHuman && persona.hasMotionAtlas;
     final Widget teacherFace = useCartoon
         ? ColoredBox(
             color: const Color(0xFF18122A),
             child: CartoonCoachSprite(
-              asset: persona.cartoonAssetPath,
+              asset: persona.motionAtlasPath!,
               motion: _busy ? CoachMotion.thinking : CoachMotion.idle,
               mouth: CoachViseme.closed,
               phase: 0,

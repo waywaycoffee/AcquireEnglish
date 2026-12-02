@@ -1517,7 +1517,7 @@ class _DhStage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool useCartoon =
-        cartoonEnabled && persona.hasCartoonAtlas && !paused;
+        cartoonEnabled && persona.hasMotionAtlas && !paused;
     final CoachMotion liveMotion = paused ? CoachMotion.idle : motion;
     final String stageLabel = paused
         ? '已暂停 · $personaName'
@@ -1540,7 +1540,7 @@ class _DhStage extends StatelessWidget {
               label: stageLabel,
               imageAsset: persona.assetPath,
               spriteAsset:
-                  useCartoon ? persona.cartoonAssetPath : null,
+                  useCartoon ? persona.motionAtlasPath : null,
               displayName: personaName,
               // null + speaking → pulse open/wide/rounded cycle (not closed).
               mouth: liveMotion == CoachMotion.speaking

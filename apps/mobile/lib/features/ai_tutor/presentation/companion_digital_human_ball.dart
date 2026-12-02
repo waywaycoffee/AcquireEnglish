@@ -319,9 +319,9 @@ class _CompanionOrb extends StatelessWidget {
             children: <Widget>[
               ColoredBox(
                 color: AppDesignTokens.brandGreenDark,
-                child: persona.hasCartoonAtlas
+                child: persona.hasMotionAtlas
                     ? CartoonCoachSprite(
-                        asset: persona.cartoonAssetPath,
+                        asset: persona.motionAtlasPath!,
                         motion: CoachMotion.idle,
                         mouth: CoachViseme.closed,
                         phase: 0,

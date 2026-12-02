@@ -1412,7 +1412,14 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
               : null),
       // Keep scheme-2 cartoon atlas on even if cloud still has the old false.
       cartoonDigitalHuman: true,
-      digitalHumanId: _stringOrNull(json['digitalHumanId']),
+      // Missing/empty cloud persona must not reset the device selection to Mia.
+      digitalHumanId: () {
+        final String? raw = _stringOrNull(json['digitalHumanId']);
+        if (raw == null || raw.isEmpty) {
+          return state.digitalHumanId;
+        }
+        return digitalHumanById(raw).id;
+      }(),
       // Preserve device-local endpoints.
       cloudApiBaseUrl: state.cloudApiBaseUrl,
       voicePracticeServerUrl: state.voicePracticeServerUrl,

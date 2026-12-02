@@ -360,47 +360,64 @@ Future<void> _syncAppSettingsBackup(
           '${ls['bilibiliSessdata'] ?? ''}'.trim();
       cloudMissingBiliCookie =
           localBiliCookie.isNotEmpty && cloudCookie.isEmpty;
-      await settingsNotifier.applyFromCloud(Map<String, dynamic>.from(ls));
+      if (pushLocal) {
+        // Local edit triggered this sync (e.g. digital-human picker). Do NOT
+        // apply cloud first — that used to wipe digitalHumanId back to mia
+        // and then re-upload the stale cloud persona.
+        if (localBiliCookie.isEmpty && cloudCookie.isNotEmpty) {
+          final Map<String, dynamic> patched =
+              Map<String, dynamic>.from(localSettings);
+          patched['bilibiliSessdata'] = ls['bilibiliSessdata'];
+          patched['bilibiliUserId'] = ls['bilibiliUserId'];
+          await settingsNotifier.applyFromCloud(patched);
+        }
+      } else {
+        await settingsNotifier.applyFromCloud(Map<String, dynamic>.from(ls));
+      }
     }
-    final Object? wr = cloud.state!['wordReviewPrefs'];
-    if (wr is Map && wr.isNotEmpty) {
-      await (ref.read(wordReviewSettingsProvider.notifier)
-              as WordReviewSettingsNotifier)
-          .replaceFromCloud(
-            WordReviewSettings.fromJson(Map<String, dynamic>.from(wr)),
-          );
-    }
-    final Object? exam = cloud.state!['examProfile'];
-    if (exam is Map && exam.isNotEmpty) {
-      await (ref.read(examProfileProvider.notifier) as ExamProfileNotifier)
-          .replaceFromCloud(
-            ExamProfile.fromJson(Map<String, dynamic>.from(exam)),
-          );
-    }
-    final Object? errors = cloud.state!['examErrorBook'];
-    if (errors is List) {
-      await (ref.read(examErrorBookProvider.notifier) as ExamErrorBookNotifier)
-          .replaceFromCloud(
-            errors
-                .whereType<Map>()
-                .map(
-                  (Map e) =>
-                      ExamErrorItem.fromJson(Map<String, dynamic>.from(e)),
-                )
-                .toList(growable: false),
-          );
-    }
-    final Object? drafts = cloud.state!['writingDrafts'];
-    if (drafts is List) {
-      await (ref.read(writingDraftsProvider.notifier) as WritingDraftStore)
-          .replaceFromCloud(
-            drafts
-                .whereType<Map>()
-                .map(
-                  (Map e) => WritingDraft.fromJson(Map<String, dynamic>.from(e)),
-                )
-                .toList(growable: false),
-          );
+    // On explicit local push, keep device prefs/drafts; only pull when !pushLocal.
+    if (!pushLocal) {
+      final Object? wr = cloud.state!['wordReviewPrefs'];
+      if (wr is Map && wr.isNotEmpty) {
+        await (ref.read(wordReviewSettingsProvider.notifier)
+                as WordReviewSettingsNotifier)
+            .replaceFromCloud(
+              WordReviewSettings.fromJson(Map<String, dynamic>.from(wr)),
+            );
+      }
+      final Object? exam = cloud.state!['examProfile'];
+      if (exam is Map && exam.isNotEmpty) {
+        await (ref.read(examProfileProvider.notifier) as ExamProfileNotifier)
+            .replaceFromCloud(
+              ExamProfile.fromJson(Map<String, dynamic>.from(exam)),
+            );
+      }
+      final Object? errors = cloud.state!['examErrorBook'];
+      if (errors is List) {
+        await (ref.read(examErrorBookProvider.notifier) as ExamErrorBookNotifier)
+            .replaceFromCloud(
+              errors
+                  .whereType<Map>()
+                  .map(
+                    (Map e) =>
+                        ExamErrorItem.fromJson(Map<String, dynamic>.from(e)),
+                  )
+                  .toList(growable: false),
+            );
+      }
+      final Object? drafts = cloud.state!['writingDrafts'];
+      if (drafts is List) {
+        await (ref.read(writingDraftsProvider.notifier) as WritingDraftStore)
+            .replaceFromCloud(
+              drafts
+                  .whereType<Map>()
+                  .map(
+                    (Map e) =>
+                        WritingDraft.fromJson(Map<String, dynamic>.from(e)),
+                  )
+                  .toList(growable: false),
+            );
+      }
     }
   }
 
@@ -408,6 +425,7 @@ Future<void> _syncAppSettingsBackup(
 
   final Map<String, dynamic> payload = <String, dynamic>{
     'version': 1,
+    // After the pushLocal guard above, notifier still holds the device persona.
     'learningSettings': settingsNotifier.toSyncJson(),
     'wordReviewPrefs':
         (ref.read(wordReviewSettingsProvider) as WordReviewSettings).toJson(),
@@ -440,10 +458,27 @@ Future<void> _syncAppSettingsBackup(
     if (error.response?.statusCode != 409) return;
     final again =
         await api.documentBackup(Endpoints.appSettingsBackup, token: token);
-    if (again.state != null) {
+    if (again.state != null && !pushLocal) {
       final Object? ls = again.state!['learningSettings'];
       if (ls is Map && ls.isNotEmpty) {
         await settingsNotifier.applyFromCloud(Map<String, dynamic>.from(ls));
+      }
+    } else if (again.state != null && pushLocal) {
+      // Conflict during local push: keep device persona / prefs, only adopt
+      // cloud cookie when this device has none.
+      final Object? ls = again.state!['learningSettings'];
+      if (ls is Map && ls.isNotEmpty) {
+        final String cloudCookie =
+            '${ls['bilibiliSessdata'] ?? ''}'.trim();
+        final String stillLocalCookie =
+            '${settingsNotifier.toSyncJson()['bilibiliSessdata'] ?? ''}'.trim();
+        if (stillLocalCookie.isEmpty && cloudCookie.isNotEmpty) {
+          final Map<String, dynamic> patched =
+              Map<String, dynamic>.from(settingsNotifier.toSyncJson());
+          patched['bilibiliSessdata'] = ls['bilibiliSessdata'];
+          patched['bilibiliUserId'] = ls['bilibiliUserId'];
+          await settingsNotifier.applyFromCloud(patched);
+        }
       }
     }
     final uploaded = await api.documentBackup(

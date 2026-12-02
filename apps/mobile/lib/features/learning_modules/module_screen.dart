@@ -213,10 +213,12 @@ class _ModuleScreenState extends ConsumerState<ModuleScreen>
     }
 
     try {
+      final LearningSettingsState settings =
+          ref.read(learningSettingsProvider);
       final String? url = await OralCoachPipelineClient().synthesizeSpeech(
-        rawBaseUrl: ref.read(learningSettingsProvider).oralCoachPipelineUrl,
+        rawBaseUrl: settings.oralCoachPipelineUrl,
         text: spoken,
-        digitalHumanId: 'mia',
+        digitalHumanId: settings.selectedDigitalHuman.id,
         ttsVoice: widget.kind == 'ipa' || widget.kind == 'phonics'
             ? 'en-GB-SoniaNeural'
             : null,

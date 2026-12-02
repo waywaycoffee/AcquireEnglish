@@ -636,7 +636,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final LearningSettingsState settings = ref.read(learningSettingsProvider);
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     final bool useCartoon =
-        settings.cartoonDigitalHuman && persona.hasCartoonAtlas;
+        settings.cartoonDigitalHuman && persona.hasMotionAtlas;
     // Oral-class style: DH reaction + happy teacher voice + stars + SFX dialog.
     unawaited(_speakUtterance(line));
     await showGuidedLessonScoreCelebration(
@@ -645,7 +645,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       passed: passed,
       teacherLine: line,
       teacherAsset: persona.assetPath,
-      cartoonAsset: useCartoon ? persona.cartoonAssetPath : null,
+      cartoonAsset: useCartoon ? persona.motionAtlasPath : null,
       reactionMotion: reaction,
     );
     if (!mounted) return;
@@ -933,7 +933,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         ref.watch(learningSettingsProvider);
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     final bool useCartoonLips =
-        settings.cartoonDigitalHuman && persona.hasCartoonAtlas;
+        settings.cartoonDigitalHuman && persona.hasMotionAtlas;
     final bool listening = _state == DhGuideState.asking;
     final bool wantPulse = _speaking || listening;
     if (wantPulse != _pulseWanted) {
@@ -962,7 +962,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         ? ColoredBox(
             color: const Color(0xFF18122A),
             child: CartoonCoachSprite(
-              asset: persona.cartoonAssetPath,
+              asset: persona.motionAtlasPath!,
               mouth: reaction != null ? CoachViseme.closed : mouth,
               phase: 0,
               transitionDuration: Duration.zero,

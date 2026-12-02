@@ -4052,7 +4052,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       });
     }
     final bool useCartoonLips =
-        settings.cartoonDigitalHuman && persona.hasCartoonAtlas;
+        settings.cartoonDigitalHuman && persona.hasMotionAtlas;
     final String stageLabel = _coachEncouraging
         ? '加油！'
         : (avatarSpeaking
@@ -4087,7 +4087,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           label: stageLabel,
           imageAsset: persona.assetPath,
           // Show atlas as soon as the oral stage opens (not only after start).
-          spriteAsset: useCartoonLips ? persona.cartoonAssetPath : null,
+          spriteAsset: useCartoonLips ? persona.motionAtlasPath : null,
           encouraging: _coachEncouraging,
           thinking: avatarThinking,
           displayName: persona.displayName,

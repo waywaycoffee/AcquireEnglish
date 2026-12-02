@@ -1,6 +1,6 @@
 # 卡通形象（方案 2）
 
-数字人默认使用本地 **3×3 atlas**（`assets/img/digital_human/{id}-cartoon.webp`）做口型与听/想/鼓励姿态，不依赖 GPU LiveTalking。
+数字人舞台优先真人 `{id}-live.webp`（见 [LIVE_ATLAS_ASSETS.md](./LIVE_ATLAS_ASSETS.md)），缺失时回退本地 **3×3 卡通 atlas**（`assets/img/digital_human/{id}-cartoon.webp`）做口型与听/想/鼓励姿态，不依赖 GPU LiveTalking。
 
 ## 布局
 
