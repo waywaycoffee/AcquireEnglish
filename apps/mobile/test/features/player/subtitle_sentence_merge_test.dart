@@ -1,3 +1,4 @@
+import 'package:common_learn_english/features/player/presentation/ai_subtitle_resegment.dart';
 import 'package:common_learn_english/features/player/presentation/player_mock_state.dart';
 import 'package:common_learn_english/features/player/presentation/subtitle_sentence_merge.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -159,6 +160,92 @@ void main() {
           bundle.fragmentsBySentenceStartMs();
       expect(byStart[10000], hasLength(2));
       expect(byStart[10000]!.first.chinese, '我要去');
+    });
+
+    test('CEFR A1 merges 1-second teaching crumbs toward preferred word count', () {
+      const List<PlayerSubtitleLine> asr = <PlayerSubtitleLine>[
+        PlayerSubtitleLine(
+          startTime: '00:20',
+          english: 'Everyone relax',
+          chinese: '大家放松',
+          startMs: 20000,
+          endMs: 20800,
+        ),
+        PlayerSubtitleLine(
+          startTime: '00:21',
+          english: 'This is not a date',
+          chinese: '这根本不是约会',
+          startMs: 21000,
+          endMs: 21800,
+        ),
+      ];
+
+      final MergedSubtitleBundle bundle = mergeAsrIntoSentences(
+        asrLines: asr,
+        level: ShadowingSegmentationLevel.l1,
+      );
+
+      expect(bundle.sentences, hasLength(1));
+      expect(
+        bundle.sentences.single.english,
+        'Everyone relax This is not a date',
+      );
+      expect(countShadowingWords(bundle.sentences.single.english), 7);
+    });
+
+    test('CEFR B1 splits long cues over the hard word limit', () {
+      const PlayerSubtitleLine long = PlayerSubtitleLine(
+        startTime: '00:30',
+        english:
+            'Wait does he eat chalk just because I do not want her to go through what I went through with Carl oh wait again please stay calm and listen carefully now',
+        chinese: '很长一句跟读材料',
+        startMs: 30000,
+        endMs: 42000,
+      );
+
+      final MergedSubtitleBundle bundle = mergeAsrIntoSentences(
+        asrLines: <PlayerSubtitleLine>[long],
+        level: ShadowingSegmentationLevel.l3,
+      );
+
+      expect(bundle.sentences.length, greaterThan(1));
+      for (final SubtitleSentence sentence in bundle.sentences) {
+        expect(
+          countShadowingWords(sentence.english),
+          lessThanOrEqualTo(ShadowingSegmentationLevel.l3.limit),
+        );
+      }
+      expect(
+        bundle.sentences.map((SubtitleSentence s) => s.english).join(' '),
+        long.english,
+      );
+    });
+  });
+
+  group('applyCefrWordBudgetToLines', () {
+    test('auto-segment path merges undersized adjacent cards', () {
+      const List<PlayerSubtitleLine> lines = <PlayerSubtitleLine>[
+        PlayerSubtitleLine(
+          startTime: '00:20',
+          english: 'Hi',
+          chinese: '嗨',
+          startMs: 20000,
+          endMs: 20500,
+        ),
+        PlayerSubtitleLine(
+          startTime: '00:20',
+          english: 'there friend',
+          chinese: '朋友',
+          startMs: 20600,
+          endMs: 21400,
+        ),
+      ];
+      final List<PlayerSubtitleLine> next = applyCefrWordBudgetToLines(
+        lines,
+        level: ShadowingSegmentationLevel.l2,
+      );
+      expect(next, hasLength(1));
+      expect(next.single.english, 'Hi there friend');
     });
   });
 }

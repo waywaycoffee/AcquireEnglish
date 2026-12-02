@@ -137,6 +137,7 @@ import '../../ai_tutor/presentation/companion_ball_controller.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/presentation/study_oral_coach_tab.dart';
 import '../../library/domain/video_difficulty.dart';
+import '../../library/presentation/video_difficulty_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import 'shadowing_practice_screen.dart';
 import 'widgets/study_shell_tokens.dart';
@@ -3585,6 +3586,83 @@ class PadPortraitPlayerScreenState
 
   bool _resegmentingSubtitles = false;
 
+  ShadowingSegmentationLevel _shadowingSegmentationLevel([
+    PlayerCourseLookupResult? courseContext,
+  ]) {
+    final PlayerCourseLookupResult resource =
+        courseContext ??
+        resolvePlayerCourseForEpisode(
+          courses: ref.read(libraryCatalogProvider),
+          episodeId: widget.episodeId,
+        );
+    final String? courseId = resource.course?.id ?? widget.courseId;
+    final String? contentCefr = courseId == null || courseId.isEmpty
+        ? null
+        : ref.read(videoDifficultyProvider)[courseId]?.cefr;
+    return ShadowingSegmentationLevel.resolve(
+      learnerCefr: ref.read(adaptiveLearnerCefrProvider),
+      contentCefr: contentCefr,
+      vocabularyEstimate: ref.read(estimatedVocabularyProvider),
+    );
+  }
+
+  Future<void> _applyCefrAutoSegment() async {
+    if (!state.hasLines || _resegmentingSubtitles) {
+      return;
+    }
+    final ShadowingSegmentationLevel level = _shadowingSegmentationLevel();
+    final List<PlayerSubtitleLine> snapshot = state.lines;
+    final List<PlayerSubtitleLine> next = applyCefrWordBudgetToLines(
+      snapshot,
+      level: level,
+      formatTime: _formatTimestamp,
+    );
+    if (next.length == snapshot.length &&
+        List<int>.generate(next.length, (int i) => i).every(
+          (int i) =>
+              next[i].startMs == snapshot[i].startMs &&
+              next[i].endMs == snapshot[i].endMs &&
+              next[i].english == snapshot[i].english &&
+              next[i].chinese == snapshot[i].chinese,
+        )) {
+      _showMessage(
+        '自动分段已开：${level.cefrLabel} 目标 ${level.preferredMin}–${level.preferredMax} 词；当前断句合适。长按可 AI 拆分/合并',
+      );
+      return;
+    }
+    _resegmentingSubtitles = true;
+    _stopVideo();
+    _showMessage('正在按 ${level.cefrLabel}（${level.preferredMin}–${level.preferredMax} 词）重分段…');
+    try {
+      await persistManualSubtitleEdits(
+        episodeId: widget.episodeId,
+        lines: next,
+        sourceKey: _episodeSourceKey(),
+        videoPath: _videoAsset,
+      );
+      if (!mounted || !identical(snapshot, state.lines)) {
+        return;
+      }
+      setState(() {
+        state.replaceLines(
+          next,
+          preferredSubtitleMode: SubtitleDisplayMode.bilingual,
+        );
+        _referenceSubtitleLines = next;
+      });
+      unawaited(_syncManualSubtitlesToCloud(next));
+      _showMessage(
+        '已按 ${level.cefrLabel} 重分段为 ${next.length} 句（目标 ${level.preferredMin}–${level.preferredMax} 词）',
+      );
+    } catch (_) {
+      if (mounted) {
+        _showMessage('自动分段失败，请稍后重试');
+      }
+    } finally {
+      _resegmentingSubtitles = false;
+    }
+  }
+
   Future<void> _resegmentSubtitleLines(int index, int count) async {
     if (_resegmentingSubtitles ||
         index < 0 ||
@@ -3599,15 +3677,10 @@ class PadPortraitPlayerScreenState
     _stopVideo();
     _showMessage('AI 正在处理字幕…');
     try {
-      final int? vocabularyEstimate = ref.read(estimatedVocabularyProvider);
       final List<PlayerSubtitleLine> replacement = await resegmentSubtitles(
         source: source,
         merge: count > 1,
-        level: vocabularyEstimate != null && vocabularyEstimate < 250
-            ? ShadowingSegmentationLevel.l0
-            : ShadowingSegmentationLevel.fromCefr(
-                ref.read(adaptiveLearnerCefrProvider),
-              ),
+        level: _shadowingSegmentationLevel(),
         settings: ref.read(learningSettingsProvider),
         formatTime: _formatTimestamp,
       );
@@ -4562,9 +4635,13 @@ class PadPortraitPlayerScreenState
                       );
                     },
                     onToggleAutoSegment: () {
-                      setState(() => _autoSegmentOn = !_autoSegmentOn);
-                      if (!_autoSegmentOn) return;
-                      _showMessage('自动分段：长按字幕行可拆分/合并');
+                      final bool turningOn = !_autoSegmentOn;
+                      setState(() => _autoSegmentOn = turningOn);
+                      if (!turningOn) {
+                        _showMessage('已关闭自动分段');
+                        return;
+                      }
+                      unawaited(_applyCefrAutoSegment());
                     },
                     onToggleSkipSilence: () {
                       setState(() => _skipSilenceOn = !_skipSilenceOn);
@@ -7580,6 +7657,7 @@ class PadPortraitPlayerScreenState
     final Set<String> saved = SubtitleVocabularyHighlight.savedWordsFromBook(
       ref.read(wordBookProvider),
     );
+    final ShadowingSegmentationLevel level = _shadowingSegmentationLevel();
     final List<PlayerSubtitleLine> tagged =
         SubtitleChunkHighlighter.attachMarksToLines<PlayerSubtitleLine>(
           lines: state.lines,
@@ -7589,6 +7667,7 @@ class PadPortraitPlayerScreenState
                   line.copyWith(marks: marks),
           highlighter: highlighter,
           savedVocabularyWords: saved,
+          maxVocabHighlights: level.maxVocabHighlights,
         );
     setState(() {
       state.lines = tagged;

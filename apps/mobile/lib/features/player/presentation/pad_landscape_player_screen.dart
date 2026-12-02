@@ -75,6 +75,7 @@ import 'pronunciation_target_selection.dart';
 import 'subtitle_display_mode.dart';
 import 'subtitle_file_persist.dart';
 import 'subtitle_reference_review.dart';
+import '../../library/presentation/video_difficulty_provider.dart';
 import '../../words/presentation/estimated_vocabulary_provider.dart';
 import '../../words/presentation/learner_level_provider.dart';
 import 'ai_subtitle_resegment.dart';
@@ -2756,6 +2757,22 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
 
   bool _resegmentingSubtitles = false;
 
+  ShadowingSegmentationLevel _shadowingSegmentationLevel() {
+    final PlayerCourseLookupResult resource = resolvePlayerCourseForEpisode(
+      courses: ref.read(libraryCatalogProvider),
+      episodeId: widget.episodeId,
+    );
+    final String? courseId = resource.course?.id;
+    final String? contentCefr = courseId == null || courseId.isEmpty
+        ? null
+        : ref.read(videoDifficultyProvider)[courseId]?.cefr;
+    return ShadowingSegmentationLevel.resolve(
+      learnerCefr: ref.read(adaptiveLearnerCefrProvider),
+      contentCefr: contentCefr,
+      vocabularyEstimate: ref.read(estimatedVocabularyProvider),
+    );
+  }
+
   Future<void> _resegmentSubtitleLines(int index, int count) async {
     if (_resegmentingSubtitles || index < 0 || index + count > state.lines.length) return;
     final List<PlayerSubtitleLine> snapshot = state.lines;
@@ -2764,15 +2781,10 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
     _stopVideo();
     _showMessage('AI 正在处理字幕…');
     try {
-      final int? vocabularyEstimate = ref.read(estimatedVocabularyProvider);
       final List<PlayerSubtitleLine> replacement = await resegmentSubtitles(
         source: source,
         merge: count > 1,
-        level: vocabularyEstimate != null && vocabularyEstimate < 250
-            ? ShadowingSegmentationLevel.l0
-            : ShadowingSegmentationLevel.fromCefr(
-                ref.read(adaptiveLearnerCefrProvider),
-              ),
+        level: _shadowingSegmentationLevel(),
         settings: ref.read(learningSettingsProvider),
         formatTime: _formatTimestamp,
       );

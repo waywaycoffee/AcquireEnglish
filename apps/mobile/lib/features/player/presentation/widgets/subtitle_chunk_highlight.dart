@@ -127,18 +127,25 @@ class SubtitleChunkHighlighter {
   }
 
   /// Tag every line with lexicon hits (in-memory; SRT sidecar has no marks today).
+  ///
+  /// [maxVocabHighlights] caps 生词 marks per line by CEFR shadowing budget.
   static List<T> attachMarksToLines<T>({
     required List<T> lines,
     required String Function(T line) englishOf,
     required T Function(T line, List<SubtitleLineMark> marks) copyWithMarks,
     required SubtitleChunkHighlighter highlighter,
     Set<String> savedVocabularyWords = const <String>{},
+    int? maxVocabHighlights,
   }) {
     return lines
         .map((T line) {
           final List<SubtitleLineMark> marks = <SubtitleLineMark>[
             ...highlighter.marksForLine(englishOf(line)),
-            ..._vocabMarksForLine(englishOf(line), savedVocabularyWords),
+            ..._vocabMarksForLine(
+              englishOf(line),
+              savedVocabularyWords,
+              maxVocabHighlights: maxVocabHighlights,
+            ),
           ];
           return copyWithMarks(line, marks);
         })
@@ -147,8 +154,9 @@ class SubtitleChunkHighlighter {
 
   static List<SubtitleLineMark> _vocabMarksForLine(
     String line,
-    Set<String> savedWords,
-  ) {
+    Set<String> savedWords, {
+    int? maxVocabHighlights,
+  }) {
     if (savedWords.isEmpty) return const <SubtitleLineMark>[];
     final List<String> tokens = tokenize(line);
     final List<SubtitleLineMark> out = <SubtitleLineMark>[];
@@ -164,6 +172,9 @@ class SubtitleChunkHighlighter {
           source: 'word_book',
         ),
       );
+      if (maxVocabHighlights != null && out.length >= maxVocabHighlights) {
+        break;
+      }
     }
     return out;
   }

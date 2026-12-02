@@ -6,26 +6,62 @@ import '../../settings/data/api_usage_ledger.dart';
 import '../../settings/presentation/settings_provider.dart';
 import 'player_mock_state.dart';
 
+/// CEFR-linked shadowing chunk budgets (words + duration + 生词密度).
+///
+/// Used by deterministic auto-segment merge/split and by AI long-press resegment.
 enum ShadowingSegmentationLevel {
-  l0(2, 4, 5),
-  l1(4, 7, 8),
-  l2(7, 10, 12),
-  l3(10, 14, 16),
-  l4(12, 18, 20),
-  l5(10, 15, 15);
+  /// Pre-A1 / absolute beginner.
+  l0(2, 4, 5, 1200, 3000, 1, 'A0'),
+
+  /// A1 — very short breath groups.
+  l1(3, 6, 8, 1800, 4000, 1, 'A1'),
+
+  /// A2 — short clauses.
+  l2(5, 9, 12, 2500, 5500, 2, 'A2'),
+
+  /// B1 — one clear idea per chunk (Friends sitcom default band).
+  l3(8, 14, 18, 3500, 7000, 2, 'B1'),
+
+  /// B2 — fuller spoken turns.
+  l4(12, 20, 24, 4500, 9000, 3, 'B2'),
+
+  /// C1/C2 — denser, longer shadowing spans.
+  l5(16, 28, 32, 5500, 12000, 4, 'C1');
 
   const ShadowingSegmentationLevel(
     this.preferredMin,
     this.preferredMax,
     this.limit,
+    this.preferredMinDurationMs,
+    this.preferredMaxDurationMs,
+    this.maxVocabHighlights,
+    this.cefrLabel,
   );
+
+  /// Soft lower bound: undersized adjacent cues may merge toward this.
   final int preferredMin;
+
+  /// Soft target upper bound for a comfortable shadowing chunk.
   final int preferredMax;
+
+  /// Hard maximum English words per chunk (AI + deterministic split).
   final int limit;
+
+  /// Soft minimum cue duration when merging crumb-like cues.
+  final int preferredMinDurationMs;
+
+  /// Soft maximum cue duration when merging.
+  final int preferredMaxDurationMs;
+
+  /// Cap for 生词 highlights shown on one cue (语块/词组 still longest-first).
+  final int maxVocabHighlights;
+
+  /// Display / prompt CEFR band for this budget.
+  final String cefrLabel;
 
   static ShadowingSegmentationLevel fromCefr(String cefr) =>
       switch (cefr.trim().toUpperCase()) {
-        'A0' || 'PRE-A1' => l0,
+        'A0' || 'PRE-A1' || 'PREA1' => l0,
         'A1' => l1,
         'A2' => l2,
         'B1' => l3,
@@ -33,6 +69,24 @@ enum ShadowingSegmentationLevel {
         'C1' || 'C2' => l5,
         _ => l2,
       };
+
+  /// Prefer shorter chunks when the learner is below content difficulty.
+  static ShadowingSegmentationLevel resolve({
+    required String learnerCefr,
+    String? contentCefr,
+    int? vocabularyEstimate,
+  }) {
+    if (vocabularyEstimate != null && vocabularyEstimate < 250) {
+      return l0;
+    }
+    final ShadowingSegmentationLevel learner = fromCefr(learnerCefr);
+    final String? content = contentCefr?.trim();
+    if (content == null || content.isEmpty) {
+      return learner;
+    }
+    final ShadowingSegmentationLevel material = fromCefr(content);
+    return learner.index <= material.index ? learner : material;
+  }
 }
 
 final RegExp _words = RegExp(
@@ -64,8 +118,11 @@ Future<List<PlayerSubtitleLine>> resegmentSubtitles({
       : english.isEmpty
       ? 'Split into 2–4 natural, aligned short cues.'
       : 'Split for English shadowing at natural pauses and semantic boundaries. '
-            'Level ${level.name.toUpperCase()}: prefer ${level.preferredMin}–${level.preferredMax} words '
-            'per chunk with a strict maximum of ${level.limit}. Use as many chunks as needed. '
+            'CEFR ${level.cefrLabel}: prefer ${level.preferredMin}–${level.preferredMax} words '
+            'per chunk with a strict maximum of ${level.limit}. '
+            'Aim for roughly ${level.preferredMinDurationMs ~/ 1000}–'
+            '${level.preferredMaxDurationMs ~/ 1000}s when timing allows. '
+            'Use as many chunks as needed. '
             'Preserve fixed expressions such as take care of and look forward to. '
             'Avoid cuts immediately after a conjunction, clause introducer or preposition. '
             'Count contractions and numbers as one word. Align existing Chinese to the '

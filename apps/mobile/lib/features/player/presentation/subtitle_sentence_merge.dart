@@ -1,3 +1,4 @@
+import 'ai_subtitle_resegment.dart';
 import 'bilingual_subtitle_helpers.dart';
 import 'player_mock_state.dart';
 import 'subtitle_word_alignment.dart';
@@ -232,10 +233,16 @@ bool _rangesOverlap(
 }
 
 /// Merge ASR cues into complete English sentences, then attach Chinese by time.
+///
+/// When [level] is set (default A2), a second pass reshapes sentences to the
+/// CEFR word/duration budget so shadowing cards are neither crumb-sized nor
+/// paragraph-long.
 MergedSubtitleBundle mergeAsrIntoSentences({
   required List<PlayerSubtitleLine> asrLines,
   List<PlayerSubtitleLine> chineseLines = const <PlayerSubtitleLine>[],
   int maxGapMs = kSubtitleSentenceMergeGapMs,
+  ShadowingSegmentationLevel level = ShadowingSegmentationLevel.l2,
+  bool applyWordBudget = true,
 }) {
   final List<PlayerSubtitleLine> asr = asrLines
       .where(
@@ -322,11 +329,18 @@ MergedSubtitleBundle mergeAsrIntoSentences({
     rawSentences,
     maxGapMs: maxGapMs,
   );
+  final List<SubtitleSentence> budgeted = applyWordBudget
+      ? applyCefrWordBudgetToSentences(
+          coalesced,
+          level: level,
+          maxGapMs: maxGapMs,
+        )
+      : coalesced;
   // Re-align Whisper word timings onto the merged English. Concatenating raw
   // crumb words often leaves a length mismatch vs space-split display tokens,
   // so karaoke index never paints green on the active sentence.
   final List<SubtitleSentence> sentences = _reattachWordTimings(
-    sentences: coalesced,
+    sentences: budgeted,
     asrLines: asr,
   );
 
@@ -537,6 +551,292 @@ String _joinEnglish(Iterable<String> parts) {
   }
   return out.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
 }
+
+
+/// Reshape study sentences to CEFR word/duration budgets.
+///
+/// 1) Merge undersized adjacent cues (crumbs like 00:20 / 00:21).
+/// 2) Split oversized cues at soft punctuation / conjunction boundaries.
+List<SubtitleSentence> applyCefrWordBudgetToSentences(
+  List<SubtitleSentence> input, {
+  required ShadowingSegmentationLevel level,
+  int maxGapMs = kSubtitleSentenceMergeGapMs,
+}) {
+  if (input.isEmpty) {
+    return input;
+  }
+  final List<SubtitleSentence> merged = _mergeUndersizedSentences(
+    input,
+    level: level,
+    maxGapMs: maxGapMs,
+  );
+  final List<SubtitleSentence> out = <SubtitleSentence>[];
+  for (final SubtitleSentence sentence in merged) {
+    out.addAll(_splitOversizedSentence(sentence, level: level));
+  }
+  return out;
+}
+
+/// Same CEFR budget pass for already-displayed player lines (自动分段).
+List<PlayerSubtitleLine> applyCefrWordBudgetToLines(
+  List<PlayerSubtitleLine> lines, {
+  required ShadowingSegmentationLevel level,
+  int maxGapMs = kSubtitleSentenceMergeGapMs,
+  String Function(int ms)? formatTime,
+}) {
+  if (lines.length < 2 &&
+      (lines.isEmpty ||
+          countShadowingWords(lines.first.english) <= level.limit)) {
+    return List<PlayerSubtitleLine>.from(lines);
+  }
+  final List<SubtitleSentence> asSentences = lines
+      .map(
+        (PlayerSubtitleLine line) => SubtitleSentence(
+          startMs: line.startMs,
+          endMs: line.endMs,
+          english: line.english,
+          chinese: line.chinese,
+          fragmentStartMs: <int>[line.startMs],
+          fragmentEndMs: <int>[line.endMs],
+          words: line.words,
+        ),
+      )
+      .toList(growable: false);
+  final List<SubtitleSentence> budgeted = applyCefrWordBudgetToSentences(
+    asSentences,
+    level: level,
+    maxGapMs: maxGapMs,
+  );
+  final String Function(int ms) clock = formatTime ?? _clock;
+  return budgeted
+      .map(
+        (SubtitleSentence sentence) => PlayerSubtitleLine(
+          startTime: clock(sentence.startMs),
+          english: sentence.english,
+          chinese: sentence.chinese,
+          startMs: sentence.startMs,
+          endMs: sentence.endMs,
+          words: sentence.words,
+        ),
+      )
+      .toList(growable: false);
+}
+
+List<SubtitleSentence> _mergeUndersizedSentences(
+  List<SubtitleSentence> input, {
+  required ShadowingSegmentationLevel level,
+  required int maxGapMs,
+}) {
+  if (input.length < 2) {
+    return input;
+  }
+  final List<SubtitleSentence> out = <SubtitleSentence>[];
+  for (final SubtitleSentence sentence in input) {
+    if (out.isEmpty) {
+      out.add(sentence);
+      continue;
+    }
+    final SubtitleSentence prev = out.last;
+    final int gap = sentence.startMs - prev.endMs;
+    final int prevWords = countShadowingWords(prev.english);
+    final int nextWords = countShadowingWords(sentence.english);
+    final int combinedWords = prevWords + nextWords;
+    final int prevDur = prev.endMs - prev.startMs;
+    final int nextDur = sentence.endMs - sentence.startMs;
+    final int combinedDur = sentence.endMs - prev.startMs;
+    final bool englishMode = prevWords > 0 || nextWords > 0;
+    final bool undersized = englishMode
+        ? (prevWords > 0 && prevWords < level.preferredMin) ||
+            (nextWords > 0 && nextWords < level.preferredMin) ||
+            (prevDur > 0 && prevDur < level.preferredMinDurationMs) ||
+            (nextDur > 0 && nextDur < level.preferredMinDurationMs)
+        : (prev.chinese.trim().length < 8 ||
+              sentence.chinese.trim().length < 8 ||
+              prevDur < level.preferredMinDurationMs ||
+              nextDur < level.preferredMinDurationMs);
+    final bool fitsBudget = englishMode
+        ? combinedWords <= level.limit &&
+            combinedDur <= level.preferredMaxDurationMs + 1500
+        : combinedDur <= level.preferredMaxDurationMs + 1500;
+    final bool merge =
+        gap <= maxGapMs &&
+        undersized &&
+        fitsBudget &&
+        !_englishEndsSentence(prev.english);
+    // Still allow merge across a sentence end when both sides are tiny crumbs
+    // (Friends teaching softsubs often cut every second).
+    final bool forceCrumbMerge =
+        gap <= maxGapMs &&
+        fitsBudget &&
+        englishMode &&
+        prevWords > 0 &&
+        nextWords > 0 &&
+        prevWords < level.preferredMin &&
+        nextWords < level.preferredMin &&
+        combinedWords <= level.preferredMax;
+    if (!(merge || forceCrumbMerge)) {
+      out.add(sentence);
+      continue;
+    }
+    out[out.length - 1] = SubtitleSentence(
+      startMs: prev.startMs,
+      endMs: sentence.endMs,
+      english: _joinEnglish(<String>[prev.english, sentence.english]),
+      chinese: <String>[prev.chinese, sentence.chinese]
+          .map((String s) => s.trim())
+          .where((String s) => s.isNotEmpty)
+          .join(' '),
+      fragmentStartMs: <int>[
+        ...prev.fragmentStartMs,
+        ...sentence.fragmentStartMs,
+      ],
+      fragmentEndMs: <int>[...prev.fragmentEndMs, ...sentence.fragmentEndMs],
+      words: <PlayerSubtitleWord>[...prev.words, ...sentence.words],
+    );
+  }
+  return out;
+}
+
+List<SubtitleSentence> _splitOversizedSentence(
+  SubtitleSentence sentence, {
+  required ShadowingSegmentationLevel level,
+}) {
+  final int words = countShadowingWords(sentence.english);
+  if (words <= level.limit) {
+    return <SubtitleSentence>[sentence];
+  }
+  final List<String> parts = _splitEnglishByWordBudget(
+    sentence.english,
+    level: level,
+  );
+  if (parts.length < 2) {
+    return <SubtitleSentence>[sentence];
+  }
+  final List<int> weights = parts
+      .map((String part) => countShadowingWords(part).clamp(1, 100000))
+      .toList(growable: false);
+  final int totalWeight = weights.reduce((int a, int b) => a + b);
+  final String chinese = sentence.chinese;
+  final List<PlayerSubtitleWord> timed = sentence.words;
+  final bool useWordTimings =
+      timed.length == totalWeight && timed.isNotEmpty;
+  int used = 0;
+  int cursor = sentence.startMs;
+  final List<SubtitleSentence> out = <SubtitleSentence>[];
+  int zhCursor = 0;
+  for (int i = 0; i < parts.length; i++) {
+    final int firstWord = used;
+    used += weights[i];
+    final int boundary = i == parts.length - 1
+        ? sentence.endMs
+        : useWordTimings
+        ? (timed[used - 1].endMs + timed[used].startMs) ~/ 2
+        : sentence.startMs +
+              (sentence.endMs - sentence.startMs) * used ~/ totalWeight;
+    final int remaining = sentence.endMs - cursor;
+    final int safeEnd = boundary <= cursor + 200
+        ? (i == parts.length - 1
+              ? sentence.endMs
+              : cursor +
+                    ((remaining / (parts.length - i)).round()).clamp(
+                      200,
+                      remaining,
+                    ))
+        : boundary;
+    final String zhPart;
+    if (chinese.isEmpty) {
+      zhPart = '';
+    } else if (i == parts.length - 1) {
+      zhPart = chinese.substring(zhCursor);
+    } else {
+      final int zhTake =
+          (chinese.length * weights[i] / totalWeight).round().clamp(
+            0,
+            chinese.length - zhCursor,
+          );
+      zhPart = chinese.substring(zhCursor, zhCursor + zhTake);
+      zhCursor += zhTake;
+    }
+    out.add(
+      SubtitleSentence(
+        startMs: cursor,
+        endMs: safeEnd,
+        english: parts[i],
+        chinese: zhPart.trim(),
+        fragmentStartMs: <int>[cursor],
+        fragmentEndMs: <int>[safeEnd],
+        words: useWordTimings ? timed.sublist(firstWord, used) : const [],
+      ),
+    );
+    cursor = safeEnd;
+  }
+  return out;
+}
+
+List<String> _splitEnglishByWordBudget(
+  String english, {
+  required ShadowingSegmentationLevel level,
+}) {
+  final List<RegExpMatch> tokens = _shadowingWordRe.allMatches(english).toList();
+  if (tokens.length <= level.limit) {
+    return <String>[english.trim()];
+  }
+  final List<int> cutAfter = <int>[];
+  int sinceCut = 0;
+  for (int i = 0; i < tokens.length; i++) {
+    sinceCut += 1;
+    final String token = tokens[i].group(0)!;
+    final int end = tokens[i].end;
+    final String trailing = end < english.length
+        ? english.substring(end, (end + 8).clamp(0, english.length))
+        : '';
+    final bool punctBreak = RegExp(r'^\s*[,.;:!?…]').hasMatch(trailing);
+    final bool softBreak =
+        sinceCut >= level.preferredMin &&
+        (punctBreak ||
+            RegExp(
+              r'^(and|but|or|so|because|when|while|that|which|who)$',
+              caseSensitive: false,
+            ).hasMatch(token));
+    final bool hardBreak = sinceCut >= level.preferredMax;
+    if ((softBreak || hardBreak) &&
+        tokens.length - (i + 1) >= level.preferredMin.clamp(1, level.limit) &&
+        sinceCut <= level.limit) {
+      cutAfter.add(i);
+      sinceCut = 0;
+    } else if (sinceCut >= level.limit) {
+      cutAfter.add(i);
+      sinceCut = 0;
+    }
+  }
+  if (cutAfter.isEmpty) {
+    for (int i = level.preferredMax - 1; i < tokens.length - 1; i += level.preferredMax) {
+      cutAfter.add(i);
+    }
+  }
+  if (cutAfter.isEmpty) {
+    return <String>[english.trim()];
+  }
+  final List<String> parts = <String>[];
+  int startChar = 0;
+  for (final int tokenIndex in cutAfter) {
+    final int endChar = tokens[tokenIndex].end;
+    final String part = english.substring(startChar, endChar).trim();
+    if (part.isNotEmpty) {
+      parts.add(part);
+    }
+    startChar = endChar;
+  }
+  final String tail = english.substring(startChar).trim();
+  if (tail.isNotEmpty) {
+    parts.add(tail);
+  }
+  return parts.isEmpty ? <String>[english.trim()] : parts;
+}
+
+final RegExp _shadowingWordRe = RegExp(
+  r"[A-Za-z]+(?:['’][A-Za-z]+)*|[0-9]+(?:[.,][0-9]+)*",
+);
 
 String _bestOverlappingEnglish(
   List<PlayerSubtitleLine> asr,
