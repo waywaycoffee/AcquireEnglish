@@ -81,6 +81,10 @@ import 'ai_subtitle_resegment.dart';
 import 'subtitle_sentence_merge.dart';
 import 'subtitle_word_alignment.dart';
 import 'transcript_reader_session.dart';
+import '../../ai_tutor/data/companion_teach_queue_store.dart';
+import '../../ai_tutor/domain/companion_teach_policy.dart';
+import '../../ai_tutor/presentation/companion_ball_controller.dart';
+import '../../ai_tutor/presentation/companion_proactive_teach.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import 'widgets/ai_grammar_analysis_sheet.dart';
 import 'widgets/ai_subtitle_generation_progress_dialog.dart';
@@ -3785,6 +3789,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
 
   void _handleTogglePlaying() {
     if (_pronunciationDialogActive) return;
+    final bool pausing = state.isPlaying;
     setState(() {
       state.togglePlaying(
         allowWithoutLines:
@@ -3792,10 +3797,89 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
       );
     });
     _applyPlaybackMode();
-    if (state.isPlaying) {
+    if (pausing) {
+      unawaited(_enqueueJingjiangPauseMoment());
+      unawaited(_maybeBanxueOnSignificantPause());
+    } else if (state.isPlaying) {
+      ref.read(companionProactiveTeachGateProvider).noteResumed();
       _lastTrackedVideoPosition = _currentVideoPosition();
       _recordCurrentSentenceStudy();
       _recordCurrentLineWords();
+    }
+  }
+
+  Future<void> _pauseVideoForTeach() async {
+    setState(() => state.isPlaying = false);
+    PlayerSystemMediaControls.updatePlaybackState(isPlaying: false);
+    await _videoPlayer?.pause();
+  }
+
+  Future<void> _resumeVideoAfterTeach() async {
+    if (!mounted) return;
+    setState(() => state.isPlaying = true);
+    _applyPlaybackMode();
+  }
+
+  Future<void> _openBanxueTeach(
+    PlayerSubtitleLine activeLine, {
+    required bool force,
+  }) async {
+    final String excerpt = activeLine.english.trim();
+    if (excerpt.isEmpty) return;
+    await openBanxueTeachForVideo(
+      context,
+      ref,
+      launch: banxueLaunchFromSubtitle(
+        line: activeLine,
+        episodeId: widget.episodeId,
+        allLines: state.lines,
+      ),
+      pauseVideo: _pauseVideoForTeach,
+      resumeVideo: _resumeVideoAfterTeach,
+      force: force,
+    );
+  }
+
+  /// 伴学: only after a held pause + cooldown (ball/AI-explain bypasses this).
+  Future<void> _maybeBanxueOnSignificantPause() async {
+    if (!ref.read(companionBallProvider).mode.shouldProactiveTeach) return;
+    if (!state.hasLines) return;
+    final CompanionProactiveTeachGate gate =
+        ref.read(companionProactiveTeachGateProvider);
+    gate.notePaused();
+    await Future<void>.delayed(kBanxueSignificantPause);
+    if (!mounted || state.isPlaying) return;
+    final int idx = state.activeLineIndex.clamp(0, state.lines.length - 1);
+    await _openBanxueTeach(state.lines[idx], force: false);
+  }
+
+  /// 精讲模式: silently record current subtitle ± nearby lines (no teach sheet).
+  Future<void> _enqueueJingjiangPauseMoment() async {
+    if (!state.hasLines) return;
+    final int idx =
+        state.activeLineIndex.clamp(0, state.lines.length - 1);
+    final PlayerSubtitleLine line = state.lines[idx];
+    final ImmersiveTutorLaunchContext launch =
+        ImmersiveTutorLaunchContext.fromSubtitleLine(
+      line: line,
+      episodeId: widget.episodeId,
+      allLines: state.lines,
+      nearbyRadius: ImmersiveTutorLaunchContext.defaultNearbyRadius,
+    );
+    if (launch.contextExcerpt.trim().isEmpty) return;
+    final CompanionTeachPolicy policy = ref.read(companionBallProvider).mode;
+    final bool queued = await enqueueJingjiangIfEnabled(
+      account: companionTeachAccount(),
+      materialType: launch.materialType,
+      materialId: launch.materialId,
+      excerpt: launch.contextExcerpt,
+      passage: launch.contextPassage,
+      chinese: launch.chinese,
+      timeSeconds: launch.timeSeconds,
+      policy: policy,
+    );
+    if (queued) {
+      ref.read(companionBallProvider.notifier).syncPendingFromStore();
     }
   }
 
@@ -4850,19 +4934,27 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
     setState(() {
       state.selectLine(index);
     });
-    unawaited(
-      openImmersiveTutorOrGrammar(
+    // Pause like portrait before opening teach / grammar sheet.
+    unawaited(() async {
+      if (ref.read(companionBallProvider).mode.shouldProactiveTeach) {
+        await _openBanxueTeach(line, force: true);
+        return;
+      }
+      await _pauseVideoForTeach();
+      if (!mounted) return;
+      await openImmersiveTutorOrGrammar(
         context,
         ref,
         launch: ImmersiveTutorLaunchContext.fromSubtitleLine(
           line: line,
           episodeId: widget.episodeId,
           allLines: state.lines,
+          nearbyRadius: kBanxueNearbyRadius,
         ),
         episodeId: widget.episodeId,
         asSheet: true,
-      ),
-    );
+      );
+    }());
   }
 
   void _prefetchNextNetdiskEpisode() {

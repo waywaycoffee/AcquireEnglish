@@ -113,6 +113,10 @@ import 'ai_subtitle_resegment.dart';
 import 'subtitle_sentence_merge.dart';
 import 'subtitle_word_alignment.dart';
 import 'transcript_reader_session.dart';
+import '../../ai_tutor/data/companion_teach_queue_store.dart';
+import '../../ai_tutor/domain/companion_teach_policy.dart';
+import '../../ai_tutor/presentation/companion_ball_controller.dart';
+import '../../ai_tutor/presentation/companion_proactive_teach.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import 'widgets/ai_subtitle_generation_progress_dialog.dart';
 import 'widgets/hardsub_mosaic_cover.dart';
@@ -129,6 +133,7 @@ import 'widgets/study_loop_sheet.dart';
 import 'widgets/study_mode_tabs.dart';
 import 'widgets/study_plan_bar.dart';
 import 'widgets/study_practice_tab.dart';
+import '../../ai_tutor/presentation/companion_ball_controller.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/presentation/study_oral_coach_tab.dart';
 import '../../library/domain/video_difficulty.dart';
@@ -402,6 +407,10 @@ class PadPortraitPlayerScreenState
     // Intent to play as soon as the decoder is ready (avoids a paused first frame).
     state.isPlaying = widget.autoPlay;
     _syncSettingsToState(ref.read(learningSettingsProvider));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _registerCompanionMediaHost();
+    });
     ref.listenManual<String>(
       learningSettingsProvider.select(
         (LearningSettingsState settings) => settings.subtitleLetterCase,
@@ -571,8 +580,28 @@ class PadPortraitPlayerScreenState
       ..setSubtitleMode(settings.subtitleMode);
   }
 
+  void _registerCompanionMediaHost() {
+    final CompanionMediaHostRegistry host =
+        ref.read(companionMediaHostRegistryProvider);
+    host.pauseVideo = _pauseVideoForTeach;
+    host.resumeVideo = _resumeVideoAfterTeach;
+    host.currentVideoLaunch = () {
+      if (!state.hasLines) return null;
+      final int idx = state.activeLineIndex.clamp(0, state.lines.length - 1);
+      return banxueLaunchFromSubtitle(
+        line: state.lines[idx],
+        episodeId: widget.episodeId,
+        allLines: state.lines,
+      );
+    };
+  }
+
   @override
   void dispose() {
+    try {
+      ref.read(companionMediaHostRegistryProvider).clearVideo();
+    } catch (_) {}
+    ref.read(companionBallProvider.notifier).setFullscreenSuppress(false);
     _playhead.dispose();
     SubtitleCompletionScheduler.instance.setPlayerActive(false);
     _aiSubtitleCancellationToken?.cancel();
@@ -4558,7 +4587,9 @@ class PadPortraitPlayerScreenState
                   ),
                 ],
               ),
-              if (!bingeMode && !_isFullscreenOpen)
+              if (!bingeMode &&
+                  !_isFullscreenOpen &&
+                  !ref.watch(companionBallEnabledProvider))
                 Positioned(
                   right: _coachOrbOffset.dx,
                   bottom: _coachOrbOffset.dy,
@@ -4666,11 +4697,15 @@ class PadPortraitPlayerScreenState
     );
   }
 
-  /// Orb「问我」: primary 随时问伴读 (learn-loop sheet), secondary 口语陪练.
+  /// Orb「问我」: 伴学 → proactive teach; else choice sheet.
   Future<void> _openAskMeSheet(
     PlayerCourseLookupResult courseContext,
     PlayerSubtitleLine activeLine,
   ) async {
+    if (ref.read(companionBallProvider).mode.shouldProactiveTeach) {
+      await _openBanxueTeach(activeLine, force: true);
+      return;
+    }
     final String? action = await showCompanionAskChoiceSheet(context);
     if (!mounted || action == null) return;
     if (action == 'companion') {
@@ -4682,10 +4717,43 @@ class PadPortraitPlayerScreenState
     }
   }
 
-  Future<void> _openCompanionAsk(PlayerSubtitleLine activeLine) async {
+  Future<void> _pauseVideoForTeach() async {
     setState(() => state.isPlaying = false);
     PlayerSystemMediaControls.updatePlaybackState(isPlaying: false);
     await _videoPlayer?.pause();
+  }
+
+  Future<void> _resumeVideoAfterTeach() async {
+    if (!mounted) return;
+    setState(() => state.isPlaying = true);
+    _applyPlaybackMode();
+  }
+
+  Future<void> _openBanxueTeach(
+    PlayerSubtitleLine activeLine, {
+    required bool force,
+  }) async {
+    final String excerpt = activeLine.english.trim();
+    if (excerpt.isEmpty) {
+      if (force) _showMessage('本集暂无可用于伴读的英文字幕');
+      return;
+    }
+    await openBanxueTeachForVideo(
+      context,
+      ref,
+      launch: banxueLaunchFromSubtitle(
+        line: activeLine,
+        episodeId: widget.episodeId,
+        allLines: state.lines,
+      ),
+      pauseVideo: _pauseVideoForTeach,
+      resumeVideo: _resumeVideoAfterTeach,
+      force: force,
+    );
+  }
+
+  Future<void> _openCompanionAsk(PlayerSubtitleLine activeLine) async {
+    await _pauseVideoForTeach();
     if (!mounted) return;
     final String excerpt = activeLine.english.trim();
     if (excerpt.isEmpty) {
@@ -4699,6 +4767,7 @@ class PadPortraitPlayerScreenState
         line: activeLine,
         episodeId: widget.episodeId,
         allLines: state.lines,
+        nearbyRadius: kBanxueNearbyRadius,
       ),
       episodeId: widget.episodeId,
       asSheet: true,
@@ -5469,6 +5538,7 @@ class PadPortraitPlayerScreenState
 
   void _handleTogglePlaying() {
     if (_pronunciationDialogActive) return;
+    final bool pausing = state.isPlaying;
     _pausedForLookup = false;
     setState(() {
       state.togglePlaying(
@@ -5477,10 +5547,57 @@ class PadPortraitPlayerScreenState
       );
     });
     _applyPlaybackMode();
-    if (state.isPlaying) {
+    if (pausing) {
+      unawaited(_enqueueJingjiangPauseMoment());
+      unawaited(_maybeBanxueOnSignificantPause());
+    } else if (state.isPlaying) {
+      ref.read(companionProactiveTeachGateProvider).noteResumed();
       _lastTrackedVideoPosition = _currentVideoPosition();
       _recordCurrentSentenceStudy();
       _recordCurrentLineWords();
+    }
+  }
+
+  /// 伴学: only after a held pause + cooldown (ball/AI-explain bypasses this).
+  Future<void> _maybeBanxueOnSignificantPause() async {
+    if (!ref.read(companionBallProvider).mode.shouldProactiveTeach) return;
+    if (!state.hasLines) return;
+    final CompanionProactiveTeachGate gate =
+        ref.read(companionProactiveTeachGateProvider);
+    gate.notePaused();
+    await Future<void>.delayed(kBanxueSignificantPause);
+    if (!mounted || state.isPlaying) return;
+    final int idx = state.activeLineIndex.clamp(0, state.lines.length - 1);
+    await _openBanxueTeach(state.lines[idx], force: false);
+  }
+
+  /// 精讲模式: silently record current subtitle ± nearby lines (no teach sheet).
+  Future<void> _enqueueJingjiangPauseMoment() async {
+    if (!state.hasLines) return;
+    final int idx =
+        state.activeLineIndex.clamp(0, state.lines.length - 1);
+    final PlayerSubtitleLine line = state.lines[idx];
+    final ImmersiveTutorLaunchContext launch =
+        ImmersiveTutorLaunchContext.fromSubtitleLine(
+      line: line,
+      episodeId: widget.episodeId,
+      allLines: state.lines,
+      nearbyRadius: ImmersiveTutorLaunchContext.defaultNearbyRadius,
+    );
+    if (launch.contextExcerpt.trim().isEmpty) return;
+    final CompanionTeachPolicy policy = ref.read(companionBallProvider).mode;
+    final bool queued = await enqueueJingjiangIfEnabled(
+      account: companionTeachAccount(),
+      materialType: launch.materialType,
+      materialId: launch.materialId,
+      excerpt: launch.contextExcerpt,
+      passage: launch.contextPassage,
+      chinese: launch.chinese,
+      timeSeconds: launch.timeSeconds,
+      policy: policy,
+    );
+    if (queued) {
+      ref.read(companionBallProvider.notifier).syncPendingFromStore();
     }
   }
 
@@ -7433,19 +7550,26 @@ class PadPortraitPlayerScreenState
     setState(() {
       state.selectLine(index);
     });
-    unawaited(
-      openImmersiveTutorOrGrammar(
+    unawaited(() async {
+      if (ref.read(companionBallProvider).mode.shouldProactiveTeach) {
+        await _openBanxueTeach(line, force: true);
+        return;
+      }
+      await _pauseVideoForTeach();
+      if (!mounted) return;
+      await openImmersiveTutorOrGrammar(
         context,
         ref,
         launch: ImmersiveTutorLaunchContext.fromSubtitleLine(
           line: line,
           episodeId: widget.episodeId,
           allLines: state.lines,
+          nearbyRadius: kBanxueNearbyRadius,
         ),
         episodeId: widget.episodeId,
         asSheet: true,
-      ),
-    );
+      );
+    }());
   }
 
   /// Attach lexicon / word-book marks onto in-memory cue models (no SRT sidecar).
@@ -7532,6 +7656,7 @@ class PadPortraitPlayerScreenState
     setState(() {
       _isFullscreenOpen = true;
     });
+    ref.read(companionBallProvider.notifier).setFullscreenSuppress(true);
     try {
       nextEpisodeId = await Navigator.of(context).push<String>(
         MaterialPageRoute<String>(
@@ -7632,6 +7757,7 @@ class PadPortraitPlayerScreenState
         setState(() {
           _isFullscreenOpen = false;
         });
+        ref.read(companionBallProvider.notifier).setFullscreenSuppress(false);
       }
     }
     if (!mounted ||
