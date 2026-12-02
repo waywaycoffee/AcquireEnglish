@@ -6,7 +6,7 @@
 |---|---:|---|---|---|
 | T-W1 中英夹杂 | 121 | 中文叙述为主、生词位带英文原词与释义标注 | 8 章 | `books_catalog.md` |
 | T-W2 纯英文 | 390 | ONLY ENGLISH（格式 C） | 6 章 | `english_books_catalog.md` |
-| **合计** | **511** | — | 3306 章 | `all_books_catalog.csv`（可筛选全量清单） |
+| **合计** | **511** | — | 3280 章 | `all_books_catalog.csv`（可筛选全量清单） |
 
 T-W1 按 `services/api/app/services/vocab_novel_prompts.py` 的规则生成：题材取自 `GENRES`（11 种），每部挂载一本现存词书。其中 **108 部为 CEFR 新规则稿**（分级 / 固定 8 章 / 每词跨 ≥7 章），**13 部仍为旧规则稿**（11 部已有任务包、待重写，见 `books_catalog.md` 末尾清单）。
 
