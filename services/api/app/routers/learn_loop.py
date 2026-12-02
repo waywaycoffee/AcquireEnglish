@@ -217,6 +217,11 @@ class BasicLessonIn(BaseModel):
         description="If true, also start a dh_guided_lesson session (consumes quota).",
     )
     mode: str = Field(default="simplex", max_length=16)
+    explain_style: str = Field(
+        default="zh_teacher",
+        max_length=32,
+        description="zh_teacher (中英夹杂) | en_teacher (English-only narration).",
+    )
 
 
 async def _tutor_memory_excerpt(
@@ -1530,6 +1535,7 @@ async def create_basic_lesson(
             assign_date=body.assign_date,
             force_regenerate=body.force_regenerate,
             with_tts=body.with_tts,
+            explain_style=body.explain_style,
         )
     except basic_lesson_svc.TodayLessonUnavailable as exc:
         raise HTTPException(503, "评测服务暂未开通或课程生成失败，请稍后重试") from exc

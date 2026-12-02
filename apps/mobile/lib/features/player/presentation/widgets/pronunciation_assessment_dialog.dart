@@ -96,8 +96,7 @@ class _PronunciationAssessmentDialogState
   String? _playingPath;
   List<double> _referenceWaveform = const <double>[];
   List<double> _recordingWaveform = const <double>[];
-  bool _highPrecisionMode = false;
-  bool _waveformExpanded = true;
+  bool _waveformExpanded = false;
 
   static const Color _originalColor = Color(0xFF93E7FF);
   static const Color _ownColor = Color(0xFFFFB878);
@@ -414,7 +413,7 @@ class _PronunciationAssessmentDialogState
         english: widget.target.text, userWavPath: path,
         createdAt: _takeCreatedAt ??= DateTime.now(),
         scorePercent: (_result?.suggestedScore ?? _result?.accuracy)?.round(),
-        professionalScore: _highPrecisionMode && _result != null,
+        professionalScore: false,
       ));
       ref.read(learningActivityProvider.notifier).recordShadowAttempt(
             sentenceKey: '$episode|$lineId',
@@ -727,8 +726,9 @@ class _PronunciationAssessmentDialogState
                 child: SafeArea(
                   child: Column(
                     children: <Widget>[
-                      const Spacer(),
+                      const Spacer(flex: 1),
                       Flexible(
+                        flex: 9,
                         child: Padding(
                           padding: sheetPadding,
                           child: Material(
@@ -744,10 +744,6 @@ class _PronunciationAssessmentDialogState
                                   _buildHeader(context),
                                   const SizedBox(height: 12),
                                   _buildReferenceBox(),
-                                  if (pronunciationScoringEnabled) ...<Widget>[
-                                    const SizedBox(height: 14),
-                                    _buildScoringModeToggle(),
-                                  ],
                                   const SizedBox(height: 16),
                                   _buildPrimaryActions(),
                                   if (_message != null) ...<Widget>[
@@ -873,38 +869,6 @@ class _PronunciationAssessmentDialogState
           ),
         ],
       ],
-    ),
-  );
-
-  Widget _buildScoringModeToggle() => DecoratedBox(
-    decoration: BoxDecoration(
-      color: AppDesignTokens.softGray,
-      borderRadius: BorderRadius.circular(24),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(4),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: _ModeChip(
-              label: '标准（免费）',
-              selected: !_highPrecisionMode,
-              onTap: _assessing || _recordingActive
-                  ? null
-                  : () => setState(() => _highPrecisionMode = false),
-            ),
-          ),
-          Expanded(
-            child: _ModeChip(
-              label: '专业（高精）',
-              selected: _highPrecisionMode,
-              onTap: _assessing || _recordingActive
-                  ? null
-                  : () => setState(() => _highPrecisionMode = true),
-            ),
-          ),
-        ],
-      ),
     ),
   );
 
@@ -1223,45 +1187,6 @@ class _PronunciationAssessmentDialogState
             ),
           ),
       ],
-    );
-  }
-}
-
-class _ModeChip extends StatelessWidget {
-  const _ModeChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppDesignTokens.appWhite : Colors.transparent,
-      borderRadius: BorderRadius.circular(20),
-      elevation: selected ? 1 : 0,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: selected
-                  ? AppDesignTokens.textPrimary
-                  : AppDesignTokens.textSecondary,
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

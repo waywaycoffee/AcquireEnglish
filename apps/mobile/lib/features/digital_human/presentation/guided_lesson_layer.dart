@@ -19,7 +19,10 @@ import '../../words/presentation/word_clip_launch.dart';
 import '../data/digital_human_catalog.dart';
 import '../data/guided_lesson_client.dart';
 import '../domain/coach_animation_timeline.dart';
+import '../domain/coach_explain_style.dart';
 import '../domain/guided_lesson.dart';
+import 'coach_explain_style_provider.dart';
+import 'guided_lesson_score_celebration.dart';
 import 'widgets/coach_avatar_stage.dart';
 
 /// Full-screen invoke layer for material-anchored digital-human lessons (PRD).
@@ -230,6 +233,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         .take(8)
         .toList(growable: false);
     final String context = widget.extraContext.trim();
+    final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
     try {
       final Map<String, dynamic> lesson = await _loop().createBasicLesson(
         materialType: mtype,
@@ -237,7 +241,11 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         words: words.isNotEmpty
             ? words
             : (mtype == 'word' && mid.isNotEmpty
-                ? <String>[mid]
+                ? mid
+                    .split(RegExp(r'[+,]'))
+                    .map((String w) => w.trim())
+                    .where((String w) => w.isNotEmpty)
+                    .toList(growable: false)
                 : const <String>[]),
         extraContext: context.isEmpty
             ? '素材 $mtype/$mid 的数字人精讲；请围绕真实学习内容出课，不要用与素材无关的通用套话。'
@@ -245,6 +253,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         forceRegenerate: false,
         withTts: true,
         startSession: false,
+        explainStyle: style.storageValue,
       );
       final String sid =
           '${lesson['script_id'] ?? lesson['lesson_id'] ?? ''}'.trim();
@@ -362,14 +371,24 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     }
   }
 
+  bool get _englishOnlyTeacher =>
+      !ref.read(coachExplainStyleProvider).speaksChinese;
+
   String _coachFeedbackLine(double score, {bool? passed}) {
+    final bool en = _englishOnlyTeacher;
     if (passed == true || score >= 85) {
-      return '老师听到了，说得很自然，我们继续下一段。';
+      return en
+          ? 'That sounded natural — nice work! Let’s keep going.'
+          : '老师听到了，说得很自然，我们继续下一段。';
     }
     if (score >= 70) {
-      return '不错，再跟老师多练一口就会更顺。';
+      return en
+          ? 'Good try! One more smooth pass and it’ll feel easy.'
+          : '不错，再跟老师多练一口就会更顺。';
     }
-    return '没关系，先听示范，再用自己的话说一遍。';
+    return en
+        ? 'No stress — listen to the model, then say it in your own voice.'
+        : '没关系，先听示范，再用自己的话说一遍。';
   }
 
   Future<void> _loadTodayAfterFinish() async {
@@ -410,6 +429,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   }
 
   String _ttsLanguageFor(String text) {
+    if (_englishOnlyTeacher) {
+      // Pure foreign path: keep device TTS on English even if a gloss leaks in.
+      return 'en-US';
+    }
     return RegExp(r'[\u4e00-\u9fff]').hasMatch(text) ? 'zh-CN' : 'en-US';
   }
 
@@ -555,20 +578,44 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       return;
     }
     setState(() => _state = DhGuideState.asking);
+    PronunciationAssessmentResult? scored;
     await showPronunciationAssessmentDialog(
       context,
       target: PronunciationAssessmentTarget.wordOnly(target),
       episodeId: 'dh:${_script?.scriptId ?? ''}:${seg.nodeId}',
       onResult: (PronunciationAssessmentResult result) {
-        final double score = result.suggestedScore ?? result.accuracy ?? 0;
-        final bool passed = score >= (q?.passScore ?? 80);
-        setState(() => _state = DhGuideState.feedback);
-        unawaited(_advance(score: score, passed: passed));
+        scored = result;
       },
     );
-    if (mounted && _state == DhGuideState.asking) {
-      setState(() => _state = DhGuideState.explaining);
+    if (!mounted) return;
+    final PronunciationAssessmentResult? result = scored;
+    if (result == null) {
+      if (_state == DhGuideState.asking) {
+        setState(() => _state = DhGuideState.explaining);
+      }
+      return;
     }
+    final double score = result.suggestedScore ?? result.accuracy ?? 0;
+    final bool passed = score >= (q?.passScore ?? 80);
+    final String line = _coachFeedbackLine(score, passed: passed);
+    setState(() {
+      _state = DhGuideState.feedback;
+      _lastScoreLabel = line;
+    });
+    final LearningSettingsState settings = ref.read(learningSettingsProvider);
+    final DigitalHumanPersona persona = settings.selectedDigitalHuman;
+    // Oral-class style: happy teacher voice + stars + SFX + big encourage dialog.
+    unawaited(_speakUtterance(line));
+    await showGuidedLessonScoreCelebration(
+      context,
+      score: score,
+      passed: passed,
+      teacherLine: line,
+      teacherAsset: persona.assetPath,
+    );
+    if (!mounted) return;
+    await _abortSpeech();
+    await _advance(score: score, passed: passed);
   }
 
   Future<void> _onDuplexSubmit() async {
@@ -778,9 +825,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       });
     }
     final Widget avatar = ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(16),
       child: SizedBox(
-        height: 220,
+        height: 108,
         width: double.infinity,
         child: CoachAvatarStage(
           pulse: _pulse,
@@ -803,228 +850,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         ),
       ),
     );
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-      children: <Widget>[
-        avatar,
-        const SizedBox(height: 12),
-        if (_degraded || _state == DhGuideState.degraded) ...<Widget>[
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(12),
-            margin: const EdgeInsets.only(bottom: 12),
-            decoration: BoxDecoration(
-              color: AppDesignTokens.appWhite,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppDesignTokens.borderGray),
-            ),
-            child: Text(
-              '老师正在用语音板书陪你练（视频暂未命中'
-              '${_playbackMode.isEmpty ? '' : ' · $_playbackMode'}）。全程请听我说、再开口。',
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 13,
-                height: 1.35,
-              ),
-            ),
-          ),
-        ],
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 220),
-          child: _LessonSceneCard(
-            key: ValueKey<String>(seg.nodeId),
-            segment: seg,
-            status: _speaking
-                ? '老师正在讲解'
-                : interactive
-                    ? '开口练习'
-                    : '听老师讲',
-            fallback: cue,
-          ),
-        ),
-        if (seg.board.isNotEmpty) ...<Widget>[
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: seg.board
-                .map(
-                  (String line) {
-                    final String lemma = _boardLemma(line);
-                    final bool clipable = lemma.isNotEmpty &&
-                        wordClipBadgeVisible(lemma);
-                    return Material(
-                      color: AppDesignTokens.appWhite,
-                      borderRadius: BorderRadius.circular(999),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(999),
-                        onTap: clipable
-                            ? () => unawaited(
-                                  launchWordClipForCard(
-                                    context,
-                                    ref,
-                                    word: lemma,
-                                  ),
-                                )
-                            : null,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(999),
-                            border: Border.all(
-                              color: AppDesignTokens.borderGray,
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Text(
-                                line,
-                                style: TextStyle(
-                                  color: AppDesignTokens.textSecondary,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              if (clipable) ...<Widget>[
-                                const SizedBox(width: 4),
-                                Icon(
-                                  Icons.movie_filter_outlined,
-                                  size: 14,
-                                  color: AppDesignTokens.brandTeal,
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                )
-                .toList(growable: false),
-          ),
-        ],
-        if (_clipWordHint.isNotEmpty &&
-            wordClipBadgeVisible(_clipWordHint)) ...<Widget>[
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: () => unawaited(
-              launchWordClipForCard(
-                context,
-                ref,
-                word: _clipWordHint,
-              ),
-            ),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppDesignTokens.brandTeal,
-              side: BorderSide(color: AppDesignTokens.borderGray),
-              backgroundColor: AppDesignTokens.appWhite,
-              padding: const EdgeInsets.symmetric(vertical: 12),
-            ),
-            icon: const Icon(Icons.movie_filter_outlined),
-            label: Text('看影视例句 · $_clipWordHint'),
-          ),
-        ],
-        if (_lastScoreLabel != null) ...<Widget>[
-          const SizedBox(height: 12),
-          Text(
-            _lastScoreLabel!,
-            style: TextStyle(
-              color: AppDesignTokens.brandGreenDark,
-              fontWeight: FontWeight.w700,
-              height: 1.35,
-            ),
-          ),
-        ],
-        if (_pullbackHint.isNotEmpty) ...<Widget>[
-          const SizedBox(height: 8),
-          Text(
-            _pullbackHint,
-            style: TextStyle(
-              color: AppDesignTokens.orange,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-        if (interactive) ...<Widget>[
-          const SizedBox(height: 18),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-            decoration: BoxDecoration(
-              color: AppDesignTokens.appWhite,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: AppDesignTokens.navAccent.withValues(alpha: 0.35),
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  '轮到你了',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: AppDesignTokens.navAccent,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  cue,
-                  style: TextStyle(
-                    fontSize: 16,
-                    height: 1.4,
-                    fontWeight: FontWeight.w700,
-                    color: AppDesignTokens.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '这不是试卷，像上课一样开口回应老师即可。',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppDesignTokens.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-        const SizedBox(height: 18),
-        OutlinedButton.icon(
-          onPressed: _speaking
-              ? null
-              : () => unawaited(_speakNarration(chain: false)),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppDesignTokens.textPrimary,
-            side: BorderSide(color: AppDesignTokens.borderGray),
-            padding: const EdgeInsets.symmetric(vertical: 12),
-          ),
-          icon: Icon(
-            _speaking ? Icons.volume_up_rounded : Icons.hearing_rounded,
-          ),
-          label: Text(_speaking ? '老师正说…' : '再听老师说一遍'),
-        ),
-        const SizedBox(height: 10),
-        if (seg.demoText.isNotEmpty && seg.demoText != seg.narration)
-          OutlinedButton.icon(
-            onPressed: _speaking ? null : () => unawaited(_speakDemo()),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppDesignTokens.textPrimary,
-              side: BorderSide(color: AppDesignTokens.borderGray),
-              padding: const EdgeInsets.symmetric(vertical: 12),
-            ),
-            icon: const Icon(Icons.record_voice_over_outlined),
-            label: const Text('听示范句'),
-          ),
-        if (seg.demoText.isNotEmpty && seg.demoText != seg.narration)
-          const SizedBox(height: 10),
-        if (interactive)
-          FilledButton.icon(
+
+    final Widget primaryCta = interactive
+        ? FilledButton.icon(
             onPressed: _speaking ? null : () => unawaited(_onPractice()),
             style: FilledButton.styleFrom(
               backgroundColor: AppDesignTokens.brandGreen,
@@ -1036,8 +864,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
               seg.kind == 'shadow' ? '开口跟老师说' : '开口回应老师',
             ),
           )
-        else
-          FilledButton.icon(
+        : FilledButton.icon(
             onPressed: () => unawaited(_advance()),
             style: FilledButton.styleFrom(
               backgroundColor: AppDesignTokens.brandGreen,
@@ -1045,26 +872,284 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
             icon: const Icon(Icons.arrow_forward_rounded),
-            label: const Text('继续听下一段'),
+            label: const Text('继续'),
+          );
+
+    return Column(
+      children: <Widget>[
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            children: <Widget>[
+              avatar,
+              const SizedBox(height: 8),
+              if (_degraded || _state == DhGuideState.degraded) ...<Widget>[
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(10),
+                  margin: const EdgeInsets.only(bottom: 8),
+                  decoration: BoxDecoration(
+                    color: AppDesignTokens.appWhite,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: AppDesignTokens.borderGray),
+                  ),
+                  child: Text(
+                    '老师正在用语音板书陪你练（视频暂未命中'
+                    '${_playbackMode.isEmpty ? '' : ' · $_playbackMode'}）。全程请听我说、再开口。',
+                    style: TextStyle(
+                      color: AppDesignTokens.textSecondary,
+                      fontSize: 12,
+                      height: 1.3,
+                    ),
+                  ),
+                ),
+              ],
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 220),
+                child: _LessonSceneCard(
+                  key: ValueKey<String>(seg.nodeId),
+                  segment: seg,
+                  status: _speaking
+                      ? '老师正在讲解'
+                      : interactive
+                          ? '开口练习'
+                          : '听老师讲',
+                  fallback: cue,
+                ),
+              ),
+              if (seg.board.isNotEmpty) ...<Widget>[
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: seg.board
+                      .map(
+                        (String line) {
+                          final String lemma = _boardLemma(line);
+                          final bool clipable = lemma.isNotEmpty &&
+                              wordClipBadgeVisible(lemma);
+                          return Material(
+                            color: AppDesignTokens.appWhite,
+                            borderRadius: BorderRadius.circular(999),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(999),
+                              onTap: clipable
+                                  ? () => unawaited(
+                                        launchWordClipForCard(
+                                          context,
+                                          ref,
+                                          word: lemma,
+                                        ),
+                                      )
+                                  : null,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 9,
+                                  vertical: 5,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(999),
+                                  border: Border.all(
+                                    color: AppDesignTokens.borderGray,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: <Widget>[
+                                    Text(
+                                      line,
+                                      style: TextStyle(
+                                        color: AppDesignTokens.textSecondary,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    if (clipable) ...<Widget>[
+                                      const SizedBox(width: 4),
+                                      Icon(
+                                        Icons.movie_filter_outlined,
+                                        size: 13,
+                                        color: AppDesignTokens.brandTeal,
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      )
+                      .toList(growable: false),
+                ),
+              ],
+              if (_clipWordHint.isNotEmpty &&
+                  wordClipBadgeVisible(_clipWordHint)) ...<Widget>[
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: () => unawaited(
+                    launchWordClipForCard(
+                      context,
+                      ref,
+                      word: _clipWordHint,
+                    ),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppDesignTokens.brandTeal,
+                    side: BorderSide(color: AppDesignTokens.borderGray),
+                    backgroundColor: AppDesignTokens.appWhite,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                  ),
+                  icon: const Icon(Icons.movie_filter_outlined, size: 18),
+                  label: Text('看影视例句 · $_clipWordHint'),
+                ),
+              ],
+              if (_lastScoreLabel != null) ...<Widget>[
+                const SizedBox(height: 8),
+                Text(
+                  _lastScoreLabel!,
+                  style: TextStyle(
+                    color: AppDesignTokens.brandGreenDark,
+                    fontWeight: FontWeight.w700,
+                    height: 1.35,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
+              if (_pullbackHint.isNotEmpty) ...<Widget>[
+                const SizedBox(height: 6),
+                Text(
+                  _pullbackHint,
+                  style: TextStyle(
+                    color: AppDesignTokens.orange,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
+              if (interactive) ...<Widget>[
+                const SizedBox(height: 10),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                  decoration: BoxDecoration(
+                    color: AppDesignTokens.appWhite,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: AppDesignTokens.navAccent.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        '轮到你了',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.navAccent,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        cue,
+                        style: TextStyle(
+                          fontSize: 15,
+                          height: 1.35,
+                          fontWeight: FontWeight.w700,
+                          color: AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              if (widget.mode == 'duplex') ...<Widget>[
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _duplexInput,
+                  decoration: InputDecoration(
+                    labelText: '课中插话（仍围绕本课）',
+                    hintText: '用口语问老师一句与当前素材相关的话',
+                    filled: true,
+                    fillColor: AppDesignTokens.appWhite,
+                  ),
+                  onSubmitted: (_) => unawaited(_onDuplexSubmit()),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  onPressed: () => unawaited(_onDuplexSubmit()),
+                  child: const Text('跟老师说这句'),
+                ),
+              ],
+            ],
           ),
-        if (widget.mode == 'duplex') ...<Widget>[
-          const SizedBox(height: 16),
-          TextField(
-            controller: _duplexInput,
-            decoration: InputDecoration(
-              labelText: '课中插话（仍围绕本课）',
-              hintText: '用口语问老师一句与当前素材相关的话',
-              filled: true,
-              fillColor: AppDesignTokens.appWhite,
+        ),
+        // Sticky action bar — keep stop / continue visible without scrolling.
+        Material(
+          color: AppDesignTokens.softWhite,
+          elevation: 6,
+          shadowColor: Colors.black38,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: _speaking
+                            ? () => unawaited(_abortSpeech())
+                            : () => unawaited(_speakNarration(chain: false)),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: _speaking
+                              ? AppDesignTokens.dangerText
+                              : AppDesignTokens.textPrimary,
+                          side: BorderSide(
+                            color: _speaking
+                                ? AppDesignTokens.dangerText
+                                    .withValues(alpha: 0.55)
+                                : AppDesignTokens.borderGray,
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 11),
+                        ),
+                        icon: Icon(
+                          _speaking
+                              ? Icons.stop_circle_outlined
+                              : Icons.hearing_rounded,
+                        ),
+                        label: Text(_speaking ? '老师停下' : '再听老师说'),
+                      ),
+                    ),
+                    if (seg.demoText.isNotEmpty &&
+                        seg.demoText != seg.narration) ...<Widget>[
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: _speaking
+                              ? null
+                              : () => unawaited(_speakDemo()),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppDesignTokens.textPrimary,
+                            side: BorderSide(
+                              color: AppDesignTokens.borderGray,
+                            ),
+                            padding:
+                                const EdgeInsets.symmetric(vertical: 11),
+                          ),
+                          icon: const Icon(Icons.record_voice_over_outlined),
+                          label: const Text('听示范句'),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 8),
+                primaryCta,
+              ],
             ),
-            onSubmitted: (_) => unawaited(_onDuplexSubmit()),
           ),
-          const SizedBox(height: 8),
-          OutlinedButton(
-            onPressed: () => unawaited(_onDuplexSubmit()),
-            child: const Text('跟老师说这句'),
-          ),
-        ],
+        ),
       ],
     );
   }
@@ -1097,55 +1182,57 @@ class _LessonSceneCard extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: <Color>[Color(0xFF183D45), Color(0xFF10232C)],
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(22),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Wrap(
-              spacing: 12,
-              runSpacing: 6,
+              spacing: 10,
+              runSpacing: 4,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: <Widget>[
-                Icon(icon, color: accent, size: 22),
-                Text(label, style: TextStyle(color: accent, fontSize: 14)),
+                Icon(icon, color: accent, size: 18),
+                Text(label, style: TextStyle(color: accent, fontSize: 13)),
                 Text(
                   status,
-                  style: const TextStyle(color: Colors.white70, fontSize: 13),
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
                 ),
               ],
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 8),
             Text(
               segment.title.isEmpty ? label : segment.title,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 25,
+                fontSize: 20,
                 height: 1.18,
                 fontWeight: FontWeight.w800,
               ),
             ),
             if (segment.demoText.trim().isNotEmpty) ...<Widget>[
-              const SizedBox(height: 16),
+              const SizedBox(height: 10),
               Text(
                 segment.demoText,
                 style: TextStyle(
                   color: accent,
-                  fontSize: 22,
-                  height: 1.3,
+                  fontSize: 18,
+                  height: 1.28,
                   fontWeight: FontWeight.w700,
                 ),
               ),
             ],
-            const SizedBox(height: 14),
+            const SizedBox(height: 8),
             Text(
               segment.narration.isEmpty ? fallback : segment.narration,
+              maxLines: 6,
+              overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 color: Color(0xFFDFE9EB),
-                fontSize: 16,
-                height: 1.5,
+                fontSize: 14,
+                height: 1.4,
               ),
             ),
           ],

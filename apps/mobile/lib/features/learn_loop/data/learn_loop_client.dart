@@ -425,6 +425,8 @@ class LearnLoopClient {
     bool forceRegenerate = false,
     bool withTts = true,
     bool startSession = false,
+    /// `zh_teacher` | `en_teacher` — drives bilingual vs English-only narration.
+    String explainStyle = '',
   }) async {
     final Response<dynamic> response = await _dio.post<dynamic>(
       Uri.parse(_apiBaseUrl).resolve('api/learn-loop/lessons/basic').toString(),
@@ -434,6 +436,7 @@ class LearnLoopClient {
         if (words.isNotEmpty) 'words': words,
         if (level.isNotEmpty) 'level': level,
         if (extraContext.isNotEmpty) 'extra_context': extraContext,
+        if (explainStyle.trim().isNotEmpty) 'explain_style': explainStyle.trim(),
         'force_regenerate': forceRegenerate,
         'with_tts': withTts,
         'start_session': startSession,

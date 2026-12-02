@@ -155,14 +155,30 @@ class _AiTutorPhotoChatScreenState
   }
 
   Future<void> _startEtymology() async {
-    final String word =
-        _saved.isNotEmpty ? _saved.first : (_labels.isNotEmpty ? _labels.first.word : 'library');
+    final List<String> words = (_saved.isNotEmpty
+            ? _saved.toList(growable: false)
+            : _labels
+                .map((SceneWordLabel l) => l.word)
+                .where((String w) => w.trim().isNotEmpty)
+                .take(8)
+                .toList(growable: false))
+        .map((String w) => w.trim())
+        .where((String w) => w.isNotEmpty)
+        .toList(growable: false);
+    final List<String> focus =
+        words.isEmpty ? <String>['library'] : words;
+    final String joined = focus.join(', ');
+    final String materialId = focus.join('+');
+    final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
     await showGuidedLessonLayer(
       context,
       materialType: 'word',
-      materialId: word,
-      words: <String>[word],
-      extraContext: '拍照识物词精讲：$word。结合眼前场景讲解词源/用法，并给一句可跟读例句。',
+      materialId: materialId,
+      words: focus,
+      extraContext:
+          '拍照识物词精讲，保留词：$joined。请覆盖全部保留词（不要只讲其中一个），'
+          '结合眼前场景讲词根/用法，并各给一句可跟读例句。'
+          '讲解风格：${style.speaksChinese ? '中教·中英夹杂' : '纯外教·English only'}。',
     );
   }
 
@@ -632,22 +648,22 @@ class _AiTutorPhotoChatScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                     child: Image.asset(
                       persona.assetPath,
-                      width: 96,
-                      height: 112,
+                      width: 64,
+                      height: 76,
                       fit: BoxFit.cover,
                       errorBuilder: (BuildContext context, Object error,
                           StackTrace? st) {
                         return Container(
-                          width: 96,
-                          height: 112,
+                          width: 64,
+                          height: 76,
                           color: AppDesignTokens.navAccentSoft,
                           child: Icon(
                             Icons.person,
                             color: AppDesignTokens.navAccent,
-                            size: 36,
+                            size: 28,
                           ),
                         );
                       },

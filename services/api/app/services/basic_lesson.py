@@ -52,15 +52,15 @@ _SCENE_SCHEMA = {
     },
 }
 
-_PROMPT = """你是爱快英语「每天一节课」伴学的课件编排器。根据给定素材与目标词，生成一节正式课堂课件。
+_PROMPT_ZH = """你是爱快英语「每天一节课」伴学的课件编排器。根据给定素材与目标词，生成一节正式课堂课件。
 
 # 硬性约束
 1. 只输出 JSON，不要 Markdown 围栏或闲聊。
 2. scene_list 含 4–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_choice / summary。
 3. lecture：讲解（mic_state 必须 off）；quiz_spoken：跟读或口头回答（mic_state 必须 on）；quiz_choice：轻提问（mic_state 建议 on）。
 4. 从素材中选一个可练习的情境，以一条英文例句开场。只有标题时，把补充例句标成练习示例，不引用假想的原文。
-5. 场景依次完成引入、示范、跟读、替换练习与小结。每幕集中讲一个用法，title 写具体知识点，旁白用简洁中文，英文例句适合出声读。
-6. 尽量把目标词嵌入情境和练习中，重点词写入 board，并在 demo_text 或 reference 中展示用法。不要堆叠单词清单与释义。
+5. 场景依次完成引入、示范、跟读、替换练习与小结。每幕集中讲一个用法，title 写具体知识点，旁白用简洁中文（可夹英文词/例句），英文例句适合出声读。
+6. target_words 里列出的每一个词都要在本课出现（讲解或练习至少一次），禁止只围着第一个词讲。重点词写入 board，并在 demo_text 或 reference 中展示用法。
 7. quiz_spoken 只测有明确英文参考句的跟读或替换，reference 填实际要说的英文，不用中文翻译代替。
 8. 额外提供 vocab（本节生词，含简短中文 gloss）与 notes（课堂笔记要点，一句中文）。无音标也可。
 
@@ -102,6 +102,81 @@ _PROMPT = """你是爱快英语「每天一节课」伴学的课件编排器。�
   ]
 }}
 """
+
+_PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure foreign teacher (English-only).
+
+# Hard rules
+1. Output JSON only. No markdown fences or chatter.
+2. scene_list has 4–8 scenes; types only lecture / quiz_spoken / quiz_choice / summary.
+3. lecture: explain (mic_state off); quiz_spoken: shadowing or spoken answer (mic_state on).
+4. Ground the lesson in the given scene/material. Start from a natural English example.
+5. Scene flow: introduce → model → shadow → substitution → summary. Titles are concrete teaching points.
+6. Narration MUST be English only — no Chinese characters in narration / title / goal / question.prompt. On-screen board lines MAY include a short Chinese gloss in parentheses (e.g. "tree (树)").
+7. Cover EVERY word in target_words at least once across the lesson. Do NOT teach only the first word.
+8. quiz_spoken reference must be the exact English the learner should say.
+9. Also provide vocab (word + short Chinese gloss) and notes (one English tip each).
+
+# Output shape
+{{
+  "title": "Lesson title in English",
+  "goal": "One-sentence English learning goal",
+  "vocab": [
+    {{"word": "tree", "gloss": "树", "phonetic": ""}}
+  ],
+  "notes": [
+    {{"text": "Stretch the vowel in tree: /tri:/"}}
+  ],
+  "scene_list": [
+    {{
+      "id": "s1",
+      "type": "lecture",
+      "mic_state": "off",
+      "title": "Meet the word",
+      "narration": "Look at this tree in front of you. Tree is a countable noun.",
+      "board": ["tree (树)", "a tree / two trees"],
+      "demo_text": "There is a big tree in front of me."
+    }},
+    {{
+      "id": "s2",
+      "type": "quiz_spoken",
+      "mic_state": "on",
+      "title": "Shadow the line",
+      "narration": "Now you say it with me.",
+      "board": ["Shadow ≥ 80"],
+      "demo_text": "There is a big tree in front of me.",
+      "question": {{
+        "prompt": "Say this sentence",
+        "reference": "There is a big tree in front of me.",
+        "score_mode": "pronunciation",
+        "pass_score": 80
+      }}
+    }}
+  ]
+}}
+"""
+
+# Backward-compatible alias
+_PROMPT = _PROMPT_ZH
+
+
+def _normalize_explain_style(raw: str | None) -> str:
+    text = (raw or "").strip().lower().replace("-", "_")
+    if text in {"en", "en_teacher", "native", "native_teacher", "foreign"}:
+        return "en_teacher"
+    return "zh_teacher"
+
+
+def _prompt_for_style(style: str) -> str:
+    return _PROMPT_EN if style == "en_teacher" else _PROMPT_ZH
+
+
+def _cache_material_id(material_id: str, explain_style: str) -> str:
+    """Keep zh/en lesson caches distinct without a schema migration."""
+    mid = (material_id or "today_basic").strip()[:100] or "today_basic"
+    style = _normalize_explain_style(explain_style)
+    suffix = "en" if style == "en_teacher" else "zh"
+    out = f"{mid}__{suffix}"
+    return out[:120]
 
 
 def _today() -> str:
@@ -328,23 +403,99 @@ def _fallback_scenes(
     material_type: str,
     material_id: str,
     words: list[str],
+    explain_style: str = "zh_teacher",
 ) -> list[dict[str, Any]]:
     mid = (material_id or "today").strip() or "today"
-    label = mid.replace("_", " ")
-    focus = words[0] if words else label
-    example = f"It turns out that {focus} matters." if "turn" in mid else (
-        f"I use '{focus}' in daily English."
+    label = mid.replace("_", " ").replace("+", ", ")
+    focus_words = words[:6] if words else [label.split(",")[0].strip() or "word"]
+    focus = focus_words[0]
+    joined = ", ".join(focus_words)
+    example = (
+        f"Remember the word '{focus}' and use it today."
+        if material_type == "word"
+        else (
+            f"It turns out that {focus} matters."
+            if "turn" in mid
+            else f"I use '{focus}' in daily English."
+        )
     )
-    if material_type == "word":
-        example = f"Remember the word '{focus}' and use it today."
-    board = [f"{focus} · 今日焦点"] + [w for w in words[:4] if w != focus]
+    style = _normalize_explain_style(explain_style)
+    if style == "en_teacher":
+        board = [f"{w}" for w in focus_words[:4]]
+        return [
+            {
+                "id": "s1",
+                "type": "lecture",
+                "mic_state": "off",
+                "title": f"Today we learn: {joined}",
+                "narration": (
+                    f"Look at these words from your photo: {joined}. "
+                    f"Let's start with {focus}."
+                ),
+                "board": board,
+                "demo_text": example,
+            },
+            {
+                "id": "s2",
+                "type": "quiz_spoken",
+                "mic_state": "on",
+                "title": "Shadow the line",
+                "narration": "Say this sentence after me.",
+                "board": ["Shadow ≥ 80"],
+                "demo_text": example,
+                "question": {
+                    "prompt": "Say this sentence",
+                    "reference": example,
+                    "score_mode": "pronunciation",
+                    "pass_score": 80,
+                },
+            },
+            {
+                "id": "s3",
+                "type": "lecture",
+                "mic_state": "off",
+                "title": "Use more words from the photo",
+                "narration": (
+                    f"Now bring in the other words: {joined}. "
+                    "Make one natural sentence."
+                ),
+                "board": [f"Use {joined}"],
+                "demo_text": f"Today I practiced {joined}.",
+            },
+            {
+                "id": "s4",
+                "type": "quiz_spoken",
+                "mic_state": "on",
+                "title": "Your turn",
+                "narration": "Now you say a sentence with today's words.",
+                "board": ["Speak and continue"],
+                "demo_text": f"Today I practiced {focus}.",
+                "question": {
+                    "prompt": f"Say one sentence with {focus}",
+                    "reference": f"Today I practiced {focus}.",
+                    "score_mode": "pronunciation",
+                    "pass_score": 70,
+                },
+            },
+            {
+                "id": "s5",
+                "type": "lecture",
+                "mic_state": "off",
+                "title": "Wrap-up",
+                "narration": f"Great work with {joined}. See you in the next lesson.",
+                "board": board[:3],
+                "demo_text": "",
+            },
+        ]
+
+    board = [f"{focus} · 今日焦点"] + [w for w in focus_words[1:4]]
     return [
         {
             "id": "s1",
             "type": "lecture",
             "mic_state": "off",
             "title": "认识今日焦点",
-            "narration": f"今天的基础课围绕「{label}」。先听懂用法，再开口跟读。",
+            "narration": f"今天的基础课围绕「{joined}」。先听懂用法，再开口跟读。",
             "board": board,
             "demo_text": example,
         },
@@ -368,7 +519,7 @@ def _fallback_scenes(
             "type": "lecture",
             "mic_state": "off",
             "title": "换个说法",
-            "narration": f"把「{focus}」放进你自己的生活场景里说一遍，先听示范。",
+            "narration": f"把「{joined}」放进你自己的生活场景里说一遍，先听示范。",
             "board": [f"用 {focus} 造一句"],
             "demo_text": f"Today I practiced {focus}.",
         },
@@ -392,7 +543,7 @@ def _fallback_scenes(
             "type": "lecture",
             "mic_state": "off",
             "title": "小结",
-            "narration": f"记住「{label}」的核心用法，明天基础课我们继续巩固。",
+            "narration": f"记住「{joined}」的核心用法，明天基础课我们继续巩固。",
             "board": board[:3],
             "demo_text": "",
         },
@@ -630,15 +781,30 @@ async def _generate_content(
     words: list[str],
     level: str,
     extra_context: str,
+    explain_style: str = "zh_teacher",
 ) -> tuple[dict[str, Any] | None, str]:
+    style = _normalize_explain_style(explain_style)
+    system_prompt = _prompt_for_style(style)
+    cover = (
+        "Cover EVERY item in target_words across the lesson; do not teach only the first word. "
+        if style == "en_teacher"
+        else "必须覆盖 target_words 中的每一个词，禁止只围着第一个词讲。"
+    )
     user_msg = (
         f"material_type={material_type}\n"
         f"material_id={material_id}\n"
         f"level={level or 'zhongkao'}\n"
+        f"explain_style={style}\n"
         f"target_words={json.dumps(words, ensure_ascii=False)}\n"
         f"extra={extra_context[:1600]}\n"
-        "请生成今日基础课 scene_list。"
-        "内容必须紧扣 extra / target_words，禁止输出与素材无关的通用套话。"
+        + (
+            "Generate today's basic-lesson scene_list. "
+            "Stay grounded in extra / target_words; no generic filler. "
+            if style == "en_teacher"
+            else "请生成今日基础课 scene_list。"
+            "内容必须紧扣 extra / target_words，禁止输出与素材无关的通用套话。"
+        )
+        + cover
     )
     deeptutor_lesson = await _generate_via_deeptutor(user_msg)
     if deeptutor_lesson is not None:
@@ -646,9 +812,9 @@ async def _generate_content(
 
     if settings.tutor_ollama_base_url:
         local_prompt = (
-            _PROMPT
-            + "\n按 JSON Schema 输出。quiz_spoken 的 demo_text 必须是学员要跟读的英文。"
-            + "用 summary 作为最后一幕。"
+            system_prompt
+            + "\nOutput JSON Schema compliant scenes. quiz_spoken demo_text must be English for shadowing."
+            + " Use summary as the last scene."
         )
         content = await tutor_local_model.generate_json(local_prompt, user_msg, schema=_SCENE_SCHEMA)
         try:
@@ -679,7 +845,7 @@ async def _generate_content(
                     "max_tokens": 1800,
                     "response_format": {"type": "json_object"},
                     "messages": [
-                        {"role": "system", "content": _PROMPT},
+                        {"role": "system", "content": system_prompt},
                         {"role": "user", "content": user_msg},
                     ],
                 },
@@ -762,18 +928,23 @@ async def generate_basic_lesson(
     assign_date: str | None = None,
     force_regenerate: bool = False,
     with_tts: bool = True,
+    explain_style: str = "zh_teacher",
 ) -> dict[str, Any]:
     day = parse_assign_date(assign_date)
     mtype = (material_type or "chunk").strip()[:40] or "chunk"
     mid = (material_id or "today_basic").strip()[:120] or "today_basic"
+    style = _normalize_explain_style(explain_style)
+    cache_mid = _cache_material_id(mid, style)
     word_list = _norm_words(words)
     if mid and mid not in word_list and re.search(r"[a-zA-Z]", mid):
         # Use material id tokens as soft focus when client sent no words.
-        token = re.sub(r"[^a-zA-Z'-]+", " ", mid).strip().lower()
-        for part in token.split():
+        token = re.sub(r"[^a-zA-Z'+-]+", " ", mid).strip().lower()
+        for part in token.replace("+", " ").replace("__", " ").split():
+            if part in {"en", "zh"}:
+                continue
             if part not in word_list and len(part) >= 2:
                 word_list.append(part)
-            if len(word_list) >= 6:
+            if len(word_list) >= 8:
                 break
 
     # Strict types must never silently serve LLM-fallback templates or cache them.
@@ -784,7 +955,7 @@ async def generate_basic_lesson(
             user_id=user_id,
             assign_date=day,
             material_type=mtype,
-            material_id=mid,
+            material_id=cache_mid,
         )
         if cached and cached.get("script") and (
             not strict_generation or cached.get("source") != "fallback"
@@ -811,6 +982,7 @@ async def generate_basic_lesson(
                 "assign_date": day,
                 "material_type": mtype,
                 "material_id": mid,
+                "explain_style": style,
                 "script": script,
                 "scene_list": scenes,
                 "words": words_cached,
@@ -827,20 +999,34 @@ async def generate_basic_lesson(
         words=word_list,
         level=level,
         extra_context=extra_context,
+        explain_style=style,
     )
     if llm_payload is None:
         if strict_generation:
             raise TodayLessonUnavailable
         source = "fallback"
-        llm_payload = {
-            "title": f"今日基础课 · {mid}",
-            "goal": f"能听懂并跟读「{mid}」相关例句",
-            "scene_list": _fallback_scenes(
-                material_type=mtype,
-                material_id=mid,
-                words=word_list,
-            ),
-        }
+        if style == "en_teacher":
+            llm_payload = {
+                "title": f"Photo words · {mid}",
+                "goal": f"Understand and shadow lines with {', '.join(word_list) or mid}",
+                "scene_list": _fallback_scenes(
+                    material_type=mtype,
+                    material_id=mid,
+                    words=word_list,
+                    explain_style=style,
+                ),
+            }
+        else:
+            llm_payload = {
+                "title": f"今日基础课 · {mid}",
+                "goal": f"能听懂并跟读「{mid}」相关例句",
+                "scene_list": _fallback_scenes(
+                    material_type=mtype,
+                    material_id=mid,
+                    words=word_list,
+                    explain_style=style,
+                ),
+            }
 
     lesson_id = f"basic_{uuid.uuid4().hex[:16]}"
     script = adapt_scenes_to_dh_script(
@@ -853,6 +1039,7 @@ async def generate_basic_lesson(
         source=source,
         goal=str(llm_payload.get("goal") or ""),
     )
+    script["explain_style"] = style
 
     if with_tts:
         # The player can synthesize missing audio per scene. Don't hold the
@@ -884,7 +1071,7 @@ async def generate_basic_lesson(
         user_id=user_id,
         assign_date=day,
         material_type=mtype,
-        material_id=mid,
+        material_id=cache_mid,
         title=str(script.get("title") or "今日基础课"),
         script=script,
         scene_list=scenes_saved,
@@ -898,6 +1085,7 @@ async def generate_basic_lesson(
         "assign_date": day,
         "material_type": mtype,
         "material_id": mid,
+        "explain_style": style,
         "script": script,
         "scene_list": saved.get("scene_list") or [],
         "words": word_list,
