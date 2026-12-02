@@ -143,7 +143,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
             ),
             const SizedBox(height: 6),
             Text(
-              'AI 生成的真实口语课堂 · 左内容舞台 · 右数字人与出镜',
+              'AI 生成口语课 · 外教回放舞台 · 课件 / 词汇 / 笔记',
               style: TextStyle(
                 color: AppDesignTokens.textSecondary,
                 fontSize: 14,

@@ -52,6 +52,65 @@ void main() {
     expect(live.title, '咖啡店点单');
     expect(live.id, isNot(sampleFilmBorrowLesson.id));
     expect(live.scenes.length, greaterThanOrEqualTo(3));
+    expect(live.vocab.map((LiveclassVocabItem v) => v.word), contains('latte'));
+    expect(live.notes, isNotEmpty);
+    expect(live.focusSentenceEn, contains('latte'));
+  });
+
+  test('tryFromGeneratedPayload prefers ECS replay vocab/notes', () {
+    final LiveclassLesson? live = LiveclassLesson.tryFromGeneratedPayload(
+      <String, dynamic>{
+        'lesson_id': 'basic_replay',
+        'title': '咖啡店点单',
+        'source': 'deeptutor',
+        'words': <String>['order'],
+        'replay': <String, dynamic>{
+          'unit_label': 'Unit 3 Cafe',
+          'focus_sentence_en': "I'd like a latte, please.",
+          'focus_board': <String>['coffee', 'milk', 'apple'],
+          'vocab': <Map<String, String>>[
+            <String, String>{
+              'word': 'latte',
+              'gloss': '拿铁咖啡',
+              'phonetic': "/ˈlɑːteɪ/",
+            },
+          ],
+          'notes': <Map<String, String>>[
+            <String, String>{
+              'timestamp': '12:08',
+              'text': "点单句型：I'd like a ..., please.",
+            },
+          ],
+          'duration_hint_sec': 1680,
+        },
+        'scene_list': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'type': 'lecture',
+            'title': '点单',
+            'narration': '先学点单。',
+            'demo_text': "I'd like a latte, please.",
+          },
+          <String, dynamic>{
+            'type': 'quiz_spoken',
+            'title': '跟读',
+            'narration': '跟读。',
+            'demo_text': "I'd like a latte, please.",
+          },
+          <String, dynamic>{
+            'type': 'summary',
+            'title': '小结',
+            'narration': '完成。',
+          },
+        ],
+      },
+    );
+    expect(live, isNotNull);
+    expect(live!.unitLabel, 'Unit 3 Cafe');
+    expect(live.vocab.first.word, 'latte');
+    expect(live.vocab.first.gloss, '拿铁咖啡');
+    expect(live.notes.first.timestamp, '12:08');
+    expect(live.durationSec, 1680);
+    expect(live.tokenizeSentence(live.focusSentenceEn), contains('latte'));
   });
 
   test('fromGeneratedPayload throws when scenes empty', () {

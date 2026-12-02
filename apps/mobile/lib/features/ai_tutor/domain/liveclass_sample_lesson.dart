@@ -1,4 +1,4 @@
-/// Live-class player model (design-confirmed dialogue classroom).
+/// Live-class / K12 replay player model.
 ///
 /// Board images are classroom blackboard stills inside the chat stream —
 /// never deep-link back into the original film/novel player.
@@ -9,6 +9,14 @@ class LiveclassLesson {
     required this.sourceLabel,
     required this.boardKind,
     required this.scenes,
+    this.vocab = const <LiveclassVocabItem>[],
+    this.notes = const <LiveclassNoteItem>[],
+    this.focusSentenceEn = '',
+    this.focusBoard = const <String>[],
+    this.unitLabel = '',
+    this.goal = '',
+    this.durationSec = 0,
+    this.teacherLabel = '外教 · Emma',
   });
 
   final String id;
@@ -21,7 +29,50 @@ class LiveclassLesson {
   final String boardKind;
   final List<LiveclassScene> scenes;
 
+  /// K12「词汇卡片」tab — from ECS `replay.vocab` / `words`.
+  final List<LiveclassVocabItem> vocab;
+
+  /// K12「课堂笔记」tab — from ECS `replay.notes` or derived scenes.
+  final List<LiveclassNoteItem> notes;
+
+  /// Primary courseware sentence (clickable words).
+  final String focusSentenceEn;
+  final List<String> focusBoard;
+  final String unitLabel;
+  final String goal;
+  final int durationSec;
+  final String teacherLabel;
+
   bool get isNovelBoard => boardKind == 'novel';
+
+  String get durationLabel {
+    if (durationSec <= 0) {
+      final int hint = scenes.isEmpty ? 180 : (180 > 45 * scenes.length ? 180 : 45 * scenes.length);
+      return '${(hint / 60).ceil()} 分钟';
+    }
+    return '${(durationSec / 60).ceil()} 分钟';
+  }
+
+  String coursewareSentenceFor(int sceneIndex) {
+    if (focusSentenceEn.trim().isNotEmpty && sceneIndex <= 0) {
+      return focusSentenceEn.trim();
+    }
+    if (scenes.isEmpty) return focusSentenceEn.trim();
+    final int i = sceneIndex.clamp(0, scenes.length - 1);
+    final String demo = scenes[i].demoText.trim();
+    if (demo.isNotEmpty) return demo;
+    return focusSentenceEn.trim();
+  }
+
+  List<String> tokenizeSentence(String sentence) {
+    final List<String> out = <String>[];
+    final RegExp re = RegExp(r"[A-Za-z]+(?:'[A-Za-z]+)?|[^\sA-Za-z]+");
+    for (final RegExpMatch m in re.allMatches(sentence.trim())) {
+      final String t = m.group(0)!.trim();
+      if (t.isNotEmpty) out.add(t);
+    }
+    return out;
+  }
 
   /// Project ECS basic-lesson / papermorph JSON into the live-class player.
   ///
@@ -34,21 +85,25 @@ class LiveclassLesson {
     final Map<String, dynamic> papermorph = payload['papermorph'] is Map
         ? Map<String, dynamic>.from(payload['papermorph'] as Map)
         : const <String, dynamic>{};
+    final Map<String, dynamic> script = payload['script'] is Map
+        ? Map<String, dynamic>.from(payload['script'] as Map)
+        : const <String, dynamic>{};
+    final Map<String, dynamic> replay = payload['replay'] is Map
+        ? Map<String, dynamic>.from(payload['replay'] as Map)
+        : (script['replay'] is Map
+            ? Map<String, dynamic>.from(script['replay'] as Map)
+            : const <String, dynamic>{});
     final Object? sceneRaw = papermorph['scenes'] ??
         payload['scene_list'] ??
-        (payload['script'] is Map
-            ? (payload['script'] as Map)['scene_list']
-            : null) ??
-        (payload['script'] is Map
-            ? (payload['script'] as Map)['segments']
-            : null);
+        script['scene_list'] ??
+        script['segments'];
     final List<dynamic> rows =
         sceneRaw is List ? List<dynamic>.from(sceneRaw) : const <dynamic>[];
     final List<String> words = (payload['words'] is List)
         ? (payload['words'] as List)
             .map((dynamic e) => '$e'.trim())
             .where((String w) => w.isNotEmpty)
-            .take(6)
+            .take(12)
             .toList(growable: false)
         : const <String>[];
     final String id =
@@ -147,12 +202,54 @@ class LiveclassLesson {
         ),
       );
     }
+
+    final List<LiveclassVocabItem> vocab = _parseVocab(
+      replay['vocab'] ?? payload['vocab'] ?? script['vocab'],
+      fallbackWords: words,
+      scenes: scenes,
+    );
+    final int durationSec = _parseDurationSec(
+      replay['duration_hint_sec'] ??
+          script['duration_hint_sec'] ??
+          payload['duration_hint_sec'],
+      sceneCount: scenes.length,
+    );
+    final List<LiveclassNoteItem> notes = _parseNotes(
+      replay['notes'] ?? payload['notes'] ?? script['notes'],
+      scenes: scenes,
+      durationSec: durationSec,
+    );
+    final String focusSentence = '${replay['focus_sentence_en'] ?? ''}'.trim();
+    final List<String> focusBoard = (replay['focus_board'] is List)
+        ? (replay['focus_board'] as List)
+            .map((dynamic e) => '$e'.trim())
+            .where((String s) => s.isNotEmpty)
+            .take(4)
+            .toList(growable: false)
+        : const <String>[];
+    final String unitLabel = '${replay['unit_label'] ?? title}'.trim();
+    final String goal =
+        '${payload['goal'] ?? replay['goal'] ?? script['goal'] ?? ''}'.trim();
+
     return LiveclassLesson(
       id: id.isEmpty ? 'generated_lesson' : id,
       title: title.isEmpty ? fallbackTitle : title,
       sourceLabel: source.isEmpty ? 'AI 私教生成' : 'AI 私教 · $source',
       boardKind: boardKind,
       scenes: List<LiveclassScene>.unmodifiable(scenes),
+      vocab: List<LiveclassVocabItem>.unmodifiable(vocab),
+      notes: List<LiveclassNoteItem>.unmodifiable(notes),
+      focusSentenceEn: focusSentence.isNotEmpty
+          ? focusSentence
+          : scenes
+              .map((LiveclassScene s) => s.demoText.trim())
+              .firstWhere((String s) => s.isNotEmpty, orElse: () => ''),
+      focusBoard: focusBoard.isNotEmpty
+          ? focusBoard
+          : vocab.take(3).map((LiveclassVocabItem v) => v.word).toList(),
+      unitLabel: unitLabel.isEmpty ? title : unitLabel,
+      goal: goal,
+      durationSec: durationSec,
     );
   }
 
@@ -206,6 +303,108 @@ String _resolveBoardKind({
   }
   // Private oral default leans film-still board (sample borrow lesson).
   return 'film';
+}
+
+int _parseDurationSec(Object? raw, {required int sceneCount}) {
+  if (raw is int && raw > 0) return raw;
+  if (raw is num && raw > 0) return raw.round();
+  final int parsed = int.tryParse('$raw') ?? 0;
+  if (parsed > 0) return parsed;
+  final int n = sceneCount < 1 ? 1 : sceneCount;
+  final int hint = 45 * n;
+  return hint < 180 ? 180 : hint;
+}
+
+List<LiveclassVocabItem> _parseVocab(
+  Object? raw, {
+  required List<String> fallbackWords,
+  required List<LiveclassScene> scenes,
+}) {
+  final List<LiveclassVocabItem> out = <LiveclassVocabItem>[];
+  final Set<String> seen = <String>{};
+  void add(String word, {String gloss = '', String phonetic = ''}) {
+    final String w = word
+        .replaceAll(RegExp(r"[^A-Za-z'-]+"), '')
+        .trim()
+        .toLowerCase();
+    if (w.length < 2 || seen.contains(w)) return;
+    seen.add(w);
+    out.add(LiveclassVocabItem(word: w, gloss: gloss, phonetic: phonetic));
+  }
+
+  if (raw is List) {
+    for (final Object? item in raw.take(12)) {
+      if (item is Map) {
+        add(
+          '${item['word'] ?? item['lemma'] ?? ''}',
+          gloss: '${item['gloss'] ?? item['meaning'] ?? item['cn'] ?? ''}',
+          phonetic: '${item['phonetic'] ?? item['ipa'] ?? ''}',
+        );
+      } else {
+        add('$item');
+      }
+    }
+  }
+  for (final String w in fallbackWords) {
+    add(w);
+  }
+  for (final LiveclassScene s in scenes) {
+    for (final LiveclassWordCard c in s.wordCards) {
+      add(c.word, gloss: c.gloss);
+    }
+  }
+  return out;
+}
+
+List<LiveclassNoteItem> _parseNotes(
+  Object? raw, {
+  required List<LiveclassScene> scenes,
+  required int durationSec,
+}) {
+  final List<LiveclassNoteItem> out = <LiveclassNoteItem>[];
+  if (raw is List) {
+    for (int i = 0; i < raw.length && i < 8; i++) {
+      final Object? item = raw[i];
+      String text = '';
+      String stamp = '';
+      if (item is Map) {
+        text = '${item['text'] ?? item['note'] ?? item['content'] ?? ''}'.trim();
+        stamp = '${item['timestamp'] ?? item['time'] ?? ''}'.trim();
+      } else {
+        text = '$item'.trim();
+      }
+      if (text.isEmpty) continue;
+      if (stamp.isEmpty && durationSec > 0) {
+        final int t = ((i + 1) * durationSec / (raw.length + 1)).round();
+        stamp =
+            '${(t ~/ 60).toString().padLeft(2, '0')}:${(t % 60).toString().padLeft(2, '0')}';
+      }
+      out.add(LiveclassNoteItem(timestamp: stamp, text: text));
+    }
+  }
+  if (out.isNotEmpty) return out;
+  for (int i = 0; i < scenes.length && i < 6; i++) {
+    final LiveclassScene s = scenes[i];
+    final String prefix = switch (s.kind) {
+      'shadow' => '跟读',
+      'quiz' => '练习',
+      'summary' => '小结',
+      _ => '讲解',
+    };
+    final String body = s.title.isNotEmpty
+        ? s.title
+        : (s.demoText.isNotEmpty ? s.demoText : s.narration);
+    if (body.trim().isEmpty) continue;
+    final int t = 90 + i * 150;
+    out.add(
+      LiveclassNoteItem(
+        timestamp:
+            '${(t ~/ 60).toString().padLeft(2, '0')}:${(t % 60).toString().padLeft(2, '0')}',
+        text: '$prefix：$body',
+      ),
+    );
+  }
+  return out;
 }
 
 List<LiveclassQuizOption> _syntheticQuizOptions({required String focus}) {
@@ -274,6 +473,28 @@ class LiveclassWordCard {
   final String glyph;
 }
 
+class LiveclassVocabItem {
+  const LiveclassVocabItem({
+    required this.word,
+    this.gloss = '',
+    this.phonetic = '',
+  });
+
+  final String word;
+  final String gloss;
+  final String phonetic;
+}
+
+class LiveclassNoteItem {
+  const LiveclassNoteItem({
+    required this.text,
+    this.timestamp = '',
+  });
+
+  final String text;
+  final String timestamp;
+}
+
 class LiveclassQuizOption {
   const LiveclassQuizOption({
     required this.letter,
@@ -294,6 +515,20 @@ LiveclassLesson get sampleFilmBorrowLesson => const LiveclassLesson(
       title: '基础课 · 借还书',
       sourceLabel: 'Friends · S02E05',
       boardKind: 'film',
+      focusSentenceEn: 'Can I borrow this?',
+      focusBoard: <String>['borrow', 'return', 'recommend'],
+      unitLabel: '基础课 · 借还书',
+      durationSec: 12 * 60,
+      vocab: <LiveclassVocabItem>[
+        LiveclassVocabItem(word: 'borrow', gloss: '借入'),
+        LiveclassVocabItem(word: 'return', gloss: '归还'),
+        LiveclassVocabItem(word: 'recommend', gloss: '推荐'),
+      ],
+      notes: <LiveclassNoteItem>[
+        LiveclassNoteItem(timestamp: '02:10', text: '句型：Can I borrow this?'),
+        LiveclassNoteItem(timestamp: '05:40', text: 'borrow = 借入；return = 归还'),
+        LiveclassNoteItem(timestamp: '08:20', text: '跟读：Can I borrow this?'),
+      ],
       scenes: <LiveclassScene>[
         LiveclassScene(
           kind: 'explain',
@@ -388,6 +623,21 @@ LiveclassLesson get sampleNovelPrinceLesson => const LiveclassLesson(
       title: '阅读伴学 · 小王子',
       sourceLabel: '《小王子》· 狐狸与麦田',
       boardKind: 'novel',
+      focusSentenceEn:
+          'You become responsible, forever, for what you have tamed.',
+      unitLabel: '阅读伴学 · 小王子',
+      durationSec: 15 * 60,
+      vocab: <LiveclassVocabItem>[
+        LiveclassVocabItem(word: 'tame', gloss: '驯服；建立羁绊'),
+        LiveclassVocabItem(word: 'responsible', gloss: '负责任的'),
+      ],
+      notes: <LiveclassNoteItem>[
+        LiveclassNoteItem(timestamp: '03:00', text: '认识 tame：驯服 / 建立羁绊'),
+        LiveclassNoteItem(
+          timestamp: '07:20',
+          text: '跟读：You become responsible…',
+        ),
+      ],
       scenes: <LiveclassScene>[
         LiveclassScene(
           kind: 'explain',

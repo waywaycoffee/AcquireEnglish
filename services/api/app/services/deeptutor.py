@@ -1,4 +1,19 @@
-"""Server-side adapter for DeepTutor protocol 2.0 (HKUDS) turn WebSocket."""
+"""Server-side adapter for DeepTutor protocol 2.0 (HKUDS) turn WebSocket.
+
+Provider surface used by AcquireEnglish (ECS only — never App-side keys):
+
+- ``ask`` / ``run_turn`` — chat, immersive reading, oral coach turns
+- ``generate_quiz_items`` / ``mastery_path_turn`` — quiz & mastery
+- ``basic_lesson._generate_via_deeptutor`` — AI 私教 lesson plan JSON
+  (title / goal / scene_list / vocab / notes)
+
+Not provided by DeepTutor (other ECS services fill the gaps):
+
+- DashScope CosyVoice TTS → OSS
+- AcquireEnglish lexicon IPA / 词库 lookup (App WordLookupService)
+- LiveTalking / digital-human avatar video stream
+- Slide / courseware bitmap rendering
+"""
 
 from __future__ import annotations
 

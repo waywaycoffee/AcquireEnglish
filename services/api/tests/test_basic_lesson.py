@@ -357,3 +357,36 @@ async def test_private_tutor_does_not_silent_fallback(monkeypatch):
         )
         assert result.status_code == 503, result.text
         assert "请稍后重试" in result.json().get("detail", "")
+
+
+def test_build_replay_pack_derives_vocab_and_notes():
+    pack = basic_lesson.build_replay_pack(
+        title="咖啡店点单",
+        goal="能礼貌点单",
+        words=["latte", "order"],
+        scene_list=[
+            {
+                "type": "lecture",
+                "title": "点单句型",
+                "narration": "先说 I'd like…",
+                "demo_text": "I'd like a latte, please.",
+                "board": ["coffee", "milk"],
+            },
+            {
+                "type": "quiz_spoken",
+                "title": "跟读",
+                "narration": "跟读这句",
+                "demo_text": "I'd like a latte, please.",
+            },
+            {"type": "summary", "title": "小结", "narration": "带走 latte"},
+        ],
+        llm_payload={
+            "vocab": [{"word": "latte", "gloss": "拿铁"}],
+            "notes": [{"text": "点单句型：I'd like a ..., please."}],
+        },
+        duration_sec=1680,
+    )
+    assert pack["focus_sentence_en"].startswith("I'd like")
+    assert pack["vocab"][0]["word"] == "latte"
+    assert pack["notes"]
+    assert pack["providers"]["lesson_plan"].startswith("deeptutor")

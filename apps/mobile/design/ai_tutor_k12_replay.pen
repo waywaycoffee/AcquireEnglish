@@ -1,0 +1,292 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "frame",
+      "id": "01_courseware_controls",
+      "name": "01 竖屏 · 控件可见 + 课件",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#B8E0F0",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "01_courseware_controls_label",
+          "x": 16,
+          "y": 12,
+          "content": "01 竖屏 · 控件可见 + 课件",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700",
+          "fill": "#1F4A6A"
+        },
+        {
+          "type": "text",
+          "id": "01_courseware_controls_hint",
+          "x": 16,
+          "y": 36,
+          "content": "PNG: exports/ai-tutor-k12-replay/01_courseware_controls.png · soft sky-blue · 以 PNG 确认为准",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fill": "#6E93A8"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "02_controls_hidden",
+      "name": "02 竖屏 · 控件自动收起",
+      "x": 430,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#B8E0F0",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "02_controls_hidden_label",
+          "x": 16,
+          "y": 12,
+          "content": "02 竖屏 · 控件自动收起",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700",
+          "fill": "#1F4A6A"
+        },
+        {
+          "type": "text",
+          "id": "02_controls_hidden_hint",
+          "x": 16,
+          "y": 36,
+          "content": "PNG: exports/ai-tutor-k12-replay/02_controls_hidden.png · soft sky-blue · 以 PNG 确认为准",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fill": "#6E93A8"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "03_vocab_cards",
+      "name": "03 竖屏 · 词汇卡片",
+      "x": 860,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#B8E0F0",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "03_vocab_cards_label",
+          "x": 16,
+          "y": 12,
+          "content": "03 竖屏 · 词汇卡片",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700",
+          "fill": "#1F4A6A"
+        },
+        {
+          "type": "text",
+          "id": "03_vocab_cards_hint",
+          "x": 16,
+          "y": 36,
+          "content": "PNG: exports/ai-tutor-k12-replay/03_vocab_cards.png · soft sky-blue · 以 PNG 确认为准",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fill": "#6E93A8"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "04_notes",
+      "name": "04 竖屏 · 课堂笔记",
+      "x": 1290,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#B8E0F0",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "04_notes_label",
+          "x": 16,
+          "y": 12,
+          "content": "04 竖屏 · 课堂笔记",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700",
+          "fill": "#1F4A6A"
+        },
+        {
+          "type": "text",
+          "id": "04_notes_hint",
+          "x": 16,
+          "y": 36,
+          "content": "PNG: exports/ai-tutor-k12-replay/04_notes.png · soft sky-blue · 以 PNG 确认为准",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fill": "#6E93A8"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "05_word_popup",
+      "name": "05 竖屏 · 单词卡弹层",
+      "x": 1720,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#B8E0F0",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "05_word_popup_label",
+          "x": 16,
+          "y": 12,
+          "content": "05 竖屏 · 单词卡弹层",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700",
+          "fill": "#1F4A6A"
+        },
+        {
+          "type": "text",
+          "id": "05_word_popup_hint",
+          "x": 16,
+          "y": 36,
+          "content": "PNG: exports/ai-tutor-k12-replay/05_word_popup.png · soft sky-blue · 以 PNG 确认为准",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fill": "#6E93A8"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "06_tablet_landscape",
+      "name": "06 平板横屏 · 自适应重排",
+      "x": 0,
+      "y": 900,
+      "width": 1024,
+      "height": 680,
+      "fill": "#B8E0F0",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "06_tablet_landscape_label",
+          "x": 16,
+          "y": 12,
+          "content": "06 平板横屏 · 自适应重排",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700",
+          "fill": "#1F4A6A"
+        },
+        {
+          "type": "text",
+          "id": "06_tablet_landscape_hint",
+          "x": 16,
+          "y": 36,
+          "content": "PNG: exports/ai-tutor-k12-replay/06_tablet_landscape.png · soft sky-blue · 以 PNG 确认为准",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fill": "#6E93A8"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "07_dark_optional",
+      "name": "07 暗色对照（可选）",
+      "x": 1100,
+      "y": 900,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "07_dark_optional_label",
+          "x": 16,
+          "y": 12,
+          "content": "07 暗色对照（可选）",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "07_dark_optional_hint",
+          "x": 16,
+          "y": 36,
+          "content": "PNG: exports/ai-tutor-k12-replay/07_dark_optional.png · soft sky-blue · 以 PNG 确认为准",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "component_map",
+      "name": "组件映射 · phone/tablet/web",
+      "x": 1600,
+      "y": 900,
+      "width": 520,
+      "height": 460,
+      "fill": "#FFFFFF",
+      "cornerRadius": 16,
+      "children": [
+        {
+          "type": "text",
+          "id": "map_title",
+          "x": 20,
+          "y": 20,
+          "content": "组件映射（后续自适应）",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#1F4A6A"
+        },
+        {
+          "type": "text",
+          "id": "map_body",
+          "x": 20,
+          "y": 52,
+          "content": "Atmosphere: soft sky-blue + stars (Ages 4-6)\nLayout KEEP: portrait replay stack\n  (NOT left-courseware + dual video)\n\nTutorReplayTopBar\nTutorReplayVideoStage (+ StudentPipCircle)\nTutorReplayTransportBar\nTutorReplayActionStrip (floating chips)\nTutorReplayTabBar + TabViews\n  · CoursewareInteractiveView (+ illust tiles)\n  · VocabListView → WordCardSheet\n  · ClassNotesView\nSafeAreaBottomInset\n\nPhone: column stack\nTablet/Web: video | content split\nAuto-hide: TopBar+Transport+Actions (3s)",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fill": "#6E93A8"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "brief": "K12 soft sky-blue 外教直播回放 · Ages 4-6 atmosphere",
+    "primaryTheme": "light-sky",
+    "layout": "portrait-replay (keep); not dual-video classroom",
+    "exports": "apps/mobile/design/exports/ai-tutor-k12-replay/",
+    "supersedesDraft": "ai_tutor_classroom_stage (keep old exports)",
+    "atmosphereRef": "Ages 4-6 English soft blue / white card / friendly illust"
+  }
+}

@@ -8,13 +8,16 @@ import 'package:go_router/go_router.dart';
 
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/live_scene_camera.dart';
+import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/app_orientation.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/word_lookup_popup.dart';
+import '../../words/presentation/word_book_provider.dart';
 import '../domain/liveclass_sample_lesson.dart';
 import '../domain/tutor_focus_material.dart';
 
-/// Args for the live-class player (left dialogue · right DH · right self cam).
+/// Args for the K12 replay / live-class player.
 class TutorLiveclassArgs {
   const TutorLiveclassArgs({
     this.lesson,
@@ -26,11 +29,10 @@ class TutorLiveclassArgs {
   final bool preferNovelSample;
 }
 
-/// Design-confirmed 数字人精讲: dialogue stream + embedded blackboard cards.
+/// Approved K12 replay player (Pencil option-2 vibe).
 ///
-/// Canonical layouts only:
-/// - film still board (`boardKind == film`)
-/// - novel illustration board (`boardKind == novel`)
+/// Portrait-first: soft sky stage + teacher video + student PiP + tabs
+/// 课件 | 词汇卡片 | 课堂笔记. Tablet landscape: left video / right content.
 class AiTutorLiveclassScreen extends ConsumerStatefulWidget {
   const AiTutorLiveclassScreen({
     this.args = const TutorLiveclassArgs(),
@@ -46,47 +48,39 @@ class AiTutorLiveclassScreen extends ConsumerStatefulWidget {
       _AiTutorLiveclassScreenState();
 }
 
-class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
-    with SingleTickerProviderStateMixin {
+class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen> {
   late final LiveclassLesson _lesson = widget.args.lesson ??
       (widget.args.preferNovelSample
           ? sampleNovelPrinceLesson
           : sampleFilmBorrowLesson);
-  late final AnimationController _pulse;
-  bool _pulseWanted = false;
-  final LiveSceneCamera _cam = LiveSceneCamera();
-  final ScrollController _chatScroll = ScrollController();
 
-  /// Start in class (lobby frame deprecated).
-  int _index = 0;
+  final LiveSceneCamera _cam = LiveSceneCamera();
+  final Set<String> _addedVocab = <String>{};
+
+  int _sceneIndex = 0;
+  int _tabIndex = 0; // 0 课件 · 1 词汇 · 2 笔记
+  bool _playing = false;
+  bool _controlsVisible = true;
   bool _camReady = false;
   String? _camError;
-  bool _micHeld = false;
-  int? _quizPick;
-  bool _quizRevealed = false;
-  int _boardVariant = 0;
-  String? _userReply;
+  String? _selectedWord;
+  double _speed = 1.0;
+  Timer? _hideControls;
+
+  // K12 light palette (approved design); dark falls back to app tokens.
+  static const Color _sky = Color(0xFFD6EBF7);
+  static const Color _skyDark = Color(0xFF1A2430);
+  static const Color _stage = Color(0xFF1E3A5F);
+  static const Color _accent = Color(0xFF3B82C4);
+  static const Color _accentDeep = Color(0xFF1E4F8C);
+  static const Color _chip = Color(0xFFE8F4FC);
 
   @override
   void initState() {
     super.initState();
-    _pulse = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1400),
-    );
-    unawaited(unlockFullscreenLandscapeOrientation());
+    unawaited(lockPortraitOrientation());
     unawaited(_startCam());
-  }
-
-  void _syncPulse({required bool speaking}) {
-    if (speaking) {
-      if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
-      return;
-    }
-    if (_pulse.isAnimating) {
-      _pulse.stop();
-      _pulse.value = 0;
-    }
+    _bumpControls();
   }
 
   Future<void> _startCam() async {
@@ -111,823 +105,639 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
 
   @override
   void dispose() {
+    _hideControls?.cancel();
     unawaited(_cam.stop());
-    _pulse.dispose();
-    _chatScroll.dispose();
     unawaited(lockPortraitOrientation());
     super.dispose();
   }
 
-  bool get _done => _index >= _lesson.scenes.length;
-  LiveclassScene? get _scene =>
-      _done ? null : _lesson.scenes[_index.clamp(0, _lesson.scenes.length - 1)];
-
-  void _next() {
-    if (_index >= _lesson.scenes.length) return;
-    setState(() {
-      _index += 1;
-      _quizPick = null;
-      _quizRevealed = false;
-      _micHeld = false;
-      _userReply = null;
+  void _bumpControls() {
+    _hideControls?.cancel();
+    setState(() => _controlsVisible = true);
+    _hideControls = Timer(const Duration(seconds: 3), () {
+      if (!mounted || !_playing) return;
+      setState(() => _controlsVisible = false);
     });
-    _scrollChatToEnd();
   }
 
-  void _replay() {
+  bool get _done => _sceneIndex >= _lesson.scenes.length;
+  LiveclassScene? get _scene =>
+      _done ? null : _lesson.scenes[_sceneIndex.clamp(0, _lesson.scenes.length - 1)];
+
+  double get _progress {
+    if (_lesson.scenes.isEmpty) return 0;
+    return ((_done ? _lesson.scenes.length : _sceneIndex + 1) /
+            _lesson.scenes.length)
+        .clamp(0.0, 1.0);
+  }
+
+  String get _timeLabel {
+    final int total = _lesson.durationSec > 0
+        ? _lesson.durationSec
+        : math.max(180, 45 * _lesson.scenes.length);
+    final int cur = (_progress * total).round();
+    String fmt(int s) =>
+        '${(s ~/ 60).toString().padLeft(2, '0')}:${(s % 60).toString().padLeft(2, '0')}';
+    return '${fmt(cur)} / ${fmt(total)}';
+  }
+
+  Color get _canvas =>
+      AppDesignTokens.isDark ? _skyDark : _sky;
+
+  Color get _card => AppDesignTokens.appWhite;
+
+  Color get _primaryText => AppDesignTokens.textPrimary;
+
+  Color get _secondaryText => AppDesignTokens.textSecondary;
+
+  void _togglePlay() {
     setState(() {
-      _quizPick = null;
-      _quizRevealed = false;
-      _micHeld = false;
-      _userReply = null;
-      if (_lesson.isNovelBoard) {
-        _boardVariant = (_boardVariant + 1) % 3;
+      _playing = !_playing;
+      if (_playing && !_done) {
+        // Advance one scene as a lightweight “playback” step.
+        // Full media timeline is a later gap (DH stream / OSS replay).
+      } else if (!_playing) {
+        _controlsVisible = true;
       }
     });
-    _scrollChatToEnd();
+    _bumpControls();
   }
 
-  void _scrollChatToEnd() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!_chatScroll.hasClients) return;
-      _chatScroll.animateTo(
-        _chatScroll.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 280),
-        curve: Curves.easeOut,
-      );
+  void _nextScene() {
+    if (_done) return;
+    setState(() {
+      _sceneIndex += 1;
+      _selectedWord = null;
     });
+    _bumpControls();
   }
 
-  String _kindLabel(String kind) {
-    switch (kind) {
-      case 'shadow':
-        return '跟读';
-      case 'quiz':
-        return '练习';
-      case 'summary':
-        return '小结';
-      default:
-        return '讲解';
+  void _prevScene() {
+    if (_sceneIndex <= 0) return;
+    setState(() {
+      _sceneIndex -= 1;
+      _selectedWord = null;
+    });
+    _bumpControls();
+  }
+
+  Future<void> _addVocab(String word, {String gloss = ''}) async {
+    final String lemma = word.trim().toLowerCase();
+    if (lemma.isEmpty) return;
+    final String sentence = _lesson.coursewareSentenceFor(_sceneIndex);
+    final bool ok = ref.read(wordBookProvider.notifier).addFavoriteWord(
+          rawWord: lemma,
+          episodeId: 'ai_tutor_${_lesson.id}',
+          course: 'AI私教',
+          episode: _lesson.title,
+          time: '',
+          lineKey: 'liveclass_${_lesson.id}_$lemma',
+          sentence: sentence.isEmpty ? lemma : sentence,
+          chinese: gloss,
+          generatedDefinition: gloss.isEmpty ? null : gloss,
+        );
+    if (!mounted) return;
+    setState(() => _addedVocab.add(lemma));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? '已加入背词：$lemma' : '无法加入「$lemma」')),
+    );
+  }
+
+  void _openWordPopup(String raw) {
+    final String word = raw.replaceAll(RegExp(r"[^A-Za-z']"), '');
+    if (word.isEmpty) return;
+    setState(() => _selectedWord = word);
+    final String sentence = _lesson.coursewareSentenceFor(_sceneIndex);
+    LiveclassVocabItem? known;
+    for (final LiveclassVocabItem v in _lesson.vocab) {
+      if (v.word.toLowerCase() == word.toLowerCase()) {
+        known = v;
+        break;
+      }
     }
+    showDialog<void>(
+      context: context,
+      barrierColor: Colors.black38,
+      builder: (BuildContext ctx) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 48),
+          child: WordLookupPopupCard(
+            rawWord: word,
+            contextSentence: sentence,
+            fallbackDefinitionCn: known?.gloss,
+            onClose: () => Navigator.of(ctx).pop(),
+            onFavorite: (String? def) {
+              unawaited(_addVocab(word, gloss: def ?? known?.gloss ?? ''));
+            },
+          ),
+        );
+      },
+    ).whenComplete(() {
+      if (mounted) setState(() => _selectedWord = null);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.sizeOf(context);
-    final bool landscape = size.width > size.height;
+    final bool tabletLandscape = size.width > size.height && size.shortestSide >= 600;
     final DigitalHumanPersona persona =
         ref.watch(learningSettingsProvider).selectedDigitalHuman;
     final String personaName =
         tutorPersonaDisplayName(persona.id, persona.displayName);
 
     return Scaffold(
-      backgroundColor: AppDesignTokens.softWhite,
+      backgroundColor: _canvas,
       body: SafeArea(
-        child: landscape
-            ? _buildClassroom(persona, personaName)
-            : _buildRotateGate(),
+        child: tabletLandscape
+            ? _buildTablet(persona, personaName)
+            : _buildPhone(persona, personaName),
       ),
     );
   }
 
-  Widget _buildRotateGate() {
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Row(
+  Widget _buildPhone(DigitalHumanPersona persona, String personaName) {
+    return Column(
+      children: <Widget>[
+        _Header(
+          title: '${_lesson.title} · 直播回放',
+          duration: _lesson.durationLabel,
+          onBack: () => context.pop(),
+          primary: _primaryText,
+          secondary: _secondaryText,
+        ),
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(14, 4, 14, 20),
             children: <Widget>[
-              IconButton(
-                onPressed: () => context.pop(),
-                icon: Icon(
-                  Icons.arrow_back_ios_new_rounded,
-                  color: AppDesignTokens.textPrimary,
-                ),
+              _VideoStage(
+                persona: persona,
+                personaName: personaName.isNotEmpty
+                    ? personaName
+                    : _lesson.teacherLabel,
+                camReady: _camReady,
+                camError: _camError,
+                cam: _cam.controller,
+                onTap: _bumpControls,
               ),
-              Text(
-                '数字人精讲',
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
+              const SizedBox(height: 10),
+              if (_controlsVisible) ...<Widget>[
+                _TransportBar(
+                  progress: _progress,
+                  timeLabel: _timeLabel,
+                  accent: _accent,
+                  onSeekFraction: (double f) {
+                    final int idx =
+                        (f * (_lesson.scenes.length - 1)).round().clamp(
+                              0,
+                              _lesson.scenes.length - 1,
+                            );
+                    setState(() {
+                      _sceneIndex = idx;
+                      _selectedWord = null;
+                    });
+                    _bumpControls();
+                  },
                 ),
+                const SizedBox(height: 8),
+                _MediaControls(
+                  playing: _playing,
+                  speed: _speed,
+                  accent: _accentDeep,
+                  onPlay: _togglePlay,
+                  onPrev: _prevScene,
+                  onNext: _nextScene,
+                  onSpeed: () {
+                    setState(() {
+                      _speed = _speed >= 1.5 ? 1.0 : (_speed + 0.25);
+                    });
+                    _bumpControls();
+                  },
+                ),
+                const SizedBox(height: 10),
+                _ActionStrip(
+                  accent: _accent,
+                  onMic: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('跟读评测请在讲解后的跟读环节使用')),
+                    );
+                  },
+                  onVocab: () => setState(() => _tabIndex = 1),
+                  onNotes: () => setState(() => _tabIndex = 2),
+                  onQuiz: () {
+                    final int quiz = _lesson.scenes.indexWhere(
+                      (LiveclassScene s) => s.kind == 'quiz',
+                    );
+                    if (quiz >= 0) {
+                      setState(() => _sceneIndex = quiz);
+                    }
+                  },
+                ),
+                const SizedBox(height: 12),
+              ],
+              _TabBar(
+                index: _tabIndex,
+                onChanged: (int i) => setState(() => _tabIndex = i),
+                accent: _accent,
+                card: _card,
               ),
+              const SizedBox(height: 10),
+              _buildTabBody(),
             ],
           ),
-          const Spacer(),
-          Icon(
-            Icons.screen_rotation_rounded,
-            size: 64,
-            color: AppDesignTokens.navAccent,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            '请横屏进入对话课堂',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            '左对话问答 · 右数字人与摄像头',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const Spacer(),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
-  Widget _buildClassroom(DigitalHumanPersona persona, String personaName) {
+  Widget _buildTablet(DigitalHumanPersona persona, String personaName) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-      child: Column(
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          _TopBar(
-            title: _lesson.title,
-            step: _done
-                ? '${_lesson.scenes.length} / ${_lesson.scenes.length}'
-                : '${_index + 1} / ${_lesson.scenes.length}',
-            live: !_done,
-            onBack: () => context.pop(),
-          ),
-          const SizedBox(height: 8),
           Expanded(
-            child: Row(
+            flex: 55,
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Expanded(flex: 7, child: _buildDialoguePane()),
-                const SizedBox(width: 10),
+                _Header(
+                  title: '${_lesson.title} · 直播回放',
+                  duration:
+                      '${_lesson.durationLabel} · ${_lesson.teacherLabel}',
+                  onBack: () => context.pop(),
+                  primary: _primaryText,
+                  secondary: _secondaryText,
+                ),
                 Expanded(
-                  flex: 3,
-                  child: Column(
-                    children: <Widget>[
-                      Expanded(
-                        flex: 5,
-                        child: Builder(
-                          builder: (BuildContext context) {
-                            final bool dhSpeaking = !_done &&
-                                (_scene?.kind == 'explain' ||
-                                    _scene?.kind == 'summary');
-                            if (dhSpeaking != _pulseWanted) {
-                              _pulseWanted = dhSpeaking;
-                              WidgetsBinding.instance.addPostFrameCallback((_) {
-                                if (mounted) {
-                                  _syncPulse(speaking: _pulseWanted);
-                                }
-                              });
-                            }
-                            return _DhPane(
-                              persona: persona,
-                              personaName: personaName,
-                              speaking: dhSpeaking,
-                              pulse: _pulse,
+                  child: _VideoStage(
+                    persona: persona,
+                    personaName: personaName.isNotEmpty
+                        ? personaName
+                        : _lesson.teacherLabel,
+                    camReady: _camReady,
+                    camError: _camError,
+                    cam: _cam.controller,
+                    onTap: _bumpControls,
+                    expand: true,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                _TransportBar(
+                  progress: _progress,
+                  timeLabel: _timeLabel,
+                  accent: _accent,
+                  onSeekFraction: (double f) {
+                    final int idx =
+                        (f * (_lesson.scenes.length - 1)).round().clamp(
+                              0,
+                              _lesson.scenes.length - 1,
                             );
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Expanded(
-                        flex: 5,
-                        child: _SelfCamPane(
-                          ready: _camReady,
-                          error: _camError,
-                          controller: _cam.controller,
-                          micActive: _micHeld,
-                          hint: _selfHint(),
-                        ),
-                      ),
-                    ],
+                    setState(() => _sceneIndex = idx);
+                  },
+                ),
+                const SizedBox(height: 6),
+                _MediaControls(
+                  playing: _playing,
+                  speed: _speed,
+                  accent: _accentDeep,
+                  onPlay: _togglePlay,
+                  onPrev: _prevScene,
+                  onNext: _nextScene,
+                  onSpeed: () {
+                    setState(() {
+                      _speed = _speed >= 1.5 ? 1.0 : (_speed + 0.25);
+                    });
+                  },
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            flex: 45,
+            child: Column(
+              children: <Widget>[
+                _ActionStrip(
+                  accent: _accent,
+                  onMic: () {},
+                  onVocab: () => setState(() => _tabIndex = 1),
+                  onNotes: () => setState(() => _tabIndex = 2),
+                  onQuiz: () {},
+                  compact: true,
+                ),
+                const SizedBox(height: 8),
+                _TabBar(
+                  index: _tabIndex,
+                  onChanged: (int i) => setState(() => _tabIndex = i),
+                  accent: _accent,
+                  card: _card,
+                ),
+                const SizedBox(height: 8),
+                Expanded(child: SingleChildScrollView(child: _buildTabBody())),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    '自适应：左视频 / 右内容',
+                    style: TextStyle(color: _secondaryText, fontSize: 11),
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 8),
-          _BottomDock(
-            secondary: _done ? '再听一遍' : '退出课堂',
-            onSecondary: () {
-              if (_done) {
-                setState(() {
-                  _index = 0;
-                  _quizPick = null;
-                  _quizRevealed = false;
-                  _userReply = null;
-                });
-                return;
-              }
-              context.pop();
-            },
-            tertiary: _done
-                ? null
-                : (_lesson.isNovelBoard ? '换一张插图' : '重播本段'),
-            onTertiary: _done ? null : _replay,
-            primary: _primaryLabel(),
-            onPrimary: _onPrimary,
-          ),
         ],
       ),
     );
   }
 
-  String _selfHint() {
-    if (_micHeld) return '出镜跟读中';
-    if (_scene?.kind == 'shadow') return '按住说话跟读';
-    if (_scene?.kind == 'quiz') return '答题中';
-    if (_done) return '本课完成';
-    return '听讲中 · 摄像头待命';
-  }
-
-  String _primaryLabel() {
-    if (_done) return '结束直播课';
-    final LiveclassScene s = _scene!;
-    if (s.kind == 'summary') return '完成今日一节课';
-    if (s.kind == 'shadow') return '下一幕 · 跟读完成';
-    if (s.kind == 'quiz') {
-      return _quizRevealed ? '下一幕 · 小结' : '下一幕';
+  Widget _buildTabBody() {
+    switch (_tabIndex) {
+      case 1:
+        return _VocabTab(
+          items: _lesson.vocab,
+          added: _addedVocab,
+          card: _card,
+          chip: _chip,
+          accent: _accent,
+          primary: _primaryText,
+          secondary: _secondaryText,
+          onAdd: (LiveclassVocabItem v) =>
+              _addVocab(v.word, gloss: v.gloss),
+          onOpen: (LiveclassVocabItem v) => _openWordPopup(v.word),
+        );
+      case 2:
+        return _NotesTab(
+          notes: _lesson.notes,
+          card: _card,
+          chip: _chip,
+          primary: _primaryText,
+          secondary: _secondaryText,
+          accent: _accent,
+        );
+      default:
+        return _CoursewareTab(
+          lesson: _lesson,
+          scene: _scene,
+          sceneIndex: _sceneIndex,
+          selectedWord: _selectedWord,
+          card: _card,
+          chip: _chip,
+          accent: _accent,
+          primary: _primaryText,
+          secondary: _secondaryText,
+          onWordTap: _openWordPopup,
+        );
     }
-    final int next = math.min(_index + 1, _lesson.scenes.length - 1);
-    return '下一幕 · ${_kindLabel(_lesson.scenes[next].kind)}';
-  }
-
-  void _onPrimary() {
-    if (_done) {
-      context.pop();
-      return;
-    }
-    _next();
-  }
-
-  Widget _buildDialoguePane() {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            _DialogueChrome(
-              kindLabel: _done ? '小结' : _kindLabel(_scene!.kind),
-              kindColor: _done
-                  ? const Color(0xFFD2BBFF)
-                  : (_scene!.kind == 'shadow'
-                      ? AppDesignTokens.brandGreen
-                      : AppDesignTokens.brandTeal),
-              subtitle: _lesson.isNovelBoard
-                  ? '对话精讲 · 小说插图穿插'
-                  : '对话精讲 · 影视截图穿插',
-            ),
-            Expanded(
-              child: ListView(
-                controller: _chatScroll,
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
-                children: _buildChatItems(),
-              ),
-            ),
-            _HoldToSpeakBar(
-              active: _micHeld,
-              hint: _lesson.isNovelBoard
-                  ? '可以说中文，老师会帮你落到英文'
-                  : '按住说话，老师在听',
-              enabled: !_done &&
-                  (_scene?.kind == 'shadow' || _scene?.kind == 'quiz'),
-              onDown: () => setState(() {
-                _micHeld = true;
-                if (_lesson.isNovelBoard) {
-                  _userReply = '所以 tame 是建立羁绊？';
-                } else if (_scene?.demoText.isNotEmpty ?? false) {
-                  _userReply = 'Sure, you can borrow it.';
-                } else {
-                  _userReply = 'I see.';
-                }
-              }),
-              onUp: () => setState(() => _micHeld = false),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  List<Widget> _buildChatItems() {
-    if (_done) {
-      final LiveclassScene? last = _lesson.scenes.isEmpty
-          ? null
-          : _lesson.scenes.last;
-      return <Widget>[
-        _AiBubble(
-          text: last?.narration ?? '今天先到这里。带走词卡，下节课继续。',
-          accent: const Color(0xFFD2BBFF),
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: (last?.wordCards ?? const <LiveclassWordCard>[])
-              .map(
-                (LiveclassWordCard c) => Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: AppDesignTokens.purpleLight,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFD2BBFF)),
-                  ),
-                  child: Text(
-                    '${c.word}  ${c.gloss}',
-                    style: TextStyle(
-                      color: AppDesignTokens.textPrimary,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 12,
-                    ),
-                  ),
-                ),
-              )
-              .toList(),
-        ),
-      ];
-    }
-
-    final LiveclassScene scene = _scene!;
-    final List<Widget> items = <Widget>[
-      _AiBubble(text: scene.narration),
-      const SizedBox(height: 10),
-      _BlackboardCard(
-        boardKind: _lesson.boardKind,
-        sourceLabel: _lesson.sourceLabel,
-        caption: scene.boardCaption.isEmpty
-            ? scene.demoText
-            : scene.boardCaption,
-        variant: _boardVariant,
-      ),
-      const SizedBox(height: 6),
-      Text(
-        _lesson.isNovelBoard ? '插图作板书，点不进原书' : '截图作板书，点不进原片',
-        style: TextStyle(
-          color: AppDesignTokens.textSecondary,
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ];
-
-    if (scene.demoText.isNotEmpty && scene.kind != 'quiz') {
-      items.addAll(<Widget>[
-        const SizedBox(height: 10),
-        _AiBubble(
-          text: scene.kind == 'shadow'
-              ? '跟读这句：${scene.demoText}'
-              : (scene.wordCards.isNotEmpty
-                  ? '${scene.wordCards.first.word}：${scene.wordCards.first.gloss.isEmpty ? scene.demoText : scene.wordCards.first.gloss}'
-                  : scene.demoText),
-          accent: scene.kind == 'shadow'
-              ? AppDesignTokens.brandGreen
-              : AppDesignTokens.brandTeal,
-        ),
-      ]);
-    }
-
-    if (scene.kind == 'quiz') {
-      items.addAll(<Widget>[
-        const SizedBox(height: 10),
-        _AiBubble(
-          text: scene.quizPrompt.isEmpty ? scene.narration : scene.quizPrompt,
-          accent: AppDesignTokens.yellow,
-        ),
-        const SizedBox(height: 10),
-        ...List<Widget>.generate(scene.quizOptions.length, (int i) {
-          final LiveclassQuizOption o = scene.quizOptions[i];
-          final bool picked = _quizPick == i;
-          final bool showOk = _quizRevealed && o.correct;
-          final bool showBad = _quizRevealed && picked && !o.correct;
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: InkWell(
-              onTap: _quizRevealed
-                  ? null
-                  : () => setState(() {
-                        _quizPick = i;
-                        _quizRevealed = true;
-                        _userReply = '${o.letter}. ${o.word}';
-                      }),
-              borderRadius: BorderRadius.circular(12),
-              child: Container(
-                width: double.infinity,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                decoration: BoxDecoration(
-                  color: showOk
-                      ? AppDesignTokens.successSoft
-                      : AppDesignTokens.softGray,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: showOk
-                        ? AppDesignTokens.brandGreen
-                        : showBad
-                            ? AppDesignTokens.dangerText
-                            : AppDesignTokens.borderGray,
-                  ),
-                ),
-                child: Text(
-                  '${o.letter}. ${o.word}  ·  ${o.gloss}',
-                  style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 13,
-                  ),
-                ),
-              ),
-            ),
-          );
-        }),
-      ]);
-    }
-
-    if (_userReply != null && _userReply!.isNotEmpty) {
-      items.addAll(<Widget>[
-        const SizedBox(height: 10),
-        _UserBubble(text: _userReply!),
-        const SizedBox(height: 10),
-        _AiBubble(
-          text: scene.kind == 'shadow'
-              ? '很好。继续下一幕，我们把用法练扎实。'
-              : (_quizRevealed
-                  ? ((_quizPick != null &&
-                          scene.quizOptions[_quizPick!].correct)
-                      ? '答对了，下一幕进入小结。'
-                      : '再看板书想一想，然后下一幕。')
-                  : '收到。我们继续。'),
-          accent: AppDesignTokens.brandGreen,
-        ),
-      ]);
-    } else if (scene.kind == 'shadow') {
-      items.addAll(<Widget>[
-        const SizedBox(height: 10),
-        _AiBubble(
-          text: '按住下方「按住」开口跟读，右下摄像头会出镜。',
-          accent: AppDesignTokens.brandGreen,
-        ),
-      ]);
-    }
-
-    return items;
   }
 }
 
-// ── Top / bottom chrome ────────────────────────────────────────────────
-
-class _TopBar extends StatelessWidget {
-  const _TopBar({
+class _Header extends StatelessWidget {
+  const _Header({
     required this.title,
-    required this.step,
-    required this.live,
+    required this.duration,
     required this.onBack,
+    required this.primary,
+    required this.secondary,
   });
 
   final String title;
-  final String step;
-  final bool live;
+  final String duration;
   final VoidCallback onBack;
+  final Color primary;
+  final Color secondary;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 44,
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
       child: Row(
         children: <Widget>[
           IconButton(
             onPressed: onBack,
-            icon: Icon(
-              Icons.chevron_left_rounded,
-              color: AppDesignTokens.textPrimary,
-            ),
+            icon: Icon(Icons.arrow_back_ios_new_rounded, color: primary, size: 20),
           ),
           Expanded(
-            child: Text(
-              title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppDesignTokens.textPrimary,
-                fontWeight: FontWeight.w800,
-                fontSize: 15,
-              ),
+            child: Column(
+              children: <Widget>[
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: primary,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  duration,
+                  style: TextStyle(
+                    color: secondary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
             ),
           ),
-          if (live)
-            Container(
-              margin: const EdgeInsets.only(right: 10),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppDesignTokens.navAccentSoft,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppDesignTokens.navAccent),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: AppDesignTokens.navAccent,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    'LIVE',
-                    style: TextStyle(
-                      color: AppDesignTokens.navAccent,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 11,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          Text(
-            step,
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontWeight: FontWeight.w700,
-              fontSize: 13,
-            ),
-          ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 40),
         ],
       ),
     );
   }
 }
 
-class _BottomDock extends StatelessWidget {
-  const _BottomDock({
-    required this.primary,
-    required this.onPrimary,
-    required this.secondary,
-    required this.onSecondary,
-    this.tertiary,
-    this.onTertiary,
+class _VideoStage extends StatelessWidget {
+  const _VideoStage({
+    required this.persona,
+    required this.personaName,
+    required this.camReady,
+    required this.camError,
+    required this.cam,
+    required this.onTap,
+    this.expand = false,
   });
 
-  final String primary;
-  final VoidCallback onPrimary;
-  final String secondary;
-  final VoidCallback onSecondary;
-  final String? tertiary;
-  final VoidCallback? onTertiary;
+  final DigitalHumanPersona persona;
+  final String personaName;
+  final bool camReady;
+  final String? camError;
+  final CameraController? cam;
+  final VoidCallback onTap;
+  final bool expand;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 52,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
-      child: Row(
-        children: <Widget>[
-          TextButton(
-            onPressed: onSecondary,
-            child: Text(
-              secondary,
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-          if (tertiary != null) ...<Widget>[
-            const SizedBox(width: 6),
-            OutlinedButton(
-              onPressed: onTertiary,
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppDesignTokens.textPrimary,
-                side: BorderSide(color: AppDesignTokens.borderGray),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
+    final Widget stage = AspectRatio(
+      aspectRatio: expand ? 16 / 11 : 16 / 10,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: _AiTutorLiveclassScreenState._stage,
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(22),
+          child: Stack(
+            fit: StackFit.expand,
+            children: <Widget>[
+              Image.asset(
+                persona.assetPath,
+                fit: BoxFit.cover,
+                alignment: const Alignment(0, -0.15),
+                errorBuilder: (_, __, ___) => const ColoredBox(
+                  color: _AiTutorLiveclassScreenState._stage,
                 ),
               ),
-              child: Text(tertiary!),
-            ),
-          ],
-          const Spacer(),
-          FilledButton(
-            onPressed: onPrimary,
-            style: FilledButton.styleFrom(
-              backgroundColor: AppDesignTokens.navAccent,
-              foregroundColor: AppDesignTokens.onAccent,
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
+              Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[
+                      Colors.black.withValues(alpha: 0.15),
+                      Colors.black.withValues(alpha: 0.45),
+                    ],
+                  ),
+                ),
               ),
-            ),
-            child: Text(
-              primary,
-              style: const TextStyle(fontWeight: FontWeight.w800),
-            ),
+              Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Container(
+                      width: 72,
+                      height: 72,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Colors.white54, width: 2),
+                      ),
+                      child: const Icon(
+                        Icons.person_rounded,
+                        color: Colors.white70,
+                        size: 40,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      personaName,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '数字人课堂 · 加载中',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.75),
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Positioned(
+                right: 14,
+                bottom: 14,
+                child: _StudentPip(
+                  ready: camReady,
+                  error: camError,
+                  controller: cam,
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DialogueChrome extends StatelessWidget {
-  const _DialogueChrome({
-    required this.kindLabel,
-    required this.kindColor,
-    required this.subtitle,
-  });
-
-  final String kindLabel;
-  final Color kindColor;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 40,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-        color: AppDesignTokens.softGray.withValues(alpha: 0.55),
-        border: Border(
-          bottom: BorderSide(color: AppDesignTokens.borderGray),
         ),
       ),
-      child: Row(
-        children: <Widget>[
-          Text(
-            kindLabel,
-            style: TextStyle(
-              color: kindColor,
-              fontWeight: FontWeight.w800,
-              fontSize: 13,
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              subtitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          Text(
-            '对话流',
-            style: TextStyle(
-              color: AppDesignTokens.brandTeal,
-              fontWeight: FontWeight.w700,
-              fontSize: 11,
-            ),
-          ),
-        ],
-      ),
     );
+    return GestureDetector(onTap: onTap, child: stage);
   }
 }
 
-class _HoldToSpeakBar extends StatelessWidget {
-  const _HoldToSpeakBar({
-    required this.active,
-    required this.hint,
-    required this.enabled,
-    required this.onDown,
-    required this.onUp,
+class _StudentPip extends StatelessWidget {
+  const _StudentPip({
+    required this.ready,
+    required this.error,
+    required this.controller,
   });
 
-  final bool active;
-  final String hint;
-  final bool enabled;
-  final VoidCallback onDown;
-  final VoidCallback onUp;
+  final bool ready;
+  final String? error;
+  final CameraController? controller;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 52,
-      margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      width: 72,
+      height: 72,
       decoration: BoxDecoration(
-        color: AppDesignTokens.softGray,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Text(
-              hint,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontWeight: FontWeight.w600,
-                fontSize: 12,
-              ),
-            ),
-          ),
-          GestureDetector(
-            onTapDown: enabled ? (_) => onDown() : null,
-            onTapUp: enabled ? (_) => onUp() : null,
-            onTapCancel: enabled ? onUp : null,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 120),
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-              decoration: BoxDecoration(
-                color: enabled
-                    ? (active
-                        ? AppDesignTokens.brandGreen
-                        : AppDesignTokens.navAccent)
-                    : AppDesignTokens.borderGray,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                active ? '松开' : '按住',
-                style: TextStyle(
-                  color: AppDesignTokens.onAccent,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 13,
-                ),
-              ),
-            ),
-          ),
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.white, width: 3),
+        color: const Color(0xFF2A4A6E),
+        boxShadow: const <BoxShadow>[
+          BoxShadow(color: Color(0x44000000), blurRadius: 8, offset: Offset(0, 3)),
         ],
       ),
+      clipBehavior: Clip.antiAlias,
+      child: ready && controller != null && controller!.value.isInitialized
+          ? CameraPreview(controller!)
+          : Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                const Icon(Icons.face_retouching_natural, color: Colors.white70, size: 22),
+                Text(
+                  error == null ? '我' : '我',
+                  style: const TextStyle(color: Colors.white, fontSize: 11),
+                ),
+              ],
+            ),
     );
   }
 }
 
-// ── Dialogue bubbles + blackboard ──────────────────────────────────────
-
-class _AiBubble extends StatelessWidget {
-  const _AiBubble({
-    required this.text,
-    this.accent,
+class _TransportBar extends StatelessWidget {
+  const _TransportBar({
+    required this.progress,
+    required this.timeLabel,
+    required this.accent,
+    required this.onSeekFraction,
   });
 
-  final String text;
-  final Color? accent;
+  final double progress;
+  final String timeLabel;
+  final Color accent;
+  final ValueChanged<double> onSeekFraction;
 
   @override
   Widget build(BuildContext context) {
-    final Color edge = accent ?? AppDesignTokens.brandTeal;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
       children: <Widget>[
-        CircleAvatar(
-          radius: 14,
-          backgroundColor: AppDesignTokens.navAccentSoft,
-          child: Text(
-            '爱',
-            style: TextStyle(
-              color: AppDesignTokens.navAccent,
-              fontWeight: FontWeight.w800,
-              fontSize: 11,
-            ),
+        SliderTheme(
+          data: SliderTheme.of(context).copyWith(
+            trackHeight: 4,
+            thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
+            overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
+            activeTrackColor: accent,
+            inactiveTrackColor: accent.withValues(alpha: 0.25),
+            thumbColor: accent,
+          ),
+          child: Slider(
+            value: progress.clamp(0.0, 1.0),
+            onChanged: onSeekFraction,
           ),
         ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-            decoration: BoxDecoration(
-              color: AppDesignTokens.softGray.withValues(alpha: 0.45),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: edge.withValues(alpha: 0.55)),
-            ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Align(
+            alignment: Alignment.centerLeft,
             child: Text(
-              text,
+              timeLabel,
               style: TextStyle(
-                color: AppDesignTokens.textPrimary,
-                fontSize: 13,
-                height: 1.45,
+                color: AppDesignTokens.textSecondary,
+                fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -938,429 +748,542 @@ class _AiBubble extends StatelessWidget {
   }
 }
 
-class _UserBubble extends StatelessWidget {
-  const _UserBubble({required this.text});
+class _MediaControls extends StatelessWidget {
+  const _MediaControls({
+    required this.playing,
+    required this.speed,
+    required this.accent,
+    required this.onPlay,
+    required this.onPrev,
+    required this.onNext,
+    required this.onSpeed,
+  });
 
-  final String text;
+  final bool playing;
+  final double speed;
+  final Color accent;
+  final VoidCallback onPlay;
+  final VoidCallback onPrev;
+  final VoidCallback onNext;
+  final VoidCallback onSpeed;
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 420),
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-        decoration: BoxDecoration(
-          color: AppDesignTokens.navAccentSoft,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppDesignTokens.navAccent),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: <Widget>[
+        Icon(Icons.volume_up_rounded, color: accent.withValues(alpha: 0.85)),
+        IconButton(
+          onPressed: onPrev,
+          icon: Icon(Icons.skip_previous_rounded, color: accent),
         ),
-        child: Text(
-          text,
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
-            fontSize: 13,
-            height: 1.4,
-            fontWeight: FontWeight.w700,
+        Material(
+          color: accent,
+          shape: const CircleBorder(),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onPlay,
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Icon(
+                playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                color: Colors.white,
+                size: 28,
+              ),
+            ),
           ),
         ),
-      ),
+        IconButton(
+          onPressed: onNext,
+          icon: Icon(Icons.skip_next_rounded, color: accent),
+        ),
+        TextButton(
+          onPressed: onSpeed,
+          child: Text(
+            '${speed.toStringAsFixed(1)}x',
+            style: TextStyle(color: accent, fontWeight: FontWeight.w800),
+          ),
+        ),
+        Icon(Icons.fullscreen_rounded, color: accent.withValues(alpha: 0.85)),
+      ],
     );
   }
 }
 
-class _BlackboardCard extends StatelessWidget {
-  const _BlackboardCard({
-    required this.boardKind,
-    required this.sourceLabel,
-    required this.caption,
-    required this.variant,
+class _ActionStrip extends StatelessWidget {
+  const _ActionStrip({
+    required this.accent,
+    required this.onMic,
+    required this.onVocab,
+    required this.onNotes,
+    required this.onQuiz,
+    this.compact = false,
   });
 
-  final String boardKind;
-  final String sourceLabel;
-  final String caption;
-  final int variant;
+  final Color accent;
+  final VoidCallback onMic;
+  final VoidCallback onVocab;
+  final VoidCallback onNotes;
+  final VoidCallback onQuiz;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
-    final bool novel = boardKind == 'novel';
-    return AspectRatio(
-      aspectRatio: 16 / 9,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(14),
-        child: CustomPaint(
-          painter: novel
-              ? _NovelStillPainter(
-                  sourceLabel: sourceLabel,
-                  caption: caption,
-                  variant: variant,
-                )
-              : _FilmStillPainter(
-                  sourceLabel: sourceLabel,
-                  caption: caption,
-                ),
-          child: const SizedBox.expand(),
-        ),
-      ),
-    );
-  }
-}
-
-class _FilmStillPainter extends CustomPainter {
-  _FilmStillPainter({
-    required this.sourceLabel,
-    required this.caption,
-  });
-
-  final String sourceLabel;
-  final String caption;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Rect rect = Offset.zero & size;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect, const Radius.circular(14)),
-      Paint()..color = const Color(0xFF0A0A0A),
-    );
-    final double band = math.max(16, size.height * 0.1);
-    canvas.drawRect(
-      Rect.fromLTWH(0, 0, size.width, band),
-      Paint()..color = Colors.black,
-    );
-    canvas.drawRect(
-      Rect.fromLTWH(0, size.height - band, size.width, band),
-      Paint()..color = Colors.black,
-    );
-    canvas.drawRect(
-      Rect.fromLTWH(0, band, size.width, size.height - 2 * band),
-      Paint()..color = const Color(0xFF2A2430),
-    );
-    canvas.drawCircle(
-      Offset(size.width * 0.22, band + 28),
-      28,
-      Paint()..color = const Color(0xFF5A4030),
-    );
-    final double cy = size.height * 0.52;
-    canvas.drawCircle(
-      Offset(size.width * 0.38, cy - 28),
-      16,
-      Paint()..color = const Color(0xFFC4A484),
-    );
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(size.width * 0.38, cy + 10),
-        width: 36,
-        height: 48,
-      ),
-      Paint()..color = const Color(0xFF3D5A80),
-    );
-    canvas.drawCircle(
-      Offset(size.width * 0.62, cy - 26),
-      16,
-      Paint()..color = const Color(0xFFE0B090),
-    );
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(size.width * 0.62, cy + 10),
-        width: 36,
-        height: 48,
-      ),
-      Paint()..color = const Color(0xFF6B3A4A),
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromCenter(
-          center: Offset(size.width * 0.5, cy + 8),
-          width: 22,
-          height: 28,
-        ),
-        const Radius.circular(2),
-      ),
-      Paint()..color = const Color(0xFFD4C4A0),
-    );
-
-    final TextPainter badgeTp = TextPainter(
-      text: const TextSpan(
-        text: '来自你看过的影视截图',
-        style: TextStyle(
-          color: Color(0xFF4DBAF0),
-          fontSize: 10,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    final RRect badgeBg = RRect.fromRectAndRadius(
-      Rect.fromLTWH(10, band + 8, badgeTp.width + 16, 22),
-      const Radius.circular(8),
-    );
-    canvas.drawRRect(badgeBg, Paint()..color = const Color(0xFF1C2A3A));
-    badgeTp.paint(canvas, Offset(18, band + 12));
-
-    final TextPainter titleTp = TextPainter(
-      text: TextSpan(
-        text: sourceLabel,
-        style: const TextStyle(
-          color: Color(0xFF9AA0AE),
-          fontSize: 10,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: size.width - 20);
-    titleTp.paint(canvas, Offset(10, (band - titleTp.height) / 2));
-
-    final TextPainter cap = TextPainter(
-      text: TextSpan(
-        text: caption,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-      maxLines: 1,
-      ellipsis: '…',
-    )..layout(maxWidth: size.width - 40);
-    final double cx = (size.width - cap.width) / 2;
-    final double cyCap = size.height - band - 28;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(cx - 10, cyCap - 4, cap.width + 20, cap.height + 8),
-        const Radius.circular(6),
-      ),
-      Paint()..color = Colors.black,
-    );
-    cap.paint(canvas, Offset(cx, cyCap));
-  }
-
-  @override
-  bool shouldRepaint(covariant _FilmStillPainter oldDelegate) =>
-      oldDelegate.caption != caption || oldDelegate.sourceLabel != sourceLabel;
-}
-
-class _NovelStillPainter extends CustomPainter {
-  _NovelStillPainter({
-    required this.sourceLabel,
-    required this.caption,
-    required this.variant,
-  });
-
-  final String sourceLabel;
-  final String caption;
-  final int variant;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Rect rect = Offset.zero & size;
-    final List<Color> skies = <Color>[
-      const Color(0xFF1B3A4B),
-      const Color(0xFF2A3348),
-      const Color(0xFF243628),
+    final List<({IconData icon, String label, VoidCallback onTap})> items =
+        <({IconData icon, String label, VoidCallback onTap})>[
+      (icon: Icons.mic_rounded, label: '麦克风', onTap: onMic),
+      (icon: Icons.pan_tool_alt_rounded, label: '举手', onTap: () {}),
+      (icon: Icons.fact_check_outlined, label: '答题卡', onTap: onQuiz),
+      (icon: Icons.chat_bubble_outline_rounded, label: '聊天', onTap: () {}),
+      (icon: Icons.menu_book_rounded, label: '生词本', onTap: onVocab),
+      (icon: Icons.sticky_note_2_outlined, label: '笔记', onTap: onNotes),
     ];
-    canvas.drawRect(rect, Paint()..color = skies[variant % skies.length]);
-    // wheat field
-    canvas.drawRect(
-      Rect.fromLTWH(0, size.height * 0.55, size.width, size.height * 0.45),
-      Paint()..color = const Color(0xFFC4A35A),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: items
+          .map(
+            (item) => Expanded(
+              child: InkWell(
+                onTap: item.onTap,
+                borderRadius: BorderRadius.circular(16),
+                child: Column(
+                  children: <Widget>[
+                    Container(
+                      width: compact ? 40 : 44,
+                      height: compact ? 40 : 44,
+                      decoration: BoxDecoration(
+                        color: AppDesignTokens.appWhite,
+                        shape: BoxShape.circle,
+                        boxShadow: AppDesignTokens.toyCardShadow,
+                      ),
+                      child: Icon(item.icon, color: accent, size: 20),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      item.label,
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          )
+          .toList(growable: false),
     );
-    for (int i = 0; i < 18; i++) {
-      final double x = size.width * (0.05 + i * 0.05);
-      canvas.drawLine(
-        Offset(x, size.height * 0.58),
-        Offset(x + 4, size.height * 0.92),
-        Paint()
-          ..color = const Color(0xFF8B6914)
-          ..strokeWidth = 2,
-      );
-    }
-    // little prince
-    final Offset prince = Offset(size.width * 0.35, size.height * 0.48);
-    canvas.drawCircle(prince.translate(0, -22), 14, Paint()..color = const Color(0xFFE8C4A0));
-    canvas.drawOval(
-      Rect.fromCenter(center: prince, width: 28, height: 40),
-      Paint()..color = const Color(0xFF3D6B8A),
-    );
-    // fox
-    final Offset fox = Offset(size.width * 0.62, size.height * 0.58);
-    canvas.drawOval(
-      Rect.fromCenter(center: fox, width: 46, height: 28),
-      Paint()..color = const Color(0xFFD2691E),
-    );
-    canvas.drawCircle(fox.translate(-14, -8), 10, Paint()..color = const Color(0xFFE07A2F));
-    canvas.drawCircle(fox.translate(16, 2), 6, Paint()..color = const Color(0xFFD2691E));
-
-    final TextPainter badgeTp = TextPainter(
-      text: const TextSpan(
-        text: '来自小说插图检索',
-        style: TextStyle(
-          color: Color(0xFFD2BBFF),
-          fontSize: 10,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    final RRect badgeBg = RRect.fromRectAndRadius(
-      Rect.fromLTWH(10, 10, badgeTp.width + 16, 22),
-      const Radius.circular(8),
-    );
-    canvas.drawRRect(badgeBg, Paint()..color = const Color(0xFF2A2438));
-    badgeTp.paint(canvas, const Offset(18, 14));
-
-    final TextPainter foot = TextPainter(
-      text: TextSpan(
-        text: sourceLabel.isEmpty ? caption : sourceLabel,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-      maxLines: 1,
-      ellipsis: '…',
-    )..layout(maxWidth: size.width - 24);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(
-          10,
-          size.height - 34,
-          foot.width + 16,
-          24,
-        ),
-        const Radius.circular(8),
-      ),
-      Paint()..color = const Color(0x99000000),
-    );
-    foot.paint(canvas, Offset(18, size.height - 28));
   }
-
-  @override
-  bool shouldRepaint(covariant _NovelStillPainter oldDelegate) =>
-      oldDelegate.caption != caption ||
-      oldDelegate.sourceLabel != sourceLabel ||
-      oldDelegate.variant != variant;
 }
 
-// ── Right panes: DH circle + cam 3:4 ───────────────────────────────────
-
-class _DhPane extends StatelessWidget {
-  const _DhPane({
-    required this.persona,
-    required this.personaName,
-    required this.speaking,
-    required this.pulse,
+class _TabBar extends StatelessWidget {
+  const _TabBar({
+    required this.index,
+    required this.onChanged,
+    required this.accent,
+    required this.card,
   });
 
-  final DigitalHumanPersona persona;
-  final String personaName;
-  final bool speaking;
-  final Animation<double> pulse;
+  final int index;
+  final ValueChanged<int> onChanged;
+  final Color accent;
+  final Color card;
 
   @override
   Widget build(BuildContext context) {
+    const List<String> labels = <String>['课件', '词汇卡片', '课堂笔记'];
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: AppDesignTokens.navAccentSoft,
+        color: card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppDesignTokens.borderGray),
+        boxShadow: AppDesignTokens.toyCardShadow,
+      ),
+      child: Row(
+        children: List<Widget>.generate(labels.length, (int i) {
+          final bool on = i == index;
+          return Expanded(
+            child: InkWell(
+              onTap: () => onChanged(i),
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Column(
+                  children: <Widget>[
+                    Text(
+                      labels[i],
+                      style: TextStyle(
+                        color: on ? accent : AppDesignTokens.textSecondary,
+                        fontWeight: on ? FontWeight.w800 : FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      height: 3,
+                      width: on ? 36 : 0,
+                      decoration: BoxDecoration(
+                        color: accent,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+}
+
+class _CoursewareTab extends StatelessWidget {
+  const _CoursewareTab({
+    required this.lesson,
+    required this.scene,
+    required this.sceneIndex,
+    required this.selectedWord,
+    required this.card,
+    required this.chip,
+    required this.accent,
+    required this.primary,
+    required this.secondary,
+    required this.onWordTap,
+  });
+
+  final LiveclassLesson lesson;
+  final LiveclassScene? scene;
+  final int sceneIndex;
+  final String? selectedWord;
+  final Color card;
+  final Color chip;
+  final Color accent;
+  final Color primary;
+  final Color secondary;
+  final ValueChanged<String> onWordTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final String sentence = lesson.coursewareSentenceFor(sceneIndex);
+    final List<String> tokens = lesson.tokenizeSentence(sentence);
+    final String narration = scene?.narration ?? lesson.goal;
+    final List<String> tiles = lesson.focusBoard.isNotEmpty
+        ? lesson.focusBoard
+        : lesson.vocab.take(3).map((LiveclassVocabItem v) => v.word).toList();
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+      decoration: BoxDecoration(
+        color: card,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: AppDesignTokens.toyCardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Row(
             children: <Widget>[
+              const Text('★', style: TextStyle(color: Color(0xFFFFC107))),
+              const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  '数字人 · $personaName',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  '互动课件 · ${lesson.unitLabel}',
                   style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
+                    color: primary,
                     fontWeight: FontWeight.w800,
-                    fontSize: 12,
+                    fontSize: 15,
                   ),
                 ),
               ),
-              if (speaking)
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: AppDesignTokens.navAccent,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    '讲解中',
-                    style: TextStyle(
-                      color: AppDesignTokens.onAccent,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
+              Text(
+                '可点词',
+                style: TextStyle(
+                  color: accent,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12,
                 ),
+              ),
             ],
           ),
-          Expanded(
-            child: Center(
-              child: LayoutBuilder(
-                builder: (BuildContext context, BoxConstraints c) {
-                  final double side = math
-                      .min(c.maxWidth, c.maxHeight)
-                      .clamp(72.0, 220.0);
-                  return AnimatedBuilder(
-                    animation: pulse,
-                    builder: (BuildContext context, Widget? child) {
-                      final double scale =
-                          speaking ? 1.0 + pulse.value * 0.02 : 1.0;
-                      return Transform.scale(scale: scale, child: child);
-                    },
-                    child: SizedBox.square(
-                      dimension: side,
-                      // Contract: 1:1 → ClipOval → BoxFit.cover (never stretch).
-                      child: ClipOval(
-                        child: Image.asset(
-                          persona.assetPath,
-                          fit: BoxFit.cover,
-                          alignment: const Alignment(0, -0.15),
-                          errorBuilder: (
-                            BuildContext context,
-                            Object error,
-                            StackTrace? st,
-                          ) {
-                            return ColoredBox(
-                              color: AppDesignTokens.appWhite,
-                              child: Center(
-                                child: Text(
-                                  personaName,
-                                  style: TextStyle(
-                                    color: AppDesignTokens.navAccent,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 18,
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: chip,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  sentence.isEmpty ? (scene?.title ?? '本课例句生成中') : sentence,
+                  style: TextStyle(
+                    color: primary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    height: 1.35,
+                  ),
+                ),
+                if (narration.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 6),
+                  Text(
+                    narration,
+                    style: TextStyle(color: secondary, fontSize: 13, height: 1.35),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (tokens.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: tokens.map((String t) {
+                final bool wordish = RegExp(r"[A-Za-z]").hasMatch(t);
+                final bool on = selectedWord != null &&
+                    t.toLowerCase().contains(selectedWord!.toLowerCase());
+                return InkWell(
+                  onTap: wordish ? () => onWordTap(t) : null,
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: on ? accent.withValues(alpha: 0.12) : chip,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: on ? accent : Colors.transparent,
+                        width: 1.5,
                       ),
                     ),
-                  );
-                },
+                    child: Text(
+                      t,
+                      style: TextStyle(
+                        color: primary,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(growable: false),
+            ),
+          ],
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: const Color(0xFFE8F8EE),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              '点亮单词 → 弹出单词卡，联动爱快英语词库',
+              style: TextStyle(
+                color: AppDesignTokens.isDark
+                    ? AppDesignTokens.brandGreen
+                    : const Color(0xFF1B7A3A),
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
-          Text(
-            '中文老师 · 可换形象',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
+          if (tiles.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 14),
+            Row(
+              children: tiles.take(3).map((String label) {
+                return Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: InkWell(
+                      onTap: () => onWordTap(label),
+                      borderRadius: BorderRadius.circular(14),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        decoration: BoxDecoration(
+                          color: chip,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Column(
+                          children: <Widget>[
+                            Icon(_tileIcon(label), color: accent, size: 28),
+                            const SizedBox(height: 6),
+                            Text(
+                              label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: primary,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(growable: false),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  IconData _tileIcon(String label) {
+    final String s = label.toLowerCase();
+    if (s.contains('coffee') || s.contains('latte')) return Icons.coffee_rounded;
+    if (s.contains('milk')) return Icons.local_drink_rounded;
+    if (s.contains('apple')) return Icons.apple;
+    if (s.contains('book') || s.contains('borrow')) return Icons.menu_book_rounded;
+    return Icons.auto_stories_rounded;
+  }
+}
+
+class _VocabTab extends StatelessWidget {
+  const _VocabTab({
+    required this.items,
+    required this.added,
+    required this.card,
+    required this.chip,
+    required this.accent,
+    required this.primary,
+    required this.secondary,
+    required this.onAdd,
+    required this.onOpen,
+  });
+
+  final List<LiveclassVocabItem> items;
+  final Set<String> added;
+  final Color card;
+  final Color chip;
+  final Color accent;
+  final Color primary;
+  final Color secondary;
+  final ValueChanged<LiveclassVocabItem> onAdd;
+  final ValueChanged<LiveclassVocabItem> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+      decoration: BoxDecoration(
+        color: card,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: AppDesignTokens.toyCardShadow,
+      ),
+      child: Column(
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  '本节课生词 · ${items.length}',
+                  style: TextStyle(
+                    color: primary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: items.isEmpty
+                    ? null
+                    : () {
+                        for (final LiveclassVocabItem v in items) {
+                          onAdd(v);
+                        }
+                      },
+                child: Text(
+                  '加入背词',
+                  style: TextStyle(
+                    color: accent,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (items.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              child: Text('暂无生词', style: TextStyle(color: secondary)),
+            )
+          else
+            ...items.map((LiveclassVocabItem v) {
+              final bool isAdded = added.contains(v.word.toLowerCase());
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: InkWell(
+                  onTap: () => onOpen(v),
+                  borderRadius: BorderRadius.circular(14),
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
+                    decoration: BoxDecoration(
+                      color: chip,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                v.word,
+                                style: TextStyle(
+                                  color: primary,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              if (v.phonetic.isNotEmpty)
+                                Text(
+                                  v.phonetic,
+                                  style: TextStyle(color: secondary, fontSize: 12),
+                                ),
+                              if (v.gloss.isNotEmpty)
+                                Text(
+                                  v.gloss,
+                                  style: TextStyle(color: secondary, fontSize: 13),
+                                ),
+                            ],
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: isAdded ? null : () => onAdd(v),
+                          style: TextButton.styleFrom(
+                            backgroundColor: isAdded
+                                ? const Color(0xFFDDF7E8)
+                                : accent.withValues(alpha: 0.12),
+                            foregroundColor: isAdded
+                                ? const Color(0xFF1B7A3A)
+                                : accent,
+                          ),
+                          child: Text(isAdded ? '已加入' : '+ 背词'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () => context.go(AppNavDestination.words.route),
+              icon: Icon(Icons.open_in_new_rounded, size: 16, color: accent),
+              label: Text(
+                '打开背词',
+                style: TextStyle(color: accent, fontWeight: FontWeight.w700),
+              ),
             ),
           ),
         ],
@@ -1369,130 +1292,107 @@ class _DhPane extends StatelessWidget {
   }
 }
 
-class _SelfCamPane extends StatelessWidget {
-  const _SelfCamPane({
-    required this.ready,
-    required this.error,
-    required this.controller,
-    required this.micActive,
-    required this.hint,
+class _NotesTab extends StatelessWidget {
+  const _NotesTab({
+    required this.notes,
+    required this.card,
+    required this.chip,
+    required this.primary,
+    required this.secondary,
+    required this.accent,
   });
 
-  final bool ready;
-  final String? error;
-  final CameraController? controller;
-  final bool micActive;
-  final String hint;
+  final List<LiveclassNoteItem> notes;
+  final Color card;
+  final Color chip;
+  final Color primary;
+  final Color secondary;
+  final Color accent;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
       decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppDesignTokens.borderGray),
+        color: card,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: AppDesignTokens.toyCardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Row(
             children: <Widget>[
-              Text(
-                '我',
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 12,
+              const Text('★', style: TextStyle(color: Color(0xFFFFC107))),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  '课堂笔记',
+                  style: TextStyle(
+                    color: primary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                  ),
                 ),
               ),
-              const Spacer(),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: micActive
-                      ? AppDesignTokens.successSoft
-                      : AppDesignTokens.softGray,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                    color: micActive
-                        ? AppDesignTokens.brandGreen
-                        : AppDesignTokens.borderGray,
-                  ),
-                ),
-                child: Text(
-                  micActive ? '跟读中' : (ready ? '摄像头开' : '摄像头'),
-                  style: TextStyle(
-                    color: micActive
-                        ? AppDesignTokens.brandGreen
-                        : AppDesignTokens.textSecondary,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
+              Text(
+                '只读预览',
+                style: TextStyle(color: secondary, fontSize: 12),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Expanded(
-            child: Center(
-              child: AspectRatio(
-                // Contract: fixed 3:4 → ClipRRect → BoxFit.cover (never stretch).
-                aspectRatio: 3 / 4,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: ColoredBox(
-                    color: const Color(0xFF1A2230),
-                    child: ready && controller != null
-                        ? LayoutBuilder(
-                            builder:
-                                (BuildContext context, BoxConstraints c) {
-                              final Size? preview =
-                                  controller!.value.previewSize;
-                              final double pw = preview?.height ?? 240;
-                              final double ph = preview?.width ?? 320;
-                              return FittedBox(
-                                fit: BoxFit.cover,
-                                clipBehavior: Clip.hardEdge,
-                                child: SizedBox(
-                                  width: pw,
-                                  height: ph,
-                                  child: CameraPreview(controller!),
-                                ),
-                              );
-                            },
-                          )
-                        : Center(
-                            child: Padding(
-                              padding: const EdgeInsets.all(8),
-                              child: Text(
-                                error ?? '正在打开摄像头…',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: AppDesignTokens.textSecondary,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 11,
-                                ),
-                              ),
+          const SizedBox(height: 12),
+          if (notes.isEmpty)
+            Text('暂无笔记', style: TextStyle(color: secondary))
+          else
+            ...notes.map((LiveclassNoteItem n) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: chip,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      if (n.timestamp.isNotEmpty)
+                        Container(
+                          margin: const EdgeInsets.only(right: 10, top: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.15),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            n.timestamp,
+                            style: TextStyle(
+                              color: accent,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 11,
                             ),
                           ),
+                        ),
+                      Expanded(
+                        child: Text(
+                          n.text,
+                          style: TextStyle(
+                            color: primary,
+                            fontSize: 14,
+                            height: 1.4,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            hint,
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontWeight: FontWeight.w700,
-              fontSize: 11,
-            ),
-          ),
+              );
+            }),
         ],
       ),
     );

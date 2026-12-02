@@ -17,6 +17,21 @@ DEEPTUTOR_WS_URL=ws://100.115.252.55:8765/ws
 
 Tailscale/LAN must allow ECS → GPU box on the chosen port.
 
+## AI 私教 / basic lesson content (K12 replay tabs)
+
+`POST /api/learn-loop/lessons/basic` (`material_type=private_tutor` / `today_journey` / …) builds a lesson via:
+
+1. **DeepTutor** (`DEEPTUTOR_WS_URL` → `basic_lesson._generate_via_deeptutor`) when the GPU sidecar is up  
+2. else local Ollama (`TUTOR_OLLAMA_BASE_URL`)  
+3. else ECS **DeepSeek**  
+4. template fallback only for non-strict types (never for `private_tutor`)
+
+DeepTutor **does** produce: lesson title/goal, `scene_list` (lecture / spoken quiz / summary), optional `vocab` + `notes`, board bullets, demo sentences. ECS then maps scenes → digital-human script + optional DashScope TTS on OSS.
+
+DeepTutor **does not** produce: slide PNGs, live avatar video, lexicon IPA (App `WordLookupService` / 爱快词库), or student PiP (device camera).
+
+Response extras for the Flutter K12 replay UI: `replay` / `vocab` / `notes` from `basic_lesson.build_replay_pack` (always filled, derived from scenes if the model omitted them).
+
 ## Behaviour
 
 - **Ask**: protocol `2.0`, `start_turn`, capability `chat` or `immersive_reading` when passage/subtitle context is sent.

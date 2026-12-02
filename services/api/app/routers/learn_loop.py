@@ -1366,6 +1366,18 @@ async def get_today_basic_lesson(
     if row is None:
         raise HTTPException(404, "今日基础课尚未生成")
     script = row.get("script") or {}
+    scenes = list(row.get("scene_list") or script.get("scene_list") or [])
+    words = list(row.get("words") or [])
+    replay = basic_lesson_svc.build_replay_pack(
+        title=str(row.get("title") or script.get("title") or "今日基础课"),
+        goal=str(script.get("goal") or "") if isinstance(script, dict) else "",
+        words=words,
+        scene_list=scenes,
+        llm_payload=script if isinstance(script, dict) else None,
+        duration_sec=int(script.get("duration_hint_sec") or 0)
+        if isinstance(script, dict)
+        else 0,
+    )
     return {
         "lesson_id": row["lesson_id"],
         "script_id": row["lesson_id"],
@@ -1374,10 +1386,13 @@ async def get_today_basic_lesson(
         "material_type": row.get("material_type") or "",
         "material_id": row.get("material_id") or "",
         "script": script,
-        "scene_list": row.get("scene_list") or script.get("scene_list") or [],
-        "words": row.get("words") or [],
+        "scene_list": scenes,
+        "words": words,
         "source": row.get("source") or "cache",
         "cached": True,
+        "replay": replay,
+        "vocab": replay["vocab"],
+        "notes": replay["notes"],
     }
 
 
@@ -1392,6 +1407,18 @@ async def get_basic_lesson(
     if int(row.get("user_id") or 0) not in {0, int(user.id)}:
         raise HTTPException(404, "基础课不存在")
     script = row.get("script") or {}
+    scenes = list(row.get("scene_list") or [])
+    words = list(row.get("words") or [])
+    replay = basic_lesson_svc.build_replay_pack(
+        title=str(row.get("title") or script.get("title") or "今日基础课"),
+        goal=str(script.get("goal") or "") if isinstance(script, dict) else "",
+        words=words,
+        scene_list=scenes,
+        llm_payload=script if isinstance(script, dict) else None,
+        duration_sec=int(script.get("duration_hint_sec") or 0)
+        if isinstance(script, dict)
+        else 0,
+    )
     return {
         "lesson_id": row["lesson_id"],
         "script_id": row["lesson_id"],
@@ -1400,13 +1427,16 @@ async def get_basic_lesson(
         "material_type": row.get("material_type") or "",
         "material_id": row.get("material_id") or "",
         "script": script,
-        "scene_list": row.get("scene_list") or [],
-        "words": row.get("words") or [],
+        "scene_list": scenes,
+        "words": words,
         "source": row.get("source") or "",
         "cached": True,
+        "replay": replay,
+        "vocab": replay["vocab"],
+        "notes": replay["notes"],
         "papermorph": basic_lesson_svc.to_papermorph_lesson(
             title=str(row.get("title") or script.get("title") or ""),
-            scene_list=list(row.get("scene_list") or []),
+            scene_list=scenes,
             script=script if isinstance(script, dict) else None,
             lesson_id=str(row["lesson_id"]),
         ),
@@ -1534,6 +1564,9 @@ async def create_basic_lesson(
         "source": result.get("source"),
         "cached": bool(result.get("cached")),
         "goal": result.get("goal") or "",
+        "replay": result.get("replay") or {},
+        "vocab": result.get("vocab") or [],
+        "notes": result.get("notes") or [],
         "papermorph": basic_lesson_svc.to_papermorph_lesson(
             title=str(result.get("title") or ""),
             scene_list=list(result.get("scene_list") or []),

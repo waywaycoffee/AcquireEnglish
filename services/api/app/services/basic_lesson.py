@@ -62,11 +62,18 @@ _PROMPT = """你是爱快英语「每天一节课」伴学的课件编排器。�
 5. 场景依次完成引入、示范、跟读、替换练习与小结。每幕集中讲一个用法，title 写具体知识点，旁白用简洁中文，英文例句适合出声读。
 6. 尽量把目标词嵌入情境和练习中，重点词写入 board，并在 demo_text 或 reference 中展示用法。不要堆叠单词清单与释义。
 7. quiz_spoken 只测有明确英文参考句的跟读或替换，reference 填实际要说的英文，不用中文翻译代替。
+8. 额外提供 vocab（本节生词，含简短中文 gloss）与 notes（课堂笔记要点，一句中文）。无音标也可。
 
 # 输出格式
 {{
   "title": "今日基础课标题",
   "goal": "本节学习目标（一句中文）",
+  "vocab": [
+    {{"word": "latte", "gloss": "拿铁咖啡", "phonetic": ""}}
+  ],
+  "notes": [
+    {{"text": "点单句型：I'd like a ..., please."}}
+  ],
   "scene_list": [
     {{
       "id": "s1",
@@ -392,6 +399,146 @@ def _fallback_scenes(
     ]
 
 
+def _normalize_vocab(raw: object, fallback_words: list[str] | None = None) -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    rows: list[Any] = list(raw) if isinstance(raw, list) else []
+    for item in rows:
+        word = ""
+        gloss = ""
+        phonetic = ""
+        if isinstance(item, dict):
+            word = str(item.get("word") or item.get("lemma") or "").strip()
+            gloss = str(item.get("gloss") or item.get("meaning") or item.get("cn") or "").strip()[:80]
+            phonetic = str(item.get("phonetic") or item.get("ipa") or "").strip()[:60]
+        else:
+            word = str(item or "").strip()
+        w = re.sub(r"[^a-zA-Z'-]+", "", word).lower()
+        if len(w) < 2 or w in seen:
+            continue
+        seen.add(w)
+        out.append({"word": w, "gloss": gloss, "phonetic": phonetic})
+        if len(out) >= 12:
+            break
+    if not out:
+        for w in _norm_words(fallback_words):
+            if w in seen:
+                continue
+            seen.add(w)
+            out.append({"word": w, "gloss": "", "phonetic": ""})
+            if len(out) >= 8:
+                break
+    return out
+
+
+def _normalize_notes(
+    raw: object,
+    *,
+    scenes: list[dict[str, Any]] | None = None,
+    duration_sec: int = 0,
+) -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    rows: list[Any] = list(raw) if isinstance(raw, list) else []
+    for i, item in enumerate(rows[:8]):
+        text = ""
+        stamp = ""
+        if isinstance(item, dict):
+            text = str(item.get("text") or item.get("note") or item.get("content") or "").strip()
+            stamp = str(item.get("timestamp") or item.get("time") or "").strip()
+        else:
+            text = str(item or "").strip()
+        if not text:
+            continue
+        if not stamp and duration_sec > 0:
+            # Spread notes across the lesson timeline for replay UI.
+            t = int((i + 1) * max(60, duration_sec) / (len(rows) + 1))
+            stamp = f"{t // 60:02d}:{t % 60:02d}"
+        out.append({"timestamp": stamp[:12], "text": text[:200]})
+    if out:
+        return out
+    for i, scene in enumerate((scenes or [])[:6]):
+        if not isinstance(scene, dict):
+            continue
+        title = str(scene.get("title") or "").strip()
+        narration = str(scene.get("narration") or "").strip()
+        demo = str(scene.get("demo_text") or "").strip()
+        kind = str(scene.get("type") or scene.get("kind") or "").strip().lower()
+        prefix = {
+            "quiz_spoken": "跟读",
+            "shadow": "跟读",
+            "quiz_choice": "练习",
+            "quiz": "练习",
+            "summary": "小结",
+        }.get(kind, "讲解")
+        body = title or (narration[:60] if narration else "") or demo
+        if not body:
+            continue
+        t = 90 + i * 150
+        out.append(
+            {
+                "timestamp": f"{t // 60:02d}:{t % 60:02d}",
+                "text": f"{prefix}：{body}"[:200],
+            }
+        )
+    return out
+
+
+def build_replay_pack(
+    *,
+    title: str,
+    goal: str,
+    words: list[str],
+    scene_list: list[dict[str, Any]],
+    llm_payload: dict[str, Any] | None = None,
+    duration_sec: int = 0,
+) -> dict[str, Any]:
+    """K12 replay tabs: courseware focus + vocab cards + classroom notes.
+
+    DeepTutor / DeepSeek / local generators may omit vocab/notes; we always
+    derive a usable pack from scenes + target words so the App tabs are not empty.
+    """
+    payload = llm_payload if isinstance(llm_payload, dict) else {}
+    vocab = _normalize_vocab(payload.get("vocab"), words)
+    notes = _normalize_notes(
+        payload.get("notes"),
+        scenes=scene_list,
+        duration_sec=duration_sec or max(180, 45 * max(1, len(scene_list))),
+    )
+    # Courseware focus sentence: first non-empty demo_text.
+    focus_en = ""
+    focus_board: list[str] = []
+    for scene in scene_list:
+        if not isinstance(scene, dict):
+            continue
+        demo = str(scene.get("demo_text") or "").strip()
+        if demo and not focus_en:
+            focus_en = demo[:200]
+        board = scene.get("board")
+        if isinstance(board, list) and not focus_board:
+            focus_board = [str(x).strip()[:40] for x in board if str(x).strip()][:4]
+        if focus_en and focus_board:
+            break
+    if not focus_board:
+        focus_board = [v["word"] for v in vocab[:3]]
+    return {
+        "unit_label": (title or "互动课件")[:80],
+        "goal": (goal or "")[:160],
+        "focus_sentence_en": focus_en,
+        "focus_board": focus_board,
+        "vocab": vocab,
+        "notes": notes,
+        "duration_hint_sec": int(duration_sec or max(180, 45 * max(1, len(scene_list)))),
+        # DeepTutor provides lesson plan / dialogue JSON; slides images, DH
+        # avatar stream, and lexicon IPA remain other ECS services.
+        "providers": {
+            "lesson_plan": "deeptutor_or_deepseek_or_local",
+            "tts": "dashscope_cosyvoice",
+            "lexicon": "acquire_english_word_bank",
+            "avatar": "digital_human_optional",
+        },
+    }
+
+
 def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
     if not isinstance(payload, dict):
         return None
@@ -422,7 +569,13 @@ def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
         )
     if len(cleaned) < 3:
         return None
-    return {"title": title, "goal": goal, "scene_list": cleaned}
+    return {
+        "title": title,
+        "goal": goal,
+        "scene_list": cleaned,
+        "vocab": payload.get("vocab") if isinstance(payload.get("vocab"), list) else [],
+        "notes": payload.get("notes") if isinstance(payload.get("notes"), list) else [],
+    }
 
 
 async def _generate_via_deeptutor(user_msg: str) -> dict[str, Any] | None:
@@ -440,7 +593,8 @@ async def _generate_via_deeptutor(user_msg: str) -> dict[str, Any] | None:
                     "role": "system",
                     "content": (
                         _PROMPT
-                        + "\nOutput ONE JSON object only (title, goal, scene_list). "
+                        + "\nOutput ONE JSON object only "
+                        "(title, goal, vocab, notes, scene_list). "
                         "No markdown fences unless necessary."
                     ),
                 },
@@ -636,6 +790,20 @@ async def generate_basic_lesson(
             not strict_generation or cached.get("source") != "fallback"
         ):
             script = cached["script"]
+            scenes = list(
+                cached.get("scene_list") or script.get("scene_list") or []
+            )
+            words_cached = list(cached.get("words") or word_list)
+            replay = build_replay_pack(
+                title=str(cached.get("title") or script.get("title") or "今日基础课"),
+                goal=str(script.get("goal") or ""),
+                words=words_cached,
+                scene_list=scenes,
+                llm_payload=script if isinstance(script, dict) else None,
+                duration_sec=int(script.get("duration_hint_sec") or 0)
+                if isinstance(script, dict)
+                else 0,
+            )
             return {
                 "lesson_id": cached["lesson_id"],
                 "script_id": cached["lesson_id"],
@@ -644,10 +812,13 @@ async def generate_basic_lesson(
                 "material_type": mtype,
                 "material_id": mid,
                 "script": script,
-                "scene_list": cached.get("scene_list") or script.get("scene_list") or [],
-                "words": cached.get("words") or word_list,
+                "scene_list": scenes,
+                "words": words_cached,
                 "source": cached.get("source") or "cache",
                 "cached": True,
+                "replay": replay,
+                "vocab": replay["vocab"],
+                "notes": replay["notes"],
             }
 
     llm_payload, source = await _generate_content(
@@ -692,6 +863,22 @@ async def generate_basic_lesson(
         except TimeoutError:
             log.info("basic_lesson narration pre-generation timed out")
 
+    scenes_saved = list(
+        script.get("scene_list") or llm_payload.get("scene_list") or []
+    )
+    replay = build_replay_pack(
+        title=str(script.get("title") or f"今日基础课 · {mid}"),
+        goal=str(llm_payload.get("goal") or script.get("goal") or ""),
+        words=word_list,
+        scene_list=scenes_saved,
+        llm_payload=llm_payload,
+        duration_sec=int(script.get("duration_hint_sec") or 0),
+    )
+    # Persist replay pack on script for cache hits / papermorph clients.
+    script["replay"] = replay
+    script["vocab"] = replay["vocab"]
+    script["notes"] = replay["notes"]
+
     saved = store.save_lesson(
         lesson_id=lesson_id,
         user_id=user_id,
@@ -700,7 +887,7 @@ async def generate_basic_lesson(
         material_id=mid,
         title=str(script.get("title") or "今日基础课"),
         script=script,
-        scene_list=list(script.get("scene_list") or llm_payload.get("scene_list") or []),
+        scene_list=scenes_saved,
         words=word_list,
         source=source,
     )
@@ -717,4 +904,7 @@ async def generate_basic_lesson(
         "source": source,
         "cached": False,
         "goal": script.get("goal") or "",
+        "replay": replay,
+        "vocab": replay["vocab"],
+        "notes": replay["notes"],
     }
