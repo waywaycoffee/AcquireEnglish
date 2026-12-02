@@ -403,6 +403,48 @@ def test_build_replay_pack_derives_vocab_and_notes():
     assert pack["providers"]["lesson_plan"].startswith("deeptutor")
 
 
+def test_scrub_en_teacher_strips_board_gloss_keeps_vocab():
+    scrubbed = basic_lesson._scrub_en_teacher_payload(
+        {
+            "title": "Tree lesson",
+            "goal": "Say a tree sentence",
+            "vocab": [{"word": "tree", "gloss": "树"}],
+            "scene_list": [
+                {
+                    "title": "Meet the word",
+                    "narration": "Look at this tree (树).",
+                    "board": ["tree (树)", "a tree · 树"],
+                    "question": {"prompt": "Say this sentence", "reference": "There is a tree."},
+                }
+            ],
+        }
+    )
+    assert scrubbed is not None
+    assert scrubbed["vocab"][0]["gloss"] == "树"
+    scene = scrubbed["scene_list"][0]
+    assert scene["narration"] == "Look at this tree."
+    assert scene["board"] == ["tree", "a tree"]
+    assert not basic_lesson._payload_has_cjk_speech(scrubbed)
+
+
+def test_normalize_en_fallback_titles_have_no_cjk():
+    payload = basic_lesson._normalize_llm_payload(
+        {
+            "title": "",
+            "goal": "Practice",
+            "scene_list": [
+                {"type": "lecture", "narration": "Hello.", "board": ["hi"]},
+                {"type": "quiz_spoken", "narration": "Say it.", "demo_text": "Hello."},
+                {"type": "summary", "narration": "Done.", "board": []},
+            ],
+        },
+        explain_style="en_teacher",
+    )
+    assert payload is not None
+    assert not basic_lesson._has_cjk(payload["title"])
+    assert all(not basic_lesson._has_cjk(s["title"]) for s in payload["scene_list"])
+
+
 def test_payload_has_cjk_speech_ignores_vocab_gloss():
     assert not basic_lesson._payload_has_cjk_speech(
         {

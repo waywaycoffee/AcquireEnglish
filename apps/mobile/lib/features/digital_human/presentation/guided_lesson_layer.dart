@@ -577,6 +577,17 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   }
 
   String _interactionCue(DhSegment seg) {
+    if (_englishOnlyTeacher) {
+      if (seg.kind == 'shadow') {
+        return 'Say this sentence after the teacher';
+      }
+      if (seg.kind == 'quiz' || seg.question != null) {
+        final String prompt = seg.question?.prompt.trim() ?? '';
+        if (prompt.isNotEmpty) return prompt;
+        return 'Answer the teacher in English';
+      }
+      return 'Say one sentence in your own words';
+    }
     if (seg.kind == 'shadow') {
       return '跟着老师把这句话说出来';
     }
@@ -1013,13 +1024,15 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
 
     final Widget primaryCta = interactive
         ? CompanionLimeButton(
-            label: seg.kind == 'shadow' ? '开口跟老师说' : '开口回应老师',
+            label: _englishOnlyTeacher
+                ? (seg.kind == 'shadow' ? 'Say it aloud' : 'Answer aloud')
+                : (seg.kind == 'shadow' ? '开口跟老师说' : '开口回应老师'),
             icon: Icons.mic_rounded,
             dense: true,
             onPressed: _speaking ? null : () => unawaited(_onPractice()),
           )
         : CompanionLimeButton(
-            label: '继续听下一段 →',
+            label: _englishOnlyTeacher ? 'Next →' : '继续听下一段 →',
             icon: Icons.arrow_forward_rounded,
             dense: true,
             onPressed: () => unawaited(_advance()),
@@ -1055,18 +1068,20 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                     child: _LessonSceneCard(
                       key: ValueKey<String>(seg.nodeId),
                       segment: seg,
+                      englishOnly: _englishOnlyTeacher,
                       lessonTitle: shortCompanionHook(
                         _script?.title ?? '',
-                        fallback: '数字人精讲',
+                        fallback:
+                            _englishOnlyTeacher ? 'Guided lesson' : '数字人精讲',
                       ),
                       progressLabel: _script == null
                           ? ''
                           : '${_index + 1}/${_script!.segments.length}',
                       status: _speaking
-                          ? '讲解中'
+                          ? (_englishOnlyTeacher ? 'Teaching' : '讲解中')
                           : interactive
-                              ? '跟读'
-                              : '听讲',
+                              ? (_englishOnlyTeacher ? 'Shadow' : '跟读')
+                              : (_englishOnlyTeacher ? 'Listen' : '听讲'),
                       fallback: cue,
                       compact: true,
                       boardFavorited: (String lemma) =>
@@ -1260,6 +1275,7 @@ class _LessonSceneCard extends StatelessWidget {
     this.lessonTitle = '',
     this.progressLabel = '',
     this.compact = false,
+    this.englishOnly = false,
     this.demoFavorited = false,
     this.onFavoriteDemo,
     this.boardFavorited,
@@ -1275,6 +1291,7 @@ class _LessonSceneCard extends StatelessWidget {
   final String lessonTitle;
   final String progressLabel;
   final bool compact;
+  final bool englishOnly;
   final bool demoFavorited;
   final VoidCallback? onFavoriteDemo;
   final bool Function(String lemma)? boardFavorited;
@@ -1286,12 +1303,19 @@ class _LessonSceneCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final String hook = shortCompanionHook(
       segment.title,
-      fallback: switch (segment.kind) {
-        'shadow' => '跟我念这句',
-        'quiz' => '开口练一练',
-        'summary' => '小结一下',
-        _ => '从这棵树说起',
-      },
+      fallback: englishOnly
+          ? switch (segment.kind) {
+              'shadow' => 'Say it with me',
+              'quiz' => 'Your turn',
+              'summary' => 'Wrap-up',
+              _ => 'Meet the word',
+            }
+          : switch (segment.kind) {
+              'shadow' => '跟我念这句',
+              'quiz' => '开口练一练',
+              'summary' => '小结一下',
+              _ => '从这棵树说起',
+            },
     );
     final String focusLine =
         segment.board.isNotEmpty ? segment.board.first : '';

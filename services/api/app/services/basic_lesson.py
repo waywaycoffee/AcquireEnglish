@@ -218,6 +218,71 @@ def _has_cjk(text: str | None) -> bool:
     return bool(_CJK_RE.search(text or ""))
 
 
+_CN_PAREN_GLOSS_RE = re.compile(
+    r"\s*[\(（][^\)）]*[\u4e00-\u9fff][^\)）]*[\)）]"
+)
+_CN_DOT_GLOSS_RE = re.compile(r"\s*[·•]\s*[\u4e00-\u9fff].*$")
+
+
+def _scrub_en_speech_text(text: str | None) -> str:
+    """Drop Chinese glosses / characters from teacher-facing EN copy."""
+    raw = str(text or "")
+    if not raw:
+        return ""
+    out = _CN_PAREN_GLOSS_RE.sub("", raw)
+    out = _CN_DOT_GLOSS_RE.sub("", out)
+    out = _CJK_RE.sub("", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    out = re.sub(r"\s+([,.;:!?])", r"\1", out)
+    return out.strip(" \t\n\r-/·•")
+
+
+def _scrub_en_teacher_payload(payload: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Ensure en_teacher speech fields are English-only (vocab gloss untouched)."""
+    if not isinstance(payload, dict):
+        return payload
+    out = dict(payload)
+    for key in ("title", "goal"):
+        if key in out:
+            out[key] = _scrub_en_speech_text(str(out.get(key) or ""))
+    for list_key in ("scene_list", "scenes", "segments"):
+        rows = out.get(list_key)
+        if not isinstance(rows, list):
+            continue
+        cleaned_rows: list[Any] = []
+        for row in rows:
+            if not isinstance(row, dict):
+                cleaned_rows.append(row)
+                continue
+            item = dict(row)
+            for key in ("title", "narration", "demo_text"):
+                if key in item:
+                    item[key] = _scrub_en_speech_text(str(item.get(key) or ""))
+            board = item.get("board")
+            if isinstance(board, list):
+                item["board"] = [
+                    _scrub_en_speech_text(str(x or ""))
+                    for x in board
+                    if _scrub_en_speech_text(str(x or ""))
+                ]
+            elif isinstance(board, str):
+                item["board"] = _scrub_en_speech_text(board)
+            q = item.get("question")
+            if isinstance(q, dict):
+                qq = dict(q)
+                if "prompt" in qq:
+                    qq["prompt"] = _scrub_en_speech_text(str(qq.get("prompt") or ""))
+                # reference / demo must stay English for shadowing; scrub CJK only.
+                if "reference" in qq:
+                    qq["reference"] = _scrub_en_speech_text(
+                        str(qq.get("reference") or "")
+                    )
+                item["question"] = qq
+            cleaned_rows.append(item)
+        out[list_key] = cleaned_rows
+    return out
+
+
 def _payload_has_cjk_speech(payload: dict[str, Any] | None) -> bool:
     """True when teacher-spoken / board fields contain Chinese (not vocab gloss)."""
     if not isinstance(payload, dict):
@@ -831,12 +896,18 @@ def build_replay_pack(
     }
 
 
-def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
+def _normalize_llm_payload(
+    payload: object,
+    *,
+    explain_style: str = "zh_teacher",
+) -> dict[str, Any] | None:
     if not isinstance(payload, dict):
         return None
+    style = _normalize_explain_style(explain_style)
+    en = style == "en_teacher"
     title = shorten_hook_title(
         str(payload.get("title") or ""),
-        fallback="今日基础课",
+        fallback="Today's lesson" if en else "今日基础课",
     )
     goal = str(payload.get("goal") or "").strip()[:200]
     scenes = payload.get("scene_list") or payload.get("scenes") or []
@@ -856,7 +927,7 @@ def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
                 "mic_state": str(row.get("mic_state") or ("on" if "quiz" in stype else "off")),
                 "title": shorten_hook_title(
                     str(row.get("title") or ""),
-                    fallback=f"环节 {i + 1}",
+                    fallback=(f"Part {i + 1}" if en else f"环节 {i + 1}"),
                 ),
                 "narration": str(row.get("narration") or "")[:2000],
                 "board": row.get("board") if isinstance(row.get("board"), list) else [],
@@ -867,13 +938,16 @@ def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
         )
     if len(cleaned) < 3:
         return None
-    return {
+    out: dict[str, Any] = {
         "title": title,
         "goal": goal,
         "scene_list": cleaned,
         "vocab": payload.get("vocab") if isinstance(payload.get("vocab"), list) else [],
         "notes": payload.get("notes") if isinstance(payload.get("notes"), list) else [],
     }
+    if en:
+        out = _scrub_en_teacher_payload(out) or out
+    return out
 
 
 async def _generate_via_deeptutor(
@@ -921,10 +995,28 @@ async def _generate_via_deeptutor(
                     payload = json.loads(raw[start : end + 1])
                 except json.JSONDecodeError:
                     payload = None
-        return _normalize_llm_payload(payload)
+        return _normalize_llm_payload(payload, explain_style=style)
     except Exception as exc:  # noqa: BLE001
         log.info("basic_lesson DeepTutor skipped: %s", exc)
         return None
+
+
+def _accept_en_teacher_lesson(
+    lesson: dict[str, Any] | None,
+    *,
+    source: str,
+) -> dict[str, Any] | None:
+    """Scrub residual CN from EN lessons; drop if speech fields stay Chinese."""
+    if lesson is None:
+        return None
+    scrubbed = _scrub_en_teacher_payload(lesson) or lesson
+    if _payload_has_cjk_speech(scrubbed):
+        log.info(
+            "basic_lesson %s still has CJK speech for en_teacher after scrub; discarding",
+            source,
+        )
+        return None
+    return scrubbed
 
 
 async def _generate_content(
@@ -963,10 +1055,12 @@ async def _generate_content(
         user_msg, explain_style=style
     )
     if deeptutor_lesson is not None:
-        if style == "en_teacher" and _payload_has_cjk_speech(deeptutor_lesson):
-            log.info(
-                "basic_lesson DeepTutor returned CJK speech for en_teacher; discarding"
+        if style == "en_teacher":
+            accepted = _accept_en_teacher_lesson(
+                deeptutor_lesson, source="deeptutor"
             )
+            if accepted is not None:
+                return accepted, "deeptutor"
         else:
             return deeptutor_lesson, "deeptutor"
 
@@ -978,7 +1072,11 @@ async def _generate_content(
         )
         content = await tutor_local_model.generate_json(local_prompt, user_msg, schema=_SCENE_SCHEMA)
         try:
-            lesson = _normalize_llm_payload(json.loads(content)) if content else None
+            lesson = (
+                _normalize_llm_payload(json.loads(content), explain_style=style)
+                if content
+                else None
+            )
             if lesson is not None:
                 scenes = lesson["scene_list"]
                 if len(scenes) < 4 or not any(
@@ -986,13 +1084,13 @@ async def _generate_content(
                     for scene in scenes
                 ):
                     lesson = None
-                elif style == "en_teacher" and _payload_has_cjk_speech(lesson):
-                    log.info("basic_lesson local tutor returned CJK for en_teacher; discarding")
-                    lesson = None
-            return lesson, "qwen_local"
+                elif style == "en_teacher":
+                    lesson = _accept_en_teacher_lesson(lesson, source="qwen_local")
+            # Fall through to DeepSeek when local produced nothing usable.
+            if lesson is not None:
+                return lesson, "qwen_local"
         except (ValueError, TypeError):
             log.warning("Local tutor returned invalid JSON")
-            return None, "qwen_local"
 
     llm = resolve_deepseek()
     if not llm.get("key"):
@@ -1015,14 +1113,9 @@ async def _generate_content(
             )
             response.raise_for_status()
             content = response.json()["choices"][0]["message"]["content"]
-        lesson = _normalize_llm_payload(json.loads(content))
-        if (
-            lesson is not None
-            and style == "en_teacher"
-            and _payload_has_cjk_speech(lesson)
-        ):
-            log.info("basic_lesson DeepSeek returned CJK for en_teacher; discarding")
-            return None, "deepseek"
+        lesson = _normalize_llm_payload(json.loads(content), explain_style=style)
+        if style == "en_teacher":
+            lesson = _accept_en_teacher_lesson(lesson, source="deepseek")
         return lesson, "deepseek"
     except Exception as exc:  # noqa: BLE001
         log.warning("basic_lesson DeepSeek failed: %s", exc)
@@ -1143,23 +1236,39 @@ async def generate_basic_lesson(
         ):
             script = cached["script"]
             # Bust polluted __en cache that still has Chinese teacher speech
-            # (from before DeepTutor used the EN system prompt).
+            # (from before DeepTutor used the EN system prompt). Light gloss
+            # pollution is scrubbed in-place; hard CN narration forces regen.
+            if style == "en_teacher" and isinstance(script, dict):
+                script = _scrub_en_teacher_payload(script) or script
             stale_en_cjk = style == "en_teacher" and (
                 _payload_has_cjk_speech(script if isinstance(script, dict) else None)
                 or _payload_has_cjk_speech(
-                    {
-                        "title": cached.get("title"),
-                        "scene_list": cached.get("scene_list") or [],
-                    }
+                    _scrub_en_teacher_payload(
+                        {
+                            "title": cached.get("title"),
+                            "scene_list": cached.get("scene_list") or [],
+                        }
+                    )
                 )
             )
             if not stale_en_cjk:
+                default_cached_title = (
+                    "Today's lesson" if style == "en_teacher" else "今日基础课"
+                )
                 scenes = list(
                     cached.get("scene_list") or script.get("scene_list") or []
                 )
+                if style == "en_teacher":
+                    scrubbed_scenes = _scrub_en_teacher_payload(
+                        {"scene_list": scenes}
+                    )
+                    if isinstance(scrubbed_scenes, dict):
+                        scenes = list(scrubbed_scenes.get("scene_list") or scenes)
                 words_cached = list(cached.get("words") or word_list)
                 replay = build_replay_pack(
-                    title=str(cached.get("title") or script.get("title") or "今日基础课"),
+                    title=str(
+                        cached.get("title") or script.get("title") or default_cached_title
+                    ),
                     goal=str(script.get("goal") or ""),
                     words=words_cached,
                     scene_list=scenes,
@@ -1171,7 +1280,9 @@ async def generate_basic_lesson(
                 return {
                     "lesson_id": cached["lesson_id"],
                     "script_id": cached["lesson_id"],
-                    "title": cached.get("title") or script.get("title") or "今日基础课",
+                    "title": cached.get("title")
+                    or script.get("title")
+                    or default_cached_title,
                     "assign_date": day,
                     "material_type": mtype,
                     "material_id": mid,
@@ -1241,6 +1352,9 @@ async def generate_basic_lesson(
         explain_style=style,
     )
     script["explain_style"] = style
+    if style == "en_teacher":
+        script = _scrub_en_teacher_payload(script) or script
+        script["explain_style"] = style
 
     if with_tts:
         # The player can synthesize missing audio per scene. Don't hold the
