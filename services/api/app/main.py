@@ -75,6 +75,7 @@ from app.routers import (
     sync_status,
     usage,
     vocab,
+    vocab_test,
     curriculum_vocab,
     word_clips,
     wordbook_backup,
@@ -148,6 +149,7 @@ app.include_router(courses.router, prefix="/api")
 app.include_router(progress.router, prefix="/api")
 app.include_router(media_identity.router, prefix="/api")
 app.include_router(vocab.router, prefix="/api")
+app.include_router(vocab_test.router, prefix="/api")
 app.include_router(curriculum_vocab.router, prefix="/api")
 app.include_router(word_clips.router, prefix="/api")
 app.include_router(phrases.router, prefix="/api")

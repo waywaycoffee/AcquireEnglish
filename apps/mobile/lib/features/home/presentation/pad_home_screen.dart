@@ -189,7 +189,9 @@ class _PadHomeScreenState extends ConsumerState<PadHomeScreen> {
           actions: <Widget>[
             TextButton(
               key: const Key('home-vocabulary-estimate'),
-              onPressed: () => context.push(SGRoute.vocabularyPlacement.route),
+              onPressed: () => context.push(
+                '${SGRoute.vocabularyPlacement.route}?mode=quick',
+              ),
               style: TextButton.styleFrom(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
                 textStyle: const TextStyle(fontSize: 12),

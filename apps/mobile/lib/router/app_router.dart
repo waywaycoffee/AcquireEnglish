@@ -630,6 +630,7 @@ GoRouter goRouter(Ref ref) {
             forJourney: state.uri.queryParameters['journey'] == '1',
             firstOpen: state.uri.queryParameters['firstOpen'] == '1',
             retest: state.uri.queryParameters['retest'] == '1',
+            testType: state.uri.queryParameters['mode'],
           ),
     ).fade(),
     GoRoute(

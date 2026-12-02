@@ -86,7 +86,7 @@ class HomeConfigProductCards extends ConsumerWidget {
           onTap: () => context.push(
             hasPlacement
                 ? SGRoute.growth.route
-                : '${SGRoute.vocabularyPlacement.route}?firstOpen=1',
+                : '${SGRoute.vocabularyPlacement.route}?firstOpen=1&mode=quick',
           ),
         ),
         const SizedBox(height: 12),

@@ -249,7 +249,9 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       ),
     );
     if (!mounted || go != true) return;
-    await context.push('${SGRoute.vocabularyPlacement.route}?firstOpen=1');
+    await context.push(
+      '${SGRoute.vocabularyPlacement.route}?firstOpen=1&mode=quick',
+    );
   }
 
   Future<void> _pollFingerprintNotifications() async {

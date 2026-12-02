@@ -76,7 +76,7 @@ class _FirstOpenOnboardingScreenState
     );
     // Offer placement, but it is skippable from that screen.
     if (!hasPlacement) {
-      context.go('${SGRoute.vocabularyPlacement.route}?firstOpen=1');
+      context.go('${SGRoute.vocabularyPlacement.route}?firstOpen=1&mode=quick');
       return;
     }
     context.go('/home');

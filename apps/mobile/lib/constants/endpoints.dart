@@ -33,6 +33,9 @@ class Endpoints {
   static const String examReadingParse = 'api/exam/reading/parse';
   static const String progress = 'api/progress';
   static const String vocab = 'api/vocab';
+  static const String vocabTestStart = 'api/vocab-test/start';
+  static const String vocabTestSubmit = 'api/vocab-test/submit';
+  static const String vocabTestHistory = 'api/vocab-test/history';
   static const String reviewBackup = 'api/review-backup';
   static const String readingBackup = 'api/reading-backup';
   static const String wordbookBackup = 'api/wordbook-backup';

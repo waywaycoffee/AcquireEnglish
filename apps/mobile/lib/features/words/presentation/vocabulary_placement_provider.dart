@@ -124,6 +124,7 @@ class VocabularyPlacement extends Notifier<PlacementRow> {
     Iterable<String> knownFromTest = const <String>[],
     Iterable<String> missedFromTest = const <String>[],
     List<PlacementBandPool> bands = const <PlacementBandPool>[],
+    Map<String, dynamic>? yesNoMeta,
   }) async {
     final String key = _key;
     final int safeEstimate = estimate.clamp(
@@ -164,6 +165,8 @@ class VocabularyPlacement extends Notifier<PlacementRow> {
       'learnedWords': lighted.toList(growable: false),
       'missedWords': missed,
       'lightedCount': lighted.length,
+      'method': yesNoMeta == null ? 'mcq_adaptive' : 'yesno_v1',
+      if (yesNoMeta != null) ...yesNoMeta,
     };
     if (_key != key) throw StateError('账号已切换');
     if (Hive.isBoxOpen('prefs')) {

@@ -5581,4 +5581,50 @@ class AcquireApiClient {
     }
     return AewbVocabDraft.fromJson(Map<String, dynamic>.from(data));
   }
+
+  /// Yes/No receptive vocabulary test — start (optional auth).
+  Future<Map<String, dynamic>> startVocabTest({
+    String testType = 'standard',
+  }) async {
+    final Response<dynamic> response = await _dio.post(
+      Endpoints.vocabTestStart,
+      data: <String, dynamic>{'test_type': testType},
+      options: Options(
+        extra: _noCache.extra,
+        receiveTimeout: const Duration(seconds: 30),
+      ),
+    );
+    final Object? data = response.data;
+    if (data is! Map) {
+      throw const FormatException('词汇量测试出题失败');
+    }
+    return Map<String, dynamic>.from(data);
+  }
+
+  /// Yes/No receptive vocabulary test — submit answers.
+  Future<Map<String, dynamic>> submitVocabTest({
+    required String testId,
+    required String testType,
+    required Map<String, String> answers,
+    List<Map<String, dynamic>>? items,
+  }) async {
+    final Response<dynamic> response = await _dio.post(
+      Endpoints.vocabTestSubmit,
+      data: <String, dynamic>{
+        'test_id': testId,
+        'test_type': testType,
+        'answers': answers,
+        if (items != null) 'items': items,
+      },
+      options: Options(
+        extra: _noCache.extra,
+        receiveTimeout: const Duration(seconds: 30),
+      ),
+    );
+    final Object? data = response.data;
+    if (data is! Map) {
+      throw const FormatException('词汇量测试提交失败');
+    }
+    return Map<String, dynamic>.from(data);
+  }
 }

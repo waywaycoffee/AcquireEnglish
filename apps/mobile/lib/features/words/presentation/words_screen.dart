@@ -360,7 +360,7 @@ class _WordsScreenState extends ConsumerState<WordsScreen> {
                                     label: const Text('背推荐单词'),
                                     onPressed: () => context.push(
                                       ref.read(recommendedWordsProvider).isEmpty
-                                          ? SGRoute.vocabularyPlacement.route
+                                          ? '${SGRoute.vocabularyPlacement.route}?mode=standard'
                                           : '${SGRoute.reviewSession.route}?deck=recommended',
                                     ),
                                   ),

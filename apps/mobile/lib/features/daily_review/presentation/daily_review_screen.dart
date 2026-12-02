@@ -1674,8 +1674,8 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                   hasCompletedVocabularyPlacement(
                     ref.read(vocabularyPlacementProvider),
                   )
-                      ? '${SGRoute.vocabularyPlacement.route}?retest=1'
-                      : SGRoute.vocabularyPlacement.route,
+                      ? '${SGRoute.vocabularyPlacement.route}?mode=standard&retest=1'
+                      : '${SGRoute.vocabularyPlacement.route}?mode=standard',
                 ),
               ),
             ],

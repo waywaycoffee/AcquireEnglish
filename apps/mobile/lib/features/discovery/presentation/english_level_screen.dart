@@ -159,7 +159,9 @@ class _EnglishLevelScreenState extends ConsumerState<EnglishLevelScreen> {
           ListTile(
             title: const Text('词汇量测试'),
             trailing: Text(vocabulary == null ? '开始' : '约 $vocabulary 词形'),
-            onTap: () => context.push(SGRoute.vocabularyPlacement.route),
+            onTap: () => context.push(
+              '${SGRoute.vocabularyPlacement.route}?mode=standard',
+            ),
           ),
           ListTile(
             title: const Text('AI 口语朗读评测'),

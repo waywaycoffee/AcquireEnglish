@@ -270,7 +270,11 @@ class _AccountHubSheetState extends ConsumerState<_AccountHubSheet> {
                   : () {
                       final GoRouter router = GoRouter.of(context);
                       Navigator.of(context).pop();
-                      router.push(SGRoute.vocabularyPlacement.route);
+                      router.push(
+                        vocabulary == null
+                            ? '${SGRoute.vocabularyPlacement.route}?mode=standard'
+                            : '${SGRoute.vocabularyPlacement.route}?mode=standard&retest=1',
+                      );
                     },
             ),
             ListTile(

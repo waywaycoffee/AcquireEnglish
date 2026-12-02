@@ -1989,3 +1989,44 @@ class UserLearningGoal(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+
+
+class VocabTestRecord(Base):
+    """Yes/No + pseudoword receptive vocabulary diagnosis (X-Lex / V_YesNo)."""
+
+    __tablename__ = "vocab_test_record"
+    __table_args__ = (
+        Index("ix_vocab_test_user_created", "user_id", "created_at"),
+        UniqueConstraint("test_id", name="uq_vocab_test_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    test_id: Mapped[str] = mapped_column(String(64), index=True)
+    test_type: Mapped[str] = mapped_column(String(16), index=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )
+
+    hit_count: Mapped[int] = mapped_column(Integer, default=0)
+    false_alarm_count: Mapped[int] = mapped_column(Integer, default=0)
+    n_real: Mapped[int] = mapped_column(Integer, default=0)
+    n_pseudo: Mapped[int] = mapped_column(Integer, default=0)
+    pool_size: Mapped[int] = mapped_column(Integer, default=20000)
+
+    estimate: Mapped[float] = mapped_column(Float, default=0.0)
+    ci_low: Mapped[float] = mapped_column(Float, default=0.0)
+    ci_high: Mapped[float] = mapped_column(Float, default=0.0)
+    p_true: Mapped[float] = mapped_column(Float, default=0.0)
+    ph: Mapped[float] = mapped_column(Float, default=0.0)
+    pf: Mapped[float] = mapped_column(Float, default=0.0)
+
+    real_words: Mapped[str] = mapped_column(Text, default="[]")
+    pseudo_words: Mapped[str] = mapped_column(Text, default="[]")
+    answers: Mapped[str] = mapped_column(Text, default="{}")
+    layer_stats: Mapped[str] = mapped_column(Text, default="{}")
+    unknown_words: Mapped[str] = mapped_column(Text, default="[]")
+    cefr: Mapped[str] = mapped_column(String(8), default="")
+    reliability: Mapped[str] = mapped_column(String(16), default="")
