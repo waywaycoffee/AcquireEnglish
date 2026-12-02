@@ -137,6 +137,15 @@ def put_bytes(relative: str, data: bytes, *, content_type: str | None = None) ->
     return key
 
 
+def get_bytes(relative: str) -> bytes:
+    """Download object bytes from OSS."""
+    if not oss_configured():
+        raise RuntimeError("OSS is not configured")
+    key = object_key_for_relative(relative)
+    result = _bucket().get_object(key)
+    return result.read()
+
+
 def put_file(relative: str, local_path: Path, *, content_type: str | None = None) -> str:
     if not oss_configured():
         raise RuntimeError("OSS is not configured")

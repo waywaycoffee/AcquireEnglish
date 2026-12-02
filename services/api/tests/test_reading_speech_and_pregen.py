@@ -12,6 +12,8 @@ def test_speech_hash_stable(tmp_path: Path, monkeypatch) -> None:
     from app.config import settings
 
     settings.media_cache_dir = str(tmp_path)
+    settings.media_public_base = "https://example.test"
+    settings.oss_keep_local_cache = True
     a = rsc.speech_hash("Hello world", voice="v1", language="en")
     b = rsc.speech_hash("  Hello   world ", voice="v1", language="en")
     assert a == b
@@ -25,6 +27,13 @@ def test_speech_hash_stable(tmp_path: Path, monkeypatch) -> None:
     assert hit is not None
     assert hit["hash"] == saved["hash"]
     assert Path(tmp_path, "reading", hit["relative"]).is_file()
+    # Prefer nginx /media so players that HEAD first don't hit GET-signed OSS 403.
+    assert hit["audio_url"].startswith(
+        "https://example.test/media/reading/tts/"
+    )
+    assert saved["audio_url"].startswith(
+        "https://example.test/media/reading/tts/"
+    )
     # TTS must not pollute / force-rebuild the book media manifest.
     assert not (tmp_path / "reading" / "manifest.json").is_file()
 
