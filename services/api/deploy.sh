@@ -57,6 +57,11 @@ if [[ -d "$ROOT/data/grammar_club" ]]; then
   ssh "$HOST" "mkdir -p '$PATH_REMOTE/data/grammar_club'"
   rsync -az "$ROOT/data/grammar_club/" "$HOST:$PATH_REMOTE/data/grammar_club/"
 fi
+if [[ -d "$ROOT/data/vocab_test" ]]; then
+  echo "==> Sync Yes/No vocab-test word pools"
+  ssh "$HOST" "mkdir -p '$PATH_REMOTE/data/vocab_test'"
+  rsync -az "$ROOT/data/vocab_test/" "$HOST:$PATH_REMOTE/data/vocab_test/"
+fi
 
 echo "==> restart systemd (skip pip unless FORCE_PIP=1; remote venv is py3.14 and pip may hang)"
 if [[ "${FORCE_PIP:-0}" == "1" ]]; then
