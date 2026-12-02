@@ -27,14 +27,24 @@ void main() {
     expect(find.text('中英同音色'), findsWidgets);
     // Emma / Arun (and any English-only voice) show a separate Chinese voice chip.
     expect(find.text('中文另用音色'), findsWidgets);
+    // Image.asset(cacheWidth: …) wraps AssetImage in ResizeImage.
+    String? assetNameOf(ImageProvider provider) {
+      if (provider is AssetImage) return provider.assetName;
+      if (provider is ResizeImage) {
+        final ImageProvider child = provider.imageProvider;
+        if (child is AssetImage) return child.assetName;
+      }
+      return null;
+    }
+
     final Iterable<Image> photos = tester.widgetList<Image>(find.byType(Image));
     expect(
       photos.any(
         (Image image) =>
-            image.image is AssetImage &&
-            (image.image as AssetImage).assetName.endsWith('/mia.webp'),
+            (assetNameOf(image.image) ?? '').endsWith('/mia.webp'),
       ),
       isTrue,
+      reason: 'picker cards must show still portraits, not motion atlases',
     );
     await tester.tap(find.text('儿童伙伴'));
     await tester.pumpAndSettle();
