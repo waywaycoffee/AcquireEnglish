@@ -843,31 +843,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                 ),
               ),
               const CompanionTopLogoBadge(),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  shortCompanionHook(
-                    _script?.title ?? '',
-                    fallback: '数字人精讲',
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
-                    color: CompanionCourseTokens.text,
-                  ),
-                ),
-              ),
-              if (_script != null)
-                Text(
-                  '${_index + 1}/${_script!.segments.length}',
-                  style: const TextStyle(
-                    color: CompanionCourseTokens.muted,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+              const Spacer(),
             ],
           ),
         ),
@@ -1073,12 +1049,19 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                   ),
                   const SizedBox(height: 4),
                 ],
-                Expanded(
+                Flexible(
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 220),
                     child: _LessonSceneCard(
                       key: ValueKey<String>(seg.nodeId),
                       segment: seg,
+                      lessonTitle: shortCompanionHook(
+                        _script?.title ?? '',
+                        fallback: '数字人精讲',
+                      ),
+                      progressLabel: _script == null
+                          ? ''
+                          : '${_index + 1}/${_script!.segments.length}',
                       status: _speaking
                           ? '讲解中'
                           : interactive
@@ -1274,6 +1257,8 @@ class _LessonSceneCard extends StatelessWidget {
     required this.segment,
     required this.status,
     required this.fallback,
+    this.lessonTitle = '',
+    this.progressLabel = '',
     this.compact = false,
     this.demoFavorited = false,
     this.onFavoriteDemo,
@@ -1287,6 +1272,8 @@ class _LessonSceneCard extends StatelessWidget {
   final DhSegment segment;
   final String status;
   final String fallback;
+  final String lessonTitle;
+  final String progressLabel;
   final bool compact;
   final bool demoFavorited;
   final VoidCallback? onFavoriteDemo;
@@ -1313,22 +1300,79 @@ class _LessonSceneCard extends StatelessWidget {
     final String focusWord = (focusMatch?.group(1) ?? '').trim();
     final bool wordStarred = focusWord.isNotEmpty &&
         (boardFavorited?.call(focusWord.toLowerCase()) ?? false);
-    final int narrationLines = compact ? 3 : 5;
+    final String title = lessonTitle.trim();
+    final String progress = progressLabel.trim();
+    // Kid-readable type: compact teach still uses larger body/lemma than lobby.
+    final double hookSize = compact ? 14 : 13;
+    final double lemmaSize = compact ? 30 : 28;
+    final double bodySize = compact ? 17 : 15;
+    final double exampleSize = compact ? 16 : 15;
+    final int narrationLines = compact ? 4 : 5;
     final Widget card = CompanionGlassCard(
       padding: compact
-          ? const EdgeInsets.fromLTRB(12, 10, 12, 10)
+          ? const EdgeInsets.fromLTRB(14, 12, 14, 12)
           : const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      radius: compact ? 16 : 22,
+      radius: compact ? 18 : 22,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          if (title.isNotEmpty || progress.isNotEmpty) ...<Widget>[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                if (title.isNotEmpty)
+                  Expanded(
+                    child: Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: CompanionCourseTokens.text,
+                        fontSize: compact ? 16 : 15,
+                        height: 1.25,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  )
+                else
+                  const Spacer(),
+                if (progress.isNotEmpty) ...<Widget>[
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: CompanionCourseTokens.pill,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(
+                        color: CompanionCourseTokens.mintCta
+                            .withValues(alpha: 0.55),
+                      ),
+                    ),
+                    child: Text(
+                      progress,
+                      style: const TextStyle(
+                        color: CompanionCourseTokens.mintCta,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            SizedBox(height: compact ? 8 : 10),
+          ],
           Row(
             children: <Widget>[
               Flexible(
                 child: Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: compact ? 8 : 10,
-                    vertical: compact ? 3 : 4,
+                    horizontal: compact ? 10 : 10,
+                    vertical: compact ? 4 : 4,
                   ),
                   decoration: BoxDecoration(
                     color: CompanionCourseTokens.pill,
@@ -1344,7 +1388,7 @@ class _LessonSceneCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: CompanionCourseTokens.cyan,
-                      fontSize: compact ? 11 : 12,
+                      fontSize: hookSize,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -1355,7 +1399,7 @@ class _LessonSceneCard extends StatelessWidget {
                 status,
                 style: TextStyle(
                   color: CompanionCourseTokens.muted,
-                  fontSize: compact ? 10 : 11,
+                  fontSize: compact ? 12 : 11,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -1365,8 +1409,8 @@ class _LessonSceneCard extends StatelessWidget {
                   visualDensity: VisualDensity.compact,
                   padding: EdgeInsets.zero,
                   constraints: BoxConstraints(
-                    minWidth: compact ? 28 : 32,
-                    minHeight: compact ? 28 : 32,
+                    minWidth: compact ? 32 : 32,
+                    minHeight: compact ? 32 : 32,
                   ),
                   onPressed: focusWord.isNotEmpty && onFavoriteBoard != null
                       ? () => onFavoriteBoard!(focusWord)
@@ -1378,49 +1422,49 @@ class _LessonSceneCard extends StatelessWidget {
                     color: (demoFavorited || wordStarred)
                         ? CompanionCourseTokens.star
                         : CompanionCourseTokens.muted,
-                    size: compact ? 18 : 22,
+                    size: compact ? 22 : 22,
                   ),
                 ),
             ],
           ),
           if (focusWord.isNotEmpty) ...<Widget>[
-            SizedBox(height: compact ? 6 : 10),
+            SizedBox(height: compact ? 8 : 10),
             Text(
               focusWord,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: CompanionCourseTokens.star,
-                fontSize: compact ? 22 : 28,
+                fontSize: lemmaSize,
                 height: 1.1,
                 fontWeight: FontWeight.w900,
               ),
             ),
           ],
-          SizedBox(height: compact ? 6 : 8),
+          SizedBox(height: compact ? 8 : 8),
           Text(
             segment.narration.isEmpty ? fallback : segment.narration,
             maxLines: narrationLines,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: CompanionCourseTokens.text,
-              fontSize: compact ? 13 : 14,
-              height: 1.35,
+              fontSize: bodySize,
+              height: 1.4,
               fontWeight: FontWeight.w600,
             ),
           ),
           if (segment.demoText.trim().isNotEmpty) ...<Widget>[
-            SizedBox(height: compact ? 6 : 10),
+            SizedBox(height: compact ? 10 : 10),
             InkWell(
               onTap: onFavoriteDemo,
               borderRadius: BorderRadius.circular(12),
               child: Container(
                 width: double.infinity,
                 padding: EdgeInsets.fromLTRB(
-                  compact ? 10 : 12,
-                  compact ? 8 : 10,
-                  compact ? 8 : 10,
-                  compact ? 8 : 10,
+                  compact ? 12 : 12,
+                  compact ? 10 : 10,
+                  compact ? 10 : 10,
+                  compact ? 10 : 10,
                 ),
                 decoration: BoxDecoration(
                   color: CompanionCourseTokens.pill.withValues(alpha: 0.9),
@@ -1435,12 +1479,12 @@ class _LessonSceneCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         '例：${segment.demoText}',
-                        maxLines: compact ? 2 : 3,
+                        maxLines: compact ? 3 : 3,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: CompanionCourseTokens.cyan,
-                          fontSize: compact ? 13 : 15,
-                          height: 1.3,
+                          fontSize: exampleSize,
+                          height: 1.35,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -1451,7 +1495,7 @@ class _LessonSceneCard extends StatelessWidget {
                         demoFavorited
                             ? Icons.star_rounded
                             : Icons.star_border_rounded,
-                        size: 16,
+                        size: 18,
                         color: demoFavorited
                             ? CompanionCourseTokens.star
                             : CompanionCourseTokens.muted,
@@ -1463,7 +1507,7 @@ class _LessonSceneCard extends StatelessWidget {
             ),
           ],
           if (onWordClip != null && clipWord.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
@@ -1474,11 +1518,11 @@ class _LessonSceneCard extends StatelessWidget {
                   visualDensity: VisualDensity.compact,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                icon: const Icon(Icons.movie_filter_outlined, size: 14),
+                icon: const Icon(Icons.movie_filter_outlined, size: 16),
                 label: Text(
                   '影视例句 · $clipWord',
                   style: const TextStyle(
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
