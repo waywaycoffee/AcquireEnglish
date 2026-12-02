@@ -44,6 +44,36 @@ from app.services import learn_loop
 from app.services.basic_lesson import adapt_scenes_to_dh_script
 
 
+def test_compose_photo_lesson_uses_owned_parts_in_favorite_order(monkeypatch):
+    from app.services import basic_lesson
+
+    parts = {
+        f"basic_{word}": {
+            "user_id": 17,
+            "material_type": "photo_part",
+            "words": [word],
+            "source": "deepseek",
+            "script": {
+                "explain_style": "zh_teacher",
+                "segments": [{"node_id": "s1", "demo_text": word}],
+            },
+        }
+        for word in ("kettle", "mug")
+    }
+    monkeypatch.setattr(basic_lesson.store, "get_lesson", parts.get)
+    monkeypatch.setattr(basic_lesson.store, "save_lesson", lambda **lesson: lesson)
+    params = dict(
+        material_type="word", material_id="photo123", words=["mug", "kettle"],
+        part_ids=["basic_mug", "basic_kettle"], explain_style="zh_teacher",
+    )
+    result = basic_lesson.compose_photo_lesson(user_id=17, **params)
+    assert result["source"] == "photo_parts"
+    assert [step["demo_text"] for step in result["segments"]] == ["mug", "kettle"]
+    assert len({step["node_id"] for step in result["segments"]}) == 2
+    with pytest.raises(basic_lesson.InvalidPhotoLessonParts):
+        basic_lesson.compose_photo_lesson(user_id=18, **params)
+
+
 async def _reset_sqlite_schema() -> None:
     await engine.dispose()
     _cleanup()

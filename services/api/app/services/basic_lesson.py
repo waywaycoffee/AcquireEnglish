@@ -433,11 +433,15 @@ def parse_assign_date(raw: str | None) -> str:
         return _today()
 
 
-def _norm_words(words: list[str] | None) -> list[str]:
+def _norm_words(words: list[str] | None, *, preserve_phrases: bool = False) -> list[str]:
     out: list[str] = []
     seen: set[str] = set()
     for item in words or []:
-        w = re.sub(r"[^a-zA-Z'-]+", "", str(item or "").strip().lower())
+        raw = str(item or "").strip().lower()
+        if preserve_phrases:
+            w = " ".join(re.findall(r"[a-zA-Z]+(?:['-][a-zA-Z]+)*", raw))
+        else:
+            w = re.sub(r"[^a-zA-Z'-]+", "", raw)
         if len(w) < 2 or w in seen:
             continue
         seen.add(w)
@@ -1360,6 +1364,54 @@ async def _maybe_attach_tts(
     return script
 
 
+class InvalidPhotoLessonParts(ValueError):
+    pass
+
+
+def compose_photo_lesson(
+    *, user_id: int, material_type: str, material_id: str,
+    words: list[str], part_ids: list[str], explain_style: str,
+) -> dict[str, Any]:
+    focus = _norm_words(words, preserve_phrases=True)
+    style = _normalize_explain_style(explain_style)
+    if material_type != "word" or len(focus) != len(part_ids) or not focus:
+        raise InvalidPhotoLessonParts
+    segments = []
+    for index, (word, part_id) in enumerate(zip(focus, part_ids, strict=True)):
+        part = store.get_lesson(part_id)
+        if (
+            not part
+            or part["user_id"] != user_id
+            or part["material_type"] != "photo_part"
+            or part["words"] != [word]
+            or part["source"] == "fallback"
+            or part["script"].get("explain_style") != style
+        ):
+            raise InvalidPhotoLessonParts
+        for step, segment in enumerate(part["script"].get("segments", [])):
+            segments.append({**segment, "node_id": f"word_{index}_{step}"})
+    if not segments:
+        raise InvalidPhotoLessonParts
+    day = parse_assign_date(None)
+    lesson_id = f"basic_{uuid.uuid4().hex[:16]}"
+    title = "Photo vocabulary" if style == "en_teacher" else "拍照识词课"
+    script = {
+        "lesson_id": lesson_id, "script_id": lesson_id, "title": title,
+        "material_id": material_id, "material_type": material_type,
+        "segments": segments, "explain_style": style, "target_words": focus,
+        "status": "published", "mode_default": "simplex", "version": 1,
+    }
+    store.save_lesson(
+        lesson_id=lesson_id, user_id=user_id, assign_date=day,
+        material_type=material_type, material_id=lesson_id, title=title,
+        script=script, scene_list=[], words=focus, source="photo_parts",
+    )
+    return {
+        **script, "script": script, "assign_date": day, "scene_list": [],
+        "words": focus, "source": "photo_parts", "cached": False,
+    }
+
+
 async def generate_basic_lesson(
     *,
     user_id: int,
@@ -1378,8 +1430,8 @@ async def generate_basic_lesson(
     mid = (material_id or "today_basic").strip()[:120] or "today_basic"
     style = _normalize_explain_style(explain_style)
     cache_mid = _cache_material_id(mid, style)
-    word_list = _norm_words(words)
-    if mid and mid not in word_list and re.search(r"[a-zA-Z]", mid):
+    word_list = _norm_words(words, preserve_phrases=mtype == "photo_part")
+    if mtype != "photo_part" and mid and mid not in word_list and re.search(r"[a-zA-Z]", mid):
         # Use material id tokens as soft focus when client sent no words.
         token = re.sub(r"[^a-zA-Z'+-]+", " ", mid).strip().lower()
         for part in token.replace("+", " ").replace("__", " ").split():
@@ -1391,7 +1443,7 @@ async def generate_basic_lesson(
                 break
 
     # Strict types must never silently serve LLM-fallback templates or cache them.
-    strict_generation = mtype in {"today_journey", "private_tutor"}
+    strict_generation = mtype in {"today_journey", "private_tutor", "photo_part"}
 
     if not force_regenerate:
         cached = store.get_today_lesson(

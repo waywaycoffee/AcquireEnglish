@@ -45,17 +45,14 @@ class _AiTutorPhotoChatScreenState
   final Set<String> _saved = <String>{};
   bool _busy = false;
   String _status = '';
+
   /// 0..1 while recognizing / preparing course; null = hide bar.
   double? _progress;
   int _freeUsed = 0;
   static const int _freeQuota = 3;
   String? _photoSessionId;
 
-  Future<String?>? _prefetchFuture;
-  String? _prefetchScriptId;
-  List<String> _prefetchWords = const <String>[];
-  String _prefetchStyle = '';
-  int _prefetchGen = 0;
+  final Map<String, Future<String?>> _wordLessons = <String, Future<String?>>{};
 
   @override
   void initState() {
@@ -123,18 +120,19 @@ class _AiTutorPhotoChatScreenState
   bool _isInWordbook(String word) {
     final String lemma = normalizeWord(word);
     if (lemma.isEmpty) return false;
-    return ref.read(wordBookProvider).any(
-          (WordEntry e) => e.favorite && e.word == lemma,
-        );
+    return ref
+        .read(wordBookProvider)
+        .any((WordEntry e) => e.favorite && e.word == lemma);
   }
 
   bool _collectPhotoWordQuiet(SceneWordLabel label) {
     final String lemma = normalizeWord(label.word);
     if (lemma.isEmpty) return false;
     final String session = (_photoSessionId ?? '').trim();
-    final String sessionPart =
-        session.isEmpty ? lemma : session;
-    return ref.read(wordBookProvider.notifier).addFavoriteWord(
+    final String sessionPart = session.isEmpty ? lemma : session;
+    return ref
+        .read(wordBookProvider.notifier)
+        .addFavoriteWord(
           rawWord: lemma,
           episodeId: _episodeIdForSession(),
           course: '拍照识词',
@@ -156,10 +154,13 @@ class _AiTutorPhotoChatScreenState
     final bool already = _isInWordbook(lemma);
     final bool ok = _collectPhotoWordQuiet(label);
     if (!mounted) return;
-    setState(() => _saved.add(label.word));
     if (!ok) {
       _toast('无法收藏「$lemma」');
       return;
+    }
+    setState(() => _saved.add(label.word));
+    if (ref.read(authSessionProvider).isLoggedIn) {
+      unawaited(_wordLesson(lemma, ref.read(coachExplainStyleProvider)));
     }
     _toast(already ? '已在生词本：$lemma（已保留开课）' : '已收藏「$lemma」到生词本');
   }
@@ -168,11 +169,9 @@ class _AiTutorPhotoChatScreenState
     final String key = label.word;
     if (_saved.contains(key)) {
       setState(() => _saved.remove(key));
-      _kickPrefetch();
       return;
     }
     _collectPhotoWord(label);
-    _kickPrefetch();
   }
 
   void _openWordCard(SceneWordLabel label) {
@@ -184,13 +183,14 @@ class _AiTutorPhotoChatScreenState
       builder: (BuildContext ctx) {
         return Dialog(
           backgroundColor: Colors.transparent,
-          insetPadding:
-              const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 24,
+            vertical: 48,
+          ),
           child: WordLookupPopupCard(
             rawWord: lemma,
             contextSentence: 'I can see a $lemma in this photo.',
-            fallbackDefinitionCn:
-                label.chinese.isEmpty ? null : label.chinese,
+            fallbackDefinitionCn: label.chinese.isEmpty ? null : label.chinese,
             onClose: () => Navigator.of(ctx).pop(),
             onFavorite: (String? def) {
               final String gloss = (def ?? label.chinese).trim();
@@ -198,10 +198,6 @@ class _AiTutorPhotoChatScreenState
                 chinese: gloss.isEmpty ? label.chinese : gloss,
               );
               _collectPhotoWord(enriched);
-              if (mounted) {
-                setState(() => _saved.add(label.word));
-                _kickPrefetch();
-              }
             },
           ),
         );
@@ -210,88 +206,59 @@ class _AiTutorPhotoChatScreenState
   }
 
   List<String> _focusWords() {
-    final List<String> words = (_saved.isNotEmpty
-            ? _saved.toList(growable: false)
-            : _labels
-                .map((SceneWordLabel l) => l.word)
-                .where((String w) => w.trim().isNotEmpty)
-                .take(8)
-                .toList(growable: false))
-        .map((String w) => w.trim())
-        .where((String w) => w.isNotEmpty)
-        .toList(growable: false);
-    return words.isEmpty ? <String>['library'] : words;
+    return _saved
+        .map(normalizeWord)
+        .where((String word) => word.isNotEmpty)
+        .toSet()
+        .take(12)
+        .toList();
   }
 
   String _lessonExtra(List<String> focus, CoachExplainStyle style) {
     final String joined = focus.join(', ');
     return style.speaksChinese
         ? '拍照识物词精讲，保留词：$joined。请覆盖全部保留词（不要只讲其中一个），'
-            '结合眼前场景讲词根/用法与语法现象，并各给一句可跟读例句。'
-            '课程须含跟读、四选一、中译英。讲解风格：中教·中英夹杂。'
+              '结合眼前场景讲词根/用法与语法现象，并各给一句可跟读例句。'
+              '课程须含跟读、四选一、中译英。讲解风格：中教·中英夹杂。'
         : 'Photo vocabulary lesson. Retained words: $joined. '
-            'Cover EVERY retained word (do not teach only one). '
-            'Explain roots/usage/grammar from the scene and give one '
-            'shadowable English example per word. Include shadowing, '
-            'multiple-choice, and CN→EN translate. Teacher style: pure '
-            'foreign teacher — English-only narration, board, and prompts.';
+              'Cover EVERY retained word (do not teach only one). '
+              'Explain roots/usage/grammar from the scene and give one '
+              'shadowable English example per word. Include shadowing, '
+              'multiple-choice, and CN→EN translate. Teacher style: pure '
+              'foreign teacher — English-only narration, board, and prompts.';
+  }
+
+  LearnLoopClient _lessonClient() => LearnLoopClient(
+    apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+    authToken: ref.read(authSessionProvider).accessToken,
+  );
+
+  Future<String?> _wordLesson(String word, CoachExplainStyle style) {
+    final String key = '${style.storageValue}:$word';
+    return _wordLessons.putIfAbsent(key, () async {
+      try {
+        final List<String> focus = <String>[word];
+        final Map<String, dynamic> lesson = await _lessonClient()
+            .createBasicLesson(
+              materialType: 'photo_part',
+              materialId: '${_photoSessionId ?? 'photo'}:$word',
+              words: focus,
+              extraContext: _lessonExtra(focus, style),
+              withTts: false,
+              explainStyle: style.storageValue,
+            );
+        final String id = '${lesson['script_id'] ?? ''}'.trim();
+        if (id.isNotEmpty && lesson['source'] != 'fallback') return id;
+      } catch (_) {}
+      return null;
+    });
   }
 
   void _kickPrefetch() {
     if (!ref.read(authSessionProvider).isLoggedIn) return;
-    if (_labels.isEmpty) return;
-    final List<String> focus = _focusWords();
     final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
-    final String styleKey = style.storageValue;
-    final bool sameWords = focus.length == _prefetchWords.length &&
-        focus.every(_prefetchWords.contains);
-    if (sameWords &&
-        styleKey == _prefetchStyle &&
-        (_prefetchScriptId != null || _prefetchFuture != null)) {
-      return;
-    }
-    final int gen = ++_prefetchGen;
-    _prefetchWords = List<String>.from(focus);
-    _prefetchStyle = styleKey;
-    _prefetchScriptId = null;
-    _prefetchFuture = _createPrefetchLesson(
-      focus: focus,
-      style: style,
-      gen: gen,
-    );
-  }
-
-  Future<String?> _createPrefetchLesson({
-    required List<String> focus,
-    required CoachExplainStyle style,
-    required int gen,
-  }) async {
-    try {
-      final LearningSettingsState settings =
-          ref.read(learningSettingsProvider);
-      final LearnLoopClient client = LearnLoopClient(
-        apiBaseUrl: settings.resolvedCloudApiBaseUrl,
-        authToken: ref.read(authSessionProvider).accessToken,
-      );
-      final Map<String, dynamic> lesson = await client.createBasicLesson(
-        materialType: 'word',
-        materialId: focus.join('+'),
-        words: focus,
-        extraContext: _lessonExtra(focus, style),
-        forceRegenerate: false,
-        withTts: true,
-        startSession: false,
-        explainStyle: style.storageValue,
-      );
-      final String sid =
-          '${lesson['script_id'] ?? lesson['lesson_id'] ?? ''}'.trim();
-      if (!mounted || gen != _prefetchGen) return null;
-      if (sid.isNotEmpty) {
-        _prefetchScriptId = sid;
-      }
-      return sid.isEmpty ? null : sid;
-    } catch (_) {
-      return null;
+    for (final String word in _focusWords()) {
+      unawaited(_wordLesson(word, style));
     }
   }
 
@@ -327,89 +294,65 @@ class _AiTutorPhotoChatScreenState
         _imagePath = shot.path;
         _labels = const <SceneWordLabel>[];
         _saved.clear();
-        _photoSessionId =
-            DateTime.now().millisecondsSinceEpoch.toRadixString(36);
-        _prefetchFuture = null;
-        _prefetchScriptId = null;
-        _prefetchWords = const <String>[];
+        _photoSessionId = DateTime.now().millisecondsSinceEpoch.toRadixString(
+          36,
+        );
+        _wordLessons.clear();
         _progress = 0.28;
         _status = '正在上传并识别画面…';
       });
 
-      final LearningSettingsState settings =
-          ref.read(learningSettingsProvider);
-      final SceneWordRecognizer recognizer =
-          ref.read(sceneWordRecognizerProvider);
+      final LearningSettingsState settings = ref.read(learningSettingsProvider);
+      final SceneWordRecognizer recognizer = ref.read(
+        sceneWordRecognizerProvider,
+      );
       List<SceneWordLabel> labels = const <SceneWordLabel>[];
       String status = '';
 
       final bool loggedIn = ref.read(authSessionProvider).isLoggedIn;
+      final Future<List<SceneWordLabel>> local = recognizer
+          .recognize(
+            shot.path,
+            settings: settings,
+            limit: loggedIn ? 3 : 8,
+            offlineOnly: loggedIn,
+          )
+          .then((List<SceneWordLabel> result) {
+            if (mounted && loggedIn && result.isNotEmpty) {
+              setState(() {
+                _labels = result;
+                _status = '已找到 ${result.length} 个词 · 正在补充更多词…';
+              });
+            }
+            return result;
+          })
+          .catchError((Object _) => const <SceneWordLabel>[]);
+      List<SceneWordLabel> refined = const <SceneWordLabel>[];
       if (loggedIn) {
         try {
-          if (mounted) {
-            setState(() {
-              _progress = 0.55;
-              _status = '云端精修识词中…';
-            });
-          }
-          labels = await recognizer.refineWithCloud(
-            shot.path,
-            settings: settings,
-            seed: const <SceneWordLabel>[],
-          );
-          status = labels.isEmpty
-              ? '没有识别到可学的词，换个角度再拍一次'
-              : '已识别 ${labels.length} 个词 · 点词看详卡，点★收藏开课';
-        } catch (error) {
-          if (mounted) {
-            setState(() {
-              _progress = 0.7;
-              _status = '云端暂不可用，改用端上快标…';
-            });
-          }
-          try {
-            labels = await recognizer.recognize(
-              shot.path,
-              settings: settings,
-            );
-            status = labels.isEmpty
-                ? '云端识词暂不可用，端上也没标出词，请重拍'
-                : '云端暂不可用，已用端上快标 ${labels.length} 个词';
-          } catch (_) {
-            status = '识词失败，请检查登录与网络后重试';
-            _toast('识词失败：${error.toString()}');
-          }
-        }
-      } else {
-        if (mounted) {
-          setState(() {
-            _progress = 0.6;
-            _status = '端上快标识词中…';
-          });
-        }
-        try {
-          labels = await recognizer.recognize(
+          refined = await recognizer.refineWithCloud(
             shot.path,
             settings: settings,
           );
-          status = labels.isEmpty
-              ? '未标出单词。登录后可用云端精修。'
-              : '端上快标 ${labels.length} 个词；登录后识别更准';
-        } catch (error) {
-          status = '端上识词失败，请检查相机权限后重试';
-          _toast('识词失败：${error.toString()}');
-        }
+        } catch (_) {}
       }
-
+      final List<SceneWordLabel> quickLabels = await local;
       if (!mounted) return;
+      final Map<String, SceneWordLabel> merged = <String, SceneWordLabel>{
+        for (final SceneWordLabel label in quickLabels)
+          normalizeWord(label.word): label,
+        for (final SceneWordLabel label in refined)
+          normalizeWord(label.word): label,
+      };
+      labels = merged.values.toList(growable: false);
+      status = labels.isEmpty
+          ? '没有识别到可学的词，换个角度再拍一次'
+          : '已识别 ${labels.length} 个词 · 点词看详卡，点★收藏开课';
       final int nextUsed = labels.isNotEmpty
           ? (_freeUsed + 1).clamp(0, _freeQuota)
           : _freeUsed;
       setState(() {
         _labels = labels;
-        _saved
-          ..clear()
-          ..addAll(labels.take(3).map((SceneWordLabel l) => l.word));
         _freeUsed = nextUsed;
         _status = status;
         _busy = false;
@@ -417,9 +360,6 @@ class _AiTutorPhotoChatScreenState
       });
       if (labels.isNotEmpty) {
         unawaited(_persistTodayQuota(nextUsed));
-      }
-      for (final SceneWordLabel label in labels.take(3)) {
-        _collectPhotoWordQuiet(label);
       }
       if (labels.isNotEmpty) {
         _kickPrefetch();
@@ -444,7 +384,11 @@ class _AiTutorPhotoChatScreenState
   Future<void> _startEtymology() async {
     if (_busy) return;
     final List<String> focus = _focusWords();
-    final String materialId = focus.join('+');
+    if (focus.isEmpty) {
+      _toast('请先收藏想学习的单词');
+      return;
+    }
+    final String materialId = _photoSessionId ?? focus.join('+');
     final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
     final String extra = _lessonExtra(focus, style);
 
@@ -454,34 +398,36 @@ class _AiTutorPhotoChatScreenState
       _status = '准备互动课课件…';
     });
 
-    String? scriptId = _prefetchScriptId;
-    final bool samePrefetch = focus.length == _prefetchWords.length &&
-        focus.every(_prefetchWords.contains) &&
-        style.storageValue == _prefetchStyle;
-    if (scriptId == null && samePrefetch && _prefetchFuture != null) {
-      if (mounted) {
-        setState(() {
-          _progress = 0.45;
-          _status = '课件生成中，马上开始…';
-        });
-      }
-      scriptId = await _prefetchFuture;
+    String? scriptId;
+    if (ref.read(authSessionProvider).isLoggedIn) {
+      try {
+        final List<String?> parts = await Future.wait<String?>(
+          focus.map((String word) => _wordLesson(word, style)),
+        );
+        if (!mounted) return;
+        if (parts.every((String? id) => id != null)) {
+          final Map<String, dynamic> lesson = await _lessonClient()
+              .createBasicLesson(
+                materialType: 'word',
+                materialId: materialId,
+                words: focus,
+                partLessonIds: parts.cast<String>(),
+                extraContext: extra,
+                withTts: false,
+                explainStyle: style.storageValue,
+              );
+          scriptId = '${lesson['script_id'] ?? ''}'.trim();
+        } else {
+          for (int index = 0; index < focus.length; index++) {
+            if (parts[index] == null) {
+              unawaited(
+                _wordLessons.remove('${style.storageValue}:${focus[index]}'),
+              );
+            }
+          }
+        }
+      } catch (_) {}
     }
-    if ((scriptId == null || scriptId.isEmpty) &&
-        ref.read(authSessionProvider).isLoggedIn) {
-      if (mounted) {
-        setState(() {
-          _progress = 0.55;
-          _status = '正在生成跟读 / 四选一 / 中译英…';
-        });
-      }
-      scriptId = await _createPrefetchLesson(
-        focus: focus,
-        style: style,
-        gen: ++_prefetchGen,
-      );
-    }
-
     if (!mounted) return;
     setState(() {
       _busy = false;
@@ -502,12 +448,13 @@ class _AiTutorPhotoChatScreenState
 
   @override
   Widget build(BuildContext context) {
-    final LearningSettingsState settings =
-        ref.watch(learningSettingsProvider);
+    final LearningSettingsState settings = ref.watch(learningSettingsProvider);
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     final CoachExplainStyle style = ref.watch(coachExplainStyleProvider);
-    final String personaName =
-        tutorPersonaDisplayName(persona.id, persona.displayName);
+    final String personaName = tutorPersonaDisplayName(
+      persona.id,
+      persona.displayName,
+    );
     final bool hasWords = _labels.isNotEmpty;
     final bool useCartoon =
         settings.cartoonDigitalHuman && persona.hasMotionAtlas;
@@ -701,8 +648,7 @@ class _AiTutorPhotoChatScreenState
                                   padding: const EdgeInsets.only(right: 6),
                                   child: _WordCollectChip(
                                     word: label.word,
-                                    selected: _saved.contains(label.word) ||
-                                        _isInWordbook(label.word),
+                                    selected: _saved.contains(label.word),
                                     onTap: () => _openWordCard(label),
                                     onToggleFavorite: () =>
                                         _toggleRetainWord(label),
@@ -825,20 +771,24 @@ class _PhotoStage extends StatelessWidget {
         color: CompanionCourseTokens.pill,
         child: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
-              final Size canvas = Size(
-                constraints.maxWidth,
-                constraints.maxHeight,
-              );
-              final List<PlacedSceneWordLabel> placed =
-                  imagePath != null && labels.isNotEmpty
-                      ? layoutSceneWordLabels(
-                          labels: labels,
-                          canvasSize: canvas,
-                          measure: _measurePhotoChatChip,
-                          gap: 6,
-                          padding: const EdgeInsetsLike(8, 8, 8, 56),
+            final Size canvas = Size(
+              constraints.maxWidth,
+              constraints.maxHeight,
+            );
+            final List<PlacedSceneWordLabel> placed =
+                imagePath != null && labels.isNotEmpty
+                ? layoutSceneWordLabels(
+                    labels: labels
+                        .where(
+                          (SceneWordLabel label) => label.source != 'local',
                         )
-                      : const <PlacedSceneWordLabel>[];
+                        .toList(growable: false),
+                    canvasSize: canvas,
+                    measure: _measurePhotoChatChip,
+                    gap: 6,
+                    padding: const EdgeInsetsLike(8, 8, 8, 56),
+                  )
+                : const <PlacedSceneWordLabel>[];
               return Stack(
                 fit: StackFit.expand,
                 children: <Widget>[

@@ -95,6 +95,7 @@ class SceneWordRecognizer {
     String imagePath, {
     required LearningSettingsState settings,
     int limit = 8,
+    bool offlineOnly = false,
   }) async {
     final File file = File(imagePath);
     if (!file.existsSync()) {
@@ -127,6 +128,7 @@ class SceneWordRecognizer {
           index: out.length,
           settings: settings,
           source: 'local',
+          offlineOnly: offlineOnly,
         );
         out.add(enriched);
         if (out.length >= limit) break;
@@ -453,6 +455,7 @@ class SceneWordRecognizer {
     double? anchorX,
     double? anchorY,
     bool skipNetworkLookup = false,
+    bool offlineOnly = false,
   }) async {
     String phonetic = '';
     String chinese = chineseHint.trim().isNotEmpty
@@ -465,7 +468,7 @@ class SceneWordRecognizer {
         if (chinese.isEmpty) chinese = offline.translation.trim();
       }
     } catch (_) {}
-    if (!skipNetworkLookup || phonetic.isEmpty) {
+    if (!offlineOnly && (!skipNetworkLookup || phonetic.isEmpty)) {
       try {
         final WordLookupEntry entry = await _lookup.lookupWord(
           rawWord: word,

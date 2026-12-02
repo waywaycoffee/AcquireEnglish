@@ -207,6 +207,7 @@ class BasicLessonIn(BaseModel):
     material_type: str = Field(default="chunk", max_length=40)
     material_id: str = Field(default="", max_length=120)
     words: list[str] = Field(default_factory=list, max_length=24)
+    part_lesson_ids: list[str] = Field(default_factory=list, max_length=12)
     level: str = Field(default="", max_length=32)
     extra_context: str = Field(default="", max_length=1200)
     assign_date: str | None = Field(default=None, max_length=16)
@@ -1525,18 +1526,30 @@ async def create_basic_lesson(
     mid = (body.material_id or "").strip() or "today_basic"
     mtype = (body.material_type or "chunk").strip() or "chunk"
     try:
-        result = await basic_lesson_svc.generate_basic_lesson(
-            user_id=int(user.id),
-            material_type=mtype,
-            material_id=mid,
-            words=list(body.words or []),
-            level=body.level,
-            extra_context=body.extra_context,
-            assign_date=body.assign_date,
-            force_regenerate=body.force_regenerate,
-            with_tts=body.with_tts,
-            explain_style=body.explain_style,
-        )
+        if body.part_lesson_ids:
+            result = basic_lesson_svc.compose_photo_lesson(
+                user_id=int(user.id),
+                material_type=mtype,
+                material_id=mid,
+                words=body.words,
+                part_ids=body.part_lesson_ids,
+                explain_style=body.explain_style,
+            )
+        else:
+            result = await basic_lesson_svc.generate_basic_lesson(
+                user_id=int(user.id),
+                material_type=mtype,
+                material_id=mid,
+                words=list(body.words or []),
+                level=body.level,
+                extra_context=body.extra_context,
+                assign_date=body.assign_date,
+                force_regenerate=body.force_regenerate,
+                with_tts=body.with_tts,
+                explain_style=body.explain_style,
+            )
+    except basic_lesson_svc.InvalidPhotoLessonParts as exc:
+        raise HTTPException(422, "部分识词课件尚不可用，请重试") from exc
     except basic_lesson_svc.TodayLessonUnavailable as exc:
         raise HTTPException(503, "评测服务暂未开通或课程生成失败，请稍后重试") from exc
 
