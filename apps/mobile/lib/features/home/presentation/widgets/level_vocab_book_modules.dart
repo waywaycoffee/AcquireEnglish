@@ -9,9 +9,17 @@ import '../../../words/domain/syllabus_book.dart';
 import '../../../words/presentation/syllabus_book_browse_screen.dart';
 import '../../../words/presentation/syllabus_books_provider.dart';
 
-/// English-level vocab modules: two book covers outside「今日学习」.
+/// English-level vocab modules: two book covers (情景记忆 + 当前词书).
+///
+/// Used on Home › 配置 so the scene-memory cover stays one tap away.
 class LevelVocabBookModules extends ConsumerWidget {
-  const LevelVocabBookModules({super.key});
+  const LevelVocabBookModules({
+    super.key,
+    this.showStartButton = true,
+  });
+
+  /// When false (配置 tab), only show the cover row — no「开始背单词」CTA.
+  final bool showStartButton;
 
   Future<void> _startVocabulary(BuildContext context, WidgetRef ref) async {
     SyllabusBooksState books = ref.read(syllabusBooksProvider);
@@ -38,36 +46,47 @@ class LevelVocabBookModules extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton.icon(
-            key: const Key('home-start-vocabulary'),
-            onPressed: books.ready
-                ? () => _startVocabulary(context, ref)
-                : null,
-            icon: const Icon(Icons.school_outlined),
-            label: const Text('开始背单词'),
-            style: FilledButton.styleFrom(
-              backgroundColor: AppDesignTokens.navAccent,
-              foregroundColor: AppDesignTokens.onAccent,
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              textStyle: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w800,
+        if (showStartButton) ...<Widget>[
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              key: const Key('home-start-vocabulary'),
+              onPressed: books.ready
+                  ? () => _startVocabulary(context, ref)
+                  : null,
+              icon: const Icon(Icons.school_outlined),
+              label: const Text('开始背单词'),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppDesignTokens.navAccent,
+                foregroundColor: AppDesignTokens.onAccent,
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                textStyle: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
           ),
-        ),
-        const SizedBox(height: 16),
+          const SizedBox(height: 16),
+        ],
         Text(
           '我的词书',
           style: TextStyle(
             color: AppDesignTokens.textPrimary,
             fontWeight: FontWeight.w800,
             fontSize: 18,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '点封面打开 · 《情景记忆》随收藏同步进复习词书',
+          style: TextStyle(
+            color: AppDesignTokens.textSecondary,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const SizedBox(height: 12),

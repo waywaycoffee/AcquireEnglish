@@ -1,3 +1,4 @@
+import '../../daily_review/data/word_encounter_store.dart';
 import '../presentation/word_book_provider.dart';
 import 'sm2_scheduler.dart';
 import 'syllabus_book.dart';
@@ -6,6 +7,9 @@ import 'vocab_entry.dart';
 
 /// Placeholder episode id written by lightweight `/api/vocab` pull.
 const String kRemoteCloudEpisodeId = 'remote';
+
+/// Same goal as [WordEncounterStore.contextGoal] — 7 encounters → due.
+const int kSceneMemoryEncounterGoal = WordEncounterStore.contextGoal;
 
 /// True when this occurrence came from a real video / reading / novel / scene,
 /// not a cloud stub without watch metadata.
@@ -65,6 +69,54 @@ int realEncounterTimes(WordEntry entry) {
     total += o.count < 1 ? 1 : o.count;
   }
   return total;
+}
+
+/// Progress toward the 7-encounter due threshold (capped).
+int sceneEncounterProgress(WordEntry entry) {
+  final int n = realEncounterTimes(entry);
+  return n > kSceneMemoryEncounterGoal ? kSceneMemoryEncounterGoal : n;
+}
+
+/// Due today via an explicit FSRS dueAt or reaching the scene-encounter goal.
+///
+/// Do **not** use [WordEntry.isDue] here — that treats `dueAtMs == null` as due.
+bool isSceneMemoryDue(WordEntry entry, {DateTime? now}) {
+  if (isSceneMemoryLearned(entry)) return false;
+  if (!entry.favorite || !hasRealSceneEncounter(entry)) return false;
+  final int? dueAt = entry.dueAtMs;
+  if (dueAt != null) {
+    final DateTime n = now ?? DateTime.now();
+    if (dueAt <= n.millisecondsSinceEpoch) return true;
+  }
+  return realEncounterTimes(entry) >= kSceneMemoryEncounterGoal;
+}
+
+/// A–Z bucket for scalable browse (non-letters → `#`).
+String sceneMemoryLetter(String lemma) {
+  final String t = lemma.trim();
+  if (t.isEmpty) return '#';
+  final int code = t.codeUnitAt(0);
+  if (code >= 65 && code <= 90) return String.fromCharCode(code);
+  if (code >= 97 && code <= 122) return String.fromCharCode(code - 32);
+  return '#';
+}
+
+/// Classify a real occurrence into UI scene chips (视频 / 阅读 / 拍照 / 其他).
+String sceneMemorySourceKind(WordOccurrence? source) {
+  if (source == null) return '其他';
+  if (source.mediaKind == '文章') return '阅读';
+  final String id = source.episodeId.trim();
+  if (id.startsWith('scene:') || source.course == '数字人识物') {
+    return '拍照';
+  }
+  if (id.startsWith('reading:') || source.course.startsWith('阅读')) {
+    return '阅读';
+  }
+  final String kind = source.mediaKind.trim();
+  if (kind.isEmpty || kind == '视频') return '视频';
+  if (kind == '阅读' || kind == '文章') return '阅读';
+  if (kind == '拍照') return '拍照';
+  return kind;
 }
 
 /// Syllabus / custom books (excluding 《情景记忆》 itself) that contain [lemma].

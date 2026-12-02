@@ -9,8 +9,12 @@ import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../words/domain/learner_level.dart';
 import '../../../words/presentation/estimated_vocabulary_provider.dart';
 import '../../../words/presentation/vocabulary_placement_provider.dart';
+import 'level_vocab_book_modules.dart';
 
-/// Home › 配置 — Pencil confirm cards + compact partner row.
+/// Home › 配置 — book covers + product cards + compact partner row.
+///
+/// Book covers reuse the existing 精美书皮; no full-tab visual redesign until a
+/// Pencil mock is confirmed (see design-image-confirm).
 class HomeConfigProductCards extends ConsumerWidget {
   const HomeConfigProductCards({super.key});
 
@@ -35,6 +39,8 @@ class HomeConfigProductCards extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
+        const LevelVocabBookModules(showStartButton: false),
+        const SizedBox(height: 18),
         _ConfigProductCard(
           key: const Key('home-config-wordbook'),
           icon: Icons.menu_book_rounded,

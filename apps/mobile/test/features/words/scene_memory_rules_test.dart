@@ -137,4 +137,21 @@ void main() {
       isNull,
     );
   });
+
+  test('encounter progress / due / letter helpers', () {
+    final WordEntry due = WordEntry(
+      word: 'ambition',
+      favorite: true,
+      dueAtMs: DateTime.now().millisecondsSinceEpoch - 1000,
+      occurrences: <WordOccurrence>[
+        scene(episodeId: 'ep-1', count: 4),
+        scene(episodeId: 'ep-2', count: 4),
+      ],
+    );
+    expect(sceneEncounterProgress(due), kSceneMemoryEncounterGoal);
+    expect(isSceneMemoryDue(due), isTrue);
+    expect(sceneMemoryLetter('ambition'), 'A');
+    expect(sceneMemoryLetter('7-up'), '#');
+    expect(sceneMemorySourceKind(scene()), '视频');
+  });
 }
