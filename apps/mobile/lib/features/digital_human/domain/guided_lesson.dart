@@ -192,6 +192,47 @@ class DhSession {
   final List<String> completedNodes;
 }
 
+/// Short on-screen teacher hook (emphasis only — not long filler).
+String shortCompanionHook(String raw, {String fallback = ''}) {
+  String text = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
+  if (text.isEmpty) {
+    return fallback.trim();
+  }
+  for (final String sep in <String>[':', '：', ' - ', ' — ', '·']) {
+    if (!text.contains(sep)) continue;
+    final List<String> parts = text.split(sep);
+    if (parts.length < 2) continue;
+    final String left = parts.first.trim();
+    final String right = parts.sublist(1).join(sep).trim();
+    if (right.isEmpty) break;
+    if (RegExp(r'[\u4e00-\u9fff]').hasMatch(right)) {
+      text = right;
+    } else if (left.runes.length <= 12 &&
+        left.isNotEmpty &&
+        right.runes.length <= 24) {
+      text = '$left$sep$right';
+    } else {
+      text = right;
+    }
+    break;
+  }
+  text = text
+      .replaceAll('从眼前', '从')
+      .replaceFirst(RegExp(r'^(让我们|今天我们|接下来|首先来看|现在来看)+'), '')
+      .replaceAll(RegExp(r'^[，,。\s]+|[，,。\s]+$'), '');
+  final bool hasZh = RegExp(r'[\u4e00-\u9fff]').hasMatch(text);
+  final bool mostlyEn = RegExp(r'[A-Za-z]').hasMatch(text) && !hasZh;
+  if (mostlyEn) {
+    final List<String> words = text.split(RegExp(r'\s+'));
+    if (words.length > 8) {
+      text = words.take(8).join(' ');
+    }
+  } else if (text.runes.length > 24) {
+    text = String.fromCharCodes(text.runes.take(24)).trimRight();
+  }
+  return text.isEmpty ? fallback.trim() : text;
+}
+
 /// Local topic-lock classifier (mirrors server table 5 for offline UX).
 DuplexAction classifyDuplexLocal(String text) {
   final String raw = text.trim();

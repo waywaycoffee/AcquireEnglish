@@ -29,6 +29,23 @@ void main() {
     expect(script.segments.single.question?.passScore, 80);
   });
 
+  test('shortCompanionHook keeps emphasis only', () {
+    expect(
+      shortCompanionHook('Tree: 从眼前这棵树说起'),
+      '从这棵树说起',
+    );
+    expect(
+      shortCompanionHook('从这棵树说起'),
+      '从这棵树说起',
+    );
+    expect(
+      shortCompanionHook(
+        'Look at this tree in front of you carefully today',
+      ),
+      'Look at this tree in front of you',
+    );
+  });
+
   test('classifyDuplexLocal matches PRD topic lock', () {
     expect(classifyDuplexLocal('今天天气不错'), DuplexAction.pullback);
     expect(classifyDuplexLocal('帮我写一篇作文'), DuplexAction.handoffTutor);

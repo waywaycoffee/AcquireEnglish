@@ -70,6 +70,17 @@ async def _sms_token(client: AsyncClient, phone: str = "13900003333") -> str:
     return login.json()["access_token"]
 
 
+def test_shorten_hook_title_trims_filler():
+    assert basic_lesson.shorten_hook_title("Tree: 从眼前这棵树说起") == "从这棵树说起"
+    assert basic_lesson.shorten_hook_title("从这棵树说起") == "从这棵树说起"
+    assert (
+        basic_lesson.shorten_hook_title(
+            "Look at this tree in front of you carefully today"
+        )
+        == "Look at this tree in front of you"
+    )
+
+
 def test_adapt_lecture_and_spoken():
     script = adapt_scenes_to_dh_script(
         lesson_id="basic_test1",

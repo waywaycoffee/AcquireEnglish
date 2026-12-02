@@ -18,6 +18,7 @@ import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../words/presentation/word_book_provider.dart';
 import '../domain/tutor_focus_material.dart';
 
 /// 拍照识词 under tutor IA (Pencil confirm-ai-tutor-photo-chat).
@@ -48,6 +49,56 @@ class _AiTutorPhotoChatScreenState
         backgroundColor: AppDesignTokens.appWhite,
       ),
     );
+  }
+
+  bool _isInWordbook(String word) {
+    final String lemma = normalizeWord(word);
+    if (lemma.isEmpty) return false;
+    return ref.read(wordBookProvider).any(
+          (WordEntry e) => e.favorite && e.word == lemma,
+        );
+  }
+
+  bool _collectPhotoWordQuiet(SceneWordLabel label) {
+    final String lemma = normalizeWord(label.word);
+    if (lemma.isEmpty) return false;
+    return ref.read(wordBookProvider.notifier).addFavoriteWord(
+          rawWord: lemma,
+          episodeId:
+              'photo_tutor:${DateTime.now().toIso8601String().substring(0, 10)}',
+          course: '拍照识词',
+          episode: '互动识词课',
+          time: DateTime.now().toIso8601String(),
+          lineKey: 'photo:$lemma:${DateTime.now().millisecondsSinceEpoch}',
+          sentence: 'I can see a $lemma in this photo.',
+          chinese: label.chinese,
+          generatedDefinition: label.chinese.isEmpty
+              ? null
+              : '${label.phonetic.isEmpty ? '' : '${label.phonetic} · '}${label.chinese}',
+        );
+  }
+
+  void _collectPhotoWord(SceneWordLabel label) {
+    final String lemma = normalizeWord(label.word);
+    if (lemma.isEmpty) return;
+    final bool already = _isInWordbook(lemma);
+    final bool ok = _collectPhotoWordQuiet(label);
+    if (!mounted) return;
+    setState(() => _saved.add(label.word));
+    if (!ok) {
+      _toast('无法收藏「$lemma」');
+      return;
+    }
+    _toast(already ? '已在生词本：$lemma（已保留开课）' : '已收藏「$lemma」到生词本');
+  }
+
+  void _toggleRetainWord(SceneWordLabel label) {
+    final String key = label.word;
+    if (_saved.contains(key)) {
+      setState(() => _saved.remove(key));
+      return;
+    }
+    _collectPhotoWord(label);
   }
 
   Future<void> _pick(ImageSource source) async {
@@ -100,7 +151,7 @@ class _AiTutorPhotoChatScreenState
           );
           status = labels.isEmpty
               ? '没有识别到可学的词，换个角度再拍一次'
-              : '已识别 ${labels.length} 个词，点标签可保留';
+              : '已识别 ${labels.length} 个词，点标签收藏进生词本并保留开课';
         } catch (error) {
           // Cloud failed — try on-device so the feature still works offline.
           try {
@@ -143,6 +194,10 @@ class _AiTutorPhotoChatScreenState
         _status = status;
         _busy = false;
       });
+      // Pre-selected tags also go into the wordbook so 拍照词 are collectible.
+      for (final SceneWordLabel label in labels.take(3)) {
+        _collectPhotoWordQuiet(label);
+      }
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -416,17 +471,7 @@ class _AiTutorPhotoChatScreenState
                               child: InkWell(
                                 onTap: _busy
                                     ? null
-                                    : () {
-                                        setState(() {
-                                          if (_saved.contains(
-                                            item.label.word,
-                                          )) {
-                                            _saved.remove(item.label.word);
-                                          } else {
-                                            _saved.add(item.label.word);
-                                          }
-                                        });
-                                      },
+                                    : () => _toggleRetainWord(item.label),
                                 borderRadius: BorderRadius.circular(12),
                                 child: Container(
                                   alignment: Alignment.center,
@@ -451,18 +496,35 @@ class _AiTutorPhotoChatScreenState
                                           : 1.2,
                                     ),
                                   ),
-                                  child: Text(
-                                    item.label.chinese.isEmpty
-                                        ? item.label.word
-                                        : '${item.label.word} · ${item.label.chinese}',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      color: AppDesignTokens.onAccent,
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 12,
-                                    ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: <Widget>[
+                                      Flexible(
+                                        child: Text(
+                                          item.label.chinese.isEmpty
+                                              ? item.label.word
+                                              : '${item.label.word} · ${item.label.chinese}',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: AppDesignTokens.onAccent,
+                                            fontWeight: FontWeight.w800,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Icon(
+                                        (_saved.contains(item.label.word) ||
+                                                _isInWordbook(item.label.word))
+                                            ? Icons.star_rounded
+                                            : Icons.star_border_rounded,
+                                        size: 14,
+                                        color: AppDesignTokens.onAccent,
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),
@@ -603,7 +665,7 @@ class _AiTutorPhotoChatScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      '已保留的词',
+                      '已保留 / 收藏的词',
                       style: TextStyle(
                         color: AppDesignTokens.textPrimary,
                         fontWeight: FontWeight.w800,
@@ -617,7 +679,26 @@ class _AiTutorPhotoChatScreenState
                       children: <Widget>[
                         for (final String word in _saved)
                           InputChip(
+                            avatar: Icon(
+                              _isInWordbook(word)
+                                  ? Icons.star_rounded
+                                  : Icons.star_border_rounded,
+                              size: 16,
+                              color: AppDesignTokens.orange,
+                            ),
                             label: Text(word),
+                            onPressed: () {
+                              SceneWordLabel? match;
+                              for (final SceneWordLabel l in _labels) {
+                                if (l.word == word) {
+                                  match = l;
+                                  break;
+                                }
+                              }
+                              if (match != null) {
+                                _collectPhotoWord(match);
+                              }
+                            },
                             onDeleted: () {
                               setState(() => _saved.remove(word));
                             },

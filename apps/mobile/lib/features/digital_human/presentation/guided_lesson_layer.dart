@@ -14,6 +14,7 @@ import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../words/domain/vocab_card_kind.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../../words/presentation/word_clip_launch.dart';
 import '../data/digital_human_catalog.dart';
@@ -109,6 +110,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   bool _speaking = false;
   bool _pulseWanted = false;
   Map<String, dynamic>? _todayAfter;
+  final Set<String> _favoritedWords = <String>{};
+  final Set<String> _favoritedSentences = <String>{};
 
   late final AnimationController _pulse;
   CoachViseme _coachMouth = CoachViseme.closed;
@@ -672,7 +675,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   /// Prefer word-material id; else first single-token English board line.
   String get _clipWordHint {
     if (widget.materialType.trim().toLowerCase() == 'word') {
-      final String mid = normalizeWord(widget.materialId);
+      final String mid = normalizeWord(
+        widget.materialId.split(RegExp(r'[+,]')).first,
+      );
       if (mid.isNotEmpty) return mid;
     }
     final DhSegment? seg = _current;
@@ -686,9 +691,106 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
 
   static String _boardLemma(String line) {
     final String t = line.trim();
-    final Match? m = RegExp(r"^[A-Za-z][A-Za-z'-]{1,24}$").firstMatch(t);
+    // "tree (树)" / "tree · 树" / bare "tree"
+    final Match? m = RegExp(r"([A-Za-z][A-Za-z'-]{1,24})").firstMatch(t);
     if (m == null) return '';
-    return normalizeWord(m.group(0)!);
+    return normalizeWord(m.group(1)!);
+  }
+
+  String get _episodeId =>
+      'guided:${_script?.scriptId.isNotEmpty == true ? _script!.scriptId : widget.materialId}';
+
+  bool _isWordFavorited(String lemma) {
+    if (lemma.isEmpty) return false;
+    if (_favoritedWords.contains(lemma)) return true;
+    return ref.read(wordBookProvider).any(
+          (WordEntry e) => e.favorite && e.word == lemma,
+        );
+  }
+
+  bool _isSentenceFavorited(String english) {
+    final String en = normalizeLexeme(english);
+    if (en.isEmpty) return false;
+    if (_favoritedSentences.contains(en)) return true;
+    return ref.read(wordBookProvider.notifier).containsFavoriteSentence(
+          english: en,
+          episodeId: _episodeId,
+        );
+  }
+
+  void _favoriteBoardWord(String line) {
+    final String lemma = _boardLemma(line);
+    if (lemma.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('这条板书没有可收藏的英文词')),
+      );
+      return;
+    }
+    final DhSegment? seg = _current;
+    final String sentence = (seg?.demoText.trim().isNotEmpty ?? false)
+        ? seg!.demoText.trim()
+        : lemma;
+    final bool ok = ref.read(wordBookProvider.notifier).addFavoriteWord(
+          rawWord: lemma,
+          episodeId: _episodeId,
+          course: '伴学互动课',
+          episode: shortCompanionHook(
+            _script?.title ?? '',
+            fallback: widget.materialId,
+          ),
+          time: DateTime.now().toIso8601String(),
+          lineKey: 'guided:${seg?.nodeId ?? _index}:$lemma',
+          sentence: sentence,
+          chinese: line.contains('（') || line.contains('(')
+              ? line
+              : '',
+          generatedDefinition: line != lemma ? line : null,
+        );
+    if (!mounted) return;
+    if (ok) {
+      setState(() => _favoritedWords.add(lemma));
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? '已收藏「$lemma」到单词本' : '无法收藏「$lemma」')),
+    );
+  }
+
+  void _favoriteDemoSentence() {
+    final DhSegment? seg = _current;
+    final String demo = (seg?.demoText ?? '').trim();
+    if (demo.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('当前没有可收藏的示范句')),
+      );
+      return;
+    }
+    if (_isSentenceFavorited(demo)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('该句子已在句子库')),
+      );
+      return;
+    }
+    final bool ok = ref.read(wordBookProvider.notifier).addFavoriteWord(
+          rawWord: demo,
+          episodeId: _episodeId,
+          course: '伴学互动课',
+          episode: shortCompanionHook(
+            _script?.title ?? '',
+            fallback: widget.materialId,
+          ),
+          time: DateTime.now().toIso8601String(),
+          lineKey: 'guided:${seg?.nodeId ?? _index}:demo',
+          sentence: demo,
+          chinese: '',
+          cardKind: VocabCardKind.pattern,
+        );
+    if (!mounted) return;
+    if (ok) {
+      setState(() => _favoritedSentences.add(normalizeLexeme(demo)));
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? '已收藏示范句到句子库' : '无法收藏该句子')),
+    );
   }
 
   @override
@@ -712,11 +814,15 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                   ),
                   Expanded(
                     child: Text(
-                      _script?.title ?? '数字人精讲',
+                      shortCompanionHook(
+                        _script?.title ?? '',
+                        fallback: '数字人精讲',
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 16,
                         fontWeight: FontWeight.w800,
                         color: AppDesignTokens.textPrimary,
                       ),
@@ -915,6 +1021,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                           ? '开口练习'
                           : '听老师讲',
                   fallback: cue,
+                  demoFavorited: _isSentenceFavorited(seg.demoText),
+                  onFavoriteDemo: seg.demoText.trim().isEmpty
+                      ? null
+                      : _favoriteDemoSentence,
                 ),
               ),
               if (seg.board.isNotEmpty) ...<Widget>[
@@ -928,12 +1038,17 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                           final String lemma = _boardLemma(line);
                           final bool clipable = lemma.isNotEmpty &&
                               wordClipBadgeVisible(lemma);
+                          final bool favorited =
+                              lemma.isNotEmpty && _isWordFavorited(lemma);
                           return Material(
                             color: AppDesignTokens.appWhite,
                             borderRadius: BorderRadius.circular(999),
                             child: InkWell(
                               borderRadius: BorderRadius.circular(999),
-                              onTap: clipable
+                              onTap: lemma.isNotEmpty
+                                  ? () => _favoriteBoardWord(line)
+                                  : null,
+                              onLongPress: clipable
                                   ? () => unawaited(
                                         launchWordClipForCard(
                                           context,
@@ -950,7 +1065,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(999),
                                   border: Border.all(
-                                    color: AppDesignTokens.borderGray,
+                                    color: favorited
+                                        ? AppDesignTokens.orange
+                                        : AppDesignTokens.borderGray,
                                   ),
                                 ),
                                 child: Row(
@@ -964,6 +1081,18 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                                         fontWeight: FontWeight.w600,
                                       ),
                                     ),
+                                    if (lemma.isNotEmpty) ...<Widget>[
+                                      const SizedBox(width: 4),
+                                      Icon(
+                                        favorited
+                                            ? Icons.star_rounded
+                                            : Icons.star_border_rounded,
+                                        size: 14,
+                                        color: favorited
+                                            ? AppDesignTokens.orange
+                                            : AppDesignTokens.textSecondary,
+                                      ),
+                                    ],
                                     if (clipable) ...<Widget>[
                                       const SizedBox(width: 4),
                                       Icon(
@@ -1160,12 +1289,16 @@ class _LessonSceneCard extends StatelessWidget {
     required this.segment,
     required this.status,
     required this.fallback,
+    this.demoFavorited = false,
+    this.onFavoriteDemo,
     super.key,
   });
 
   final DhSegment segment;
   final String status;
   final String fallback;
+  final bool demoFavorited;
+  final VoidCallback? onFavoriteDemo;
 
   @override
   Widget build(BuildContext context) {
@@ -1175,6 +1308,10 @@ class _LessonSceneCard extends StatelessWidget {
       'summary' => ('小结', Icons.bookmark_outline, const Color(0xFFD4C6FF)),
       _ => ('讲解', Icons.auto_stories_outlined, const Color(0xFFA8E0EF)),
     };
+    final String hook = shortCompanionHook(
+      segment.title,
+      fallback: label,
+    );
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -1189,22 +1326,44 @@ class _LessonSceneCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Wrap(
-              spacing: 10,
-              runSpacing: 4,
-              crossAxisAlignment: WrapCrossAlignment.center,
+            Row(
               children: <Widget>[
                 Icon(icon, color: accent, size: 18),
+                const SizedBox(width: 8),
                 Text(label, style: TextStyle(color: accent, fontSize: 13)),
-                Text(
-                  status,
-                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    status,
+                    style: const TextStyle(color: Colors.white70, fontSize: 12),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
+                if (onFavoriteDemo != null)
+                  IconButton(
+                    tooltip: demoFavorited ? '示范句已收藏' : '收藏示范句',
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                      minWidth: 32,
+                      minHeight: 32,
+                    ),
+                    onPressed: onFavoriteDemo,
+                    icon: Icon(
+                      demoFavorited
+                          ? Icons.star_rounded
+                          : Icons.star_border_rounded,
+                      color: demoFavorited
+                          ? const Color(0xFFFFC857)
+                          : Colors.white70,
+                      size: 22,
+                    ),
+                  ),
               ],
             ),
             const SizedBox(height: 8),
             Text(
-              segment.title.isEmpty ? label : segment.title,
+              hook,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 20,
@@ -1214,13 +1373,36 @@ class _LessonSceneCard extends StatelessWidget {
             ),
             if (segment.demoText.trim().isNotEmpty) ...<Widget>[
               const SizedBox(height: 10),
-              Text(
-                segment.demoText,
-                style: TextStyle(
-                  color: accent,
-                  fontSize: 18,
-                  height: 1.28,
-                  fontWeight: FontWeight.w700,
+              InkWell(
+                onTap: onFavoriteDemo,
+                borderRadius: BorderRadius.circular(8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(
+                        segment.demoText,
+                        style: TextStyle(
+                          color: accent,
+                          fontSize: 18,
+                          height: 1.28,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    if (onFavoriteDemo != null) ...<Widget>[
+                      const SizedBox(width: 6),
+                      Icon(
+                        demoFavorited
+                            ? Icons.star_rounded
+                            : Icons.star_border_rounded,
+                        size: 18,
+                        color: demoFavorited
+                            ? const Color(0xFFFFC857)
+                            : accent.withValues(alpha: 0.7),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ],

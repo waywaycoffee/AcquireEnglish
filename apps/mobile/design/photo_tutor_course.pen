@@ -3,104 +3,134 @@
   "children": [
     {
       "type": "frame",
-      "id": "photo-tutor-01_lobby",
-      "name": "01 互动识词课 · 开课大厅",
+      "id": "companion-course-00_styleboard",
+      "name": "00 伴学课程 · 夜空卡通视觉板",
       "x": 0,
       "y": 0,
       "width": 390,
       "height": 844,
-      "fill": "#16181E",
+      "fill": "#3D1F7A",
+      "layout": "none",
+      "clip": true,
+      "children": [
+        {
+          "type": "text",
+          "id": "note-00_styleboard",
+          "x": 20,
+          "y": 20,
+          "content": "00 伴学课程 · 夜空卡通视觉板\nPNG: exports/photo-tutor-course/00_styleboard.png\nDirection: 3D cartoon night-sky companion system\n· violet sky · glowing stars/clouds · circular teacher\n· luminous card · lime title · cute animals footer\n· logos OK · NO AI生成 watermark · collect ★",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fill": "#F7F4FF"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "companion-course-01_lobby",
+      "name": "01 互动识词课 · 开课大厅（夜空卡通）",
+      "x": 438,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#3D1F7A",
       "layout": "none",
       "clip": true,
       "children": [
         {
           "type": "text",
           "id": "note-01_lobby",
-          "x": 24,
-          "y": 24,
-          "content": "01 互动识词课 · 开课大厅\nPNG: exports/photo-tutor-course/01_lobby.png",
+          "x": 20,
+          "y": 20,
+          "content": "01 互动识词课 · 开课大厅（夜空卡通）\nPNG: exports/photo-tutor-course/01_lobby.png\nDirection: 3D cartoon night-sky companion system\n· violet sky · glowing stars/clouds · circular teacher\n· luminous card · lime title · cute animals footer\n· logos OK · NO AI生成 watermark · collect ★",
           "fontFamily": "Inter",
-          "fontSize": 14,
-          "fill": "#F2F4F8"
+          "fontSize": 12,
+          "fill": "#F7F4FF"
         }
       ]
     },
     {
       "type": "frame",
-      "id": "photo-tutor-02_teach",
-      "name": "02 讲解舞台 · 停下+继续",
-      "x": 438,
+      "id": "companion-course-02_teach",
+      "name": "02 讲解舞台 · 收藏+短钩子（夜空卡通）",
+      "x": 876,
       "y": 0,
       "width": 390,
       "height": 844,
-      "fill": "#16181E",
+      "fill": "#3D1F7A",
       "layout": "none",
       "clip": true,
       "children": [
         {
           "type": "text",
           "id": "note-02_teach",
-          "x": 24,
-          "y": 24,
-          "content": "02 讲解舞台 · 停下+继续\nPNG: exports/photo-tutor-course/02_teach.png",
+          "x": 20,
+          "y": 20,
+          "content": "02 讲解舞台 · 收藏+短钩子（夜空卡通）\nPNG: exports/photo-tutor-course/02_teach.png\nDirection: 3D cartoon night-sky companion system\n· violet sky · glowing stars/clouds · circular teacher\n· luminous card · lime title · cute animals footer\n· logos OK · NO AI生成 watermark · collect ★",
           "fontFamily": "Inter",
-          "fontSize": 14,
-          "fill": "#F2F4F8"
+          "fontSize": 12,
+          "fill": "#F7F4FF"
         }
       ]
     },
     {
       "type": "frame",
-      "id": "photo-tutor-03_score",
-      "name": "03 打分半屏 · 无标准高精",
-      "x": 876,
+      "id": "companion-course-03_score",
+      "name": "03 打分半屏（夜空卡通）",
+      "x": 1314,
       "y": 0,
       "width": 390,
       "height": 844,
-      "fill": "#16181E",
+      "fill": "#3D1F7A",
       "layout": "none",
       "clip": true,
       "children": [
         {
           "type": "text",
           "id": "note-03_score",
-          "x": 24,
-          "y": 24,
-          "content": "03 打分半屏 · 无标准高精\nPNG: exports/photo-tutor-course/03_score.png",
+          "x": 20,
+          "y": 20,
+          "content": "03 打分半屏（夜空卡通）\nPNG: exports/photo-tutor-course/03_score.png\nDirection: 3D cartoon night-sky companion system\n· violet sky · glowing stars/clouds · circular teacher\n· luminous card · lime title · cute animals footer\n· logos OK · NO AI生成 watermark · collect ★",
           "fontFamily": "Inter",
-          "fontSize": 14,
-          "fill": "#F2F4F8"
+          "fontSize": 12,
+          "fill": "#F7F4FF"
         }
       ]
     },
     {
       "type": "frame",
-      "id": "photo-tutor-04_celebrate",
-      "name": "04 得星鼓励弹窗",
-      "x": 1314,
+      "id": "companion-course-04_celebrate",
+      "name": "04 得星鼓励弹窗（夜空卡通）",
+      "x": 1752,
       "y": 0,
       "width": 390,
       "height": 844,
-      "fill": "#16181E",
+      "fill": "#3D1F7A",
       "layout": "none",
       "clip": true,
       "children": [
         {
           "type": "text",
           "id": "note-04_celebrate",
-          "x": 24,
-          "y": 24,
-          "content": "04 得星鼓励弹窗\nPNG: exports/photo-tutor-course/04_celebrate.png",
+          "x": 20,
+          "y": 20,
+          "content": "04 得星鼓励弹窗（夜空卡通）\nPNG: exports/photo-tutor-course/04_celebrate.png\nDirection: 3D cartoon night-sky companion system\n· violet sky · glowing stars/clouds · circular teacher\n· luminous card · lime title · cute animals footer\n· logos OK · NO AI生成 watermark · collect ★",
           "fontFamily": "Inter",
-          "fontSize": 14,
-          "fill": "#F2F4F8"
+          "fontSize": 12,
+          "fill": "#F7F4FF"
         }
       ]
     }
   ],
   "notes": [
-    "Photo-tutor interactive course redesign (awaiting visual confirmation).",
-    "Do not full Flutter visual rewrite until frames are approved.",
-    "Functional fixes 1–6 shipped with interim denser layout."
-  ]
+    "Companion course visual system (互动识词课 + 伴学 related).",
+    "Atmosphere: fig2 night-sky — violet gradient, stars, clouds, animals.",
+    "Keep Acquire English / 爱快英语; strip AI生成 watermarks.",
+    "Collect ★ on photo words, lesson words, and example sentences.",
+    "Hooks short only (e.g. 从这棵树说起).",
+    "Awaiting visual confirmation — do not Flutter rewrite until approved."
+  ],
+  "brief": "伴学课程 · 3D卡通夜空视觉系统（fig2）",
+  "primaryTheme": "night-sky-cartoon-kids",
+  "atmosphereRef": "fig2 violet night sky · luminous card · circular teacher · animals"
 }

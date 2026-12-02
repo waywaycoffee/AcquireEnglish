@@ -20,6 +20,46 @@ from app.services.llm_env import resolve_deepseek
 
 log = logging.getLogger(__name__)
 
+# Teacher hooks / scene titles: short emphasis only (not long filler).
+_HOOK_MAX_CHARS = 24
+_HOOK_MAX_WORDS_EN = 8
+
+
+def shorten_hook_title(raw: str, *, fallback: str = "") -> str:
+    """Clamp lesson/scene titles to a short hook for on-screen display."""
+    text = re.sub(r"\s+", " ", (raw or "").strip())
+    if not text:
+        return (fallback or "").strip()[:_HOOK_MAX_CHARS]
+    # Prefer the punchy side of "Tree: 从这棵树说起" / "词：钩子".
+    for sep in (":", "：", " - ", " — ", "·"):
+        if sep in text:
+            left, right = text.split(sep, 1)
+            left, right = left.strip(), right.strip()
+            if right:
+                # Chinese hook on the right → keep hook only (header-friendly).
+                if re.search(r"[\u4e00-\u9fff]", right):
+                    text = right
+                elif left and len(left) <= 12 and len(right) <= _HOOK_MAX_CHARS:
+                    text = f"{left}{sep}{right}".strip()
+                else:
+                    text = right
+            break
+    # Drop obvious filler openers / "从眼前…" padding.
+    text = text.replace("从眼前", "从")
+    text = re.sub(
+        r"^(让我们|今天我们|接下来|首先来看|现在来看)+",
+        "",
+        text,
+    ).strip(" ，,。")
+    has_zh = bool(re.search(r"[\u4e00-\u9fff]", text))
+    if re.search(r"[A-Za-z]", text) and not has_zh:
+        words = text.split()
+        if len(words) > _HOOK_MAX_WORDS_EN:
+            text = " ".join(words[:_HOOK_MAX_WORDS_EN])
+    elif len(text) > _HOOK_MAX_CHARS:
+        text = text[:_HOOK_MAX_CHARS].rstrip(" ，,。:：-")
+    return text or (fallback or "").strip()[:_HOOK_MAX_CHARS]
+
 
 class TodayLessonUnavailable(RuntimeError):
     """The tutor could not produce a lesson grounded in today's records."""
@@ -59,10 +99,11 @@ _PROMPT_ZH = """你是爱快英语「每天一节课」伴学的课件编排器�
 2. scene_list 含 4–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_choice / summary。
 3. lecture：讲解（mic_state 必须 off）；quiz_spoken：跟读或口头回答（mic_state 必须 on）；quiz_choice：轻提问（mic_state 建议 on）。
 4. 从素材中选一个可练习的情境，以一条英文例句开场。只有标题时，把补充例句标成练习示例，不引用假想的原文。
-5. 场景依次完成引入、示范、跟读、替换练习与小结。每幕集中讲一个用法，title 写具体知识点，旁白用简洁中文（可夹英文词/例句），英文例句适合出声读。
-6. target_words 里列出的每一个词都要在本课出现（讲解或练习至少一次），禁止只围着第一个词讲。重点词写入 board，并在 demo_text 或 reference 中展示用法。
-7. quiz_spoken 只测有明确英文参考句的跟读或替换，reference 填实际要说的英文，不用中文翻译代替。
-8. 额外提供 vocab（本节生词，含简短中文 gloss）与 notes（课堂笔记要点，一句中文）。无音标也可。
+5. 场景依次完成引入、示范、跟读、替换练习与小结。每幕集中讲一个用法。title 只能是短钩子/强调点（中文 ≤12 字，如「从这棵树说起」「tree 立得住」），禁止长套话或复述整段旁白。旁白用简洁中文（可夹英文词/例句），英文例句适合出声读。
+6. 整课 title 同样精简（≤16 字），可写成「词：短钩子」，不要「从眼前这棵……详细展开」式填充。
+7. target_words 里列出的每一个词都要在本课出现（讲解或练习至少一次），禁止只围着第一个词讲。重点词写入 board，并在 demo_text 或 reference 中展示用法。
+8. quiz_spoken 只测有明确英文参考句的跟读或替换，reference 填实际要说的英文，不用中文翻译代替。
+9. 额外提供 vocab（本节生词，含简短中文 gloss）与 notes（课堂笔记要点，一句中文）。无音标也可。
 
 # 输出格式
 {{
@@ -110,11 +151,12 @@ _PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure for
 2. scene_list has 4–8 scenes; types only lecture / quiz_spoken / quiz_choice / summary.
 3. lecture: explain (mic_state off); quiz_spoken: shadowing or spoken answer (mic_state on).
 4. Ground the lesson in the given scene/material. Start from a natural English example.
-5. Scene flow: introduce → model → shadow → substitution → summary. Titles are concrete teaching points.
-6. Narration MUST be English only — no Chinese characters in narration / title / goal / question.prompt. On-screen board lines MAY include a short Chinese gloss in parentheses (e.g. "tree (树)").
-7. Cover EVERY word in target_words at least once across the lesson. Do NOT teach only the first word.
-8. quiz_spoken reference must be the exact English the learner should say.
-9. Also provide vocab (word + short Chinese gloss) and notes (one English tip each).
+5. Scene flow: introduce → model → shadow → substitution → summary. Titles are short hooks only (≤6 English words, e.g. "From this tree", "Tree stands firm") — no long filler.
+6. Lesson title is also short (≤8 words). Prefer punchy hooks over full sentences.
+7. Narration MUST be English only — no Chinese characters in narration / title / goal / question.prompt. On-screen board lines MAY include a short Chinese gloss in parentheses (e.g. "tree (树)").
+8. Cover EVERY word in target_words at least once across the lesson. Do NOT teach only the first word.
+9. quiz_spoken reference must be the exact English the learner should say.
+10. Also provide vocab (word + short Chinese gloss) and notes (one English tip each).
 
 # Output shape
 {{
@@ -248,7 +290,10 @@ def adapt_scenes_to_dh_script(
 
         node_id = str(raw.get("id") or raw.get("node_id") or f"scene_{i + 1}").strip()
         node_id = re.sub(r"[^a-zA-Z0-9_\-]+", "_", node_id)[:80] or f"scene_{i + 1}"
-        title_s = str(raw.get("title") or "").strip()[:80] or f"环节 {i + 1}"
+        title_s = shorten_hook_title(
+            str(raw.get("title") or ""),
+            fallback=f"环节 {i + 1}",
+        )
         narration = str(raw.get("narration") or raw.get("text") or "").strip()[:2000]
         demo_text = str(raw.get("demo_text") or raw.get("example") or "").strip()[:500]
         board_raw = raw.get("board")
@@ -332,7 +377,7 @@ def adapt_scenes_to_dh_script(
         "lesson_id": lesson_id,
         "material_type": material_type or "chunk",
         "material_id": material_id or "today_basic",
-        "title": title or "今日基础课",
+        "title": shorten_hook_title(title or "", fallback="今日基础课"),
         "version": 1,
         "status": "published",
         "mode_default": "simplex",
@@ -374,7 +419,10 @@ def to_papermorph_lesson(
             kind = "summary"
         else:
             kind = "explain"
-        title_s = str(raw.get("title") or f"场景 {i + 1}").strip()[:80]
+        title_s = shorten_hook_title(
+            str(raw.get("title") or ""),
+            fallback=f"场景 {i + 1}",
+        )
         narration = str(raw.get("narration") or raw.get("text") or "").strip()[:2000]
         demo = str(raw.get("demo_text") or raw.get("example") or "").strip()[:500]
         if not narration:
@@ -388,10 +436,13 @@ def to_papermorph_lesson(
             }
         )
 
-    heading = (title or "").strip() or str((script or {}).get("title") or "今日伴学课")
+    heading = shorten_hook_title(
+        (title or "").strip() or str((script or {}).get("title") or ""),
+        fallback="今日伴学课",
+    )
     return {
         "lesson_id": (lesson_id or str((script or {}).get("lesson_id") or "")).strip(),
-        "title": heading[:120],
+        "title": heading,
         "chapter": 1,
         "scenes": scenes_out,
         "player": "papermorph",
@@ -672,7 +723,7 @@ def build_replay_pack(
     if not focus_board:
         focus_board = [v["word"] for v in vocab[:3]]
     return {
-        "unit_label": (title or "互动课件")[:80],
+        "unit_label": shorten_hook_title(title or "", fallback="互动课件"),
         "goal": (goal or "")[:160],
         "focus_sentence_en": focus_en,
         "focus_board": focus_board,
@@ -693,7 +744,10 @@ def build_replay_pack(
 def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
     if not isinstance(payload, dict):
         return None
-    title = str(payload.get("title") or "").strip()[:80] or "今日基础课"
+    title = shorten_hook_title(
+        str(payload.get("title") or ""),
+        fallback="今日基础课",
+    )
     goal = str(payload.get("goal") or "").strip()[:200]
     scenes = payload.get("scene_list") or payload.get("scenes") or []
     if not isinstance(scenes, list) or len(scenes) < 3:
@@ -710,7 +764,10 @@ def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
                 "id": str(row.get("id") or f"s{i + 1}")[:40],
                 "type": stype,
                 "mic_state": str(row.get("mic_state") or ("on" if "quiz" in stype else "off")),
-                "title": str(row.get("title") or f"环节 {i + 1}")[:80],
+                "title": shorten_hook_title(
+                    str(row.get("title") or ""),
+                    fallback=f"环节 {i + 1}",
+                ),
                 "narration": str(row.get("narration") or "")[:2000],
                 "board": row.get("board") if isinstance(row.get("board"), list) else [],
                 "demo_text": str(row.get("demo_text") or "")[:500],
