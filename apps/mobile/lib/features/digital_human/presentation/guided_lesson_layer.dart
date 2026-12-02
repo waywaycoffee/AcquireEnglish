@@ -118,7 +118,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     super.initState();
     _pulse = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1400),
+      // Faster pulse so idle/listen atlas loops feel continuous.
+      duration: const Duration(milliseconds: 900),
     )..repeat(reverse: true);
     unawaited(_boot());
   }

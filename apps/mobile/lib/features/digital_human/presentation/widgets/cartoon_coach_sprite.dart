@@ -37,18 +37,12 @@ class CartoonCoachSprite extends StatelessWidget {
   final int cols;
   final int rows;
 
-  int get frame {
-    if (motion == CoachMotion.speaking) {
-      // Closed vs wide (cell 2) — clearer lips than closed/open (0/1).
-      return mouth == CoachViseme.closed
-          ? CoachViseme.closed.index
-          : CoachViseme.wide.index;
-    }
-    if (motion == CoachMotion.thinking) return 7;
-    if (motion == CoachMotion.encouraging) return 8;
-    if (motion == CoachMotion.listening) return 6;
-    return 0;
-  }
+  /// Current 3×3 atlas cell — loops existing action frames via [phase].
+  int get frame => coachAtlasFrame(
+        motion: motion,
+        mouth: mouth,
+        phase: phase,
+      );
 
   Alignment _alignmentFor(int index) {
     final int col = index % cols;

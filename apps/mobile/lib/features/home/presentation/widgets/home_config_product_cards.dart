@@ -281,8 +281,9 @@ class _CompactPartnerRow extends ConsumerWidget {
       ),
     );
     final Color accent = AppDesignTokens.navAccent;
+    // Full finished catalog (not a 4-item preview). Scroll horizontally.
     final List<DigitalHumanPersona> shown =
-        digitalHumanCatalog.take(4).toList(growable: false);
+        List<DigitalHumanPersona>.of(digitalHumanCatalog);
 
     return SizedBox(
       height: _size + 22,
