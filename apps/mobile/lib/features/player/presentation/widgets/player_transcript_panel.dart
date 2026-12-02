@@ -69,6 +69,7 @@ class PlayerTranscriptPanel extends StatefulWidget {
     this.onCancelBilingualPipeline,
     this.onDictionaryOpened,
     this.onDictionaryClosed,
+    this.onContextGoalReached,
     this.fragmentsBySentenceStartMs = const <int, List<PlayerSubtitleLine>>{},
     this.activeDifficultyLabel,
     super.key,
@@ -141,6 +142,7 @@ class PlayerTranscriptPanel extends StatefulWidget {
   final VoidCallback? onCancelBilingualPipeline;
   final VoidCallback? onDictionaryOpened;
   final VoidCallback? onDictionaryClosed;
+  final ValueChanged<String>? onContextGoalReached;
 
   @override
   State<PlayerTranscriptPanel> createState() => _PlayerTranscriptPanelState();
@@ -237,6 +239,7 @@ class _PlayerTranscriptPanelState extends State<PlayerTranscriptPanel> {
       onCancelBilingualPipeline: widget.onCancelBilingualPipeline,
       onDictionaryOpened: widget.onDictionaryOpened,
       onDictionaryClosed: widget.onDictionaryClosed,
+      onContextGoalReached: widget.onContextGoalReached,
       fragmentsBySentenceStartMs: widget.fragmentsBySentenceStartMs,
       activeDifficultyLabel: widget.activeDifficultyLabel,
     );

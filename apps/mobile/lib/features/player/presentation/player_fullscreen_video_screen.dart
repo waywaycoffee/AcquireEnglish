@@ -49,6 +49,7 @@ class PlayerFullscreenVideoScreen extends StatefulWidget {
     required this.onToggleMuted,
     required this.onVolumeChanged,
     required this.onSubtitleLookupOpen,
+    this.onContextGoalReached,
     required this.onCollectWord,
     this.onCollectWordAtTime,
     this.onFavoriteWord,
@@ -113,6 +114,7 @@ class PlayerFullscreenVideoScreen extends StatefulWidget {
   final VoidCallback onToggleMuted;
   final ValueChanged<double> onVolumeChanged;
   final VoidCallback onSubtitleLookupOpen;
+  final ValueChanged<String>? onContextGoalReached;
   final ValueChanged<String> onCollectWord;
   final void Function(String word, String time)? onCollectWordAtTime;
   final void Function(String word, [String? definitionCn])? onFavoriteWord;
@@ -333,6 +335,7 @@ class _PlayerFullscreenVideoScreenState
               savedVocabularyWords: widget.savedVocabularyWords,
               learnedVocabularyWords: widget.learnedVocabularyWords,
               keyVocabularyWords: widget.keyVocabularyWords,
+              onContextGoalReached: widget.onContextGoalReached,
               chunkHighlighter: widget.chunkHighlighter,
               isShadowing: player.isShadowing,
               isLooping: player.isLooping,
@@ -520,6 +523,7 @@ class _PlayerFullscreenVideoScreenState
               savedVocabularyWords: widget.savedVocabularyWords,
               learnedVocabularyWords: widget.learnedVocabularyWords,
               keyVocabularyWords: widget.keyVocabularyWords,
+              onContextGoalReached: widget.onContextGoalReached,
               chunkHighlighter: widget.chunkHighlighter,
               onTapLine: (int index) =>
                   _refresh(() => widget.onSelectLine(index)),
@@ -585,6 +589,7 @@ class _FullscreenSubtitlePanel extends StatelessWidget {
     this.savedVocabularyWords = const <String>{},
     this.learnedVocabularyWords = const <String>{},
     this.keyVocabularyWords = const <String>{},
+    this.onContextGoalReached,
     this.chunkHighlighter,
     required this.onTapLine,
     required this.onCollectWord,
@@ -619,6 +624,7 @@ class _FullscreenSubtitlePanel extends StatelessWidget {
   final Set<String> savedVocabularyWords;
   final Set<String> learnedVocabularyWords;
   final Set<String> keyVocabularyWords;
+  final ValueChanged<String>? onContextGoalReached;
   final SubtitleChunkHighlighter? chunkHighlighter;
   final ValueChanged<int> onTapLine;
   final ValueChanged<String> onCollectWord;
@@ -680,6 +686,7 @@ class _FullscreenSubtitlePanel extends StatelessWidget {
           savedVocabularyWords: savedVocabularyWords,
           learnedVocabularyWords: learnedVocabularyWords,
           keyVocabularyWords: keyVocabularyWords,
+          onContextGoalReached: onContextGoalReached,
           chunkHighlighter: chunkHighlighter,
           onTapLine: onTapLine,
           onCollectWord: onCollectWord,
