@@ -1698,6 +1698,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               onOpenChannel: (String id) {
                 if (id == 'youtube') {
                   _pushYoutubeBrowse();
+                } else if (id == 'drama') {
+                  setState(() {
+                    showVideoHome = false;
+                    shelfTab = LibraryShelfTab.drama;
+                  });
                 } else {
                   _pushEnglishBrowse();
                 }

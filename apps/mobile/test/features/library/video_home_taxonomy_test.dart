@@ -77,4 +77,12 @@ void main() {
     );
     expect(best?.id, 'interest_travel');
   });
+
+  test('featured home rails are daily + TED + oral only', () {
+    final List<VideoHomeCategory> rails = videoHomeFeaturedRails();
+    expect(
+      rails.map((VideoHomeCategory c) => c.id).toList(),
+      <String>['daily_pick', 'ted', 'oral'],
+    );
+  });
 }

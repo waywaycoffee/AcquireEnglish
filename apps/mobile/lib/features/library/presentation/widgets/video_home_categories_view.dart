@@ -7,7 +7,6 @@ import '../../../community/data/english_browse_actions.dart';
 import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../import_course/data/bilibili_open_or_import.dart';
 import '../../../import_course/presentation/bilibili_collection_reservation.dart';
-import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../../../settings/presentation/learning_preferences_screen.dart';
 import '../../../shared/presentation/media/cover_image.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
@@ -24,6 +23,7 @@ export '../../data/video_home_taxonomy.dart'
         VideoColumnKind,
         kVideoHomeCategories,
         videoCategoryById,
+        videoHomeFeaturedRails,
         videoHomeRailsFor,
         bestInterestOrSkillCategoryForFeed,
         bestInterestOrSkillCategoryForCourse;
@@ -137,6 +137,20 @@ String? videoCourseSubtitleBadge(LibraryCourseData course) {
   return null;
 }
 
+/// Badge for daily-feed cards on the Pencil video home.
+String videoFeedSubtitleBadge(AcquireDailyFeedItemDto item) {
+  final String hay =
+      '${item.title} ${item.description ?? ''} ${item.tags.join(' ')}'
+          .toLowerCase();
+  if (hay.contains('双语') ||
+      hay.contains('bilingual') ||
+      hay.contains('中英') ||
+      hay.contains('中文字幕')) {
+    return '双语';
+  }
+  return '仅英';
+}
+
 String _normalizeFeedCoverUrl(String? raw) {
   final String trimmed = (raw ?? '').trim();
   if (trimmed.startsWith('//')) {
@@ -204,11 +218,7 @@ class VideoHomeCategoriesView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     AppDesignTokens.brightness = Theme.of(context).brightness;
     final List<AcquireDailyFeedItemDto> feed = ref.watch(dailyFeedProvider);
-    final profile = ref.watch(onboardingProvider);
-    final List<VideoHomeCategory> rails = videoHomeRailsFor(
-      interestIds: profile.interestIds,
-      ageBandId: profile.ageBandId,
-    );
+    final List<VideoHomeCategory> rails = videoHomeFeaturedRails();
 
     return SafeArea(
       bottom: false,
@@ -222,19 +232,9 @@ class VideoHomeCategoriesView extends ConsumerWidget {
             onFilesTap: onOpenFiles,
           ),
           Text(
-            'ACQUIRE ENGLISH',
-            style: TextStyle(
-              fontSize: 10,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.65,
-              color: AppDesignTokens.brandTeal,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
             '视频',
             style: TextStyle(
-              fontSize: 26,
+              fontSize: 28,
               fontWeight: FontWeight.w900,
               color: AppDesignTokens.textPrimary,
               height: 1.05,
@@ -242,27 +242,23 @@ class VideoHomeCategoriesView extends ConsumerWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            '精选 · B站 / YouTube 与本地文件',
+            '精选',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
               height: 1.3,
               color: AppDesignTokens.textSecondary,
             ),
           ),
-          const SizedBox(height: 12),
-          _ChannelStrip(
-            onOpenShelfHub: onOpenShelves,
+          const SizedBox(height: 18),
+          _BrowseFreelySection(
             onBilibili: () => onOpenChannel?.call('bilibili'),
             onYoutube: () => onOpenChannel?.call('youtube'),
+            onDrama: () => onOpenChannel?.call('drama'),
+            onOpenShelves: onOpenShelves,
             onOpenFunDub: onOpenFunDub,
+            onOpenVip: onOpenVip,
           ),
-          const SizedBox(height: 12),
-          if (onOpenFunDub != null) ...<Widget>[
-            _FunDubEntryCard(onTap: onOpenFunDub!),
-            const SizedBox(height: 12),
-          ],
-          _VipStrip(onTap: onOpenVip),
           if (feed.isEmpty) ...<Widget>[
             const SizedBox(height: 18),
             _EmptyFeedCard(
@@ -282,7 +278,7 @@ class VideoHomeCategoriesView extends ConsumerWidget {
                   category: cat,
                   feed: feed,
                   courses: courses,
-                  limit: 8,
+                  limit: 10,
                   allowCuratedFallback: true,
                 );
                 if (items.isEmpty && cat.kind != VideoColumnKind.curated) {
@@ -291,10 +287,10 @@ class VideoHomeCategoriesView extends ConsumerWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 22),
                     _SectionHeader(
                       title: cat.title,
-                      subtitle: cat.subtitle,
+                      subtitle: '',
                       actionLabel: '更多',
                       onAction: () => onMore(cat),
                     ),
@@ -309,16 +305,25 @@ class VideoHomeCategoriesView extends ConsumerWidget {
                         ),
                       )
                     else
-                      for (final VideoHomeShelfItem item in items)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: item.feed != null
-                              ? _FeedVideoListRow(item: item.feed!)
-                              : _CourseVideoListRow(
-                                  course: item.course!,
-                                  onOpen: () => onOpenCourse(item.course!),
-                                ),
+                      SizedBox(
+                        height: 148,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: items.length,
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(width: 12),
+                          itemBuilder: (BuildContext context, int index) {
+                            final VideoHomeShelfItem item = items[index];
+                            if (item.feed != null) {
+                              return _PosterCard.feed(item.feed!);
+                            }
+                            return _PosterCard.course(
+                              item.course!,
+                              onOpen: () => onOpenCourse(item.course!),
+                            );
+                          },
                         ),
+                      ),
                   ],
                 );
               },
@@ -346,7 +351,7 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
         Expanded(
           child: Column(
@@ -357,27 +362,359 @@ class _SectionHeader extends StatelessWidget {
                 style: TextStyle(
                   color: AppDesignTokens.textPrimary,
                   fontWeight: FontWeight.w900,
-                  fontSize: 17,
+                  fontSize: 18,
                 ),
               ),
-              const SizedBox(height: 2),
-              Text(
-                subtitle,
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12,
+              if (subtitle.trim().isNotEmpty) ...<Widget>[
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    color: AppDesignTokens.textSecondary,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),
         if (actionLabel != null)
           TextButton(
             onPressed: onAction,
-            child: Text(actionLabel!),
+            style: TextButton.styleFrom(
+              foregroundColor: AppDesignTokens.textSecondary,
+              visualDensity: VisualDensity.compact,
+            ),
+            child: Text(
+              actionLabel!,
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+            ),
           ),
       ],
+    );
+  }
+}
+
+/// 「随便逛」— B站 / YouTube / 美剧 entry tiles (does not replace 精选 rails).
+class _BrowseFreelySection extends StatelessWidget {
+  const _BrowseFreelySection({
+    required this.onBilibili,
+    required this.onYoutube,
+    required this.onDrama,
+    required this.onOpenShelves,
+    this.onOpenFunDub,
+    this.onOpenVip,
+  });
+
+  final VoidCallback onBilibili;
+  final VoidCallback onYoutube;
+  final VoidCallback onDrama;
+  final VoidCallback onOpenShelves;
+  final VoidCallback? onOpenFunDub;
+  final VoidCallback? onOpenVip;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text(
+          '随便逛',
+          style: TextStyle(
+            color: AppDesignTokens.textPrimary,
+            fontWeight: FontWeight.w900,
+            fontSize: 18,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '不影响精选片库，打开即可浏览',
+          style: TextStyle(
+            color: AppDesignTokens.textSecondary,
+            fontWeight: FontWeight.w600,
+            fontSize: 12,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: _BrowseTile(
+                label: 'B站',
+                icon: Icons.play_circle_filled_rounded,
+                onTap: onBilibili,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _BrowseTile(
+                label: 'YouTube',
+                icon: Icons.play_circle_outline_rounded,
+                onTap: onYoutube,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _BrowseTile(
+                label: '美剧',
+                icon: Icons.tv_rounded,
+                onTap: onDrama,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Wrap(
+            spacing: 4,
+            children: <Widget>[
+              TextButton(
+                onPressed: onOpenShelves,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppDesignTokens.textSecondary,
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                ),
+                child: const Text(
+                  '频道书架',
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                ),
+              ),
+              if (onOpenFunDub != null)
+                TextButton(
+                  onPressed: onOpenFunDub!,
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppDesignTokens.textSecondary,
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                  ),
+                  child: const Text(
+                    '趣配音',
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                  ),
+                ),
+              if (onOpenVip != null)
+                TextButton(
+                  onPressed: onOpenVip!,
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppDesignTokens.textSecondary,
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                  ),
+                  child: const Text(
+                    '磨耳朵',
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _BrowseTile extends StatelessWidget {
+  const _BrowseTile({
+    required this.label,
+    required this.icon,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color fill = Color.alphaBlend(
+      AppDesignTokens.navAccent.withValues(alpha: 0.22),
+      AppDesignTokens.appWhite,
+    );
+    return Material(
+      color: fill,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: SizedBox(
+          height: 78,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Icon(icon, size: 28, color: AppDesignTokens.navAccent),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PosterCard extends ConsumerWidget {
+  const _PosterCard.feed(this.feed)
+      : course = null,
+        onOpen = null;
+
+  const _PosterCard.course(this.course, {required this.onOpen}) : feed = null;
+
+  final AcquireDailyFeedItemDto? feed;
+  final LibraryCourseData? course;
+  final VoidCallback? onOpen;
+
+  static const double width = 210;
+  static const double height = 148;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AcquireDailyFeedItemDto? f = feed;
+    final LibraryCourseData? c = course;
+    final String title = f?.title ?? libraryCourseDisplayTitle(c!);
+    final String badge = f != null
+        ? videoFeedSubtitleBadge(f)
+        : (videoCourseSubtitleBadge(c!) ?? '仅英');
+    final bool bilingual = badge == '双语';
+
+    return SizedBox(
+      width: width,
+      height: height,
+      child: Material(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () {
+            if (f != null) {
+              unawaited(openEnglishBrowsePreview(context, ref, item: f));
+              return;
+            }
+            onOpen?.call();
+          },
+          child: Stack(
+            fit: StackFit.expand,
+            children: <Widget>[
+              if (f != null)
+                _FeedPosterCover(url: _normalizeFeedCoverUrl(f.coverUrl))
+              else
+                EnsuringCoursePoster(
+                  course: c!,
+                  borderRadius: BorderRadius.zero,
+                  fit: BoxFit.cover,
+                ),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[
+                      Color(0x22000000),
+                      Color(0x00000000),
+                      Color(0xCC000000),
+                    ],
+                    stops: <double>[0, 0.45, 1],
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 10,
+                top: 10,
+                child: _LangChip(label: badge, bilingual: bilingual),
+              ),
+              Positioned(
+                left: 12,
+                right: 12,
+                bottom: 12,
+                child: Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    height: 1.25,
+                    shadows: <Shadow>[
+                      Shadow(blurRadius: 8, color: Color(0x88000000)),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FeedPosterCover extends StatelessWidget {
+  const _FeedPosterCover({required this.url});
+
+  final String url;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isDisplayableCover(url)) {
+      return ColoredBox(
+        color: AppDesignTokens.softGray,
+        child: Icon(
+          Icons.movie_outlined,
+          color: AppDesignTokens.textSecondary,
+          size: 36,
+        ),
+      );
+    }
+    return CoverImage(
+      path: url,
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => ColoredBox(
+        color: AppDesignTokens.softGray,
+        child: Icon(
+          Icons.movie_outlined,
+          color: AppDesignTokens.textSecondary,
+          size: 36,
+        ),
+      ),
+    );
+  }
+}
+
+class _LangChip extends StatelessWidget {
+  const _LangChip({required this.label, required this.bilingual});
+
+  final String label;
+  final bool bilingual;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color bg = bilingual
+        ? AppDesignTokens.brandGreenDark
+        : Colors.black.withValues(alpha: 0.55);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
     );
   }
 }

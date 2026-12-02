@@ -438,6 +438,18 @@ VideoHomeCategory? bestInterestOrSkillCategoryForCourse(LibraryCourseData course
   return best;
 }
 
+/// Pencil video-home rails: 每日精选 · TED/演讲 · 口语实战.
+List<VideoHomeCategory> videoHomeFeaturedRails() {
+  final List<VideoHomeCategory> out = <VideoHomeCategory>[];
+  for (final String id in const <String>['daily_pick', 'ted', 'oral']) {
+    final VideoHomeCategory? cat = videoCategoryById(id);
+    if (cat != null) out.add(cat);
+  }
+  return out;
+}
+
+/// Full personalized rail list (shelf / 「更多」 pages). Video home uses
+/// [videoHomeFeaturedRails] instead.
 List<VideoHomeCategory> videoHomeRailsFor({
   List<String> interestIds = const <String>[],
   String? ageBandId,
