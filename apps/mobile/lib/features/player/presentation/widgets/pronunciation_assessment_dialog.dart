@@ -24,14 +24,15 @@ import 'pronunciation_phone_details.dart';
 import 'shadowing_score_ring.dart';
 import 'shadowing_word_legend.dart';
 
-Future<void> showPronunciationAssessmentDialog(
+Future<PronunciationAssessmentResult?> showPronunciationAssessmentDialog(
   BuildContext context, {
   required PronunciationAssessmentTarget target,
   String? episodeId,
   bool readingPractice = false,
   ValueChanged<PronunciationAssessmentResult>? onResult,
+  bool autoCloseOnScore = false,
 }) {
-  return showDialog<void>(
+  return showDialog<PronunciationAssessmentResult>(
     context: context,
     useSafeArea: false,
     barrierColor: Colors.transparent,
@@ -40,16 +41,26 @@ Future<void> showPronunciationAssessmentDialog(
       episodeId: episodeId,
       readingPractice: readingPractice,
       onResult: onResult,
+      autoCloseOnScore: autoCloseOnScore,
     ),
   );
 }
 
 class PronunciationAssessmentDialog extends ConsumerStatefulWidget {
-  const PronunciationAssessmentDialog({required this.target, this.episodeId, this.readingPractice = false, this.onResult, super.key});
+  const PronunciationAssessmentDialog({
+    required this.target,
+    this.episodeId,
+    this.readingPractice = false,
+    this.onResult,
+    this.autoCloseOnScore = false,
+    super.key,
+  });
 
   final String? episodeId;
   final bool readingPractice;
   final ValueChanged<PronunciationAssessmentResult>? onResult;
+  /// When true, pop the dialog with the score shortly after a successful evaluate.
+  final bool autoCloseOnScore;
 
   final PronunciationAssessmentTarget target;
 
@@ -373,7 +384,11 @@ class _PronunciationAssessmentDialogState
       _recordReadAloud();
       if (widget.episodeId != null) {
         await _saveTake();
-        if (mounted && !_resourcesReleased) await _score();
+      }
+      // Always evaluate after a valid take so callers (e.g. guided lesson)
+      // do not close with a silent null score.
+      if (mounted && !_resourcesReleased) {
+        await _score();
       }
     } catch (_) {
       if (path != null) await _deleteTemporaryPath(path);
@@ -524,6 +539,12 @@ class _PronunciationAssessmentDialogState
       _recordReadAloud();
       widget.onResult?.call(scored);
       await _saveTake();
+      if (widget.autoCloseOnScore && mounted && !_resourcesReleased) {
+        await Future<void>.delayed(const Duration(milliseconds: 900));
+        if (mounted && !_resourcesReleased && identical(_result, scored)) {
+          Navigator.of(context).pop(scored);
+        }
+      }
     } on TimeoutException {
       final Future<void> Function()? cancel = _cancelAssessment;
       _cancelAssessment = null;
@@ -823,7 +844,9 @@ class _PronunciationAssessmentDialogState
       IconButton(
         key: const ValueKey<String>('pronunciation-dialog-close'),
         tooltip: '关闭',
-        onPressed: () => Navigator.of(context).pop(),
+        onPressed: _assessing
+            ? null
+            : () => Navigator.of(context).pop(_result),
         icon: Icon(Icons.close_rounded, color: AppDesignTokens.textSecondary),
       ),
     ],

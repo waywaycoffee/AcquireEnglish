@@ -21,19 +21,63 @@ class DhQuestion {
     required this.reference,
     this.scoreMode = 'pronunciation',
     this.passScore = 80,
+    this.choices = const <String>[],
+    this.correctIndex,
+    this.quizType = '',
   });
 
-  factory DhQuestion.fromJson(Map<String, dynamic> json) => DhQuestion(
-        prompt: '${json['prompt'] ?? ''}'.trim(),
-        reference: '${json['reference'] ?? ''}'.trim(),
-        scoreMode: '${json['score_mode'] ?? 'pronunciation'}'.trim(),
-        passScore: (json['pass_score'] as num?)?.toInt() ?? 80,
-      );
+  factory DhQuestion.fromJson(Map<String, dynamic> json) {
+    final List<String> choices = <String>[];
+    final Object? rawChoices = json['choices'] ?? json['options'];
+    if (rawChoices is List) {
+      for (final Object? row in rawChoices) {
+        final String text = '$row'.trim();
+        if (text.isNotEmpty) choices.add(text);
+      }
+    }
+    final int? correct = (json['correct_index'] as num?)?.toInt() ??
+        (json['answer_index'] as num?)?.toInt();
+    final String mode = '${json['score_mode'] ?? ''}'.trim();
+    final String quizType = '${json['quiz_type'] ?? json['type'] ?? ''}'.trim();
+    String resolvedMode = mode;
+    if (resolvedMode.isEmpty) {
+      if (choices.length >= 2) {
+        resolvedMode = 'choice';
+      } else if (quizType.contains('translate') || quizType == 'cn_en') {
+        resolvedMode = 'translate';
+      } else {
+        resolvedMode = 'pronunciation';
+      }
+    }
+    return DhQuestion(
+      prompt: '${json['prompt'] ?? ''}'.trim(),
+      reference: '${json['reference'] ?? ''}'.trim(),
+      scoreMode: resolvedMode,
+      passScore: (json['pass_score'] as num?)?.toInt() ?? 80,
+      choices: List<String>.unmodifiable(choices),
+      correctIndex: correct,
+      quizType: quizType,
+    );
+  }
 
   final String prompt;
   final String reference;
   final String scoreMode;
   final int passScore;
+  final List<String> choices;
+  final int? correctIndex;
+  final String quizType;
+
+  bool get isChoice =>
+      scoreMode == 'choice' ||
+      quizType == 'mcq' ||
+      quizType == 'choice' ||
+      choices.length >= 2;
+
+  bool get isTranslate =>
+      scoreMode == 'translate' ||
+      quizType.contains('translate') ||
+      quizType == 'cn_en';
 }
 
 class DhNextAction {
@@ -119,9 +163,15 @@ class DhSegment {
   final DhQuestion? question;
   final DhNextAction? nextAction;
 
-  bool get needsResponse =>
-      microphoneEnabled ??
-      (kind == 'shadow' || kind == 'quiz' || question != null);
+  bool get needsResponse {
+    // Choice / translate quizzes keep mic_state off but still need a learner turn.
+    if (kind == 'shadow' || kind == 'quiz') return true;
+    if (question != null &&
+        (question!.isChoice || question!.isTranslate || question!.reference.isNotEmpty)) {
+      return true;
+    }
+    return microphoneEnabled ?? false;
+  }
 }
 
 class DhScript {

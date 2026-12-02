@@ -16,9 +16,11 @@ import '../../digital_human/domain/scene_word_label_layout.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../digital_human/presentation/widgets/cartoon_coach_sprite.dart';
+import '../../learn_loop/data/learn_loop_client.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../shared/presentation/word_lookup_popup.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/tutor_focus_material.dart';
 import 'companion_course_chrome.dart';
@@ -40,8 +42,16 @@ class _AiTutorPhotoChatScreenState
   final Set<String> _saved = <String>{};
   bool _busy = false;
   String _status = '';
+  /// 0..1 while recognizing / preparing course; null = hide bar.
+  double? _progress;
   int _freeUsed = 0;
   static const int _freeQuota = 3;
+
+  Future<String?>? _prefetchFuture;
+  String? _prefetchScriptId;
+  List<String> _prefetchWords = const <String>[];
+  String _prefetchStyle = '';
+  int _prefetchGen = 0;
 
   void _toast(String message) {
     if (!mounted) return;
@@ -98,9 +108,131 @@ class _AiTutorPhotoChatScreenState
     final String key = label.word;
     if (_saved.contains(key)) {
       setState(() => _saved.remove(key));
+      _kickPrefetch();
       return;
     }
     _collectPhotoWord(label);
+    _kickPrefetch();
+  }
+
+  void _openWordCard(SceneWordLabel label) {
+    final String lemma = normalizeWord(label.word);
+    if (lemma.isEmpty) return;
+    showDialog<void>(
+      context: context,
+      barrierColor: Colors.black38,
+      builder: (BuildContext ctx) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding:
+              const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
+          child: WordLookupPopupCard(
+            rawWord: lemma,
+            contextSentence: 'I can see a $lemma in this photo.',
+            fallbackDefinitionCn:
+                label.chinese.isEmpty ? null : label.chinese,
+            onClose: () => Navigator.of(ctx).pop(),
+            onFavorite: (String? def) {
+              final String gloss = (def ?? label.chinese).trim();
+              final SceneWordLabel enriched = label.copyWith(
+                chinese: gloss.isEmpty ? label.chinese : gloss,
+              );
+              _collectPhotoWord(enriched);
+              if (mounted) {
+                setState(() => _saved.add(label.word));
+                _kickPrefetch();
+              }
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  List<String> _focusWords() {
+    final List<String> words = (_saved.isNotEmpty
+            ? _saved.toList(growable: false)
+            : _labels
+                .map((SceneWordLabel l) => l.word)
+                .where((String w) => w.trim().isNotEmpty)
+                .take(8)
+                .toList(growable: false))
+        .map((String w) => w.trim())
+        .where((String w) => w.isNotEmpty)
+        .toList(growable: false);
+    return words.isEmpty ? <String>['library'] : words;
+  }
+
+  String _lessonExtra(List<String> focus, CoachExplainStyle style) {
+    final String joined = focus.join(', ');
+    return style.speaksChinese
+        ? '拍照识物词精讲，保留词：$joined。请覆盖全部保留词（不要只讲其中一个），'
+            '结合眼前场景讲词根/用法与语法现象，并各给一句可跟读例句。'
+            '课程须含跟读、四选一、中译英。讲解风格：中教·中英夹杂。'
+        : 'Photo vocabulary lesson. Retained words: $joined. '
+            'Cover EVERY retained word (do not teach only one). '
+            'Explain roots/usage/grammar from the scene and give one '
+            'shadowable English example per word. Include shadowing, '
+            'multiple-choice, and CN→EN translate. Teacher style: pure '
+            'foreign teacher — English-only narration, board, and prompts.';
+  }
+
+  void _kickPrefetch() {
+    if (!ref.read(authSessionProvider).isLoggedIn) return;
+    if (_labels.isEmpty) return;
+    final List<String> focus = _focusWords();
+    final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
+    final String styleKey = style.storageValue;
+    final bool sameWords = focus.length == _prefetchWords.length &&
+        focus.every(_prefetchWords.contains);
+    if (sameWords &&
+        styleKey == _prefetchStyle &&
+        (_prefetchScriptId != null || _prefetchFuture != null)) {
+      return;
+    }
+    final int gen = ++_prefetchGen;
+    _prefetchWords = List<String>.from(focus);
+    _prefetchStyle = styleKey;
+    _prefetchScriptId = null;
+    _prefetchFuture = _createPrefetchLesson(
+      focus: focus,
+      style: style,
+      gen: gen,
+    );
+  }
+
+  Future<String?> _createPrefetchLesson({
+    required List<String> focus,
+    required CoachExplainStyle style,
+    required int gen,
+  }) async {
+    try {
+      final LearningSettingsState settings =
+          ref.read(learningSettingsProvider);
+      final LearnLoopClient client = LearnLoopClient(
+        apiBaseUrl: settings.resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      );
+      final Map<String, dynamic> lesson = await client.createBasicLesson(
+        materialType: 'word',
+        materialId: focus.join('+'),
+        words: focus,
+        extraContext: _lessonExtra(focus, style),
+        forceRegenerate: false,
+        withTts: true,
+        startSession: false,
+        explainStyle: style.storageValue,
+      );
+      final String sid =
+          '${lesson['script_id'] ?? lesson['lesson_id'] ?? ''}'.trim();
+      if (!mounted || gen != _prefetchGen) return null;
+      if (sid.isNotEmpty) {
+        _prefetchScriptId = sid;
+      }
+      return sid.isEmpty ? null : sid;
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<void> _pick(ImageSource source) async {
@@ -111,6 +243,7 @@ class _AiTutorPhotoChatScreenState
     }
     setState(() {
       _busy = true;
+      _progress = 0.08;
       _status = '打开相机/相册…';
     });
     try {
@@ -123,6 +256,7 @@ class _AiTutorPhotoChatScreenState
         if (mounted) {
           setState(() {
             _busy = false;
+            _progress = null;
             _status = '';
           });
         }
@@ -133,7 +267,11 @@ class _AiTutorPhotoChatScreenState
         _imagePath = shot.path;
         _labels = const <SceneWordLabel>[];
         _saved.clear();
-        _status = '正在识别画面里的单词…';
+        _prefetchFuture = null;
+        _prefetchScriptId = null;
+        _prefetchWords = const <String>[];
+        _progress = 0.28;
+        _status = '正在上传并识别画面…';
       });
 
       final LearningSettingsState settings =
@@ -146,6 +284,12 @@ class _AiTutorPhotoChatScreenState
       final bool loggedIn = ref.read(authSessionProvider).isLoggedIn;
       if (loggedIn) {
         try {
+          if (mounted) {
+            setState(() {
+              _progress = 0.55;
+              _status = '云端精修识词中…';
+            });
+          }
           labels = await recognizer.refineWithCloud(
             shot.path,
             settings: settings,
@@ -153,8 +297,14 @@ class _AiTutorPhotoChatScreenState
           );
           status = labels.isEmpty
               ? '没有识别到可学的词，换个角度再拍一次'
-              : '已识别 ${labels.length} 个词，点标签收藏进生词本并保留开课';
+              : '已识别 ${labels.length} 个词 · 点词看详卡，点★收藏开课';
         } catch (error) {
+          if (mounted) {
+            setState(() {
+              _progress = 0.7;
+              _status = '云端暂不可用，改用端上快标…';
+            });
+          }
           try {
             labels = await recognizer.recognize(
               shot.path,
@@ -169,6 +319,12 @@ class _AiTutorPhotoChatScreenState
           }
         }
       } else {
+        if (mounted) {
+          setState(() {
+            _progress = 0.6;
+            _status = '端上快标识词中…';
+          });
+        }
         try {
           labels = await recognizer.recognize(
             shot.path,
@@ -194,14 +350,24 @@ class _AiTutorPhotoChatScreenState
         }
         _status = status;
         _busy = false;
+        _progress = labels.isEmpty ? null : 1.0;
       });
       for (final SceneWordLabel label in labels.take(3)) {
         _collectPhotoWordQuiet(label);
+      }
+      if (labels.isNotEmpty) {
+        _kickPrefetch();
+        Future<void>.delayed(const Duration(milliseconds: 600), () {
+          if (mounted && _progress == 1.0 && !_busy) {
+            setState(() => _progress = null);
+          }
+        });
       }
     } catch (_) {
       if (mounted) {
         setState(() {
           _busy = false;
+          _progress = null;
           _status = '';
         });
         _toast('无法打开相机/相册，请检查权限后重试');
@@ -210,37 +376,61 @@ class _AiTutorPhotoChatScreenState
   }
 
   Future<void> _startEtymology() async {
-    final List<String> words = (_saved.isNotEmpty
-            ? _saved.toList(growable: false)
-            : _labels
-                .map((SceneWordLabel l) => l.word)
-                .where((String w) => w.trim().isNotEmpty)
-                .take(8)
-                .toList(growable: false))
-        .map((String w) => w.trim())
-        .where((String w) => w.isNotEmpty)
-        .toList(growable: false);
-    final List<String> focus =
-        words.isEmpty ? <String>['library'] : words;
-    final String joined = focus.join(', ');
+    if (_busy) return;
+    final List<String> focus = _focusWords();
     final String materialId = focus.join('+');
     final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
-    final String extra = style.speaksChinese
-        ? '拍照识物词精讲，保留词：$joined。请覆盖全部保留词（不要只讲其中一个），'
-            '结合眼前场景讲词根/用法，并各给一句可跟读例句。'
-            '讲解风格：中教·中英夹杂。开场钩子可用「从这棵树说起」一类短句。'
-        : 'Photo vocabulary lesson. Retained words: $joined. '
-            'Cover EVERY retained word (do not teach only one). '
-            'Explain roots/usage from the scene and give one shadowable '
-            'English example per word. Teacher style: pure foreign teacher — '
-            'English-only narration, board, and prompts (no Chinese). '
-            'Short English hook titles only.';
+    final String extra = _lessonExtra(focus, style);
+
+    setState(() {
+      _busy = true;
+      _progress = 0.15;
+      _status = '准备互动课课件…';
+    });
+
+    String? scriptId = _prefetchScriptId;
+    final bool samePrefetch = focus.length == _prefetchWords.length &&
+        focus.every(_prefetchWords.contains) &&
+        style.storageValue == _prefetchStyle;
+    if (scriptId == null && samePrefetch && _prefetchFuture != null) {
+      if (mounted) {
+        setState(() {
+          _progress = 0.45;
+          _status = '课件生成中，马上开始…';
+        });
+      }
+      scriptId = await _prefetchFuture;
+    }
+    if ((scriptId == null || scriptId.isEmpty) &&
+        ref.read(authSessionProvider).isLoggedIn) {
+      if (mounted) {
+        setState(() {
+          _progress = 0.55;
+          _status = '正在生成跟读 / 四选一 / 中译英…';
+        });
+      }
+      scriptId = await _createPrefetchLesson(
+        focus: focus,
+        style: style,
+        gen: ++_prefetchGen,
+      );
+    }
+
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _progress = null;
+      _status = '';
+    });
+
     await showGuidedLessonLayer(
       context,
       materialType: 'word',
       materialId: materialId,
       words: focus,
       extraContext: extra,
+      scriptId: (scriptId != null && scriptId.isNotEmpty) ? scriptId : null,
+      preferGenerated: scriptId == null || scriptId.isEmpty,
     );
   }
 
@@ -384,7 +574,10 @@ class _AiTutorPhotoChatScreenState
                           labels: _labels,
                           saved: _saved,
                           busy: _busy,
+                          progress: _progress,
+                          status: _status,
                           isInWordbook: _isInWordbook,
+                          onOpenWord: _openWordCard,
                           onToggle: _toggleRetainWord,
                           onCamera: () => unawaited(_pick(ImageSource.camera)),
                           onGallery: () =>
@@ -392,23 +585,38 @@ class _AiTutorPhotoChatScreenState
                           fill: true,
                         ),
                       ),
-                      if (_status.isNotEmpty) ...<Widget>[
+                      if (_status.isNotEmpty || _progress != null) ...<Widget>[
                         const SizedBox(height: 6),
-                        Text(
-                          _status,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: CompanionCourseTokens.muted,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
+                        if (_progress != null) ...<Widget>[
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(99),
+                            child: LinearProgressIndicator(
+                              value: (_progress! <= 0 || _progress! >= 1)
+                                  ? null
+                                  : _progress,
+                              minHeight: 6,
+                              backgroundColor: CompanionCourseTokens.pill,
+                              color: CompanionCourseTokens.cyan,
+                            ),
                           ),
-                        ),
+                          const SizedBox(height: 6),
+                        ],
+                        if (_status.isNotEmpty)
+                          Text(
+                            _status,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: CompanionCourseTokens.muted,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                       ],
                       if (hasWords) ...<Widget>[
                         const SizedBox(height: 8),
                         Text(
-                          '点词收藏 ★ 后开课',
+                          '点词看详卡 · 点★筛选收藏后开课',
                           style: TextStyle(
                             color: CompanionCourseTokens.muted
                                 .withValues(alpha: 0.95),
@@ -429,7 +637,9 @@ class _AiTutorPhotoChatScreenState
                                     word: label.word,
                                     selected: _saved.contains(label.word) ||
                                         _isInWordbook(label.word),
-                                    onTap: () => _toggleRetainWord(label),
+                                    onTap: () => _openWordCard(label),
+                                    onToggleFavorite: () =>
+                                        _toggleRetainWord(label),
                                   ),
                                 ),
                             ],
@@ -443,13 +653,18 @@ class _AiTutorPhotoChatScreenState
                                 label: '中教',
                                 selected:
                                     style == CoachExplainStyle.zhTeacher,
-                                onTap: () => unawaited(
-                                  ref
-                                      .read(
-                                        coachExplainStyleProvider.notifier,
-                                      )
-                                      .setStyle(CoachExplainStyle.zhTeacher),
-                                ),
+                                onTap: () {
+                                  unawaited(
+                                    ref
+                                        .read(
+                                          coachExplainStyleProvider.notifier,
+                                        )
+                                        .setStyle(
+                                          CoachExplainStyle.zhTeacher,
+                                        ),
+                                  );
+                                  _kickPrefetch();
+                                },
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -458,13 +673,18 @@ class _AiTutorPhotoChatScreenState
                                 label: '外教',
                                 selected:
                                     style == CoachExplainStyle.enTeacher,
-                                onTap: () => unawaited(
-                                  ref
-                                      .read(
-                                        coachExplainStyleProvider.notifier,
-                                      )
-                                      .setStyle(CoachExplainStyle.enTeacher),
-                                ),
+                                onTap: () {
+                                  unawaited(
+                                    ref
+                                        .read(
+                                          coachExplainStyleProvider.notifier,
+                                        )
+                                        .setStyle(
+                                          CoachExplainStyle.enTeacher,
+                                        ),
+                                  );
+                                  _kickPrefetch();
+                                },
                               ),
                             ),
                           ],
@@ -509,9 +729,12 @@ class _PhotoStage extends StatelessWidget {
     required this.saved,
     required this.busy,
     required this.isInWordbook,
+    required this.onOpenWord,
     required this.onToggle,
     required this.onCamera,
     required this.onGallery,
+    this.progress,
+    this.status = '',
     this.fill = false,
   });
 
@@ -519,7 +742,10 @@ class _PhotoStage extends StatelessWidget {
   final List<SceneWordLabel> labels;
   final Set<String> saved;
   final bool busy;
+  final double? progress;
+  final String status;
   final bool Function(String word) isInWordbook;
+  final void Function(SceneWordLabel label) onOpenWord;
   final void Function(SceneWordLabel label) onToggle;
   final VoidCallback onCamera;
   final VoidCallback onGallery;
@@ -633,7 +859,9 @@ class _PhotoStage extends StatelessWidget {
                       child: Material(
                         color: Colors.transparent,
                         child: InkWell(
-                          onTap: busy ? null : () => onToggle(item.label),
+                          onTap: busy ? null : () => onOpenWord(item.label),
+                          onLongPress:
+                              busy ? null : () => onToggle(item.label),
                           borderRadius: BorderRadius.circular(12),
                           child: Container(
                             alignment: Alignment.center,
@@ -675,13 +903,18 @@ class _PhotoStage extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                Icon(
-                                  (saved.contains(item.label.word) ||
-                                          isInWordbook(item.label.word))
-                                      ? Icons.star_rounded
-                                      : Icons.star_border_rounded,
-                                  size: 14,
-                                  color: const Color(0xFF102018),
+                                GestureDetector(
+                                  onTap: busy
+                                      ? null
+                                      : () => onToggle(item.label),
+                                  child: Icon(
+                                    (saved.contains(item.label.word) ||
+                                            isInWordbook(item.label.word))
+                                        ? Icons.star_rounded
+                                        : Icons.star_border_rounded,
+                                    size: 14,
+                                    color: const Color(0xFF102018),
+                                  ),
                                 ),
                               ],
                             ),
@@ -756,10 +989,38 @@ class _PhotoStage extends StatelessWidget {
                     ),
                   if (busy)
                     ColoredBox(
-                      color: Colors.black.withValues(alpha: 0.35),
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: CompanionCourseTokens.cyan,
+                      color: Colors.black.withValues(alpha: 0.42),
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 28),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(99),
+                                child: LinearProgressIndicator(
+                                  value: (progress == null ||
+                                          progress! <= 0 ||
+                                          progress! >= 1)
+                                      ? null
+                                      : progress,
+                                  minHeight: 8,
+                                  backgroundColor: Colors.white24,
+                                  color: CompanionCourseTokens.cyan,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                status.isEmpty ? '处理中…' : status,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -781,11 +1042,13 @@ class _WordCollectChip extends StatelessWidget {
     required this.word,
     required this.selected,
     required this.onTap,
+    required this.onToggleFavorite,
   });
 
   final String word;
   final bool selected;
   final VoidCallback onTap;
+  final VoidCallback onToggleFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -793,9 +1056,10 @@ class _WordCollectChip extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
+        onLongPress: onToggleFavorite,
         borderRadius: BorderRadius.circular(999),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
           decoration: BoxDecoration(
             color: selected
                 ? CompanionCourseTokens.pill
@@ -809,15 +1073,31 @@ class _WordCollectChip extends StatelessWidget {
               strokeAlign: BorderSide.strokeAlignInside,
             ),
           ),
-          child: Text(
-            selected ? '$word ★' : word,
-            style: TextStyle(
-              color: selected
-                  ? CompanionCourseTokens.star
-                  : CompanionCourseTokens.text,
-              fontWeight: FontWeight.w800,
-              fontSize: 13,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                word,
+                style: TextStyle(
+                  color: selected
+                      ? CompanionCourseTokens.star
+                      : CompanionCourseTokens.text,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                ),
+              ),
+              const SizedBox(width: 4),
+              GestureDetector(
+                onTap: onToggleFavorite,
+                child: Icon(
+                  selected ? Icons.star_rounded : Icons.star_border_rounded,
+                  size: 15,
+                  color: selected
+                      ? CompanionCourseTokens.star
+                      : CompanionCourseTokens.text,
+                ),
+              ),
+            ],
           ),
         ),
       ),

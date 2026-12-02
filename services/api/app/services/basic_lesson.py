@@ -81,11 +81,22 @@ _SCENE_SCHEMA = {
                 "additionalProperties": False,
                 "required": ["type", "title", "narration", "board", "demo_text"],
                 "properties": {
-                    "type": {"enum": ["lecture", "quiz_spoken", "summary"]},
+                    "type": {
+                        "enum": [
+                            "lecture",
+                            "quiz_spoken",
+                            "quiz_choice",
+                            "quiz_translate",
+                            "summary",
+                        ]
+                    },
                     "title": {"type": "string"},
                     "narration": {"type": "string"},
                     "board": {"type": "array", "items": {"type": "string"}},
                     "demo_text": {"type": "string"},
+                    "question": {"type": "object"},
+                    "choices": {"type": "array", "items": {"type": "string"}},
+                    "correct_index": {"type": "integer"},
                 },
             },
         },
@@ -96,14 +107,13 @@ _PROMPT_ZH = """你是爱快英语「每天一节课」伴学的课件编排器�
 
 # 硬性约束
 1. 只输出 JSON，不要 Markdown 围栏或闲聊。
-2. scene_list 含 4–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_choice / summary。
-3. lecture：讲解（mic_state 必须 off）；quiz_spoken：跟读或口头回答（mic_state 必须 on）；quiz_choice：轻提问（mic_state 建议 on）。
-4. 从素材中选一个可练习的情境，以一条英文例句开场。只有标题时，把补充例句标成练习示例，不引用假想的原文。
-5. 场景依次完成引入、示范、跟读、替换练习与小结。每幕集中讲一个用法。title 只能是短钩子/强调点（中文 ≤12 字，如「从这棵树说起」「tree 立得住」），禁止长套话或复述整段旁白。旁白用简洁中文（可夹英文词/例句），英文例句适合出声读。
-6. 整课 title 同样精简（≤16 字），可写成「词：短钩子」，不要「从眼前这棵……详细展开」式填充。
-7. target_words 里列出的每一个词都要在本课出现（讲解或练习至少一次），禁止只围着第一个词讲。重点词写入 board，并在 demo_text 或 reference 中展示用法。
-8. quiz_spoken 只测有明确英文参考句的跟读或替换，reference 填实际要说的英文，不用中文翻译代替。
-9. 额外提供 vocab（本节生词，含简短中文 gloss）与 notes（课堂笔记要点，一句中文）。无音标也可。
+2. scene_list 含 5–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_choice / quiz_translate / summary。
+3. lecture：讲解（mic_state 必须 off）；quiz_spoken：跟读（mic_state 必须 on）；quiz_choice：四选一（mic_state off）；quiz_translate：中译英（mic_state off）。
+4. 必须至少包含：1 个语法讲解 lecture（board 写清语法点）、1 个 quiz_spoken、1 个 quiz_choice（四选一）、1 个 quiz_translate（中译英）。
+5. 场景依次完成引入 → 语法点 → 跟读 → 四选一 → 中译英 → 小结。title 只能是短钩子（中文 ≤12 字）。旁白用简洁中文（可夹英文词/例句）。
+6. 整课 title 精简（≤16 字）。target_words 里每个词都要出现，禁止只围着第一个词讲。
+7. quiz_spoken 的 reference 必须是学员要说的英文；quiz_choice 必须给 choices（4 个选项）与 correct_index（0–3），question.score_mode=choice；quiz_translate 的 prompt 为中文提示，reference 为标准英文译文，score_mode=translate。
+8. 额外提供 vocab（生词+中文 gloss）与 notes（含至少一条语法笔记）。
 
 # 输出格式
 {{
@@ -113,17 +123,17 @@ _PROMPT_ZH = """你是爱快英语「每天一节课」伴学的课件编排器�
     {{"word": "latte", "gloss": "拿铁咖啡", "phonetic": ""}}
   ],
   "notes": [
-    {{"text": "点单句型：I'd like a ..., please."}}
+    {{"text": "语法：I'd like a ... 中 a/an 与可数名词搭配"}}
   ],
   "scene_list": [
     {{
       "id": "s1",
       "type": "lecture",
       "mic_state": "off",
-      "title": "认识用法",
-      "narration": "中文讲解旁白",
-      "board": ["要点1", "要点2"],
-      "demo_text": "English example sentence."
+      "title": "语法点",
+      "narration": "中文讲解旁白，点明语法现象。",
+      "board": ["语法：a/an + 可数名词", "I'd like a latte"],
+      "demo_text": "I'd like a latte, please."
     }},
     {{
       "id": "s2",
@@ -132,31 +142,66 @@ _PROMPT_ZH = """你是爱快英语「每天一节课」伴学的课件编排器�
       "title": "跟读",
       "narration": "请跟读这句。",
       "board": ["跟读 ≥ 80"],
-      "demo_text": "English example sentence.",
+      "demo_text": "I'd like a latte, please.",
       "question": {{
         "prompt": "请跟读这句话",
-        "reference": "English example sentence.",
+        "reference": "I'd like a latte, please.",
         "score_mode": "pronunciation",
         "pass_score": 80
+      }}
+    }},
+    {{
+      "id": "s3",
+      "type": "quiz_choice",
+      "mic_state": "off",
+      "title": "四选一",
+      "narration": "选出正确英文。",
+      "board": ["四选一"],
+      "demo_text": "latte",
+      "choices": ["latte", "later", "letter", "little"],
+      "correct_index": 0,
+      "question": {{
+        "prompt": "「拿铁」对应哪个单词？",
+        "reference": "latte",
+        "score_mode": "choice",
+        "pass_score": 100,
+        "choices": ["latte", "later", "letter", "little"],
+        "correct_index": 0,
+        "quiz_type": "mcq"
+      }}
+    }},
+    {{
+      "id": "s4",
+      "type": "quiz_translate",
+      "mic_state": "off",
+      "title": "中译英",
+      "narration": "把中文译成英文。",
+      "board": ["中译英"],
+      "demo_text": "I'd like a latte, please.",
+      "question": {{
+        "prompt": "请把「我想要一杯拿铁」译成英文",
+        "reference": "I'd like a latte, please.",
+        "score_mode": "translate",
+        "pass_score": 70,
+        "quiz_type": "translate"
       }}
     }}
   ]
 }}
 """
 
+
 _PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure foreign teacher (English-only).
 
 # Hard rules
 1. Output JSON only. No markdown fences or chatter.
-2. scene_list has 4–8 scenes; types only lecture / quiz_spoken / quiz_choice / summary.
-3. lecture: explain (mic_state off); quiz_spoken: shadowing or spoken answer (mic_state on).
-4. Ground the lesson in the given scene/material. Start from a natural English example.
-5. Scene flow: introduce → model → shadow → substitution → summary. Titles are short hooks only (≤6 English words, e.g. "From this tree", "Tree stands firm") — no long filler.
-6. Lesson title is also short (≤8 words). Prefer punchy hooks over full sentences.
-7. Narration, title, goal, board lines, and question.prompt MUST be English only — NO Chinese characters in those fields (no mixed CN/EN teacher talk). Chinese is allowed ONLY inside vocab[].gloss.
-8. Cover EVERY word in target_words at least once across the lesson. Do NOT teach only the first word.
-9. quiz_spoken reference must be the exact English the learner should say.
-10. Also provide vocab (word + short Chinese gloss) and notes (one English tip each).
+2. scene_list has 5–8 scenes; types only lecture / quiz_spoken / quiz_choice / quiz_translate / summary.
+3. lecture: explain (mic_state off); quiz_spoken: shadowing (mic_state on); quiz_choice: multiple choice (mic_state off); quiz_translate: Chinese to English writing (mic_state off).
+4. Must include: at least 1 grammar lecture (board states the grammar point), 1 quiz_spoken, 1 quiz_choice (4 options + correct_index), 1 quiz_translate.
+5. Flow: introduce -> grammar -> shadow -> multiple choice -> translate -> summary. Titles are short hooks (<=6 English words).
+6. Lesson title short (<=8 words). Narration/title/goal/board/question.prompt English-only except vocab[].gloss; quiz_translate prompt may include Chinese source text.
+7. Cover EVERY target_words item. quiz_spoken reference must be exact English to say. quiz_choice needs choices[4] + correct_index + score_mode=choice. quiz_translate prompt is Chinese, reference is English, score_mode=translate.
+8. Also provide vocab and notes (include at least one grammar tip).
 
 # Output shape
 {{
@@ -166,16 +211,16 @@ _PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure for
     {{"word": "tree", "gloss": "树", "phonetic": ""}}
   ],
   "notes": [
-    {{"text": "Stretch the vowel in tree: /tri:/"}}
+    {{"text": "Grammar: countable noun needs a/an"}}
   ],
   "scene_list": [
     {{
       "id": "s1",
       "type": "lecture",
       "mic_state": "off",
-      "title": "Meet the word",
-      "narration": "Look at this tree in front of you. Tree is a countable noun.",
-      "board": ["tree", "a tree / two trees"],
+      "title": "Grammar focus",
+      "narration": "Tree is a countable noun. Use a tree / two trees.",
+      "board": ["countable: a/an + noun", "a tree / two trees"],
       "demo_text": "There is a big tree in front of me."
     }},
     {{
@@ -184,7 +229,7 @@ _PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure for
       "mic_state": "on",
       "title": "Shadow the line",
       "narration": "Now you say it with me.",
-      "board": ["Shadow ≥ 80"],
+      "board": ["Shadow >= 80"],
       "demo_text": "There is a big tree in front of me.",
       "question": {{
         "prompt": "Say this sentence",
@@ -192,10 +237,47 @@ _PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure for
         "score_mode": "pronunciation",
         "pass_score": 80
       }}
+    }},
+    {{
+      "id": "s3",
+      "type": "quiz_choice",
+      "mic_state": "off",
+      "title": "Choose one",
+      "narration": "Pick the correct word.",
+      "board": ["Multiple choice"],
+      "demo_text": "tree",
+      "choices": ["tree", "three", "free", "tea"],
+      "correct_index": 0,
+      "question": {{
+        "prompt": "Which word means 树?",
+        "reference": "tree",
+        "score_mode": "choice",
+        "pass_score": 100,
+        "choices": ["tree", "three", "free", "tea"],
+        "correct_index": 0,
+        "quiz_type": "mcq"
+      }}
+    }},
+    {{
+      "id": "s4",
+      "type": "quiz_translate",
+      "mic_state": "off",
+      "title": "Translate",
+      "narration": "Translate the Chinese into English.",
+      "board": ["CN -> EN"],
+      "demo_text": "There is a big tree in front of me.",
+      "question": {{
+        "prompt": "把「我面前有一棵大树」译成英文",
+        "reference": "There is a big tree in front of me.",
+        "score_mode": "translate",
+        "pass_score": 70,
+        "quiz_type": "translate"
+      }}
     }}
   ]
 }}
 """
+
 
 # Backward-compatible alias (zh default — prefer _prompt_for_style).
 _PROMPT = _PROMPT_ZH
@@ -395,7 +477,7 @@ def adapt_scenes_to_dh_script(
         stype = str(raw.get("type") or raw.get("kind") or "lecture").strip().lower()
         mic = str(raw.get("mic_state") or "").strip().lower()
         if mic not in {"on", "off"}:
-            mic = "on" if stype in {"quiz_spoken", "quiz_choice", "shadow", "quiz"} else "off"
+            mic = "on" if stype in {"quiz_spoken", "shadow"} else "off"
 
         if stype in {"lecture", "explain", "summary"}:
             kind = "summary" if stype == "summary" else "explain"
@@ -403,7 +485,7 @@ def adapt_scenes_to_dh_script(
                 kind = "shadow"
         elif stype in {"quiz_spoken", "shadow"}:
             kind = "shadow"
-        elif stype in {"quiz_choice", "quiz"}:
+        elif stype in {"quiz_choice", "quiz", "quiz_translate", "translate"}:
             kind = "quiz"
         else:
             kind = "explain" if mic == "off" else "shadow"
@@ -432,28 +514,75 @@ def adapt_scenes_to_dh_script(
         open_prompt = "Your turn to speak" if en else "请开口练习"
 
         question = None
-        q_raw = raw.get("question")
-        if isinstance(q_raw, dict):
+        q_raw = raw.get("question") if isinstance(raw.get("question"), dict) else {}
+        choices_raw = raw.get("choices") if isinstance(raw.get("choices"), list) else None
+        if choices_raw is None and isinstance(q_raw, dict):
+            choices_raw = q_raw.get("choices") if isinstance(q_raw.get("choices"), list) else None
+        choices: list[str] = []
+        if isinstance(choices_raw, list):
+            choices = [str(x).strip()[:120] for x in choices_raw if str(x).strip()][:6]
+        correct_index = raw.get("correct_index")
+        if correct_index is None and isinstance(q_raw, dict):
+            correct_index = q_raw.get("correct_index")
+        try:
+            correct_i = int(correct_index) if correct_index is not None else None
+        except (TypeError, ValueError):
+            correct_i = None
+        stype_l = stype
+        if isinstance(q_raw, dict) and q_raw:
             reference = str(
                 q_raw.get("reference") or demo_text or ""
             ).strip()[:500]
             prompt = str(q_raw.get("prompt") or "").strip()[:400]
             if not prompt and kind in {"shadow", "quiz"}:
                 prompt = shadow_prompt if kind == "shadow" else quiz_prompt
-            if reference or prompt:
+            score_mode = str(q_raw.get("score_mode") or "").strip()
+            quiz_type = str(q_raw.get("quiz_type") or "").strip()
+            if not score_mode:
+                if stype_l in {"quiz_choice"} or len(choices) >= 2:
+                    score_mode = "choice"
+                elif stype_l in {"quiz_translate", "translate"}:
+                    score_mode = "translate"
+                else:
+                    score_mode = "pronunciation" if kind == "shadow" else "text"
+            if not quiz_type:
+                if score_mode == "choice":
+                    quiz_type = "mcq"
+                elif score_mode == "translate":
+                    quiz_type = "translate"
+            if reference or prompt or choices:
                 question = {
                     "prompt": prompt or open_prompt,
                     "reference": reference or demo_text,
-                    "score_mode": str(q_raw.get("score_mode") or "pronunciation"),
-                    "pass_score": int(q_raw.get("pass_score") or 80),
+                    "score_mode": score_mode,
+                    "pass_score": int(q_raw.get("pass_score") or (100 if score_mode == "choice" else 80)),
+                    "quiz_type": quiz_type,
                 }
-        elif kind in {"shadow", "quiz"} and (demo_text or narration):
+                if choices:
+                    question["choices"] = choices
+                if correct_i is not None:
+                    question["correct_index"] = correct_i
+        elif kind in {"shadow", "quiz"} and (demo_text or narration or choices):
+            score_mode = (
+                "choice"
+                if stype_l in {"quiz_choice"} or len(choices) >= 2
+                else (
+                    "translate"
+                    if stype_l in {"quiz_translate", "translate"}
+                    else ("pronunciation" if kind == "shadow" else "text")
+                )
+            )
             question = {
                 "prompt": shadow_prompt if kind == "shadow" else quiz_prompt,
                 "reference": demo_text or narration[:200],
-                "score_mode": "pronunciation" if kind == "shadow" else "text",
-                "pass_score": 80,
+                "score_mode": score_mode,
+                "pass_score": 100 if score_mode == "choice" else 80,
+                "quiz_type": "mcq" if score_mode == "choice" else ("translate" if score_mode == "translate" else ""),
             }
+            if choices:
+                question["choices"] = choices
+            if correct_i is not None:
+                question["correct_index"] = correct_i
 
         if not narration:
             narration = (
@@ -568,7 +697,7 @@ def to_papermorph_lesson(
             kind = "explain"
         elif stype in {"quiz_spoken", "shadow"}:
             kind = "shadow"
-        elif stype in {"quiz_choice", "quiz"}:
+        elif stype in {"quiz_choice", "quiz", "quiz_translate", "translate"}:
             kind = "quiz"
         elif stype == "summary":
             kind = "summary"
@@ -625,6 +754,10 @@ def _fallback_scenes(
             else f"I use '{focus}' in daily English."
         )
     )
+    distractors = [w for w in ("later", "letter", "little", "light", "line", "life") if w != focus.lower()]
+    while len(distractors) < 3:
+        distractors.append(f"item{len(distractors)+1}")
+    choices = [focus] + distractors[:3]
     style = _normalize_explain_style(explain_style)
     if style == "en_teacher":
         board = [f"{w}" for w in focus_words[:4]]
@@ -633,12 +766,12 @@ def _fallback_scenes(
                 "id": "s1",
                 "type": "lecture",
                 "mic_state": "off",
-                "title": f"Today we learn: {joined}",
+                "title": f"Grammar: {focus}",
                 "narration": (
                     f"Look at these words from your photo: {joined}. "
-                    f"Let's start with {focus}."
+                    f"{focus} is a countable noun — use a/an with the singular."
                 ),
-                "board": board,
+                "board": board + [f"grammar: a/an + {focus}"],
                 "demo_text": example,
             },
             {
@@ -647,7 +780,7 @@ def _fallback_scenes(
                 "mic_state": "on",
                 "title": "Shadow the line",
                 "narration": "Say this sentence after me.",
-                "board": ["Shadow ≥ 80"],
+                "board": ["Shadow >= 80"],
                 "demo_text": example,
                 "question": {
                     "prompt": "Say this sentence",
@@ -658,29 +791,38 @@ def _fallback_scenes(
             },
             {
                 "id": "s3",
-                "type": "lecture",
+                "type": "quiz_choice",
                 "mic_state": "off",
-                "title": "Use more words from the photo",
-                "narration": (
-                    f"Now bring in the other words: {joined}. "
-                    "Make one natural sentence."
-                ),
-                "board": [f"Use {joined}"],
-                "demo_text": f"Today I practiced {joined}.",
+                "title": "Choose one",
+                "narration": f"Which word matches today's focus?",
+                "board": ["Multiple choice"],
+                "demo_text": focus,
+                "choices": choices,
+                "correct_index": 0,
+                "question": {
+                    "prompt": f"Pick the correct word for today's focus",
+                    "reference": focus,
+                    "score_mode": "choice",
+                    "pass_score": 100,
+                    "choices": choices,
+                    "correct_index": 0,
+                    "quiz_type": "mcq",
+                },
             },
             {
                 "id": "s4",
-                "type": "quiz_spoken",
-                "mic_state": "on",
-                "title": "Your turn",
-                "narration": "Now you say a sentence with today's words.",
-                "board": ["Speak and continue"],
-                "demo_text": f"Today I practiced {focus}.",
+                "type": "quiz_translate",
+                "mic_state": "off",
+                "title": "Translate",
+                "narration": "Translate the Chinese into English.",
+                "board": ["CN -> EN"],
+                "demo_text": example,
                 "question": {
-                    "prompt": f"Say one sentence with {focus}",
+                    "prompt": f"把「今天我练习了 {focus}」译成英文",
                     "reference": f"Today I practiced {focus}.",
-                    "score_mode": "pronunciation",
+                    "score_mode": "translate",
                     "pass_score": 70,
+                    "quiz_type": "translate",
                 },
             },
             {
@@ -694,14 +836,17 @@ def _fallback_scenes(
             },
         ]
 
-    board = [f"{focus} · 今日焦点"] + [w for w in focus_words[1:4]]
+    board = [f"{focus} · 今日焦点", f"语法：a/an + 可数名词"] + [w for w in focus_words[1:4]]
     return [
         {
             "id": "s1",
             "type": "lecture",
             "mic_state": "off",
-            "title": "认识今日焦点",
-            "narration": f"今天的基础课围绕「{joined}」。先听懂用法，再开口跟读。",
+            "title": "语法点",
+            "narration": (
+                f"今天的基础课围绕「{joined}」。"
+                f"{focus} 是可数名词，单数前常用 a/an。"
+            ),
             "board": board,
             "demo_text": example,
         },
@@ -722,26 +867,38 @@ def _fallback_scenes(
         },
         {
             "id": "s3",
-            "type": "lecture",
+            "type": "quiz_choice",
             "mic_state": "off",
-            "title": "换个说法",
-            "narration": f"把「{joined}」放进你自己的生活场景里说一遍，先听示范。",
-            "board": [f"用 {focus} 造一句"],
-            "demo_text": f"Today I practiced {focus}.",
+            "title": "四选一",
+            "narration": "选出正确的英文单词。",
+            "board": ["四选一"],
+            "demo_text": focus,
+            "choices": choices,
+            "correct_index": 0,
+            "question": {
+                "prompt": f"「{focus}」对应哪个选项？",
+                "reference": focus,
+                "score_mode": "choice",
+                "pass_score": 100,
+                "choices": choices,
+                "correct_index": 0,
+                "quiz_type": "mcq",
+            },
         },
         {
             "id": "s4",
-            "type": "quiz_spoken",
-            "mic_state": "on",
-            "title": "开口练习",
-            "narration": "现在轮到你说：用今天的焦点造一句英文。",
-            "board": ["说完即可继续"],
+            "type": "quiz_translate",
+            "mic_state": "off",
+            "title": "中译英",
+            "narration": "把中文句子译成英文。",
+            "board": ["中译英"],
             "demo_text": f"Today I practiced {focus}.",
             "question": {
-                "prompt": f"用 {focus} 说一句英文",
+                "prompt": f"请把「今天我练习了{focus}」译成英文",
                 "reference": f"Today I practiced {focus}.",
-                "score_mode": "pronunciation",
+                "score_mode": "translate",
                 "pass_score": 70,
+                "quiz_type": "translate",
             },
         },
         {
@@ -749,11 +906,12 @@ def _fallback_scenes(
             "type": "lecture",
             "mic_state": "off",
             "title": "小结",
-            "narration": f"记住「{joined}」的核心用法，明天基础课我们继续巩固。",
-            "board": board[:3],
+            "narration": f"今天围绕「{joined}」练完了语法、跟读、四选一和中译英。",
+            "board": [focus],
             "demo_text": "",
         },
     ]
+
 
 
 def _normalize_vocab(raw: object, fallback_words: list[str] | None = None) -> list[dict[str, str]]:
@@ -918,13 +1076,15 @@ def _normalize_llm_payload(
         if not isinstance(row, dict):
             continue
         stype = str(row.get("type") or "lecture").strip().lower()
-        if stype not in {"lecture", "quiz_spoken", "quiz_choice", "explain", "shadow", "quiz", "summary"}:
+        if stype not in {"lecture", "quiz_spoken", "quiz_choice", "quiz_translate", "explain", "shadow", "quiz", "summary", "translate"}:
             stype = "lecture"
-        cleaned.append(
-            {
+        cleaned_row = {
                 "id": str(row.get("id") or f"s{i + 1}")[:40],
                 "type": stype,
-                "mic_state": str(row.get("mic_state") or ("on" if "quiz" in stype else "off")),
+                "mic_state": str(
+                    row.get("mic_state")
+                    or ("on" if stype in {"quiz_spoken", "shadow"} else "off")
+                ),
                 "title": shorten_hook_title(
                     str(row.get("title") or ""),
                     fallback=(f"Part {i + 1}" if en else f"环节 {i + 1}"),
@@ -935,7 +1095,16 @@ def _normalize_llm_payload(
                 "question": row.get("question") if isinstance(row.get("question"), dict) else None,
                 "audio_url": str(row.get("audio_url") or "").strip(),
             }
-        )
+        if isinstance(row.get("choices"), list):
+            cleaned_row["choices"] = [
+                str(x).strip()[:120] for x in row.get("choices") if str(x).strip()
+            ][:6]
+        if row.get("correct_index") is not None:
+            try:
+                cleaned_row["correct_index"] = int(row.get("correct_index"))
+            except (TypeError, ValueError):
+                pass
+        cleaned.append(cleaned_row)
     if len(cleaned) < 3:
         return None
     out: dict[str, Any] = {

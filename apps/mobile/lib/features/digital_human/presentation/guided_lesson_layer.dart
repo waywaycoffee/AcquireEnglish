@@ -599,41 +599,23 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     return '听完后，用自己的话跟老师说一句';
   }
 
-  Future<void> _onPractice() async {
-    final DhSegment? seg = _current;
-    if (seg == null ||
-        !seg.needsResponse ||
-        _speaking ||
-        _state == DhGuideState.asking) {
-      return;
+  String _englishSpeakTarget(String raw) {
+    final String text = raw.trim();
+    if (text.isEmpty) return '';
+    if (!RegExp(r'[\u4e00-\u9fff]').hasMatch(text)) return text;
+    String best = '';
+    for (final RegExpMatch match
+        in RegExp(r"[A-Za-z][A-Za-z0-9'’\s,.\-?!]*").allMatches(text)) {
+      final String chunk = match.group(0)?.trim() ?? '';
+      if (chunk.length > best.length) best = chunk;
     }
-    final DhQuestion? q = seg.question;
-    final String target =
-        (q?.reference.isNotEmpty ?? false) ? q!.reference : seg.demoText;
-    if (target.isEmpty) {
-      await _advance(passed: true);
-      return;
-    }
-    setState(() => _state = DhGuideState.asking);
-    PronunciationAssessmentResult? scored;
-    await showPronunciationAssessmentDialog(
-      context,
-      target: PronunciationAssessmentTarget.wordOnly(target),
-      episodeId: 'dh:${_script?.scriptId ?? ''}:${seg.nodeId}',
-      onResult: (PronunciationAssessmentResult result) {
-        scored = result;
-      },
-    );
-    if (!mounted) return;
-    final PronunciationAssessmentResult? result = scored;
-    if (result == null) {
-      if (_state == DhGuideState.asking) {
-        setState(() => _state = DhGuideState.explaining);
-      }
-      return;
-    }
-    final double score = result.suggestedScore ?? result.accuracy ?? 0;
-    final bool passed = score >= (q?.passScore ?? 80);
+    return best.isNotEmpty ? best : text;
+  }
+
+  Future<void> _presentPracticeScore({
+    required double score,
+    required bool passed,
+  }) async {
     final String line = _coachFeedbackLine(score, passed: passed);
     final CoachMotion reaction = coachFollowReadReactionForScore(
       score: score,
@@ -648,7 +630,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     final bool useCartoon =
         settings.cartoonDigitalHuman && persona.hasMotionAtlas;
-    // Oral-class style: DH reaction + happy teacher voice + stars + SFX dialog.
     unawaited(_speakUtterance(line));
     await showGuidedLessonScoreCelebration(
       context,
@@ -662,6 +643,255 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     if (!mounted) return;
     await _abortSpeech();
     await _advance(score: score, passed: passed);
+  }
+
+  Future<void> _onChoiceQuiz(DhSegment seg, DhQuestion q) async {
+    final List<String> choices = q.choices.isNotEmpty
+        ? q.choices
+        : <String>[
+            if (q.reference.isNotEmpty) q.reference,
+            ...seg.board.where((String s) => s.trim().isNotEmpty),
+          ].take(4).toList(growable: false);
+    if (choices.length < 2) {
+      await _advance(passed: true);
+      return;
+    }
+    final int correct = (q.correctIndex ?? 0).clamp(0, choices.length - 1);
+    final int? picked = await showModalBottomSheet<int>(
+      context: context,
+      backgroundColor: CompanionCourseTokens.cardSolid,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (BuildContext ctx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  q.prompt.isNotEmpty
+                      ? q.prompt
+                      : (_englishOnlyTeacher ? 'Choose one' : '四选一'),
+                  style: const TextStyle(
+                    color: CompanionCourseTokens.text,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                for (int i = 0; i < choices.length; i++) ...<Widget>[
+                  OutlinedButton(
+                    onPressed: () => Navigator.of(ctx).pop(i),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: CompanionCourseTokens.text,
+                      side: BorderSide(
+                        color: CompanionCourseTokens.cyan.withValues(alpha: 0.7),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 12,
+                        horizontal: 12,
+                      ),
+                    ),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        '${String.fromCharCode(65 + i)}. ${choices[i]}',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ),
+                  if (i < choices.length - 1) const SizedBox(height: 8),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (!mounted) return;
+    if (picked == null) {
+      if (_state == DhGuideState.asking) {
+        setState(() => _state = DhGuideState.explaining);
+      }
+      return;
+    }
+    final bool passed = picked == correct;
+    await _presentPracticeScore(score: passed ? 100 : 40, passed: passed);
+  }
+
+  Future<void> _onTranslateQuiz(DhSegment seg, DhQuestion q) async {
+    final TextEditingController controller = TextEditingController();
+    final String? answer = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: CompanionCourseTokens.cardSolid,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (BuildContext ctx) {
+        return Padding(
+          padding: EdgeInsets.only(
+            left: 16,
+            right: 16,
+            top: 14,
+            bottom: MediaQuery.viewInsetsOf(ctx).bottom + 18,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(
+                q.prompt.isNotEmpty
+                    ? q.prompt
+                    : (_englishOnlyTeacher
+                        ? 'Translate into English'
+                        : '中译英'),
+                style: const TextStyle(
+                  color: CompanionCourseTokens.text,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 16,
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: controller,
+                autofocus: true,
+                minLines: 2,
+                maxLines: 4,
+                style: const TextStyle(color: CompanionCourseTokens.text),
+                decoration: InputDecoration(
+                  hintText: _englishOnlyTeacher
+                      ? 'Type your English answer'
+                      : '输入英文译文',
+                  filled: true,
+                  fillColor: CompanionCourseTokens.pill,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              CompanionLimeButton(
+                label: _englishOnlyTeacher ? 'Submit' : '提交',
+                dense: true,
+                onPressed: () =>
+                    Navigator.of(ctx).pop(controller.text.trim()),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    controller.dispose();
+    if (!mounted) return;
+    if (answer == null || answer.isEmpty) {
+      if (_state == DhGuideState.asking) {
+        setState(() => _state = DhGuideState.explaining);
+      }
+      return;
+    }
+    final String reference = (q.reference.isNotEmpty ? q.reference : seg.demoText)
+        .trim()
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9\s]'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    final String normalized = answer
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9\s]'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    double score = 40;
+    if (normalized == reference && reference.isNotEmpty) {
+      score = 100;
+    } else if (reference.isNotEmpty) {
+      final Set<String> refWords = reference.split(' ').toSet();
+      final Set<String> ansWords = normalized.split(' ').toSet();
+      if (refWords.isNotEmpty) {
+        final int hit = refWords.where(ansWords.contains).length;
+        score = (40 + (60.0 * hit / refWords.length)).clamp(40, 98);
+      }
+    }
+    final bool passed = score >= (q.passScore);
+    await _presentPracticeScore(score: score, passed: passed);
+  }
+
+  Future<void> _onPractice() async {
+    final DhSegment? seg = _current;
+    if (seg == null ||
+        !seg.needsResponse ||
+        _speaking ||
+        _state == DhGuideState.asking) {
+      return;
+    }
+    final DhQuestion? q = seg.question;
+    setState(() => _state = DhGuideState.asking);
+
+    if (q != null && q.isChoice) {
+      await _onChoiceQuiz(seg, q);
+      return;
+    }
+    if (q != null && q.isTranslate) {
+      await _onTranslateQuiz(seg, q);
+      return;
+    }
+
+    final String rawTarget =
+        (q?.reference.isNotEmpty ?? false) ? q!.reference : seg.demoText;
+    final String target = _englishSpeakTarget(rawTarget);
+    if (target.isEmpty ||
+        PronunciationAssessmentTarget.wordOnly(target).validationError !=
+            null) {
+      if (q != null && rawTarget.trim().isNotEmpty) {
+        await _onTranslateQuiz(
+          seg,
+          DhQuestion(
+            prompt: q.prompt.isNotEmpty
+                ? q.prompt
+                : (_englishOnlyTeacher ? 'Type the English' : '请输入英文'),
+            reference: rawTarget,
+            scoreMode: 'translate',
+            passScore: q.passScore,
+            quizType: 'translate',
+          ),
+        );
+        return;
+      }
+      await _advance(passed: true);
+      return;
+    }
+
+    final PronunciationAssessmentResult? result =
+        await showPronunciationAssessmentDialog(
+      context,
+      target: PronunciationAssessmentTarget.wordOnly(target),
+      episodeId: 'dh:${_script?.scriptId ?? ''}:${seg.nodeId}',
+      autoCloseOnScore: true,
+    );
+    if (!mounted) return;
+    if (result == null) {
+      if (_state == DhGuideState.asking) {
+        setState(() => _state = DhGuideState.explaining);
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            _englishOnlyTeacher
+                ? 'No score yet — try reading again.'
+                : '这次没有拿到评分，请再跟读一次。',
+          ),
+          backgroundColor: CompanionCourseTokens.cardSolid,
+        ),
+      );
+      return;
+    }
+    final double score = result.suggestedScore ?? result.accuracy ?? 0;
+    final bool passed = score >= (q?.passScore ?? 80);
+    await _presentPracticeScore(score: score, passed: passed);
   }
 
   Future<void> _onDuplexSubmit() async {
@@ -884,22 +1114,46 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
 
   Widget _buildBody() {
     if (_state == DhGuideState.loading) {
+      final bool generating =
+          widget.preferGenerated && (widget.scriptId ?? '').trim().isEmpty;
       return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            const CircularProgressIndicator(color: CompanionCourseTokens.cyan),
-            const SizedBox(height: 16),
-            Text(
-              widget.preferGenerated && (widget.scriptId ?? '').trim().isEmpty
-                  ? '正在生成专属精讲课件…'
-                  : '数字人准备中…',
-              style: const TextStyle(
-                color: CompanionCourseTokens.muted,
-                fontWeight: FontWeight.w600,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(99),
+                child: const LinearProgressIndicator(
+                  minHeight: 8,
+                  backgroundColor: CompanionCourseTokens.pill,
+                  color: CompanionCourseTokens.cyan,
+                ),
               ),
-            ),
-          ],
+              const SizedBox(height: 16),
+              Text(
+                generating ? '正在生成专属精讲课件…' : '数字人准备中…',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: CompanionCourseTokens.muted,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                ),
+              ),
+              if (generating) ...<Widget>[
+                const SizedBox(height: 8),
+                Text(
+                  '编排讲解 · 跟读 · 四选一 · 中译英',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: CompanionCourseTokens.muted.withValues(alpha: 0.85),
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       );
     }
@@ -1022,12 +1276,29 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       ),
     );
 
+    final DhQuestion? practiceQ = seg.question;
+    final bool choiceTurn = practiceQ?.isChoice ?? false;
+    final bool translateTurn = practiceQ?.isTranslate ?? false;
+    final String practiceLabel = _englishOnlyTeacher
+        ? (choiceTurn
+            ? 'Choose one'
+            : translateTurn
+                ? 'Translate'
+                : (seg.kind == 'shadow' ? 'Say it aloud' : 'Answer aloud'))
+        : (choiceTurn
+            ? '四选一作答'
+            : translateTurn
+                ? '中译英作答'
+                : (seg.kind == 'shadow' ? '开口跟老师说' : '开口回应老师'));
+    final IconData practiceIcon = choiceTurn
+        ? Icons.checklist_rounded
+        : translateTurn
+            ? Icons.translate_rounded
+            : Icons.mic_rounded;
     final Widget primaryCta = interactive
         ? CompanionLimeButton(
-            label: _englishOnlyTeacher
-                ? (seg.kind == 'shadow' ? 'Say it aloud' : 'Answer aloud')
-                : (seg.kind == 'shadow' ? '开口跟老师说' : '开口回应老师'),
-            icon: Icons.mic_rounded,
+            label: practiceLabel,
+            icon: practiceIcon,
             dense: true,
             onPressed: _speaking ? null : () => unawaited(_onPractice()),
           )
