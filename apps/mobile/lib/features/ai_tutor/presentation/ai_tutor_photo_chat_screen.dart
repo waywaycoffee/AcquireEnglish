@@ -253,78 +253,229 @@ class _AiTutorPhotoChatScreenState
               AspectRatio(
                 aspectRatio: 4 / 3,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: <Widget>[
-                      if (_imagePath != null)
-                        Image.file(
-                          File(_imagePath!),
-                          fit: BoxFit.cover,
-                        )
-                      else
-                        ColoredBox(
-                          color: AppDesignTokens.softGray,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              Icon(
-                                Icons.photo_camera_outlined,
-                                size: 48,
-                                color: AppDesignTokens.textSecondary,
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                '拍桌面/文具开始认物',
-                                style: TextStyle(
-                                  color: AppDesignTokens.textSecondary,
-                                  fontWeight: FontWeight.w600,
+                  borderRadius: BorderRadius.circular(18),
+                  child: Material(
+                    color: AppDesignTokens.appWhite,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: <Widget>[
+                        if (_imagePath != null)
+                          Image.file(
+                            File(_imagePath!),
+                            fit: BoxFit.cover,
+                          )
+                        else
+                          ColoredBox(
+                            color: AppDesignTokens.softGray,
+                            child: Column(
+                              children: <Widget>[
+                                Expanded(
+                                  child: InkWell(
+                                    onTap: _busy
+                                        ? null
+                                        : () => unawaited(
+                                              _pick(ImageSource.camera),
+                                            ),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: <Widget>[
+                                        Container(
+                                          width: 72,
+                                          height: 72,
+                                          decoration: BoxDecoration(
+                                            color: AppDesignTokens.appWhite,
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                              color: AppDesignTokens.navAccent,
+                                              width: 1.5,
+                                            ),
+                                          ),
+                                          child: Icon(
+                                            Icons.photo_camera_outlined,
+                                            size: 32,
+                                            color:
+                                                AppDesignTokens.textPrimary,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 12),
+                                        Text(
+                                          '点击拍照认物',
+                                          style: TextStyle(
+                                            color:
+                                                AppDesignTokens.textPrimary,
+                                            fontSize: 17,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Text(
+                                          '拍桌面 / 文具 / 路牌开始识词',
+                                          style: TextStyle(
+                                            color: AppDesignTokens
+                                                .textSecondary,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ],
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 20),
+                                  child: OutlinedButton(
+                                    onPressed: _busy
+                                        ? null
+                                        : () => unawaited(
+                                              _pick(ImageSource.gallery),
+                                            ),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor:
+                                          AppDesignTokens.navAccent,
+                                      side: BorderSide(
+                                        color: AppDesignTokens.navAccent,
+                                        width: 1.2,
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 22,
+                                        vertical: 10,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(18),
+                                      ),
+                                    ),
+                                    child: const Text(
+                                      '从相册导入',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      if (_imagePath != null)
-                        for (final SceneWordLabel label in _labels)
-                          Positioned(
-                            left: (label.anchorX.clamp(0.08, 0.85)) *
-                                MediaQuery.sizeOf(context).width *
-                                0.55,
-                            top: (label.anchorY.clamp(0.1, 0.8)) * 180,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 5,
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppDesignTokens.navAccent
-                                    .withValues(alpha: 0.88),
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: AppDesignTokens.navAccent,
-                                  width: 1.2,
+                        if (_imagePath != null)
+                          for (final SceneWordLabel label in _labels)
+                            Positioned(
+                              left: (label.anchorX.clamp(0.08, 0.85)) *
+                                  MediaQuery.sizeOf(context).width *
+                                  0.55,
+                              top: (label.anchorY.clamp(0.1, 0.8)) * 180,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 5,
                                 ),
-                              ),
-                              child: Text(
-                                label.chinese.isEmpty
-                                    ? label.word
-                                    : '${label.word} · ${label.chinese}',
-                                style: TextStyle(
-                                  color: AppDesignTokens.onAccent,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 12,
+                                decoration: BoxDecoration(
+                                  color: AppDesignTokens.navAccent
+                                      .withValues(alpha: 0.88),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: AppDesignTokens.navAccent,
+                                    width: 1.2,
+                                  ),
+                                ),
+                                child: Text(
+                                  label.chinese.isEmpty
+                                      ? label.word
+                                      : '${label.word} · ${label.chinese}',
+                                  style: TextStyle(
+                                    color: AppDesignTokens.onAccent,
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 12,
+                                  ),
                                 ),
                               ),
                             ),
+                        if (_imagePath != null)
+                          Positioned(
+                            left: 12,
+                            right: 12,
+                            bottom: 12,
+                            child: Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: OutlinedButton(
+                                    onPressed: _busy
+                                        ? null
+                                        : () => unawaited(
+                                              _pick(ImageSource.camera),
+                                            ),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor:
+                                          AppDesignTokens.textPrimary,
+                                      backgroundColor: AppDesignTokens.softWhite
+                                          .withValues(alpha: 0.8),
+                                      side: BorderSide(
+                                        color: AppDesignTokens.textPrimary,
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 10,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                    child: const Text(
+                                      '重新拍照',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: OutlinedButton(
+                                    onPressed: _busy
+                                        ? null
+                                        : () => unawaited(
+                                              _pick(ImageSource.gallery),
+                                            ),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor:
+                                          AppDesignTokens.navAccent,
+                                      backgroundColor: AppDesignTokens.softWhite
+                                          .withValues(alpha: 0.8),
+                                      side: BorderSide(
+                                        color: AppDesignTokens.navAccent,
+                                        width: 1.2,
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 10,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                    child: const Text(
+                                      '从相册导入',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                      if (_busy)
-                        ColoredBox(
-                          color: Colors.black.withValues(alpha: 0.35),
-                          child: const Center(
-                            child: CircularProgressIndicator(),
+                        if (_busy)
+                          ColoredBox(
+                            color: Colors.black.withValues(alpha: 0.35),
+                            child: const Center(
+                              child: CircularProgressIndicator(),
+                            ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -481,47 +632,13 @@ class _AiTutorPhotoChatScreenState
                   ),
                 ),
                 child: const Text(
-                  '让数字人开始词根讲解',
+                  '开始词根讲解',
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
                 ),
               ),
-              const SizedBox(height: 8),
-              Center(
-                child: TextButton(
-                  onPressed: _busy
-                      ? null
-                      : () => unawaited(_pick(ImageSource.gallery)),
-                  child: Text(
-                    '相册导入',
-                    style: TextStyle(
-                      color: AppDesignTokens.navAccent,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-              ),
-              Center(
-                child: TextButton.icon(
-                  onPressed: _busy
-                      ? null
-                      : () => unawaited(_pick(ImageSource.camera)),
-                  icon: Icon(
-                    Icons.photo_camera_outlined,
-                    size: 18,
-                    color: AppDesignTokens.textSecondary,
-                  ),
-                  label: Text(
-                    '拍照认物',
-                    style: TextStyle(
-                      color: AppDesignTokens.textSecondary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 10),
               Text(
-                '讲完回归今日复习 · 拍照一行；属于每天一节课辅导，不另开自由陪聊',
+                '讲完回归今日复习 · 拍照与相册都在上方相机区',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: AppDesignTokens.textSecondary,

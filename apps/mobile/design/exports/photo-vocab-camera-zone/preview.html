@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>拍照识词 · Pencil confirm</title>
+<style>
+  :root {
+    --bg: #16181E;
+    --surface: #22252E;
+    --soft: #2A2E38;
+    --border: #343845;
+    --text: #F3F4F6;
+    --muted: #9AA0AE;
+    --dim: #6B7280;
+    --accent: #F26D5B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, "PingFang SC", "Helvetica Neue", sans-serif;
+    background: #0B0C10;
+    color: var(--text);
+    display: flex;
+    gap: 28px;
+    padding: 28px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .phone {
+    width: 390px;
+    min-height: 844px;
+    background: var(--bg);
+    border-radius: 28px;
+    padding: 16px 16px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    position: relative;
+  }
+  .label {
+    position: absolute;
+    top: -22px;
+    left: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .time { font-size: 14px; font-weight: 600; margin: 2px 8px 10px; }
+  .nav { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .nav h1 { flex: 1; margin: 0; font-size: 22px; font-weight: 800; }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, #F26D5B, #E85A7A);
+  }
+  .persona { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .flow { font-size: 12px; font-weight: 600; color: var(--muted); margin: 4px 0 14px; }
+  .camera {
+    height: 268px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid #3A3F4C;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .camera.shot {
+    background: linear-gradient(160deg, #3A4554, #2A3340);
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+  .cam-icon {
+    width: 72px; height: 72px; border-radius: 36px;
+    background: var(--soft);
+    border: 1.5px solid var(--accent);
+    display: grid; place-items: center;
+    font-size: 28px;
+  }
+  .cam-title { font-size: 17px; font-weight: 800; }
+  .cam-hint { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .album {
+    margin-top: 8px;
+    padding: 9px 22px;
+    border-radius: 18px;
+    border: 1.2px solid var(--accent);
+    background: var(--bg);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .chip {
+    position: absolute;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: rgba(242,109,91,.88);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .actions {
+    display: flex; gap: 14px; padding: 12px;
+  }
+  .actions button {
+    flex: 1; height: 40px; border-radius: 12px;
+    background: rgba(22,24,30,.8);
+    color: var(--text); font-weight: 800; font-size: 13px;
+    border: 1px solid #F3F4F6;
+  }
+  .actions .ghost {
+    border-color: var(--accent); color: var(--accent);
+  }
+  .quota {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 10px;
+    border-radius: 14px;
+    background: var(--accent);
+    font-size: 12px; font-weight: 700;
+  }
+  .status { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .card {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .card h3 { margin: 0 0 10px; font-size: 14px; font-weight: 800; }
+  .empty { font-size: 12px; font-weight: 600; color: var(--dim); }
+  .tags { display: flex; gap: 8px; }
+  .tag {
+    padding: 4px 12px; border-radius: 12px;
+    background: var(--soft); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 700;
+  }
+  .section { margin-top: 16px; font-size: 16px; font-weight: 800; }
+  .oral { display: flex; gap: 12px; margin-top: 10px; }
+  .portrait {
+    width: 96px; height: 112px; border-radius: 14px;
+    background: linear-gradient(180deg, #F26D5B, #C94B3C);
+  }
+  .styles { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .style {
+    border-radius: 12px; padding: 10px 12px;
+    border: 1px solid rgba(242,109,91,.55);
+    background: var(--surface);
+  }
+  .style.on { background: var(--accent); border-color: var(--accent); }
+  .style strong { display: block; font-size: 14px; }
+  .style span { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .style.on span { color: #FFE8E3; }
+  .cta {
+    margin-top: 18px; height: 48px; border: 0; border-radius: 14px;
+    width: 100%; background: var(--accent); color: #fff;
+    font-size: 15px; font-weight: 800;
+  }
+  .note {
+    margin-top: 12px; text-align: center;
+    font-size: 11px; font-weight: 600; color: var(--dim); line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+  <div class="phone" id="empty">
+    <div class="label">01 空态 · 相机区可拍 + 相册在区内</div>
+    <div class="time">13:20</div>
+    <div class="nav">
+      <span style="font-size:28px;line-height:1">‹</span>
+      <h1>拍照识词</h1>
+      <div class="avatar"></div>
+      <span class="persona">小爱将讲解</span>
+    </div>
+    <div class="flow">认物 → 词根精讲 → 跟读 → 回写今日复习</div>
+    <div class="camera">
+      <div class="cam-icon">📷</div>
+      <div class="cam-title">点击拍照认物</div>
+      <div class="cam-hint">拍桌面 / 文具 / 路牌开始识词</div>
+      <div class="album">从相册导入</div>
+    </div>
+    <div class="quota">今日免费 0/3 次</div>
+    <div class="card">
+      <h3>已保留的词</h3>
+      <div class="empty">拍完后点标签可保留</div>
+    </div>
+    <div class="section">口语实战</div>
+    <div class="oral">
+      <div class="portrait"></div>
+      <div class="styles">
+        <div class="style"><strong>中文老师</strong><span>中英夹着讲词根</span></div>
+        <div class="style on"><strong>纯外教</strong><span>English only</span></div>
+      </div>
+    </div>
+    <button class="cta">开始词根讲解</button>
+    <div class="note">底部不再放「拍照认物」· 拍照与相册都在上方相机区</div>
+  </div>
+
+  <div class="phone" id="shot">
+    <div class="label">02 已拍 · 重拍 / 相册叠在画面上</div>
+    <div class="time">13:20</div>
+    <div class="nav">
+      <span style="font-size:28px;line-height:1">‹</span>
+      <h1>拍照识词</h1>
+      <div class="avatar"></div>
+      <span class="persona">小爱将讲解</span>
+    </div>
+    <div class="flow">认物 → 词根精讲 → 跟读 → 回写今日复习</div>
+    <div class="camera shot">
+      <div class="chip" style="left:28px;top:56px">pencil · 铅笔</div>
+      <div class="chip" style="left:180px;top:120px">mug · 杯子</div>
+      <div class="actions">
+        <button>重新拍照</button>
+        <button class="ghost">从相册导入</button>
+      </div>
+    </div>
+    <div class="quota">今日免费 1/3 次</div>
+    <div class="status">已识别 2 个词，点标签可保留</div>
+    <div class="card">
+      <h3>已保留的词</h3>
+      <div class="tags">
+        <div class="tag">pencil</div>
+        <div class="tag">mug</div>
+      </div>
+    </div>
+    <button class="cta">开始词根讲解</button>
+    <div class="note">无底部「拍照认物」重复入口</div>
+  </div>
+</body>
+</html>
