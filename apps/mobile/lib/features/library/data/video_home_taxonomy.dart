@@ -438,12 +438,35 @@ VideoHomeCategory? bestInterestOrSkillCategoryForCourse(LibraryCourseData course
   return best;
 }
 
-/// Pencil video-home rails: 每日精选 · TED/演讲 · 口语实战.
-List<VideoHomeCategory> videoHomeFeaturedRails() {
+/// Pencil video-home rails: core curated + user interest columns.
+///
+/// Order: 每日精选 → TED/演讲 → 口语实战 → selected interests (onboarding order).
+/// When [interestIds] is empty, appends every interest column so the home
+/// still has browseable rows before preferences are set.
+List<VideoHomeCategory> videoHomeFeaturedRails({
+  List<String> interestIds = const <String>[],
+}) {
   final List<VideoHomeCategory> out = <VideoHomeCategory>[];
   for (final String id in const <String>['daily_pick', 'ted', 'oral']) {
     final VideoHomeCategory? cat = videoCategoryById(id);
     if (cat != null) out.add(cat);
+  }
+  final List<VideoHomeCategory> interests =
+      videoCategoriesOfKind(VideoColumnKind.interest);
+  if (interestIds.isEmpty) {
+    out.addAll(interests);
+  } else {
+    final Set<String> seen = <String>{};
+    for (final String id in interestIds) {
+      final String key = id.trim();
+      if (key.isEmpty || !seen.add(key)) continue;
+      for (final VideoHomeCategory c in interests) {
+        if (c.interestId == key) {
+          out.add(c);
+          break;
+        }
+      }
+    }
   }
   return out;
 }

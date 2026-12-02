@@ -78,11 +78,28 @@ void main() {
     expect(best?.id, 'interest_travel');
   });
 
-  test('featured home rails are daily + TED + oral only', () {
-    final List<VideoHomeCategory> rails = videoHomeFeaturedRails();
+  test('featured home rails append selected interests after core three', () {
+    final List<VideoHomeCategory> rails = videoHomeFeaturedRails(
+      interestIds: const <String>['games', 'travel', 'games'],
+    );
     expect(
       rails.map((VideoHomeCategory c) => c.id).toList(),
-      <String>['daily_pick', 'ted', 'oral'],
+      <String>[
+        'daily_pick',
+        'ted',
+        'oral',
+        'interest_games',
+        'interest_travel',
+      ],
     );
+  });
+
+  test('featured home rails include all interests when none selected', () {
+    final List<String> ids = videoHomeFeaturedRails()
+        .map((VideoHomeCategory c) => c.id)
+        .toList();
+    expect(ids.take(3), <String>['daily_pick', 'ted', 'oral']);
+    expect(ids, contains('interest_travel'));
+    expect(ids, contains('interest_daily'));
   });
 }

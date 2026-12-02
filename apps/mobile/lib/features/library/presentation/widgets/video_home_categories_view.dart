@@ -7,6 +7,7 @@ import '../../../community/data/english_browse_actions.dart';
 import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../import_course/data/bilibili_open_or_import.dart';
 import '../../../import_course/presentation/bilibili_collection_reservation.dart';
+import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../../../settings/presentation/learning_preferences_screen.dart';
 import '../../../shared/presentation/media/cover_image.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
@@ -218,7 +219,10 @@ class VideoHomeCategoriesView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     AppDesignTokens.brightness = Theme.of(context).brightness;
     final List<AcquireDailyFeedItemDto> feed = ref.watch(dailyFeedProvider);
-    final List<VideoHomeCategory> rails = videoHomeFeaturedRails();
+    final profile = ref.watch(onboardingProvider);
+    final List<VideoHomeCategory> rails = videoHomeFeaturedRails(
+      interestIds: profile.interestIds,
+    );
 
     return SafeArea(
       bottom: false,
@@ -281,7 +285,11 @@ class VideoHomeCategoriesView extends ConsumerWidget {
                   limit: 10,
                   allowCuratedFallback: true,
                 );
-                if (items.isEmpty && cat.kind != VideoColumnKind.curated) {
+                // Keep interest rails visible even when the feed is thin —
+                // users expect their chosen topics on the home.
+                if (items.isEmpty &&
+                    cat.kind != VideoColumnKind.curated &&
+                    cat.kind != VideoColumnKind.interest) {
                   return const SizedBox.shrink();
                 }
                 return Column(
@@ -290,7 +298,9 @@ class VideoHomeCategoriesView extends ConsumerWidget {
                     const SizedBox(height: 22),
                     _SectionHeader(
                       title: cat.title,
-                      subtitle: '',
+                      subtitle: cat.kind == VideoColumnKind.interest
+                          ? cat.subtitle
+                          : '',
                       actionLabel: '更多',
                       onAction: () => onMore(cat),
                     ),
@@ -464,54 +474,157 @@ class _BrowseFreelySection extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 8),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Wrap(
-            spacing: 4,
+        const SizedBox(height: 12),
+        _FeatureEntryCard(
+          title: '频道书架',
+          subtitle: '按来源浏览片库 · B站 / YouTube / 美剧合集',
+          icon: Icons.shelves,
+          iconBg: AppDesignTokens.navAccentSoft,
+          iconColor: AppDesignTokens.navAccent,
+          onTap: onOpenShelves,
+        ),
+        if (onOpenFunDub != null) ...<Widget>[
+          const SizedBox(height: 10),
+          _FeatureEntryCard(
+            title: '趣配音',
+            subtitle: '1–3 分钟片段跟读 · 完成可分享朋友圈',
+            icon: Icons.mic_none_rounded,
+            iconBg: AppDesignTokens.skyLight,
+            iconColor: AppDesignTokens.primaryBlueDark,
+            onTap: onOpenFunDub!,
+          ),
+        ],
+        if (onOpenVip != null) ...<Widget>[
+          const SizedBox(height: 10),
+          _FeatureEntryCard(
+            title: 'VIP 磨耳朵',
+            subtitle: '循环精听 · 后台播放 · 每日更新',
+            icon: Icons.headphones_rounded,
+            iconBg: AppDesignTokens.navAccent.withValues(alpha: 0.18),
+            iconColor: AppDesignTokens.navAccent,
+            badge: 'VIP',
+            onTap: onOpenVip!,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _FeatureEntryCard extends StatelessWidget {
+  const _FeatureEntryCard({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.iconBg,
+    required this.iconColor,
+    required this.onTap,
+    this.badge,
+  });
+
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final Color iconBg;
+  final Color iconColor;
+  final VoidCallback onTap;
+  final String? badge;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: badge != null
+                  ? AppDesignTokens.navAccent.withValues(alpha: 0.45)
+                  : AppDesignTokens.borderGray,
+            ),
+          ),
+          child: Row(
             children: <Widget>[
-              TextButton(
-                onPressed: onOpenShelves,
-                style: TextButton.styleFrom(
-                  foregroundColor: AppDesignTokens.textSecondary,
-                  visualDensity: VisualDensity.compact,
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: iconBg,
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Text(
-                  '频道书架',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                child: SizedBox(
+                  width: 48,
+                  height: 48,
+                  child: Icon(icon, color: iconColor, size: 26),
                 ),
               ),
-              if (onOpenFunDub != null)
-                TextButton(
-                  onPressed: onOpenFunDub!,
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppDesignTokens.textSecondary,
-                    visualDensity: VisualDensity.compact,
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                  ),
-                  child: const Text(
-                    '趣配音',
-                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
-                  ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        if (badge != null) ...<Widget>[
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppDesignTokens.navAccent,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              badge!,
+                              style: TextStyle(
+                                color: AppDesignTokens.onAccent,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                        Flexible(
+                          child: Text(
+                            title,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w900,
+                              fontSize: 16,
+                              color: AppDesignTokens.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      subtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        height: 1.35,
+                        color: AppDesignTokens.textSecondary,
+                      ),
+                    ),
+                  ],
                 ),
-              if (onOpenVip != null)
-                TextButton(
-                  onPressed: onOpenVip!,
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppDesignTokens.textSecondary,
-                    visualDensity: VisualDensity.compact,
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                  ),
-                  child: const Text(
-                    '磨耳朵',
-                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
-                  ),
-                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: AppDesignTokens.navAccent,
+              ),
             ],
           ),
         ),
-      ],
+      ),
     );
   }
 }
