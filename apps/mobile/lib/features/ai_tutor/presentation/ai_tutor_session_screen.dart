@@ -46,6 +46,7 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
     this.timedMediaId = '',
     this.timeSeconds,
     this.autoExplain = false,
+    this.embedded = false,
     super.key,
   });
 
@@ -64,6 +65,9 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
   final String timedMediaId;
   final double? timeSeconds;
   final bool autoExplain;
+
+  /// When true (in-player / in-reader sheet), hide nav rail and show「返回素材」.
+  final bool embedded;
 
   @override
   ConsumerState<AiTutorSessionScreen> createState() =>
@@ -181,12 +185,12 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
           _ChatTurn(
             role: 'assistant',
             text: _contextExcerpt.isNotEmpty
-                ? '你好，我是你的伴学～随时问就行。\n'
+                ? '你好，我是你的伴读～随时问就行。\n'
                     '已挂上当前字幕/段落：\n「$excerptPreview」\n\n'
                     '${_companionMode.greetingHint}\n'
                     '直接打字/按住说话，或点快捷追问；我会边讲边读给你听。'
                 : _askMode
-                    ? '你好，我是随时问伴学～像懂英语的朋友帮你解惑。\n'
+                    ? '你好，我是随时问伴读～像懂英语的朋友帮你解惑。\n'
                         '${_companionMode.greetingHint}\n'
                         '默认语音：按住下方麦克风开口，我会读给你听。\n'
                         '焦点：${_focus.focusLine}'
@@ -199,7 +203,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         _turns.add(
           const _ChatTurn(
             role: 'system',
-            text: '课堂节奏：目标 → 讲解 → 练习 → 反馈纠错 → 再试 · 也可随时切到「随时问伴学」',
+            text: '课堂节奏：目标 → 讲解 → 练习 → 反馈纠错 → 再试 · 也可随时切到「随时问伴读」',
           ),
         );
       }
@@ -800,64 +804,77 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     final String personaName =
         tutorPersonaDisplayName(persona.id, persona.displayName);
 
-    return PadScaffold(
-      currentDestination: AppNavDestination.aiTutor,
-      showContinueLearning: false,
-      backgroundColor: AppDesignTokens.softWhite,
-      body: ColoredBox(
-        color: AppDesignTokens.softWhite,
-        child: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
-                child: Row(
-                  children: <Widget>[
-                    IconButton(
-                      tooltip: '返回',
+    final Widget sessionBody = ColoredBox(
+      color: AppDesignTokens.softWhite,
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
+              child: Row(
+                children: <Widget>[
+                  IconButton(
+                    tooltip: widget.embedded ? '返回素材' : '返回',
+                    onPressed: () {
+                      if (context.canPop()) {
+                        context.pop();
+                      } else {
+                        context.go('/ai-tutor');
+                      }
+                    },
+                    icon: Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 18,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          widget.embedded
+                              ? '伴读 · 返回素材可继续'
+                              : _companionMode.railTitle,
+                          style: TextStyle(
+                            color: AppDesignTokens.textPrimary,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        Text(
+                          '${_companionMode.shortLabel} · ${_focus.focusLine}',
+                          style: TextStyle(
+                            color: AppDesignTokens.textSecondary,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (widget.embedded)
+                    TextButton(
                       onPressed: () {
                         if (context.canPop()) {
                           context.pop();
-                        } else {
-                          context.go('/ai-tutor');
                         }
                       },
-                      icon: Icon(
-                        Icons.arrow_back_ios_new_rounded,
-                        size: 18,
-                        color: AppDesignTokens.textPrimary,
+                      child: Text(
+                        '返回素材',
+                        style: TextStyle(
+                          color: AppDesignTokens.navAccent,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            _companionMode.railTitle,
-                            style: TextStyle(
-                              color: AppDesignTokens.textPrimary,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          Text(
-                            '${_companionMode.shortLabel} · ${_focus.focusLine}',
-                            style: TextStyle(
-                              color: AppDesignTokens.textSecondary,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                ],
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                child: _DhStage(
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              child: _DhStage(
                   pulse: _pulse,
                   persona: persona,
                   personaName: personaName,
@@ -904,7 +921,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                       },
                     ),
                     _Pill(
-                      label: _askMode ? '随时问进行中' : '随时问伴学',
+                      label: _askMode ? '随时问进行中' : '随时问伴读',
                       selected: _askMode,
                       onTap: () => setState(() {
                         _askMode = true;
@@ -1334,10 +1351,23 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                     ),
                   ),
                 ),
-            ],
-          ),
+          ],
         ),
       ),
+    );
+
+    if (widget.embedded) {
+      return Scaffold(
+        backgroundColor: AppDesignTokens.softWhite,
+        body: sessionBody,
+      );
+    }
+
+    return PadScaffold(
+      currentDestination: AppNavDestination.aiTutor,
+      showContinueLearning: false,
+      backgroundColor: AppDesignTokens.softWhite,
+      body: sessionBody,
     );
   }
 }

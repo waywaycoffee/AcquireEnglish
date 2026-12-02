@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
 
+import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../player/presentation/widgets/subtitle_word_highlight_style.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
@@ -253,6 +254,51 @@ class _TapPictureBookReaderScreenState
     }
   }
 
+  ImmersiveTutorLaunchContext _companionLaunchForPage(TapPicturePage page) {
+    final List<String> tokens = TapKaraokeClock.captionTokens(page);
+    String excerpt = '';
+    if (_karaokeIndex >= 0 && _karaokeIndex < tokens.length) {
+      excerpt = tokens[_karaokeIndex].trim();
+    }
+    if (excerpt.isEmpty && _activeHotspotWord != null) {
+      excerpt = _activeHotspotWord!.text.trim();
+    }
+    if (excerpt.isEmpty) {
+      excerpt = page.enText.trim();
+    }
+    if (excerpt.isEmpty && tokens.isNotEmpty) {
+      excerpt = tokens.join(' ');
+    }
+    final String zh = page.zhText.trim();
+    final String en = page.enText.trim().isNotEmpty
+        ? page.enText.trim()
+        : tokens.join(' ');
+    final String passage = zh.isEmpty
+        ? en
+        : (en.isEmpty ? zh : '$en\n$zh');
+    return ImmersiveTutorLaunchContext.fromTapBook(
+      bookId: widget.bookId,
+      excerpt: excerpt.isNotEmpty ? excerpt : '绘本第 ${page.index} 页',
+      passage: passage.isNotEmpty ? passage : excerpt,
+      chinese: zh,
+      pageIndex: page.index,
+    );
+  }
+
+  Future<void> _openCompanionAsk() async {
+    final TapPictureBookMedia? book = _book;
+    if (book == null || book.pages.isEmpty) return;
+    final TapPicturePage page =
+        book.pages[_pageIndex.clamp(0, book.pages.length - 1)];
+    await openImmersiveTutorOrGrammar(
+      context,
+      ref,
+      launch: _companionLaunchForPage(page),
+      episodeId: 'tapbook:${widget.bookId}',
+      asSheet: true,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -265,6 +311,16 @@ class _TapPictureBookReaderScreenState
           style: TextStyle(color: AppDesignTokens.textPrimary),
         ),
         actions: <Widget>[
+          IconButton(
+            tooltip: '随时问伴读',
+            onPressed: _book == null || _book!.pages.isEmpty
+                ? null
+                : () => unawaited(_openCompanionAsk()),
+            icon: Icon(
+              Icons.psychology_alt_rounded,
+              color: AppDesignTokens.navAccent,
+            ),
+          ),
           IconButton(
             tooltip: _hotspotMode ? '关闭画布点词' : '开启画布点词（次要）',
             onPressed: () => setState(() => _hotspotMode = !_hotspotMode),

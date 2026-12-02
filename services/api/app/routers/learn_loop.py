@@ -68,7 +68,15 @@ class TutorAskIn(BaseModel):
     message: str = Field(..., min_length=1, max_length=2000)
     session_id: str = Field(default="", max_length=64)
     material_id: str = Field(default="", max_length=120)
-    material_type: str = Field(default="", max_length=40)
+    material_type: str = Field(
+        default="",
+        max_length=40,
+        description=(
+            "Material-bound 伴读 type: episode | reading | tapbook "
+            "(alias picture_book → tapbook). Legacy word/chunk/… pass through. "
+            "Primary App path is this ECS tutor/ask — not oral_coach."
+        ),
+    )
     history: list[dict[str, str]] = Field(default_factory=list)
     context_passage: str = Field(default="", max_length=8000)
     context_excerpt: str = Field(default="", max_length=4000)
@@ -87,14 +95,18 @@ class TutorAskIn(BaseModel):
     companion_mode: str = Field(
         default="ask_anytime",
         max_length=24,
-        description="ask_anytime (随时问伴学) | daily_lesson (每天一节课).",
+        description="ask_anytime (随时问伴读) | daily_lesson (素材精讲).",
     )
 
 
 class TutorQuizGenerateIn(BaseModel):
     session_id: str = Field(default="", max_length=64)
     material_id: str = Field(default="", max_length=120)
-    material_type: str = Field(default="", max_length=40)
+    material_type: str = Field(
+        default="",
+        max_length=40,
+        description="episode | reading | tapbook (alias picture_book → tapbook).",
+    )
     passage: str = Field(default="", max_length=8000)
     words: list[str] = Field(default_factory=list, max_length=40)
     count: int = Field(default=3, ge=1, le=8)
@@ -445,12 +457,20 @@ async def tutor_ask(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Server-side router for AI-tutor turns (no vendor keys in the App)."""
+    """ECS 伴读 turn router (DeepTutor / DeepSeek). No vendor keys in the App.
+
+    Prefer this learn-loop path for material-bound 伴读; oral_coach is not primary.
+    When ``context_excerpt`` / ``context_passage`` is present (including tapbook
+    page text), DeepTutor uses ``immersive_reading``; otherwise ``chat``.
+    """
     t_route = time.perf_counter()
     timings: dict[str, int] = {}
     message = (body.message or "").strip()
     if not message:
         raise HTTPException(400, "请输入问题")
+
+    material_type = tutor_persona.normalize_material_type(body.material_type)
+    companion_mode = tutor_persona.normalize_companion_mode(body.companion_mode)
 
     session_id = (body.session_id or "").strip()
     if not session_id:
@@ -458,7 +478,7 @@ async def tutor_ask(
             db,
             user_id=int(user.id),
             material_id=body.material_id,
-            intent=body.material_type or "general",
+            intent=material_type or "general",
         )
         session_id = str(started.get("session_id") or "")
 
@@ -469,15 +489,15 @@ async def tutor_ask(
     model = ""
     if tutor_endpoint or llm.get("key"):
         context_bits = []
-        if body.material_type or body.material_id:
+        if material_type or body.material_id:
             context_bits.append(
-                f"当前素材：{body.material_type or 'misc'}/{body.material_id or '-'}"
+                f"当前素材：{material_type or 'misc'}/{body.material_id or '-'}"
             )
-        if body.material_type == "today_journey" and body.material_id:
+        if material_type == "today_journey" and body.material_id:
             lesson = basic_lesson_store.get_today_lesson(
                 user_id=int(user.id),
                 assign_date=basic_lesson_svc.parse_assign_date(None),
-                material_type=body.material_type,
+                material_type=material_type,
                 material_id=body.material_id,
             )
             if lesson:
@@ -490,7 +510,8 @@ async def tutor_ask(
         system = tutor_persona.build_chat_system(
             context_lines=context_bits,
             voice_style=body.tutor_voice_style,
-            companion_mode=body.companion_mode,
+            companion_mode=companion_mode,
+            material_type=material_type,
         )
         messages: list[dict[str, str]] = [{"role": "system", "content": system}]
         for row in body.history[-8:]:
@@ -514,6 +535,7 @@ async def tutor_ask(
                 upstream = await loop.tutor_deeptutor_upstream_id(
                     db, user_id=int(user.id), session_id=session_id
                 )
+            # Immersive for any excerpt/passage — including tapbook page text.
             use_immersive = bool(excerpt or body.context_passage.strip())
             viewport: dict[str, Any] | None = None
             if excerpt:
@@ -564,7 +586,7 @@ async def tutor_ask(
                 raise HTTPException(503, "伴学暂时无法答疑，请稍后重试") from exc
             await _tutor_memory_note(
                 int(user.id),
-                f"ask/{body.material_type or 'misc'}:"
+                f"ask/{material_type or 'misc'}:"
                 f" {(body.material_id or '-')[:40]} · {message[:100]}",
                 kind="ask",
             )
@@ -607,15 +629,16 @@ async def tutor_ask(
         reply = _tutor_fallback_reply(
             message=message,
             material_id=body.material_id,
-            material_type=body.material_type,
-            companion_mode=body.companion_mode,
+            material_type=material_type,
+            companion_mode=companion_mode,
         )
         source = "fallback"
 
     followups = tutor_persona.followups_for_turn(
         reply=reply,
         user_message=message,
-        companion_mode=body.companion_mode,
+        companion_mode=companion_mode,
+        material_type=material_type,
     )
 
     if session_id:
@@ -625,7 +648,10 @@ async def tutor_ask(
                 user_id=int(user.id),
                 session_id=session_id,
                 turns_delta=1,
-                meta_patch={"last_ask": message[:200]},
+                meta_patch={
+                    "last_ask": message[:200],
+                    "material_type": material_type,
+                },
             )
         except KeyError:
             pass
@@ -659,16 +685,13 @@ async def tutor_ask(
         payload={
             "session_id": session_id,
             "material_id": body.material_id,
-            "material_type": body.material_type,
-            "companion_mode": tutor_persona.normalize_companion_mode(
-                body.companion_mode
-            ),
+            "material_type": material_type,
+            "companion_mode": companion_mode,
             "source": source,
             "has_audio": bool(audio_url),
         },
     )
 
-    mode = tutor_persona.normalize_companion_mode(body.companion_mode)
     return {
         "reply": reply,
         "session_id": session_id,
@@ -679,10 +702,10 @@ async def tutor_ask(
         "audio_base64": audio_base64 or None,
         "tts_error": tts_error or None,
         "timings": timings,
-        "suggest_guided_lesson": mode == tutor_persona.MODE_DAILY_LESSON,
-        "companion_mode": mode,
+        "suggest_guided_lesson": companion_mode == tutor_persona.MODE_DAILY_LESSON,
+        "companion_mode": companion_mode,
         "material_id": body.material_id,
-        "material_type": body.material_type,
+        "material_type": material_type,
     }
 
 
@@ -720,6 +743,7 @@ async def tutor_quiz_generate(
 ) -> dict[str, Any]:
     passage = (body.passage or "").strip()
     words = [str(w).strip() for w in (body.words or []) if str(w).strip()]
+    material_type = tutor_persona.normalize_material_type(body.material_type)
     if not passage and words:
         passage = "Vocabulary list for quiz:\n" + "\n".join(
             f"- {w}" for w in words[:40]
@@ -775,6 +799,7 @@ async def tutor_quiz_generate(
                 **(row.get("payload") if isinstance(row.get("payload"), dict) else {}),
                 "source": "deeptutor",
                 "capability": "ask_questions",
+                "material_type": material_type,
             },
         )
         await loop.ingest_event(
@@ -785,6 +810,7 @@ async def tutor_quiz_generate(
             payload={
                 "item_id": item["item_id"],
                 "material_id": body.material_id,
+                "material_type": material_type,
                 "item_type": row.get("item_type"),
                 "source": "deeptutor",
             },
@@ -797,6 +823,7 @@ async def tutor_quiz_generate(
         "count": len(saved),
         "source": "deeptutor",
         "session_id": session_id,
+        "material_type": material_type,
     }
 
 

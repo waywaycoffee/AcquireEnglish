@@ -114,7 +114,6 @@ import 'subtitle_sentence_merge.dart';
 import 'subtitle_word_alignment.dart';
 import 'transcript_reader_session.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
-import 'widgets/ai_grammar_analysis_sheet.dart';
 import 'widgets/ai_subtitle_generation_progress_dialog.dart';
 import 'widgets/hardsub_mosaic_cover.dart';
 import 'widgets/player_subtitle_list.dart';
@@ -4570,8 +4569,9 @@ class PadPortraitPlayerScreenState
                         );
                       });
                     },
-                    onTap: () =>
-                        unawaited(_openOralCoach(courseContext, activeLine)),
+                    onTap: () => unawaited(
+                      _openAskMeSheet(courseContext, activeLine),
+                    ),
                     child: Material(
                       color: Colors.transparent,
                       elevation: 6,
@@ -4661,6 +4661,45 @@ class PadPortraitPlayerScreenState
           ),
         ),
       ),
+    );
+  }
+
+  /// Orb「问我」: primary 随时问伴读 (learn-loop sheet), secondary 口语陪练.
+  Future<void> _openAskMeSheet(
+    PlayerCourseLookupResult courseContext,
+    PlayerSubtitleLine activeLine,
+  ) async {
+    final String? action = await showCompanionAskChoiceSheet(context);
+    if (!mounted || action == null) return;
+    if (action == 'companion') {
+      await _openCompanionAsk(activeLine);
+      return;
+    }
+    if (action == 'oral') {
+      await _openOralCoach(courseContext, activeLine);
+    }
+  }
+
+  Future<void> _openCompanionAsk(PlayerSubtitleLine activeLine) async {
+    setState(() => state.isPlaying = false);
+    PlayerSystemMediaControls.updatePlaybackState(isPlaying: false);
+    await _videoPlayer?.pause();
+    if (!mounted) return;
+    final String excerpt = activeLine.english.trim();
+    if (excerpt.isEmpty) {
+      _showMessage('本集暂无可用于伴读的英文字幕');
+      return;
+    }
+    await openImmersiveTutorOrGrammar(
+      context,
+      ref,
+      launch: ImmersiveTutorLaunchContext.fromSubtitleLine(
+        line: activeLine,
+        episodeId: widget.episodeId,
+        allLines: state.lines,
+      ),
+      episodeId: widget.episodeId,
+      asSheet: true,
     );
   }
 
@@ -7389,8 +7428,10 @@ class PadPortraitPlayerScreenState
         launch: ImmersiveTutorLaunchContext.fromSubtitleLine(
           line: line,
           episodeId: widget.episodeId,
+          allLines: state.lines,
         ),
         episodeId: widget.episodeId,
+        asSheet: true,
       ),
     );
   }

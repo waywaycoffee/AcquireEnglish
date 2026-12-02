@@ -355,7 +355,7 @@ let toastT = 0;
 let selectedPracticeTask = 'fsrs_review';
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 scene.background = null;
@@ -1671,7 +1671,12 @@ async function boot() {
 boot();
 
 let last = performance.now();
+let renderLoopId = null;
+let renderDisposed = false;
+
 function frame(now) {
+  renderLoopId = null;
+  if (renderDisposed || document.hidden) return;
   const dt = clamp((now - last) / 1000, 0, 0.05);
   last = now;
   if (toastT > 0) {
@@ -1687,6 +1692,42 @@ function frame(now) {
   rootPachinko.rotation.y = Math.sin(now * 0.0003) * 0.02;
   rootTd.rotation.y = Math.sin(now * 0.00028) * 0.018;
   renderer.render(scene, camera);
-  requestAnimationFrame(frame);
+  renderLoopId = requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+
+function startRenderLoop() {
+  if (renderDisposed || document.hidden) return;
+  if (renderLoopId != null) return;
+  last = performance.now();
+  renderLoopId = requestAnimationFrame(frame);
+}
+
+function stopRenderLoop() {
+  if (renderLoopId != null) {
+    cancelAnimationFrame(renderLoopId);
+    renderLoopId = null;
+  }
+}
+
+function disposeRender() {
+  renderDisposed = true;
+  stopRenderLoop();
+  try {
+    renderer.dispose();
+    const gl = renderer.getContext?.();
+    gl?.getExtension?.('WEBGL_lose_context')?.loseContext?.();
+  } catch (_) {}
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopRenderLoop();
+  else startRenderLoop();
+});
+
+window.AcquireForestGuard = {
+  pause: stopRenderLoop,
+  resume: startRenderLoop,
+  dispose: disposeRender,
+};
+
+startRenderLoop();

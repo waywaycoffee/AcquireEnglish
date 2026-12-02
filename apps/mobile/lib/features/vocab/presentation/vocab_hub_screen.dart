@@ -100,8 +100,13 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
                         },
                       )
                     : const SizedBox.shrink(),
+                // Keep graph mounted after first visit (SIGKILL history on
+                // remount of large books), but pause galaxy when tab ≠ 图谱.
                 _mountedTabs.contains(1)
-                    ? const VocabGraphTab()
+                    ? TickerMode(
+                        enabled: _tab == 1,
+                        child: VocabGraphTab(visible: _tab == 1),
+                      )
                     : const SizedBox.shrink(),
                 _mountedTabs.contains(2)
                     ? VocabListTab(

@@ -46,7 +46,8 @@ class TutorPapermorphScreen extends ConsumerStatefulWidget {
       _TutorPapermorphScreenState();
 }
 
-class _TutorPapermorphScreenState extends ConsumerState<TutorPapermorphScreen> {
+class _TutorPapermorphScreenState extends ConsumerState<TutorPapermorphScreen>
+    with WidgetsBindingObserver {
   late final WebViewController _controller;
   bool _ready = false;
   bool _loading = true;
@@ -56,6 +57,7 @@ class _TutorPapermorphScreenState extends ConsumerState<TutorPapermorphScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     final bool sampleOnly = widget.args.debugSample &&
         widget.args.lesson == null &&
         widget.args.lessonId.trim().isEmpty;
@@ -81,6 +83,35 @@ class _TutorPapermorphScreenState extends ConsumerState<TutorPapermorphScreen> {
     } else {
       _controller.loadFlutterAsset(TutorPapermorphScreen.playerAsset);
     }
+  }
+
+  Future<void> _runPapermorphJs(String call) async {
+    try {
+      await _controller.runJavaScript(
+        'window.AcquirePapermorph && window.AcquirePapermorph.$call;',
+      );
+    } catch (_) {}
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.paused:
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.hidden:
+        unawaited(_runPapermorphJs('pause()'));
+      case AppLifecycleState.resumed:
+        unawaited(_runPapermorphJs('resume()'));
+      case AppLifecycleState.detached:
+        unawaited(_runPapermorphJs('dispose()'));
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_runPapermorphJs('dispose()'));
+    super.dispose();
   }
 
   LearnLoopClient _loop() => LearnLoopClient(

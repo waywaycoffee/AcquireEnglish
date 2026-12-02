@@ -432,7 +432,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '围着当前视频 / 小说交流与出题 · 整节口语课请去「私教」',
+                      '围着当前视频 / 小说 / 绘本交流与出题 · 整节口语课请去「私教」',
                       style: TextStyle(
                         color: AppDesignTokens.textSecondary,
                         fontSize: 14,
@@ -750,7 +750,7 @@ class _FocusPanel extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            '伴读只围着当前视频 / 小说交流与出题',
+            '伴读只围着当前视频 / 小说 / 绘本交流与出题',
             style: TextStyle(
               color: AppDesignTokens.textSecondary,
               fontSize: 12,

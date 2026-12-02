@@ -13,7 +13,8 @@ class ForestGuardWebScreen extends StatefulWidget {
   State<ForestGuardWebScreen> createState() => _ForestGuardWebScreenState();
 }
 
-class _ForestGuardWebScreenState extends State<ForestGuardWebScreen> {
+class _ForestGuardWebScreenState extends State<ForestGuardWebScreen>
+    with WidgetsBindingObserver {
   late final WebViewController _controller;
   String? _error;
   bool _ready = false;
@@ -21,6 +22,7 @@ class _ForestGuardWebScreenState extends State<ForestGuardWebScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(AppDesignTokens.softWhite)
@@ -50,6 +52,35 @@ class _ForestGuardWebScreenState extends State<ForestGuardWebScreen> {
       if (!mounted) return;
       setState(() => _error = '无法加载森林守卫：$error');
     }
+  }
+
+  Future<void> _runGuardJs(String call) async {
+    try {
+      await _controller.runJavaScript(
+        'window.AcquireForestGuard && window.AcquireForestGuard.$call;',
+      );
+    } catch (_) {}
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.paused:
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.hidden:
+        unawaited(_runGuardJs('pause()'));
+      case AppLifecycleState.resumed:
+        unawaited(_runGuardJs('resume()'));
+      case AppLifecycleState.detached:
+        unawaited(_runGuardJs('dispose()'));
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_runGuardJs('dispose()'));
+    super.dispose();
   }
 
   @override

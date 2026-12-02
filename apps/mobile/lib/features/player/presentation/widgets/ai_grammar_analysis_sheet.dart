@@ -280,7 +280,7 @@ class _AiGrammarAnalysisSheetState
                   );
                 },
                 icon: const Icon(Icons.psychology_alt_outlined, size: 18),
-                label: const Text('改用随时问伴学'),
+                label: const Text('改用随时问伴读'),
               ),
             ),
             const SizedBox(height: 4),

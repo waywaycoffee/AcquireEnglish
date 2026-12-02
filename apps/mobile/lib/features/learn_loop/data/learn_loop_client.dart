@@ -129,6 +129,7 @@ class LearnLoopClient {
     required String message,
     String sessionId = '',
     String materialId = '',
+    /// Bound 伴读 types: `episode` | `reading` | `tapbook` (API aliases `picture_book`).
     String materialType = '',
     List<Map<String, String>> history = const <Map<String, String>>[],
     String contextPassage = '',
@@ -138,7 +139,7 @@ class LearnLoopClient {
     bool withTts = true,
     bool voiceFast = true,
     String tutorVoiceStyle = 'cn_teacher',
-    /// `ask_anytime` | `daily_lesson` — 随时问伴学 vs 每天一节课.
+    /// `ask_anytime` | `daily_lesson` — 随时问伴读 vs 素材精讲.
     String companionMode = 'ask_anytime',
   }) async {
     final Response<dynamic> response = await _dio.post<dynamic>(
@@ -147,6 +148,7 @@ class LearnLoopClient {
         'message': message,
         if (sessionId.isNotEmpty) 'session_id': sessionId,
         if (materialId.isNotEmpty) 'material_id': materialId,
+        // episode | reading | tapbook (API aliases picture_book → tapbook).
         if (materialType.isNotEmpty) 'material_type': materialType,
         if (history.isNotEmpty) 'history': history,
         if (contextPassage.isNotEmpty) 'context_passage': contextPassage,

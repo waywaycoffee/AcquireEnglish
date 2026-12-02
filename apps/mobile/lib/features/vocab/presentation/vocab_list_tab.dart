@@ -17,6 +17,9 @@ import 'vocab_theme.dart';
 
 enum VocabListFilter { roots, scenes, chunks, mastered, unmastered }
 
+/// Approx closed group-card height (3-line ListTile + padding) for scroll extent.
+const double _kClosedGroupExtent = 96;
+
 /// 03 单词列表 — search · filters · group cards with full-set green glow.
 class VocabListTab extends ConsumerStatefulWidget {
   const VocabListTab({this.initialFilter, super.key});
@@ -55,7 +58,10 @@ class _VocabListTabState extends ConsumerState<VocabListTab> {
 
   @override
   Widget build(BuildContext context) {
-    final DailyReviewState review = ref.watch(dailyReviewProvider);
+    // Only watch records map — plan recomputation stays out of this tab.
+    final Map<String, ReviewRecord> records = ref.watch(
+      dailyReviewProvider.select((DailyReviewState s) => s.records),
+    );
     final DateTime now = DateTime.now();
     final SyllabusBooksState books = ref.watch(syllabusBooksProvider);
     final SyllabusBook? book = books.activeBook ??
@@ -159,7 +165,7 @@ class _VocabListTabState extends ConsumerState<VocabListTab> {
                     : _filter == VocabListFilter.unmastered
                         ? false
                         : null,
-                records: review.records,
+                records: records,
                 now: now,
                 expanded: _expanded,
                 onToggle: _toggle,
@@ -167,7 +173,7 @@ class _VocabListTabState extends ConsumerState<VocabListTab> {
             VocabListFilter.scenes => _SceneList(
                 book: book,
                 query: q,
-                records: review.records,
+                records: records,
                 now: now,
                 expanded: _expanded,
                 onToggle: _toggle,
@@ -244,7 +250,7 @@ class _GroupCard extends StatelessWidget {
     required this.complete,
     required this.open,
     required this.onToggle,
-    required this.children,
+    required this.childrenBuilder,
   });
 
   final String badge;
@@ -254,7 +260,8 @@ class _GroupCard extends StatelessWidget {
   final bool complete;
   final bool open;
   final VoidCallback onToggle;
-  final List<Widget> children;
+  /// Built only when [open] — avoids eager ListTiles for collapsed groups.
+  final List<Widget> Function() childrenBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -320,12 +327,30 @@ class _GroupCard extends StatelessWidget {
                 color: complete ? VocabTheme.mastered : VocabTheme.textMuted,
               ),
             ),
-            if (open) ...children,
+            if (open) ...childrenBuilder(),
           ],
         ),
       ),
     );
   }
+}
+
+class _RootGroupData {
+  const _RootGroupData({
+    required this.id,
+    required this.root,
+    required this.words,
+    required this.lit,
+    required this.complete,
+    required this.knownWords,
+  });
+
+  final String id;
+  final WordRootEntry root;
+  final List<WordRootWord> words;
+  final int lit;
+  final bool complete;
+  final Set<String> knownWords;
 }
 
 class _RootList extends ConsumerWidget {
@@ -357,54 +382,76 @@ class _RootList extends ConsumerWidget {
         ),
       ),
       data: (WordRootCatalog catalog) {
-        final List<WordRootEntry> roots = catalog.roots
+        final List<_RootGroupData> groups = <_RootGroupData>[];
+        for (final WordRootEntry root in catalog.roots
             .where((WordRootEntry r) => r.level == '高频' || r.level == 'core')
             .where((WordRootEntry r) {
               if (query.isEmpty) return true;
-              final String hay =
-                  '${r.root} ${r.cn} ${r.en}'.toLowerCase();
+              final String hay = '${r.root} ${r.cn} ${r.en}'.toLowerCase();
               return hay.contains(query);
             })
-            .toList(growable: false);
-
-        final List<Widget> cards = <Widget>[];
-        for (final WordRootEntry root in roots.take(80)) {
+            .take(80)) {
           final List<WordRootWord> words = catalog.wordsForRoot(root.id);
           if (words.isEmpty) continue;
-          final int lit = words
-              .where(
-                (WordRootWord w) =>
-                    isKnownLemma(w.word, records: records, now: now),
-              )
-              .length;
+          final Set<String> knownWords = <String>{};
+          for (final WordRootWord w in words) {
+            if (isKnownLemma(w.word, records: records, now: now)) {
+              knownWords.add(w.word);
+            }
+          }
+          final int lit = knownWords.length;
           final bool complete = lit >= words.length && words.isNotEmpty;
           if (masteryOnly == true && !complete) continue;
           if (masteryOnly == false && complete) continue;
-          final String id = root.id;
-          final bool open = expanded.contains(id);
-          cards.add(
-            _GroupCard(
-              badge: root.root,
-              title: root.root,
-              subtitle: root.cn,
-              progressLabel: '${words.length} 词 · 已背会 $lit',
+          groups.add(
+            _RootGroupData(
+              id: root.id,
+              root: root,
+              words: words,
+              lit: lit,
               complete: complete,
+              knownWords: knownWords,
+            ),
+          );
+        }
+        if (groups.isEmpty) {
+          return Center(
+            child: Text(
+              '没有匹配的词根组',
+              style: TextStyle(color: VocabTheme.textSecondary),
+            ),
+          );
+        }
+        final bool anyOpen =
+            groups.any((_RootGroupData g) => expanded.contains(g.id));
+        return ListView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          itemCount: groups.length,
+          // Closed rows share a stable extent; expanded rows vary.
+          itemExtent: anyOpen ? null : _kClosedGroupExtent,
+          itemBuilder: (BuildContext context, int index) {
+            final _RootGroupData g = groups[index];
+            final bool open = expanded.contains(g.id);
+            final List<WordRootWord> preview = g.words.take(40).toList(
+                  growable: false,
+                );
+            return _GroupCard(
+              badge: g.root.root,
+              title: g.root.root,
+              subtitle: g.root.cn,
+              progressLabel: '${g.words.length} 词 · 已背会 ${g.lit}',
+              complete: g.complete,
               open: open,
-              onToggle: () => onToggle(id),
-              children: <Widget>[
-                for (final WordRootWord w in words.take(40))
+              onToggle: () => onToggle(g.id),
+              childrenBuilder: () => <Widget>[
+                for (final WordRootWord w in preview)
                   ListTile(
                     dense: true,
-                    contentPadding:
-                        const EdgeInsets.only(left: 28, right: 16),
+                    contentPadding: const EdgeInsets.only(left: 28, right: 16),
                     title: Text(
                       w.word,
                       style: TextStyle(
-                        color: isKnownLemma(
-                          w.word,
-                          records: records,
-                          now: now,
-                        )
+                        color: g.knownWords.contains(w.word)
                             ? VocabTheme.mastered
                             : VocabTheme.textPrimary,
                         fontWeight: FontWeight.w700,
@@ -421,24 +468,30 @@ class _RootList extends ConsumerWidget {
                     ),
                   ),
               ],
-            ),
-          );
-        }
-        if (cards.isEmpty) {
-          return Center(
-            child: Text(
-              '没有匹配的词根组',
-              style: TextStyle(color: VocabTheme.textSecondary),
-            ),
-          );
-        }
-        return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          children: cards,
+            );
+          },
         );
       },
     );
   }
+}
+
+class _SceneGroupData {
+  const _SceneGroupData({
+    required this.id,
+    required this.title,
+    required this.words,
+    required this.lit,
+    required this.complete,
+    required this.knownWords,
+  });
+
+  final String id;
+  final String title;
+  final List<SyllabusWord> words;
+  final int lit;
+  final bool complete;
+  final Set<String> knownWords;
 }
 
 class _SceneList extends StatelessWidget {
@@ -470,7 +523,7 @@ class _SceneList extends StatelessWidget {
     }
     final Map<String, List<SyllabusWord>> byScene =
         guessScenesForSyllabus(book!);
-    final List<Widget> cards = <Widget>[];
+    final List<_SceneGroupData> groups = <_SceneGroupData>[];
     for (final MapEntry<String, List<SyllabusWord>> e in byScene.entries) {
       final String title = VocabSceneTitle.fromId(e.key);
       if (query.isNotEmpty &&
@@ -478,32 +531,61 @@ class _SceneList extends StatelessWidget {
           !e.value.any((SyllabusWord w) => w.word.toLowerCase().contains(query))) {
         continue;
       }
-      final int lit = e.value
-          .where(
-            (SyllabusWord w) =>
-                isKnownLemma(w.word, records: records, now: now),
-          )
-          .length;
+      final Set<String> knownWords = <String>{};
+      for (final SyllabusWord w in e.value) {
+        if (isKnownLemma(w.word, records: records, now: now)) {
+          knownWords.add(w.word);
+        }
+      }
+      final int lit = knownWords.length;
       final bool complete = lit >= e.value.length && e.value.isNotEmpty;
-      final String id = 'scene:${e.key}';
-      cards.add(
-        _GroupCard(
-          badge: title.length <= 2 ? title : title.substring(0, 2),
+      groups.add(
+        _SceneGroupData(
+          id: 'scene:${e.key}',
           title: title,
-          subtitle: '场景词组',
-          progressLabel: '${e.value.length} 词 · 已背会 $lit',
+          words: e.value,
+          lit: lit,
           complete: complete,
-          open: expanded.contains(id),
-          onToggle: () => onToggle(id),
-          children: <Widget>[
-            for (final SyllabusWord w in e.value.take(40))
+          knownWords: knownWords,
+        ),
+      );
+    }
+    if (groups.isEmpty) {
+      return Center(
+        child: Text(
+          '没有匹配的场景组',
+          style: TextStyle(color: VocabTheme.textSecondary),
+        ),
+      );
+    }
+    final bool anyOpen =
+        groups.any((_SceneGroupData g) => expanded.contains(g.id));
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      itemCount: groups.length,
+      itemExtent: anyOpen ? null : _kClosedGroupExtent,
+      itemBuilder: (BuildContext context, int index) {
+        final _SceneGroupData g = groups[index];
+        final bool open = expanded.contains(g.id);
+        final List<SyllabusWord> preview =
+            g.words.take(40).toList(growable: false);
+        return _GroupCard(
+          badge: g.title.length <= 2 ? g.title : g.title.substring(0, 2),
+          title: g.title,
+          subtitle: '场景词组',
+          progressLabel: '${g.words.length} 词 · 已背会 ${g.lit}',
+          complete: g.complete,
+          open: open,
+          onToggle: () => onToggle(g.id),
+          childrenBuilder: () => <Widget>[
+            for (final SyllabusWord w in preview)
               ListTile(
                 dense: true,
                 contentPadding: const EdgeInsets.only(left: 28, right: 16),
                 title: Text(
                   w.word,
                   style: TextStyle(
-                    color: isKnownLemma(w.word, records: records, now: now)
+                    color: g.knownWords.contains(w.word)
                         ? VocabTheme.mastered
                         : VocabTheme.textPrimary,
                     fontWeight: FontWeight.w700,
@@ -520,22 +602,24 @@ class _SceneList extends StatelessWidget {
                 ),
               ),
           ],
-        ),
-      );
-    }
-    if (cards.isEmpty) {
-      return Center(
-        child: Text(
-          '没有匹配的场景组',
-          style: TextStyle(color: VocabTheme.textSecondary),
-        ),
-      );
-    }
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-      children: cards,
+        );
+      },
     );
   }
+}
+
+class _ChunkGroupData {
+  const _ChunkGroupData({
+    required this.id,
+    required this.group,
+    required this.lit,
+    required this.complete,
+  });
+
+  final String id;
+  final VocabChunkSceneGroup group;
+  final int lit;
+  final bool complete;
 }
 
 class _ChunkList extends ConsumerWidget {
@@ -563,7 +647,7 @@ class _ChunkList extends ConsumerWidget {
         ),
       ),
       data: (VocabChunkGraph graph) {
-        final List<Widget> cards = <Widget>[];
+        final List<_ChunkGroupData> groups = <_ChunkGroupData>[];
         for (final VocabChunkSceneGroup g in graph.groups) {
           if (query.isNotEmpty &&
               !g.titleZh.toLowerCase().contains(query) &&
@@ -580,18 +664,44 @@ class _ChunkList extends ConsumerWidget {
               )
               .length;
           final bool complete = lit >= g.chunks.length && g.chunks.isNotEmpty;
-          final String id = 'chunk:${g.sceneId}';
-          cards.add(
-            _GroupCard(
-              badge: '语块',
-              title: g.titleZh,
-              subtitle: '会话语块',
-              progressLabel: '${g.chunks.length} 条 · 已背会 $lit',
+          groups.add(
+            _ChunkGroupData(
+              id: 'chunk:${g.sceneId}',
+              group: g,
+              lit: lit,
               complete: complete,
-              open: expanded.contains(id),
-              onToggle: () => onToggle(id),
-              children: <Widget>[
-                for (final VocabChunkItem c in g.chunks.take(40))
+            ),
+          );
+        }
+        if (groups.isEmpty) {
+          return Center(
+            child: Text(
+              '没有匹配的语块组',
+              style: TextStyle(color: VocabTheme.textSecondary),
+            ),
+          );
+        }
+        final bool anyOpen =
+            groups.any((_ChunkGroupData g) => expanded.contains(g.id));
+        return ListView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          itemCount: groups.length,
+          itemExtent: anyOpen ? null : _kClosedGroupExtent,
+          itemBuilder: (BuildContext context, int index) {
+            final _ChunkGroupData g = groups[index];
+            final bool open = expanded.contains(g.id);
+            final List<VocabChunkItem> preview =
+                g.group.chunks.take(40).toList(growable: false);
+            return _GroupCard(
+              badge: '语块',
+              title: g.group.titleZh,
+              subtitle: '会话语块',
+              progressLabel: '${g.group.chunks.length} 条 · 已背会 ${g.lit}',
+              complete: g.complete,
+              open: open,
+              onToggle: () => onToggle(g.id),
+              childrenBuilder: () => <Widget>[
+                for (final VocabChunkItem c in preview)
                   ListTile(
                     dense: true,
                     contentPadding:
@@ -632,20 +742,8 @@ class _ChunkList extends ConsumerWidget {
                     ),
                   ),
               ],
-            ),
-          );
-        }
-        if (cards.isEmpty) {
-          return Center(
-            child: Text(
-              '没有匹配的语块组',
-              style: TextStyle(color: VocabTheme.textSecondary),
-            ),
-          );
-        }
-        return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          children: cards,
+            );
+          },
         );
       },
     );

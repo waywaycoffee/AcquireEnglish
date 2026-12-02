@@ -5,9 +5,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/oral_coach_pipeline_client.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
@@ -98,27 +98,34 @@ class _ReadingDigitalHumanBallHostState
                 ),
                 ListTile(
                   leading: Icon(
-                    Icons.school_rounded,
+                    Icons.psychology_alt_rounded,
                     color: AppDesignTokens.primaryBlue,
                   ),
                   title: Text(
-                    '随时问伴学',
-                    style: TextStyle(color: AppDesignTokens.textPrimary),
+                    '随时问伴读',
+                    style: TextStyle(
+                      color: AppDesignTokens.textPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   subtitle: Text(
-                    '精读问答 · 出题与笔记',
+                    '精读问答 · 走云端伴读',
                     style: TextStyle(color: AppDesignTokens.textSecondary),
                   ),
                   onTap: () => Navigator.pop(ctx, 'tutor'),
                 ),
                 ListTile(
                   leading: Icon(
-                    Icons.chat_bubble_outline_rounded,
-                    color: AppDesignTokens.textSecondary,
+                    Icons.mic_rounded,
+                    color: AppDesignTokens.brandGreen,
                   ),
                   title: Text(
-                    '口头提问（自由问）',
+                    '口语陪练',
                     style: TextStyle(color: AppDesignTokens.textPrimary),
+                  ),
+                  subtitle: Text(
+                    '按住开口 · 数字人口语课堂',
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
                   ),
                   onTap: () => Navigator.pop(ctx, 'ask'),
                 ),
@@ -147,10 +154,20 @@ class _ReadingDigitalHumanBallHostState
       return;
     }
     if (action == 'tutor') {
-      context.push(
-        '/ai-tutor/session?mode=ask&companion=ask_anytime'
-        '&material=${Uri.encodeComponent(widget.doc.id)}'
-        '&type=reading',
+      final String passage = widget.doc.plainText.trim();
+      final String window = passage.length > 2400
+          ? '${passage.substring(0, 2400)}…'
+          : passage;
+      await openImmersiveTutorOrGrammar(
+        context,
+        ref,
+        launch: ImmersiveTutorLaunchContext.fromReading(
+          docId: widget.doc.id,
+          focusedSentence: widget.focusedSentence,
+          pageOrDocPassage: window,
+        ),
+        episodeId: 'reading:${widget.doc.id}',
+        asSheet: true,
       );
       return;
     }

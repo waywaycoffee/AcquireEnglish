@@ -6,12 +6,17 @@ import 'package:flutter/material.dart';
 import 'vocab_galaxy_layout.dart';
 
 /// Interactive Word-Atlas-style star map (CustomPainter + pan/zoom).
+///
+/// Idle / invisible: no continuous pulse (0 FPS). Parent should pass
+/// [visible]=false when the hub tab is not 图谱; this view also pauses when
+/// the app lifecycle is not [AppLifecycleState.resumed].
 class VocabGalaxyView extends StatefulWidget {
   const VocabGalaxyView({
     required this.layout,
     required this.states,
     required this.litCount,
     required this.onTapWord,
+    this.visible = true,
     super.key,
   });
 
@@ -20,46 +25,74 @@ class VocabGalaxyView extends StatefulWidget {
   final int litCount;
   final ValueChanged<String> onTapWord;
 
+  /// Hub tab / sheet visibility. False → stop tickers and skip paint work.
+  final bool visible;
+
   @override
   State<VocabGalaxyView> createState() => _VocabGalaxyViewState();
 }
 
 class _VocabGalaxyViewState extends State<VocabGalaxyView>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   double _scale = 1.35;
   double _baseScale = 1.35;
   Offset _pan = Offset.zero;
   double _yaw = 0.55;
   late final AnimationController _pulse;
   int? _hover;
+  AppLifecycleState _lifecycle = AppLifecycleState.resumed;
+
+  bool get _active =>
+      widget.visible && _lifecycle == AppLifecycleState.resumed;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    // Short one-shot only for light-up; never `_pulse.repeat()` while idle
+    // (slow.md: 星图静止 / 后台 → 0 帧).
     _pulse = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 8),
+      duration: const Duration(milliseconds: 1400),
     );
-    // Continuous repaint of thousands of stars was SIGKILLing `/vocab`.
-    if (widget.layout.n <= 400) {
-      _pulse.repeat();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final bool wasActive = _active;
+    _lifecycle = state;
+    _syncAnimation();
+    if (wasActive != _active && mounted) {
+      setState(() {});
     }
   }
 
   @override
   void didUpdateWidget(covariant VocabGalaxyView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.layout.n == widget.layout.n) return;
-    if (widget.layout.n <= 400) {
-      if (!_pulse.isAnimating) _pulse.repeat();
-    } else if (_pulse.isAnimating) {
+    if (oldWidget.visible != widget.visible) {
+      _syncAnimation();
+    }
+    if (_active &&
+        widget.litCount > oldWidget.litCount &&
+        !_pulse.isAnimating) {
+      _pulse.forward(from: 0);
+    }
+  }
+
+  void _syncAnimation() {
+    if (_active) return;
+    if (_pulse.isAnimating) {
       _pulse.stop();
+    }
+    if (_pulse.value != 0) {
       _pulse.value = 0;
     }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _pulse.dispose();
     super.dispose();
   }
@@ -100,127 +133,135 @@ class _VocabGalaxyViewState extends State<VocabGalaxyView>
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
-        final double w = constraints.maxWidth;
-        final double h = constraints.maxHeight;
-        if (!w.isFinite || !h.isFinite || w <= 0 || h <= 0) {
-          return const SizedBox.expand();
-        }
-        final Size size = Size(w, h);
-        return Stack(
-          children: <Widget>[
-            Positioned.fill(
-              child: AnimatedBuilder(
-                animation: _pulse,
-                builder: (BuildContext context, _) {
-                  return GestureDetector(
-                    onScaleStart: (ScaleStartDetails d) {
-                      _baseScale = _scale;
-                    },
-                    onScaleUpdate: (ScaleUpdateDetails d) {
-                      setState(() {
-                        _scale = (_baseScale * d.scale).clamp(0.55, 4.2);
-                        _pan += d.focalPointDelta;
-                        if (d.pointerCount >= 2) {
-                          _yaw += d.rotation * 0.35;
+    return TickerMode(
+      enabled: _active,
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          final double w = constraints.maxWidth;
+          final double h = constraints.maxHeight;
+          if (!w.isFinite || !h.isFinite || w <= 0 || h <= 0) {
+            return const SizedBox.expand();
+          }
+          final Size size = Size(w, h);
+          // When hub tab / lifecycle inactive: keep a cheap placeholder so
+          // IndexedStack can retain the State without continuous CustomPaint.
+          if (!_active) {
+            return const ColoredBox(color: Color(0xFF070A14));
+          }
+          return Stack(
+            children: <Widget>[
+              Positioned.fill(
+                child: AnimatedBuilder(
+                  animation: _pulse,
+                  builder: (BuildContext context, _) {
+                    return GestureDetector(
+                      onScaleStart: (ScaleStartDetails d) {
+                        _baseScale = _scale;
+                      },
+                      onScaleUpdate: (ScaleUpdateDetails d) {
+                        setState(() {
+                          _scale = (_baseScale * d.scale).clamp(0.55, 4.2);
+                          _pan += d.focalPointDelta;
+                          if (d.pointerCount >= 2) {
+                            _yaw += d.rotation * 0.35;
+                          }
+                        });
+                      },
+                      onTapUp: (TapUpDetails d) {
+                        final int? i = _hitTest(d.localPosition, size);
+                        setState(() => _hover = i);
+                        if (i != null) {
+                          widget.onTapWord(widget.layout.stars[i].word);
                         }
-                      });
-                    },
-                    onTapUp: (TapUpDetails d) {
-                      final int? i = _hitTest(d.localPosition, size);
-                      setState(() => _hover = i);
-                      if (i != null) {
-                        widget.onTapWord(widget.layout.stars[i].word);
-                      }
-                    },
-                    onDoubleTap: _reset,
-                    child: CustomPaint(
-                      size: size,
-                      painter: _GalaxyPainter(
-                        layout: widget.layout,
-                        states: widget.states,
-                        scale: _scale,
-                        pan: _pan,
-                        yaw: _yaw,
-                        time: _pulse.value * math.pi * 2,
-                        hover: _hover,
+                      },
+                      onDoubleTap: _reset,
+                      child: CustomPaint(
+                        size: size,
+                        painter: _GalaxyPainter(
+                          layout: widget.layout,
+                          states: widget.states,
+                          scale: _scale,
+                          pan: _pan,
+                          yaw: _yaw,
+                          time: _pulse.value * math.pi * 2,
+                          hover: _hover,
+                        ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
-            ),
-            Positioned(
-              left: 14,
-              top: 12,
-              child: _HudChip(
-                child: Text(
-                  '${widget.litCount} / ${widget.layout.n} 词已点亮',
-                  style: const TextStyle(
-                    color: Color(0xFFE8ECF8),
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12,
+              Positioned(
+                left: 14,
+                top: 12,
+                child: _HudChip(
+                  child: Text(
+                    '${widget.litCount} / ${widget.layout.n} 词已点亮',
+                    style: const TextStyle(
+                      color: Color(0xFFE8ECF8),
+                      fontWeight: FontWeight.w800,
+                      fontSize: 12,
+                    ),
                   ),
                 ),
               ),
-            ),
-            Positioned(
-              left: 14,
-              top: 44,
-              child: _HudChip(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: const <Widget>[
-                    _MiniDot(Color(0xFF6B7288), '未学'),
-                    SizedBox(width: 10),
-                    _MiniDot(Color(0xFFF2C46D), '在学'),
-                    SizedBox(width: 10),
-                    _MiniDot(Color(0xFFF5F7FF), '已掌握'),
+              const Positioned(
+                left: 14,
+                top: 44,
+                child: _HudChip(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      _MiniDot(Color(0xFF6B7288), '未学'),
+                      SizedBox(width: 10),
+                      _MiniDot(Color(0xFFF2C46D), '在学'),
+                      SizedBox(width: 10),
+                      _MiniDot(Color(0xFFF5F7FF), '已掌握'),
+                    ],
+                  ),
+                ),
+              ),
+              Positioned(
+                right: 10,
+                top: 12,
+                child: Column(
+                  children: <Widget>[
+                    _ZoomBtn(
+                      icon: Icons.add,
+                      onTap: () => setState(
+                        () => _scale = (_scale * 1.18).clamp(0.55, 4.2),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    _ZoomBtn(
+                      icon: Icons.remove,
+                      onTap: () => setState(
+                        () => _scale = (_scale / 1.18).clamp(0.55, 4.2),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    _ZoomBtn(icon: Icons.refresh_rounded, onTap: _reset),
                   ],
                 ),
               ),
-            ),
-            Positioned(
-              right: 10,
-              top: 12,
-              child: Column(
-                children: <Widget>[
-                  _ZoomBtn(
-                    icon: Icons.add,
-                    onTap: () => setState(
-                      () => _scale = (_scale * 1.18).clamp(0.55, 4.2),
-                    ),
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 10,
+                child: Text(
+                  '双指缩放 · 拖动平移 · 点击星星打开单词',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: const Color(0xFF9AA3B8).withValues(alpha: 0.9),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
                   ),
-                  const SizedBox(height: 8),
-                  _ZoomBtn(
-                    icon: Icons.remove,
-                    onTap: () => setState(
-                      () => _scale = (_scale / 1.18).clamp(0.55, 4.2),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  _ZoomBtn(icon: Icons.refresh_rounded, onTap: _reset),
-                ],
-              ),
-            ),
-            Positioned(
-              left: 16,
-              right: 16,
-              bottom: 10,
-              child: Text(
-                '双指缩放 · 拖动平移 · 点击星星打开单词',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: const Color(0xFF9AA3B8).withValues(alpha: 0.9),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
                 ),
               ),
-            ),
-          ],
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 }
@@ -321,18 +362,12 @@ class _GalaxyPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     _paintNebula(canvas, size);
     final List<VocabGalaxyStar> stars = layout.stars;
-    // Avoid O(n log n) sort every frame on large maps.
-    final List<int> order;
-    if (stars.length > 500) {
-      order = List<int>.generate(stars.length, (int i) => i);
-    } else {
-      order = List<int>.generate(stars.length, (int i) => i);
-      order.sort((int a, int b) {
-        final int sa = a < states.length ? states[a] : 0;
-        final int sb = b < states.length ? states[b] : 0;
-        return sa.compareTo(sb);
-      });
-    }
+    final List<int> order = List<int>.generate(stars.length, (int i) => i);
+    order.sort((int a, int b) {
+      final int sa = a < states.length ? states[a] : 0;
+      final int sb = b < states.length ? states[b] : 0;
+      return sa.compareTo(sb);
+    });
 
     for (final int i in order) {
       final VocabGalaxyStar s = stars[i];
@@ -375,13 +410,15 @@ class _GalaxyPainter extends CustomPainter {
         color = Colors.white;
         alpha = 1;
       }
-      final double twinkle =
-          0.75 + 0.25 * math.sin(time * (1 + s.seed * 2.5) + s.seed * 50);
+      // Twinkle only while a light-up pulse is running (time==0 → static).
+      final double twinkle = time == 0
+          ? 1.0
+          : 0.75 + 0.25 * math.sin(time * (1 + s.seed * 2.5) + s.seed * 50);
       if (st == 0) {
         alpha *= twinkle;
       }
 
-      if ((st >= 2 || isHover) && stars.length <= 500) {
+      if (st >= 2 || isHover) {
         canvas.drawCircle(
           p,
           radius * 2.8,
@@ -452,9 +489,6 @@ class _GalaxyPainter extends CustomPainter {
     );
     canvas.drawRect(rect, Paint()..shader = bg);
 
-    // Soft plum / teal nebula blobs. Skip heavy MaskFilter blurs on large
-    // maps — blur + 800 stars was a SIGKILL hotspot on mid-range phones.
-    if (layout.stars.length > 400) return;
     canvas.drawCircle(
       Offset(size.width * 0.35, size.height * 0.42),
       size.shortestSide * 0.34,

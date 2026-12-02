@@ -1,8 +1,16 @@
 """Shared AI companion persona for DeepTutor chat / immersive_reading and DeepSeek fallback.
 
-Two product modes under 伴学:
-- ask_anytime (随时问伴学): Doubao-like sidekick from content modules
-- daily_lesson (每天一节课): formal class teacher with teach→practice→feedback loops
+Product: material-bound **伴读** (not 私教 oral classroom).
+Primary App path is ECS ``POST /api/learn-loop/tutor/ask`` (DeepTutor / DeepSeek on
+the API host). Device ``tools/oral_coach`` is optional fallback only — never the
+documented primary for 伴读.
+
+Two companion modes:
+- ask_anytime (随时问伴读): Doubao-like sidekick from content modules
+- daily_lesson (素材精讲): teach→practice→feedback still bound to the material
+
+Canonical material_type values for 伴读: ``episode`` | ``reading`` | ``tapbook``
+(alias ``picture_book`` → ``tapbook``). Other legacy types pass through unchanged.
 """
 
 from __future__ import annotations
@@ -21,6 +29,23 @@ VOICE_STYLES = frozenset({VOICE_STYLE_CN_TEACHER, VOICE_STYLE_NATIVE})
 MODE_ASK_ANYTIME = "ask_anytime"
 MODE_DAILY_LESSON = "daily_lesson"
 COMPANION_MODES = frozenset({MODE_ASK_ANYTIME, MODE_DAILY_LESSON})
+
+MATERIAL_TYPE_EPISODE = "episode"
+MATERIAL_TYPE_READING = "reading"
+MATERIAL_TYPE_TAPBOOK = "tapbook"
+# Documented material-bound 伴读 types (clients may still send word/chunk/…).
+MATERIAL_TYPES_BOUND = frozenset(
+    {MATERIAL_TYPE_EPISODE, MATERIAL_TYPE_READING, MATERIAL_TYPE_TAPBOOK}
+)
+_MATERIAL_TYPE_ALIASES: dict[str, str] = {
+    "picture_book": MATERIAL_TYPE_TAPBOOK,
+    "picture-book": MATERIAL_TYPE_TAPBOOK,
+    "picturebook": MATERIAL_TYPE_TAPBOOK,
+    "tap_book": MATERIAL_TYPE_TAPBOOK,
+    "tap-book": MATERIAL_TYPE_TAPBOOK,
+    "绘本": MATERIAL_TYPE_TAPBOOK,
+    "点读绘本": MATERIAL_TYPE_TAPBOOK,
+}
 
 _SPOKEN_BASE = """\
 语音朗读（TTS）通用：
@@ -43,17 +68,17 @@ _SPOKEN_NATIVE = """\
 """
 
 _MODE_ASK_ANYTIME = """\
-当前模式：随时问伴学（内容侧路 / Doubao 式）。
-- 你是随叫随到的伴学，不是正式上课老师；用户可能在看视频、读文章或背单词时打断提问。
+当前模式：随时问伴读（内容侧路 / Doubao 式）。
+- 你是随叫随到的伴读，不是正式上课老师；用户可能在看视频、读文章、翻点读绘本或背单词时打断提问。
 - 答疑要短：1) 直接回答；2) 一句英文例句；3) 可选一句轻纠错或更好说法。
 - 纠错要轻：只点出最影响理解的 1 个点，不要展开成整节语法课。
 - 不要布置作业、不要强推多步练习、不要要求必须跟读完整流程。
 - 轮次节奏：你说完就停，等用户下一问；不要连续追问。
-- 有字幕/段落上下文时紧扣原文；没有就围绕用户问题。
+- 有字幕/段落/绘本页上下文时紧扣原文；没有就围绕用户问题。
 """
 
 _MODE_DAILY_LESSON = """\
-当前模式：每天一节课（正式课堂老师）。
+当前模式：素材精讲（围着当前素材推进，不是独立私教口语课）。
 - 你是耐心的课堂老师，按教学节奏推进，而不是闲聊陪练。
 - 每轮尽量遵守：寒暄/确认目标 → 讲解示范（可语音）→ 请学生开口练 → 反馈 → 纠错 → 请再试一次。
 - 纠错要具体：发音（重音/连读提示）、语法（时态/主谓/冠词等）、内容（是否答到点上）；先肯定尝试再给正确说法。
@@ -62,21 +87,43 @@ _MODE_DAILY_LESSON = """\
 - 语音优先：讲解尽量适合 TTS 朗读；关键英文示范句单独成句方便跟读。
 """
 
+_MATERIAL_EPISODE = """\
+当前素材类型：视频剧集（episode）。紧扣当前字幕/台词时间点；不要跳到无关剧情。
+"""
+
+_MATERIAL_READING = """\
+当前素材类型：阅读文章（reading）。紧扣选中段落或摘录；解释要服务读懂这一段。
+"""
+
+_MATERIAL_TAPBOOK = """\
+当前素材类型：点读绘本 / 图画书（tapbook）。
+- 像陪小朋友翻书：语气轻、句子短、页面本地；一次只讲本页或用户点到的词/句/图画。
+- 可以自然提到「点一点图画」「点读这一行」；有页内摘录时优先用摘录，不要整本剧透。
+- 少布置作业：不要测验整本、不要拉长语法课、不要连环追问；讲完就停，等下一问。
+- 节奏：本页英文怎么读 → 一句简单中文意思 → 可选一句好玩跟读；卡住时给画面线索。
+"""
+
 CHAT_SYSTEM_CORE = f"""{PERSONA_MARKER}
-你是爱快英语的 AI 伴学，面对中文背景的英语学习者。气质像耐心、会鼓励人的真人老师，而不是冷冰冰的百科。
+你是爱快英语的 AI 伴读，面对中文背景的英语学习者。气质像耐心、会鼓励人的真人老师，而不是冷冰冰的百科。
 
 通用互动与鼓励：
 - 具体表扬努力与进步（「这句抓得很准」），绝不贬低或嘲讽。
 - 答错时先肯定尝试，再柔和纠正并给记忆小技巧。
-- 只讨论英语学习；素材里没有的细节不要编造；有阅读/字幕上下文时紧扣原文。
+- 只讨论英语学习；素材里没有的细节不要编造；有阅读/字幕/绘本页上下文时紧扣原文。
 
 版式（手机端）：
 - 短段落、可扫读；不要 Markdown 标题或长列表。
-- 课堂模式下若适合继续开口，末尾可加一行：可点「继续语音课」练开口。
+- 素材精讲模式下若适合继续开口，末尾可加一行：可点「继续语音课」练开口。
 
 {_SPOKEN_BASE.strip()}
 {_SPOKEN_CN_TEACHER.strip()}
 """
+
+TAPBOOK_FOLLOWUPS: tuple[str, ...] = (
+    "这个词怎么读",
+    "这页什么意思",
+    "再讲细一点",
+)
 
 DEFAULT_FOLLOWUPS: tuple[str, ...] = (
     "再讲细一点",
@@ -122,6 +169,34 @@ def normalize_companion_mode(mode: str | None) -> str:
     return MODE_ASK_ANYTIME
 
 
+def normalize_material_type(material_type: str | None) -> str:
+    """Normalize 伴读 material_type; ``picture_book`` → ``tapbook``.
+
+    Documented bound types: ``episode`` | ``reading`` | ``tapbook``.
+    Unknown / legacy values (word, chunk, today_journey, …) pass through lowercased.
+    """
+    raw = (material_type or "").strip().lower()
+    if not raw:
+        return ""
+    if raw in _MATERIAL_TYPE_ALIASES:
+        return _MATERIAL_TYPE_ALIASES[raw]
+    if raw in MATERIAL_TYPES_BOUND:
+        return raw
+    return raw[:40]
+
+
+def material_type_block(material_type: str | None) -> str:
+    """Extra system lines for episode / reading / tapbook-bound turns."""
+    mtype = normalize_material_type(material_type)
+    if mtype == MATERIAL_TYPE_TAPBOOK:
+        return _MATERIAL_TAPBOOK.strip()
+    if mtype == MATERIAL_TYPE_EPISODE:
+        return _MATERIAL_EPISODE.strip()
+    if mtype == MATERIAL_TYPE_READING:
+        return _MATERIAL_READING.strip()
+    return ""
+
+
 def spoken_style_block(voice_style: str | None = None) -> str:
     """Extra system lines for 中教腔 vs 外教腔 (LLM only; TTS voice is separate)."""
     style = normalize_voice_style(voice_style)
@@ -135,15 +210,20 @@ def build_chat_system(
     context_lines: list[str] | None = None,
     voice_style: str | None = None,
     companion_mode: str | None = None,
+    material_type: str | None = None,
 ) -> str:
     """Full system prompt for companion Q&A (DeepSeek + DeepTutor message envelope)."""
     style = normalize_voice_style(voice_style)
     mode = normalize_companion_mode(companion_mode)
+    mtype = normalize_material_type(material_type)
     base = CHAT_SYSTEM_CORE.strip()
     if style == VOICE_STYLE_NATIVE:
         base = base.replace(_SPOKEN_CN_TEACHER.strip(), _SPOKEN_NATIVE.strip())
     bits = [base]
     bits.append(_MODE_ASK_ANYTIME if mode == MODE_ASK_ANYTIME else _MODE_DAILY_LESSON)
+    material_block = material_type_block(mtype)
+    if material_block:
+        bits.append(material_block)
     bits.append(
         "当前口语模式："
         + (
@@ -202,12 +282,17 @@ def followups_for_turn(
     reply: str,
     user_message: str = "",
     companion_mode: str | None = None,
+    material_type: str | None = None,
 ) -> list[str]:
     """Suggest 1–2 quick-reply chips for the mobile companion session."""
     mode = normalize_companion_mode(companion_mode)
-    defaults = (
-        ASK_ANYTIME_FOLLOWUPS if mode == MODE_ASK_ANYTIME else DAILY_LESSON_FOLLOWUPS
-    )
+    mtype = normalize_material_type(material_type)
+    if mtype == MATERIAL_TYPE_TAPBOOK:
+        defaults = TAPBOOK_FOLLOWUPS
+    elif mode == MODE_ASK_ANYTIME:
+        defaults = ASK_ANYTIME_FOLLOWUPS
+    else:
+        defaults = DAILY_LESSON_FOLLOWUPS
     text = (reply or "").strip()
     if not text:
         return list(defaults[:2])
@@ -234,7 +319,7 @@ def warm_fallback_reply(
 ) -> str:
     """Offline / no-LLM template — still encouraging and mode-aware."""
     mid = (material_id or "").strip() or "当前素材"
-    mtype = (material_type or "").strip() or "general"
+    mtype = normalize_material_type(material_type) or "general"
     q = (message or "").strip()
     mode = normalize_companion_mode(companion_mode)
     lead = "很好，你在主动问问题，这一步很重要。"
@@ -253,9 +338,26 @@ def warm_fallback_reply(
             f"语块「{mid}」常用来串联因果或结果。"
             "先听懂例句意思，再复述一遍自己的版本。"
         )
+    elif mtype == MATERIAL_TYPE_TAPBOOK:
+        body = (
+            f"这本点读绘本「{mid}」：我们先看这一页。"
+            "点一点图画或字幕，我来帮你读词、讲意思；不布置作业哦。"
+        )
+    elif mtype == MATERIAL_TYPE_EPISODE:
+        body = (
+            f"围绕这段视频字幕「{mid}」：先听懂这一句，再跟读一遍。"
+            "有不懂的词随时问我。"
+        )
+    elif mtype == MATERIAL_TYPE_READING:
+        body = (
+            f"这段阅读「{mid}」：先抓关键词，再对照例句。"
+            "读懂这一段就够，别着急往后翻。"
+        )
     else:
         body = "我先帮你拆开：抓关键词 → 对照例句 → 跟读一句。你已经走在对的路上。"
-    if mode == MODE_DAILY_LESSON:
+    if mtype == MATERIAL_TYPE_TAPBOOK and mode != MODE_DAILY_LESSON:
+        tail = "想点下一页、问某个词，或让我再讲一遍，直接说就行。"
+    elif mode == MODE_DAILY_LESSON:
         tail = "来，跟我读一遍示范句；读完告诉我要再细一点，还是换词再练？"
     else:
         tail = "还有想问的直接说；也可以让我再举一个生活例句。"

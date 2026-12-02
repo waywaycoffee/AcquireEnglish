@@ -1,5 +1,8 @@
 # 爱快英语 AI 私教｜开发总纲（Cursor 导入版）
 
+> **范围：仅「私教」口语课堂 FSM**（App `/private-tutor`，本目录 `tools/aitutor/`）。  
+> **不是**素材绑定「伴读」：视频 / 阅读 / 绘本上的随时问与素材精讲见 [`../teacher_loop/teacher_loop.md`](../teacher_loop/teacher_loop.md)（`CompanionMode` + `POST /api/learn-loop/tutor/ask`）。二者勿混用。
+
 > 一份文档包含：架构决策、全部提示词、前端文案包、HTTP 与流式协议、9 个源文件全文、验收标准。
 > 生成日期：2026-11-30　适用：K12 英语阅读 + 口语 + FSRS 生词闭环
 > 文档内源码与 `ai_tutor_demo/data/copy.json` 为运行态唯一事实来源，改动请改文件后回写本文档。

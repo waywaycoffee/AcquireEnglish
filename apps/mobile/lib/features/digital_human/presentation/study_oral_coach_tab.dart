@@ -4587,7 +4587,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                     padding: const EdgeInsets.symmetric(horizontal: 28),
                     child: Text(
                       _activeScenario != null && _activeScenario!.isTutorQa
-                          ? '随时问伴学：按住麦克风轮流提问。可问词义、语法、用法或怎么说；伴学简短解答、轻纠错后再轮到你。'
+                          ? '随时问伴读：按住麦克风轮流提问。可问词义、语法、用法或怎么说；伴读简短解答、轻纠错后再轮到你。'
                           : (_activeScenario != null &&
                                     _activeScenario!.isFreeChat
                                 ? '自由闲聊模式：随便用英语聊日常。点上方时钟可换情景；点相机可共享眼前场景。'

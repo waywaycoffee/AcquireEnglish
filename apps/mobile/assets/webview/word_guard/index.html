@@ -63,7 +63,7 @@ function drawPacked(im, x, y, w, h) {
 }
 
 function fit() {
-  const d = Math.min(devicePixelRatio || 1, 2);
+  const d = Math.min(devicePixelRatio || 1, 1.5);
   const r = canvas.getBoundingClientRect();
   canvas.width = Math.round(r.width * d);
   canvas.height = Math.round(r.height * d);
@@ -586,8 +586,13 @@ function draw() {
   }
 }
 
+let renderLoopId = null;
+let renderDisposed = false;
+
 function frame(ms) {
-  const dt = document.hidden ? 0 : Math.min(.033, Math.max(0, (ms - last) / 1000 || 0));
+  renderLoopId = null;
+  if (renderDisposed || document.hidden) return;
+  const dt = Math.min(.033, Math.max(0, (ms - last) / 1000 || 0));
   last = ms;
   if (phase === 'playing') {
     elapsed += dt;
@@ -638,11 +643,35 @@ function frame(ms) {
     panel(65, 386, 230, 60, '#23745b');
     text('再来一局 ↻', 180, 423, 21);
   }
-  requestAnimationFrame(frame);
+  renderLoopId = requestAnimationFrame(frame);
 }
 
+function startRenderLoop() {
+  if (renderDisposed || document.hidden) return;
+  if (renderLoopId != null) return;
+  last = performance.now();
+  renderLoopId = requestAnimationFrame(frame);
+}
+
+function stopRenderLoop() {
+  if (renderLoopId != null) {
+    cancelAnimationFrame(renderLoopId);
+    renderLoopId = null;
+  }
+}
+
+function disposeRender() {
+  renderDisposed = true;
+  stopRenderLoop();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopRenderLoop();
+  else startRenderLoop();
+});
+
 init();
-requestAnimationFrame(frame);
+startRenderLoop();
 
 window.__omGame = {
   state: () => ({
@@ -748,6 +777,9 @@ window.AcquireWordGuard = {
     const k = String(key || 'frog');
     if (pack[k]) allyKey = k;
   },
+  pause: stopRenderLoop,
+  resume: startRenderLoop,
+  dispose: disposeRender,
   state: () => window.__omGame.state(),
   start, restart,
 };

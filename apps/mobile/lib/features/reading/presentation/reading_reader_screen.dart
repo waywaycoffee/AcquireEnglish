@@ -2215,21 +2215,21 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                     openImmersiveTutorOrGrammar(
                       context,
                       ref,
-                      launch: ImmersiveTutorLaunchContext(
-                        contextExcerpt: sentence,
-                        contextPassage: (zh ?? '').trim().isEmpty
+                      launch: ImmersiveTutorLaunchContext.fromReading(
+                        docId: doc.id,
+                        focusedSentence: sentence,
+                        pageOrDocPassage: (zh ?? '').trim().isEmpty
                             ? sentence
                             : '$sentence\n${(zh ?? '').trim()}',
-                        materialId: 'reading:${doc.id}',
-                        materialType: 'reading',
                         chinese: (zh ?? '').trim(),
                       ),
                       episodeId: 'reading:${doc.id}',
+                      asSheet: true,
                     ),
                   );
                 },
                 icon: const Icon(Icons.psychology_alt_outlined),
-                label: const Text('随时问伴学'),
+                label: const Text('随时问伴读'),
               ),
               if (_soeEnabled) ...<Widget>[
                 const SizedBox(height: 12),

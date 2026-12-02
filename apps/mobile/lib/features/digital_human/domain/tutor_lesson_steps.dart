@@ -1,4 +1,4 @@
-/// Formal「每天一节课」steps for selected source material (not 随时问伴学).
+/// Formal「每天一节课」steps for selected source material (not 随时问伴读).
 enum TutorLessonStep {
   intro,
   demo,
@@ -26,7 +26,7 @@ extension TutorLessonStepX on TutorLessonStep {
     TutorLessonStep.shadow => '放慢语速分句开口；听反馈后纠错再试',
     TutorLessonStep.substitute => '换词说出自己的句子，老师给脚手架提示',
     TutorLessonStep.dialogue => '和老师完成 2～3 轮交流并即时纠错',
-    TutorLessonStep.summary => '查看表现、复习要点，可切到随时问伴学深挖',
+    TutorLessonStep.summary => '查看表现、复习要点，可切到随时问伴读深挖',
   };
 
   static const List<TutorLessonStep> all = TutorLessonStep.values;

@@ -38,6 +38,11 @@ void main() {
       expect(CompanionMode.askAnytime.sessionQueryMode, 'ask');
       expect(CompanionMode.dailyLesson.sessionQueryMode, 'guided');
       expect(CompanionMode.askAnytime.railTitle, '伴读');
+      expect(
+        CompanionMode.askAnytime.greetingHint,
+        contains('视频 / 读的小说 / 绘本'),
+      );
     });
   });
 }
+

@@ -213,7 +213,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          '与「伴读」不同：这里不是围着当前视频/小说闲聊出题，'
+                          '与「伴读」不同：这里不是围着当前视频 / 小说 / 绘本闲聊出题，'
                           '而是一节完整的 AI 口语课（讲解 → 跟读 → 练习 → 小结）。'
                           '配图嵌在对话流里当板书，不跳回原片 / 原书。',
                           style: TextStyle(
@@ -313,7 +313,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
               ),
               child: Text(
                 '「每天一节私教课」现已接 learn-loop 基础课生成；'
-                '伴读仍只服务你正在看的视频 / 正在读的小说。',
+                '伴读仍只服务你正在看的视频 / 小说 / 绘本。',
                 style: TextStyle(
                   color: AppDesignTokens.textSecondary,
                   fontSize: 12,

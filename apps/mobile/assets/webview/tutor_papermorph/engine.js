@@ -2010,10 +2010,57 @@ function filmDone() {
   c.append(h('div', 'acts', [next]));
 }
 let last = performance.now();
+let renderLoopId = null;
+let renderDisposed = false;
+let wasPlayingBeforePause = false;
 function frame(now) {
+  renderLoopId = null;
+  if (renderDisposed || document.hidden) return;
   frameStep(now, .1);
-  requestAnimationFrame(frame);
+  renderLoopId = requestAnimationFrame(frame);
 }
+function stopRenderLoop() {
+  if (renderLoopId != null) {
+    cancelAnimationFrame(renderLoopId);
+    renderLoopId = null;
+  }
+}
+function startRenderLoop() {
+  if (renderDisposed || document.hidden) return;
+  if (renderLoopId != null) return;
+  last = performance.now();
+  renderLoopId = requestAnimationFrame(frame);
+}
+function pauseRender({ haltAudio = false } = {}) {
+  stopRenderLoop();
+  if (haltAudio) {
+    // Keep sticky across duplicate pause (visibility + Flutter lifecycle).
+    if (P.playing) wasPlayingBeforePause = true;
+    try { setPlaying(false); } catch (_) {}
+  }
+}
+function resumeRender({ restoreAudio = false } = {}) {
+  startRenderLoop();
+  if (restoreAudio && wasPlayingBeforePause) {
+    wasPlayingBeforePause = false;
+    try { setPlaying(true); } catch (_) {}
+  }
+}
+function disposeRender() {
+  renderDisposed = true;
+  wasPlayingBeforePause = false;
+  stopRenderLoop();
+  try { setPlaying(false); } catch (_) {}
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseRender({ haltAudio: true });
+  else resumeRender({ restoreAudio: true });
+});
+window.AcquirePapermorph = {
+  pause: () => pauseRender({ haltAudio: true }),
+  resume: () => resumeRender({ restoreAudio: true }),
+  dispose: disposeRender,
+};
 function frameStep(now, most) {
   const raw = Math.max(0, now - last) / 1000, dt = Math.min(most, raw);
   last = now;
@@ -2343,10 +2390,9 @@ function boot() {
     evalTo(P.t);
     if (P.audio) P.audio.currentTime = Math.max(0, P.t - (BEATS[P.i].pre || 0));
   } else seek(0, false);
-  requestAnimationFrame(frame);
-  // A hidden tab gets no animation frames: a timer keeps the film going, so a beat that ends there still starts the next
-  // one (a tab playing sound keeps its timers). Its ticks come late, so they may move the clock further at once.
-  setInterval(() => { if (document.hidden) frameStep(performance.now(), 1.5); }, 250);
+  startRenderLoop();
+  // P0: do not advance the film while the document is hidden (was a 250ms
+  // setInterval frameStep). Flutter hosts also call AcquirePapermorph.pause.
 }
 return { TRANSLATIONS, PORTRAIT, SW, SH, LANGUAGE, translate, DECIMAL_SIGN, isShortcut, NS, UI, BOOK, bookSetting,
   COL, MATH, NAME, BAND, RIGHT, TOPR, SCREEN, SORT_SCREEN, $m, mk, st, put, render, G, path, T, isRTL, rtlText, ltrMaths, cite, ctx2d, textW, F,

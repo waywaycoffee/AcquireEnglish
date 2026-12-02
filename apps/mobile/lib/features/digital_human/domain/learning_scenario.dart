@@ -30,7 +30,7 @@ class LearningScenario {
 
   bool get isFreeChat => id == 'freechat';
 
-  /// Voice Q&A with the digital-human companion (随时问伴学, simplex hold-to-talk).
+  /// Voice Q&A with the digital-human companion (随时问伴读, simplex hold-to-talk).
   bool get isTutorQa => id == 'tutor_qa';
 
   /// Alias: content-module anytime companion (same seed id).
@@ -51,8 +51,8 @@ class LearningScenario {
     ),
     LearningScenario(
       id: 'tutor_qa',
-      title: '随时问伴学',
-      goal: '按住说话轮流提问：词义、语法、用法、怎么说；伴学简短解答、轻纠错并给一句例句，不打断主学习',
+      title: '随时问伴读',
+      goal: '按住说话轮流提问：词义、语法、用法、怎么说；伴读简短解答、轻纠错并给一句例句，不打断主学习',
       prompt:
           'Ask me anything about English — a word, grammar point, usage, or how to say something. '
           'I am your anytime companion (not a formal lesson): answer briefly, give one short example, '

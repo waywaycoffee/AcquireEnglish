@@ -19,7 +19,13 @@ import 'vocab_theme.dart';
 
 /// 02 单词图谱 — Word-Atlas-style spiral star map of the active word book.
 class VocabGraphTab extends ConsumerStatefulWidget {
-  const VocabGraphTab({super.key});
+  const VocabGraphTab({
+    super.key,
+    this.visible = true,
+  });
+
+  /// False when hub IndexedStack shows another tab — galaxy pauses paint/pulse.
+  final bool visible;
 
   @override
   ConsumerState<VocabGraphTab> createState() => _VocabGraphTabState();
@@ -30,7 +36,7 @@ class _VocabGraphTabState extends ConsumerState<VocabGraphTab> {
   VocabGalaxyLayout? _layout;
   bool _layoutQueued = false;
 
-  void _queueLayout(SyllabusBook book) {
+  void _queueLayout(SyllabusBook book, Set<String> preferredLemmas) {
     if (_layout != null && _layoutBookId == book.id) return;
     if (_layoutQueued && _layoutBookId == book.id) return;
     if (_layoutBookId != book.id) {
@@ -43,7 +49,10 @@ class _VocabGraphTabState extends ConsumerState<VocabGraphTab> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (_layoutBookId != book.id) return;
-      final VocabGalaxyLayout built = layoutVocabGalaxy(book);
+      final VocabGalaxyLayout built = layoutVocabGalaxy(
+        book,
+        preferredLemmas: preferredLemmas,
+      );
       setState(() {
         _layout = built;
         _layoutQueued = false;
@@ -96,7 +105,12 @@ class _VocabGraphTabState extends ConsumerState<VocabGraphTab> {
       );
     }
 
-    _queueLayout(book);
+    final Set<String> preferredLemmas = <String>{
+      for (final String key in review.records.keys)
+        if (lemmaFromAnyReviewKey(key) case final String lemma)
+          if (lemma.isNotEmpty) lemma,
+    };
+    _queueLayout(book, preferredLemmas);
     final VocabGalaxyLayout? layout = (_layoutBookId == book.id) ? _layout : null;
     if (layout == null) {
       return Center(
@@ -173,20 +187,24 @@ class _VocabGraphTabState extends ConsumerState<VocabGraphTab> {
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(22),
-              child: VocabGalaxyView(
-                layout: layout,
-                states: states,
-                litCount: lit,
-                onTapWord: (String word) {
-                  unawaited(
-                    openVocabStarWordCard(
-                      context: context,
-                      ref: ref,
-                      rawWord: word,
-                      book: book,
-                    ),
-                  );
-                },
+              child: TickerMode(
+                enabled: widget.visible,
+                child: VocabGalaxyView(
+                  layout: layout,
+                  states: states,
+                  litCount: lit,
+                  visible: widget.visible,
+                  onTapWord: (String word) {
+                    unawaited(
+                      openVocabStarWordCard(
+                        context: context,
+                        ref: ref,
+                        rawWord: word,
+                        book: book,
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
           ),

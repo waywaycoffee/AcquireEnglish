@@ -32,10 +32,41 @@ import 'vocab_preview_sheet.dart';
 import 'vocabulary_placement_provider.dart';
 import 'word_book_provider.dart';
 import 'word_clip_launch.dart';
-import 'word_context_progress.dart';
 import 'word_detail_screen.dart';
 import 'word_review_settings_provider.dart';
 import 'word_review_settings_sheet.dart';
+
+/// Fixed list-row height (card + bottom gap) to cut layout thrashing while scrolling.
+const double _kWordListItemExtent = 84;
+
+/// Today's word-card FSRS plan (favorites + syllabus word sources).
+/// Cached in a provider so search/filter rebuilds do not recompute the plan.
+final Provider<ReviewPlan> wordCardsReviewPlanProvider = Provider<ReviewPlan>((
+  Ref ref,
+) {
+  final DailyReviewState reviewState = ref.watch(dailyReviewProvider);
+  final WordReviewSettings reviewSettings = ref.watch(wordReviewSettingsProvider);
+  final List<ReviewSource> wordSources = ref
+      .watch(reviewSourcesProvider)
+      .where(
+        (ReviewSource s) =>
+            s.key.startsWith('entry:') ||
+            s.key.startsWith('word:') ||
+            s.key.startsWith('syllabus:'),
+      )
+      .toList(growable: false);
+  final int newLimit = reviewSettings.dailyNewLimit.clamp(0, 150);
+  return reviewPlanForLearnerLevel(
+    state: reviewState.withLimit(newLimit),
+    sources: wordSources,
+    now: DateTime.now(),
+    threshold: ref.watch(adaptiveReadingFreqThresholdProvider),
+    lexicon: ref.watch(readingFrequencyLexiconProvider).asData?.value,
+    activeSyllabusBookId: ref.watch(
+      syllabusBooksProvider.select((SyllabusBooksState s) => s.activeBookId),
+    ),
+  );
+});
 
 class WordsScreen extends ConsumerStatefulWidget {
   const WordsScreen({
@@ -168,34 +199,22 @@ class _WordsScreenState extends ConsumerState<WordsScreen> {
     final List<WordEntry> entries = ref.watch(wordBookProvider);
     final WordReviewSettings reviewSettings =
         ref.watch(wordReviewSettingsProvider);
+    // Select only records for dashboard phase/rating chips — avoid depending on
+    // unrelated DailyReviewState fields when possible.
     final DailyReviewState reviewState = ref.watch(dailyReviewProvider);
-    // Favorites + active 词书 share one FSRS queue (exclude phrases/sentences).
-    final List<ReviewSource> wordSources = ref
-        .watch(reviewSourcesProvider)
-        .where(
-          (ReviewSource s) =>
-              s.key.startsWith('entry:') ||
-              s.key.startsWith('word:') ||
-              s.key.startsWith('syllabus:'),
-        )
-        .toList(growable: false);
     final DateTime now = DateTime.now();
     final int newLimit = reviewSettings.dailyNewLimit.clamp(0, 150);
-    final ReviewPlan wordPlan = reviewPlanForLearnerLevel(
-      state: reviewState.withLimit(newLimit),
-      sources: wordSources,
-      now: now,
-      threshold: ref.watch(adaptiveReadingFreqThresholdProvider),
-      lexicon: ref.watch(readingFrequencyLexiconProvider).asData?.value,
-      activeSyllabusBookId: ref.watch(syllabusBooksProvider).activeBookId,
-    );
+    final ReviewPlan wordPlan = ref.watch(wordCardsReviewPlanProvider);
     final int planNew = wordPlan.newAvailable;
     final int planReview = wordPlan.due.length
         .clamp(0, reviewSettings.dailyReviewLimit)
         .toInt();
     final int syllabusToday = syllabusQueuedForToday(wordPlan);
-    final String activeBookTitle =
-        ref.watch(syllabusBooksProvider).activeBook?.title ?? '';
+    final String activeBookTitle = ref.watch(
+      syllabusBooksProvider.select(
+        (SyllabusBooksState s) => s.activeBook?.title ?? '',
+      ),
+    );
     final int streak = ref.read(wordBookProvider.notifier).reviewStreak();
     final int missedCount = MissedReviewBook(
       account: ref.watch(studyAccountProvider),
@@ -557,61 +576,11 @@ class _WordsScreenState extends ConsumerState<WordsScreen> {
                             ),
                           ),
                         )
-                      : AlphabetListView(
+                      : _WordsAlphabetList(
                           key: ValueKey<bool>(forceFavorites),
-                          items: _buildGroups(filtered),
-                          options: AlphabetListViewOptions(
-                            listOptions: ListOptions(
-                              padding: const EdgeInsets.only(
-                                right: 12,
-                                bottom: 24,
-                              ),
-                              listHeaderBuilder:
-                                  (BuildContext context, String tag) => Padding(
-                                    padding: const EdgeInsets.only(
-                                      top: 12,
-                                      bottom: 8,
-                                    ),
-                                    child: Text(
-                                      tag,
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w900,
-                                        color: AppDesignTokens.navAccent,
-                                      ),
-                                    ),
-                                  ),
-                            ),
-                            scrollbarOptions: ScrollbarOptions(
-                              width: 22,
-                              padding: const EdgeInsets.only(left: 4),
-                              symbolBuilder:
-                                  (
-                                    BuildContext context,
-                                    String symbol,
-                                    AlphabetScrollbarItemState state,
-                                  ) => Text(
-                                    symbol,
-                                    style: TextStyle(
-                                      color:
-                                          state ==
-                                              AlphabetScrollbarItemState.active
-                                          ? AppDesignTokens.navAccent
-                                          : AppDesignTokens.textSecondary
-                                                .withValues(alpha: 0.68),
-                                      fontSize: 12,
-                                      fontWeight:
-                                          state ==
-                                              AlphabetScrollbarItemState.active
-                                          ? FontWeight.w900
-                                          : FontWeight.w700,
-                                    ),
-                                  ),
-                            ),
-                            overlayOptions: const OverlayOptions(
-                              showOverlay: false,
-                            ),
-                          ),
+                          entries: filtered,
+                          onEdit: _editWord,
+                          onDelete: _deleteWord,
                         ),
                     ),
                   ],
@@ -670,30 +639,97 @@ class _WordsScreenState extends ConsumerState<WordsScreen> {
     return share;
   }
 
+}
+
+/// Virtualized A–Z word list: [AlphabetListViewItemGroup.builder] + fixed extent.
+class _WordsAlphabetList extends StatelessWidget {
+  const _WordsAlphabetList({
+    super.key,
+    required this.entries,
+    required this.onEdit,
+    required this.onDelete,
+  });
+
+  final List<WordEntry> entries;
+  final void Function(WordEntry entry) onEdit;
+  final void Function(WordEntry entry) onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    return AlphabetListView(
+      items: _buildGroups(entries),
+      options: AlphabetListViewOptions(
+        listOptions: ListOptions(
+          padding: const EdgeInsets.only(right: 12, bottom: 24),
+          listHeaderBuilder: (BuildContext context, String tag) => Padding(
+            padding: const EdgeInsets.only(top: 12, bottom: 8),
+            child: Text(
+              tag,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w900,
+                color: AppDesignTokens.navAccent,
+              ),
+            ),
+          ),
+        ),
+        scrollbarOptions: ScrollbarOptions(
+          width: 22,
+          padding: const EdgeInsets.only(left: 4),
+          symbolBuilder:
+              (
+                BuildContext context,
+                String symbol,
+                AlphabetScrollbarItemState state,
+              ) => Text(
+                symbol,
+                style: TextStyle(
+                  color: state == AlphabetScrollbarItemState.active
+                      ? AppDesignTokens.navAccent
+                      : AppDesignTokens.textSecondary.withValues(alpha: 0.68),
+                  fontSize: 12,
+                  fontWeight: state == AlphabetScrollbarItemState.active
+                      ? FontWeight.w900
+                      : FontWeight.w700,
+                ),
+              ),
+        ),
+        overlayOptions: const OverlayOptions(showOverlay: false),
+      ),
+    );
+  }
+
   List<AlphabetListViewItemGroup> _buildGroups(List<WordEntry> entries) {
     final Map<String, List<WordEntry>> groups = <String, List<WordEntry>>{};
     for (final WordEntry entry in entries) {
-      final String tag = entry.word.substring(0, 1).toUpperCase();
+      final String tag = entry.word.isEmpty
+          ? '#'
+          : entry.word.substring(0, 1).toUpperCase();
       (groups[tag] ??= <WordEntry>[]).add(entry);
     }
     return groups.entries
         .map(
-          (MapEntry<String, List<WordEntry>> group) =>
-              AlphabetListViewItemGroup(
-                tag: group.key,
-                children: group.value
-                    .map(
-                      (WordEntry entry) => Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: _WordCard(
-                          entry: entry,
-                          onEdit: () => _editWord(entry),
-                          onDelete: () => _deleteWord(entry),
-                        ),
-                      ),
-                    )
-                    .toList(growable: false),
-              ),
+          (MapEntry<String, List<WordEntry>> group) {
+            final List<WordEntry> words = group.value;
+            return AlphabetListViewItemGroup.builder(
+              tag: group.key,
+              itemCount: words.length,
+              itemBuilder: (BuildContext context, int index) {
+                final WordEntry entry = words[index];
+                return SizedBox(
+                  height: _kWordListItemExtent,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: _WordCard(
+                      entry: entry,
+                      onEdit: () => onEdit(entry),
+                      onDelete: () => onDelete(entry),
+                    ),
+                  ),
+                );
+              },
+            );
+          },
         )
         .toList(growable: false);
   }
@@ -1229,6 +1265,7 @@ class _WordCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Per-word select: unrelated FSRS updates must not rebuild every card.
     final ReviewRecord? record = entry.favorite
         ? ref.watch(
             dailyReviewProvider.select(
@@ -1247,7 +1284,16 @@ class _WordCard extends ConsumerWidget {
         : FsrsWordPhase.fresh;
     final String translation =
         entry.definitionCn ?? entry.offlineDefinitionCn ?? '暂无释义';
+    final String? phonetic = (entry.phonetic ?? '').trim().isEmpty
+        ? null
+        : entry.phonetic!.trim();
+    final String subtitle = reviews > 0
+        ? (phonetic == null ? '已复习 $reviews 次' : '$phonetic · 已复习 $reviews 次')
+        : (phonetic ?? translation);
+    final String secondaryLine =
+        phonetic != null || reviews > 0 ? translation : '';
     // Material (not DecoratedBox) so InkWell splash paints correctly.
+    // Fixed-height parent clips; keep two text lines max for stable extent.
     return Material(
       color: AppDesignTokens.appWhite,
       borderRadius: BorderRadius.circular(14),
@@ -1261,6 +1307,7 @@ class _WordCard extends ConsumerWidget {
             children: <Widget>[
               Expanded(
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Row(
@@ -1285,6 +1332,8 @@ class _WordCard extends ConsumerWidget {
                               ),
                               child: Text(
                                 entry.word,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.w900,
@@ -1358,58 +1407,31 @@ class _WordCard extends ConsumerWidget {
                         ],
                       ],
                     ),
-                    if ((entry.phonetic ?? '').trim().isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 2),
-                      Text(
-                        entry.phonetic!.trim(),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                          height: 1.2,
-                          color: AppDesignTokens.textSecondary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
                     const SizedBox(height: 2),
                     Text(
-                      translation,
+                      subtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12,
                         height: 1.2,
                         color: AppDesignTokens.textSecondary,
+                        fontWeight: phonetic != null
+                            ? FontWeight.w600
+                            : FontWeight.w400,
                       ),
                     ),
-                    if (reviews > 0)
+                    if (secondaryLine.isNotEmpty)
                       Text(
-                        '已复习 $reviews 次',
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: AppDesignTokens.textSecondary,
-                        ),
-                      ),
-                    WordContextProgress(word: entry.word),
-                    if (entry.sourceSentence.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 6),
-                      Text(
-                        '视频原句 · ${entry.sourceSentence}',
+                        secondaryLine,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 12,
+                          height: 1.2,
                           color: AppDesignTokens.textSecondary,
                         ),
                       ),
-                      if (entry.sourceSentenceCn.isNotEmpty)
-                        Text(
-                          entry.sourceSentenceCn,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: AppDesignTokens.textSecondary,
-                          ),
-                        ),
-                    ],
                   ],
                 ),
               ),

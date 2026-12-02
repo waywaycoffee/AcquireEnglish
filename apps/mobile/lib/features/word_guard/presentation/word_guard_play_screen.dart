@@ -61,7 +61,8 @@ class WordGuardPlayScreen extends ConsumerStatefulWidget {
       _WordGuardPlayScreenState();
 }
 
-class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
+class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
+    with WidgetsBindingObserver {
   final Random _rng = Random();
   List<WordGuardCard> _deck = <WordGuardCard>[];
   List<String> _options = <String>[];
@@ -97,8 +98,40 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _initArenaWebView();
     unawaited(_bootstrap());
+  }
+
+  Future<void> _runArenaLifecycle(String call) async {
+    final WebViewController? c = _arenaController;
+    if (c == null || !_useWebArena) return;
+    try {
+      await c.runJavaScript(
+        'window.AcquireWordGuard && window.AcquireWordGuard.$call;',
+      );
+    } catch (_) {}
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.paused:
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.hidden:
+        unawaited(_runArenaLifecycle('pause()'));
+      case AppLifecycleState.resumed:
+        unawaited(_runArenaLifecycle('resume()'));
+      case AppLifecycleState.detached:
+        unawaited(_runArenaLifecycle('dispose()'));
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_runArenaLifecycle('dispose()'));
+    super.dispose();
   }
 
   void _initArenaWebView() {

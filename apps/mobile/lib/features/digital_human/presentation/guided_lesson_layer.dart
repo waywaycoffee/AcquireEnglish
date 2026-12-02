@@ -591,7 +591,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       setState(() => _pullbackHint = '好，继续听当前示范句。');
       return;
     }
-    setState(() => _pullbackHint = '已记下你的问题，讲解结束后可去随时问伴学深挖。');
+    setState(() => _pullbackHint = '已记下你的问题，讲解结束后可去随时问伴读深挖。');
   }
 
   void _openTutor() {

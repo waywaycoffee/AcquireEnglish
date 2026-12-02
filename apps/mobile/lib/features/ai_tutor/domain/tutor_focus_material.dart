@@ -16,6 +16,8 @@ class TutorFocusMaterial {
         'chunk' || 'phrase' => '语块',
         'word' => '单词',
         'reading' => '阅读',
+        'episode' || 'video' || 'film' || 'movie' => '视频',
+        'tapbook' || 'picture_book' || 'picturebook' => '绘本',
         _ => materialType.isEmpty ? '素材' : materialType,
       };
 
@@ -52,6 +54,18 @@ class TutorFocusMaterial {
       materialId: 'generic',
       label: '阅读泛讲 · generic',
       subtitle: '通用阅读精讲脚本',
+    ),
+    TutorFocusMaterial(
+      materialType: 'episode',
+      materialId: 'current_episode',
+      label: '视频 · 当前集',
+      subtitle: '围着正在看的字幕交流与出题',
+    ),
+    TutorFocusMaterial(
+      materialType: 'tapbook',
+      materialId: 'current_tapbook',
+      label: '绘本 · 当前页',
+      subtitle: '围着点读绘本字幕/词条答疑',
     ),
   ];
 

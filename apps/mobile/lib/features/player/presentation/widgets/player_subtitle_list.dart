@@ -2237,8 +2237,8 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                 ),
                 ListTile(
                   leading: const Icon(Icons.psychology_alt_outlined),
-                  title: const Text('随时问伴学'),
-                  subtitle: const Text('结合台词上下文答疑（伴学侧路）'),
+                  title: const Text('随时问伴读'),
+                  subtitle: const Text('结合台词上下文答疑（伴读侧路）'),
                   onTap: () => Navigator.of(context).pop('ai-explain'),
                 ),
                 ListTile(

@@ -35,7 +35,7 @@ class AiTutorMaterialPickerScreen extends ConsumerStatefulWidget {
 class _AiTutorMaterialPickerScreenState
     extends ConsumerState<AiTutorMaterialPickerScreen> {
   final TextEditingController _search = TextEditingController();
-  String _filter = 'all'; // all | chunk | word | reading
+  String _filter = 'all'; // all | chunk | word | reading | episode | tapbook
   late TutorFocusMaterial _selected;
   List<TutorFocusMaterial> _items = TutorFocusMaterial.catalog;
   bool _loading = true;
@@ -100,6 +100,19 @@ class _AiTutorMaterialPickerScreenState
         if (_filter == 'chunk' && t != 'chunk' && t != 'phrase') return false;
         if (_filter == 'word' && t != 'word') return false;
         if (_filter == 'reading' && t != 'reading') return false;
+        if (_filter == 'episode' &&
+            t != 'episode' &&
+            t != 'video' &&
+            t != 'film' &&
+            t != 'movie') {
+          return false;
+        }
+        if (_filter == 'tapbook' &&
+            t != 'tapbook' &&
+            t != 'picture_book' &&
+            t != 'picturebook') {
+          return false;
+        }
       }
       if (q.isEmpty) return true;
       return m.label.toLowerCase().contains(q) ||
@@ -305,6 +318,8 @@ class _AiTutorMaterialPickerScreenState
                       MapEntry<String, String>('chunk', '语块'),
                       MapEntry<String, String>('word', '单词'),
                       MapEntry<String, String>('reading', '阅读'),
+                      MapEntry<String, String>('episode', '视频'),
+                      MapEntry<String, String>('tapbook', '绘本'),
                     ])
                       _FilterChip(
                         label: e.value,

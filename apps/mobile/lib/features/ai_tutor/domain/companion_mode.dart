@@ -33,7 +33,7 @@ extension CompanionModeX on CompanionMode {
 
   String get greetingHint => switch (this) {
         CompanionMode.askAnytime =>
-          '随时问：词义、语法、怎么说都行。围绕你正在看的视频 / 读的小说交流与出题。',
+          '随时问：词义、语法、怎么说都行。围绕你正在看的视频 / 读的小说 / 绘本交流与出题。',
         CompanionMode.dailyLesson =>
           '按状态机围着当前素材推进：讲解 → 练习 → 反馈。整节口语私教课请去「私教」。',
       };

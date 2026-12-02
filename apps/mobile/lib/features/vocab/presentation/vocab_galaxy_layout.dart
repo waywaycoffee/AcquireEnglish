@@ -179,18 +179,98 @@ List<String> _topicsForBook(SyllabusBook book) {
   return ordered;
 }
 
-/// Cap painted stars so exam books (高考/四级 3k–8k) cannot SIGKILL the hub.
-const int kVocabGalaxyMaxStars = 800;
+/// Painted-star budget for 词汇星图 (slow.md P0: default load ≤120).
+///
+/// Exam books (高考/四级 3k–8k) are subsampled by topic with preferred
+/// (mastered/learning) lemmas kept first; overflow arms stay folded into
+/// this cap. Do not raise without a mid-range Release FPS/memory recheck.
+const int kVocabGalaxyMaxStars = 120;
+
+String _topicIdForWord(SyllabusWord w) {
+  final String t = w.topic.trim();
+  if (t.isNotEmpty) return t.toLowerCase();
+  return guessSceneId('${w.word} ${w.gloss}');
+}
+
+/// Subsample [source] to [maxStars], spreading across topics and preferring
+/// [preferredLemmas] (normalized lowercase) so learning/mastered stars stay.
+@visibleForTesting
+List<SyllabusWord> selectVocabGalaxyWords(
+  List<SyllabusWord> source, {
+  int maxStars = kVocabGalaxyMaxStars,
+  Set<String> preferredLemmas = const <String>{},
+}) {
+  if (source.length <= maxStars) return source;
+  if (maxStars <= 0) return const <SyllabusWord>[];
+
+  final Map<String, List<SyllabusWord>> byTopic = <String, List<SyllabusWord>>{};
+  for (final SyllabusWord w in source) {
+    byTopic.putIfAbsent(_topicIdForWord(w), () => <SyllabusWord>[]).add(w);
+  }
+  final List<String> topicIds = byTopic.keys.toList()..sort();
+  for (final String tid in topicIds) {
+    final List<SyllabusWord> bucket = byTopic[tid]!;
+    bucket.sort((SyllabusWord a, SyllabusWord b) {
+      final bool ap = preferredLemmas.contains(a.word.trim().toLowerCase());
+      final bool bp = preferredLemmas.contains(b.word.trim().toLowerCase());
+      if (ap != bp) return ap ? -1 : 1;
+      return a.word.compareTo(b.word);
+    });
+  }
+
+  final int arms = math.max(topicIds.length, 1);
+  final int base = maxStars ~/ arms;
+  final int rem = maxStars % arms;
+  final List<SyllabusWord> selected = <SyllabusWord>[];
+  final Set<String> used = <String>{};
+
+  void takeFrom(String tid, int n) {
+    if (n <= 0) return;
+    final List<SyllabusWord> bucket = byTopic[tid]!;
+    int taken = 0;
+    for (final SyllabusWord w in bucket) {
+      if (taken >= n) break;
+      final String key = w.word.trim().toLowerCase();
+      if (!used.add(key)) continue;
+      selected.add(w);
+      taken++;
+    }
+  }
+
+  for (int i = 0; i < topicIds.length; i++) {
+    takeFrom(topicIds[i], base + (i < rem ? 1 : 0));
+  }
+
+  // Fill remainder (duplicates skipped) round-robin so short topics don't
+  // leave the budget unused.
+  if (selected.length < maxStars) {
+    bool progressed = true;
+    while (selected.length < maxStars && progressed) {
+      progressed = false;
+      for (final String tid in topicIds) {
+        if (selected.length >= maxStars) break;
+        final int before = selected.length;
+        takeFrom(tid, 1);
+        if (selected.length > before) progressed = true;
+      }
+    }
+  }
+
+  return selected;
+}
 
 /// Build spiral galaxy layout from a syllabus book (Word Atlas fields preferred).
-VocabGalaxyLayout layoutVocabGalaxy(SyllabusBook book) {
+VocabGalaxyLayout layoutVocabGalaxy(
+  SyllabusBook book, {
+  Set<String> preferredLemmas = const <String>{},
+  int maxStars = kVocabGalaxyMaxStars,
+}) {
   final List<SyllabusWord> source = book.words;
-  final List<SyllabusWord> words = source.length <= kVocabGalaxyMaxStars
-      ? source
-      : <SyllabusWord>[
-          for (int i = 0; i < kVocabGalaxyMaxStars; i++)
-            source[((i * source.length) / kVocabGalaxyMaxStars).floor()],
-        ];
+  final List<SyllabusWord> words = selectVocabGalaxyWords(
+    source,
+    maxStars: maxStars,
+    preferredLemmas: preferredLemmas,
+  );
   final SyllabusBook layoutBook =
       identical(words, source) ? book : book.copyWith(words: words);
   final List<String> topics = _topicsForBook(layoutBook);

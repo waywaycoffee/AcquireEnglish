@@ -80,6 +80,14 @@ media/reading/tapbooks/
 | 深链 | `/reading/tapbooks` |
 | 单本 API | `GET /api/reading/tapbooks/{book_id}` |
 
+### 伴读入口（Companion）
+
+绘本页上的「随时问 / 素材精讲」走**伴读**（material-bound），不是私教口语课：
+
+- 规范：`material_type=tapbook`，页文案或卡拉OK 词句作 `excerpt` / `passage`
+- 会话：`/ai-tutor/session?…&type=tapbook&companion=ask_anytime` → ECS `POST /api/learn-loop/tutor/ask`
+- 产品 PRD：[`../teacher_loop/teacher_loop.md`](../teacher_loop/teacher_loop.md)
+
 ## 书架为何只有一本？
 
 App 列表 = ECS `media/reading/tapbooks/catalog.json` **并** 自动发现同目录下带 `book.json` 的文件夹。

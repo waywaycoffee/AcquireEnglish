@@ -4848,8 +4848,10 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
         launch: ImmersiveTutorLaunchContext.fromSubtitleLine(
           line: line,
           episodeId: widget.episodeId,
+          allLines: state.lines,
         ),
         episodeId: widget.episodeId,
+        asSheet: true,
       ),
     );
   }

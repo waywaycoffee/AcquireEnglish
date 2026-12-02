@@ -17,6 +17,10 @@ ReviewRecord _record(String key) {
 }
 
 void main() {
+  test('kVocabGalaxyMaxStars is the slow.md painted-star budget', () {
+    expect(kVocabGalaxyMaxStars, lessThanOrEqualTo(120));
+  });
+
   test('layoutVocabGalaxy caps huge exam books', () {
     final SyllabusBook book = SyllabusBook(
       id: 'gaokao_core',
@@ -28,15 +32,38 @@ void main() {
             word: 'word$i',
             gloss: '释义$i',
             cefr: 'B1',
-            topic: i.isEven ? 'daily' : '',
+            topic: i.isEven ? 'daily' : 'society',
           ),
       ],
     );
 
     final VocabGalaxyLayout layout = layoutVocabGalaxy(book);
     expect(layout.n, kVocabGalaxyMaxStars);
+    expect(layout.n, lessThanOrEqualTo(120));
     expect(layout.stars, isNotEmpty);
     expect(layout.topics, isNotEmpty);
+  });
+
+  test('selectVocabGalaxyWords prefers learning lemmas within topic budget', () {
+    final List<SyllabusWord> source = <SyllabusWord>[
+      for (int i = 0; i < 80; i++)
+        SyllabusWord(word: 'daily$i', gloss: 'd', topic: 'daily'),
+      for (int i = 0; i < 80; i++)
+        SyllabusWord(word: 'work$i', gloss: 'w', topic: 'work'),
+    ];
+    final Set<String> preferred = <String>{'daily77', 'work3', 'work50'};
+
+    final List<SyllabusWord> picked = selectVocabGalaxyWords(
+      source,
+      maxStars: 40,
+      preferredLemmas: preferred,
+    );
+
+    expect(picked.length, 40);
+    final Set<String> words = picked.map((SyllabusWord w) => w.word).toSet();
+    expect(words.containsAll(preferred), isTrue);
+    expect(picked.where((SyllabusWord w) => w.topic == 'daily').length, 20);
+    expect(picked.where((SyllabusWord w) => w.topic == 'work').length, 20);
   });
 
   test('starStateForGalaxy stays O(keyed) with dense review maps', () {

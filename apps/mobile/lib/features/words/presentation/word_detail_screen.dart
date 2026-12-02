@@ -466,7 +466,7 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
                           );
                         },
                         icon: const Icon(Icons.school_rounded),
-                        label: const Text('随时问伴学'),
+                        label: const Text('随时问伴读'),
                       ),
                       if (entry.favorite)
                         OutlinedButton.icon(
