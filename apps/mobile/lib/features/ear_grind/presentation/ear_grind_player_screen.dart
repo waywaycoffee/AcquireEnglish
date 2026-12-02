@@ -32,6 +32,8 @@ class _EarGrindPlayerScreenState extends ConsumerState<EarGrindPlayerScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Primary wiring lives on MyApp; keep a local observer so player-only
+    // tests / deep links still arm audio-only if the root observer is late.
     final EarGrindController c = ref.read(earGrindProvider.notifier);
     if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused ||

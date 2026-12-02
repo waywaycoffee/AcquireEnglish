@@ -50,7 +50,7 @@ void main() {
     expect(videoCourseSubtitleBadge(_course('a', en: false, cn: false)), isNull);
   });
 
-  testWidgets('video home: chrome, VIP strip, list rows, callbacks', (
+  testWidgets('video home: chrome, VIP entry, list rows, callbacks', (
     WidgetTester tester,
   ) async {
     int files = 0;
@@ -67,7 +67,6 @@ void main() {
               ],
               onOpenCourse: (_) {},
               onMore: (_) {},
-              onOpenShelves: () {},
               onSearch: () {},
               onOpenFiles: () => files++,
               onOpenVip: () => vip++,
@@ -76,7 +75,11 @@ void main() {
         ),
       ),
     );
-    expect(find.text('VIP 磨耳朵精选'), findsOneWidget);
+    expect(find.text('VIP 磨耳朵'), findsOneWidget);
+    expect(find.text('B站'), findsOneWidget);
+    expect(find.text('YouTube'), findsOneWidget);
+    expect(find.text('美剧'), findsOneWidget);
+    expect(find.text('频道书架'), findsNothing);
     expect(find.text('每日精选'), findsOneWidget);
     // Skill rails sit below interest columns; assert taxonomy-driven headers exist.
     expect(find.text('更多'), findsWidgets);
@@ -86,7 +89,7 @@ void main() {
     expect(find.text('更多'), findsWidgets);
     await tester.tap(find.text('本地文件'));
     await tester.pump();
-    await tester.tap(find.byKey(const ValueKey<String>('video-home-vip-strip')));
+    await tester.tap(find.byKey(const ValueKey<String>('video-home-vip-entry')));
     await tester.pump();
     expect(files, 1);
     expect(vip, 1);

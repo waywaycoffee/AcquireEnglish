@@ -19,7 +19,7 @@
         tools:replace="android:maxSdkVersion"
         tools:ignore="ScopedStorage" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <!-- Subtitle completion: keep running + floating progress ball -->
+    <!-- FGS: subtitle fill (dataSync) + 磨耳朵 lock-screen media (mediaPlayback) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
@@ -68,7 +68,7 @@
                 <data android:scheme="acquireenglish" android:host="app" android:path="/settings/auth-sources" />
             </intent-filter>
         </activity>
-        <!-- flutter_foreground_task: subtitle completion while backgrounded -->
+        <!-- flutter_foreground_task: single slot — subtitle dataSync + 磨耳朵 mediaPlayback -->
         <service
             android:name="com.pravera.flutter_foreground_task.service.ForegroundService"
             android:foregroundServiceType="dataSync|mediaPlayback"

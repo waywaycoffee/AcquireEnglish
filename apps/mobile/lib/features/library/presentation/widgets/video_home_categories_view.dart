@@ -194,7 +194,6 @@ class VideoHomeCategoriesView extends ConsumerWidget {
     required this.courses,
     required this.onOpenCourse,
     required this.onMore,
-    required this.onOpenShelves,
     this.onSearch,
     this.onOpenFiles,
     this.onOpenVip,
@@ -206,7 +205,6 @@ class VideoHomeCategoriesView extends ConsumerWidget {
   final List<LibraryCourseData> courses;
   final ValueChanged<LibraryCourseData> onOpenCourse;
   final ValueChanged<VideoHomeCategory> onMore;
-  final VoidCallback onOpenShelves;
   final VoidCallback? onSearch;
   final VoidCallback? onOpenFiles;
   final VoidCallback? onOpenVip;
@@ -259,7 +257,6 @@ class VideoHomeCategoriesView extends ConsumerWidget {
             onBilibili: () => onOpenChannel?.call('bilibili'),
             onYoutube: () => onOpenChannel?.call('youtube'),
             onDrama: () => onOpenChannel?.call('drama'),
-            onOpenShelves: onOpenShelves,
             onOpenFunDub: onOpenFunDub,
             onOpenVip: onOpenVip,
           ),
@@ -412,7 +409,6 @@ class _BrowseFreelySection extends StatelessWidget {
     required this.onBilibili,
     required this.onYoutube,
     required this.onDrama,
-    required this.onOpenShelves,
     this.onOpenFunDub,
     this.onOpenVip,
   });
@@ -420,7 +416,6 @@ class _BrowseFreelySection extends StatelessWidget {
   final VoidCallback onBilibili;
   final VoidCallback onYoutube;
   final VoidCallback onDrama;
-  final VoidCallback onOpenShelves;
   final VoidCallback? onOpenFunDub;
   final VoidCallback? onOpenVip;
 
@@ -474,17 +469,8 @@ class _BrowseFreelySection extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 12),
-        _FeatureEntryCard(
-          title: '频道书架',
-          subtitle: '按来源浏览片库 · B站 / YouTube / 美剧合集',
-          icon: Icons.shelves,
-          iconBg: AppDesignTokens.navAccentSoft,
-          iconColor: AppDesignTokens.navAccent,
-          onTap: onOpenShelves,
-        ),
         if (onOpenFunDub != null) ...<Widget>[
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           _FeatureEntryCard(
             title: '趣配音',
             subtitle: '1–3 分钟片段跟读 · 完成可分享朋友圈',
@@ -497,6 +483,7 @@ class _BrowseFreelySection extends StatelessWidget {
         if (onOpenVip != null) ...<Widget>[
           const SizedBox(height: 10),
           _FeatureEntryCard(
+            key: const ValueKey<String>('video-home-vip-entry'),
             title: 'VIP 磨耳朵',
             subtitle: '循环精听 · 后台播放 · 每日更新',
             icon: Icons.headphones_rounded,
@@ -520,6 +507,7 @@ class _FeatureEntryCard extends StatelessWidget {
     required this.iconColor,
     required this.onTap,
     this.badge,
+    super.key,
   });
 
   final String title;
@@ -1141,229 +1129,6 @@ class _CourseVideoListRow extends ConsumerWidget {
                   Icons.chevron_right_rounded,
                   color: AppDesignTokens.textSecondary,
                 ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ChannelStrip extends StatelessWidget {
-  const _ChannelStrip({
-    required this.onOpenShelfHub,
-    required this.onBilibili,
-    required this.onYoutube,
-    this.onOpenFunDub,
-  });
-
-  /// 频道书架 › — opens the legacy shelf hub (not the active 「精选」 tab).
-  final VoidCallback onOpenShelfHub;
-  final VoidCallback onBilibili;
-  final VoidCallback onYoutube;
-  final VoidCallback? onOpenFunDub;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget item(String label, VoidCallback onTap, {bool active = false}) {
-      return InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-          child: Text(
-            label,
-            style: TextStyle(
-              color: active
-                  ? AppDesignTokens.textPrimary
-                  : AppDesignTokens.textSecondary,
-              fontWeight: active ? FontWeight.w900 : FontWeight.w700,
-              fontSize: 14,
-            ),
-          ),
-        ),
-      );
-    }
-
-    Widget dot() => Text(
-          '·',
-          style: TextStyle(color: AppDesignTokens.textSecondary),
-        );
-
-    return Row(
-      children: <Widget>[
-        item('精选', () {}, active: true),
-        dot(),
-        item('B站', onBilibili),
-        Text(
-          ' / ',
-          style: TextStyle(color: AppDesignTokens.textSecondary),
-        ),
-        item('YouTube', onYoutube),
-        if (onOpenFunDub != null) ...<Widget>[
-          dot(),
-          item('趣配音', onOpenFunDub!),
-        ],
-        const Spacer(),
-        InkWell(
-          onTap: onOpenShelfHub,
-          child: Padding(
-            padding: const EdgeInsets.all(6),
-            child: Text(
-              '频道书架 ›',
-              style: TextStyle(
-                color: AppDesignTokens.navAccent,
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Home-row CTA for 趣配音 (watched-video clip hub).
-class _FunDubEntryCard extends StatelessWidget {
-  const _FunDubEntryCard({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppDesignTokens.borderGray),
-          ),
-          child: Row(
-            children: <Widget>[
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: AppDesignTokens.skyLight,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const SizedBox(
-                  width: 44,
-                  height: 44,
-                  child: Icon(
-                    Icons.mic_none_rounded,
-                    color: AppDesignTokens.primaryBlueDark,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      '趣配音',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 15,
-                        color: AppDesignTokens.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '爱快英语 · 1–3 分钟片段跟读 · 完成可分享朋友圈',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppDesignTokens.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: AppDesignTokens.navAccent,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _VipStrip extends StatelessWidget {
-  const _VipStrip({this.onTap});
-
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        key: const ValueKey<String>('video-home-vip-strip'),
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: AppDesignTokens.navAccent.withValues(alpha: 0.45),
-            ),
-          ),
-          child: Row(
-            children: <Widget>[
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                decoration: BoxDecoration(
-                  color: AppDesignTokens.navAccent,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  'VIP',
-                  style: TextStyle(
-                    color: AppDesignTokens.onAccent,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      'VIP 磨耳朵精选',
-                      style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
-                        fontWeight: FontWeight.w900,
-                        fontSize: 15,
-                      ),
-                    ),
-                    Text(
-                      '循环精听 · 后台播放 · 每日更新',
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: AppDesignTokens.textSecondary,
-              ),
             ],
           ),
         ),

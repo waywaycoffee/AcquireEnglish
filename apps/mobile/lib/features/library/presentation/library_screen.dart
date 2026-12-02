@@ -303,6 +303,43 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     );
   }
 
+  void _pushDramaHub() {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => DramaHubScreen(
+            onSelectCourse: widget.selectForStudy ? _selectCourse : null,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _pushDubClipHub() {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => Scaffold(
+            backgroundColor: AppDesignTokens.softWhite,
+            appBar: AppBar(
+              backgroundColor: AppDesignTokens.softWhite,
+              foregroundColor: AppDesignTokens.textPrimary,
+              elevation: 0,
+              title: Text(
+                '趣配音',
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            body: const DubClipHub(),
+          ),
+        ),
+      ),
+    );
+  }
+
   void _scheduleBilibiliSearch(String raw) {
     final String q = raw.trim();
     _biliSearchDebounce?.cancel();
@@ -1689,7 +1726,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   ),
                 );
               },
-              onOpenShelves: () => setState(() => showVideoHome = false),
               onSearch: _pushEnglishBrowse,
               onOpenFiles: widget.selectForStudy
                   ? null
@@ -1699,20 +1735,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 if (id == 'youtube') {
                   _pushYoutubeBrowse();
                 } else if (id == 'drama') {
-                  setState(() {
-                    showVideoHome = false;
-                    shelfTab = LibraryShelfTab.drama;
-                  });
+                  _pushDramaHub();
                 } else {
                   _pushEnglishBrowse();
                 }
               },
-              onOpenFunDub: widget.selectForStudy
-                  ? null
-                  : () => setState(() {
-                        showVideoHome = false;
-                        shelfTab = LibraryShelfTab.dubbing;
-                      }),
+              onOpenFunDub: widget.selectForStudy ? null : _pushDubClipHub,
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

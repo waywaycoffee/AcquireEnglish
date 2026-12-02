@@ -11,6 +11,7 @@ import 'package:hive_ce/hive.dart';
 import 'config/theme/theme_logic.dart';
 import 'config/theme/theme_ui_model.dart';
 import 'features/authentication/presentation/auth_session.dart';
+import 'features/ear_grind/data/ear_grind_controller.dart';
 import 'features/growth/presentation/growth_badge_host.dart';
 import 'features/home/presentation/internal_beta_notice_host.dart';
 import 'features/idle_jobs/idle_job_drain.dart';
@@ -218,7 +219,16 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
+    // 磨耳朵: any-screen background keeps audio-only + FG media notification.
+    // Player screen also observes; onAppLifecycle is idempotent.
+    final EarGrindController earGrind = ref.read(earGrindProvider.notifier);
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      unawaited(earGrind.onAppLifecycle(AppLifecycleHint.background));
+    } else if (state == AppLifecycleState.resumed) {
+      unawaited(earGrind.onAppLifecycle(AppLifecycleHint.foreground));
       // Keep non-fullscreen routes portrait after returning from background.
       ensureDefaultPortraitOrientation();
       // Re-scan + drain unfinished ASR subtitle jobs while the app is open.

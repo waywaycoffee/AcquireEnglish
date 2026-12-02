@@ -98,9 +98,8 @@ class EarGrindController extends Notifier<EarGrindState> {
     final String cmd = '${data['cmd'] ?? ''}';
     if (cmd == 'toggle') {
       unawaited(togglePlay());
-    } else if (cmd == 'open') {
-      // App launch handled by FG handler; no-op here.
     }
+    // `open` is handled in the FG isolate via launchApp('/ear-grind/play').
   }
 
   Future<void> open(EarGrindSession session) async {
@@ -200,30 +199,46 @@ class EarGrindController extends Notifier<EarGrindState> {
     await _syncFg();
   }
 
+  /// Called from app root (MyApp) on any-screen background/resume so grind
+  /// keeps audio + FG notification even after leaving the player route.
   Future<void> onAppLifecycle(AppLifecycleHint hint) async {
     if (!state.backgroundArmed || state.session == null) return;
     if (hint == AppLifecycleHint.background) {
       await setAudioOnly(true);
-      await _syncFg();
+      await _ensureFgAlive();
     } else if (hint == AppLifecycleHint.foreground) {
       // Restore video track only for video sources while on-screen.
       if (state.session?.isVideo == true) {
         await setAudioOnly(false);
       }
+      await _syncFg();
     }
+  }
+
+  Future<void> _ensureFgAlive() async {
+    final EarGrindSession? s = state.session;
+    if (s == null) return;
+    final String body = _fgBody();
+    final String title = '磨耳朵 · ${s.title}';
+    // Re-start if the OS dropped the service; otherwise refresh title/body.
+    await EarGrindForeground.start(title: title, body: body);
+  }
+
+  String _fgBody() {
+    if (state.playing) {
+      return state.audioOnly
+          ? '仅声音播放中 · 锁屏可继续听'
+          : '播放中 · 锁屏可继续听';
+    }
+    return '已暂停 · 通知栏可继续';
   }
 
   Future<void> _syncFg() async {
     final EarGrindSession? s = state.session;
     if (s == null) return;
-    final String body = state.playing
-        ? (state.audioOnly
-            ? '仅声音播放中 · 锁屏可继续听'
-            : '播放中 · 锁屏可继续听')
-        : '已暂停 · 通知栏可继续';
     await EarGrindForeground.update(
       title: '磨耳朵 · ${s.title}',
-      body: body,
+      body: _fgBody(),
     );
   }
 
