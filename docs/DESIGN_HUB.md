@@ -16,6 +16,7 @@
 | 富信息单词卡（复习） | `apps/mobile/design/rich_word_card.pen` | `exports/rich-word-card/01–08` · **已签核 2026-11-30** · 已落地 `daily_review_screen` |
 | 复习中心 | `apps/mobile/design/community_review_redesign.pen` | `exports/review_home/` … · **核心已落地** `/review` + R06 边界态 |
 | 考试备考 | `apps/mobile/design/exam_prep_redesign.pen` | `exports/exam_prep_01–04` · **核心已落地** 目标英雄 / 今日备考 / 2×2 |
+| 点读绘本分类 | `apps/mobile/design/tapbook_shelf_categories.pen` | `exports/tapbook-shelf/01–03` · **待确认** 手机 2 列 + 六类总览 + 平板侧栏3列 |
 | 阅读书架 | `apps/mobile/design/reading_bookshelf.pen` | `exports/reading_bookshelf/` · **核心已落地** 橡木贴图书架 |
 | 电子书阅读 | `apps/mobile/design/reading-ebook.pen` | `exports/reading/` · **核心已落地** Pad chrome |
 | 阅读 · 日更切片 | PRD：`docs/product/reading-daily-slices.md` · 稿 `design/reading/daily-slices/15–16` | **v1 已落地（本地切分）** 长篇 ≥1200 词自动切 400–800 词/片 · 阅读器片内顶栏 `标题 · N/M` · 片尾练习 3 题（`/reading/slice-practice`）· 今日片卡（首页今日学习 + 发现）· 木纹书架 `N/M` 角标 · 读完记今日阅读词数；**未做**：ECS 切分/跨设备同步进度、片尾生词进 FSRS/跟读、连续 2 天弃读救援的缩档推荐、全书完成证书/社区分享；「再读一片」超额仅会员软 CTA 占位 |
