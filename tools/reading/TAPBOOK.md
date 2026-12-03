@@ -117,5 +117,16 @@ PYTHONPATH=. .venv/bin/python /tmp/import_science_100.py \
   --pdf /tmp/100days.pdf --start 1 --end 3
 ```
 
-每本书 `tap-science-day-{NNN}` 含两页：Science Reader（英文旁白 + 词级时间轴 + 中文译文）与
-Practice Page（静音）。先用 1–3 本验收，再扩大 `--end`。OCR 只取正文段落，不做题目自动作答。
+100 本已全部生成并上传 OSS：`tap-science-day-001` … `100`。每本两页：Science Reader（英文旁白 + 近似词级时间轴 + 中文译文）与 Practice Page（静音）。
+
+书架按 6 个 `series` 分栏：自然与天气、植物与生长、人体与健康、动物与生命、交通与日常科学、环境与生态。分类由 DeepSeek 按标题统一归类，写入 `book.json.category` 与 `catalog.json.series`；其他既有绘本的 catalog 条目会保留。
+
+```bash
+# 全量（断点续跑：改 --start）
+PYTHONPATH=. .venv/bin/python /tmp/import_science_100.py --pdf /tmp/100days.pdf --start 1 --end 100
+
+# 重新按标题归类并刷新 catalog
+PYTHONPATH=. .venv/bin/python tools/reading/reclassify_science_100.py
+```
+
+OCR 只取正文段落，不做题目自动作答；网络抖动导致的单日失败会记录并继续，跑完后按 `FAIL` 行补跑。
