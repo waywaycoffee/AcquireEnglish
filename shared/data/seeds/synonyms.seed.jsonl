@@ -1,0 +1,12 @@
+{"base_word":"big","pos":"adj","base_cefr":"A2","advanced_word":"large","target_cefr":"B1","base_exams":["KET","中考"],"target_exams":["PET","高考"],"scene":"general","remark":"形容物体体积大"}
+{"base_word":"small","pos":"adj","base_cefr":"A1","advanced_word":"tiny","target_cefr":"A2","base_exams":["KET","中考"],"target_exams":["KET","中考","PET"],"scene":"general","remark":"形容体积很小"}
+{"base_word":"good","pos":"adj","base_cefr":"A1","advanced_word":"excellent","target_cefr":"B1","base_exams":["KET","中考"],"target_exams":["PET","高考","雅思"],"scene":"general","remark":"评价好"}
+{"base_word":"bad","pos":"adj","base_cefr":"A1","advanced_word":"terrible","target_cefr":"B1","base_exams":["KET","中考"],"target_exams":["PET","高考"],"scene":"general","remark":"评价差"}
+{"base_word":"go","pos":"verb","base_cefr":"A1","advanced_word":"proceed","target_cefr":"B2","base_exams":["KET","中考"],"target_exams":["FCE","高考","雅思"],"scene":"general","remark":"正式场合的「前往」"}
+{"base_word":"get","pos":"verb","base_cefr":"A2","advanced_word":"obtain","target_cefr":"B2","base_exams":["KET","中考","PET"],"target_exams":["FCE","雅思","托福"],"scene":"general","remark":"正式场合的「获得」"}
+{"base_word":"like","pos":"verb","base_cefr":"A1","advanced_word":"enjoy","target_cefr":"A2","base_exams":["KET","中考"],"target_exams":["KET","中考","PET"],"scene":"general","remark":"喜欢做某事"}
+{"base_word":"help","pos":"verb","base_cefr":"A1","advanced_word":"assist","target_cefr":"B2","base_exams":["KET","中考"],"target_exams":["FCE","雅思","托福"],"scene":"general","remark":"正式场合的「协助」"}
+{"base_word":"show","pos":"verb","base_cefr":"A2","advanced_word":"demonstrate","target_cefr":"B2","base_exams":["PET","中考"],"target_exams":["FCE","高考","雅思"],"scene":"general","remark":"演示、展示"}
+{"base_word":"buy","pos":"verb","base_cefr":"A1","advanced_word":"purchase","target_cefr":"B1","base_exams":["KET","中考"],"target_exams":["PET","高考"],"scene":"supermarket","remark":"购物场景的「购买」"}
+{"base_word":"easy","pos":"adj","base_cefr":"A2","advanced_word":"straightforward","target_cefr":"B2","base_exams":["KET","中考"],"target_exams":["FCE","雅思"],"scene":"general","remark":"形容简单、不复杂"}
+{"base_word":"hard","pos":"adj","base_cefr":"A2","advanced_word":"demanding","target_cefr":"B2","base_exams":["KET","中考"],"target_exams":["FCE","雅思","托福"],"scene":"general","remark":"形容任务难度高"}

@@ -1,0 +1,53 @@
+"""语料库 / 题型库路由测试（直接调端点函数 + 路由注册检查）。"""
+
+from app.main import app
+from app.routers.corpus import corpus_glue_templates, corpus_lesson, corpus_sentences, corpus_stats
+from app.routers.exam_bank import pick, question_coverage
+
+
+def test_routes_registered():
+    paths = {route.path for route in app.routes}
+    assert '/api/learning/corpus/lesson' in paths
+    assert '/api/learning/corpus/sentences' in paths
+    assert '/api/exam/questions/pick' in paths
+
+
+def test_lesson_combines_verbs_and_sentences():
+    data = corpus_lesson(object='cup', scene='kitchen', exam=None)
+    assert data['verbs']
+    assert data['noun_sentences']
+    assert data['action_sentences']
+    assert data['glue_templates']
+    texts = [row['sentence_en'] for row in data['noun_sentences']]
+    assert any('cup' in text.lower() for text in texts)
+
+
+def test_sentences_missing_object_contract():
+    data = corpus_sentences(object='ufo', limit=3)
+    assert data['items'] == []
+    assert data['missing'] is True
+
+
+def test_glue_templates_endpoint_fills_slot():
+    data = corpus_glue_templates(noun='bottle', scene='kitchen', limit=3)
+    assert data['items']
+    assert all('{noun}' not in item['filled'] for item in data['items'])
+
+
+def test_stats_endpoint_counts():
+    data = corpus_stats()
+    assert data['total'] > 50
+    assert set(data['counts']) >= {'sentences', 'object_verb', 'grammar_points'}
+
+
+def test_pick_endpoint_returns_groups():
+    data = pick(point_id='reading.detail', count=3)
+    assert data['ok'] is True
+    assert data['groups']
+    assert any(group['passage'] for group in data['groups'])
+
+
+def test_coverage_endpoint_reports_gaps():
+    data = question_coverage(min_per_point=2)
+    assert data['counts']
+    assert isinstance(data['gaps'], dict)

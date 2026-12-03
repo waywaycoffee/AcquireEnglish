@@ -95,3 +95,9 @@
 1. 考点字典先用手工 120 个高频点，还是直接对齐课标？建议先手工 120 个，跑起来再对齐。
 2. 改写降重是否引入独立改写模型？建议先 Prompt + 抽检。
 3. 七选五、多空填空是否进 MVP？建议放 V2，先做单选/完形/阅读。
+
+## 12. 已提供接口（种子数据版）
+
+- `GET /api/exam/questions/pick?point_id=reading.detail&exam=KET&count=5&exclude=3,4`：按考点抽题，返回 `items` 与按共享题干合并的 `groups`。
+- `GET /api/exam/questions/coverage?min_per_point=5`：考点题量覆盖与缺口。
+- 数据源 `shared/data/seeds/exam_questions.seed.jsonl`；种子仅 6 题，接口契约已定，扩量只补数据。

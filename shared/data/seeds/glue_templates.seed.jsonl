@@ -1,0 +1,8 @@
+{"template_text":"This is a {noun}.","glue_words":["is","a"],"scene_tag":"general","cefr_level":"A1","exams":["KET","中考","kids"]}
+{"template_text":"I see a {noun}.","glue_words":["a"],"scene_tag":"general","cefr_level":"A1","exams":["KET","中考","kids"]}
+{"template_text":"Can I have a {noun}?","glue_words":["can","have","a"],"scene_tag":"restaurant","cefr_level":"A1","exams":["KET","中考","kids"]}
+{"template_text":"The {noun} is on the table.","glue_words":["the","is","on"],"scene_tag":"kitchen","cefr_level":"A1","exams":["KET","中考","kids"]}
+{"template_text":"I want to use the {noun}.","glue_words":["the"],"scene_tag":"general","cefr_level":"A2","exams":["KET","中考","PET"]}
+{"template_text":"Could you pass me the {noun}?","glue_words":["the"],"scene_tag":"kitchen","cefr_level":"A2","exams":["KET","中考","PET"]}
+{"template_text":"There is a {noun} in my room.","glue_words":["is","a","in"],"scene_tag":"livingroom","cefr_level":"A1","exams":["KET","中考","kids"]}
+{"template_text":"Do you like this {noun}?","glue_words":["do","this"],"scene_tag":"supermarket","cefr_level":"A1","exams":["KET","中考","kids"]}

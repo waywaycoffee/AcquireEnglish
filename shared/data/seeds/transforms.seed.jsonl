@@ -1,0 +1,6 @@
+{"base_pattern":"This is a [NP].","advanced_pattern":"This is a [NP], which is [adj].","target_cefr":"B1","exams":["PET","高考","雅思"],"explain":"增加非限制性定语从句，补充描述物体特征"}
+{"base_pattern":"I [verb] [NP].","advanced_pattern":"When I have time, I [verb] [NP].","target_cefr":"B1","exams":["PET","中考","高考"],"explain":"增加时间状语从句，适合写作开头铺场景"}
+{"base_pattern":"I [verb] [NP].","advanced_pattern":"When I am in the [scene], I [verb] [NP] [adv].","target_cefr":"B1","exams":["PET","中考","高考"],"explain":"增加时间状语从句与方式副词，句子更具体"}
+{"base_pattern":"I like [NP].","advanced_pattern":"I am fond of [NP] because it is [adj].","target_cefr":"B1","exams":["PET","高考","雅思"],"explain":"替换高级短语并补充原因状语从句"}
+{"base_pattern":"The [NP] is [adj].","advanced_pattern":"The [NP], which is [adj], belongs to me.","target_cefr":"B1","exams":["PET","高考"],"explain":"增加定语从句与主句，提升句式多样性"}
+{"base_pattern":"I [verb] [NP].","advanced_pattern":"Not only do I [verb] [NP], but I also [verb] it [adv].","target_cefr":"B2","exams":["FCE","高考","雅思","托福"],"explain":"倒装 + 并列结构，适合高分写作"}

@@ -1,0 +1,12 @@
+{"scene":"kitchen","object_noun":"cup","related_verbs":["drink","pour","fill"],"cefr_level":"A2","status":"reviewed"}
+{"scene":"kitchen","object_noun":"water","related_verbs":["pour","boil","drink"],"cefr_level":"A2","status":"reviewed"}
+{"scene":"kitchen","object_noun":"egg","related_verbs":["fry","boil","break"],"cefr_level":"A2","status":"reviewed"}
+{"scene":"kitchen","object_noun":"pan","related_verbs":["cook","fry","wash"],"cefr_level":"A2","status":"reviewed"}
+{"scene":"kitchen","object_noun":"knife","related_verbs":["cut","slice","wash"],"cefr_level":"A2","status":"reviewed"}
+{"scene":"livingroom","object_noun":"sofa","related_verbs":["sit","lie","clean"],"cefr_level":"A2","status":"reviewed"}
+{"scene":"livingroom","object_noun":"lamp","related_verbs":["turn on","switch off","move"],"cefr_level":"A2","status":"reviewed"}
+{"scene":"supermarket","object_noun":"apple","related_verbs":["buy","eat","weigh"],"cefr_level":"A2","status":"reviewed"}
+{"scene":"supermarket","object_noun":"bottle","related_verbs":["buy","open","carry"],"cefr_level":"A2","status":"reviewed"}
+{"scene":"supermarket","object_noun":"cart","related_verbs":["push","fill","return"],"cefr_level":"A2","status":"reviewed"}
+{"scene":"park","object_noun":"tree","related_verbs":["climb","plant","water"],"cefr_level":"A2","status":"reviewed"}
+{"scene":"park","object_noun":"bench","related_verbs":["sit","rest","clean"],"cefr_level":"A2","status":"reviewed"}

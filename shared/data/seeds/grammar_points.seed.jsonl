@@ -1,0 +1,12 @@
+{"point_id":"tense.present_simple","name":"一般现在时","category":"tense","cefr":"A1","exams":["KET","中考"],"parent_id":"tense","description":"表示习惯、事实或普遍真理"}
+{"point_id":"tense.past_simple","name":"一般过去时","category":"tense","cefr":"A2","exams":["KET","中考","PET"],"parent_id":"tense","description":"表示过去发生的动作或状态"}
+{"point_id":"tense.present_perfect","name":"现在完成时","category":"tense","cefr":"B1","exams":["PET","高考","雅思"],"parent_id":"tense","description":"过去动作对现在的影响，常与 for/since 连用"}
+{"point_id":"voice.passive","name":"被动语态","category":"voice","cefr":"B1","exams":["PET","高考","雅思"],"parent_id":"voice","description":"强调动作承受者，结构 be + 过去分词"}
+{"point_id":"clause.relative","name":"定语从句","category":"clause","cefr":"B1","exams":["PET","高考","雅思"],"parent_id":"clause","description":"用 who/which/that 修饰名词"}
+{"point_id":"clause.adverbial.time","name":"时间状语从句","category":"clause","cefr":"B1","exams":["PET","中考","高考"],"parent_id":"clause","description":"when/while/before/after 引导"}
+{"point_id":"clause.object","name":"宾语从句","category":"clause","cefr":"B1","exams":["PET","中考","高考"],"parent_id":"clause","description":"从句作宾语，注意陈述语序"}
+{"point_id":"nonfinite.gerund","name":"动名词","category":"nonfinite","cefr":"A2","exams":["KET","中考","PET"],"parent_id":"nonfinite","description":"动词加 -ing 作名词使用，常用于介词后"}
+{"point_id":"nonfinite.infinitive","name":"不定式","category":"nonfinite","cefr":"A2","exams":["KET","中考","PET"],"parent_id":"nonfinite","description":"to + 动词原形，可作目的状语或宾语"}
+{"point_id":"modal.can","name":"情态动词 can","category":"modal","cefr":"A1","exams":["KET","中考","kids"],"parent_id":"modal","description":"表示能力或许可"}
+{"point_id":"adj.comparative","name":"形容词比较级","category":"comparison","cefr":"A2","exams":["KET","中考","PET"],"parent_id":"comparison","description":"两者比较，结构 -er / more + adj + than"}
+{"point_id":"prep.in_on_at","name":"介词 in/on/at","category":"preposition","cefr":"A1","exams":["KET","中考","kids"],"parent_id":"preposition","description":"时间与地点的基本搭配"}

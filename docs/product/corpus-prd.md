@@ -110,6 +110,13 @@
 - 抽查 10 条 `core_words`，词性标注正确率 ≥ 90%。
 - 幼儿档过滤后，句子词数 ≤ 6 且无从句。
 
+## 11. 已提供接口（种子数据版）
+
+- `GET /api/learning/corpus/lesson?object=cup&scene=kitchen&exam=KET`：物体 + 动词 + 名词句 + 动作句 + 胶水模板。
+- `GET /api/learning/corpus/sentences`、`/object-verbs`、`/glue-templates`、`/grammar-points`、`/stats`。
+- 数据源为 `shared/data/seeds/*.jsonl`，字段与建表 SQL 对齐；切 MySQL 不改接口。
+- 校验：`python tools/corpus/validate_seeds.py`。
+
 ## 11. 待决策
 
 1. 识图实体归一化（`mug` vs `cup`）先用最小同义词表，还是直接上轻量模型？建议先表、后模型。
