@@ -2005,11 +2005,13 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       motion: stageMotion,
       viseme: reaction != null ? CoachViseme.closed : mouth,
       cartoonEnabled: useCartoonLips,
-      // Keep breathe / blink / expression changes; only skip frame crossfade
-      // so the 76px circle does not flicker from stacked AnimatedSwitcher.
+      // 76px 圆：保留呼吸/眨眼/表情，表情用 220ms 交叉淡入而不是硬切
+      // （硬切在格与格之间就是"整张脸跳一下"）；mid 帧在 76px 上会读成
+      // 整脸闪白，所以单独关掉。
       motionEnabled: true,
       blinkEnabled: true,
-      frameCrossfade: false,
+      frameCrossfade: true,
+      useMidFrames: false,
     );
     final Widget stage = CompanionCircularStage(
       diameter: 76,

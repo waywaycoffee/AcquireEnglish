@@ -32,6 +32,7 @@ class FaceGridAvatar extends StatefulWidget {
     this.motionScale = 1,
     this.blinkEnabled = true,
     this.frameCrossfade = true,
+    this.useMidFrames = true,
     this.neutralOnSpeakingPauses = true,
     this.blinkDuration = const Duration(milliseconds: 120),
     this.blinkIntervalMin = const Duration(milliseconds: 3500),
@@ -68,6 +69,10 @@ class FaceGridAvatar extends StatefulWidget {
 
   /// 口型/表情交叉淡入。小圆头像关掉可避免叠帧闪烁，但仍保留表情硬切。
   final bool frameCrossfade;
+
+  /// 表情切换时插一张光流中间帧。80ms 以下的小圆头像关掉：
+  /// mid 帧 + 淡入在 76px 上会读成整脸闪一下。
+  final bool useMidFrames;
 
   /// 说话中途的呼吸停顿时回中性表情。
   ///
@@ -302,7 +307,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       }
       // 正片首次就位（force）不需要"从上一个表情过渡过来"。
       // 关掉交叉淡入时也不插 mid：76px 圆环上 mid+淡入会读成整脸闪烁。
-      final String? mid = (force || !widget.frameCrossfade)
+      final String? mid = (force || !widget.useMidFrames)
           ? null
           : _manifest?.midFrame(nextExpr, nextLevel);
       _midTimer?.cancel();
@@ -584,7 +589,15 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       return tinted;
     }
 
-    return AnimatedBuilder(
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        // 位移类幅度按显示宽度换算：76px 头像上 5px 点头等于 6.6% 的位移，
+        // 看上去是整张脸在晃。以 280px 为基准等比缩放，小尺寸自然收敛。
+        final double span = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : 280.0;
+        final double px = (span / 280.0).clamp(0.25, 1.6);
+        return AnimatedBuilder(
       animation: Listenable.merge(<Listenable>[_breathe, _sway, _nod]),
       builder: (BuildContext context, Widget? child) {
         final double ms = widget.motionScale.clamp(0.0, 1.2);
@@ -597,7 +610,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
           transform: Matrix4.identity()
             ..setEntry(3, 2, 0.0015)
             // 幅度按 motionScale 缩放：系统"移除动画"时用 0.35，保留"活着"的手感。
-            ..translate(sway * 3.2 * ms, nodEnvelope * 5.0 * ms)
+            ..translate(sway * 3.2 * ms * px, nodEnvelope * 5.0 * ms * px)
             ..rotateZ(sway * 0.019 * ms)
             ..rotateX(nodEnvelope * 0.055 * ms)
             // 基线略放大，摆动时四周不露底（底色与帧内底色一致，露了也同色）。
@@ -606,6 +619,8 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
         );
       },
       child: tinted,
+    );
+      },
     );
   }
 

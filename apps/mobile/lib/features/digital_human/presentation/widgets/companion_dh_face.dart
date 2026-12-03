@@ -22,6 +22,7 @@ class CompanionDhFace extends StatelessWidget {
     this.blinkIntervalMin,
     this.blinkIntervalMax,
     this.frameCrossfade = true,
+    this.useMidFrames = true,
     this.fallbackIconSize = 36,
     super.key,
   });
@@ -37,6 +38,7 @@ class CompanionDhFace extends StatelessWidget {
   final Duration? blinkIntervalMin;
   final Duration? blinkIntervalMax;
   final bool frameCrossfade;
+  final bool useMidFrames;
   final double fallbackIconSize;
 
   /// True when this face drives its own breathe/sway/nod (no outer pulse scale).
@@ -73,6 +75,7 @@ class CompanionDhFace extends StatelessWidget {
           blinkIntervalMax:
               blinkIntervalMax ?? const Duration(milliseconds: 6500),
           frameCrossfade: frameCrossfade,
+          useMidFrames: useMidFrames,
         ),
       );
     }
