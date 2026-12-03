@@ -48,6 +48,7 @@ from app.routers import (
     photo_coach,
     corpus,
     exam_bank,
+    netdisk_exam,
     livekit,
     oral_match,
     netdisk,
@@ -190,6 +191,7 @@ app.include_router(scene_recognize.router, prefix="/api")
 app.include_router(photo_coach.router, prefix="/api")
 app.include_router(corpus.router, prefix="/api")
 app.include_router(exam_bank.router, prefix="/api")
+app.include_router(netdisk_exam.router, prefix="/api")
 app.include_router(livekit.router, prefix="/api")
 app.include_router(oral_match.router, prefix="/api")
 app.include_router(pronunciation_assessment.router, prefix="/api")

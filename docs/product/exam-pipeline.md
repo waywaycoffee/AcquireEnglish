@@ -131,3 +131,42 @@ PDF/图片
 - 题干选项错配率 < 2%，答案缺失率 < 5%。
 - 抽检 20 题，`point_id` 正确率 ≥ 85%。
 - 埋点：`paper_import_start/finish`、`decompose_fail`、`answer_conflict`、`rewrite_drift`、`review_pass/reject`。
+
+## 13. 半自动入库（已实现）
+
+网盘只支持**用户自己绑定的目录**（百度 / 夸克 / 阿里云盘 / 115，经 OpenList），不支持分享链接。
+
+目录约定：
+
+```
+试卷/KET/2024/KET_2024_R1.pdf
+试卷/KET/2024/KET_2024_R1_听力.mp3
+试卷/中考/2025/中考_2025_模拟一.pdf
+```
+
+同一目录、卷名归一后相同的 PDF 与 MP3 自动配对；`听力 / 音频 / listening / audio / 答案 / 解析 / key` 等词会从卷名里剔除后再配对。一级目录可作 `exam_type`，路径里的 `20xx` 自动识别为 `year`。
+
+接口（需登录，且已绑定网盘）：
+
+- `POST /api/netdisk/exam/scan`：只列目录，返回配对结果、数量、是否带音频，不下载。
+- `POST /api/netdisk/exam/import`：下载 PDF/MP3 → 提取文本 → 清洗 → 原件与音频传 OSS → 可选拆卷 → 写 JSONL。参数 `provider`、`folder_path`、`exam_type`、`year`、`decompose`、`limit`（≤20）、`offset`。
+
+单份处理结果三态：
+
+| 状态 | 含义 | 后续 |
+| --- | --- | --- |
+| `ok` | 文本层可读，原件已上传 | 拆卷结果进 `pending` 抽检 |
+| `needs_ocr` | 扫描件，文本层为空 | 走 MinerU / PaddleOCR，再重跑拆卷 |
+| `error` | 下载失败、文件超限、解析异常 | 看 `issues`，修目录或权限后重试 |
+
+OSS 键：
+
+```
+exam/{exam_type}/{year}/{卷名}-{hash8}.pdf
+exam/{exam_type}/{year}/audio/{hash8}-{文件名}.mp3
+exam/{exam_type}/{year}/bank/{卷名}-{hash8}.jsonl
+```
+
+边界：单文件 ≤300MB；每批 ≤20 份；`folder_path` 禁止 `..`；OSS 未配置时仍下载并提取文本，只在 `issues` 里提示，不假装上传成功。扫描件不伪造文本，直接标 `needs_ocr`。
+
+配套模块：`services/api/app/services/exam_ingest.py`、`app/routers/netdisk_exam.py`、`shared/exam_decompose.py`；OpenList 新增 `download_bytes`。

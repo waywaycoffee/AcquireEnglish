@@ -503,6 +503,34 @@ class OpenListClient:
             raise OpenListError("OpenList fs/get 无效")
         return data
 
+    async def download_bytes(self, path: str, *, max_bytes: int = 300 * 1024 * 1024) -> bytes:
+        """Download a file via OpenList public /d/ URL, with a hard size cap."""
+        url = public_raw_url(path)
+        async with httpx.AsyncClient(follow_redirects=True, timeout=120.0) as client:
+            async with client.stream("GET", url) as resp:
+                if resp.status_code >= 400:
+                    raise OpenListError(f"OpenList 下载失败：HTTP {resp.status_code}")
+                length = resp.headers.get("content-length")
+                if length and length.isdigit() and int(length) > max_bytes:
+                    raise OpenListError(f"文件超过 {max_bytes // (1024 * 1024)}MB 上限")
+                chunks: list[bytes] = []
+                total = 0
+                async for chunk in resp.aiter_bytes():
+                    total += len(chunk)
+                    if total > max_bytes:
+                        raise OpenListError(f"文件超过 {max_bytes // (1024 * 1024)}MB 上限")
+                    chunks.append(chunk)
+        return b"".join(chunks)
+
+    async def resolve_public_url(self, path: str) -> str:
+        """Prefer the driver's raw_url when fs/get returns one."""
+        try:
+            meta = await self.fs_get(path)
+        except OpenListError:
+            return public_raw_url(path)
+        raw = str(meta.get("raw_url") or "").strip()
+        return raw or public_raw_url(path)
+
 
 def is_video_name(name: str) -> bool:
     lower = name.lower()

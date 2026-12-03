@@ -34,45 +34,11 @@ for candidate in (_ROOT / 'shared',):
 
 import exam_prompts
 import exam_text
+from exam_decompose import decompose_text
 
 
 def _read(path: Path) -> str:
     return path.read_text(encoding='utf-8', errors='ignore')
-
-
-def _deepseek_chat(system: str, user: str, model: str, timeout: float = 90.0) -> str:
-    key = os.getenv('DEEPSEEK_API_KEY', '').strip()
-    if not key:
-        raise SystemExit('缺少 DEEPSEEK_API_KEY；先 --clean-only，或配置后再拆卷。')
-    base = os.getenv('DEEPSEEK_BASE_URL', 'https://api.deepseek.com').rstrip('/')
-    import httpx  # 延迟导入：--clean-only 不依赖 httpx
-
-    response = httpx.post(
-        f'{base}/chat/completions',
-        headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'},
-        json={
-            'model': model,
-            'messages': [
-                {'role': 'system', 'content': system},
-                {'role': 'user', 'content': user},
-            ],
-            'temperature': 0.2,
-        },
-        timeout=timeout,
-    )
-    response.raise_for_status()
-    data = response.json()
-    return data['choices'][0]['message']['content']
-
-
-def decompose(text: str, answers: str = '', model: str = 'deepseek-chat') -> tuple[list[dict[str, Any]], list[str]]:
-    name = 'decompose_with_answers' if answers.strip() else 'decompose_english_paper'
-    prompt = exam_prompts.compose_prompt(name, text=text, answers=answers)
-    raw = _deepseek_chat(prompt['system'], prompt['user'], model)
-    parsed = exam_prompts.extract_json(raw)
-    if parsed is None:
-        return [], ['model_output_not_json']
-    return exam_prompts.normalize_questions(parsed)
 
 
 def write_jsonl(items: list[dict[str, Any]], out: Path) -> None:
@@ -144,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
     answers = _read(args.answers_file) if args.answers_file and args.answers_file.exists() else ''
-    items, issues = decompose(cleaned, answers, model=args.model)
+    items, issues = decompose_text(cleaned, answers, model=args.model)
     out = args.out or args.input.with_suffix('.questions.jsonl')
     write_jsonl(items, out)
     print(f'拆出 {len(items)} 题 → {out}')

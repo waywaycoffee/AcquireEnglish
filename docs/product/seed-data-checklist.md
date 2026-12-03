@@ -18,7 +18,7 @@
 | 9 | 阅读文章 | `reading_articles.seed.jsonl` | 60 篇 | 300 篇 | P1 | 待做 |
 | 10 | 阅读分块 | `reading_chunks.seed.jsonl` | 240 块 | 1,500 块 | P1 | 待做 |
 | 11 | 读后讨论题 | `reading_discussions.seed.jsonl` | 180 题 | 900 题 | P1 | 待做 |
-| 12 | 试卷 | `exam_papers.seed.jsonl` | 20 套 | 100 套 | P1 | 待做 |
+| 12 | 试卷 | `exam_papers.seed.jsonl` | 20 套 | 100 套 | P1 | 半自动入库已实现 |
 | 13 | 题目 | `exam_questions.seed.jsonl` | 800 题 | 4,000 题 | P1 | 骨架 |
 | 14 | 版权登记 | `text_sources.seed.jsonl` | 20 批 | 100 批 | P0 | 待做 |
 
@@ -113,3 +113,7 @@
 
 尚未落盘：单词事实源（`corpus_words`）、阅读文章/分块/讨论题、试卷元数据、版权登记；这四类需要内容生产与授权登记，按上表优先级补。
 
+
+## 半自动入库（试卷 + 配套 MP3）
+
+已实现：绑定自己的网盘 → `POST /api/netdisk/exam/scan` 预览 → `POST /api/netdisk/exam/import` 下载 PDF/MP3、提取文本、清洗、传 OSS、可选拆卷。扫描件标 `needs_ocr`，不伪造文本。详见 `docs/product/exam-pipeline.md` 第 13 节。
