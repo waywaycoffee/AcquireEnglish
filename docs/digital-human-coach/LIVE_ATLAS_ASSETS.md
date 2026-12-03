@@ -44,6 +44,6 @@ apps/mobile/design/.venv/bin/python \
   tools/digital_human_coach/scripts/generate_live_atlases.py
 ```
 
-默认从肖像 + 现有 `{id}-cartoon.webp` 光流迁移表情；可选 `--frames-dir/{id}/{cell}.png` 注入 LivePortrait/MuseTalk 静帧导出以提升真实度。
+默认从肖像做参数形变，并**仅在嘴/眼区域**借用 `{id}-cartoon.webp` 的 Farneback 光流（全脸光流曾造成融化与眨眼黑影）。眨眼格只用眼睑形变，不再压暗。可选 `--frames-dir/{id}/{cell}.png` 注入 LivePortrait/MuseTalk 静帧导出以提升真实度。
 
 Harmony 镜像目录会一并写入 `apps/mobile_harmony/assets/img/digital_human/`。
