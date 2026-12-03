@@ -168,6 +168,22 @@ flutter:
     - assets/img/
     - assets/img/bookshelf/
     - assets/img/digital_human/
+    - assets/img/digital_human/emma/
+    - assets/img/digital_human/adrian/
+    - assets/img/digital_human/alexander/
+    - assets/img/digital_human/arun/
+    - assets/img/digital_human/finley/
+    - assets/img/digital_human/ivy/
+    - assets/img/digital_human/james/
+    - assets/img/digital_human/leo/
+    - assets/img/digital_human/luna/
+    - assets/img/digital_human/mia/
+    - assets/img/digital_human/miles/
+    - assets/img/digital_human/nora/
+    - assets/img/digital_human/olivia/
+    - assets/img/digital_human/ruby/
+    - assets/img/digital_human/ryan/
+    - assets/img/digital_human/sophie/
     - assets/img/onboarding/
     - assets/img/word_books/
     - assets/img/word_guard/

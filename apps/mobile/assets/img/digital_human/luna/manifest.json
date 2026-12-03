@@ -1,0 +1,73 @@
+{
+  "char": "luna",
+  "canvas": 720,
+  "expressions": {
+    "neutral": {
+      "mouth0": "face_neutral_mouth0.webp",
+      "mouth1": "face_neutral_mouth1.webp",
+      "mouth2": "face_neutral_mouth2.webp",
+      "idle_gif": "idle_neutral.gif",
+      "blink": "blink_neutral.webp"
+    },
+    "praise": {
+      "mouth0": "face_praise_mouth0.webp",
+      "mouth1": "face_praise_mouth1.webp",
+      "mouth2": "face_praise_mouth2.webp",
+      "idle_gif": null,
+      "blink": "blink_praise.webp"
+    },
+    "correct": {
+      "mouth0": "face_correct_mouth0.webp",
+      "mouth1": "face_correct_mouth1.webp",
+      "mouth2": "face_correct_mouth2.webp",
+      "idle_gif": null,
+      "blink": "blink_correct.webp"
+    },
+    "think": {
+      "mouth0": "face_think_mouth0.webp",
+      "mouth1": "face_think_mouth1.webp",
+      "mouth2": "face_think_mouth2.webp",
+      "idle_gif": null,
+      "blink": "blink_think.webp"
+    },
+    "expect": {
+      "mouth0": "face_expect_mouth0.webp",
+      "mouth1": "face_expect_mouth1.webp",
+      "mouth2": "face_expect_mouth2.webp",
+      "idle_gif": null,
+      "blink": "blink_expect.webp"
+    },
+    "demo": {
+      "mouth0": "face_demo_mouth0.webp",
+      "mouth1": "face_demo_mouth1.webp",
+      "mouth2": "face_demo_mouth2.webp",
+      "idle_gif": null,
+      "blink": "blink_demo.webp"
+    },
+    "aha": {
+      "mouth0": "face_aha_mouth0.webp",
+      "mouth1": "face_aha_mouth1.webp",
+      "mouth2": "face_aha_mouth2.webp",
+      "idle_gif": null,
+      "blink": "blink_aha.webp"
+    },
+    "empathy": {
+      "mouth0": "face_empathy_mouth0.webp",
+      "mouth1": "face_empathy_mouth1.webp",
+      "mouth2": "face_empathy_mouth2.webp",
+      "idle_gif": null,
+      "blink": "blink_empathy.webp"
+    }
+  },
+  "mouth_levels": [
+    0,
+    1,
+    2
+  ],
+  "note": "idle GIF 仅 neutral 一条（480px/64色/呼吸微动）；blink 为独立眨眼静帧，可叠加在任意表情上。",
+  "bg": [
+    237,
+    233,
+    228
+  ]
+}
