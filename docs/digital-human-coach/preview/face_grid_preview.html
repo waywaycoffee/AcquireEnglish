@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>网格数字人 · 动态表情时序预览</title>
+<style>
+  :root { --bg:#EDE9E4; --ink:#2A2038; --line:#d9d2c9; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px; font:14px/1.6 -apple-system,"PingFang SC",sans-serif;
+         background:#faf8f5; color:var(--ink); }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .sub { color:#777; font-size:12px; margin-bottom:18px; }
+  .wrap { display:flex; gap:24px; flex-wrap:wrap; }
+  .stage { position:relative; width:320px; height:320px; border-radius:16px; overflow:hidden;
+           background:var(--bg); box-shadow:0 2px 12px rgba(0,0,0,.08); flex:none; }
+  .stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+               opacity:0; transition-property:opacity; transition-timing-function:ease; }
+  .stage img.on { opacity:1; }
+  .panel { flex:1; min-width:320px; }
+  .row { margin-bottom:12px; }
+  label { display:block; font-size:12px; color:#666; margin-bottom:4px; }
+  button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px;
+           margin:0 6px 6px 0; cursor:pointer; font-size:13px; }
+  button:hover { background:#f2ede6; }
+  button.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  input[type=range] { width:220px; vertical-align:middle; }
+  .readout { font-variant-numeric:tabular-nums; color:#555; font-size:12px; }
+  .note { font-size:12px; color:#777; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); }
+  .fps { font-weight:600; }
+</style>
+</head>
+<body>
+<h1>网格数字人 · 动态表情时序预览</h1>
+<div class="sub">用的是仓库里的真实资产（720×720 webp），切换逻辑与 <code>FaceGridAvatar</code> 一致：整帧替换 + 交叉淡入。</div>
+
+<div class="wrap">
+  <div class="stage" id="stage">
+    <img id="imgA" class="on" alt="">
+    <img id="imgB" alt="">
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <label>角色</label>
+      <select id="char"></select>
+    </div>
+
+    <div class="row">
+      <label>表情（8 种）</label>
+      <div id="exprs"></div>
+    </div>
+
+    <div class="row">
+      <label>口型档</label>
+      <div id="mouths"></div>
+    </div>
+
+    <div class="row">
+      <label>连续说话：每 <b id="ivLab">120</b> ms 换一档（模拟包络）</label>
+      <button id="talk">开始 / 停止</button>
+      <input type="range" id="interval" min="60" max="300" step="10" value="120">
+    </div>
+
+    <div class="row">
+      <label>交叉淡入时长：<b id="fadeLab">100</b> ms（40–150）</label>
+      <input type="range" id="fade" min="40" max="150" step="10" value="100">
+    </div>
+
+    <div class="row">
+      <label>眨眼</label>
+      <button id="blinkOnce">眨一次</button>
+      <button id="blinkAuto">自动眨眼：开</button>
+      <span class="readout">下次 <b id="blinkIn">–</b> s</span>
+    </div>
+
+    <div class="row">
+      <span class="readout">浏览器实测帧率 <b class="fps" id="fps">–</b> fps · 当前路径 <b id="path">–</b></span>
+    </div>
+
+    <div class="note">
+      真机上 Flutter 用 <code>AnimatedSwitcher</code>，本质与这里的两层 opacity 过渡一样。
+      拖动「淡入时长」和「换档间隔」就能直观看出：间隔小于淡入时长时，画面一直在半透明叠加里，会显得糊；
+      间隔远大于淡入时时，会一格一格地跳。这也是网格法最需要调的两个参数。
+    </div>
+  </div>
+</div>
+
+<script>
+const ROOT = '../../../apps/mobile/assets/img/digital_human';
+const CHARS = ['emma','adrian','alexander','arun','finley','ivy','james','leo','luna','mia','miles','nora','olivia','ruby','ryan','sophie'];
+const EXPRS = ['neutral','praise','correct','think','expect','demo','aha','empathy'];
+const MAXLV = { correct:1, empathy:1 };
+
+let charId = 'james';
+let expr = 'neutral';
+let mouth = 0;
+let fadeMs = 100;
+let talking = false;
+let talkingTimer = null;
+let interval = 120;
+let blinkAuto = true;
+let nextBlinkAt = 0;
+let blinking = false;
+let front = 'A';
+
+const imgA = document.getElementById('imgA');
+const imgB = document.getElementById('imgB');
+const stage = document.getElementById('stage');
+
+function assetPath(exprName, mouthLv, blink) {
+  const dir = `${ROOT}/${charId}`;
+  if (blink) return `${dir}/blink_${exprName}.webp`;
+  const cap = Math.min(mouthLv, MAXLV[exprName] ?? 2);
+  return `${dir}/face_${exprName}_mouth${cap}.webp`;
+}
+
+function show(path, ms) {
+  const cur = front === 'A' ? imgA : imgB;
+  const nxt = front === 'A' ? imgB : imgA;
+  nxt.style.transitionDuration = ms + 'ms';
+  nxt.src = path;
+  nxt.classList.add('on');
+  cur.classList.remove('on');
+  front = front === 'A' ? 'B' : 'A';
+  document.getElementById('path').textContent = path.split('/').pop();
+}
+
+function render(ms) {
+  const path = assetPath(expr, mouth, blinking);
+  const cur = front === 'A' ? imgA : imgB;
+  if (cur.src.endsWith(path.split('/').pop())) return;
+  show(path, ms ?? fadeMs);
+}
+
+// 控件
+const sel = document.getElementById('char');
+CHARS.forEach(c => {
+  const o = document.createElement('option');
+  o.value = c; o.textContent = c; sel.appendChild(o);
+});
+sel.value = charId;
+sel.onchange = () => { charId = sel.value; expr = 'neutral'; mouth = 0; resetFront(); };
+
+function resetFront() {
+  imgA.classList.add('on'); imgB.classList.remove('on'); front = 'A';
+  imgA.src = assetPath(expr, mouth, false);
+}
+
+const exprBox = document.getElementById('exprs');
+EXPRS.forEach(e => {
+  const b = document.createElement('button');
+  b.textContent = e; b.dataset.e = e;
+  b.onclick = () => {
+    expr = e; mouth = Math.min(mouth, MAXLV[e] ?? 2);
+    paint(); render();
+  };
+  exprBox.appendChild(b);
+});
+
+const mouthBox = document.getElementById('mouths');
+[0,1,2].forEach(m => {
+  const b = document.createElement('button');
+  b.textContent = m; b.dataset.m = m;
+  b.onclick = () => { mouth = m; paint(); render(); };
+  mouthBox.appendChild(b);
+});
+
+function paint() {
+  [...exprBox.children].forEach(b => b.classList.toggle('active', b.dataset.e === expr));
+  [...mouthBox.children].forEach(b => b.classList.toggle('active', +b.dataset.m === mouth));
+}
+
+document.getElementById('fade').oninput = e => {
+  fadeMs = +e.target.value;
+  document.getElementById('fadeLab').textContent = fadeMs;
+};
+
+document.getElementById('interval').oninput = e => {
+  interval = +e.target.value;
+  document.getElementById('ivLab').textContent = interval;
+  if (talking) { stopTalk(); startTalk(); }
+};
+
+const talkBtn = document.getElementById('talk');
+function startTalk() {
+  talking = true; talkBtn.classList.add('active'); talkBtn.textContent = '停止';
+  const seq = [1,2,1,0,1,2,0,1,2,1,0,1];
+  let i = 0;
+  const tick = () => {
+    mouth = seq[i % seq.length]; i++;
+    paint(); render();
+    talkingTimer = setTimeout(tick, interval + (Math.random()*40 - 20));
+  };
+  tick();
+}
+function stopTalk() {
+  talking = false; talkBtn.classList.remove('active'); talkBtn.textContent = '开始 / 停止';
+  clearTimeout(talkingTimer); talkingTimer = null;
+}
+talkBtn.onclick = () => talking ? stopTalk() : startTalk();
+
+const blinkBtn = document.getElementById('blinkOnce');
+blinkBtn.onclick = () => doBlink();
+const autoBtn = document.getElementById('blinkAuto');
+autoBtn.onclick = () => {
+  blinkAuto = !blinkAuto;
+  autoBtn.textContent = '自动眨眼：' + (blinkAuto ? '开' : '关');
+  if (blinkAuto) scheduleBlink();
+};
+
+function doBlink() {
+  if (blinking) return;
+  blinking = true; render(40);
+  setTimeout(() => { blinking = false; render(40); }, 120);
+}
+
+function scheduleBlink() {
+  const ms = 3500 + Math.random() * 3000;
+  nextBlinkAt = performance.now() + ms;
+}
+scheduleBlink();
+
+// 帧率计
+let frames = 0, last = performance.now();
+function loop(now) {
+  frames++;
+  if (now - last >= 1000) {
+    document.getElementById('fps').textContent = frames;
+    frames = 0; last = now;
+  }
+  if (blinkAuto && !blinking && now >= nextBlinkAt) {
+    doBlink(); scheduleBlink();
+  }
+  const left = Math.max(0, (nextBlinkAt - now) / 1000);
+  document.getElementById('blinkIn').textContent = blinkAuto ? left.toFixed(1) : '–';
+  requestAnimationFrame(loop);
+}
+
+resetFront(); paint(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
