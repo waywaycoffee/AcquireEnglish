@@ -1,0 +1,70 @@
+import 'package:common_learn_english/features/digital_human/domain/phoneme_hint_for_word.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group('phonemesForWord 基本命中', () {
+    test('th 分清真浊', () {
+      expect(phonemesForWord('think'), <String>['/θ/']);
+      expect(phonemesForWord('this'), <String>['/ð/']);
+      expect(phonemesForWord('mother'), <String>['/ð/']);
+    });
+
+    test('sh / ch', () {
+      expect(phonemesForWord('she'), <String>['/ʃ/']);
+      expect(phonemesForWord('chair'), <String>['/tʃ/']);
+      // watch 同时含 tch 与词首 w，两个都该示范
+      expect(phonemesForWord('watch'), <String>['/tʃ/', '/w/']);
+    });
+
+    test('f / v', () {
+      expect(phonemesForWord('phone'), <String>['/f/']);
+      // fish 结尾是 sh，/ʃ/ 视为更该示范的音，排在 /f/ 前面
+      expect(phonemesForWord('fish'), <String>['/ʃ/', '/f/']);
+      expect(phonemesForWord('very'), <String>['/v/']);
+    });
+
+    test('近音 l / r / w', () {
+      expect(phonemesForWord('look'), <String>['/l/']);
+      expect(phonemesForWord('red'), <String>['/r/']);
+      expect(phonemesForWord('we'), <String>['/w/']);
+    });
+
+    test('元音', () {
+      expect(phonemesForWord('cat'), <String>['/æ/']);
+      expect(phonemesForWord('see'), <String>['/iː/']);
+      expect(phonemesForWord('food'), <String>['/f/', '/uː/']);
+    });
+  });
+
+  group('phonemesForWord 反例', () {
+    test('蛋糕不该判成 /æ/', () {
+      expect(phonemesForWord('cake'), isNot(contains('/æ/')));
+    });
+
+    test('car 的 a 受 r 控制', () {
+      expect(phonemesForWord('car'), isNot(contains('/æ/')));
+    });
+
+    test('book 是短 /ʊ/，不该给 /uː/', () {
+      expect(phonemesForWord('book'), isNot(contains('/uː/')));
+    });
+
+    test('无命中返回空', () {
+      expect(phonemesForWord(''), isEmpty);
+      expect(phonemesForWord('123'), isEmpty);
+      expect(phonemesForWord('sky'), isEmpty);
+    });
+  });
+
+  group('phonemesForWord 上限', () {
+    test('最多返回 2 个', () {
+      final List<String> hits = phonemesForWord('shrink');
+      expect(hits.length, lessThanOrEqualTo(2));
+    });
+
+    test('清空标点与大写', () {
+      expect(phonemesForWord('  Think! '), <String>['/θ/']);
+      expect(phonemesForWord("that's"), <String>['/ð/']);
+    });
+  });
+}
