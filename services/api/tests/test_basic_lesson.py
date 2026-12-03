@@ -641,3 +641,60 @@ async def test_en_teacher_basic_lesson_api_has_no_cjk_speech():
         for seg in body["script"]["segments"]:
             assert not basic_lesson._has_cjk(seg.get("narration") or "")
             assert not basic_lesson._has_cjk(seg.get("title") or "")
+
+
+def test_adapt_quiz_express_and_photo_fallback():
+    script = adapt_scenes_to_dh_script(
+        lesson_id="basic_express_1",
+        title="拍照识词课",
+        material_type="word",
+        material_id="photo:cat",
+        scene_list=[
+            {
+                "id": "s1",
+                "type": "lecture",
+                "mic_state": "off",
+                "title": "讲解",
+                "narration": "这是一只猫",
+                "board": ["cat"],
+                "demo_text": "This is a cat.",
+            },
+            {
+                "id": "s2",
+                "type": "quiz_express",
+                "mic_state": "on",
+                "title": "用自己的话说",
+                "narration": "可以说英语，不会的用中文",
+                "board": ["试试说英语"],
+                "question": {
+                    "prompt": "用自己的话说",
+                    "reference": "",
+                    "score_mode": "express",
+                    "quiz_type": "express",
+                    "pass_score": 0,
+                },
+            },
+        ],
+        words=["cat"],
+        source="test",
+        explain_style="zh_teacher",
+    )
+    kinds = [s["kind"] for s in script["segments"]]
+    assert "express" in kinds
+    express = next(s for s in script["segments"] if s["kind"] == "express")
+    assert express["mic_state"] == "on"
+    assert express["question"]["score_mode"] == "express"
+    assert express["question"]["quiz_type"] == "express"
+
+    scenes = basic_lesson._fallback_scenes(
+        material_type="word",
+        material_id="photo:cat+tree",
+        words=["cat", "tree"],
+        explain_style="zh_teacher",
+    )
+    types = [str(s.get("type")) for s in scenes]
+    assert "quiz_express" in types
+    express_scene = next(s for s in scenes if s.get("type") == "quiz_express")
+    assert "不地道" in express_scene["narration"] or "中文" in express_scene["narration"]
+    assert express_scene["question"]["score_mode"] == "express"
+
