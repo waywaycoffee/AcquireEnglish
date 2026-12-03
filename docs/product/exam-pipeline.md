@@ -156,7 +156,7 @@ PDF/图片
 | 状态 | 含义 | 后续 |
 | --- | --- | --- |
 | `ok` | 文本层可读，原件已上传 | 拆卷结果进 `pending` 抽检 |
-| `needs_ocr` | 扫描件，文本层为空 | 走 MinerU / PaddleOCR，再重跑拆卷 |
+| `needs_ocr` | 扫描件且 OCR 关闭/失败/未返回文本 | 配置 DASHSCOPE 或 `allow_ocr=true` 重跑 |
 | `error` | 下载失败、文件超限、解析异常 | 看 `issues`，修目录或权限后重试 |
 
 OSS 键：
@@ -167,7 +167,7 @@ exam/{exam_type}/{year}/audio/{hash8}-{文件名}.mp3
 exam/{exam_type}/{year}/bank/{卷名}-{hash8}.jsonl
 ```
 
-边界：单文件 ≤300MB；每批 ≤20 份；`folder_path` 禁止 `..`；OSS 未配置时仍下载并提取文本，只在 `issues` 里提示，不假装上传成功。扫描件不伪造文本，直接标 `needs_ocr`。
+边界：单文件 ≤300MB；每批 ≤20 份；`folder_path` 禁止 `..`；OSS 未配置时仍下载并提取文本，只在 `issues` 里提示，不假装上传成功。
 
 配套模块：`services/api/app/services/exam_ingest.py`、`app/routers/netdisk_exam.py`、`shared/exam_decompose.py`；OpenList 新增 `download_bytes`。
 
@@ -177,3 +177,12 @@ exam/{exam_type}/{year}/bank/{卷名}-{hash8}.jsonl
 - 音频默认接受 `.mp3/.m4a/.wav/.aac`；传 `audio_format=mp3` 时只认 `.mp3`。
 - 只处理 `folder_path` 之下的文件，不会把整个网盘同步到 OSS；目录递归有上限（800 条、`max_depth` 默认 4），建议把 `folder_path` 指到试卷目录本身，而不是网盘根目录。
 - 上传只在 `import` 时发生，`scan` 只列元数据，零流量。
+
+### 扫描件 OCR
+
+- 先走 PDF 文字层；文字层为空或过短（阈值：总字符 < max(200, 页数×60)）才触发 OCR，文字版 PDF 不产生 OCR 费用。
+- 实现：`pymupdf` 按页渲染 PNG（默认 150 DPI）→ DashScope 兼容接口逐页转写（并发 3）→ 按页序拼接。任一页失败整份停止，不拼接残缺文本。
+- 模型：`EXAM_OCR_MODEL`，默认 `qwen-vl-ocr-latest`；若模型不可用自动回退 `qwen3-vl-plus`（也可用 `settings.scene_vl_model` 改）。
+- 上限：`EXAM_OCR_MAX_PAGES` 默认 30 页、最大 60；`EXAM_OCR_DPI` 默认 150。超页会在 `issues` 报“OCR 页数达到上限”。
+- 开关：`import` 参数 `allow_ocr`（默认 true）。OCR 失败或未配 `DASHSCOPE_API_KEY` 时状态保持 `needs_ocr`，并在 `issues` 写明原因。
+- 结果字段：`ocr_used=true`、`ocr_pages`、`ocr_engine`；清洗与拆卷沿用同一套 `exam_text` / `exam_decompose`，OCR 文本不再二次改写。

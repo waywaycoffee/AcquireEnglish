@@ -212,6 +212,7 @@ async def import_papers(
     exam_type: str | None = None,
     year: str | None = None,
     decompose: bool = True,
+    allow_ocr: bool = True,
     limit: int = 5,
     offset: int = 0,
 ) -> dict[str, Any]:
@@ -231,8 +232,28 @@ async def import_papers(
             extracted = extract_pdf_text(pdf_bytes)
             item.update(pages=extracted['pages'], chars=extracted['chars'])
             if extracted['needs_ocr']:
-                item['status'] = 'needs_ocr'
-                item['issues'].append('PDF 文本层为空，需要 MinerU / PaddleOCR')
+                item['needs_ocr'] = True
+                if allow_ocr:
+                    try:
+                        from app.services.exam_ocr import ocr_pdf
+                        ocr = await ocr_pdf(pdf_bytes)
+                        if ocr.get('text'):
+                            extracted['text'] = ocr['text']
+                            item['status'] = 'ok'
+                            item['ocr_used'] = True
+                            item['ocr_pages'] = ocr.get('ocr_pages', 0)
+                            item['ocr_engine'] = ocr.get('engine', '')
+                            if ocr.get('truncated'):
+                                item['issues'].append('OCR 页数达到上限，后续页未转写')
+                        else:
+                            item['status'] = 'needs_ocr'
+                            item['issues'].append('OCR 未返回文本，需人工复核或换引擎')
+                    except Exception as exc:  # noqa: BLE001
+                        item['status'] = 'needs_ocr'
+                        item['issues'].append(f'OCR 失败:{exc}')
+                else:
+                    item['status'] = 'needs_ocr'
+                    item['issues'].append('已关闭 OCR，扫描件未转写')
 
             stem = safe_name(group['pdf_name'])
             suffix = PurePosixPath(group['pdf_name']).suffix.lower() or '.pdf'
@@ -264,6 +285,7 @@ async def import_papers(
             item['audios'] = audios
 
             cleaned = exam_text.clean_text(extracted['text']) if extracted['text'] else ''
+            item['chars'] = len(extracted['text'] or '')
             item['cleaned_chars'] = len(cleaned)
 
             if decompose and cleaned and item['status'] == 'ok':

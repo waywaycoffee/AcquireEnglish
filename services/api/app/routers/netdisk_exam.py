@@ -39,6 +39,7 @@ class ExamImportIn(ExamScanIn):
     exam_type: str | None = Field(default=None, max_length=32)
     year: str | None = Field(default=None, max_length=16)
     decompose: bool = True
+    allow_ocr: bool = Field(default=True, description="扫描件是否自动 OCR")
     limit: int = Field(default=5, ge=1, le=20)
     offset: int = Field(default=0, ge=0)
 
@@ -123,6 +124,7 @@ async def import_exam_folder(
         exam_type=payload.exam_type,
         year=payload.year,
         decompose=payload.decompose,
+        allow_ocr=payload.allow_ocr,
         limit=payload.limit,
         offset=payload.offset,
     )

@@ -108,7 +108,7 @@ def test_import_papers_reports_scanned_pdf_as_needs_ocr(monkeypatch, tmp_path):
     client = FakeClient({'/root/scan.pdf': _pdf_bytes()})
     groups = [{'folder': '/root', 'pdf_name': 'scan.pdf', 'pdf_path': '/root/scan.pdf',
                'audio_paths': [], 'exam_type': '未分类', 'year': 'unknown'}]
-    result = asyncio.run(exam_ingest.import_papers(client, groups, decompose=False, limit=1))
+    result = asyncio.run(exam_ingest.import_papers(client, groups, decompose=False, allow_ocr=False, limit=1))
     assert result['items'][0]['status'] == 'needs_ocr'
     assert result['needs_ocr'] == 1
 
