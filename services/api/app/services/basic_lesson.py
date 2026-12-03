@@ -113,6 +113,8 @@ _PROMPT_ZH = """你是爱快英语「每天一节课」伴学的课件编排器�
 5. 场景依次完成引入 → 语法点 →（拍照识物时插入「用自己的话说」）→ 跟读 → 四选一 → 中译英 → 小结。title 只能是短钩子（中文 ≤12 字）。旁白用简洁中文（可夹英文词/例句）。quiz_express 旁白必须明确：可试着说英语、说得不地道没关系、不会的部分可用中文、老师会纠正并给地道英文；question.score_mode=express。
 6. 整课 title 精简（≤16 字）。target_words 里每个词都要出现，禁止只围着第一个词讲。
 7. quiz_spoken 的 reference 必须是学员要说的英文；quiz_choice 必须给 choices（4 个选项）与 correct_index（0–3），question.score_mode=choice；quiz_translate 的 prompt 为中文提示，reference 为标准英文译文，score_mode=translate。
+7b. quiz_choice：narration/demo_text 不得念出或写出正确答案；demo_text 只放焦点词（如 pot），choices 才是选项；旁白只说「请选择」类指令。
+7c. quiz_translate：board 第一行必须是要译的中文原句；prompt 用「请把「…」译成英文」；demo_text 可放标准英文但上课时不得自动朗读示范句；禁止在旁白里先念出英文答案。
 8. 额外提供 vocab（生词+中文 gloss）与 notes（含至少一条语法笔记）。
 
 # 输出格式
@@ -175,14 +177,14 @@ _PROMPT_ZH = """你是爱快英语「每天一节课」伴学的课件编排器�
       "type": "quiz_translate",
       "mic_state": "off",
       "title": "中译英",
-      "narration": "把中文译成英文。",
-      "board": ["中译英"],
+      "narration": "请把板书上的中文译成英文，本关不用开口。",
+      "board": ["我想要一杯拿铁", "中译英"],
       "demo_text": "I'd like a latte, please.",
       "question": {{
         "prompt": "请把「我想要一杯拿铁」译成英文",
         "reference": "I'd like a latte, please.",
         "score_mode": "translate",
-        "pass_score": 70,
+        "pass_score": 85,
         "quiz_type": "translate"
       }}
     }}
@@ -200,7 +202,7 @@ _PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure for
 4. Must include: at least 1 grammar lecture (board states the grammar point), 1 quiz_spoken, 1 quiz_choice (4 options + correct_index), 1 quiz_translate. For photo vocabulary lessons, also include 1 quiz_express.
 5. Flow: introduce -> grammar -> (photo: free expression) -> shadow -> multiple choice -> translate -> summary. Titles are short hooks (<=6 English words). quiz_express narration must invite trying English, say awkward is fine, Chinese OK for gaps, teacher will rewrite idiomatically; question.score_mode=express.
 6. Lesson title short (<=8 words). Narration/title/goal/board/question.prompt English-only except vocab[].gloss; quiz_translate prompt may include Chinese source text.
-7. Cover EVERY target_words item. quiz_spoken reference must be exact English to say. quiz_choice needs choices[4] + correct_index + score_mode=choice. quiz_translate prompt is Chinese, reference is English, score_mode=translate.
+7. Cover EVERY target_words item. quiz_spoken reference must be exact English to say. quiz_choice needs choices[4] + correct_index + score_mode=choice; narration/demo_text must NOT reveal the correct option (demo_text = focus word only). quiz_translate prompt is Chinese (board[0] = Chinese source), reference is English, score_mode=translate; do not speak the English answer in narration.
 8. Also provide vocab and notes (include at least one grammar tip).
 
 # Output shape
@@ -263,14 +265,14 @@ _PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure for
       "type": "quiz_translate",
       "mic_state": "off",
       "title": "Translate",
-      "narration": "Translate the Chinese into English.",
-      "board": ["CN -> EN"],
+      "narration": "Translate the Chinese on the board. No speaking needed.",
+      "board": ["我面前有一棵大树", "CN -> EN"],
       "demo_text": "There is a big tree in front of me.",
       "question": {{
         "prompt": "把「我面前有一棵大树」译成英文",
         "reference": "There is a big tree in front of me.",
         "score_mode": "translate",
-        "pass_score": 70,
+        "pass_score": 85,
         "quiz_type": "translate"
       }}
     }}
@@ -568,7 +570,7 @@ def adapt_scenes_to_dh_script(
                     "prompt": prompt or open_prompt,
                     "reference": reference or demo_text,
                     "score_mode": score_mode,
-                    "pass_score": int(q_raw.get("pass_score") or (100 if score_mode == "choice" else 80)),
+                    "pass_score": int(q_raw.get("pass_score") or (100 if score_mode == "choice" else (85 if score_mode == "translate" else 80))),
                     "quiz_type": quiz_type,
                 }
                 if choices:
@@ -882,14 +884,14 @@ def _fallback_scenes(
                 "type": "quiz_translate",
                 "mic_state": "off",
                 "title": "Translate",
-                "narration": "Translate the Chinese into English.",
-                "board": ["CN -> EN"],
+                "narration": "Translate the Chinese on the board. No speaking needed.",
+                "board": [f"今天我练习了{focus}", "CN -> EN"],
                 "demo_text": example,
                 "question": {
-                    "prompt": f"把「今天我练习了 {focus}」译成英文",
+                    "prompt": f"把「今天我练习了{focus}」译成英文",
                     "reference": f"Today I practiced {focus}.",
                     "score_mode": "translate",
-                    "pass_score": 70,
+                    "pass_score": 85,
                     "quiz_type": "translate",
                 },
             },
@@ -978,14 +980,14 @@ def _fallback_scenes(
             "type": "quiz_translate",
             "mic_state": "off",
             "title": "中译英",
-            "narration": "把中文句子译成英文。",
-            "board": ["中译英"],
+            "narration": "请把板书上的中文译成英文，本关不用开口。",
+            "board": [f"今天我练习了{focus}", "中译英"],
             "demo_text": f"Today I practiced {focus}.",
             "question": {
                 "prompt": f"请把「今天我练习了{focus}」译成英文",
                 "reference": f"Today I practiced {focus}.",
                 "score_mode": "translate",
-                "pass_score": 70,
+                "pass_score": 85,
                 "quiz_type": "translate",
             },
         },

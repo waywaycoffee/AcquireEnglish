@@ -926,6 +926,15 @@ class _PronunciationAssessmentDialogState
             loading: _assessing,
             onPressed: canScore ? () => unawaited(_score()) : null,
           )
+        else if (_result != null && !widget.autoCloseOnScore)
+          _GradientShadowingButton(
+            key: const ValueKey<String>('pronunciation-continue'),
+            label: '完成并继续',
+            icon: Icons.check_circle_outline_rounded,
+            onPressed: _assessing
+                ? null
+                : () => Navigator.of(context).pop(_result),
+          )
         else
           _GradientShadowingButton(
             key: const ValueKey<String>('pronunciation-record-start'),
@@ -934,6 +943,19 @@ class _PronunciationAssessmentDialogState
             onPressed:
                 canRecord ? () => unawaited(_startRecording()) : null,
           ),
+        if (_result != null && !widget.autoCloseOnScore) ...<Widget>[
+          const SizedBox(height: 10),
+          TextButton(
+            onPressed: canRecord ? () => unawaited(_startRecording()) : null,
+            child: Text(
+              '重新录制',
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
         if (_recordingPath != null && !_recordingActive) ...<Widget>[
           const SizedBox(height: 10),
           Wrap(

@@ -443,3 +443,58 @@ String? extractIdiomaticEnLine(String reply) {
   }
   return line.replaceAll(RegExp(r'^["“]|["”]$'), '').trim();
 }
+
+/// Photo-grounded rewrite fallback — never the generic "I can see it in the photo."
+String photoGroundedFallbackLine(List<String> words) {
+  final String focus = words
+      .map((String w) => w.trim())
+      .where((String w) => w.isNotEmpty)
+      .map((String w) {
+        final Match? m =
+            RegExp(r"([A-Za-z][A-Za-z'-]{1,24})").firstMatch(w);
+        return (m?.group(1) ?? w).toLowerCase();
+      })
+      .where((String w) => w.isNotEmpty)
+      .take(1)
+      .join();
+  if (focus.isEmpty) {
+    return 'I can see something in the photo.';
+  }
+  final String article = RegExp(r'^[aeiou]', caseSensitive: false).hasMatch(focus)
+      ? 'an'
+      : 'a';
+  return 'This is $article $focus.';
+}
+
+/// Chinese source the learner must translate — from 「…」 / "…" / prompt body.
+String extractTranslateSourceCn({
+  required String prompt,
+  List<String> board = const <String>[],
+}) {
+  final String p = prompt.trim();
+  for (final RegExp re in <RegExp>[
+    RegExp(r'「([^」]{2,80})」'),
+    RegExp(r'“([^”]{2,80})”'),
+    RegExp(r'"([^"]{2,80})"'),
+    RegExp(r'把(.+?)译成'),
+  ]) {
+    final Match? m = re.firstMatch(p);
+    final String? hit = m?.group(1)?.trim();
+    if (hit != null && hit.isNotEmpty) {
+      return hit;
+    }
+  }
+  for (final String line in board) {
+    final String t = line.trim();
+    if (t.isEmpty) continue;
+    if (RegExp(r'[\u4e00-\u9fff]').hasMatch(t) &&
+        !t.toLowerCase().startsWith('cn') &&
+        !t.contains('中译英') &&
+        !t.contains('跟读')) {
+      return t
+          .replaceFirst(RegExp(r'^(请翻译|翻译|中文)[:：\s]*'), '')
+          .trim();
+    }
+  }
+  return p;
+}

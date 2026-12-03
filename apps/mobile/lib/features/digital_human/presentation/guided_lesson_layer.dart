@@ -119,8 +119,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   CoachAnimationTimeline? _mouthTimeline;
   DateTime? _mouthClockStart;
   Timer? _mouthTicker;
+  Timer? _mouthStartFallback;
   String? _mouthSpeechText;
   bool _mouthRebased = false;
+  bool _mouthAwaitingAudio = false;
   int _speakGen = 0;
 
   /// One-shot celebrate / encourage after follow-read scoring.
@@ -170,6 +172,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   @override
   void dispose() {
     _mouthTicker?.cancel();
+    _mouthStartFallback?.cancel();
     _scoreReactionTimer?.cancel();
     _pulse.dispose();
     _duplexInput.dispose();
@@ -177,6 +180,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   }
 
   /// Drive open/wide/rounded mouth beats while TTS speaks (~5 fps GIF).
+  ///
+  /// Clock arms only when audio actually starts — cloud URL resolve can take
+  /// seconds; running the estimate during silence finishes the mouth early.
   void _beginDigitalMouth(String text, {Duration? estimated}) {
     final String speak = text.trim();
     if (speak.isEmpty) return;
@@ -186,9 +192,25 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     _mouthTimeline = CoachAnimationTimeline.estimate(speak, dur);
     _mouthSpeechText = speak;
     _mouthRebased = false;
+    _mouthAwaitingAudio = true;
+    _mouthClockStart = null;
+    _mouthTicker?.cancel();
+    _mouthStartFallback?.cancel();
+    setState(() => _coachMouth = CoachViseme.open);
+    // Device TTS may never emit duration — start estimated beats shortly.
+    _mouthStartFallback = Timer(const Duration(milliseconds: 280), () {
+      if (!mounted || !_mouthAwaitingAudio) return;
+      _armDigitalMouthClock();
+    });
+  }
+
+  void _armDigitalMouthClock() {
+    if (!mounted || _mouthTimeline == null) return;
+    _mouthAwaitingAudio = false;
+    _mouthStartFallback?.cancel();
+    _mouthStartFallback = null;
     _mouthClockStart = DateTime.now();
     _mouthTicker?.cancel();
-    setState(() => _coachMouth = CoachViseme.open);
     // 80ms 一拍：音节内部的短闭口（约 100ms）至少要跨过一拍才看得见。
     _mouthTicker = Timer.periodic(const Duration(milliseconds: 80), (_) {
       if (!mounted || _mouthTimeline == null || _mouthClockStart == null) {
@@ -198,7 +220,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         DateTime.now().difference(_mouthClockStart!),
         playing: true,
       );
-      // 词尾的短闭口是断句的自然 cue，照原样给出去；端上再做 100ms 最短停留。
       if (next != _coachMouth) {
         setState(() => _coachMouth = next);
       }
@@ -206,6 +227,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   }
 
   void _onTtsWordProgress(String text, int start, int end, String word) {
+    if (_mouthAwaitingAudio) {
+      _armDigitalMouthClock();
+    }
     final CoachAnimationTimeline? tl = _mouthTimeline;
     final DateTime? clock = _mouthClockStart;
     if (tl == null || clock == null) {
@@ -229,10 +253,13 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     }
     _mouthRebased = true;
     _mouthTimeline = CoachAnimationTimeline.estimate(text, audioDuration);
-    _mouthClockStart = DateTime.now();
+    _armDigitalMouthClock();
   }
 
   void _onAudioPosition(Duration pos) {
+    if (_mouthAwaitingAudio && pos > Duration.zero) {
+      _armDigitalMouthClock();
+    }
     final CoachAnimationTimeline? tl = _mouthTimeline;
     final DateTime? clock = _mouthClockStart;
     if (tl == null || clock == null || pos <= Duration.zero) {
@@ -248,10 +275,13 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   void _endDigitalMouth() {
     _mouthTicker?.cancel();
     _mouthTicker = null;
+    _mouthStartFallback?.cancel();
+    _mouthStartFallback = null;
     _mouthTimeline = null;
     _mouthClockStart = null;
     _mouthSpeechText = null;
     _mouthRebased = false;
+    _mouthAwaitingAudio = false;
     if (!mounted) {
       _coachMouth = CoachViseme.closed;
       return;
@@ -327,7 +357,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                     'English-only teacher narration, board, and prompts.')
             : context,
         forceRegenerate: false,
-        withTts: true,
+        // Skip pregen CosyVoice at boot — cold synth was ~10s before first speak.
+        withTts: false,
         startSession: false,
         explainStyle: style.storageValue,
       );
@@ -462,12 +493,34 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   bool get _englishOnlyTeacher =>
       !ref.read(coachExplainStyleProvider).speaksChinese;
 
-  String _coachFeedbackLine(double score, {bool? passed}) {
+  String _coachFeedbackLine(
+    double score, {
+    bool? passed,
+    String channel = 'speech',
+  }) {
     final bool en = _englishOnlyTeacher;
+    if (channel == 'choice') {
+      if (passed == true) {
+        return en ? 'Correct — nice pick. Let’s keep going.' : '选对了，我们继续。';
+      }
+      return en
+          ? 'Not this one — check the options and try again next time.'
+          : '这次没选对，记住正确选项，我们继续。';
+    }
+    if (channel == 'translate') {
+      if (passed == true) {
+        return en
+            ? 'Solid translation — let’s move on.'
+            : '译文到位，我们继续下一段。';
+      }
+      return en
+          ? 'Close — compare with the model English and try again next time.'
+          : '还差一点，对照标准译文再记一下，我们继续。';
+    }
     if (passed == true || score >= 85) {
       return en
           ? 'That sounded natural — nice work! Let’s keep going.'
-          : '老师听到了，说得很自然，我们继续下一段。';
+          : '说得很自然，我们继续下一段。';
     }
     if (score >= 70) {
       return en
@@ -552,6 +605,14 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   bool _shouldAutoSpeakDemo(DhSegment seg) {
     final String demo = seg.demoText.trim();
     if (demo.isEmpty) return false;
+    final DhQuestion? q = seg.question;
+    // Choice / translate / express: never voice the answer or model sentence.
+    if (seg.isExpressTurn ||
+        (q?.isChoice ?? false) ||
+        (q?.isTranslate ?? false) ||
+        (q?.isExpress ?? false)) {
+      return false;
+    }
     final String narration = seg.narration.trim();
     final bool promised = narration.contains('示范') ||
         narration.contains('听我先') ||
@@ -586,11 +647,31 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   Future<void> _speakNarration({bool chain = true}) async {
     final DhSegment? seg = _current;
     if (seg == null) return;
-    final String spoken = seg.narration.trim().isNotEmpty
+    final DhQuestion? q = seg.question;
+    String spoken = seg.narration.trim().isNotEmpty
         ? seg.narration.trim()
-        : (seg.question?.prompt.trim().isNotEmpty ?? false)
-            ? seg.question!.prompt.trim()
+        : (q?.prompt.trim().isNotEmpty ?? false)
+            ? q!.prompt.trim()
             : seg.demoText.trim();
+    // Choice / translate: do not voice the model English answer buried in
+    // narration or demo_text (e.g. "This is a big pot…").
+    if ((q?.isChoice ?? false) || (q?.isTranslate ?? false)) {
+      final String demo = seg.demoText.trim();
+      if (demo.isNotEmpty) {
+        spoken = spoken.replaceAll(demo, '').trim();
+      }
+      final bool looksLikeEnglishAnswer = RegExp(r'^[A-Za-z]').hasMatch(spoken) &&
+          spoken.split(RegExp(r'\s+')).length >= 4;
+      if (spoken.isEmpty || looksLikeEnglishAnswer) {
+        spoken = (q?.isTranslate ?? false)
+            ? (_englishOnlyTeacher
+                ? 'Translate the Chinese on the board.'
+                : '请把板书上的中文译成英文，本关不用开口。')
+            : (_englishOnlyTeacher
+                ? 'Choose the best option.'
+                : '请看选项，选出正确答案。本关不用开口。');
+      }
+    }
     if (spoken.isEmpty || _speaking) return;
     try {
       // Lecture/summary: prefer pregenerated OSS audio on demo_audio_url.
@@ -680,8 +761,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   Future<void> _presentPracticeScore({
     required double score,
     required bool passed,
+    String channel = 'speech',
   }) async {
-    final String line = _coachFeedbackLine(score, passed: passed);
+    final String line =
+        _coachFeedbackLine(score, passed: passed, channel: channel);
     final CoachMotion reaction = coachFollowReadReactionForScore(
       score: score,
       passed: passed,
@@ -722,49 +805,129 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       return;
     }
     final int correct = (q.correctIndex ?? 0).clamp(0, choices.length - 1);
+    final String focusWord = () {
+      for (final String line in seg.board) {
+        final Match? m =
+            RegExp(r"([A-Za-z][A-Za-z'-]{1,24})").firstMatch(line);
+        if (m != null) return m.group(1)!;
+      }
+      final Match? fromDemo =
+          RegExp(r"([A-Za-z][A-Za-z'-]{1,24})").firstMatch(seg.demoText);
+      return fromDemo?.group(1) ?? '';
+    }();
     final int? picked = await showModalBottomSheet<int>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: CompanionCourseTokens.cardSolid,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (BuildContext ctx) {
         return SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
+                Center(
+                  child: Container(
+                    width: 42,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: CompanionCourseTokens.muted.withValues(alpha: 0.35),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  _englishOnlyTeacher ? 'Choose one' : '选 · 四选一',
+                  style: const TextStyle(
+                    color: CompanionCourseTokens.muted,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                  ),
+                ),
+                if (focusWord.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 8),
+                  Text(
+                    focusWord,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: CompanionCourseTokens.star,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 32,
+                      height: 1.1,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 10),
                 Text(
                   q.prompt.isNotEmpty
                       ? q.prompt
-                      : (_englishOnlyTeacher ? 'Choose one' : '四选一'),
+                      : (_englishOnlyTeacher
+                          ? 'Pick the best option'
+                          : '选出最贴近的一项'),
                   style: const TextStyle(
                     color: CompanionCourseTokens.text,
                     fontWeight: FontWeight.w800,
-                    fontSize: 16,
+                    fontSize: 15,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 14),
                 for (int i = 0; i < choices.length; i++) ...<Widget>[
-                  OutlinedButton(
-                    onPressed: () => Navigator.of(ctx).pop(i),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: CompanionCourseTokens.text,
-                      side: BorderSide(
-                        color: CompanionCourseTokens.cyan.withValues(alpha: 0.7),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 12,
-                        horizontal: 12,
-                      ),
-                    ),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        '${String.fromCharCode(65 + i)}. ${choices[i]}',
-                        style: const TextStyle(fontWeight: FontWeight.w700),
+                  Material(
+                    color: CompanionCourseTokens.pill,
+                    borderRadius: BorderRadius.circular(16),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () => Navigator.of(ctx).pop(i),
+                      child: Container(
+                        padding: const EdgeInsets.fromLTRB(12, 14, 14, 14),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: CompanionCourseTokens.cyan
+                                .withValues(alpha: 0.35),
+                          ),
+                        ),
+                        child: Row(
+                          children: <Widget>[
+                            Container(
+                              width: 28,
+                              height: 28,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: CompanionCourseTokens.cardSolid,
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: CompanionCourseTokens.mintCta
+                                      .withValues(alpha: 0.7),
+                                ),
+                              ),
+                              child: Text(
+                                String.fromCharCode(65 + i),
+                                style: const TextStyle(
+                                  color: CompanionCourseTokens.mintCta,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                choices[i],
+                                style: const TextStyle(
+                                  color: CompanionCourseTokens.text,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 15,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -784,17 +947,25 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       return;
     }
     final bool passed = picked == correct;
-    await _presentPracticeScore(score: passed ? 100 : 40, passed: passed);
+    await _presentPracticeScore(
+      score: passed ? 100 : 40,
+      passed: passed,
+      channel: 'choice',
+    );
   }
 
   Future<void> _onTranslateQuiz(DhSegment seg, DhQuestion q) async {
     final TextEditingController controller = TextEditingController();
+    final String sourceCn = extractTranslateSourceCn(
+      prompt: q.prompt,
+      board: seg.board,
+    );
     final String? answer = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
       backgroundColor: CompanionCourseTokens.cardSolid,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (BuildContext ctx) {
         return Padding(
@@ -809,18 +980,55 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               Text(
-                q.prompt.isNotEmpty
-                    ? q.prompt
-                    : (_englishOnlyTeacher
-                        ? 'Translate into English'
-                        : '中译英'),
+                _englishOnlyTeacher ? 'Translate into English' : '中译英',
                 style: const TextStyle(
-                  color: CompanionCourseTokens.text,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 16,
+                  color: CompanionCourseTokens.muted,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
                 ),
               ),
               const SizedBox(height: 10),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(14, 16, 14, 16),
+                decoration: BoxDecoration(
+                  color: CompanionCourseTokens.pill,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: CompanionCourseTokens.star.withValues(alpha: 0.55),
+                    width: 1.4,
+                  ),
+                ),
+                child: Text(
+                  sourceCn.isNotEmpty
+                      ? sourceCn
+                      : (q.prompt.isNotEmpty
+                          ? q.prompt
+                          : (_englishOnlyTeacher
+                              ? 'Translate this sentence'
+                              : '请翻译下面的中文')),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: CompanionCourseTokens.star,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 26,
+                    height: 1.25,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                _englishOnlyTeacher
+                    ? 'Type the English below — do not copy any example aloud.'
+                    : '把上面的中文译成英文（本关不需要开口）',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: CompanionCourseTokens.muted,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                ),
+              ),
+              const SizedBox(height: 12),
               TextField(
                 controller: controller,
                 autofocus: true,
@@ -870,19 +1078,33 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         .replaceAll(RegExp(r'[^a-z0-9\s]'), ' ')
         .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
-    double score = 40;
+    double score = 30;
     if (normalized == reference && reference.isNotEmpty) {
       score = 100;
     } else if (reference.isNotEmpty) {
-      final Set<String> refWords = reference.split(' ').toSet();
+      final List<String> refWords = reference
+          .split(' ')
+          .where((String w) => w.length > 1)
+          .toList(growable: false);
       final Set<String> ansWords = normalized.split(' ').toSet();
       if (refWords.isNotEmpty) {
         final int hit = refWords.where(ansWords.contains).length;
-        score = (40 + (60.0 * hit / refWords.length)).clamp(40, 98);
+        final double coverage = hit / refWords.length;
+        // Require nearly all content words — partial overlap must not pass.
+        score = (30 + (70.0 * coverage)).clamp(30, 98);
+        if (coverage < 0.85 || hit < refWords.length) {
+          score = score.clamp(30, 69);
+        }
       }
     }
-    final bool passed = score >= (q.passScore);
-    await _presentPracticeScore(score: score, passed: passed);
+    final int gate = q.passScore > 0 ? q.passScore : 85;
+    final bool passed = score >= gate &&
+        (normalized == reference || score >= 90);
+    await _presentPracticeScore(
+      score: score,
+      passed: passed,
+      channel: 'translate',
+    );
   }
 
   Future<void> _onExpressPractice(DhSegment seg) async {
@@ -950,22 +1172,18 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     if (!mounted) {
       return;
     }
+    final String groundedFallback = photoGroundedFallbackLine(widget.words);
     if (coachReply.isEmpty) {
       coachReply = chinese
-          ? '你敢开口就很好。可以这样说：I can see it in the photo.'
-          : 'Nice try. You can say: I can see it in the photo.';
-      idiomatic = idiomatic.isEmpty
-          ? 'I can see it in the photo.'
-          : idiomatic;
+          ? '你敢开口就很好。可以这样说：$groundedFallback'
+          : 'Nice try. You can say: $groundedFallback';
+      idiomatic = idiomatic.isEmpty ? groundedFallback : idiomatic;
       if (!coachReply.contains('EN:')) {
         coachReply = '$coachReply\nEN: $idiomatic';
       }
     }
     if (idiomatic.isEmpty) {
-      idiomatic = extractIdiomaticEnLine(coachReply) ??
-          (chinese
-              ? 'I can see it in the photo.'
-              : 'I can see it in the photo.');
+      idiomatic = extractIdiomaticEnLine(coachReply) ?? groundedFallback;
     }
     // Rewrite board + convert this node into a shadow turn so CTA becomes
     // "跟读地道说法" (not another free-expression sheet).
@@ -1086,7 +1304,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         context,
         target: assessmentTarget,
         episodeId: 'dh:${_script?.scriptId ?? ''}:$nodeId:$episodeSuffix',
-        autoCloseOnScore: true,
+        // Keep the full score card visible until the learner taps continue.
+        autoCloseOnScore: false,
       );
       if (!mounted) {
         return;
@@ -1107,15 +1326,24 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         return;
       }
       _playScoreReaction(passed: false);
+      final List<String> weak = result.weakWords.take(3).toList(growable: false);
+      final String weakHint = weak.isEmpty
+          ? speakTarget
+          : weak.join(', ');
       final String retryLine = _englishOnlyTeacher
-          ? 'Almost — listen again, then shadow the same line.'
-          : '还差一点。再听老师读一遍，然后跟读同一句，读对再继续。';
+          ? 'Almost — say these again carefully: $weakHint'
+          : '还差一点。请把读错的再念一遍：$weakHint';
       setState(() {
         _lastScoreLabel = retryLine;
         _scoreReaction = CoachMotion.encouraging;
       });
       try {
         await _speakUtterance(retryLine);
+        if (weak.isNotEmpty) {
+          await _speakUtterance(weak.join('. '));
+        } else {
+          await _speakUtterance(speakTarget);
+        }
       } catch (_) {}
       // Loop: demo + assess again until pass.
     }
@@ -1170,33 +1398,13 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       return;
     }
 
-    final PronunciationAssessmentResult? result =
-        await showPronunciationAssessmentDialog(
-      context,
-      target: PronunciationAssessmentTarget.wordOnly(target),
-      episodeId: 'dh:${_script?.scriptId ?? ''}:${seg.nodeId}',
-      autoCloseOnScore: true,
+    // Spoken shadow: keep the full score card open, and retry until pass so
+    // misread words (e.g. stove) are caught instead of auto-advancing.
+    await _shadowUntilPassed(
+      target: target,
+      passScore: q?.passScore ?? 80,
+      episodeSuffix: 'spoken',
     );
-    if (!mounted) return;
-    if (result == null) {
-      if (_state == DhGuideState.asking) {
-        setState(() => _state = DhGuideState.explaining);
-      }
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _englishOnlyTeacher
-                ? 'No score yet — try reading again.'
-                : '这次没有拿到评分，请再跟读一次。',
-          ),
-          backgroundColor: CompanionCourseTokens.cardSolid,
-        ),
-      );
-      return;
-    }
-    final double score = result.suggestedScore ?? result.accuracy ?? 0;
-    final bool passed = score >= (q?.passScore ?? 80);
-    await _presentPracticeScore(score: score, passed: passed);
   }
 
   Future<void> _onDuplexSubmit() async {
@@ -1230,9 +1438,50 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     }
     if (action == 'repeat') {
       setState(() => _pullbackHint = '好，继续听当前示范句。');
+      unawaited(_speakDemo());
       return;
     }
-    setState(() => _pullbackHint = '已记下你的问题，讲解结束后可去随时问伴读深挖。');
+    // answer / default: actually reply (e.g. 「什么是 stove」).
+    setState(() {
+      _pullbackHint = _englishOnlyTeacher ? 'Answering…' : '老师正在回答…';
+      _scoreReaction = CoachMotion.thinking;
+    });
+    String reply = (classified['reply'] ?? '').trim();
+    if (reply.isEmpty) {
+      try {
+        final Map<String, dynamic> res = await _loop().askTutor(
+          message: _englishOnlyTeacher
+              ? 'In this photo vocab lesson, answer briefly in English: $text'
+              : '拍照识物课中，请用简洁中文回答学员问题（必要时给英文词）：$text',
+          materialId: widget.materialId,
+          materialType:
+              widget.materialType.isEmpty ? 'photo' : widget.materialType,
+          companionMode: 'daily_lesson',
+          withTts: false,
+          tutorVoiceStyle:
+              _englishOnlyTeacher ? 'en_teacher' : 'cn_teacher',
+        );
+        reply = '${res['reply'] ?? res['text'] ?? res['answer'] ?? ''}'.trim();
+        if (reply.isEmpty) {
+          reply = '${res['message'] ?? ''}'.trim();
+        }
+      } catch (_) {
+        reply = '';
+      }
+    }
+    if (!mounted) return;
+    if (reply.isEmpty) {
+      reply = _englishOnlyTeacher
+          ? 'I am not sure from this photo — let’s keep the current sentence.'
+          : '这张照片里我暂时确定不了，我们先继续当前句子。';
+    }
+    setState(() {
+      _pullbackHint = reply;
+      _scoreReaction = null;
+    });
+    try {
+      await _speakUtterance(reply);
+    } catch (_) {}
   }
 
   void _openTutor() {
@@ -1534,7 +1783,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       motion: stageMotion,
       viseme: reaction != null ? CoachViseme.closed : mouth,
       cartoonEnabled: useCartoonLips,
-      motionEnabled: !reduceMotion,
+      // Compact 76px stage: skip breathe/sway/mid — they read as face flicker.
+      motionEnabled: false,
       blinkEnabled: !reduceMotion,
     );
     final Widget stage = CompanionCircularStage(
@@ -1651,10 +1901,31 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                       status: _speaking
                           ? (_englishOnlyTeacher ? 'Teaching' : '讲解中')
                           : interactive
-                              ? (_englishOnlyTeacher ? 'Shadow' : '跟读')
+                              ? (_englishOnlyTeacher
+                                  ? (translateTurn
+                                      ? 'Translate'
+                                      : choiceTurn
+                                          ? 'Choose'
+                                          : expressTurn
+                                              ? 'Speak'
+                                              : 'Shadow')
+                                  : (translateTurn
+                                      ? '中译英'
+                                      : choiceTurn
+                                          ? '四选一'
+                                          : expressTurn
+                                              ? '自由说'
+                                              : '跟读'))
                               : (_englishOnlyTeacher ? 'Listen' : '听讲'),
                       fallback: cue,
                       compact: true,
+                      hideDemo: choiceTurn || translateTurn,
+                      heroBoard: translateTurn
+                          ? extractTranslateSourceCn(
+                              prompt: practiceQ?.prompt ?? '',
+                              board: seg.board,
+                            )
+                          : '',
                       boardFavorited: (String lemma) =>
                           _isWordFavorited(lemma),
                       onFavoriteBoard: _favoriteBoardWord,
@@ -1787,7 +2058,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                         ),
                       ),
                       if (seg.demoText.isNotEmpty &&
-                          seg.demoText != seg.narration) ...<Widget>[
+                          seg.demoText != seg.narration &&
+                          !choiceTurn &&
+                          !translateTurn) ...<Widget>[
                         const SizedBox(width: 8),
                         Expanded(
                           child: OutlinedButton.icon(
@@ -1847,6 +2120,8 @@ class _LessonSceneCard extends StatelessWidget {
     this.progressLabel = '',
     this.compact = false,
     this.englishOnly = false,
+    this.hideDemo = false,
+    this.heroBoard = '',
     this.demoFavorited = false,
     this.onFavoriteDemo,
     this.boardFavorited,
@@ -1863,6 +2138,8 @@ class _LessonSceneCard extends StatelessWidget {
   final String progressLabel;
   final bool compact;
   final bool englishOnly;
+  final bool hideDemo;
+  final String heroBoard;
   final bool demoFavorited;
   final VoidCallback? onFavoriteDemo;
   final bool Function(String lemma)? boardFavorited;
@@ -2022,7 +2299,36 @@ class _LessonSceneCard extends StatelessWidget {
                 ),
             ],
           ),
-          if (focusWord.isNotEmpty) ...<Widget>[
+          if (heroBoard.trim().isNotEmpty) ...<Widget>[
+            SizedBox(height: compact ? 10 : 12),
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.fromLTRB(
+                compact ? 12 : 14,
+                compact ? 14 : 16,
+                compact ? 12 : 14,
+                compact ? 14 : 16,
+              ),
+              decoration: BoxDecoration(
+                color: CompanionCourseTokens.pill,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: CompanionCourseTokens.star.withValues(alpha: 0.55),
+                  width: 1.4,
+                ),
+              ),
+              child: Text(
+                heroBoard.trim(),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: CompanionCourseTokens.star,
+                  fontSize: compact ? 24 : 22,
+                  height: 1.25,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+          ] else if (focusWord.isNotEmpty) ...<Widget>[
             SizedBox(height: compact ? 8 : 10),
             Text(
               focusWord,
@@ -2048,7 +2354,7 @@ class _LessonSceneCard extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          if (segment.demoText.trim().isNotEmpty) ...<Widget>[
+          if (!hideDemo && segment.demoText.trim().isNotEmpty) ...<Widget>[
             SizedBox(height: compact ? 10 : 10),
             InkWell(
               onTap: onFavoriteDemo,

@@ -269,7 +269,8 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
         return;
       }
       // 正片首次就位（force）不需要"从上一个表情过渡过来"。
-      final String? mid = force
+      // 小头像关掉微动作时也不插 mid：76px 圆环上 mid+淡入会读成整脸闪烁。
+      final String? mid = (force || !widget.motionEnabled)
           ? null
           : _manifest?.midFrame(nextExpr, nextLevel);
       _midTimer?.cancel();

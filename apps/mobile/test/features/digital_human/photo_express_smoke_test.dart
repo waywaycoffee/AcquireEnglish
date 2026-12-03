@@ -127,6 +127,22 @@ void main() {
       expect(extractIdiomaticEnLine('没有改写行'), isNull);
     });
 
+    test('photo grounded fallback uses focus word, not generic photo line', () {
+      expect(photoGroundedFallbackLine(<String>['stove', 'pot']), 'This is a stove.');
+      expect(photoGroundedFallbackLine(<String>['apple']), 'This is an apple.');
+      expect(
+        photoGroundedFallbackLine(const <String>[]),
+        'I can see something in the photo.',
+      );
+      expect(
+        extractTranslateSourceCn(
+          prompt: '请把「这是一个大锅」译成英文',
+          board: const <String>['中译英'],
+        ),
+        '这是一个大锅',
+      );
+    });
+
     test('express question json round-trips score_mode', () {
       final DhQuestion q = DhQuestion.fromJson(<String, dynamic>{
         'prompt': '用自己的话说',

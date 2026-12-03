@@ -148,7 +148,18 @@ class WordPronunciationService {
     final bool tryCloud =
         cloudAudioResolver != null && (preferAliyunCloud || forceCloud);
     if (tryCloud) {
-      final String? cloudUrl = await cloudAudioResolver!(normalizedText);
+      // Interactive lessons cannot wait on CosyVoice cold starts (API receive
+      // timeout is up to 90s). Bail to on-device TTS after a short budget.
+      String? cloudUrl;
+      try {
+        cloudUrl = await cloudAudioResolver!(normalizedText).timeout(
+          const Duration(seconds: 3),
+        );
+      } on TimeoutException {
+        cloudUrl = null;
+      } catch (_) {
+        cloudUrl = null;
+      }
       if (generation != _speechGeneration) return;
       if (cloudUrl != null &&
           cloudUrl.isNotEmpty &&

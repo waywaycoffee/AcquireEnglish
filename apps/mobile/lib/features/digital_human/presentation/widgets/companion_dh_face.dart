@@ -51,6 +51,7 @@ class CompanionDhFace extends StatelessWidget {
       return ColoredBox(
         color: const Color(0xFFEDE9E4),
         child: FaceGridAvatar(
+          key: ValueKey<String>('face-grid-$gridChar'),
           char: gridChar,
           motion: motion,
           viseme: viseme,
