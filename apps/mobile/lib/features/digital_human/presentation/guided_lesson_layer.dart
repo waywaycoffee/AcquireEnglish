@@ -1704,13 +1704,19 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     );
   }
 
-  /// Prefer word-material id; else first single-token English board line.
+  /// Prefer photo focus words, then word-material id, then board English lemma.
   String get _clipWordHint {
+    for (final String raw in widget.words) {
+      final String lemma = _englishLemma(raw);
+      if (lemma.isNotEmpty) return lemma;
+    }
     if (widget.materialType.trim().toLowerCase() == 'word') {
-      final String mid = normalizeWord(
-        widget.materialId.split(RegExp(r'[+,]')).first,
-      );
-      if (mid.isNotEmpty) return mid;
+      for (final String part in widget.materialId.split(RegExp(r'[+,]'))) {
+        final String mid = _englishLemma(part);
+        if (mid.isNotEmpty && !mid.contains(':') && !mid.contains('_')) {
+          return mid;
+        }
+      }
     }
     final DhSegment? seg = _current;
     if (seg == null) return '';
@@ -1718,7 +1724,19 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       final String lemma = _boardLemma(line);
       if (lemma.isNotEmpty) return lemma;
     }
+    final String demoLemma = _boardLemma(seg.demoText);
+    if (demoLemma.isNotEmpty) return demoLemma;
     return '';
+  }
+
+  static String _englishLemma(String raw) {
+    final String direct = normalizeWord(raw);
+    if (direct.isNotEmpty &&
+        RegExp(r"^[a-z]+(?:['-][a-z]+)?$").hasMatch(direct)) {
+      return direct;
+    }
+    // "tree 树" / "photo:apple" → first Latin token
+    return _boardLemma(raw);
   }
 
   static String _boardLemma(String line) {
@@ -1987,9 +2005,11 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       motion: stageMotion,
       viseme: reaction != null ? CoachViseme.closed : mouth,
       cartoonEnabled: useCartoonLips,
-      // Compact 76px stage: no breathe/sway/mid/blink — those read as flicker.
-      motionEnabled: false,
-      blinkEnabled: false,
+      // Keep breathe / blink / expression changes; only skip frame crossfade
+      // so the 76px circle does not flicker from stacked AnimatedSwitcher.
+      motionEnabled: true,
+      blinkEnabled: true,
+      frameCrossfade: false,
     );
     final Widget stage = CompanionCircularStage(
       diameter: 76,
@@ -2088,66 +2108,67 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                   const SizedBox(height: 4),
                 ],
                 Flexible(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 220),
-                    child: _LessonSceneCard(
-                      key: ValueKey<String>(seg.nodeId),
-                      segment: seg,
-                      englishOnly: _englishOnlyTeacher,
-                      lessonTitle: shortCompanionHook(
-                        _script?.title ?? '',
-                        fallback:
-                            _englishOnlyTeacher ? 'Guided lesson' : '数字人精讲',
-                      ),
-                      progressLabel: _script == null
-                          ? ''
-                          : '${_index + 1}/${_script!.segments.length}',
-                      status: _speaking
-                          ? (_englishOnlyTeacher ? 'Teaching' : '讲解中')
-                          : interactive
-                              ? (_englishOnlyTeacher
-                                  ? (translateTurn
-                                      ? 'Translate'
-                                      : choiceTurn
-                                          ? 'Choose'
-                                          : expressTurn
-                                              ? 'Speak'
-                                              : 'Shadow')
-                                  : (translateTurn
-                                      ? '中译英'
-                                      : choiceTurn
-                                          ? '四选一'
-                                          : expressTurn
-                                              ? '自由说'
-                                              : '跟读'))
-                              : (_englishOnlyTeacher ? 'Listen' : '听讲'),
-                      fallback: cue,
-                      compact: true,
-                      hideDemo: choiceTurn || translateTurn,
-                      heroBoard: translateTurn
-                          ? extractTranslateSourceCn(
-                              prompt: practiceQ?.prompt ?? '',
-                              board: seg.board,
-                            )
-                          : '',
-                      boardFavorited: (String lemma) =>
-                          _isWordFavorited(lemma),
-                      onFavoriteBoard: _favoriteBoardWord,
-                      demoFavorited: _isSentenceFavorited(seg.demoText),
-                      onFavoriteDemo: seg.demoText.trim().isEmpty
-                          ? null
-                          : _favoriteDemoSentence,
-                      onWordClip: _clipWordHint.isNotEmpty &&
-                              wordClipBadgeVisible(_clipWordHint)
-                          ? () => unawaited(
-                                launchWordClipForCard(
-                                  context,
-                                  ref,
-                                  word: _clipWordHint,
-                                ),
+                  child: SingleChildScrollView(
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 220),
+                      child: _LessonSceneCard(
+                        key: ValueKey<String>(seg.nodeId),
+                        segment: seg,
+                        englishOnly: _englishOnlyTeacher,
+                        lessonTitle: shortCompanionHook(
+                          _script?.title ?? '',
+                          fallback:
+                              _englishOnlyTeacher ? 'Guided lesson' : '数字人精讲',
+                        ),
+                        progressLabel: _script == null
+                            ? ''
+                            : '${_index + 1}/${_script!.segments.length}',
+                        status: _speaking
+                            ? (_englishOnlyTeacher ? 'Teaching' : '讲解中')
+                            : interactive
+                                ? (_englishOnlyTeacher
+                                    ? (translateTurn
+                                        ? 'Translate'
+                                        : choiceTurn
+                                            ? 'Choose'
+                                            : expressTurn
+                                                ? 'Speak'
+                                                : 'Shadow')
+                                    : (translateTurn
+                                        ? '中译英'
+                                        : choiceTurn
+                                            ? '四选一'
+                                            : expressTurn
+                                                ? '自由说'
+                                                : '跟读'))
+                                : (_englishOnlyTeacher ? 'Listen' : '听讲'),
+                        fallback: cue,
+                        compact: true,
+                        hideDemo: choiceTurn || translateTurn,
+                        heroBoard: translateTurn
+                            ? extractTranslateSourceCn(
+                                prompt: practiceQ?.prompt ?? '',
+                                board: seg.board,
                               )
-                          : null,
-                      clipWord: _clipWordHint,
+                            : '',
+                        boardFavorited: (String lemma) =>
+                            _isWordFavorited(lemma),
+                        onFavoriteBoard: _favoriteBoardWord,
+                        demoFavorited: _isSentenceFavorited(seg.demoText),
+                        onFavoriteDemo: seg.demoText.trim().isEmpty
+                            ? null
+                            : _favoriteDemoSentence,
+                        onWordClip: _clipWordHint.isNotEmpty
+                            ? () => unawaited(
+                                  launchWordClipForCard(
+                                    context,
+                                    ref,
+                                    word: _clipWordHint,
+                                  ),
+                                )
+                            : null,
+                        clipWord: _clipWordHint,
+                      ),
                     ),
                   ),
                 ),
@@ -2295,6 +2316,32 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                       ],
                     ],
                   ),
+                  if (_clipWordHint.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 6),
+                    OutlinedButton.icon(
+                      onPressed: () => unawaited(
+                        launchWordClipForCard(
+                          context,
+                          ref,
+                          word: _clipWordHint,
+                        ),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: CompanionCourseTokens.cyan,
+                        side: BorderSide(
+                          color: CompanionCourseTokens.cyan
+                              .withValues(alpha: 0.55),
+                        ),
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                      ),
+                      icon: const Icon(Icons.movie_filter_outlined, size: 18),
+                      label: Text(
+                        '影视例句 · $_clipWordHint',
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 6),
                   primaryCta,
                 ],

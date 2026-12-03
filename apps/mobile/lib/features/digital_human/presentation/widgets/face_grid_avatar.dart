@@ -29,6 +29,7 @@ class FaceGridAvatar extends StatefulWidget {
     this.filterQuality = FilterQuality.medium,
     this.motionEnabled = true,
     this.blinkEnabled = true,
+    this.frameCrossfade = true,
     this.blinkDuration = const Duration(milliseconds: 120),
     this.blinkIntervalMin = const Duration(milliseconds: 3500),
     this.blinkIntervalMax = const Duration(milliseconds: 6500),
@@ -51,6 +52,9 @@ class FaceGridAvatar extends StatefulWidget {
 
   /// 关掉后完全不起眨眼定时器（录屏、截图、测试用）。
   final bool blinkEnabled;
+
+  /// 口型/表情交叉淡入。小圆头像关掉可避免叠帧闪烁，但仍保留表情硬切。
+  final bool frameCrossfade;
 
   /// 闭眼帧停留时长。低于 80ms 人眼看不见，高于 200ms 像在打瞌睡。
   final Duration blinkDuration;
@@ -269,8 +273,8 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
         return;
       }
       // 正片首次就位（force）不需要"从上一个表情过渡过来"。
-      // 小头像关掉微动作时也不插 mid：76px 圆环上 mid+淡入会读成整脸闪烁。
-      final String? mid = (force || !widget.motionEnabled)
+      // 关掉交叉淡入时也不插 mid：76px 圆环上 mid+淡入会读成整脸闪烁。
+      final String? mid = (force || !widget.frameCrossfade)
           ? null
           : _manifest?.midFrame(nextExpr, nextLevel);
       _midTimer?.cancel();
@@ -451,12 +455,11 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     final String? midPath = showingBlink ? null : _midPath;
     final String path = showingBlink ? blinkPath : (midPath ?? facePath);
 
-    // Compact stages (motionEnabled=false): never crossfade. AnimatedSwitcher
-    // stacks previous frames for 60–220ms; on a 76px circle that reads as
-    // constant whole-face flicker, especially with 80ms mouth ticks.
-    // Also keep a stable Image key so gaplessPlayback can hold the prior frame
-    // while the next mouth webp decodes (ValueKey(path) would remount + flash).
-    final Widget face = widget.motionEnabled
+    // Compact stages: keep breathe/blink, but skip AnimatedSwitcher crossfade
+    // (stacked frames on a 76px circle read as whole-face flicker).
+    // Stable Image key lets gaplessPlayback hold the prior frame while the
+    // next mouth/expression webp decodes.
+    final Widget face = widget.frameCrossfade
         ? AnimatedSwitcher(
             duration: _switchDuration,
             switchInCurve: Curves.easeOutCubic,
@@ -475,12 +478,15 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
               ),
             ),
           )
+        // No AnimatedSwitcher (avoids stacked-frame flicker on 76px), but the
+        // Image key MUST include [path] so expression/mouth swaps replace the
+        // frame. A char-only stable key left gaplessPlayback stuck on neutral.
         : _assetImage(
             path: path,
-            key: 'face-grid-stable-${widget.char}',
+            key: path,
             onMissing: () => _assetImage(
               path: facePath,
-              key: 'fallback-face-stable-${widget.char}',
+              key: 'fallback-face-$facePath',
               onMissing: _fallbackImage,
             ),
           );

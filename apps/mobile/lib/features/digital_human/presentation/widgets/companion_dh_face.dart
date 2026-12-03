@@ -18,6 +18,7 @@ class CompanionDhFace extends StatelessWidget {
     this.cartoonEnabled = true,
     this.motionEnabled = true,
     this.blinkEnabled = true,
+    this.frameCrossfade = true,
     this.fallbackIconSize = 36,
     super.key,
   });
@@ -28,6 +29,7 @@ class CompanionDhFace extends StatelessWidget {
   final bool cartoonEnabled;
   final bool motionEnabled;
   final bool blinkEnabled;
+  final bool frameCrossfade;
   final double fallbackIconSize;
 
   /// True when this face drives its own breathe/sway/nod (no outer pulse scale).
@@ -58,6 +60,7 @@ class CompanionDhFace extends StatelessWidget {
           fallbackAsset: persona.motionAtlasPath ?? persona.assetPath,
           motionEnabled: motionEnabled,
           blinkEnabled: blinkEnabled,
+          frameCrossfade: frameCrossfade,
         ),
       );
     }

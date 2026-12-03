@@ -28,12 +28,15 @@ Future<void> launchWordClipForCard(
   required String word,
   ReviewSource? source,
   String level = '初中',
+  Duration searchTimeout = const Duration(seconds: 8),
 }) async {
   final String key = normalizeWord(word);
   if (key.isEmpty) return;
+  // Allow retry after a previous miss hid the badge (e.g. photo lesson).
+  _hiddenBadgeWords.remove(key);
   final DateTime now = DateTime.now();
   final DateTime? last = _lastClipRequestAt[key];
-  if (last != null && now.difference(last).inMilliseconds < 2000) {
+  if (last != null && now.difference(last).inMilliseconds < 1200) {
     return;
   }
   _lastClipRequestAt[key] = now;
@@ -76,14 +79,14 @@ Future<void> launchWordClipForCard(
       final WordClipSearchResult result = await ref
           .read(acquireApiClientProvider)
           .searchWordClip(word: key, level: level)
-          .timeout(const Duration(milliseconds: 1500));
+          .timeout(searchTimeout);
       if (result.hit && result.clip != null) {
         clip = result.clip;
         _missStreak[key] = 0;
       } else {
         missMessage = result.reasonMessage;
         _missStreak[key] = (_missStreak[key] ?? 0) + 1;
-        if ((_missStreak[key] ?? 0) >= 2) {
+        if ((_missStreak[key] ?? 0) >= 3) {
           _hiddenBadgeWords.add(key);
         }
       }
