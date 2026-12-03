@@ -901,8 +901,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
       try {
         final Map<String, dynamic> cloud = await ref
             .read(acquireApiClientProvider)
-            .evaluateRecording(reference, audio.bytes)
-            .timeout(const Duration(seconds: 4));
+            .evaluateRecording(reference, audio.bytes);
         final PronunciationAssessmentResult? assessment =
             PronunciationAssessmentResult.tryParse(cloud);
         if (assessment != null) {

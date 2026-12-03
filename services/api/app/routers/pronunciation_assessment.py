@@ -50,7 +50,11 @@ async def _run(pcm: bytes, reference: str, user: User) -> dict:
     ref = _check_payload(reference, pcm)
     _check_rate(user.id)
     try:
-        async with _slots:
+        await asyncio.wait_for(_slots.acquire(), timeout=2)
+    except TimeoutError as exc:
+        raise HTTPException(429, '评测繁忙，请稍后重试') from exc
+    try:
+        async with asyncio.timeout(10):
             if settings.tencent_soe_app_id:
                 return await evaluate_v2(
                     settings.tencent_soe_app_id,
@@ -65,10 +69,14 @@ async def _run(pcm: bytes, reference: str, user: User) -> dict:
                 pcm,
                 ref,
             )
+    except TimeoutError as exc:
+        raise HTTPException(504, '腾讯云评测超时，请稍后重试') from exc
     except ValueError as exc:
         raise HTTPException(502, '腾讯云评测未成功（' + str(exc)[:80] + '），请管理员检查服务开通与权限')
     except Exception:
         raise HTTPException(502, '腾讯云评测暂时不可用，请稍后重试')
+    finally:
+        _slots.release()
 
 
 @router.get('/status')
@@ -92,5 +100,9 @@ async def assess(body: Recording, user: User = Depends(get_current_user)):
 @router.post('/evaluate-audio')
 async def assess_audio(request: Request, reference: str, user: User = Depends(get_current_user)):
     """Raw PCM16 upload: skips base64, 33% smaller body and no client-side encode."""
-    pcm = await request.body()
-    return await _run(pcm, reference, user)
+    pcm = bytearray()
+    async for chunk in request.stream():
+        if len(pcm) + len(chunk) > _MAX_PCM:
+            raise HTTPException(413, '录音超过 60 秒，请缩短后重试')
+        pcm.extend(chunk)
+    return await _run(bytes(pcm), reference, user)

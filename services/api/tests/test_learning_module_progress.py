@@ -41,6 +41,17 @@ async def test_tencent_requires_auth_and_configuration(monkeypatch):
             content=b'\x00\x01'*3200,
         )
         assert raw.status_code==503
+        async def oversized():
+            yield b'\0' * 1_920_000
+            yield b'\0\0'
+
+        raw_too_large = await client.post(
+            '/api/pronunciation/evaluate-audio',
+            headers={**a, 'Content-Type': 'application/octet-stream'},
+            params={'reference': 'hello'},
+            content=oversized(),
+        )
+        assert raw_too_large.status_code == 413
 
 @pytest.mark.asyncio
 async def test_tencent_parses_acoustic_word_and_phone_results():

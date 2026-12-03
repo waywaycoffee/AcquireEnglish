@@ -365,6 +365,24 @@ class _AiTutorPhotoChatScreenState
       String status = '';
 
       final bool loggedIn = ref.read(authSessionProvider).isLoggedIn;
+      List<SceneWordLabel> quickLabels = const <SceneWordLabel>[];
+      List<SceneWordLabel> refined = const <SceneWordLabel>[];
+      List<SceneWordLabel> mergedLabels() => <String, SceneWordLabel>{
+        for (final SceneWordLabel label in quickLabels)
+          normalizeWord(label.word): label,
+        for (final SceneWordLabel label in refined)
+          normalizeWord(label.word): label,
+      }.values.toList(growable: false);
+
+      void publishLabels() {
+        final List<SceneWordLabel> ready = mergedLabels();
+        if (!mounted || ready.isEmpty) return;
+        setState(() {
+          _labels = ready;
+          _status = '已找到 ${ready.length} 个词 · 正在补充更多词…';
+        });
+      }
+
       final Future<List<SceneWordLabel>> local = recognizer
           .recognize(
             shotPath,
@@ -373,33 +391,23 @@ class _AiTutorPhotoChatScreenState
             offlineOnly: loggedIn,
           )
           .then((List<SceneWordLabel> result) {
-            if (mounted && loggedIn && result.isNotEmpty) {
-              setState(() {
-                _labels = result;
-                _status = '已找到 ${result.length} 个词 · 正在补充更多词…';
-              });
-            }
+            quickLabels = result;
+            publishLabels();
             return result;
           })
           .catchError((Object _) => const <SceneWordLabel>[]);
-      List<SceneWordLabel> refined = const <SceneWordLabel>[];
       if (loggedIn) {
         try {
           refined = await recognizer.refineWithCloud(
             shotPath,
             settings: settings,
           );
+          publishLabels();
         } catch (_) {}
       }
-      final List<SceneWordLabel> quickLabels = await local;
+      await local;
       if (!mounted) return;
-      final Map<String, SceneWordLabel> merged = <String, SceneWordLabel>{
-        for (final SceneWordLabel label in quickLabels)
-          normalizeWord(label.word): label,
-        for (final SceneWordLabel label in refined)
-          normalizeWord(label.word): label,
-      };
-      labels = merged.values.toList(growable: false);
+      labels = mergedLabels();
       status = labels.isEmpty
           ? '没有识别到可学的词，换个角度再拍一次'
           : '已识别 ${labels.length} 个词 · 点词看详卡，点★收藏开课';
@@ -456,7 +464,9 @@ class _AiTutorPhotoChatScreenState
     });
 
     String? scriptId;
-    if (ref.read(authSessionProvider).isLoggedIn) {
+    String? prepError;
+    final bool loggedIn = ref.read(authSessionProvider).isLoggedIn;
+    if (loggedIn) {
       try {
         final List<String?> parts = List<String?>.filled(focus.length, null);
         for (int index = 0; index < focus.length; index++) {
@@ -485,23 +495,33 @@ class _AiTutorPhotoChatScreenState
                 explainStyle: style.storageValue,
               );
           scriptId = '${lesson['script_id'] ?? ''}'.trim();
+          if (scriptId.isEmpty) prepError = '课件组装失败，请再次点击开课重试';
         } else {
+          final List<String> failed = <String>[];
           for (int index = 0; index < focus.length; index++) {
             if (parts[index] == null) {
+              failed.add(focus[index]);
               unawaited(
                 _wordLessons.remove('${style.storageValue}:${focus[index]}'),
               );
             }
           }
+          prepError = '${failed.join('、')} 的课件未就绪，再次开课只重试这些词';
         }
-      } catch (_) {}
+      } catch (_) {
+        prepError = '课件组装失败，请再次点击开课重试';
+      }
     }
     if (!mounted) return;
     setState(() {
       _busy = false;
       _progress = null;
-      _status = '';
+      _status = prepError ?? '';
     });
+    if (prepError != null) {
+      _toast(prepError);
+      return;
+    }
 
     await showGuidedLessonLayer(
       context,

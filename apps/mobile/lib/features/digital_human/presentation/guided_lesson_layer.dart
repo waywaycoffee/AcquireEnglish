@@ -1529,7 +1529,24 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final PronunciationAssessmentTarget assessmentTarget =
         PronunciationAssessmentTarget.wordOnly(speakTarget);
     if (speakTarget.isEmpty || assessmentTarget.validationError != null) {
-      await _presentPracticeScore(score: 85, passed: true);
+      final bool? skip = await showDialog<bool>(
+        context: context,
+        builder: (BuildContext dialogContext) => AlertDialog(
+          title: Text(_englishOnlyTeacher ? 'Unable to score' : '本题暂不可评测'),
+          content: Text(
+            _englishOnlyTeacher
+                ? 'This exercise has no valid speaking prompt.'
+                : '本题缺少有效的跟读文本，可以跳过本题。',
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(_englishOnlyTeacher ? 'Skip' : '跳过'),
+            ),
+          ],
+        ),
+      );
+      if (mounted && skip == true) await _advance();
       return;
     }
     final DhSegment? seg = _current;
@@ -1625,33 +1642,11 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
 
     final String rawTarget =
         (q?.reference.isNotEmpty ?? false) ? q!.reference : seg.demoText;
-    final String target = _englishSpeakTarget(rawTarget);
-    if (target.isEmpty ||
-        PronunciationAssessmentTarget.wordOnly(target).validationError !=
-            null) {
-      if (q != null && rawTarget.trim().isNotEmpty) {
-        await _onTranslateQuiz(
-          seg,
-          DhQuestion(
-            prompt: q.prompt.isNotEmpty
-                ? q.prompt
-                : (_englishOnlyTeacher ? 'Type the English' : '请输入英文'),
-            reference: rawTarget,
-            scoreMode: 'translate',
-            passScore: q.passScore,
-            quizType: 'translate',
-          ),
-        );
-        return;
-      }
-      await _advance(passed: true);
-      return;
-    }
 
     // Spoken shadow: keep the full score card open, and retry until pass so
     // misread words (e.g. stove) are caught instead of auto-advancing.
     await _shadowUntilPassed(
-      target: target,
+      target: rawTarget,
       passScore: q?.passScore ?? 80,
       episodeSuffix: 'spoken',
     );

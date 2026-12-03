@@ -5101,7 +5101,7 @@ class AcquireApiClient {
   Future<Map<String, dynamic>> evaluateRecording(
     String reference,
     Uint8List pcm, {
-    Duration timeout = const Duration(seconds: 4),
+    Duration timeout = const Duration(seconds: 14),
   }) async {
     final response = await _dio.post<dynamic>(
       'api/pronunciation/evaluate-audio',

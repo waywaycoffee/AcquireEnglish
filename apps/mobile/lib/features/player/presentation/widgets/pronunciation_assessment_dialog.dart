@@ -487,8 +487,7 @@ class _PronunciationAssessmentDialogState
       try {
         final Map<String, dynamic> response = await ref
             .read(acquireApiClientProvider)
-            .evaluateRecording(widget.target.text, audio.bytes)
-            .timeout(const Duration(seconds: 4));
+            .evaluateRecording(widget.target.text, audio.bytes);
         result = PronunciationAssessmentResult.tryParse(response);
         if (result == null) {
           cloudError = StateError('评测服务返回无法解析的结果');
@@ -584,12 +583,15 @@ class _PronunciationAssessmentDialogState
       return '请先登录后再评分';
     }
     if (raw.contains('429') || raw.contains('太频繁')) {
-      return '评分太频繁，请稍后再试';
+      return '评分较忙，请稍后再试';
+    }
+    if (raw.contains('413')) {
+      return '录音过长，请缩短后重试';
     }
     if (raw.contains('尚未配置') || raw.contains('503')) {
       return '评测服务暂未开通，请稍后再试或联系管理员';
     }
-    if (raw.contains('Timeout') || raw.contains('超时')) {
+    if (raw.contains('504') || raw.contains('Timeout') || raw.contains('超时')) {
       return '评分超时，请稍后重试';
     }
     return '评测暂时不可用，请稍后重试';
