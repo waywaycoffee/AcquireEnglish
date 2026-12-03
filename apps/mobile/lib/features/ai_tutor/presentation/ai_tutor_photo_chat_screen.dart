@@ -451,18 +451,29 @@ class _AiTutorPhotoChatScreenState
 
     setState(() {
       _busy = true;
-      _progress = 0.15;
+      _progress = 0.12;
       _status = '准备互动课课件…';
     });
 
     String? scriptId;
     if (ref.read(authSessionProvider).isLoggedIn) {
       try {
-        final List<String?> parts = await Future.wait<String?>(
-          focus.map((String word) => _wordLesson(word, style)),
-        );
-        if (!mounted) return;
+        final List<String?> parts = List<String?>.filled(focus.length, null);
+        for (int index = 0; index < focus.length; index++) {
+          parts[index] = await _wordLesson(focus[index], style);
+          if (!mounted) return;
+          setState(() {
+            _progress = 0.12 + (0.7 * (index + 1) / focus.length);
+            _status = '准备课件 ${index + 1}/${focus.length}…';
+          });
+        }
         if (parts.every((String? id) => id != null)) {
+          if (mounted) {
+            setState(() {
+              _progress = 0.88;
+              _status = '组装互动课…';
+            });
+          }
           final Map<String, dynamic> lesson = await _lessonClient()
               .createBasicLesson(
                 materialType: 'word',
@@ -646,9 +657,11 @@ class _AiTutorPhotoChatScreenState
                           imagePath: _imagePath,
                           labels: _labels,
                           saved: _saved,
-                          busy: _busy,
-                          progress: _progress,
-                          status: _status,
+                          // Lesson prep progress runs on the green CTA; keep
+                          // the photo overlay only for OCR before words exist.
+                          busy: _busy && !hasWords,
+                          progress: hasWords ? null : _progress,
+                          status: hasWords ? '' : _status,
                           isInWordbook: _isInWordbook,
                           onOpenWord: _openWordCard,
                           onToggle: _toggleRetainWord,
@@ -658,7 +671,10 @@ class _AiTutorPhotoChatScreenState
                           fill: true,
                         ),
                       ),
-                      if (_status.isNotEmpty || _progress != null) ...<Widget>[
+                      // OCR-only status (no green CTA yet). Lesson prep progress
+                      // lives on CompanionLimeButton below.
+                      if (!hasWords &&
+                          (_status.isNotEmpty || _progress != null)) ...<Widget>[
                         const SizedBox(height: 6),
                         if (_progress != null) ...<Widget>[
                           ClipRRect(
@@ -780,8 +796,11 @@ class _AiTutorPhotoChatScreenState
               if (hasWords) ...<Widget>[
                 const SizedBox(height: 8),
                 CompanionLimeButton(
-                  label: '★ 开始互动课',
+                  label: (_busy && _status.isNotEmpty)
+                      ? _status
+                      : '★ 开始互动课',
                   dense: true,
+                  progress: _busy ? (_progress ?? 0) : null,
                   onPressed:
                       _busy ? null : () => unawaited(_startEtymology()),
                 ),

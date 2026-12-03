@@ -320,6 +320,7 @@ class CompanionLimeButton extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.dense = false,
+    this.progress,
     super.key,
   });
 
@@ -328,40 +329,127 @@ class CompanionLimeButton extends StatelessWidget {
   final IconData? icon;
   final bool dense;
 
+  /// When set, fills left→right across the green CTA (0–1). Values ≤0 or ≥1
+  /// show an indeterminate sweep still painted on the button itself.
+  final double? progress;
+
   @override
   Widget build(BuildContext context) {
-    final ButtonStyle style = FilledButton.styleFrom(
-      backgroundColor: CompanionCourseTokens.mintCta,
-      foregroundColor: const Color(0xFF102010),
-      disabledBackgroundColor:
-          CompanionCourseTokens.mintCta.withValues(alpha: 0.45),
-      padding: EdgeInsets.symmetric(vertical: dense ? 10 : 14),
-      visualDensity: dense ? VisualDensity.compact : VisualDensity.standard,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(999),
-      ),
-    );
-    final Text labelText = Text(
-      label,
-      style: TextStyle(
-        fontWeight: FontWeight.w900,
-        fontSize: dense ? 14 : 15,
-      ),
-    );
+    final bool showProgress = progress != null;
+    final double? determinate = showProgress &&
+            progress! > 0 &&
+            progress! < 1
+        ? progress!.clamp(0.04, 0.98)
+        : null;
+    final Color ink = const Color(0xFF102010);
+    final double vertical = dense ? 10.0 : 14.0;
+    final BorderRadius radius = BorderRadius.circular(999);
+
+    if (!showProgress) {
+      final ButtonStyle style = FilledButton.styleFrom(
+        backgroundColor: CompanionCourseTokens.mintCta,
+        foregroundColor: ink,
+        disabledBackgroundColor:
+            CompanionCourseTokens.mintCta.withValues(alpha: 0.45),
+        padding: EdgeInsets.symmetric(vertical: vertical),
+        visualDensity: dense ? VisualDensity.compact : VisualDensity.standard,
+        shape: RoundedRectangleBorder(borderRadius: radius),
+      );
+      final Text labelText = Text(
+        label,
+        style: TextStyle(
+          fontWeight: FontWeight.w900,
+          fontSize: dense ? 14 : 15,
+        ),
+      );
+      return SizedBox(
+        width: double.infinity,
+        child: icon == null
+            ? FilledButton(
+                onPressed: onPressed,
+                style: style,
+                child: labelText,
+              )
+            : FilledButton.icon(
+                onPressed: onPressed,
+                style: style,
+                icon: Icon(icon, size: dense ? 16 : 18),
+                label: labelText,
+              ),
+      );
+    }
+
     return SizedBox(
       width: double.infinity,
-      child: icon == null
-          ? FilledButton(
-              onPressed: onPressed,
-              style: style,
-              child: labelText,
-            )
-          : FilledButton.icon(
-              onPressed: onPressed,
-              style: style,
-              icon: Icon(icon, size: dense ? 16 : 18),
-              label: labelText,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: radius,
+          child: Ink(
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              color: CompanionCourseTokens.mintCta.withValues(alpha: 0.32),
             ),
+            child: ClipRRect(
+              borderRadius: radius,
+              child: Stack(
+                alignment: Alignment.center,
+                children: <Widget>[
+                  Positioned.fill(
+                    child: determinate == null
+                        ? LinearProgressIndicator(
+                            minHeight: dense ? 40 : 48,
+                            backgroundColor: Colors.transparent,
+                            color: CompanionCourseTokens.mintCta
+                                .withValues(alpha: 0.92),
+                          )
+                        : Align(
+                            alignment: Alignment.centerLeft,
+                            child: FractionallySizedBox(
+                              widthFactor: determinate,
+                              heightFactor: 1,
+                              child: const ColoredBox(
+                                color: CompanionCourseTokens.mintCta,
+                              ),
+                            ),
+                          ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: vertical,
+                      horizontal: 16,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        if (icon != null) ...<Widget>[
+                          Icon(icon, size: dense ? 16 : 18, color: ink),
+                          const SizedBox(width: 8),
+                        ],
+                        Flexible(
+                          child: Text(
+                            label,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: ink,
+                              fontWeight: FontWeight.w900,
+                              fontSize: dense ? 14 : 15,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
