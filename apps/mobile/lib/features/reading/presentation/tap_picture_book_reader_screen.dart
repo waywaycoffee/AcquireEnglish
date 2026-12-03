@@ -33,12 +33,18 @@ class _TapPictureBookReaderScreenState
   int _pageIndex = 0;
   int _karaokeIndex = -1;
   TapPictureWord? _activeHotspotWord;
-  bool _hotspotMode = false;
+  /// Show OCR outlines; point-read works even when this is off.
+  bool _hotspotMode = true;
   bool _playing = false;
+  bool _pageSwipeEnabled = true;
   _TapAudioKind _audioKind = _TapAudioKind.idle;
+  Duration _position = Duration.zero;
+  Duration _duration = Duration.zero;
   late final PageController _pageController;
   late final Player _player;
+  final TransformationController _zoomController = TransformationController();
   StreamSubscription<Duration>? _positionSub;
+  StreamSubscription<Duration>? _durationSub;
   StreamSubscription<bool>? _playingSub;
   StreamSubscription<bool>? _completedSub;
 
@@ -48,6 +54,11 @@ class _TapPictureBookReaderScreenState
     _pageController = PageController();
     _player = Player();
     _positionSub = _player.stream.position.listen(_onPosition);
+    _durationSub = _player.stream.duration.listen((Duration value) {
+      if (!mounted) return;
+      if (value == _duration) return;
+      setState(() => _duration = value);
+    });
     _playingSub = _player.stream.playing.listen((bool value) {
       if (!mounted) return;
       setState(() => _playing = value);
@@ -58,6 +69,7 @@ class _TapPictureBookReaderScreenState
         _karaokeIndex = -1;
         _activeHotspotWord = null;
         _audioKind = _TapAudioKind.idle;
+        _position = Duration.zero;
       });
     });
     unawaited(_load());
@@ -66,6 +78,7 @@ class _TapPictureBookReaderScreenState
   @override
   void dispose() {
     unawaited(_positionSub?.cancel());
+    unawaited(_durationSub?.cancel());
     unawaited(_playingSub?.cancel());
     unawaited(_completedSub?.cancel());
     unawaited(
@@ -73,14 +86,25 @@ class _TapPictureBookReaderScreenState
     );
     unawaited(_player.dispose());
     _pageController.dispose();
+    _zoomController.dispose();
     super.dispose();
   }
 
   void _onPosition(Duration position) {
     if (!mounted) return;
     final TapPictureBookMedia? book = _book;
-    if (book == null || book.pages.isEmpty) return;
-    if (_audioKind != _TapAudioKind.englishPage) return;
+    if (book == null || book.pages.isEmpty) {
+      if (_position != position) {
+        setState(() => _position = position);
+      }
+      return;
+    }
+    if (_audioKind != _TapAudioKind.englishPage) {
+      if (_position != position) {
+        setState(() => _position = position);
+      }
+      return;
+    }
     final TapPicturePage page =
         book.pages[_pageIndex.clamp(0, book.pages.length - 1)];
     int next = -1;
@@ -94,25 +118,29 @@ class _TapPictureBookReaderScreenState
       next = TapKaraokeClock.proportionalIndex(
         tokens: tokens,
         position: position,
-        total: _player.state.duration,
+        total: _duration > Duration.zero ? _duration : _player.state.duration,
       );
     }
-    if (next == _karaokeIndex) return;
-    TapPictureWord? glow;
-    final int preferFrom = _activeHotspotWord == null
-        ? 0
-        : page.words.indexOf(_activeHotspotWord!).clamp(0, page.words.length);
-    final int wordIdx = TapKaraokeClock.wordIndexForTiming(
-      page,
-      next,
-      preferFrom: preferFrom,
-    );
-    if (wordIdx >= 0 && wordIdx < page.words.length) {
-      glow = page.words[wordIdx];
+    TapPictureWord? glow = _activeHotspotWord;
+    if (next != _karaokeIndex) {
+      final int preferFrom = _activeHotspotWord == null
+          ? next.clamp(0, page.words.length)
+          : page.words.indexOf(_activeHotspotWord!).clamp(0, page.words.length);
+      final int wordIdx = TapKaraokeClock.wordIndexForTiming(
+        page,
+        next,
+        preferFrom: preferFrom,
+      );
+      if (wordIdx >= 0 && wordIdx < page.words.length) {
+        glow = page.words[wordIdx];
+      }
     }
     setState(() {
-      _karaokeIndex = next;
-      _activeHotspotWord = glow;
+      _position = position;
+      if (next != _karaokeIndex) {
+        _karaokeIndex = next;
+        _activeHotspotWord = glow;
+      }
     });
   }
 
@@ -200,8 +228,10 @@ class _TapPictureBookReaderScreenState
       _audioKind = kind;
       _karaokeIndex = -1;
       _activeHotspotWord = word;
+      _position = Duration.zero;
+      _duration = Duration.zero;
     });
-    await _player.open(Media(url));
+    await _player.open(Media(url), play: true);
   }
 
   Future<void> _playSentenceKaraoke(TapPicturePage page) async {
@@ -256,7 +286,9 @@ class _TapPictureBookReaderScreenState
   }
 
   void _onPageTap(TapPicturePage page, Offset local, Size frameSize) {
-    if (_hotspotMode) {
+    // Always try OCR word hit first — users expect point-read without a
+    // hidden mode switch. Hotspot mode only toggles outline visibility.
+    if (page.words.isNotEmpty) {
       final TapPictureWord? hit = TapHotspotGeometry.wordAtPoint(
         words: page.words,
         point: OffsetLike(local.dx, local.dy),
@@ -270,8 +302,63 @@ class _TapPictureBookReaderScreenState
     }
     final bool hasSentence =
         page.englishAudioUrl.isNotEmpty || page.chineseAudioUrl.isNotEmpty;
-    if (hasSentence) {
-      unawaited(_playSentenceKaraoke(page));
+    if (!hasSentence) return;
+    if (_playing &&
+        (_audioKind == _TapAudioKind.englishPage ||
+            _audioKind == _TapAudioKind.chinesePage)) {
+      unawaited(_player.pause());
+      return;
+    }
+    if (!_playing &&
+        _position > Duration.zero &&
+        _duration > Duration.zero &&
+        (_audioKind == _TapAudioKind.englishPage ||
+            _audioKind == _TapAudioKind.chinesePage)) {
+      unawaited(_player.play());
+      return;
+    }
+    unawaited(_playSentenceKaraoke(page));
+  }
+
+  Future<void> _togglePagePlayback(TapPicturePage page) async {
+    final bool hasSentence =
+        page.englishAudioUrl.isNotEmpty || page.chineseAudioUrl.isNotEmpty;
+    if (!hasSentence) return;
+    if (_playing &&
+        (_audioKind == _TapAudioKind.englishPage ||
+            _audioKind == _TapAudioKind.chinesePage)) {
+      await _player.pause();
+      return;
+    }
+    if (!_playing &&
+        _position > Duration.zero &&
+        (_audioKind == _TapAudioKind.englishPage ||
+            _audioKind == _TapAudioKind.chinesePage)) {
+      await _player.play();
+      return;
+    }
+    await _playSentenceKaraoke(page);
+  }
+
+  Future<void> _seekPlayback(double fraction) async {
+    if (_duration.inMilliseconds <= 0) return;
+    final int ms =
+        (fraction.clamp(0.0, 1.0) * _duration.inMilliseconds).round();
+    await _player.seek(Duration(milliseconds: ms));
+  }
+
+  void _resetZoom() {
+    _zoomController.value = Matrix4.identity();
+    if (!_pageSwipeEnabled) {
+      setState(() => _pageSwipeEnabled = true);
+    }
+  }
+
+  void _onZoomInteraction(ScaleUpdateDetails _) {
+    final double scale = _zoomController.value.getMaxScaleOnAxis();
+    final bool allowSwipe = scale <= 1.05;
+    if (allowSwipe != _pageSwipeEnabled) {
+      setState(() => _pageSwipeEnabled = allowSwipe);
     }
   }
 
@@ -388,13 +475,21 @@ class _TapPictureBookReaderScreenState
         Expanded(
           child: PageView.builder(
             controller: _pageController,
+            physics: _pageSwipeEnabled
+                ? const PageScrollPhysics()
+                : const NeverScrollableScrollPhysics(),
             itemCount: book.pages.length,
             onPageChanged: (int i) {
+              unawaited(_player.stop());
+              _resetZoom();
               setState(() {
                 _pageIndex = i;
                 _karaokeIndex = -1;
                 _activeHotspotWord = null;
                 _audioKind = _TapAudioKind.idle;
+                _playing = false;
+                _position = Duration.zero;
+                _duration = Duration.zero;
               });
               unawaited(
                 TapbookProgressStore.save(bookId: widget.bookId, pageIndex: i),
@@ -404,10 +499,7 @@ class _TapPictureBookReaderScreenState
               if (i + 1 < book.pages.length) {
                 _prefetchPage(book.pages[i + 1]);
               }
-              if (page.englishAudioUrl.isNotEmpty ||
-                  page.chineseAudioUrl.isNotEmpty) {
-                unawaited(_playSentenceKaraoke(page));
-              }
+              // Do not auto-play — user taps page / play button to start.
             },
             itemBuilder: (BuildContext context, int index) {
               final TapPicturePage page = book.pages[index];
@@ -415,6 +507,8 @@ class _TapPictureBookReaderScreenState
                 page: page,
                 activeWord: index == _pageIndex ? _activeHotspotWord : null,
                 hotspotMode: _hotspotMode,
+                zoomController: _zoomController,
+                onZoomInteraction: _onZoomInteraction,
                 onTapAt: (Offset local, Size size) =>
                     _onPageTap(page, local, size),
               );
@@ -424,11 +518,17 @@ class _TapPictureBookReaderScreenState
         _CaptionBar(
           page: current,
           karaokeIndex: _karaokeIndex,
-          playing: _playing && _audioKind == _TapAudioKind.englishPage,
+          playing: _playing &&
+              (_audioKind == _TapAudioKind.englishPage ||
+                  _audioKind == _TapAudioKind.chinesePage),
           hotspotMode: _hotspotMode,
-          onPlaySentence: () => unawaited(_playSentenceKaraoke(current)),
+          position: _position,
+          duration: _duration,
+          onTogglePlay: () => unawaited(_togglePagePlayback(current)),
+          onSeek: (double v) => unawaited(_seekPlayback(v)),
           onTapWord: (int i) => unawaited(_playCaptionWord(current, i)),
           onToggleHotspot: () => setState(() => _hotspotMode = !_hotspotMode),
+          onResetZoom: _resetZoom,
         ),
         SafeArea(
           top: false,
@@ -465,12 +565,16 @@ class _PageCanvas extends StatefulWidget {
     required this.page,
     required this.activeWord,
     required this.hotspotMode,
+    required this.zoomController,
+    required this.onZoomInteraction,
     required this.onTapAt,
   });
 
   final TapPicturePage page;
   final TapPictureWord? activeWord;
   final bool hotspotMode;
+  final TransformationController zoomController;
+  final GestureScaleUpdateCallback onZoomInteraction;
   final void Function(Offset local, Size frameSize) onTapAt;
 
   @override
@@ -552,81 +656,102 @@ class _PageCanvasState extends State<_PageCanvas> {
               height = maxH;
               width = height * aspect;
             }
+            final Size frame = Size(width, height);
             return SizedBox(
               width: width,
               height: height,
-              child: GestureDetector(
-                onTapUp: (TapUpDetails details) {
-                  widget.onTapAt(details.localPosition, Size(width, height));
-                },
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: <Widget>[
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: AppDesignTokens.appWhite,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppDesignTokens.borderGray),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(11),
-                        child: widget.page.imageUrl.isNotEmpty
-                            ? Image.network(
-                                widget.page.imageUrl,
-                                // Canvas matches image aspect → fill maps OCR 1:1.
-                                fit: BoxFit.fill,
-                                gaplessPlayback: true,
-                              )
-                            : Center(
-                                child: Text(
-                                  '无页面图',
-                                  style: TextStyle(
-                                    color: AppDesignTokens.textSecondary,
-                                  ),
-                                ),
-                              ),
-                      ),
-                    ),
-                    if (widget.activeWord != null)
-                      Positioned.fill(
-                        child: CustomPaint(
-                          painter: _WordHighlightPainter(
-                            word: widget.activeWord!,
-                            color: AppDesignTokens.brandGreen.withValues(
-                              alpha: 0.38,
-                            ),
-                          ),
-                        ),
-                      ),
-                    if (widget.hotspotMode)
-                      Positioned(
-                        right: 10,
-                        top: 10,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: InteractiveViewer(
+                  transformationController: widget.zoomController,
+                  minScale: 1.0,
+                  maxScale: 4.0,
+                  panEnabled: true,
+                  scaleEnabled: true,
+                  onInteractionUpdate: widget.onZoomInteraction,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapUp: (TapUpDetails details) {
+                      widget.onTapAt(details.localPosition, frame);
+                    },
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: <Widget>[
+                        DecoratedBox(
                           decoration: BoxDecoration(
-                            color: AppDesignTokens.appWhite.withValues(
-                              alpha: 0.92,
-                            ),
-                            borderRadius: BorderRadius.circular(8),
+                            color: AppDesignTokens.appWhite,
                             border: Border.all(
                               color: AppDesignTokens.borderGray,
                             ),
                           ),
-                          child: Text(
-                            '点词',
-                            style: TextStyle(
-                              color: AppDesignTokens.navAccent,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
+                          child: widget.page.imageUrl.isNotEmpty
+                              ? Image.network(
+                                  widget.page.imageUrl,
+                                  // Canvas matches image aspect → fill maps OCR 1:1.
+                                  fit: BoxFit.fill,
+                                  gaplessPlayback: true,
+                                )
+                              : Center(
+                                  child: Text(
+                                    '无页面图',
+                                    style: TextStyle(
+                                      color: AppDesignTokens.textSecondary,
+                                    ),
+                                  ),
+                                ),
+                        ),
+                        if (widget.hotspotMode && widget.page.words.isNotEmpty)
+                          Positioned.fill(
+                            child: CustomPaint(
+                              painter: _AllHotspotOutlinePainter(
+                                words: widget.page.words,
+                                color: AppDesignTokens.navAccent.withValues(
+                                  alpha: 0.35,
+                                ),
+                              ),
+                            ),
+                          ),
+                        if (widget.activeWord != null)
+                          Positioned.fill(
+                            child: CustomPaint(
+                              painter: _WordHighlightPainter(
+                                word: widget.activeWord!,
+                                color: AppDesignTokens.brandGreen.withValues(
+                                  alpha: 0.45,
+                                ),
+                              ),
+                            ),
+                          ),
+                        Positioned(
+                          right: 10,
+                          top: 10,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppDesignTokens.appWhite.withValues(
+                                alpha: 0.92,
+                              ),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: AppDesignTokens.borderGray,
+                              ),
+                            ),
+                            child: Text(
+                              widget.hotspotMode ? '点词·可缩放' : '点击播放·可缩放',
+                              style: TextStyle(
+                                color: AppDesignTokens.navAccent,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                  ],
+                      ],
+                    ),
+                  ),
                 ),
               ),
             );
@@ -645,26 +770,67 @@ class _WordHighlightPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Exact OCR glyph bounds — do not expand to 44px touch target.
+    // Exact OCR glyph bounds — do not expand to touch target.
     final RectLike rect = TapHotspotGeometry.highlightRect(
       box: word.box,
       frameWidth: size.width,
       frameHeight: size.height,
     );
     if (rect.width <= 0 || rect.height <= 0) return;
-    final Paint paint = Paint()..color = color;
+    final RRect rrect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(rect.left, rect.top, rect.width, rect.height),
+      const Radius.circular(4),
+    );
+    canvas.drawRRect(rrect, Paint()..color = color);
     canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(rect.left, rect.top, rect.width, rect.height),
-        const Radius.circular(4),
-      ),
-      paint,
+      rrect,
+      Paint()
+        ..color = AppDesignTokens.brandGreen
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
     );
   }
 
   @override
   bool shouldRepaint(covariant _WordHighlightPainter oldDelegate) =>
-      oldDelegate.word != word || oldDelegate.color != color;
+      oldDelegate.word.text != word.text ||
+      oldDelegate.word.box.x != word.box.x ||
+      oldDelegate.word.box.y != word.box.y ||
+      oldDelegate.color != color;
+}
+
+class _AllHotspotOutlinePainter extends CustomPainter {
+  _AllHotspotOutlinePainter({required this.words, required this.color});
+
+  final List<TapPictureWord> words;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+    for (final TapPictureWord word in words) {
+      final RectLike rect = TapHotspotGeometry.highlightRect(
+        box: word.box,
+        frameWidth: size.width,
+        frameHeight: size.height,
+      );
+      if (rect.width <= 0 || rect.height <= 0) continue;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(rect.left, rect.top, rect.width, rect.height),
+          const Radius.circular(3),
+        ),
+        stroke,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _AllHotspotOutlinePainter oldDelegate) =>
+      oldDelegate.words.length != words.length || oldDelegate.color != color;
 }
 
 class _CaptionBar extends StatelessWidget {
@@ -673,26 +839,46 @@ class _CaptionBar extends StatelessWidget {
     required this.karaokeIndex,
     required this.playing,
     required this.hotspotMode,
-    required this.onPlaySentence,
+    required this.position,
+    required this.duration,
+    required this.onTogglePlay,
+    required this.onSeek,
     required this.onTapWord,
     required this.onToggleHotspot,
+    required this.onResetZoom,
   });
 
   final TapPicturePage page;
   final int karaokeIndex;
   final bool playing;
   final bool hotspotMode;
-  final VoidCallback onPlaySentence;
+  final Duration position;
+  final Duration duration;
+  final VoidCallback onTogglePlay;
+  final ValueChanged<double> onSeek;
   final ValueChanged<int> onTapWord;
   final VoidCallback onToggleHotspot;
+  final VoidCallback onResetZoom;
+
+  String _fmt(Duration d) {
+    final int total = d.inSeconds.clamp(0, 35999);
+    final int m = total ~/ 60;
+    final int s = total % 60;
+    return '$m:${s.toString().padLeft(2, '0')}';
+  }
 
   @override
   Widget build(BuildContext context) {
     final List<String> tokens = TapKaraokeClock.captionTokens(page);
     final String zh = page.zhText;
+    final bool hasAudio =
+        page.englishAudioUrl.isNotEmpty || page.chineseAudioUrl.isNotEmpty;
+    final double progress = duration.inMilliseconds <= 0
+        ? 0
+        : (position.inMilliseconds / duration.inMilliseconds).clamp(0.0, 1.0);
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
         color: AppDesignTokens.appWhite,
         border: Border(top: BorderSide(color: AppDesignTokens.borderGray)),
@@ -703,40 +889,77 @@ class _CaptionBar extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Text(
-                playing ? '跟读高亮' : '字幕点读',
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12,
+              IconButton(
+                tooltip: playing ? '暂停' : '播放本页',
+                onPressed: hasAudio ? onTogglePlay : null,
+                icon: Icon(
+                  playing ? Icons.pause_circle_filled : Icons.play_circle_filled,
+                  color: hasAudio
+                      ? AppDesignTokens.navAccent
+                      : AppDesignTokens.textSecondary,
+                  size: 34,
                 ),
               ),
-              const Spacer(),
-              TextButton.icon(
+              Expanded(
+                child: Column(
+                  children: <Widget>[
+                    SliderTheme(
+                      data: SliderTheme.of(context).copyWith(
+                        trackHeight: 3,
+                        thumbShape: const RoundSliderThumbShape(
+                          enabledThumbRadius: 7,
+                        ),
+                        overlayShape: const RoundSliderOverlayShape(
+                          overlayRadius: 14,
+                        ),
+                      ),
+                      child: Slider(
+                        value: progress,
+                        onChanged: hasAudio && duration.inMilliseconds > 0
+                            ? onSeek
+                            : null,
+                        activeColor: AppDesignTokens.navAccent,
+                        inactiveColor: AppDesignTokens.borderGray,
+                      ),
+                    ),
+                    Row(
+                      children: <Widget>[
+                        Text(
+                          _fmt(position),
+                          style: TextStyle(
+                            color: AppDesignTokens.textSecondary,
+                            fontSize: 11,
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          _fmt(duration),
+                          style: TextStyle(
+                            color: AppDesignTokens.textSecondary,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: hotspotMode ? '隐藏点词框' : '显示点词框',
                 onPressed: onToggleHotspot,
                 icon: Icon(
                   hotspotMode ? Icons.touch_app : Icons.touch_app_outlined,
-                  size: 16,
                   color: hotspotMode
                       ? AppDesignTokens.navAccent
                       : AppDesignTokens.textSecondary,
                 ),
-                label: Text(
-                  hotspotMode ? '点词开' : '点词',
-                  style: TextStyle(
-                    color: hotspotMode
-                        ? AppDesignTokens.navAccent
-                        : AppDesignTokens.textSecondary,
-                    fontSize: 12,
-                  ),
-                ),
               ),
               IconButton(
-                tooltip: '朗读本页',
-                onPressed: onPlaySentence,
+                tooltip: '重置缩放',
+                onPressed: onResetZoom,
                 icon: Icon(
-                  Icons.record_voice_over_outlined,
-                  color: AppDesignTokens.navAccent,
+                  Icons.zoom_out_map_rounded,
+                  color: AppDesignTokens.textSecondary,
                 ),
               ),
             ],
@@ -764,7 +987,7 @@ class _CaptionBar extends StatelessWidget {
               ),
             ),
           if (zh.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             Text(
               zh,
               style: TextStyle(

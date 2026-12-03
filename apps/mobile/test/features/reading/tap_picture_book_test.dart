@@ -75,6 +75,31 @@ void main() {
     expect(rect.height, greaterThanOrEqualTo(TapHotspotGeometry.minTouchTarget));
   });
 
+  test('TapHotspotGeometry wordAtPoint accepts near miss within slop', () {
+    const TapPictureWord word = TapPictureWord(
+      text: 'cat',
+      meaningZh: '猫',
+      audioUrl: '',
+      box: TapWordBox(x: 0.5, y: 0.5, w: 0.02, h: 0.02),
+    );
+    final RectLike exact = TapHotspotGeometry.highlightRect(
+      box: word.box,
+      frameWidth: 400,
+      frameHeight: 600,
+    );
+    final OffsetLike near = OffsetLike(
+      exact.left + exact.width / 2 + 20,
+      exact.top + exact.height / 2,
+    );
+    final TapPictureWord? hit = TapHotspotGeometry.wordAtPoint(
+      words: const <TapPictureWord>[word],
+      point: near,
+      frameWidth: 400,
+      frameHeight: 600,
+    );
+    expect(hit?.text, 'cat');
+  });
+
   test('TapHotspotGeometry highlightRect keeps exact OCR size', () {
     const TapWordBox box = TapWordBox(x: 0.1, y: 0.2, w: 0.05, h: 0.04);
     final RectLike rect = TapHotspotGeometry.highlightRect(

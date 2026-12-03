@@ -205,36 +205,60 @@ class TapKaraokeClock {
     return -1;
   }
 
-  /// Map a timing index onto [page.words] (OCR list) for optional canvas glow.
+  /// Map a timing index onto [page.words] (OCR list) for canvas glow.
   ///
   /// Prefer same index, then scan forward from [preferFrom] so repeated
-  /// short words (a/the/to) do not jump back to earlier OCR boxes.
+  /// short words (a/the/to) do not jump back to earlier OCR boxes. Also
+  /// accepts prefix/suffix matches when TTS token and OCR glyph differ
+  /// slightly (e.g. "morning," vs "morning").
   static int wordIndexForTiming(
     TapPicturePage page,
     int timingIndex, {
     int preferFrom = 0,
   }) {
-    if (timingIndex < 0 || timingIndex >= page.wordTimings.length) {
+    if (timingIndex < 0 || page.words.isEmpty) {
       return -1;
     }
-    final String token = normalizeWord(page.wordTimings[timingIndex].text);
+    final String token;
+    if (timingIndex < page.wordTimings.length) {
+      token = normalizeWord(page.wordTimings[timingIndex].text);
+    } else if (timingIndex < page.words.length) {
+      // Proportional caption fallback — index into OCR list directly.
+      return timingIndex.clamp(0, page.words.length - 1);
+    } else {
+      return -1;
+    }
     if (token.isEmpty) return -1;
     if (timingIndex < page.words.length &&
-        normalizeWord(page.words[timingIndex].text) == token) {
+        _tokenMatches(normalizeWord(page.words[timingIndex].text), token)) {
       return timingIndex;
     }
     final int start = preferFrom.clamp(0, page.words.length);
     for (int i = start; i < page.words.length; i++) {
-      if (normalizeWord(page.words[i].text) == token) {
+      if (_tokenMatches(normalizeWord(page.words[i].text), token)) {
         return i;
       }
     }
     for (int i = 0; i < start; i++) {
-      if (normalizeWord(page.words[i].text) == token) {
+      if (_tokenMatches(normalizeWord(page.words[i].text), token)) {
         return i;
       }
     }
+    // Last resort: keep sequential OCR cursor near the timing index.
+    if (timingIndex < page.words.length) {
+      return timingIndex;
+    }
     return -1;
+  }
+
+  static bool _tokenMatches(String ocr, String spoken) {
+    if (ocr.isEmpty || spoken.isEmpty) return false;
+    if (ocr == spoken) return true;
+    if (ocr.startsWith(spoken) || spoken.startsWith(ocr)) return true;
+    if (ocr.length >= 3 && spoken.length >= 3) {
+      if (ocr.contains(spoken) || spoken.contains(ocr)) return true;
+    }
+    return false;
   }
 
   /// When timings are missing, spread highlight by character weight across
@@ -269,7 +293,12 @@ class TapKaraokeClock {
 class TapHotspotGeometry {
   TapHotspotGeometry._();
 
-  static const double minTouchTarget = 44;
+  /// Soft floor for finger taps — small OCR glyphs must still be hittable.
+  static const double minTouchTarget = 56;
+
+  /// If the tap misses every expanded box, still accept the nearest word
+  /// within this radius (logical px) so point-read feels forgiving.
+  static const double nearestHitSlop = 36;
 
   /// Letterboxed image rect inside [frame] for [BoxFit.contain].
   static RectLike containRect({
@@ -352,9 +381,12 @@ class TapHotspotGeometry {
     required double frameWidth,
     required double frameHeight,
     RectLike? content,
+    double nearestSlop = nearestHitSlop,
   }) {
-    TapPictureWord? nearest;
-    double nearestDistance = double.infinity;
+    TapPictureWord? nearestInside;
+    double nearestInsideDistance = double.infinity;
+    TapPictureWord? nearestOverall;
+    double nearestOverallDistance = double.infinity;
     for (final TapPictureWord word in words) {
       final RectLike rect = targetRect(
         box: word.box,
@@ -362,17 +394,25 @@ class TapHotspotGeometry {
         frameHeight: frameHeight,
         content: content,
       );
-      if (!rect.contains(point)) continue;
+      if (rect.width <= 0 || rect.height <= 0) continue;
       final double cx = rect.left + rect.width / 2;
       final double cy = rect.top + rect.height / 2;
       final double d =
           (point.dx - cx) * (point.dx - cx) + (point.dy - cy) * (point.dy - cy);
-      if (d < nearestDistance) {
-        nearest = word;
-        nearestDistance = d;
+      if (d < nearestOverallDistance) {
+        nearestOverall = word;
+        nearestOverallDistance = d;
+      }
+      if (!rect.contains(point)) continue;
+      if (d < nearestInsideDistance) {
+        nearestInside = word;
+        nearestInsideDistance = d;
       }
     }
-    return nearest;
+    if (nearestInside != null) return nearestInside;
+    if (nearestOverall == null || nearestSlop <= 0) return null;
+    final double maxD = nearestSlop * nearestSlop;
+    return nearestOverallDistance <= maxD ? nearestOverall : null;
   }
 }
 
