@@ -1,0 +1,6 @@
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/042_重生_十年前考试前一晚.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/044_穿越_无人认领的灯.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/047_都市_夜班第七年.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/048_重生_第二次之后.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/049_重生_旧路之后.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/050_重生_第二次的雨.json

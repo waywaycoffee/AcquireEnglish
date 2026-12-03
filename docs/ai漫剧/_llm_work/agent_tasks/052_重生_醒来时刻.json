@@ -1,0 +1,1946 @@
+{
+  "file": "052_重生_醒来时刻.md",
+  "book_id": "lilinji_69c890acd3c3b909",
+  "book_title": "Word It! 优先顺序高考单词",
+  "novel_title": "醒来时刻",
+  "genre": "重生",
+  "level": "B1",
+  "cap": 30,
+  "target_words": 40,
+  "actual_words": 40,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "重生题材，融入式重写：每个词都必须是情节里的实物／动作／判断，禁止词表罗列",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 35,
+      "words": [
+        {
+          "word": "agree",
+          "gloss": "",
+          "first": true,
+          "mark": "【agree 】"
+        },
+        {
+          "word": "begin",
+          "gloss": "",
+          "first": true,
+          "mark": "【begin 】"
+        },
+        {
+          "word": "death",
+          "gloss": "",
+          "first": true,
+          "mark": "【death 】"
+        },
+        {
+          "word": "diary",
+          "gloss": "",
+          "first": true,
+          "mark": "【diary 】"
+        },
+        {
+          "word": "found",
+          "gloss": "",
+          "first": true,
+          "mark": "【found 】"
+        },
+        {
+          "word": "guess",
+          "gloss": "",
+          "first": true,
+          "mark": "【guess 】"
+        },
+        {
+          "word": "novel",
+          "gloss": "",
+          "first": true,
+          "mark": "【novel 】"
+        },
+        {
+          "word": "price",
+          "gloss": "",
+          "first": true,
+          "mark": "【price 】"
+        },
+        {
+          "word": "pupil",
+          "gloss": "",
+          "first": true,
+          "mark": "【pupil 】"
+        },
+        {
+          "word": "raise",
+          "gloss": "",
+          "first": true,
+          "mark": "【raise 】"
+        },
+        {
+          "word": "robot",
+          "gloss": "",
+          "first": true,
+          "mark": "【robot 】"
+        },
+        {
+          "word": "spend",
+          "gloss": "",
+          "first": true,
+          "mark": "【spend 】"
+        },
+        {
+          "word": "stamp",
+          "gloss": "",
+          "first": true,
+          "mark": "【stamp 】"
+        },
+        {
+          "word": "voice",
+          "gloss": "",
+          "first": true,
+          "mark": "【voice 】"
+        },
+        {
+          "word": "action",
+          "gloss": "",
+          "first": true,
+          "mark": "【action 】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "",
+          "first": true,
+          "mark": "【anyone 】"
+        },
+        {
+          "word": "around",
+          "gloss": "",
+          "first": true,
+          "mark": "【around 】"
+        },
+        {
+          "word": "invite",
+          "gloss": "",
+          "first": true,
+          "mark": "【invite 】"
+        },
+        {
+          "word": "market",
+          "gloss": "",
+          "first": true,
+          "mark": "【market 】"
+        },
+        {
+          "word": "memory",
+          "gloss": "",
+          "first": true,
+          "mark": "【memory 】"
+        },
+        {
+          "word": "museum",
+          "gloss": "",
+          "first": true,
+          "mark": "【museum 】"
+        },
+        {
+          "word": "planet",
+          "gloss": "",
+          "first": true,
+          "mark": "【planet 】"
+        },
+        {
+          "word": "repair",
+          "gloss": "",
+          "first": true,
+          "mark": "【repair 】"
+        },
+        {
+          "word": "safety",
+          "gloss": "",
+          "first": true,
+          "mark": "【safety 】"
+        },
+        {
+          "word": "summer",
+          "gloss": "",
+          "first": true,
+          "mark": "【summer 】"
+        },
+        {
+          "word": "travel",
+          "gloss": "",
+          "first": true,
+          "mark": "【travel 】"
+        },
+        {
+          "word": "article",
+          "gloss": "",
+          "first": true,
+          "mark": "【article 】"
+        },
+        {
+          "word": "captain",
+          "gloss": "",
+          "first": true,
+          "mark": "【captain 】"
+        },
+        {
+          "word": "compare",
+          "gloss": "",
+          "first": true,
+          "mark": "【compare 】"
+        },
+        {
+          "word": "dentist",
+          "gloss": "",
+          "first": true,
+          "mark": "【dentist 】"
+        },
+        {
+          "word": "history",
+          "gloss": "",
+          "first": true,
+          "mark": "【history 】"
+        },
+        {
+          "word": "machine",
+          "gloss": "",
+          "first": true,
+          "mark": "【machine 】"
+        },
+        {
+          "word": "manager",
+          "gloss": "",
+          "first": true,
+          "mark": "【manager 】"
+        },
+        {
+          "word": "nothing",
+          "gloss": "",
+          "first": true,
+          "mark": "【nothing 】"
+        },
+        {
+          "word": "prepare",
+          "gloss": "",
+          "first": true,
+          "mark": "【prepare 】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 35,
+      "words": [
+        {
+          "word": "field",
+          "gloss": "",
+          "first": true,
+          "mark": "【field 】"
+        },
+        {
+          "word": "chance",
+          "gloss": "",
+          "first": true,
+          "mark": "【chance 】"
+        },
+        {
+          "word": "moment",
+          "gloss": "片刻",
+          "first": true,
+          "mark": "【moment 片刻】"
+        },
+        {
+          "word": "airport",
+          "gloss": "",
+          "first": true,
+          "mark": "【airport 】"
+        },
+        {
+          "word": "produce",
+          "gloss": "",
+          "first": true,
+          "mark": "【produce 】"
+        },
+        {
+          "word": "agree",
+          "gloss": "",
+          "first": false,
+          "mark": "agree【】"
+        },
+        {
+          "word": "begin",
+          "gloss": "",
+          "first": false,
+          "mark": "begin【】"
+        },
+        {
+          "word": "death",
+          "gloss": "",
+          "first": false,
+          "mark": "death【】"
+        },
+        {
+          "word": "diary",
+          "gloss": "",
+          "first": false,
+          "mark": "diary【】"
+        },
+        {
+          "word": "found",
+          "gloss": "",
+          "first": false,
+          "mark": "found【】"
+        },
+        {
+          "word": "guess",
+          "gloss": "",
+          "first": false,
+          "mark": "guess【】"
+        },
+        {
+          "word": "novel",
+          "gloss": "",
+          "first": false,
+          "mark": "novel【】"
+        },
+        {
+          "word": "price",
+          "gloss": "",
+          "first": false,
+          "mark": "price【】"
+        },
+        {
+          "word": "pupil",
+          "gloss": "",
+          "first": false,
+          "mark": "pupil【】"
+        },
+        {
+          "word": "robot",
+          "gloss": "",
+          "first": false,
+          "mark": "robot【】"
+        },
+        {
+          "word": "spend",
+          "gloss": "",
+          "first": false,
+          "mark": "spend【】"
+        },
+        {
+          "word": "voice",
+          "gloss": "",
+          "first": false,
+          "mark": "voice【】"
+        },
+        {
+          "word": "action",
+          "gloss": "",
+          "first": false,
+          "mark": "action【】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "",
+          "first": false,
+          "mark": "anyone【】"
+        },
+        {
+          "word": "around",
+          "gloss": "",
+          "first": false,
+          "mark": "around【】"
+        },
+        {
+          "word": "invite",
+          "gloss": "",
+          "first": false,
+          "mark": "invite【】"
+        },
+        {
+          "word": "market",
+          "gloss": "",
+          "first": false,
+          "mark": "market【】"
+        },
+        {
+          "word": "museum",
+          "gloss": "",
+          "first": false,
+          "mark": "museum【】"
+        },
+        {
+          "word": "planet",
+          "gloss": "",
+          "first": false,
+          "mark": "planet【】"
+        },
+        {
+          "word": "repair",
+          "gloss": "",
+          "first": false,
+          "mark": "repair【】"
+        },
+        {
+          "word": "safety",
+          "gloss": "",
+          "first": false,
+          "mark": "safety【】"
+        },
+        {
+          "word": "summer",
+          "gloss": "",
+          "first": false,
+          "mark": "summer【】"
+        },
+        {
+          "word": "captain",
+          "gloss": "",
+          "first": false,
+          "mark": "captain【】"
+        },
+        {
+          "word": "compare",
+          "gloss": "",
+          "first": false,
+          "mark": "compare【】"
+        },
+        {
+          "word": "dentist",
+          "gloss": "",
+          "first": false,
+          "mark": "dentist【】"
+        },
+        {
+          "word": "history",
+          "gloss": "",
+          "first": false,
+          "mark": "history【】"
+        },
+        {
+          "word": "machine",
+          "gloss": "",
+          "first": false,
+          "mark": "machine【】"
+        },
+        {
+          "word": "manager",
+          "gloss": "",
+          "first": false,
+          "mark": "manager【】"
+        },
+        {
+          "word": "nothing",
+          "gloss": "",
+          "first": false,
+          "mark": "nothing【】"
+        },
+        {
+          "word": "prepare",
+          "gloss": "",
+          "first": false,
+          "mark": "prepare【】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 35,
+      "words": [
+        {
+          "word": "agree",
+          "gloss": "",
+          "first": false,
+          "mark": "agree【】"
+        },
+        {
+          "word": "begin",
+          "gloss": "",
+          "first": false,
+          "mark": "begin【】"
+        },
+        {
+          "word": "death",
+          "gloss": "",
+          "first": false,
+          "mark": "death【】"
+        },
+        {
+          "word": "diary",
+          "gloss": "",
+          "first": false,
+          "mark": "diary【】"
+        },
+        {
+          "word": "field",
+          "gloss": "",
+          "first": false,
+          "mark": "field【】"
+        },
+        {
+          "word": "found",
+          "gloss": "",
+          "first": false,
+          "mark": "found【】"
+        },
+        {
+          "word": "guess",
+          "gloss": "",
+          "first": false,
+          "mark": "guess【】"
+        },
+        {
+          "word": "price",
+          "gloss": "",
+          "first": false,
+          "mark": "price【】"
+        },
+        {
+          "word": "pupil",
+          "gloss": "",
+          "first": false,
+          "mark": "pupil【】"
+        },
+        {
+          "word": "raise",
+          "gloss": "",
+          "first": false,
+          "mark": "raise【】"
+        },
+        {
+          "word": "robot",
+          "gloss": "",
+          "first": false,
+          "mark": "robot【】"
+        },
+        {
+          "word": "stamp",
+          "gloss": "",
+          "first": false,
+          "mark": "stamp【】"
+        },
+        {
+          "word": "voice",
+          "gloss": "",
+          "first": false,
+          "mark": "voice【】"
+        },
+        {
+          "word": "action",
+          "gloss": "",
+          "first": false,
+          "mark": "action【】"
+        },
+        {
+          "word": "around",
+          "gloss": "",
+          "first": false,
+          "mark": "around【】"
+        },
+        {
+          "word": "chance",
+          "gloss": "",
+          "first": false,
+          "mark": "chance【】"
+        },
+        {
+          "word": "invite",
+          "gloss": "",
+          "first": false,
+          "mark": "invite【】"
+        },
+        {
+          "word": "market",
+          "gloss": "",
+          "first": false,
+          "mark": "market【】"
+        },
+        {
+          "word": "memory",
+          "gloss": "",
+          "first": false,
+          "mark": "memory【】"
+        },
+        {
+          "word": "moment",
+          "gloss": "片刻",
+          "first": false,
+          "mark": "moment【片刻】"
+        },
+        {
+          "word": "museum",
+          "gloss": "",
+          "first": false,
+          "mark": "museum【】"
+        },
+        {
+          "word": "planet",
+          "gloss": "",
+          "first": false,
+          "mark": "planet【】"
+        },
+        {
+          "word": "repair",
+          "gloss": "",
+          "first": false,
+          "mark": "repair【】"
+        },
+        {
+          "word": "safety",
+          "gloss": "",
+          "first": false,
+          "mark": "safety【】"
+        },
+        {
+          "word": "travel",
+          "gloss": "",
+          "first": false,
+          "mark": "travel【】"
+        },
+        {
+          "word": "airport",
+          "gloss": "",
+          "first": false,
+          "mark": "airport【】"
+        },
+        {
+          "word": "article",
+          "gloss": "",
+          "first": false,
+          "mark": "article【】"
+        },
+        {
+          "word": "captain",
+          "gloss": "",
+          "first": false,
+          "mark": "captain【】"
+        },
+        {
+          "word": "compare",
+          "gloss": "",
+          "first": false,
+          "mark": "compare【】"
+        },
+        {
+          "word": "dentist",
+          "gloss": "",
+          "first": false,
+          "mark": "dentist【】"
+        },
+        {
+          "word": "history",
+          "gloss": "",
+          "first": false,
+          "mark": "history【】"
+        },
+        {
+          "word": "machine",
+          "gloss": "",
+          "first": false,
+          "mark": "machine【】"
+        },
+        {
+          "word": "nothing",
+          "gloss": "",
+          "first": false,
+          "mark": "nothing【】"
+        },
+        {
+          "word": "prepare",
+          "gloss": "",
+          "first": false,
+          "mark": "prepare【】"
+        },
+        {
+          "word": "produce",
+          "gloss": "",
+          "first": false,
+          "mark": "produce【】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 35,
+      "words": [
+        {
+          "word": "begin",
+          "gloss": "",
+          "first": false,
+          "mark": "begin【】"
+        },
+        {
+          "word": "death",
+          "gloss": "",
+          "first": false,
+          "mark": "death【】"
+        },
+        {
+          "word": "diary",
+          "gloss": "",
+          "first": false,
+          "mark": "diary【】"
+        },
+        {
+          "word": "field",
+          "gloss": "",
+          "first": false,
+          "mark": "field【】"
+        },
+        {
+          "word": "found",
+          "gloss": "",
+          "first": false,
+          "mark": "found【】"
+        },
+        {
+          "word": "guess",
+          "gloss": "",
+          "first": false,
+          "mark": "guess【】"
+        },
+        {
+          "word": "novel",
+          "gloss": "",
+          "first": false,
+          "mark": "novel【】"
+        },
+        {
+          "word": "pupil",
+          "gloss": "",
+          "first": false,
+          "mark": "pupil【】"
+        },
+        {
+          "word": "raise",
+          "gloss": "",
+          "first": false,
+          "mark": "raise【】"
+        },
+        {
+          "word": "robot",
+          "gloss": "",
+          "first": false,
+          "mark": "robot【】"
+        },
+        {
+          "word": "spend",
+          "gloss": "",
+          "first": false,
+          "mark": "spend【】"
+        },
+        {
+          "word": "stamp",
+          "gloss": "",
+          "first": false,
+          "mark": "stamp【】"
+        },
+        {
+          "word": "voice",
+          "gloss": "",
+          "first": false,
+          "mark": "voice【】"
+        },
+        {
+          "word": "action",
+          "gloss": "",
+          "first": false,
+          "mark": "action【】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "",
+          "first": false,
+          "mark": "anyone【】"
+        },
+        {
+          "word": "around",
+          "gloss": "",
+          "first": false,
+          "mark": "around【】"
+        },
+        {
+          "word": "chance",
+          "gloss": "",
+          "first": false,
+          "mark": "chance【】"
+        },
+        {
+          "word": "invite",
+          "gloss": "",
+          "first": false,
+          "mark": "invite【】"
+        },
+        {
+          "word": "memory",
+          "gloss": "",
+          "first": false,
+          "mark": "memory【】"
+        },
+        {
+          "word": "moment",
+          "gloss": "片刻",
+          "first": false,
+          "mark": "moment【片刻】"
+        },
+        {
+          "word": "museum",
+          "gloss": "",
+          "first": false,
+          "mark": "museum【】"
+        },
+        {
+          "word": "planet",
+          "gloss": "",
+          "first": false,
+          "mark": "planet【】"
+        },
+        {
+          "word": "safety",
+          "gloss": "",
+          "first": false,
+          "mark": "safety【】"
+        },
+        {
+          "word": "summer",
+          "gloss": "",
+          "first": false,
+          "mark": "summer【】"
+        },
+        {
+          "word": "travel",
+          "gloss": "",
+          "first": false,
+          "mark": "travel【】"
+        },
+        {
+          "word": "airport",
+          "gloss": "",
+          "first": false,
+          "mark": "airport【】"
+        },
+        {
+          "word": "article",
+          "gloss": "",
+          "first": false,
+          "mark": "article【】"
+        },
+        {
+          "word": "captain",
+          "gloss": "",
+          "first": false,
+          "mark": "captain【】"
+        },
+        {
+          "word": "compare",
+          "gloss": "",
+          "first": false,
+          "mark": "compare【】"
+        },
+        {
+          "word": "dentist",
+          "gloss": "",
+          "first": false,
+          "mark": "dentist【】"
+        },
+        {
+          "word": "machine",
+          "gloss": "",
+          "first": false,
+          "mark": "machine【】"
+        },
+        {
+          "word": "manager",
+          "gloss": "",
+          "first": false,
+          "mark": "manager【】"
+        },
+        {
+          "word": "nothing",
+          "gloss": "",
+          "first": false,
+          "mark": "nothing【】"
+        },
+        {
+          "word": "prepare",
+          "gloss": "",
+          "first": false,
+          "mark": "prepare【】"
+        },
+        {
+          "word": "produce",
+          "gloss": "",
+          "first": false,
+          "mark": "produce【】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 35,
+      "words": [
+        {
+          "word": "agree",
+          "gloss": "",
+          "first": false,
+          "mark": "agree【】"
+        },
+        {
+          "word": "begin",
+          "gloss": "",
+          "first": false,
+          "mark": "begin【】"
+        },
+        {
+          "word": "death",
+          "gloss": "",
+          "first": false,
+          "mark": "death【】"
+        },
+        {
+          "word": "diary",
+          "gloss": "",
+          "first": false,
+          "mark": "diary【】"
+        },
+        {
+          "word": "field",
+          "gloss": "",
+          "first": false,
+          "mark": "field【】"
+        },
+        {
+          "word": "found",
+          "gloss": "",
+          "first": false,
+          "mark": "found【】"
+        },
+        {
+          "word": "novel",
+          "gloss": "",
+          "first": false,
+          "mark": "novel【】"
+        },
+        {
+          "word": "price",
+          "gloss": "",
+          "first": false,
+          "mark": "price【】"
+        },
+        {
+          "word": "pupil",
+          "gloss": "",
+          "first": false,
+          "mark": "pupil【】"
+        },
+        {
+          "word": "raise",
+          "gloss": "",
+          "first": false,
+          "mark": "raise【】"
+        },
+        {
+          "word": "robot",
+          "gloss": "",
+          "first": false,
+          "mark": "robot【】"
+        },
+        {
+          "word": "spend",
+          "gloss": "",
+          "first": false,
+          "mark": "spend【】"
+        },
+        {
+          "word": "stamp",
+          "gloss": "",
+          "first": false,
+          "mark": "stamp【】"
+        },
+        {
+          "word": "voice",
+          "gloss": "",
+          "first": false,
+          "mark": "voice【】"
+        },
+        {
+          "word": "action",
+          "gloss": "",
+          "first": false,
+          "mark": "action【】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "",
+          "first": false,
+          "mark": "anyone【】"
+        },
+        {
+          "word": "around",
+          "gloss": "",
+          "first": false,
+          "mark": "around【】"
+        },
+        {
+          "word": "chance",
+          "gloss": "",
+          "first": false,
+          "mark": "chance【】"
+        },
+        {
+          "word": "market",
+          "gloss": "",
+          "first": false,
+          "mark": "market【】"
+        },
+        {
+          "word": "memory",
+          "gloss": "",
+          "first": false,
+          "mark": "memory【】"
+        },
+        {
+          "word": "moment",
+          "gloss": "片刻",
+          "first": false,
+          "mark": "moment【片刻】"
+        },
+        {
+          "word": "museum",
+          "gloss": "",
+          "first": false,
+          "mark": "museum【】"
+        },
+        {
+          "word": "planet",
+          "gloss": "",
+          "first": false,
+          "mark": "planet【】"
+        },
+        {
+          "word": "repair",
+          "gloss": "",
+          "first": false,
+          "mark": "repair【】"
+        },
+        {
+          "word": "summer",
+          "gloss": "",
+          "first": false,
+          "mark": "summer【】"
+        },
+        {
+          "word": "travel",
+          "gloss": "",
+          "first": false,
+          "mark": "travel【】"
+        },
+        {
+          "word": "airport",
+          "gloss": "",
+          "first": false,
+          "mark": "airport【】"
+        },
+        {
+          "word": "article",
+          "gloss": "",
+          "first": false,
+          "mark": "article【】"
+        },
+        {
+          "word": "compare",
+          "gloss": "",
+          "first": false,
+          "mark": "compare【】"
+        },
+        {
+          "word": "history",
+          "gloss": "",
+          "first": false,
+          "mark": "history【】"
+        },
+        {
+          "word": "machine",
+          "gloss": "",
+          "first": false,
+          "mark": "machine【】"
+        },
+        {
+          "word": "manager",
+          "gloss": "",
+          "first": false,
+          "mark": "manager【】"
+        },
+        {
+          "word": "nothing",
+          "gloss": "",
+          "first": false,
+          "mark": "nothing【】"
+        },
+        {
+          "word": "prepare",
+          "gloss": "",
+          "first": false,
+          "mark": "prepare【】"
+        },
+        {
+          "word": "produce",
+          "gloss": "",
+          "first": false,
+          "mark": "produce【】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 35,
+      "words": [
+        {
+          "word": "agree",
+          "gloss": "",
+          "first": false,
+          "mark": "agree【】"
+        },
+        {
+          "word": "begin",
+          "gloss": "",
+          "first": false,
+          "mark": "begin【】"
+        },
+        {
+          "word": "diary",
+          "gloss": "",
+          "first": false,
+          "mark": "diary【】"
+        },
+        {
+          "word": "field",
+          "gloss": "",
+          "first": false,
+          "mark": "field【】"
+        },
+        {
+          "word": "found",
+          "gloss": "",
+          "first": false,
+          "mark": "found【】"
+        },
+        {
+          "word": "guess",
+          "gloss": "",
+          "first": false,
+          "mark": "guess【】"
+        },
+        {
+          "word": "novel",
+          "gloss": "",
+          "first": false,
+          "mark": "novel【】"
+        },
+        {
+          "word": "price",
+          "gloss": "",
+          "first": false,
+          "mark": "price【】"
+        },
+        {
+          "word": "raise",
+          "gloss": "",
+          "first": false,
+          "mark": "raise【】"
+        },
+        {
+          "word": "robot",
+          "gloss": "",
+          "first": false,
+          "mark": "robot【】"
+        },
+        {
+          "word": "spend",
+          "gloss": "",
+          "first": false,
+          "mark": "spend【】"
+        },
+        {
+          "word": "stamp",
+          "gloss": "",
+          "first": false,
+          "mark": "stamp【】"
+        },
+        {
+          "word": "voice",
+          "gloss": "",
+          "first": false,
+          "mark": "voice【】"
+        },
+        {
+          "word": "action",
+          "gloss": "",
+          "first": false,
+          "mark": "action【】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "",
+          "first": false,
+          "mark": "anyone【】"
+        },
+        {
+          "word": "chance",
+          "gloss": "",
+          "first": false,
+          "mark": "chance【】"
+        },
+        {
+          "word": "invite",
+          "gloss": "",
+          "first": false,
+          "mark": "invite【】"
+        },
+        {
+          "word": "market",
+          "gloss": "",
+          "first": false,
+          "mark": "market【】"
+        },
+        {
+          "word": "memory",
+          "gloss": "",
+          "first": false,
+          "mark": "memory【】"
+        },
+        {
+          "word": "moment",
+          "gloss": "片刻",
+          "first": false,
+          "mark": "moment【片刻】"
+        },
+        {
+          "word": "museum",
+          "gloss": "",
+          "first": false,
+          "mark": "museum【】"
+        },
+        {
+          "word": "repair",
+          "gloss": "",
+          "first": false,
+          "mark": "repair【】"
+        },
+        {
+          "word": "safety",
+          "gloss": "",
+          "first": false,
+          "mark": "safety【】"
+        },
+        {
+          "word": "summer",
+          "gloss": "",
+          "first": false,
+          "mark": "summer【】"
+        },
+        {
+          "word": "travel",
+          "gloss": "",
+          "first": false,
+          "mark": "travel【】"
+        },
+        {
+          "word": "airport",
+          "gloss": "",
+          "first": false,
+          "mark": "airport【】"
+        },
+        {
+          "word": "article",
+          "gloss": "",
+          "first": false,
+          "mark": "article【】"
+        },
+        {
+          "word": "captain",
+          "gloss": "",
+          "first": false,
+          "mark": "captain【】"
+        },
+        {
+          "word": "dentist",
+          "gloss": "",
+          "first": false,
+          "mark": "dentist【】"
+        },
+        {
+          "word": "history",
+          "gloss": "",
+          "first": false,
+          "mark": "history【】"
+        },
+        {
+          "word": "machine",
+          "gloss": "",
+          "first": false,
+          "mark": "machine【】"
+        },
+        {
+          "word": "manager",
+          "gloss": "",
+          "first": false,
+          "mark": "manager【】"
+        },
+        {
+          "word": "nothing",
+          "gloss": "",
+          "first": false,
+          "mark": "nothing【】"
+        },
+        {
+          "word": "prepare",
+          "gloss": "",
+          "first": false,
+          "mark": "prepare【】"
+        },
+        {
+          "word": "produce",
+          "gloss": "",
+          "first": false,
+          "mark": "produce【】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 35,
+      "words": [
+        {
+          "word": "agree",
+          "gloss": "",
+          "first": false,
+          "mark": "agree【】"
+        },
+        {
+          "word": "begin",
+          "gloss": "",
+          "first": false,
+          "mark": "begin【】"
+        },
+        {
+          "word": "death",
+          "gloss": "",
+          "first": false,
+          "mark": "death【】"
+        },
+        {
+          "word": "diary",
+          "gloss": "",
+          "first": false,
+          "mark": "diary【】"
+        },
+        {
+          "word": "field",
+          "gloss": "",
+          "first": false,
+          "mark": "field【】"
+        },
+        {
+          "word": "found",
+          "gloss": "",
+          "first": false,
+          "mark": "found【】"
+        },
+        {
+          "word": "guess",
+          "gloss": "",
+          "first": false,
+          "mark": "guess【】"
+        },
+        {
+          "word": "novel",
+          "gloss": "",
+          "first": false,
+          "mark": "novel【】"
+        },
+        {
+          "word": "price",
+          "gloss": "",
+          "first": false,
+          "mark": "price【】"
+        },
+        {
+          "word": "pupil",
+          "gloss": "",
+          "first": false,
+          "mark": "pupil【】"
+        },
+        {
+          "word": "raise",
+          "gloss": "",
+          "first": false,
+          "mark": "raise【】"
+        },
+        {
+          "word": "robot",
+          "gloss": "",
+          "first": false,
+          "mark": "robot【】"
+        },
+        {
+          "word": "spend",
+          "gloss": "",
+          "first": false,
+          "mark": "spend【】"
+        },
+        {
+          "word": "stamp",
+          "gloss": "",
+          "first": false,
+          "mark": "stamp【】"
+        },
+        {
+          "word": "action",
+          "gloss": "",
+          "first": false,
+          "mark": "action【】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "",
+          "first": false,
+          "mark": "anyone【】"
+        },
+        {
+          "word": "around",
+          "gloss": "",
+          "first": false,
+          "mark": "around【】"
+        },
+        {
+          "word": "chance",
+          "gloss": "",
+          "first": false,
+          "mark": "chance【】"
+        },
+        {
+          "word": "invite",
+          "gloss": "",
+          "first": false,
+          "mark": "invite【】"
+        },
+        {
+          "word": "market",
+          "gloss": "",
+          "first": false,
+          "mark": "market【】"
+        },
+        {
+          "word": "memory",
+          "gloss": "",
+          "first": false,
+          "mark": "memory【】"
+        },
+        {
+          "word": "moment",
+          "gloss": "片刻",
+          "first": false,
+          "mark": "moment【片刻】"
+        },
+        {
+          "word": "planet",
+          "gloss": "",
+          "first": false,
+          "mark": "planet【】"
+        },
+        {
+          "word": "repair",
+          "gloss": "",
+          "first": false,
+          "mark": "repair【】"
+        },
+        {
+          "word": "safety",
+          "gloss": "",
+          "first": false,
+          "mark": "safety【】"
+        },
+        {
+          "word": "summer",
+          "gloss": "",
+          "first": false,
+          "mark": "summer【】"
+        },
+        {
+          "word": "travel",
+          "gloss": "",
+          "first": false,
+          "mark": "travel【】"
+        },
+        {
+          "word": "airport",
+          "gloss": "",
+          "first": false,
+          "mark": "airport【】"
+        },
+        {
+          "word": "article",
+          "gloss": "",
+          "first": false,
+          "mark": "article【】"
+        },
+        {
+          "word": "captain",
+          "gloss": "",
+          "first": false,
+          "mark": "captain【】"
+        },
+        {
+          "word": "compare",
+          "gloss": "",
+          "first": false,
+          "mark": "compare【】"
+        },
+        {
+          "word": "dentist",
+          "gloss": "",
+          "first": false,
+          "mark": "dentist【】"
+        },
+        {
+          "word": "history",
+          "gloss": "",
+          "first": false,
+          "mark": "history【】"
+        },
+        {
+          "word": "manager",
+          "gloss": "",
+          "first": false,
+          "mark": "manager【】"
+        },
+        {
+          "word": "produce",
+          "gloss": "",
+          "first": false,
+          "mark": "produce【】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 35,
+      "words": [
+        {
+          "word": "agree",
+          "gloss": "",
+          "first": false,
+          "mark": "agree【】"
+        },
+        {
+          "word": "death",
+          "gloss": "",
+          "first": false,
+          "mark": "death【】"
+        },
+        {
+          "word": "field",
+          "gloss": "",
+          "first": false,
+          "mark": "field【】"
+        },
+        {
+          "word": "guess",
+          "gloss": "",
+          "first": false,
+          "mark": "guess【】"
+        },
+        {
+          "word": "novel",
+          "gloss": "",
+          "first": false,
+          "mark": "novel【】"
+        },
+        {
+          "word": "price",
+          "gloss": "",
+          "first": false,
+          "mark": "price【】"
+        },
+        {
+          "word": "pupil",
+          "gloss": "",
+          "first": false,
+          "mark": "pupil【】"
+        },
+        {
+          "word": "raise",
+          "gloss": "",
+          "first": false,
+          "mark": "raise【】"
+        },
+        {
+          "word": "spend",
+          "gloss": "",
+          "first": false,
+          "mark": "spend【】"
+        },
+        {
+          "word": "stamp",
+          "gloss": "",
+          "first": false,
+          "mark": "stamp【】"
+        },
+        {
+          "word": "voice",
+          "gloss": "",
+          "first": false,
+          "mark": "voice【】"
+        },
+        {
+          "word": "anyone",
+          "gloss": "",
+          "first": false,
+          "mark": "anyone【】"
+        },
+        {
+          "word": "around",
+          "gloss": "",
+          "first": false,
+          "mark": "around【】"
+        },
+        {
+          "word": "chance",
+          "gloss": "",
+          "first": false,
+          "mark": "chance【】"
+        },
+        {
+          "word": "invite",
+          "gloss": "",
+          "first": false,
+          "mark": "invite【】"
+        },
+        {
+          "word": "market",
+          "gloss": "",
+          "first": false,
+          "mark": "market【】"
+        },
+        {
+          "word": "memory",
+          "gloss": "",
+          "first": false,
+          "mark": "memory【】"
+        },
+        {
+          "word": "moment",
+          "gloss": "片刻",
+          "first": false,
+          "mark": "moment【片刻】"
+        },
+        {
+          "word": "museum",
+          "gloss": "",
+          "first": false,
+          "mark": "museum【】"
+        },
+        {
+          "word": "planet",
+          "gloss": "",
+          "first": false,
+          "mark": "planet【】"
+        },
+        {
+          "word": "repair",
+          "gloss": "",
+          "first": false,
+          "mark": "repair【】"
+        },
+        {
+          "word": "safety",
+          "gloss": "",
+          "first": false,
+          "mark": "safety【】"
+        },
+        {
+          "word": "summer",
+          "gloss": "",
+          "first": false,
+          "mark": "summer【】"
+        },
+        {
+          "word": "travel",
+          "gloss": "",
+          "first": false,
+          "mark": "travel【】"
+        },
+        {
+          "word": "airport",
+          "gloss": "",
+          "first": false,
+          "mark": "airport【】"
+        },
+        {
+          "word": "article",
+          "gloss": "",
+          "first": false,
+          "mark": "article【】"
+        },
+        {
+          "word": "captain",
+          "gloss": "",
+          "first": false,
+          "mark": "captain【】"
+        },
+        {
+          "word": "compare",
+          "gloss": "",
+          "first": false,
+          "mark": "compare【】"
+        },
+        {
+          "word": "dentist",
+          "gloss": "",
+          "first": false,
+          "mark": "dentist【】"
+        },
+        {
+          "word": "history",
+          "gloss": "",
+          "first": false,
+          "mark": "history【】"
+        },
+        {
+          "word": "machine",
+          "gloss": "",
+          "first": false,
+          "mark": "machine【】"
+        },
+        {
+          "word": "manager",
+          "gloss": "",
+          "first": false,
+          "mark": "manager【】"
+        },
+        {
+          "word": "nothing",
+          "gloss": "",
+          "first": false,
+          "mark": "nothing【】"
+        },
+        {
+          "word": "prepare",
+          "gloss": "",
+          "first": false,
+          "mark": "prepare【】"
+        },
+        {
+          "word": "produce",
+          "gloss": "",
+          "first": false,
+          "mark": "produce【】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "moment",
+      "gloss": "片刻",
+      "first_ch": 2
+    },
+    {
+      "word": "travel",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "summer",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "market",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "safety",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "planet",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "museum",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "action",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "chance",
+      "gloss": "",
+      "first_ch": 2
+    },
+    {
+      "word": "memory",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "anyone",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "repair",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "invite",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "around",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "voice",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "diary",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "field",
+      "gloss": "",
+      "first_ch": 2
+    },
+    {
+      "word": "article",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "manager",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "price",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "dentist",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "death",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "machine",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "robot",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "airport",
+      "gloss": "",
+      "first_ch": 2
+    },
+    {
+      "word": "stamp",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "novel",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "history",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "captain",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "pupil",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "nothing",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "found",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "produce",
+      "gloss": "",
+      "first_ch": 2
+    },
+    {
+      "word": "raise",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "spend",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "agree",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "guess",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "compare",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "prepare",
+      "gloss": "",
+      "first_ch": 1
+    },
+    {
+      "word": "begin",
+      "gloss": "",
+      "first_ch": 1
+    }
+  ]
+}

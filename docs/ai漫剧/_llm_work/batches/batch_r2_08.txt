@@ -1,0 +1,6 @@
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/058_职场_第一课的规则.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/060_校园_同桌之后.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/061_重生_重来机会.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/063_重生_重来时刻.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/064_重生_旧路选择.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/065_重生_回到机会.json

@@ -1,0 +1,818 @@
+{
+  "file": "003_职场_第九层的规则.md",
+  "book_id": "chunks_programmer_weekly",
+  "book_title": "程序员每周十句",
+  "novel_title": "第九层的规则",
+  "genre": "职场",
+  "level": "A1",
+  "cap": 10,
+  "target_words": 16,
+  "actual_words": 16,
+  "chapters": 8,
+  "repeat": 7,
+  "logline_hint": "职场题材，融入式重写：每个词都必须是情节里的实物／动作／判断，禁止词表罗列",
+  "per_chapter": [
+    {
+      "no": 1,
+      "n_words": 14,
+      "words": [
+        {
+          "word": "my computer keeps going funny",
+          "gloss": "我的计算机老出故障",
+          "first": true,
+          "mark": "【my computer keeps going funny 我的计算机老出故障】"
+        },
+        {
+          "word": "ill health often goes with poverty",
+          "gloss": "疾病往往伴随贫困而来",
+          "first": true,
+          "mark": "【ill health often goes with poverty 疾病往往伴随贫困而来】"
+        },
+        {
+          "word": "i empowered my agent to close the deal",
+          "gloss": "我授权我的经纪人完成这笔交易",
+          "first": true,
+          "mark": "【i empowered my agent to close the deal 我授权我的经纪人完成这笔交易】"
+        },
+        {
+          "word": "i don t see the relevance of your question",
+          "gloss": "我不懂你提的这个问题有什么意义。（口气非常强烈甚",
+          "first": true,
+          "mark": "【i don t see the relevance of your question 我不懂你提的这个问题有什么意义。（口气非常强烈甚】"
+        },
+        {
+          "word": "this wine goes particularly well with seafood",
+          "gloss": "这款葡萄酒特别适合搭配海鲜",
+          "first": true,
+          "mark": "【this wine goes particularly well with seafood 这款葡萄酒特别适合搭配海鲜】"
+        },
+        {
+          "word": "the music doesn t go with the mood of the film",
+          "gloss": "配乐和这部电影的基调不搭",
+          "first": true,
+          "mark": "【the music doesn t go with the mood of the film 配乐和这部电影的基调不搭】"
+        },
+        {
+          "word": "i was juggling books shopping bags and the baby",
+          "gloss": "我手里又是书，又是购物袋，还抱着孩子，跟演杂技一",
+          "first": true,
+          "mark": "【i was juggling books shopping bags and the baby 我手里又是书，又是购物袋，还抱着孩子，跟演杂技一】"
+        },
+        {
+          "word": "the test evaluates students communicative skills",
+          "gloss": "该项测试主要考核学生的沟通能力",
+          "first": true,
+          "mark": "【the test evaluates students communicative skills 该项测试主要考核学生的沟通能力】"
+        },
+        {
+          "word": "we define an iteration as a phase or a milestone",
+          "gloss": "我们将一次迭代定义为一个阶段或一个里程碑",
+          "first": true,
+          "mark": "【we define an iteration as a phase or a milestone 我们将一次迭代定义为一个阶段或一个里程碑】"
+        },
+        {
+          "word": "his sober approach to the crisis averted a catastrophe",
+          "gloss": "他对危机的冷静处理避免了一场大灾难",
+          "first": true,
+          "mark": "【his sober approach to the crisis averted a catastrophe 他对危机的冷静处理避免了一场大灾难】"
+        },
+        {
+          "word": "my daughter is very difficult uncommunicative and moody",
+          "gloss": "我女儿很难相处，不愿跟人交流，又非常情绪化",
+          "first": true,
+          "mark": "【my daughter is very difficult uncommunicative and moody 我女儿很难相处，不愿跟人交流，又非常情绪化】"
+        },
+        {
+          "word": "the bill drew support from across the political spectrum",
+          "gloss": "该项法案赢得了各政治派别的支持",
+          "first": true,
+          "mark": "【the bill drew support from across the political spectrum 该项法案赢得了各政治派别的支持】"
+        },
+        {
+          "word": "what are the responsibilities that goes with becoming a father",
+          "gloss": "成为父亲之后要承担哪些责任？",
+          "first": true,
+          "mark": "【what are the responsibilities that goes with becoming a father 成为父亲之后要承担哪些责任？】"
+        },
+        {
+          "word": "statistics disprove the myth that women are worse drivers than men",
+          "gloss": "统计数据驳斥了女司机不如男司机的成见",
+          "first": true,
+          "mark": "【statistics disprove the myth that women are worse drivers than men 统计数据驳斥了女司机不如男司机的成见】"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "n_words": 14,
+      "words": [
+        {
+          "word": "what jock had done was beyond my comprehension",
+          "gloss": "我无法理解乔克的所作所为",
+          "first": true,
+          "mark": "【what jock had done was beyond my comprehension 我无法理解乔克的所作所为】"
+        },
+        {
+          "word": "point break was a breakout film for kathryn bigelow in",
+          "gloss": "凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片",
+          "first": true,
+          "mark": "【point break was a breakout film for kathryn bigelow in 凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片】"
+        },
+        {
+          "word": "my computer keeps going funny",
+          "gloss": "我的计算机老出故障",
+          "first": false,
+          "mark": "my computer keeps going funny【我的计算机老出故障】"
+        },
+        {
+          "word": "ill health often goes with poverty",
+          "gloss": "疾病往往伴随贫困而来",
+          "first": false,
+          "mark": "ill health often goes with poverty【疾病往往伴随贫困而来】"
+        },
+        {
+          "word": "this wine goes particularly well with seafood",
+          "gloss": "这款葡萄酒特别适合搭配海鲜",
+          "first": false,
+          "mark": "this wine goes particularly well with seafood【这款葡萄酒特别适合搭配海鲜】"
+        },
+        {
+          "word": "the music doesn t go with the mood of the film",
+          "gloss": "配乐和这部电影的基调不搭",
+          "first": false,
+          "mark": "the music doesn t go with the mood of the film【配乐和这部电影的基调不搭】"
+        },
+        {
+          "word": "i was juggling books shopping bags and the baby",
+          "gloss": "我手里又是书，又是购物袋，还抱着孩子，跟演杂技一",
+          "first": false,
+          "mark": "i was juggling books shopping bags and the baby【我手里又是书，又是购物袋，还抱着孩子，跟演杂技一】"
+        },
+        {
+          "word": "the test evaluates students communicative skills",
+          "gloss": "该项测试主要考核学生的沟通能力",
+          "first": false,
+          "mark": "the test evaluates students communicative skills【该项测试主要考核学生的沟通能力】"
+        },
+        {
+          "word": "we define an iteration as a phase or a milestone",
+          "gloss": "我们将一次迭代定义为一个阶段或一个里程碑",
+          "first": false,
+          "mark": "we define an iteration as a phase or a milestone【我们将一次迭代定义为一个阶段或一个里程碑】"
+        },
+        {
+          "word": "his sober approach to the crisis averted a catastrophe",
+          "gloss": "他对危机的冷静处理避免了一场大灾难",
+          "first": false,
+          "mark": "his sober approach to the crisis averted a catastrophe【他对危机的冷静处理避免了一场大灾难】"
+        },
+        {
+          "word": "my daughter is very difficult uncommunicative and moody",
+          "gloss": "我女儿很难相处，不愿跟人交流，又非常情绪化",
+          "first": false,
+          "mark": "my daughter is very difficult uncommunicative and moody【我女儿很难相处，不愿跟人交流，又非常情绪化】"
+        },
+        {
+          "word": "the bill drew support from across the political spectrum",
+          "gloss": "该项法案赢得了各政治派别的支持",
+          "first": false,
+          "mark": "the bill drew support from across the political spectrum【该项法案赢得了各政治派别的支持】"
+        },
+        {
+          "word": "what are the responsibilities that goes with becoming a father",
+          "gloss": "成为父亲之后要承担哪些责任？",
+          "first": false,
+          "mark": "what are the responsibilities that goes with becoming a father【成为父亲之后要承担哪些责任？】"
+        },
+        {
+          "word": "statistics disprove the myth that women are worse drivers than men",
+          "gloss": "统计数据驳斥了女司机不如男司机的成见",
+          "first": false,
+          "mark": "statistics disprove the myth that women are worse drivers than men【统计数据驳斥了女司机不如男司机的成见】"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "n_words": 14,
+      "words": [
+        {
+          "word": "my computer keeps going funny",
+          "gloss": "我的计算机老出故障",
+          "first": false,
+          "mark": "my computer keeps going funny【我的计算机老出故障】"
+        },
+        {
+          "word": "ill health often goes with poverty",
+          "gloss": "疾病往往伴随贫困而来",
+          "first": false,
+          "mark": "ill health often goes with poverty【疾病往往伴随贫困而来】"
+        },
+        {
+          "word": "i empowered my agent to close the deal",
+          "gloss": "我授权我的经纪人完成这笔交易",
+          "first": false,
+          "mark": "i empowered my agent to close the deal【我授权我的经纪人完成这笔交易】"
+        },
+        {
+          "word": "i don t see the relevance of your question",
+          "gloss": "我不懂你提的这个问题有什么意义。（口气非常强烈甚",
+          "first": false,
+          "mark": "i don t see the relevance of your question【我不懂你提的这个问题有什么意义。（口气非常强烈甚】"
+        },
+        {
+          "word": "the music doesn t go with the mood of the film",
+          "gloss": "配乐和这部电影的基调不搭",
+          "first": false,
+          "mark": "the music doesn t go with the mood of the film【配乐和这部电影的基调不搭】"
+        },
+        {
+          "word": "what jock had done was beyond my comprehension",
+          "gloss": "我无法理解乔克的所作所为",
+          "first": false,
+          "mark": "what jock had done was beyond my comprehension【我无法理解乔克的所作所为】"
+        },
+        {
+          "word": "i was juggling books shopping bags and the baby",
+          "gloss": "我手里又是书，又是购物袋，还抱着孩子，跟演杂技一",
+          "first": false,
+          "mark": "i was juggling books shopping bags and the baby【我手里又是书，又是购物袋，还抱着孩子，跟演杂技一】"
+        },
+        {
+          "word": "the test evaluates students communicative skills",
+          "gloss": "该项测试主要考核学生的沟通能力",
+          "first": false,
+          "mark": "the test evaluates students communicative skills【该项测试主要考核学生的沟通能力】"
+        },
+        {
+          "word": "we define an iteration as a phase or a milestone",
+          "gloss": "我们将一次迭代定义为一个阶段或一个里程碑",
+          "first": false,
+          "mark": "we define an iteration as a phase or a milestone【我们将一次迭代定义为一个阶段或一个里程碑】"
+        },
+        {
+          "word": "his sober approach to the crisis averted a catastrophe",
+          "gloss": "他对危机的冷静处理避免了一场大灾难",
+          "first": false,
+          "mark": "his sober approach to the crisis averted a catastrophe【他对危机的冷静处理避免了一场大灾难】"
+        },
+        {
+          "word": "point break was a breakout film for kathryn bigelow in",
+          "gloss": "凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片",
+          "first": false,
+          "mark": "point break was a breakout film for kathryn bigelow in【凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片】"
+        },
+        {
+          "word": "my daughter is very difficult uncommunicative and moody",
+          "gloss": "我女儿很难相处，不愿跟人交流，又非常情绪化",
+          "first": false,
+          "mark": "my daughter is very difficult uncommunicative and moody【我女儿很难相处，不愿跟人交流，又非常情绪化】"
+        },
+        {
+          "word": "the bill drew support from across the political spectrum",
+          "gloss": "该项法案赢得了各政治派别的支持",
+          "first": false,
+          "mark": "the bill drew support from across the political spectrum【该项法案赢得了各政治派别的支持】"
+        },
+        {
+          "word": "what are the responsibilities that goes with becoming a father",
+          "gloss": "成为父亲之后要承担哪些责任？",
+          "first": false,
+          "mark": "what are the responsibilities that goes with becoming a father【成为父亲之后要承担哪些责任？】"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "n_words": 14,
+      "words": [
+        {
+          "word": "my computer keeps going funny",
+          "gloss": "我的计算机老出故障",
+          "first": false,
+          "mark": "my computer keeps going funny【我的计算机老出故障】"
+        },
+        {
+          "word": "i empowered my agent to close the deal",
+          "gloss": "我授权我的经纪人完成这笔交易",
+          "first": false,
+          "mark": "i empowered my agent to close the deal【我授权我的经纪人完成这笔交易】"
+        },
+        {
+          "word": "i don t see the relevance of your question",
+          "gloss": "我不懂你提的这个问题有什么意义。（口气非常强烈甚",
+          "first": false,
+          "mark": "i don t see the relevance of your question【我不懂你提的这个问题有什么意义。（口气非常强烈甚】"
+        },
+        {
+          "word": "this wine goes particularly well with seafood",
+          "gloss": "这款葡萄酒特别适合搭配海鲜",
+          "first": false,
+          "mark": "this wine goes particularly well with seafood【这款葡萄酒特别适合搭配海鲜】"
+        },
+        {
+          "word": "the music doesn t go with the mood of the film",
+          "gloss": "配乐和这部电影的基调不搭",
+          "first": false,
+          "mark": "the music doesn t go with the mood of the film【配乐和这部电影的基调不搭】"
+        },
+        {
+          "word": "what jock had done was beyond my comprehension",
+          "gloss": "我无法理解乔克的所作所为",
+          "first": false,
+          "mark": "what jock had done was beyond my comprehension【我无法理解乔克的所作所为】"
+        },
+        {
+          "word": "i was juggling books shopping bags and the baby",
+          "gloss": "我手里又是书，又是购物袋，还抱着孩子，跟演杂技一",
+          "first": false,
+          "mark": "i was juggling books shopping bags and the baby【我手里又是书，又是购物袋，还抱着孩子，跟演杂技一】"
+        },
+        {
+          "word": "the test evaluates students communicative skills",
+          "gloss": "该项测试主要考核学生的沟通能力",
+          "first": false,
+          "mark": "the test evaluates students communicative skills【该项测试主要考核学生的沟通能力】"
+        },
+        {
+          "word": "we define an iteration as a phase or a milestone",
+          "gloss": "我们将一次迭代定义为一个阶段或一个里程碑",
+          "first": false,
+          "mark": "we define an iteration as a phase or a milestone【我们将一次迭代定义为一个阶段或一个里程碑】"
+        },
+        {
+          "word": "his sober approach to the crisis averted a catastrophe",
+          "gloss": "他对危机的冷静处理避免了一场大灾难",
+          "first": false,
+          "mark": "his sober approach to the crisis averted a catastrophe【他对危机的冷静处理避免了一场大灾难】"
+        },
+        {
+          "word": "point break was a breakout film for kathryn bigelow in",
+          "gloss": "凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片",
+          "first": false,
+          "mark": "point break was a breakout film for kathryn bigelow in【凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片】"
+        },
+        {
+          "word": "my daughter is very difficult uncommunicative and moody",
+          "gloss": "我女儿很难相处，不愿跟人交流，又非常情绪化",
+          "first": false,
+          "mark": "my daughter is very difficult uncommunicative and moody【我女儿很难相处，不愿跟人交流，又非常情绪化】"
+        },
+        {
+          "word": "what are the responsibilities that goes with becoming a father",
+          "gloss": "成为父亲之后要承担哪些责任？",
+          "first": false,
+          "mark": "what are the responsibilities that goes with becoming a father【成为父亲之后要承担哪些责任？】"
+        },
+        {
+          "word": "statistics disprove the myth that women are worse drivers than men",
+          "gloss": "统计数据驳斥了女司机不如男司机的成见",
+          "first": false,
+          "mark": "statistics disprove the myth that women are worse drivers than men【统计数据驳斥了女司机不如男司机的成见】"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "n_words": 14,
+      "words": [
+        {
+          "word": "my computer keeps going funny",
+          "gloss": "我的计算机老出故障",
+          "first": false,
+          "mark": "my computer keeps going funny【我的计算机老出故障】"
+        },
+        {
+          "word": "ill health often goes with poverty",
+          "gloss": "疾病往往伴随贫困而来",
+          "first": false,
+          "mark": "ill health often goes with poverty【疾病往往伴随贫困而来】"
+        },
+        {
+          "word": "i empowered my agent to close the deal",
+          "gloss": "我授权我的经纪人完成这笔交易",
+          "first": false,
+          "mark": "i empowered my agent to close the deal【我授权我的经纪人完成这笔交易】"
+        },
+        {
+          "word": "i don t see the relevance of your question",
+          "gloss": "我不懂你提的这个问题有什么意义。（口气非常强烈甚",
+          "first": false,
+          "mark": "i don t see the relevance of your question【我不懂你提的这个问题有什么意义。（口气非常强烈甚】"
+        },
+        {
+          "word": "this wine goes particularly well with seafood",
+          "gloss": "这款葡萄酒特别适合搭配海鲜",
+          "first": false,
+          "mark": "this wine goes particularly well with seafood【这款葡萄酒特别适合搭配海鲜】"
+        },
+        {
+          "word": "the music doesn t go with the mood of the film",
+          "gloss": "配乐和这部电影的基调不搭",
+          "first": false,
+          "mark": "the music doesn t go with the mood of the film【配乐和这部电影的基调不搭】"
+        },
+        {
+          "word": "what jock had done was beyond my comprehension",
+          "gloss": "我无法理解乔克的所作所为",
+          "first": false,
+          "mark": "what jock had done was beyond my comprehension【我无法理解乔克的所作所为】"
+        },
+        {
+          "word": "i was juggling books shopping bags and the baby",
+          "gloss": "我手里又是书，又是购物袋，还抱着孩子，跟演杂技一",
+          "first": false,
+          "mark": "i was juggling books shopping bags and the baby【我手里又是书，又是购物袋，还抱着孩子，跟演杂技一】"
+        },
+        {
+          "word": "the test evaluates students communicative skills",
+          "gloss": "该项测试主要考核学生的沟通能力",
+          "first": false,
+          "mark": "the test evaluates students communicative skills【该项测试主要考核学生的沟通能力】"
+        },
+        {
+          "word": "we define an iteration as a phase or a milestone",
+          "gloss": "我们将一次迭代定义为一个阶段或一个里程碑",
+          "first": false,
+          "mark": "we define an iteration as a phase or a milestone【我们将一次迭代定义为一个阶段或一个里程碑】"
+        },
+        {
+          "word": "point break was a breakout film for kathryn bigelow in",
+          "gloss": "凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片",
+          "first": false,
+          "mark": "point break was a breakout film for kathryn bigelow in【凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片】"
+        },
+        {
+          "word": "my daughter is very difficult uncommunicative and moody",
+          "gloss": "我女儿很难相处，不愿跟人交流，又非常情绪化",
+          "first": false,
+          "mark": "my daughter is very difficult uncommunicative and moody【我女儿很难相处，不愿跟人交流，又非常情绪化】"
+        },
+        {
+          "word": "the bill drew support from across the political spectrum",
+          "gloss": "该项法案赢得了各政治派别的支持",
+          "first": false,
+          "mark": "the bill drew support from across the political spectrum【该项法案赢得了各政治派别的支持】"
+        },
+        {
+          "word": "statistics disprove the myth that women are worse drivers than men",
+          "gloss": "统计数据驳斥了女司机不如男司机的成见",
+          "first": false,
+          "mark": "statistics disprove the myth that women are worse drivers than men【统计数据驳斥了女司机不如男司机的成见】"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "n_words": 14,
+      "words": [
+        {
+          "word": "my computer keeps going funny",
+          "gloss": "我的计算机老出故障",
+          "first": false,
+          "mark": "my computer keeps going funny【我的计算机老出故障】"
+        },
+        {
+          "word": "ill health often goes with poverty",
+          "gloss": "疾病往往伴随贫困而来",
+          "first": false,
+          "mark": "ill health often goes with poverty【疾病往往伴随贫困而来】"
+        },
+        {
+          "word": "i empowered my agent to close the deal",
+          "gloss": "我授权我的经纪人完成这笔交易",
+          "first": false,
+          "mark": "i empowered my agent to close the deal【我授权我的经纪人完成这笔交易】"
+        },
+        {
+          "word": "i don t see the relevance of your question",
+          "gloss": "我不懂你提的这个问题有什么意义。（口气非常强烈甚",
+          "first": false,
+          "mark": "i don t see the relevance of your question【我不懂你提的这个问题有什么意义。（口气非常强烈甚】"
+        },
+        {
+          "word": "this wine goes particularly well with seafood",
+          "gloss": "这款葡萄酒特别适合搭配海鲜",
+          "first": false,
+          "mark": "this wine goes particularly well with seafood【这款葡萄酒特别适合搭配海鲜】"
+        },
+        {
+          "word": "what jock had done was beyond my comprehension",
+          "gloss": "我无法理解乔克的所作所为",
+          "first": false,
+          "mark": "what jock had done was beyond my comprehension【我无法理解乔克的所作所为】"
+        },
+        {
+          "word": "i was juggling books shopping bags and the baby",
+          "gloss": "我手里又是书，又是购物袋，还抱着孩子，跟演杂技一",
+          "first": false,
+          "mark": "i was juggling books shopping bags and the baby【我手里又是书，又是购物袋，还抱着孩子，跟演杂技一】"
+        },
+        {
+          "word": "the test evaluates students communicative skills",
+          "gloss": "该项测试主要考核学生的沟通能力",
+          "first": false,
+          "mark": "the test evaluates students communicative skills【该项测试主要考核学生的沟通能力】"
+        },
+        {
+          "word": "his sober approach to the crisis averted a catastrophe",
+          "gloss": "他对危机的冷静处理避免了一场大灾难",
+          "first": false,
+          "mark": "his sober approach to the crisis averted a catastrophe【他对危机的冷静处理避免了一场大灾难】"
+        },
+        {
+          "word": "point break was a breakout film for kathryn bigelow in",
+          "gloss": "凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片",
+          "first": false,
+          "mark": "point break was a breakout film for kathryn bigelow in【凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片】"
+        },
+        {
+          "word": "my daughter is very difficult uncommunicative and moody",
+          "gloss": "我女儿很难相处，不愿跟人交流，又非常情绪化",
+          "first": false,
+          "mark": "my daughter is very difficult uncommunicative and moody【我女儿很难相处，不愿跟人交流，又非常情绪化】"
+        },
+        {
+          "word": "the bill drew support from across the political spectrum",
+          "gloss": "该项法案赢得了各政治派别的支持",
+          "first": false,
+          "mark": "the bill drew support from across the political spectrum【该项法案赢得了各政治派别的支持】"
+        },
+        {
+          "word": "what are the responsibilities that goes with becoming a father",
+          "gloss": "成为父亲之后要承担哪些责任？",
+          "first": false,
+          "mark": "what are the responsibilities that goes with becoming a father【成为父亲之后要承担哪些责任？】"
+        },
+        {
+          "word": "statistics disprove the myth that women are worse drivers than men",
+          "gloss": "统计数据驳斥了女司机不如男司机的成见",
+          "first": false,
+          "mark": "statistics disprove the myth that women are worse drivers than men【统计数据驳斥了女司机不如男司机的成见】"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "n_words": 14,
+      "words": [
+        {
+          "word": "my computer keeps going funny",
+          "gloss": "我的计算机老出故障",
+          "first": false,
+          "mark": "my computer keeps going funny【我的计算机老出故障】"
+        },
+        {
+          "word": "ill health often goes with poverty",
+          "gloss": "疾病往往伴随贫困而来",
+          "first": false,
+          "mark": "ill health often goes with poverty【疾病往往伴随贫困而来】"
+        },
+        {
+          "word": "i empowered my agent to close the deal",
+          "gloss": "我授权我的经纪人完成这笔交易",
+          "first": false,
+          "mark": "i empowered my agent to close the deal【我授权我的经纪人完成这笔交易】"
+        },
+        {
+          "word": "i don t see the relevance of your question",
+          "gloss": "我不懂你提的这个问题有什么意义。（口气非常强烈甚",
+          "first": false,
+          "mark": "i don t see the relevance of your question【我不懂你提的这个问题有什么意义。（口气非常强烈甚】"
+        },
+        {
+          "word": "this wine goes particularly well with seafood",
+          "gloss": "这款葡萄酒特别适合搭配海鲜",
+          "first": false,
+          "mark": "this wine goes particularly well with seafood【这款葡萄酒特别适合搭配海鲜】"
+        },
+        {
+          "word": "the music doesn t go with the mood of the film",
+          "gloss": "配乐和这部电影的基调不搭",
+          "first": false,
+          "mark": "the music doesn t go with the mood of the film【配乐和这部电影的基调不搭】"
+        },
+        {
+          "word": "what jock had done was beyond my comprehension",
+          "gloss": "我无法理解乔克的所作所为",
+          "first": false,
+          "mark": "what jock had done was beyond my comprehension【我无法理解乔克的所作所为】"
+        },
+        {
+          "word": "we define an iteration as a phase or a milestone",
+          "gloss": "我们将一次迭代定义为一个阶段或一个里程碑",
+          "first": false,
+          "mark": "we define an iteration as a phase or a milestone【我们将一次迭代定义为一个阶段或一个里程碑】"
+        },
+        {
+          "word": "his sober approach to the crisis averted a catastrophe",
+          "gloss": "他对危机的冷静处理避免了一场大灾难",
+          "first": false,
+          "mark": "his sober approach to the crisis averted a catastrophe【他对危机的冷静处理避免了一场大灾难】"
+        },
+        {
+          "word": "point break was a breakout film for kathryn bigelow in",
+          "gloss": "凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片",
+          "first": false,
+          "mark": "point break was a breakout film for kathryn bigelow in【凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片】"
+        },
+        {
+          "word": "my daughter is very difficult uncommunicative and moody",
+          "gloss": "我女儿很难相处，不愿跟人交流，又非常情绪化",
+          "first": false,
+          "mark": "my daughter is very difficult uncommunicative and moody【我女儿很难相处，不愿跟人交流，又非常情绪化】"
+        },
+        {
+          "word": "the bill drew support from across the political spectrum",
+          "gloss": "该项法案赢得了各政治派别的支持",
+          "first": false,
+          "mark": "the bill drew support from across the political spectrum【该项法案赢得了各政治派别的支持】"
+        },
+        {
+          "word": "what are the responsibilities that goes with becoming a father",
+          "gloss": "成为父亲之后要承担哪些责任？",
+          "first": false,
+          "mark": "what are the responsibilities that goes with becoming a father【成为父亲之后要承担哪些责任？】"
+        },
+        {
+          "word": "statistics disprove the myth that women are worse drivers than men",
+          "gloss": "统计数据驳斥了女司机不如男司机的成见",
+          "first": false,
+          "mark": "statistics disprove the myth that women are worse drivers than men【统计数据驳斥了女司机不如男司机的成见】"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "n_words": 14,
+      "words": [
+        {
+          "word": "ill health often goes with poverty",
+          "gloss": "疾病往往伴随贫困而来",
+          "first": false,
+          "mark": "ill health often goes with poverty【疾病往往伴随贫困而来】"
+        },
+        {
+          "word": "i empowered my agent to close the deal",
+          "gloss": "我授权我的经纪人完成这笔交易",
+          "first": false,
+          "mark": "i empowered my agent to close the deal【我授权我的经纪人完成这笔交易】"
+        },
+        {
+          "word": "i don t see the relevance of your question",
+          "gloss": "我不懂你提的这个问题有什么意义。（口气非常强烈甚",
+          "first": false,
+          "mark": "i don t see the relevance of your question【我不懂你提的这个问题有什么意义。（口气非常强烈甚】"
+        },
+        {
+          "word": "this wine goes particularly well with seafood",
+          "gloss": "这款葡萄酒特别适合搭配海鲜",
+          "first": false,
+          "mark": "this wine goes particularly well with seafood【这款葡萄酒特别适合搭配海鲜】"
+        },
+        {
+          "word": "the music doesn t go with the mood of the film",
+          "gloss": "配乐和这部电影的基调不搭",
+          "first": false,
+          "mark": "the music doesn t go with the mood of the film【配乐和这部电影的基调不搭】"
+        },
+        {
+          "word": "what jock had done was beyond my comprehension",
+          "gloss": "我无法理解乔克的所作所为",
+          "first": false,
+          "mark": "what jock had done was beyond my comprehension【我无法理解乔克的所作所为】"
+        },
+        {
+          "word": "i was juggling books shopping bags and the baby",
+          "gloss": "我手里又是书，又是购物袋，还抱着孩子，跟演杂技一",
+          "first": false,
+          "mark": "i was juggling books shopping bags and the baby【我手里又是书，又是购物袋，还抱着孩子，跟演杂技一】"
+        },
+        {
+          "word": "the test evaluates students communicative skills",
+          "gloss": "该项测试主要考核学生的沟通能力",
+          "first": false,
+          "mark": "the test evaluates students communicative skills【该项测试主要考核学生的沟通能力】"
+        },
+        {
+          "word": "we define an iteration as a phase or a milestone",
+          "gloss": "我们将一次迭代定义为一个阶段或一个里程碑",
+          "first": false,
+          "mark": "we define an iteration as a phase or a milestone【我们将一次迭代定义为一个阶段或一个里程碑】"
+        },
+        {
+          "word": "his sober approach to the crisis averted a catastrophe",
+          "gloss": "他对危机的冷静处理避免了一场大灾难",
+          "first": false,
+          "mark": "his sober approach to the crisis averted a catastrophe【他对危机的冷静处理避免了一场大灾难】"
+        },
+        {
+          "word": "point break was a breakout film for kathryn bigelow in",
+          "gloss": "凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片",
+          "first": false,
+          "mark": "point break was a breakout film for kathryn bigelow in【凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片】"
+        },
+        {
+          "word": "the bill drew support from across the political spectrum",
+          "gloss": "该项法案赢得了各政治派别的支持",
+          "first": false,
+          "mark": "the bill drew support from across the political spectrum【该项法案赢得了各政治派别的支持】"
+        },
+        {
+          "word": "what are the responsibilities that goes with becoming a father",
+          "gloss": "成为父亲之后要承担哪些责任？",
+          "first": false,
+          "mark": "what are the responsibilities that goes with becoming a father【成为父亲之后要承担哪些责任？】"
+        },
+        {
+          "word": "statistics disprove the myth that women are worse drivers than men",
+          "gloss": "统计数据驳斥了女司机不如男司机的成见",
+          "first": false,
+          "mark": "statistics disprove the myth that women are worse drivers than men【统计数据驳斥了女司机不如男司机的成见】"
+        }
+      ]
+    }
+  ],
+  "all_words": [
+    {
+      "word": "point break was a breakout film for kathryn bigelow in",
+      "gloss": "凯瑟琳·毕格罗于1991年拍摄了《惊爆点》，该片",
+      "first_ch": 2
+    },
+    {
+      "word": "i don t see the relevance of your question",
+      "gloss": "我不懂你提的这个问题有什么意义。（口气非常强烈甚",
+      "first_ch": 1
+    },
+    {
+      "word": "this wine goes particularly well with seafood",
+      "gloss": "这款葡萄酒特别适合搭配海鲜",
+      "first_ch": 1
+    },
+    {
+      "word": "the bill drew support from across the political spectrum",
+      "gloss": "该项法案赢得了各政治派别的支持",
+      "first_ch": 1
+    },
+    {
+      "word": "his sober approach to the crisis averted a catastrophe",
+      "gloss": "他对危机的冷静处理避免了一场大灾难",
+      "first_ch": 1
+    },
+    {
+      "word": "we define an iteration as a phase or a milestone",
+      "gloss": "我们将一次迭代定义为一个阶段或一个里程碑",
+      "first_ch": 1
+    },
+    {
+      "word": "i was juggling books shopping bags and the baby",
+      "gloss": "我手里又是书，又是购物袋，还抱着孩子，跟演杂技一",
+      "first_ch": 1
+    },
+    {
+      "word": "my computer keeps going funny",
+      "gloss": "我的计算机老出故障",
+      "first_ch": 1
+    },
+    {
+      "word": "what jock had done was beyond my comprehension",
+      "gloss": "我无法理解乔克的所作所为",
+      "first_ch": 2
+    },
+    {
+      "word": "i empowered my agent to close the deal",
+      "gloss": "我授权我的经纪人完成这笔交易",
+      "first_ch": 1
+    },
+    {
+      "word": "statistics disprove the myth that women are worse drivers than men",
+      "gloss": "统计数据驳斥了女司机不如男司机的成见",
+      "first_ch": 1
+    },
+    {
+      "word": "ill health often goes with poverty",
+      "gloss": "疾病往往伴随贫困而来",
+      "first_ch": 1
+    },
+    {
+      "word": "what are the responsibilities that goes with becoming a father",
+      "gloss": "成为父亲之后要承担哪些责任？",
+      "first_ch": 1
+    },
+    {
+      "word": "the music doesn t go with the mood of the film",
+      "gloss": "配乐和这部电影的基调不搭",
+      "first_ch": 1
+    },
+    {
+      "word": "the test evaluates students communicative skills",
+      "gloss": "该项测试主要考核学生的沟通能力",
+      "first_ch": 1
+    },
+    {
+      "word": "my daughter is very difficult uncommunicative and moody",
+      "gloss": "我女儿很难相处，不愿跟人交流，又非常情绪化",
+      "first_ch": 1
+    }
+  ]
+}

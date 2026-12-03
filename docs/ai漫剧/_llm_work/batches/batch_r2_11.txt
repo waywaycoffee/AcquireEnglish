@@ -1,0 +1,6 @@
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/078_重生_第二次时刻.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/079_逆袭_重来之上.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/080_重生_第二次的人.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/081_重生_那一天机会.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/082_逆袭_最后一页之外.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/083_商战_交货的人.json

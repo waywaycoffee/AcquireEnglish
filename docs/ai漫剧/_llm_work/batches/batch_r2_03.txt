@@ -1,0 +1,6 @@
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/024_逆袭_补课之后.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/025_重生_旧路的雨.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/026_重生_考试前一晚那一年.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/027_重生_十年前之前.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/028_重生_再见选择.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/029_穿越_借来一生.json
