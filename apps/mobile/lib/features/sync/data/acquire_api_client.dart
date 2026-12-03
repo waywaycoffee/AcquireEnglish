@@ -5097,11 +5097,12 @@ class AcquireApiClient {
   }
 
   /// Uploads raw PCM16 mono bytes: no base64 encode and a 33% smaller body.
-  /// Kept short so a stalled request can fall back to on-device scoring quickly.
+  /// Budget covers slot wait (~2s) + SOE (~10s) + network under load; callers
+  /// can still fall back to on-device scoring on timeout.
   Future<Map<String, dynamic>> evaluateRecording(
     String reference,
     Uint8List pcm, {
-    Duration timeout = const Duration(seconds: 14),
+    Duration timeout = const Duration(seconds: 20),
   }) async {
     final response = await _dio.post<dynamic>(
       'api/pronunciation/evaluate-audio',

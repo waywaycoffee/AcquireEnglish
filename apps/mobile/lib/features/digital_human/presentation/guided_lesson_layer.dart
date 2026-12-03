@@ -1540,13 +1540,23 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
           ),
           actions: <Widget>[
             TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(_englishOnlyTeacher ? 'Cancel' : '取消'),
+            ),
+            TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
               child: Text(_englishOnlyTeacher ? 'Skip' : '跳过'),
             ),
           ],
         ),
       );
-      if (mounted && skip == true) await _advance();
+      if (!mounted) return;
+      if (skip == true) {
+        await _advance();
+        return;
+      }
+      // Cancel / dismiss — leave asking so the learner is not soft-locked.
+      setState(() => _state = DhGuideState.explaining);
       return;
     }
     final DhSegment? seg = _current;

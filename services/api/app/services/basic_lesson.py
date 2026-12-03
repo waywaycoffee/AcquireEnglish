@@ -85,6 +85,7 @@ _SCENE_SCHEMA = {
                         "enum": [
                             "lecture",
                             "quiz_spoken",
+                            "quiz_express",
                             "quiz_choice",
                             "quiz_translate",
                             "summary",

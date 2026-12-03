@@ -383,11 +383,13 @@ class _AiTutorPhotoChatScreenState
         });
       }
 
+      // Always keep up to 8 on-device labels so cloud failure never collapses
+      // a logged-in session to the old "quick 3" ceiling.
       final Future<List<SceneWordLabel>> local = recognizer
           .recognize(
             shotPath,
             settings: settings,
-            limit: loggedIn ? 3 : 8,
+            limit: 8,
             offlineOnly: loggedIn,
           )
           .then((List<SceneWordLabel> result) {
@@ -396,16 +398,22 @@ class _AiTutorPhotoChatScreenState
             return result;
           })
           .catchError((Object _) => const <SceneWordLabel>[]);
+      // Await local first so Qwen-VL gets usable high-confidence seeds
+      // (matches study_oral_coach_tab), then refine.
+      final List<SceneWordLabel> seedLabels = await local;
+      if (!mounted) return;
       if (loggedIn) {
         try {
           refined = await recognizer.refineWithCloud(
             shotPath,
             settings: settings,
+            seed: seedLabels,
           );
           publishLabels();
-        } catch (_) {}
+        } catch (_) {
+          // Keep on-device labels; refine is best-effort.
+        }
       }
-      await local;
       if (!mounted) return;
       labels = mergedLabels();
       status = labels.isEmpty

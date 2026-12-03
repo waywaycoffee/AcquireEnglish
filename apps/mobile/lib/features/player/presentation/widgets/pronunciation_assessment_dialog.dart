@@ -341,10 +341,12 @@ class _PronunciationAssessmentDialogState
     }
     final int audioLength = _recordingBytesWritten & ~1;
     final Uint8List audioBytes = _recordingBuffer.sublist(0, audioLength);
+    // Match study shadowing: trim both ends so cloud SOE is not slowed by
+    // trailing silence (guided-lesson path used leading-only before).
     final Pcm16MonoAudio audio = Pcm16MonoAudio(
       bytes: audioBytes,
       sampleRate: Pcm16MonoAudio.expectedSampleRate,
-    ).trimLeadingSilence();
+    ).trimSilence();
     _recordingBuffer.fillRange(0, _recordingBytesWritten, 0);
     _recordingBytesWritten = 0;
     if (!audio.hasSpeechEnergy) {
@@ -485,9 +487,10 @@ class _PronunciationAssessmentDialogState
       Object? cloudError;
       // Primary path: ECS /api/pronunciation/evaluate (server-side SOE keys).
       try {
+        final Pcm16MonoAudio upload = audio.trimSilence();
         final Map<String, dynamic> response = await ref
             .read(acquireApiClientProvider)
-            .evaluateRecording(widget.target.text, audio.bytes);
+            .evaluateRecording(widget.target.text, upload.bytes);
         result = PronunciationAssessmentResult.tryParse(response);
         if (result == null) {
           cloudError = StateError('评测服务返回无法解析的结果');
