@@ -40,11 +40,18 @@ class AliyunSpeechService {
 
   bool get isAvailable => isLoggedIn;
 
-  Future<String?> resolveAudioUrl(String text) async {
+  /// Resolve a CosyVoice / Qwen-Audio MP3 URL (ECS disk cache + memory).
+  ///
+  /// Pass [voice] to use a digital-human persona voice (e.g. `longanfengyue`)
+  /// instead of the Settings default.
+  Future<String?> resolveAudioUrl(String text, {String? voice}) async {
     final String trimmed = text.trim();
     if (trimmed.isEmpty || !isAvailable) return null;
+    final String speaker = (voice ?? '').trim().isNotEmpty
+        ? voice!.trim()
+        : resolvedVoice;
     try {
-      return await api.readingSpeech(trimmed, resolvedVoice);
+      return await api.readingSpeech(trimmed, speaker);
     } catch (_) {
       return null;
     }

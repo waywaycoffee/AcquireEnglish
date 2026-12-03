@@ -13,10 +13,12 @@ import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../ai_tutor/presentation/companion_course_chrome.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../../shared/data/aliyun_speech_service.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../words/domain/vocab_card_kind.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../../words/presentation/word_clip_launch.dart';
+import '../data/coach_english_voices.dart';
 import '../data/digital_human_catalog.dart';
 import '../data/guided_lesson_client.dart';
 import '../domain/coach_animation_timeline.dart';
@@ -406,6 +408,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         _playbackMode = result.playbackMode;
         _state = result.degraded ? DhGuideState.degraded : DhGuideState.explaining;
       });
+      // Prefetch persona CosyVoice MP3s into ECS+memory cache while UI paints.
+      _warmPersonaSpeechCache(script);
       unawaited(_speakNarration());
     } on GuidedLessonQuotaException catch (e) {
       if (!mounted) return;
@@ -577,6 +581,41 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     return RegExp(r'[\u4e00-\u9fff]').hasMatch(text) ? 'zh-CN' : 'en-US';
   }
 
+  /// CosyVoice / Qwen-Audio id for the currently selected digital human.
+  String get _personaCloudVoice {
+    final DigitalHumanPersona persona =
+        ref.read(learningSettingsProvider).selectedDigitalHuman;
+    final String recommended = (persona.recommendedVoiceId ?? '').trim();
+    if (recommended.isNotEmpty) return recommended;
+    return bilingualVoiceIdForPersona(persona);
+  }
+
+  /// Warm ECS + memory cache for upcoming lines in the selected persona voice.
+  /// Does not block UI — first speak still waits briefly on that line only.
+  void _warmPersonaSpeechCache(DhScript script) {
+    final AliyunSpeechService aliyun = ref.read(aliyunSpeechServiceProvider);
+    if (!aliyun.isAvailable) return;
+    final String voice = _personaCloudVoice;
+    final List<String> lines = <String>[];
+    for (final DhSegment seg in script.segments) {
+      final String narration = seg.narration.trim();
+      if (narration.length >= 4) lines.add(narration);
+      final DhQuestion? q = seg.question;
+      final bool skipDemo = seg.isExpressTurn ||
+          (q?.isChoice ?? false) ||
+          (q?.isTranslate ?? false) ||
+          (q?.isExpress ?? false);
+      final String demo = seg.demoText.trim();
+      if (!skipDemo && demo.length >= 4 && demo != narration) {
+        lines.add(demo);
+      }
+    }
+    // Cap warm queue so lesson start does not stampede CosyVoice.
+    for (final String line in lines.take(10)) {
+      unawaited(aliyun.resolveAudioUrl(line, voice: voice));
+    }
+  }
+
   Future<void> _speakUtterance(String text, {String? recordedUrl}) async {
     final String spoken = text.trim();
     if (spoken.isEmpty) return;
@@ -584,14 +623,31 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     if (mounted) setState(() => _speaking = true);
     _beginDigitalMouth(spoken);
     try {
-      // Guided lesson is turn-based: prefer on-device TTS for <300ms start.
-      // Pre-baked demo_audio_url (OSS) still plays when provided.
+      // Real persona voice path:
+      // 1) segment demo_audio_url (OSS pregen) → instant
+      // 2) ECS/memory CosyVoice cache for this persona voice → usually <1s when warm
+      // 3) short live synth budget → else device TTS (never stall 10s)
+      String? playUrl = (recordedUrl == null || recordedUrl.trim().isEmpty)
+          ? null
+          : recordedUrl.trim();
+      if (playUrl == null) {
+        final AliyunSpeechService aliyun = ref.read(aliyunSpeechServiceProvider);
+        if (aliyun.isAvailable) {
+          try {
+            playUrl = await aliyun
+                .resolveAudioUrl(spoken, voice: _personaCloudVoice)
+                .timeout(const Duration(milliseconds: 1800));
+          } catch (_) {
+            playUrl = null;
+          }
+        }
+      }
       await ref.read(wordPronunciationServiceProvider).speak(
             spoken,
             language: _ttsLanguageFor(spoken),
-            recordedUrl: (recordedUrl == null || recordedUrl.trim().isEmpty)
-                ? null
-                : recordedUrl.trim(),
+            recordedUrl: playUrl,
+            // Cloud already resolved above with persona voice; skip generic
+            // Settings-voice CosyVoice second try.
             preferCloud: false,
             onAudioDuration: _rebaseDigitalMouthToDuration,
             onAudioPosition: _onAudioPosition,
