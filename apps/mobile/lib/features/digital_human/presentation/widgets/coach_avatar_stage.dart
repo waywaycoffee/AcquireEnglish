@@ -3,6 +3,51 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../domain/coach_animation_timeline.dart';
 import 'cartoon_coach_sprite.dart';
+import 'face_grid_avatar.dart';
+
+/// Characters that ship a face-grid pack under `assets/img/digital_human/<id>/`.
+const Set<String> kFaceGridChars = <String>{
+  'emma',
+  'adrian',
+  'alexander',
+  'arun',
+  'finley',
+  'ivy',
+  'james',
+  'leo',
+  'luna',
+  'mia',
+  'miles',
+  'nora',
+  'olivia',
+  'ruby',
+  'ryan',
+  'sophie',
+};
+
+/// Resolve a face-grid char id from an explicit id or asset path.
+String? resolveFaceGridChar({
+  String? faceGridChar,
+  String? imageAsset,
+  String? spriteAsset,
+}) {
+  final String explicit = (faceGridChar ?? '').trim().toLowerCase();
+  if (explicit.isNotEmpty) {
+    return kFaceGridChars.contains(explicit) ? explicit : null;
+  }
+  final RegExp assetRe = RegExp(
+    r'digital_human/([a-z]+)(?:-(?:live|cartoon))?\.(?:webp|png)$',
+  );
+  for (final String? path in <String?>[imageAsset, spriteAsset]) {
+    final String raw = (path ?? '').trim();
+    if (raw.isEmpty) continue;
+    final RegExpMatch? m = assetRe.firstMatch(raw);
+    if (m == null) continue;
+    final String id = m.group(1)!;
+    if (kFaceGridChars.contains(id)) return id;
+  }
+  return null;
+}
 
 /// Coach portrait with a status ring for speaking and listening.
 class CoachAvatarStage extends StatelessWidget {
@@ -13,6 +58,7 @@ class CoachAvatarStage extends StatelessWidget {
     required this.label,
     this.imageAsset,
     this.spriteAsset,
+    this.faceGridChar,
     this.encouraging = false,
     this.celebrating = false,
     this.thinking = false,
@@ -32,6 +78,10 @@ class CoachAvatarStage extends StatelessWidget {
   final bool thinking;
   final String? imageAsset;
   final String? displayName;
+
+  /// Optional persona id for face-grid packs (`emma`, `mia`, …).
+  /// When null, inferred from [imageAsset] / [spriteAsset] when possible.
+  final String? faceGridChar;
 
   /// LiveTalking WebRTC remote video (full-bleed). When set, replaces still/cartoon.
   /// Prefer null for 数字人卡通口型 — local atlas lips, not 真人 wav2lip.
@@ -66,31 +116,33 @@ class CoachAvatarStage extends StatelessWidget {
         ],
       );
     }
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
     final String? sprite = spriteAsset;
-    // Cartoon: no left/right bob. Soft same-cell scale only while speaking /
-    // listening. Idle/think/encourage hold a still atlas cell — do NOT rebuild
-    // the 3×3 Image every pulse tick (that janked mid-range GPUs).
-    // Speaking without an explicit [mouth] rebuilds lips from pulse only.
-    if (sprite != null) {
+    final String? gridChar = resolveFaceGridChar(
+      faceGridChar: faceGridChar,
+      imageAsset: imageAsset,
+      spriteAsset: spriteAsset,
+    );
+    // Prefer face-grid packs when available; otherwise keep 3×3 atlas.
+    if (sprite != null || gridChar != null) {
       final CoachMotion motion = celebrating
           ? CoachMotion.celebrating
           : encouraging
-          ? CoachMotion.encouraging
-          : speaking
-          ? CoachMotion.speaking
-          : listening
-          ? CoachMotion.listening
-          : thinking
-          ? CoachMotion.thinking
-          : CoachMotion.idle;
-      final bool breath =
-          !reduceMotion && (speaking || listening);
+              ? CoachMotion.encouraging
+              : speaking
+                  ? CoachMotion.speaking
+                  : listening
+                      ? CoachMotion.listening
+                      : thinking
+                          ? CoachMotion.thinking
+                          : CoachMotion.idle;
+      final bool breath = !reduceMotion && (speaking || listening);
       final bool pulseLips = speaking && mouth == null && !reduceMotion;
+      final String? fallback = (sprite != null && sprite.isNotEmpty)
+          ? sprite
+          : ((imageAsset ?? '').trim().isNotEmpty ? imageAsset : null);
       return LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
-          // One cell only; size from stage so we never paint a wide strip of
-          // the 3×3 atlas (that looked like a duplicated face).
           final double stage = math.min(
             constraints.maxWidth,
             constraints.maxHeight,
@@ -98,27 +150,37 @@ class CoachAvatarStage extends StatelessWidget {
           final double dim = (stage.isFinite && stage > 0)
               ? (stage * 0.72).clamp(168.0, 280.0)
               : 196.0;
+
           Widget faceForMouth(CoachViseme lips) {
+            final Widget face = gridChar != null
+                ? FaceGridAvatar(
+                    char: gridChar,
+                    motion: motion,
+                    viseme: lips,
+                    fallbackAsset: fallback,
+                    blinkEnabled: !reduceMotion,
+                  )
+                : CartoonCoachSprite(
+                    asset: sprite!,
+                    mouth: lips,
+                    phase: 0,
+                    motion: motion,
+                  );
             return ClipOval(
-              clipBehavior: Clip.hardEdge,
               child: SizedBox.square(
                 dimension: dim,
                 child: ColoredBox(
-                  color: const Color(0xFF18122A),
-                  child: CartoonCoachSprite(
-                    asset: sprite,
-                    mouth: lips,
-                    phase: 0,
-                    transitionDuration: Duration.zero,
-                    motion: motion,
-                  ),
+                  color: gridChar != null
+                      ? const Color(0xFFEDE9E4)
+                      : const Color(0xFF18122A),
+                  child: face,
                 ),
               ),
             );
           }
 
-          final CoachViseme staticMouth = mouth ??
-              (speaking ? CoachViseme.open : CoachViseme.closed);
+          final CoachViseme staticMouth =
+              mouth ?? (speaking ? CoachViseme.open : CoachViseme.closed);
           final Widget avatar = (breath || pulseLips)
               ? AnimatedBuilder(
                   animation: pulse,
@@ -141,7 +203,6 @@ class CoachAvatarStage extends StatelessWidget {
               : faceForMouth(staticMouth);
           return Stack(
             fit: StackFit.expand,
-            clipBehavior: Clip.hardEdge,
             children: <Widget>[
               const DecoratedBox(
                 decoration: BoxDecoration(
@@ -183,13 +244,13 @@ class CoachAvatarStage extends StatelessWidget {
         final double bob = speaking
             ? math.sin(t * math.pi * 2) * 6
             : listening
-            ? math.sin(t * math.pi * 2) * 3
-            : math.sin(t * math.pi) * 2;
+                ? math.sin(t * math.pi * 2) * 3
+                : math.sin(t * math.pi) * 2;
         final double scale = speaking
             ? 1.0 + math.sin(t * math.pi * 2) * 0.008
             : listening
-            ? 1.0 + math.sin(t * math.pi * 2) * 0.005
-            : 1.0;
+                ? 1.0 + math.sin(t * math.pi * 2) * 0.005
+                : 1.0;
         final double tilt = !reduceMotion && listening && !speaking
             ? math.sin(t * math.pi * 2) * 0.018
             : 0;
@@ -266,8 +327,8 @@ class _AvatarDisc extends StatelessWidget {
     final Color ring = speaking
         ? const Color(0xFF7C9CFF)
         : listening
-        ? const Color(0xFF6EE7B7)
-        : const Color(0xFF9B8EC4);
+            ? const Color(0xFF6EE7B7)
+            : const Color(0xFF9B8EC4);
     final String asset = (imageAsset ?? '').trim();
     return AnimatedBuilder(
       animation: pulse,
