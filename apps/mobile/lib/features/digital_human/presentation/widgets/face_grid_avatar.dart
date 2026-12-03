@@ -105,11 +105,12 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   /// 过渡帧之后的收尾淡入，比纯两帧淡入短，因为中间态已经把位移走完了。
   static const Duration _expressionTail = Duration(milliseconds: 150);
 
-  /// 口型切换淡入：短以压掉双嘴叠加的鬼影。
-  static const Duration _mouthFade = Duration(milliseconds: 60);
-
-  /// 眨眼淡入：60ms 在 60fps 下约 3.6 帧，像一次真实的眼睑开合。
-  static const Duration _blinkFade = Duration(milliseconds: 60);
+  /// 口型/眨眼一律硬切。
+  ///
+  /// AnimatedSwitcher 交叉淡入时新旧两帧同时半透明，会透出下层底色，读成
+  /// "整张脸忽明忽暗"。帧内曝光已经在资产侧对齐（每角色 31 帧颊部亮度
+  /// 差 < 1.5），硬切不会看到跳变，只剩嘴在动。
+  static const Duration _instant = Duration.zero;
 
   /// 档位最短停留，低于它有概率连续两帧互相覆盖，读成抖动。
   static const Duration _mouthMinHold = Duration(milliseconds: 100);
@@ -134,7 +135,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
 
   DateTime _lastMouthChange = DateTime.fromMillisecondsSinceEpoch(0);
   int? _pendingMouthLevel;
-  Duration _switchDuration = _mouthFade;
+  Duration _switchDuration = _instant;
 
   late final AnimationController _breathe;
   late final AnimationController _sway;
@@ -375,7 +376,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     _mouthLevel = level;
     _lastMouthChange = DateTime.now();
     _syncPauseBreath(level);
-    setState(() => _switchDuration = _mouthFade);
+    setState(() => _switchDuration = _instant);
   }
 
   /// 讲解中的长停顿：闭口持续一段时间后把表情切回 neutral，像真人换气。
@@ -408,7 +409,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       }
       setState(() {
         _neutralBreath = true;
-        _switchDuration = _mouthFade;
+        _switchDuration = _instant;
       });
     });
   }
@@ -474,7 +475,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     }
     setState(() {
       _blinking = true;
-      _switchDuration = _blinkFade;
+      _switchDuration = _instant;
     });
     _closeTimer = Timer(widget.blinkDuration, () {
       if (!mounted) {
@@ -482,7 +483,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       }
       setState(() {
         _blinking = false;
-        _switchDuration = _blinkFade;
+        _switchDuration = _instant;
       });
       // 14% 概率连眨两次（真人紧张/被打断时常见，单眨机械感更强）。
       if (_random.nextDouble() < 0.14) {
