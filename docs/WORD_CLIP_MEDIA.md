@@ -126,13 +126,20 @@ python tools/word_clips/srt_to_seeds.py \
 media/word_clips/samples/
   foo.mp4
   foo.srt
+  bob/{youtubeId}.mp4
+  bob/{youtubeId}.en.srt
+  volka/{youtubeId}.mp4
+  volka/{youtubeId}.en.srt
 ```
+
+Bob / Volka 官方 YouTube（有可下载 EN CC）可先用 `tools/word_clips/ingest_youtube_en_srt.py` 拉片 + EN `.srt`（勿 ASR），再 `upload_samples_oss.py` 上传到 `misc/word_clips/samples/{bob|volka}/`。第三方创作者素材种子请标 `license_status=pending_rights`（或 `review`），**不要**直接 `cleared`；公网 `/api/words/clips/search` 目前只返回 `cleared`，未授权命中会走 `COPYRIGHT_BLOCKED`。
 
 ```bash
 python tools/word_clips/index_oss_samples.py \
   --dir media/word_clips/samples \
   --url-prefix misc/word_clips/samples \
   --source-type sample_film \
+  --license-status pending_rights \
   -o media/word_clips/oss_sample_seeds.jsonl
 ```
 

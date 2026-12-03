@@ -41,14 +41,29 @@ _VIDEO_EXT = {".mp4", ".mkv", ".webm", ".m4v", ".mov"}
 def _sidecar_srt(video: Path) -> Path | None:
     stem = video.with_suffix("")
     for cand in (
+        Path(f"{stem}.en.srt"),
+        Path(f"{stem}.en-US.srt"),
+        Path(f"{stem}.eng.srt"),
         stem.with_suffix(".srt"),
         stem.with_suffix(".vtt"),
-        Path(f"{stem}.en.srt"),
-        Path(f"{stem}.eng.srt"),
     ):
         if cand.is_file():
             return cand
+    # Fallback: any en*.srt next to the video.
+    matches = sorted(video.parent.glob(f"{video.stem}.en*.srt"))
+    for cand in matches:
+        if cand.is_file() and cand.stat().st_size > 40:
+            return cand
     return None
+
+
+def _video_id_for(video: Path, root: Path) -> str:
+    """Prefer channel_youtubeId when nested under bob/volka/."""
+    rel = video.relative_to(root)
+    parts = rel.parts
+    if len(parts) >= 2 and parts[0] in {"bob", "volka", "bbc"}:
+        return f"{parts[0]}_{video.stem}"[:80]
+    return f"oss_{video.stem}"[:80]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -66,7 +81,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.add_argument("--level", default="初中")
     p.add_argument("--cefr", default="A2")
-    p.add_argument("--license-status", default="cleared")
+    p.add_argument(
+        "--license-status",
+        default="cleared",
+        help="cleared | pending_rights | review | blocked",
+    )
     p.add_argument(
         "--source-type",
         default="sample_film",
@@ -95,17 +114,19 @@ def main(argv: list[str] | None = None) -> int:
     for video in videos:
         srt = _sidecar_srt(video)
         if srt is None:
-            print(f"skip (no srt): {video.name}", file=sys.stderr)
+            print(f"skip (no srt): {video.relative_to(root).as_posix()}", file=sys.stderr)
             skipped += 1
             continue
         rel = video.relative_to(root).as_posix()
         video_url = f"{prefix}/{rel}"
-        video_id = f"oss_{video.stem}"[:80]
+        video_id = _video_id_for(video, root)
+        parent = video.parent.name
+        title = f"{parent}/{video.stem}" if parent not in {".", root.name} else video.stem
         cues = parse_srt(srt.read_text(encoding="utf-8", errors="replace"))
         rows = cues_to_seeds(
             cues,
             video_id=video_id,
-            video_title=video.stem.replace("_", " "),
+            video_title=title.replace("_", " "),
             video_url=video_url,
             level=args.level,
             cefr=args.cefr,
@@ -115,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
             pad=args.pad,
         )
         all_rows.extend(rows)
-        print(f"{video.name}: {len(rows)} cues")
+        print(f"{rel}: {len(rows)} cues → {video_id}")
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     import json
