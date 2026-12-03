@@ -17,7 +17,7 @@ import '../../digital_human/domain/scene_word_label.dart';
 import '../../digital_human/domain/scene_word_label_layout.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
-import '../../digital_human/presentation/widgets/cartoon_coach_sprite.dart';
+import '../../digital_human/presentation/widgets/companion_dh_face.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -458,28 +458,15 @@ class _AiTutorPhotoChatScreenState
     final bool hasWords = _labels.isNotEmpty;
     final bool useCartoon =
         settings.cartoonDigitalHuman && persona.hasMotionAtlas;
-    final Widget teacherFace = useCartoon
-        ? ColoredBox(
-            color: const Color(0xFF18122A),
-            child: CartoonCoachSprite(
-              asset: persona.motionAtlasPath!,
-              motion: _busy ? CoachMotion.thinking : CoachMotion.idle,
-              mouth: CoachViseme.closed,
-              phase: 0,
-            ),
-          )
-        : Image.asset(
-            persona.assetPath,
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => ColoredBox(
-              color: CompanionCourseTokens.pill,
-              child: Icon(
-                Icons.face_retouching_natural_rounded,
-                color: CompanionCourseTokens.cyan.withValues(alpha: 0.9),
-                size: 36,
-              ),
-            ),
-          );
+    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final CompanionDhFace teacherFace = CompanionDhFace(
+      persona: persona,
+      motion: _busy ? CoachMotion.thinking : CoachMotion.idle,
+      viseme: CoachViseme.closed,
+      cartoonEnabled: useCartoon,
+      motionEnabled: !reduceMotion,
+      blinkEnabled: !reduceMotion,
+    );
 
     return PadScaffold(
       currentDestination: AppNavDestination.aiTutor,
@@ -531,9 +518,11 @@ class _AiTutorPhotoChatScreenState
                   ringWidth: 2.5,
                   caption: hasWords
                       ? '老师准备好了'
-                      : (useCartoon
-                          ? '$personaName · 数字人'
-                          : '$personaName · 伴学老师'),
+                      : (teacherFace.usesInternalMotion
+                          ? '$personaName · 伴读数字人'
+                          : (useCartoon
+                              ? '$personaName · 数字人'
+                              : '$personaName · 伴学老师')),
                   child: teacherFace,
                 ),
               ),

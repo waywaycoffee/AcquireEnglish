@@ -24,7 +24,7 @@ import '../domain/coach_explain_style.dart';
 import '../domain/guided_lesson.dart';
 import 'coach_explain_style_provider.dart';
 import 'guided_lesson_score_celebration.dart';
-import 'widgets/cartoon_coach_sprite.dart';
+import 'widgets/companion_dh_face.dart';
 
 /// Full-screen invoke layer for material-anchored digital-human lessons (PRD).
 ///
@@ -118,6 +118,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   CoachAnimationTimeline? _mouthTimeline;
   DateTime? _mouthClockStart;
   Timer? _mouthTicker;
+  String? _mouthSpeechText;
+  bool _mouthRebased = false;
   int _speakGen = 0;
 
   /// One-shot celebrate / encourage after follow-read scoring.
@@ -181,6 +183,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         estimated ??
         Duration(milliseconds: (speak.length * 55).clamp(800, 12000));
     _mouthTimeline = CoachAnimationTimeline.estimate(speak, dur);
+    _mouthSpeechText = speak;
+    _mouthRebased = false;
     _mouthClockStart = DateTime.now();
     _mouthTicker?.cancel();
     setState(() => _coachMouth = CoachViseme.open);
@@ -200,11 +204,53 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     });
   }
 
+  void _onTtsWordProgress(String text, int start, int end, String word) {
+    final CoachAnimationTimeline? tl = _mouthTimeline;
+    final DateTime? clock = _mouthClockStart;
+    if (tl == null || clock == null) {
+      return;
+    }
+    final int? ms = tl.msForTextOffset(start);
+    if (ms == null) {
+      return;
+    }
+    final int elapsed = DateTime.now().difference(clock).inMilliseconds;
+    if (elapsed < 150) {
+      return;
+    }
+    tl.resync(actualMs: ms, elapsedMs: elapsed);
+  }
+
+  void _rebaseDigitalMouthToDuration(Duration audioDuration) {
+    final String? text = _mouthSpeechText;
+    if (text == null || audioDuration <= Duration.zero || _mouthRebased) {
+      return;
+    }
+    _mouthRebased = true;
+    _mouthTimeline = CoachAnimationTimeline.estimate(text, audioDuration);
+    _mouthClockStart = DateTime.now();
+  }
+
+  void _onAudioPosition(Duration pos) {
+    final CoachAnimationTimeline? tl = _mouthTimeline;
+    final DateTime? clock = _mouthClockStart;
+    if (tl == null || clock == null || pos <= Duration.zero) {
+      return;
+    }
+    final int elapsed = DateTime.now().difference(clock).inMilliseconds;
+    if (elapsed < 200) {
+      return;
+    }
+    tl.resync(actualMs: pos.inMilliseconds, elapsedMs: elapsed);
+  }
+
   void _endDigitalMouth() {
     _mouthTicker?.cancel();
     _mouthTicker = null;
     _mouthTimeline = null;
     _mouthClockStart = null;
+    _mouthSpeechText = null;
+    _mouthRebased = false;
     if (!mounted) {
       _coachMouth = CoachViseme.closed;
       return;
@@ -478,6 +524,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
             recordedUrl: (recordedUrl == null || recordedUrl.trim().isEmpty)
                 ? null
                 : recordedUrl.trim(),
+            onAudioDuration: _rebaseDigitalMouthToDuration,
+            onAudioPosition: _onAudioPosition,
+            onTtsProgress: _onTtsWordProgress,
           );
     } finally {
       if (gen == _speakGen) {
@@ -634,8 +683,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       score: score,
       passed: passed,
       teacherLine: line,
-      teacherAsset: persona.assetPath,
-      cartoonAsset: useCartoon ? persona.motionAtlasPath : null,
+      persona: persona,
+      cartoonEnabled: useCartoon,
       reactionMotion: reaction,
     );
     if (!mounted) return;
@@ -1221,57 +1270,47 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
             : listening
                 ? CoachMotion.listening
                 : CoachMotion.idle);
-    final Widget face = useCartoonLips
-        ? ColoredBox(
-            color: const Color(0xFF18122A),
-            child: CartoonCoachSprite(
-              asset: persona.motionAtlasPath!,
-              mouth: reaction != null ? CoachViseme.closed : mouth,
-              phase: 0,
-              transitionDuration: Duration.zero,
-              motion: stageMotion,
-            ),
-          )
-        : Image.asset(
-            persona.assetPath,
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => ColoredBox(
-              color: CompanionCourseTokens.pill,
-              child: Icon(
-                Icons.face_retouching_natural_rounded,
-                color: CompanionCourseTokens.cyan.withValues(alpha: 0.9),
-                size: 36,
-              ),
-            ),
-          );
-    final Widget avatar = Center(
-      child: AnimatedBuilder(
-        animation: _pulse,
-        builder: (BuildContext context, Widget? child) {
-          final double scale = _speaking
-              ? 1.0 + (_pulse.value * 0.03)
+    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final CompanionDhFace face = CompanionDhFace(
+      persona: persona,
+      motion: stageMotion,
+      viseme: reaction != null ? CoachViseme.closed : mouth,
+      cartoonEnabled: useCartoonLips,
+      motionEnabled: !reduceMotion,
+      blinkEnabled: !reduceMotion,
+    );
+    final Widget stage = CompanionCircularStage(
+      diameter: 76,
+      caption: stageCaption,
+      captionGap: 4,
+      ringWidth: 2.5,
+      ringColor: reaction != null
+          ? (reaction == CoachMotion.celebrating
+              ? CompanionCourseTokens.gold
+              : CompanionCourseTokens.lavender)
+          : _speaking
+              ? CompanionCourseTokens.lime
               : listening
-                  ? 1.0 + (_pulse.value * 0.015)
-                  : 1.0;
-          return Transform.scale(scale: scale, child: child);
-        },
-        child: CompanionCircularStage(
-          diameter: 76,
-          caption: stageCaption,
-          captionGap: 4,
-          ringWidth: 2.5,
-          ringColor: reaction != null
-              ? (reaction == CoachMotion.celebrating
-                  ? CompanionCourseTokens.gold
-                  : CompanionCourseTokens.lavender)
-              : _speaking
-                  ? CompanionCourseTokens.lime
-                  : listening
-                      ? CompanionCourseTokens.mintCta
-                      : CompanionCourseTokens.cyan,
-          child: face,
-        ),
-      ),
+                  ? CompanionCourseTokens.mintCta
+                  : CompanionCourseTokens.cyan,
+      child: face,
+    );
+    // Face-grid packs already breathe/sway; atlas path keeps the pulse scale.
+    final Widget avatar = Center(
+      child: face.usesInternalMotion
+          ? stage
+          : AnimatedBuilder(
+              animation: _pulse,
+              builder: (BuildContext context, Widget? child) {
+                final double scale = _speaking
+                    ? 1.0 + (_pulse.value * 0.03)
+                    : listening
+                        ? 1.0 + (_pulse.value * 0.015)
+                        : 1.0;
+                return Transform.scale(scale: scale, child: child);
+              },
+              child: stage,
+            ),
     );
 
     final DhQuestion? practiceQ = seg.question;

@@ -2,21 +2,25 @@ import 'package:flutter/material.dart';
 
 import '../../ai_tutor/presentation/companion_course_chrome.dart';
 import '../../shared/audio/success_sfx.dart';
+import '../data/digital_human_catalog.dart';
 import '../domain/coach_animation_timeline.dart';
 import 'widgets/cartoon_coach_sprite.dart';
+import 'widgets/companion_dh_face.dart';
 
 /// 1–3 star celebration after guided-lesson pronunciation scoring.
 ///
 /// Reuses SuccessSfx (synthesized WAV, not APK media) + scenic celebrate card
 /// matching approved `04_celebrate.png`. Teacher TTS is spoken by the caller.
 ///
-/// When [cartoonAsset] is set, shows the atlas reaction pose (celebrate on
-/// pass / encourage on fail) so the DH action is visible above the stars.
+/// Prefer [persona] so face-grid packs can show celebrate / encourage. Legacy
+/// [cartoonAsset] / [teacherAsset] remain for older callers.
 Future<void> showGuidedLessonScoreCelebration(
   BuildContext context, {
   required double score,
   required bool passed,
   required String teacherLine,
+  DigitalHumanPersona? persona,
+  bool cartoonEnabled = true,
   String? teacherAsset,
   String? cartoonAsset,
   CoachMotion? reactionMotion,
@@ -42,6 +46,7 @@ Future<void> showGuidedLessonScoreCelebration(
       Animation<double> animation,
       Animation<double> secondaryAnimation,
     ) {
+      final DigitalHumanPersona? facePersona = persona;
       final String? cartoon = (cartoonAsset ?? '').trim();
       final String? portrait = (teacherAsset ?? '').trim();
       return SafeArea(
@@ -63,7 +68,24 @@ Future<void> showGuidedLessonScoreCelebration(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        if (cartoon != null && cartoon.isNotEmpty) ...<Widget>[
+                        if (facePersona != null) ...<Widget>[
+                          SizedBox(
+                            width: 72,
+                            height: 72,
+                            child: ClipOval(
+                              child: CompanionDhFace(
+                                persona: facePersona,
+                                motion: motion,
+                                viseme: CoachViseme.closed,
+                                cartoonEnabled: cartoonEnabled,
+                                motionEnabled: false,
+                                blinkEnabled: false,
+                                fallbackIconSize: 32,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                        ] else if (cartoon != null && cartoon.isNotEmpty) ...<Widget>[
                           SizedBox(
                             width: 72,
                             height: 72,

@@ -112,6 +112,9 @@ class WordPronunciationService {
     bool allowSynthesisFallback = true,
     double? rate,
     bool forceCloud = false,
+    void Function(Duration duration)? onAudioDuration,
+    void Function(Duration position)? onAudioPosition,
+    void Function(String text, int start, int end, String word)? onTtsProgress,
   }) async {
     if (speakOverride != null) {
       await speakOverride!(text);
@@ -136,6 +139,8 @@ class WordPronunciationService {
           recordedUrl,
           rate: effectiveRate,
           sourceText: normalizedText,
+          onAudioDuration: onAudioDuration,
+          onAudioPosition: onAudioPosition,
         )) {
       return;
     }
@@ -152,6 +157,8 @@ class WordPronunciationService {
             cloudUrl,
             rate: 1.0,
             sourceText: normalizedText,
+            onAudioDuration: onAudioDuration,
+            onAudioPosition: onAudioPosition,
           )) {
         return;
       }
@@ -179,6 +186,7 @@ class WordPronunciationService {
       engine: selectedEngine,
       voice: selectedVoice,
       rate: effectiveRate,
+      onTtsProgress: onTtsProgress,
     );
     // Xiaomi/OEM onDone often fires before the last syllable is audible.
     await Future<void>.delayed(pronunciationEndGraceFor(normalizedText));
@@ -188,11 +196,14 @@ class WordPronunciationService {
     String url, {
     double rate = 1.0,
     String sourceText = '',
+    void Function(Duration duration)? onAudioDuration,
+    void Function(Duration position)? onAudioPosition,
   }) async {
     Player? player;
     StreamSubscription<bool>? completed;
     StreamSubscription<bool>? playing;
     StreamSubscription<String>? errors;
+    StreamSubscription<Duration>? position;
     try {
       final Player activePlayer = Player();
       player = activePlayer;
@@ -201,6 +212,7 @@ class WordPronunciationService {
       _recordedCompletion = result;
       bool started = false;
       bool finishing = false;
+      bool durationNotified = false;
       final Duration endGrace = pronunciationEndGraceFor(sourceText);
       // Keep the player alive after EOS so CosyVoice / long words are not cut.
       void scheduleFinish(bool ok) {
@@ -214,13 +226,25 @@ class WordPronunciationService {
         }());
       }
 
+      void notifyDuration(Duration duration) {
+        if (durationNotified || duration <= Duration.zero) {
+          return;
+        }
+        durationNotified = true;
+        onAudioDuration?.call(duration);
+      }
+
       playing = activePlayer.stream.playing.listen((bool value) {
         if (value) {
           started = true;
+          notifyDuration(activePlayer.state.duration);
           return;
         }
         // Buffering can temporarily clear playing; only EOS ends a clip.
       });
+      if (onAudioPosition != null) {
+        position = activePlayer.stream.position.listen(onAudioPosition);
+      }
       completed = activePlayer.stream.completed.listen((bool value) {
         if (value && started) {
           scheduleFinish(true);
@@ -238,6 +262,7 @@ class WordPronunciationService {
         await activePlayer.setRate(clamped);
       }
       final Duration initialDuration = activePlayer.state.duration;
+      notifyDuration(initialDuration);
       // Short clips: also watch duration/position as a safety net.
       unawaited(() async {
         try {
@@ -246,6 +271,7 @@ class WordPronunciationService {
               : await activePlayer.stream.duration
               .firstWhere((Duration d) => d > Duration.zero)
               .timeout(const Duration(seconds: 5));
+          notifyDuration(duration);
           await activePlayer.stream.position
               .firstWhere(
                 (Duration p) =>
@@ -268,6 +294,7 @@ class WordPronunciationService {
       await completed?.cancel();
       await playing?.cancel();
       await errors?.cancel();
+      await position?.cancel();
       if (identical(_recordedPlayer, player)) {
         _recordedPlayer = null;
         _recordedCompletion = null;
@@ -409,6 +436,7 @@ class WordPronunciationTtsClient {
     String engine = '',
     String voice = '',
     double rate = _defaultPronunciationSpeechRate,
+    void Function(String text, int start, int end, String word)? onTtsProgress,
   }) async {
     try {
       final bool? success = await _nativeChannel.invokeMethod<bool>(
@@ -422,11 +450,17 @@ class WordPronunciationTtsClient {
         },
       );
       if (success ?? false) {
+        // Native channel path has no word-boundary callbacks yet.
         return;
       }
       throw const WordPronunciationException();
     } on MissingPluginException {
-      await _speakWithFlutterTts(text, language: language, rate: rate);
+      await _speakWithFlutterTts(
+        text,
+        language: language,
+        rate: rate,
+        onTtsProgress: onTtsProgress,
+      );
     } on PlatformException {
       throw const WordPronunciationException();
     }
@@ -446,12 +480,16 @@ class WordPronunciationTtsClient {
     }
   }
 
+  void Function(String text, int start, int end, String word)? _progressHandler;
+
   Future<void> _speakWithFlutterTts(
     String normalizedText, {
     required String language,
     required double rate,
+    void Function(String text, int start, int end, String word)? onTtsProgress,
   }) async {
     _ensureHandlers();
+    _progressHandler = onTtsProgress;
     if (_activeSpeakCompleter != null) {
       await _ensureTtsCallSucceeded(_client.stop());
     }
@@ -471,6 +509,9 @@ class WordPronunciationTtsClient {
       if (identical(_activeSpeakCompleter, completer)) {
         _activeSpeakCompleter = null;
       }
+      if (identical(_progressHandler, onTtsProgress)) {
+        _progressHandler = null;
+      }
     }
   }
 
@@ -482,7 +523,10 @@ class WordPronunciationTtsClient {
     _client
       ..setCompletionHandler(_completeActiveSpeak)
       ..setCancelHandler(_completeActiveSpeak)
-      ..setErrorHandler((dynamic _) => _completeActiveSpeak());
+      ..setErrorHandler((dynamic _) => _completeActiveSpeak())
+      ..setProgressHandler((String text, int start, int end, String word) {
+        _progressHandler?.call(text, start, end, word);
+      });
   }
 
   void _completeActiveSpeak() {
