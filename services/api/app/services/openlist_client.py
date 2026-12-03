@@ -504,9 +504,13 @@ class OpenListClient:
         return data
 
     async def download_bytes(self, path: str, *, max_bytes: int = 300 * 1024 * 1024) -> bytes:
-        """Download a file via OpenList public /d/ URL, with a hard size cap."""
-        url = public_raw_url(path)
-        async with httpx.AsyncClient(follow_redirects=True, timeout=120.0) as client:
+        """Download a file with a hard size cap; prefer the driver's signed raw_url."""
+        url = await self.resolve_public_url(path)
+        async with httpx.AsyncClient(
+            follow_redirects=True,
+            timeout=120.0,
+            headers={"User-Agent": "pan.baidu.com"},
+        ) as client:
             async with client.stream("GET", url) as resp:
                 if resp.status_code >= 400:
                     raise OpenListError(f"OpenList 下载失败：HTTP {resp.status_code}")

@@ -105,3 +105,17 @@ App 列表 = ECS `media/reading/tapbooks/catalog.json` **并** 自动发现同�
 ## Gitignore
 
 不提交：`tools/tapbook/.work/`、`tools/tapbook/.venv-tapbook/`、大体积 `services/api/media/reading/tapbooks/**` 构建产物。
+## 100 天英语科普阅读（2026-12 已入库）
+
+源：用户百度网盘 `小初高/100天英语科普阅读`，PDF 203 页（封面/目录/说明 + 100 天 × 2 页），
+音频目录另有 100 条，本批改用 Edge TTS 生成英文旁白与近似词级时间轴。
+
+```bash
+# ECS 上从 API 目录执行（需 DASHSCOPE / DeepSeek / OSS 环境）
+cd /opt/acquireenglish/services/api
+PYTHONPATH=. .venv/bin/python /tmp/import_science_100.py \
+  --pdf /tmp/100days.pdf --start 1 --end 3
+```
+
+每本书 `tap-science-day-{NNN}` 含两页：Science Reader（英文旁白 + 词级时间轴 + 中文译文）与
+Practice Page（静音）。先用 1–3 本验收，再扩大 `--end`。OCR 只取正文段落，不做题目自动作答。
