@@ -17,6 +17,7 @@ import '../../library/presentation/library_mock_data.dart';
 import '../../membership/domain/free_trial_seeds.dart';
 import '../../membership/domain/module_access.dart';
 import '../../player/presentation/learning_resume_provider.dart';
+import '../../player/presentation/study_playback_coordinator.dart';
 import '../../../router/app_router.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
@@ -151,6 +152,8 @@ Future<void> openEnglishBrowsePreview(
       );
   ref.read(lastLearningEpisodeProvider.notifier).record(episodeId);
 
+  if (!context.mounted) return;
+  await StudyPlaybackCoordinator.stopAll();
   if (!context.mounted) return;
   await context.pushNamed<void>(
     SGRoute.player.name,

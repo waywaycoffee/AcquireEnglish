@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../shared/presentation/pad/app_design_tokens.dart';
 import 'sidebar_collapsed_provider.dart';
 
 /// Row layout: [sidebar] + [content] where the sidebar can be hidden/shown.
@@ -9,6 +8,10 @@ import 'sidebar_collapsed_provider.dart';
 /// Edge handle sits at the content seam: › expands when collapsed, ‹ collapses
 /// when expanded (home keeps manual control; other pages auto-collapse via
 /// [PadScaffold]). Long-press on the open rail still toggles as a fallback.
+///
+/// Hit testing matches [PadBackButton] reliability: opaque material button,
+/// 44×44 minimum, elevated above scrolling content so ListView/PageView
+/// gestures cannot swallow the tap.
 class CollapsibleSidebarLayout extends ConsumerWidget {
   const CollapsibleSidebarLayout({
     required this.sidebar,
@@ -58,6 +61,7 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
               ),
             Expanded(
               child: Stack(
+                clipBehavior: Clip.none,
                 children: <Widget>[
                   Positioned.fill(child: content),
                   if (!forceExpanded)
@@ -65,7 +69,7 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
                       left: 0,
                       top: 0,
                       bottom: 0,
-                      width: 44,
+                      width: 48,
                       child: Align(
                         alignment: Alignment.centerLeft,
                         child: _SidebarEdgeHandle(
@@ -108,8 +112,8 @@ class _SidebarEdgeHandle extends StatelessWidget {
           key: CollapsibleSidebarLayout.handleKey,
           // Always a light coral so the edge slider stays noticeable on dark UI.
           color: const Color(0xFFFFD6CF),
-          elevation: 1.5,
-          shadowColor: Colors.black.withValues(alpha: 0.28),
+          elevation: 6,
+          shadowColor: Colors.black.withValues(alpha: 0.35),
           shape: RoundedRectangleBorder(
             side: BorderSide(
               color: const Color(0xFFF26D5B).withValues(alpha: 0.55),
@@ -118,10 +122,16 @@ class _SidebarEdgeHandle extends StatelessWidget {
               right: Radius.circular(12),
             ),
           ),
+          // Opaque hit target: do not let scrollables under the seam win.
           child: InkWell(
             onTap: onTap,
+            customBorder: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.horizontal(
+                right: Radius.circular(12),
+              ),
+            ),
             child: SizedBox(
-              width: 40,
+              width: 44,
               height: 72,
               child: Icon(
                 collapsed

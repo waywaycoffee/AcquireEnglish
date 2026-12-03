@@ -255,6 +255,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   void _selectShelf(LibraryShelfTab tab) {
     setState(() {
       shelfTab = tab;
+      // B站 always shows the shared video channel page (not the legacy shelf).
+      if (tab == LibraryShelfTab.bilibili) {
+        showVideoHome = true;
+      }
       editMode = false;
       selectedCourseIds.clear();
       showDetail = false;
@@ -312,31 +316,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         MaterialPageRoute<void>(
           builder: (_) => DramaHubScreen(
             onSelectCourse: widget.selectForStudy ? _selectCourse : null,
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _pushDubClipHub() {
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => Scaffold(
-            backgroundColor: AppDesignTokens.softWhite,
-            appBar: AppBar(
-              backgroundColor: AppDesignTokens.softWhite,
-              foregroundColor: AppDesignTokens.textPrimary,
-              elevation: 0,
-              title: Text(
-                '趣配音',
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            body: const DubClipHub(),
           ),
         ),
       ),
@@ -1800,13 +1779,16 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   ),
                 ),
                 Expanded(
-                  child: shelfTab == LibraryShelfTab.drama
+                  child                      : shelfTab == LibraryShelfTab.drama
                       ? DramaHubScreen(
                           embedded: true,
                           onSelectCourse: widget.selectForStudy ? _selectCourse : null,
                           onSwitchToVideos: () {
                             setState(() {
                               shelfTab = LibraryShelfTab.bilibili;
+                              showVideoHome = true;
+                              showDetail = false;
+                              showImport = false;
                             });
                           },
                         )
@@ -2516,10 +2498,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           const SnackBar(content: Text('美剧默认竖屏播放，需要时可横屏或预约下载')),
         );
       }
-      await StudyPlaybackCoordinator.stopActive();
+      await StudyPlaybackCoordinator.stopAll();
       try {
         await ref.read(earGrindProvider.notifier).stopAndClose();
       } catch (_) {}
+      if (!mounted) return;
       await context.pushNamed<void>(
         SGRoute.player.name,
         pathParameters: <String, String>{'episodeId': item.id},

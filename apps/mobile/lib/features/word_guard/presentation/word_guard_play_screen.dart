@@ -135,12 +135,24 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     super.didChangeDependencies();
     final bool active = RailBranchActive.of(context);
     if (_branchActive && !active) {
+      // Keep the rail branch mounted, but fully stop the arena so it cannot
+      // keep ticking while the learner is on another channel.
       unawaited(_runArenaLifecycle('pause()'));
+      unawaited(_runArenaLifecycle('dispose()'));
       try {
         unawaited(ref.read(wordPronunciationServiceProvider).stop());
       } catch (_) {}
+      final WebViewController? c = _arenaController;
+      if (c != null) {
+        unawaited(c.loadRequest(Uri.parse('about:blank')));
+      }
+      _arenaReady = false;
+      _hostEnabled = false;
     } else if (!_branchActive && active) {
-      unawaited(_runArenaLifecycle('resume()'));
+      if (_useWebArena) {
+        _initArenaWebView();
+        if (mounted) setState(() {});
+      }
     }
     _branchActive = active;
   }

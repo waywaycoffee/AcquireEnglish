@@ -50,11 +50,11 @@ void main() {
     expect(videoCourseSubtitleBadge(_course('a', en: false, cn: false)), isNull);
   });
 
-  testWidgets('video home: chrome, VIP entry, list rows, callbacks', (
+  testWidgets('video home: channel bar, chrome, no top VIP entries', (
     WidgetTester tester,
   ) async {
     int files = 0;
-    int vip = 0;
+    String? openedChannel;
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
@@ -69,30 +69,32 @@ void main() {
               onMore: (_) {},
               onSearch: () {},
               onOpenFiles: () => files++,
-              onOpenVip: () => vip++,
+              onOpenChannel: (String id) => openedChannel = id,
             ),
           ),
         ),
       ),
     );
-    expect(find.text('VIP 磨耳朵'), findsOneWidget);
+    // Top 趣配音 / 磨耳朵 cards are gone; channels live in the rail bar.
+    expect(find.text('趣配音'), findsNothing);
+    expect(find.text('VIP 磨耳朵'), findsNothing);
+    expect(find.byKey(const ValueKey<String>('video-home-vip-entry')),
+        findsNothing);
     expect(find.text('B站'), findsOneWidget);
-    expect(find.text('YouTube'), findsOneWidget);
+    expect(find.text('油管'), findsOneWidget);
     expect(find.text('美剧'), findsOneWidget);
+    expect(find.text('全英'), findsOneWidget);
+    expect(find.text('配音'), findsOneWidget);
+    expect(find.text('磨耳朵'), findsOneWidget);
     expect(find.text('频道书架'), findsNothing);
-    expect(find.text('每日精选'), findsOneWidget);
-    // Skill rails sit below interest columns; assert taxonomy-driven headers exist.
-    expect(find.text('更多'), findsWidgets);
     expect(find.text('本地文件'), findsOneWidget);
     expect(find.text('搜索视频'), findsOneWidget);
-    expect(find.text('TED Talk: Power'), findsWidgets);
-    expect(find.text('更多'), findsWidgets);
     await tester.tap(find.text('本地文件'));
     await tester.pump();
-    await tester.tap(find.byKey(const ValueKey<String>('video-home-vip-entry')));
+    await tester.tap(find.text('磨耳朵'));
     await tester.pump();
     expect(files, 1);
-    expect(vip, 1);
+    expect(openedChannel, 'ear');
   });
 
   testWidgets('script book: CN labels, timestamps, CTAs, line actions', (
