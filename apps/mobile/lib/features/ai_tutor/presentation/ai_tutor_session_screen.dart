@@ -121,7 +121,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   bool _tutorSpeaking = false;
   bool _pulseWanted = false;
   bool _stagePaused = false;
-  CompanionVoiceIntent? _lastVoiceIntent;
+  CoachMotion? _reaction;
+  Timer? _reactionTimer;
   int _nodeIndex = 2;
   static const int _nodeTotal = 4;
   late final String _contextExcerpt;
@@ -206,6 +207,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
 
   @override
   void dispose() {
+    _reactionTimer?.cancel();
     _pulse.dispose();
     _input.dispose();
     _scroll.dispose();
@@ -356,7 +358,6 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     final CompanionVoiceIntent intent = parseCompanionVoiceIntent(text);
     if (widget.proactiveTeach && intent.endsTeachSession) {
       setState(() {
-        _lastVoiceIntent = intent;
         _turns.add(_ChatTurn(role: 'user', text: text));
         _turns.add(
           const _ChatTurn(
@@ -377,7 +378,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       _busy = true;
       _askMode = true;
       _companionMode = CompanionMode.askAnytime;
-      _lastVoiceIntent = intent;
+      _reaction = null;
       _turns.add(_ChatTurn(role: 'user', text: text));
     });
     _input.clear();
@@ -451,6 +452,10 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       if (_voiceDialogue && (audioB64.isNotEmpty || audioUrl.isNotEmpty)) {
         await _playTutorReply(audioBase64: audioB64, audioUrl: audioUrl);
       }
+      if (intent == CompanionVoiceIntent.understood) {
+        _showReaction(CoachMotion.encouraging, const Duration(milliseconds: 1200));
+      }
+
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -464,6 +469,15 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       });
     }
     _scrollToEnd();
+  }
+
+  void _showReaction(CoachMotion motion, Duration duration) {
+    if (!mounted) return;
+    _reactionTimer?.cancel();
+    setState(() => _reaction = motion);
+    _reactionTimer = Timer(duration, () {
+      if (mounted) setState(() => _reaction = null);
+    });
   }
 
   Future<void> _playTutorReply({
@@ -487,7 +501,12 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         );
       }
     } finally {
-      if (mounted) setState(() => _tutorSpeaking = false);
+      if (mounted) {
+        setState(() => _tutorSpeaking = false);
+        if (!_recording && _reaction == null) {
+          _showReaction(CoachMotion.listening, const Duration(milliseconds: 1500));
+        }
+      }
     }
   }
 
@@ -701,6 +720,10 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         onResult: (PronunciationAssessmentResult result) {
           final double? score = result.suggestedScore;
           if (score == null) return;
+          _showReaction(
+            coachFollowReadReactionMotion(passed: score >= 75),
+            const Duration(milliseconds: 1200),
+          );
           unawaited(
             _loop().postEvent(
               module: 'tutor',
@@ -969,7 +992,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: Builder(
                 builder: (BuildContext context) {
-                  final bool wantPulse = _tutorSpeaking || _recording;
+                  final bool wantPulse = _tutorSpeaking || _recording ||
+                      _reaction == CoachMotion.listening;
                   if (wantPulse != _pulseWanted) {
                     _pulseWanted = wantPulse;
                     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -991,8 +1015,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                       recording: _recording,
                       tutorSpeaking: _tutorSpeaking,
                       thinking: _busy && !_tutorSpeaking && !_recording,
-                      lastIntent: _lastVoiceIntent,
                     ),
+                    reaction: _reaction,
                     expressionLabel: widget.proactiveTeach || widget.embedded,
                     onTogglePause: () {
                       setState(() => _stagePaused = !_stagePaused);
@@ -1494,6 +1518,7 @@ class _DhStage extends StatelessWidget {
     required this.nodeTotal,
     required this.paused,
     required this.motion,
+    this.reaction,
     required this.onTogglePause,
     required this.onShadow,
     required this.onBoardFallback,
@@ -1509,6 +1534,7 @@ class _DhStage extends StatelessWidget {
   final int nodeTotal;
   final bool paused;
   final CoachMotion motion;
+  final CoachMotion? reaction;
   final bool expressionLabel;
   final VoidCallback onTogglePause;
   final VoidCallback onShadow;
@@ -1518,7 +1544,9 @@ class _DhStage extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool useCartoon =
         cartoonEnabled && persona.hasMotionAtlas && !paused;
-    final CoachMotion liveMotion = paused ? CoachMotion.idle : motion;
+    final CoachMotion liveMotion = paused
+        ? CoachMotion.idle
+        : motion == CoachMotion.idle ? (reaction ?? motion) : motion;
     final String stageLabel = paused
         ? '已暂停 · $personaName'
         : (expressionLabel || useCartoon
@@ -1537,6 +1565,7 @@ class _DhStage extends StatelessWidget {
               listening: liveMotion == CoachMotion.listening,
               thinking: liveMotion == CoachMotion.thinking,
               encouraging: liveMotion == CoachMotion.encouraging,
+              celebrating: liveMotion == CoachMotion.celebrating,
               label: stageLabel,
               imageAsset: persona.assetPath,
               spriteAsset:
