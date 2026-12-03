@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -122,7 +121,7 @@ class _AssessmentPanelState extends ConsumerState<AssessmentPanel> {
       if (pcm.length < 6400) throw StateError('录音太短，请完整朗读后重试');
       final next = await ref
           .read(acquireApiClientProvider)
-          .evaluateRecording(widget.reference, base64Encode(pcm));
+          .evaluateRecording(widget.reference, pcm);
       if (mounted && epoch == generation) setState(() => result = next);
     } catch (e) {
       if (mounted && epoch == generation) {

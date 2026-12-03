@@ -5096,14 +5096,22 @@ class AcquireApiClient {
     return response.data as Map<String, dynamic>;
   }
 
+  /// Uploads raw PCM16 mono bytes: no base64 encode and a 33% smaller body.
+  /// Kept short so a stalled request can fall back to on-device scoring quickly.
   Future<Map<String, dynamic>> evaluateRecording(
     String reference,
-    String pcm,
-  ) async {
+    Uint8List pcm, {
+    Duration timeout = const Duration(seconds: 4),
+  }) async {
     final response = await _dio.post<dynamic>(
-      'api/pronunciation/evaluate',
-      data: {'reference': reference, 'pcm_base64': pcm},
-      options: Options(receiveTimeout: const Duration(seconds: 60)),
+      'api/pronunciation/evaluate-audio',
+      data: pcm,
+      queryParameters: <String, dynamic>{'reference': reference},
+      options: Options(
+        contentType: 'application/octet-stream',
+        sendTimeout: timeout,
+        receiveTimeout: timeout,
+      ),
     );
     return response.data as Map<String, dynamic>;
   }

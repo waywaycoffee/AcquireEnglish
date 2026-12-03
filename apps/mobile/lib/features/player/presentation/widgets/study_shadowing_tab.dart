@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
@@ -638,7 +637,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
     final Pcm16MonoAudio audio = Pcm16MonoAudio(
       bytes: _recordingBuffer.sublist(0, audioLength),
       sampleRate: Pcm16MonoAudio.expectedSampleRate,
-    ).trimLeadingSilence();
+    ).trimSilence();
     _recordingBytesWritten = 0;
     if (!audio.hasSpeechEnergy) {
       if (mounted) {
@@ -902,8 +901,8 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
       try {
         final Map<String, dynamic> cloud = await ref
             .read(acquireApiClientProvider)
-            .evaluateRecording(reference, base64Encode(audio.bytes))
-            .timeout(const Duration(seconds: 45));
+            .evaluateRecording(reference, audio.bytes)
+            .timeout(const Duration(seconds: 4));
         final PronunciationAssessmentResult? assessment =
             PronunciationAssessmentResult.tryParse(cloud);
         if (assessment != null) {
@@ -938,7 +937,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
           final PronunciationAssessmentResult assessment = await ref
               .read(tencentPronunciationServiceProvider)
               .evaluate(credentials: credentials, target: target, audio: audio)
-              .timeout(const Duration(seconds: 20));
+              .timeout(const Duration(seconds: 4));
           if (!mounted || _resourcesReleased || scoringKey != _boundTargetKey) {
             return;
           }
@@ -969,7 +968,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
                 referenceText: reference,
                 audioPath: path,
               )
-              .timeout(const Duration(seconds: 20));
+              .timeout(const Duration(seconds: 4));
         } catch (error) {
           debugPrint(
             'Shadowing voice score: ${_learnerFacingScoreError(error)}',

@@ -34,6 +34,13 @@ async def test_tencent_requires_auth_and_configuration(monkeypatch):
         assert (await client.get('/api/pronunciation/status',headers=a)).json()['configured'] is False
         result=await client.post('/api/pronunciation/evaluate',headers=a,json={'reference':'hello','pcm_base64':'AA=='})
         assert result.status_code==503
+        raw=await client.post(
+            '/api/pronunciation/evaluate-audio',
+            headers={**a,'Content-Type':'application/octet-stream'},
+            params={'reference':'hello'},
+            content=b'\x00\x01'*3200,
+        )
+        assert raw.status_code==503
 
 @pytest.mark.asyncio
 async def test_tencent_parses_acoustic_word_and_phone_results():

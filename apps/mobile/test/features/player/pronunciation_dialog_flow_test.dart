@@ -29,8 +29,9 @@ class ReviewApi extends Fake implements AcquireApiClient {
   @override
   Future<Map<String, dynamic>> evaluateRecording(
     String reference,
-    String pcm,
-  ) {
+    Uint8List pcm, {
+    Duration timeout = const Duration(seconds: 4),
+  }) {
     calls++;
     expect(reference, 'Take a break.');
     expect(pcm, isNotEmpty);

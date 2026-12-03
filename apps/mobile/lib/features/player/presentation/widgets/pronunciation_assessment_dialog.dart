@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 import 'dart:ui' show ImageFilter;
@@ -488,8 +487,8 @@ class _PronunciationAssessmentDialogState
       try {
         final Map<String, dynamic> response = await ref
             .read(acquireApiClientProvider)
-            .evaluateRecording(widget.target.text, base64Encode(audio.bytes))
-            .timeout(const Duration(seconds: 45));
+            .evaluateRecording(widget.target.text, audio.bytes)
+            .timeout(const Duration(seconds: 4));
         result = PronunciationAssessmentResult.tryParse(response);
         if (result == null) {
           cloudError = StateError('评测服务返回无法解析的结果');
@@ -520,7 +519,7 @@ class _PronunciationAssessmentDialogState
                 audio: audio,
                 onCancelAvailable: _registerAssessmentCancel,
               )
-              .timeout(const Duration(seconds: 20));
+              .timeout(const Duration(seconds: 4));
         } else {
           throw PronunciationAssessmentException(
             _learnerFacingCloudError(cloudError),

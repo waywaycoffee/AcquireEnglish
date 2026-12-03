@@ -1,36 +1,38 @@
 {
-  "version": "2.22",
+  "version": "2.25",
   "children": [
     {
       "type": "frame",
       "id": "s0",
-      "name": "Reading · Bookshelf",
       "x": 0,
       "y": 0,
+      "name": "Reading · Bookshelf",
       "width": 390,
       "height": 844,
-      "layout": "none",
       "fill": "#F7F3E9",
+      "layout": "none",
       "children": [
         {
           "type": "text",
           "id": "t0",
           "x": 24,
           "y": 32,
+          "fill": "#243F36",
           "content": "Acquire Reading",
           "fontFamily": "Georgia",
           "fontSize": 25,
-          "fill": "#243F36"
+          "fontWeight": "normal"
         },
         {
           "type": "text",
           "id": "h",
           "x": 24,
           "y": 88,
+          "fill": "#243F36",
           "content": "我的书架",
           "fontFamily": "Georgia",
           "fontSize": 21,
-          "fill": "#243F36"
+          "fontWeight": "normal"
         },
         {
           "type": "frame",
@@ -45,12 +47,11 @@
             {
               "type": "text",
               "id": "bt0",
-              "x": 12,
-              "y": 66,
+              "fill": "#FFFFFF",
               "content": "A Morning Walk",
               "fontFamily": "Georgia",
               "fontSize": 16,
-              "fill": "#FFFFFF"
+              "fontWeight": "normal"
             }
           ]
         },
@@ -67,12 +68,11 @@
             {
               "type": "text",
               "id": "bt1",
-              "x": 12,
-              "y": 66,
+              "fill": "#FFFFFF",
               "content": "The Lost Key",
               "fontFamily": "Georgia",
               "fontSize": 16,
-              "fill": "#FFFFFF"
+              "fontWeight": "normal"
             }
           ]
         },
@@ -89,12 +89,11 @@
             {
               "type": "text",
               "id": "bt2",
-              "x": 12,
-              "y": 66,
+              "fill": "#FFFFFF",
               "content": "A Robot at Home",
               "fontFamily": "Georgia",
               "fontSize": 16,
-              "fill": "#FFFFFF"
+              "fontWeight": "normal"
             }
           ]
         },
@@ -103,53 +102,57 @@
           "id": "continue",
           "x": 24,
           "y": 370,
+          "fill": "#243F36",
           "content": "继续阅读",
           "fontFamily": "Georgia",
           "fontSize": 21,
-          "fill": "#243F36"
+          "fontWeight": "normal"
         },
         {
           "type": "text",
           "id": "last",
           "x": 24,
           "y": 420,
+          "fill": "#243F36",
           "content": "The Lost Key · A2",
           "fontFamily": "Georgia",
           "fontSize": 17,
-          "fill": "#243F36"
+          "fontWeight": "normal"
         }
       ]
     },
     {
       "type": "frame",
       "id": "s1",
-      "name": "Reading · Reader",
       "x": 440,
       "y": 0,
+      "name": "Reading · Reader",
       "width": 390,
       "height": 844,
-      "layout": "none",
       "fill": "#F7F3E9",
+      "layout": "none",
       "children": [
         {
           "type": "text",
           "id": "t1",
           "x": 24,
           "y": 32,
+          "fill": "#243F36",
           "content": "Acquire Reading",
           "fontFamily": "Georgia",
           "fontSize": 25,
-          "fill": "#243F36"
+          "fontWeight": "normal"
         },
         {
           "type": "text",
           "id": "tools",
           "x": 24,
           "y": 86,
+          "fill": "#243F36",
           "content": "‹                    听书    Aa    ⋮",
           "fontFamily": "Georgia",
           "fontSize": 18,
-          "fill": "#243F36"
+          "fontWeight": "normal"
         },
         {
           "type": "frame",
@@ -164,12 +167,11 @@
             {
               "type": "text",
               "id": "coverTitle",
-              "x": 12,
-              "y": 65,
+              "fill": "#FFFFFF",
               "content": "The Lost Key",
               "fontFamily": "Georgia",
               "fontSize": 17,
-              "fill": "#FFFFFF"
+              "fontWeight": "normal"
             }
           ]
         },
@@ -178,32 +180,3879 @@
           "id": "title",
           "x": 108,
           "y": 346,
+          "fill": "#243F36",
           "content": "The Lost Key",
           "fontFamily": "Georgia",
           "fontSize": 27,
-          "fill": "#243F36"
+          "fontWeight": "normal"
         },
         {
           "type": "text",
           "id": "meta",
           "x": 142,
           "y": 390,
+          "fill": "#243F36",
           "content": "A2 · 76 words",
           "fontFamily": "Georgia",
           "fontSize": 12,
-          "fill": "#243F36"
+          "fontWeight": "normal"
         },
         {
           "type": "text",
           "id": "body",
           "x": 26,
           "y": 450,
+          "fill": "#243F36",
           "content": "Tom could not find his house key.\nHe looked in his bag, on the table,\nand under the sofa. Then he\nremembered the small pocket\nin his jacket.",
           "fontFamily": "Georgia",
           "fontSize": 19,
-          "fill": "#243F36"
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "xTMIO",
+      "x": 930,
+      "y": 0,
+      "name": "豆包生成 · 绘本封面",
+      "width": 880,
+      "height": 420,
+      "fill": "#F7F4EC",
+      "cornerRadius": 20,
+      "gap": 28,
+      "padding": 28,
+      "children": [
+        {
+          "type": "frame",
+          "id": "RGzjZ",
+          "name": "A Morning Walk",
+          "width": 250,
+          "height": 333,
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "images/cover_morning_walk.png",
+            "mode": "cover"
+          },
+          "cornerRadius": 14
+        },
+        {
+          "type": "frame",
+          "id": "KDQWF",
+          "name": "The Lost Key",
+          "width": 250,
+          "height": 333,
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "images/cover_lost_key.png",
+            "mode": "cover"
+          },
+          "cornerRadius": 14
+        },
+        {
+          "type": "frame",
+          "id": "OBKc1",
+          "name": "A Robot at Home",
+          "width": 250,
+          "height": 333,
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "images/cover_robot_home.png",
+            "mode": "cover"
+          },
+          "cornerRadius": 14
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "R13D7",
+      "x": 1910,
+      "y": 0,
+      "name": "跟读打分 · 单词级评分",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "#F7F3E9",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "h6oxuB",
+          "x": 24,
+          "y": 14,
+          "name": "状态栏",
+          "fill": "#8A948C",
+          "content": "9:41",
+          "fontFamily": "Georgia",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "raLUm",
+          "x": 0,
+          "y": 14,
+          "name": "状态栏右",
+          "fill": "#8A948C",
+          "textGrowth": "fixed-width",
+          "width": 342,
+          "content": "5G   ▮",
+          "textAlign": "right",
+          "fontFamily": "Georgia",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "CTIti",
+          "x": 22,
+          "y": 50,
+          "name": "返回",
+          "fill": "#243F36",
+          "content": "‹",
+          "fontFamily": "Georgia",
+          "fontSize": 22,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "HvYzH",
+          "x": 0,
+          "y": 54,
+          "name": "标题",
+          "fill": "#243F36",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "跟读打分",
+          "textAlign": "center",
+          "fontFamily": "Georgia",
+          "fontSize": 19,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "qZ8DD",
+          "x": 0,
+          "y": 58,
+          "name": "进度",
+          "fill": "#8A948C",
+          "textGrowth": "fixed-width",
+          "width": 366,
+          "content": "第 3 句 / 共 8 句",
+          "textAlign": "right",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "coxF0",
+          "x": 24,
+          "y": 100,
+          "name": "进度条底",
+          "width": 342,
+          "height": 4,
+          "fill": "#E6E0D2",
+          "cornerRadius": 2
+        },
+        {
+          "type": "frame",
+          "id": "IDqKJ",
+          "x": 24,
+          "y": 100,
+          "name": "进度条进度",
+          "width": 128,
+          "height": 4,
+          "fill": "#AD6842",
+          "cornerRadius": 2
+        },
+        {
+          "type": "frame",
+          "id": "x4MVN",
+          "x": 24,
+          "y": 120,
+          "name": "句子区",
+          "width": 342,
+          "height": 262,
+          "fill": "#FFFFFF",
+          "cornerRadius": 20,
+          "layout": "vertical",
+          "gap": 20,
+          "padding": 20,
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "tw1Ws",
+              "name": "第1行",
+              "width": "fill_container",
+              "gap": 18,
+              "alignItems": "end",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "zqUTp",
+                  "name": "词 · Tom",
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "i3DJV",
+                      "name": "单词文本",
+                      "fill": "#243F36",
+                      "content": "Tom",
+                      "fontFamily": "Georgia",
+                      "fontSize": 22,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "hUQey",
+                      "name": "单词分数",
+                      "fill": "#2E6B57",
+                      "content": "92",
+                      "fontFamily": "Georgia",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gcySs",
+                  "name": "词 · could",
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Yik9e",
+                      "name": "单词文本",
+                      "fill": "#243F36",
+                      "content": "could",
+                      "fontFamily": "Georgia",
+                      "fontSize": 22,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Kggrw",
+                      "name": "单词分数",
+                      "fill": "#2E6B57",
+                      "content": "88",
+                      "fontFamily": "Georgia",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kkh36",
+                  "name": "词 · not",
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "J4uAA",
+                      "name": "单词文本",
+                      "fill": "#243F36",
+                      "content": "not",
+                      "fontFamily": "Georgia",
+                      "fontSize": 22,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "PDkri",
+                      "name": "单词分数",
+                      "fill": "#2E6B57",
+                      "content": "94",
+                      "fontFamily": "Georgia",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "jgYNg",
+              "name": "第2行",
+              "width": "fill_container",
+              "gap": 18,
+              "alignItems": "end",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CvURH",
+                  "name": "词 · find",
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "C7D6IF",
+                      "name": "单词文本",
+                      "fill": "#243F36",
+                      "content": "find",
+                      "fontFamily": "Georgia",
+                      "fontSize": 22,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "jiw9b",
+                      "name": "单词分数",
+                      "fill": "#B7791F",
+                      "content": "76",
+                      "fontFamily": "Georgia",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZaAnm",
+                  "name": "词 · his",
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "VT7ph",
+                      "name": "单词文本",
+                      "fill": "#243F36",
+                      "content": "his",
+                      "fontFamily": "Georgia",
+                      "fontSize": 22,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "C5Aux",
+                      "name": "单词分数",
+                      "fill": "#2E6B57",
+                      "content": "91",
+                      "fontFamily": "Georgia",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Lvl42",
+                  "name": "词 · key.",
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "fs8As",
+                      "name": "单词文本",
+                      "fill": "#B4443A",
+                      "content": "key.",
+                      "fontFamily": "Georgia",
+                      "fontSize": 22,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "NtuWS",
+                      "name": "单词分数",
+                      "fill": "#B4443A",
+                      "content": "68",
+                      "fontFamily": "Georgia",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "mUWmH",
+              "name": "第3行",
+              "width": "fill_container",
+              "gap": 18,
+              "alignItems": "end",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "K3bsD",
+                  "name": "词 · He",
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tquNc",
+                      "name": "单词文本",
+                      "fill": "#243F36",
+                      "content": "He",
+                      "fontFamily": "Georgia",
+                      "fontSize": 22,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XDwhK",
+                      "name": "单词分数",
+                      "fill": "#2E6B57",
+                      "content": "90",
+                      "fontFamily": "Georgia",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "DLVHb",
+                  "name": "词 · looked",
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "NtXVH",
+                      "name": "单词文本",
+                      "fill": "#243F36",
+                      "content": "looked",
+                      "fontFamily": "Georgia",
+                      "fontSize": 22,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Mh8vI",
+                      "name": "单词分数",
+                      "fill": "#2E6B57",
+                      "content": "86",
+                      "fontFamily": "Georgia",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Q91Nc9",
+                  "name": "词 · everywhere.",
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "FfvKK",
+                      "name": "单词文本",
+                      "fill": "#243F36",
+                      "content": "everywhere.",
+                      "fontFamily": "Georgia",
+                      "fontSize": 22,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "v8uOCf",
+                      "name": "单词分数",
+                      "fill": "#B7791F",
+                      "content": "73",
+                      "fontFamily": "Georgia",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "O6W0j",
+          "x": 24,
+          "y": 398,
+          "name": "本句结果卡",
+          "width": 342,
+          "height": 72,
+          "fill": "#EFE8D9",
+          "cornerRadius": 16,
+          "padding": [
+            14,
+            16
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center"
+        },
+        {
+          "type": "text",
+          "id": "unHdC",
+          "x": 44,
+          "y": 412,
+          "name": "本句均分",
+          "fill": "#AD6842",
+          "content": "84",
+          "fontFamily": "Georgia",
+          "fontSize": 30,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "nV45Q",
+          "x": 44,
+          "y": 448,
+          "name": "均分说明",
+          "fill": "#6B7A72",
+          "content": "本句均分",
+          "fontFamily": "Georgia",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "MCou1",
+          "x": 190,
+          "y": 408,
+          "name": "重点词",
+          "fill": "#B4443A",
+          "textGrowth": "fixed-width",
+          "width": 148,
+          "content": "重点词  key  68 分",
+          "fontFamily": "Georgia",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "u7pbZ",
+          "x": 190,
+          "y": 428,
+          "name": "提示",
+          "fill": "#6B7A72",
+          "textGrowth": "fixed-width",
+          "width": 148,
+          "content": "重音再清楚一点，\n就能到 80 分以上",
+          "lineHeight": 1.4,
+          "fontFamily": "Georgia",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "ZYf6U",
+          "x": 24,
+          "y": 492,
+          "name": "波形标签",
+          "fill": "#8A948C",
+          "content": "实时音量",
+          "fontFamily": "Georgia",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "m5dAo",
+          "x": 62,
+          "y": 486,
+          "name": "音量波形",
+          "width": 266,
+          "height": 40,
+          "gap": 3,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Q4gus",
+              "name": "柱",
+              "width": 4,
+              "height": 6,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "tyKkE",
+              "name": "柱",
+              "width": 4,
+              "height": 10,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "cYxBT",
+              "name": "柱",
+              "width": 4,
+              "height": 16,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "cekIq",
+              "name": "柱",
+              "width": 4,
+              "height": 26,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "nAA20",
+              "name": "柱",
+              "width": 4,
+              "height": 34,
+              "fill": "#AD6842",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "Z4Loj",
+              "name": "柱",
+              "width": 4,
+              "height": 28,
+              "fill": "#AD6842",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "DbZSR",
+              "name": "柱",
+              "width": 4,
+              "height": 20,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "hda6E",
+              "name": "柱",
+              "width": 4,
+              "height": 12,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "y7WrmG",
+              "name": "柱",
+              "width": 4,
+              "height": 8,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "LSO5j",
+              "name": "柱",
+              "width": 4,
+              "height": 14,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "i7uVn",
+              "name": "柱",
+              "width": 4,
+              "height": 22,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "QodvM",
+              "name": "柱",
+              "width": 4,
+              "height": 32,
+              "fill": "#AD6842",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "y1U5Z",
+              "name": "柱",
+              "width": 4,
+              "height": 38,
+              "fill": "#AD6842",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "dYLGr",
+              "name": "柱",
+              "width": 4,
+              "height": 30,
+              "fill": "#AD6842",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "TmtpR",
+              "name": "柱",
+              "width": 4,
+              "height": 22,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "QnWHN",
+              "name": "柱",
+              "width": 4,
+              "height": 14,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "u3Gndt",
+              "name": "柱",
+              "width": 4,
+              "height": 9,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "kgHPp",
+              "name": "柱",
+              "width": 4,
+              "height": 12,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "cTwMY",
+              "name": "柱",
+              "width": 4,
+              "height": 18,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "sEjkw",
+              "name": "柱",
+              "width": 4,
+              "height": 26,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "ZTNLJ",
+              "name": "柱",
+              "width": 4,
+              "height": 32,
+              "fill": "#AD6842",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "VBmTD",
+              "name": "柱",
+              "width": 4,
+              "height": 24,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "Z9Pwm",
+              "name": "柱",
+              "width": 4,
+              "height": 16,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "TG6EH",
+              "name": "柱",
+              "width": 4,
+              "height": 10,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "tNKjd",
+              "name": "柱",
+              "width": 4,
+              "height": 6,
+              "fill": "#C9D2C9",
+              "cornerRadius": 2
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "k0RME",
+          "x": 151,
+          "y": 530,
+          "name": "麦克风按钮",
+          "width": 88,
+          "height": 88,
+          "fill": "#AD6842",
+          "cornerRadius": 44
+        },
+        {
+          "type": "frame",
+          "id": "yJJhZ",
+          "x": 182,
+          "y": 556,
+          "name": "麦克风头",
+          "width": 26,
+          "height": 34,
+          "fill": "#FFFFFF",
+          "cornerRadius": 13
+        },
+        {
+          "type": "frame",
+          "id": "bdPDA",
+          "x": 176,
+          "y": 596,
+          "name": "麦克风底座",
+          "width": 38,
+          "height": 5,
+          "fill": "#FFFFFF",
+          "cornerRadius": 3
+        },
+        {
+          "type": "text",
+          "id": "uwam5",
+          "x": 0,
+          "y": 628,
+          "name": "录音提示",
+          "fill": "#243F36",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "按住重读 · 松开更新分数",
+          "textAlign": "center",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "hSdEd",
+          "x": 24,
+          "y": 668,
+          "name": "重录按钮",
+          "width": 156,
+          "height": 46,
+          "fill": "#FFFFFF",
+          "cornerRadius": 23,
+          "stroke": "#DCD3C1",
+          "strokeWidth": 1,
+          "justifyContent": "center",
+          "alignItems": "center"
+        },
+        {
+          "type": "text",
+          "id": "p6r4wN",
+          "x": 0,
+          "y": 682,
+          "name": "重录文字",
+          "fill": "#243F36",
+          "textGrowth": "fixed-width",
+          "width": 180,
+          "content": "重录本句",
+          "textAlign": "center",
+          "fontFamily": "Georgia",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "j4JhD",
+          "x": 210,
+          "y": 668,
+          "name": "下一句按钮",
+          "width": 156,
+          "height": 46,
+          "fill": "#243F36",
+          "cornerRadius": 23
+        },
+        {
+          "type": "text",
+          "id": "DWEpB",
+          "x": 210,
+          "y": 682,
+          "name": "下一句文字",
+          "fill": "#FFFFFF",
+          "textGrowth": "fixed-width",
+          "width": 156,
+          "content": "下一句  →",
+          "textAlign": "center",
+          "fontFamily": "Georgia",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "qO4la",
+          "x": 0,
+          "y": 736,
+          "name": "说明",
+          "fill": "#8A948C",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "评分按单词计，不拆分音素；\n每句固定一屏，不折叠。",
+          "lineHeight": 1.5,
+          "textAlign": "center",
+          "fontFamily": "Georgia",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "ECmcs",
+      "x": 2400,
+      "y": 0,
+      "name": "跟读打分 · 暗色单屏",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": {
+        "type": "gradient",
+        "gradientType": "linear",
+        "enabled": true,
+        "rotation": 180,
+        "size": {
+          "height": 1
+        },
+        "colors": [
+          {
+            "color": "#1B1440",
+            "position": 0
+          },
+          {
+            "color": "#0C0A1F",
+            "position": 1
+          }
+        ]
+      },
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "r6c7n",
+          "x": 24,
+          "y": 14,
+          "name": "状态栏左",
+          "fill": "#8FA0C2",
+          "content": "9:41",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "hsnZc",
+          "x": 0,
+          "y": 14,
+          "name": "状态栏右",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 342,
+          "content": "5G   ▮",
+          "textAlign": "right",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "m5E5Qh",
+          "x": 22,
+          "y": 48,
+          "name": "返回",
+          "fill": "#DCE6FF",
+          "content": "‹",
+          "fontFamily": "Inter",
+          "fontSize": 22,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "PnveL",
+          "x": 0,
+          "y": 52,
+          "name": "标题",
+          "fill": "#F2F5FF",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "跟读打分",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 19,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "text",
+          "id": "OsC4h",
+          "x": 0,
+          "y": 56,
+          "name": "进度文字",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 366,
+          "content": "第 3 句 / 共 8 句",
+          "textAlign": "right",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "eBAvj",
+          "x": 24,
+          "y": 96,
+          "name": "进度底",
+          "width": 342,
+          "height": 3,
+          "fill": "#2A3355",
+          "cornerRadius": 2
+        },
+        {
+          "type": "frame",
+          "id": "EQ8vs",
+          "x": 24,
+          "y": 96,
+          "name": "进度值",
+          "width": 128,
+          "height": 3,
+          "fill": "#45D07A",
+          "cornerRadius": 2
+        },
+        {
+          "type": "frame",
+          "id": "NxYat",
+          "x": 24,
+          "y": 108,
+          "name": "参考句卡",
+          "width": 342,
+          "height": 210,
+          "fill": "#1A2342",
+          "cornerRadius": 20,
+          "stroke": "#2F4C74",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            16,
+            20
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "qcNiD",
+              "name": "参考句标签行",
+              "width": "fill_container",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "xVIHm",
+                  "name": "标签圆点",
+                  "width": 5,
+                  "height": 5,
+                  "fill": "#5ED0E0",
+                  "cornerRadius": 3
+                },
+                {
+                  "type": "text",
+                  "id": "u6QUw",
+                  "name": "参考句标签",
+                  "fill": "#8FA0C2",
+                  "content": "参考句",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GoQx0",
+              "name": "词行1",
+              "width": "fill_container",
+              "gap": 18,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "TuGom",
+                  "name": "词 · The",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "H07nEb",
+                      "name": "单词",
+                      "fill": "#F2F5FF",
+                      "content": "The",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "yg4Jb",
+                      "name": "分数",
+                      "fill": "#45D07A",
+                      "content": "96",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Rt8SI",
+                  "name": "词 · old",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "O805B",
+                      "name": "单词",
+                      "fill": "#F2F5FF",
+                      "content": "old",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Z7eQ5",
+                      "name": "分数",
+                      "fill": "#45D07A",
+                      "content": "88",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "HJdma",
+                  "name": "词 · tree",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "BK2cp",
+                      "name": "单词",
+                      "fill": "#F2F5FF",
+                      "content": "tree",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "s09TSE",
+                      "name": "分数",
+                      "fill": "#45D07A",
+                      "content": "91",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "eaNjF",
+              "name": "词行2",
+              "width": "fill_container",
+              "gap": 18,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "VrHXc",
+                  "name": "词 · stands",
+                  "fill": "#3A2030",
+                  "cornerRadius": 10,
+                  "stroke": "#FF6B63",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    6,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "lan0e",
+                      "name": "单词",
+                      "fill": "#FF6B63",
+                      "content": "stands",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "vweyX",
+                      "name": "分数",
+                      "fill": "#FF6B63",
+                      "content": "漏读",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "WBekc",
+                  "name": "词 · firm.",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "j2Yj0E",
+                      "name": "单词",
+                      "fill": "#F2F5FF",
+                      "content": "firm.",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eyIUw",
+                      "name": "分数",
+                      "fill": "#45D07A",
+                      "content": "94",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "YOigj",
+          "x": 24,
+          "y": 334,
+          "name": "总分圆环",
+          "width": 110,
+          "height": 110,
+          "fill": "#1B2546",
+          "cornerRadius": 55,
+          "stroke": "#45D07A",
+          "strokeWidth": 5,
+          "layout": "vertical",
+          "gap": 2,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "aqwPM",
+              "name": "总分数字",
+              "fill": "#F2F5FF",
+              "content": "92",
+              "fontFamily": "Inter",
+              "fontSize": 34,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "jsYL8",
+              "name": "总分标签",
+              "fill": "#8FA0C2",
+              "content": "总分",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "i9tkq1",
+          "x": 140,
+          "y": 362,
+          "name": "漏读提示",
+          "fill": "#FF8A80",
+          "textGrowth": "fixed-width",
+          "width": 118,
+          "content": "stands 漏读",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "n9uEY",
+          "x": 24,
+          "y": 462,
+          "name": "统计行",
+          "width": 300,
+          "height": 28,
+          "gap": 8,
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "C4EVnb",
+              "name": "统计 · 正确 4",
+              "fill": "#1A2342",
+              "cornerRadius": 16,
+              "gap": 6,
+              "padding": [
+                6,
+                10
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "H06oM0",
+                  "name": "统计点",
+                  "width": 6,
+                  "height": 6,
+                  "fill": "#45D07A",
+                  "cornerRadius": 3
+                },
+                {
+                  "type": "text",
+                  "id": "Xa45I",
+                  "name": "统计文字",
+                  "fill": "#C4D1EC",
+                  "content": "正确 4",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Ok911",
+              "name": "统计 · 漏读 1",
+              "fill": "#1A2342",
+              "cornerRadius": 16,
+              "gap": 6,
+              "padding": [
+                6,
+                10
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ekRod",
+                  "name": "统计点",
+                  "width": 6,
+                  "height": 6,
+                  "fill": "#FF6B63",
+                  "cornerRadius": 3
+                },
+                {
+                  "type": "text",
+                  "id": "GAhnK",
+                  "name": "统计文字",
+                  "fill": "#C4D1EC",
+                  "content": "漏读 1",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "A0uaw",
+              "name": "统计 · 待加强 0",
+              "fill": "#1A2342",
+              "cornerRadius": 16,
+              "gap": 6,
+              "padding": [
+                6,
+                10
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "s798S",
+                  "name": "统计点",
+                  "width": 6,
+                  "height": 6,
+                  "fill": "#E5A93F",
+                  "cornerRadius": 3
+                },
+                {
+                  "type": "text",
+                  "id": "GOW1i",
+                  "name": "统计文字",
+                  "fill": "#C4D1EC",
+                  "content": "待加强 0",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "laNn6",
+          "x": 140,
+          "y": 406,
+          "name": "提示语",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 118,
+          "content": "按词计分，不拆音素",
+          "fontFamily": "Inter",
+          "fontSize": 9,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "FfORi",
+          "x": 24,
+          "y": 704,
+          "name": "重读按钮",
+          "width": 156,
+          "height": 48,
+          "fill": "#141C36",
+          "cornerRadius": 25,
+          "stroke": "#5ED0E0",
+          "strokeWidth": 1,
+          "justifyContent": "center",
+          "alignItems": "center"
+        },
+        {
+          "type": "text",
+          "id": "R4umq",
+          "x": 24,
+          "y": 719,
+          "name": "重读文字",
+          "fill": "#BFE9F2",
+          "textGrowth": "fixed-width",
+          "width": 156,
+          "content": "跳过本句",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "sDwW5",
+          "x": 210,
+          "y": 704,
+          "name": "完成按钮",
+          "width": 156,
+          "height": 48,
+          "fill": "#45D07A",
+          "cornerRadius": 25,
+          "justifyContent": "center",
+          "alignItems": "center"
+        },
+        {
+          "type": "text",
+          "id": "XoeFI",
+          "x": 210,
+          "y": 719,
+          "name": "完成文字",
+          "fill": "#0B2A17",
+          "textGrowth": "fixed-width",
+          "width": 156,
+          "content": "完成并继续",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "text",
+          "id": "jwa4O",
+          "x": 0,
+          "y": 766,
+          "name": "底注",
+          "fill": "#6E7FA3",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "每句固定一屏，不滚动、不折叠",
+          "lineHeight": 1.5,
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "oP1ZA",
+          "x": 24,
+          "y": 506,
+          "name": "试听标签",
+          "fill": "#8FA0C2",
+          "content": "我的录音",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "q803nZ",
+          "x": 24,
+          "y": 522,
+          "name": "录音波形",
+          "width": 300,
+          "height": 40,
+          "gap": 6,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "vdtvy",
+              "name": "波柱",
+              "width": 4,
+              "height": 8,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "I9ArRC",
+              "name": "波柱",
+              "width": 4,
+              "height": 12,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "Dx4MH",
+              "name": "波柱",
+              "width": 4,
+              "height": 20,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "eZPu6",
+              "name": "波柱",
+              "width": 4,
+              "height": 30,
+              "fill": "#45D07A",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "q0J3X",
+              "name": "波柱",
+              "width": 4,
+              "height": 24,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "P3qha",
+              "name": "波柱",
+              "width": 4,
+              "height": 16,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "jJhis",
+              "name": "波柱",
+              "width": 4,
+              "height": 10,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "UpLuw",
+              "name": "波柱",
+              "width": 4,
+              "height": 14,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "oAWTD",
+              "name": "波柱",
+              "width": 4,
+              "height": 22,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "WrxFl",
+              "name": "波柱",
+              "width": 4,
+              "height": 34,
+              "fill": "#45D07A",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "yn2sq",
+              "name": "波柱",
+              "width": 4,
+              "height": 28,
+              "fill": "#45D07A",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "pgNBZ",
+              "name": "波柱",
+              "width": 4,
+              "height": 18,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "h7EOfx",
+              "name": "波柱",
+              "width": 4,
+              "height": 12,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "PlMxa",
+              "name": "波柱",
+              "width": 4,
+              "height": 16,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "BBwDP",
+              "name": "波柱",
+              "width": 4,
+              "height": 26,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "fKTsQ",
+              "name": "波柱",
+              "width": 4,
+              "height": 32,
+              "fill": "#45D07A",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "dB3VB",
+              "name": "波柱",
+              "width": 4,
+              "height": 22,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "m58otC",
+              "name": "波柱",
+              "width": 4,
+              "height": 14,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "Fj7NB",
+              "name": "波柱",
+              "width": 4,
+              "height": 9,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "UBt7N",
+              "name": "波柱",
+              "width": 4,
+              "height": 12,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "ylfkN",
+              "name": "波柱",
+              "width": 4,
+              "height": 18,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "cLuMH",
+              "name": "波柱",
+              "width": 4,
+              "height": 26,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "q2AmO9",
+              "name": "波柱",
+              "width": 4,
+              "height": 20,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "ozkSA",
+              "name": "波柱",
+              "width": 4,
+              "height": 14,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "tOQR5",
+              "name": "波柱",
+              "width": 4,
+              "height": 8,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "zrXY3",
+          "x": 316,
+          "y": 366,
+          "name": "播放录音按钮",
+          "width": 44,
+          "height": 44,
+          "fill": "#45D07A",
+          "cornerRadius": 22,
+          "stroke": "#45D07A",
+          "strokeWidth": 1,
+          "gap": 2,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "KGpL5",
+              "name": "波形柱",
+              "width": 3,
+              "height": 8,
+              "fill": "#0B2A17",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "i5ya7T",
+              "name": "波形柱",
+              "width": 3,
+              "height": 14,
+              "fill": "#0B2A17",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "TOVmi",
+              "name": "波形柱",
+              "width": 3,
+              "height": 20,
+              "fill": "#0B2A17",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "y7QvfM",
+              "name": "波形柱",
+              "width": 3,
+              "height": 13,
+              "fill": "#0B2A17",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "xIEMe",
+              "name": "波形柱",
+              "width": 3,
+              "height": 7,
+              "fill": "#0B2A17",
+              "cornerRadius": 2
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "O8jIm",
+          "x": 147,
+          "y": 572,
+          "name": "麦克风按钮",
+          "width": 96,
+          "height": 96,
+          "fill": "#45D07A",
+          "cornerRadius": 48
+        },
+        {
+          "type": "text",
+          "id": "i2E4f",
+          "x": 0,
+          "y": 682,
+          "name": "麦克风提示",
+          "fill": "#C4D1EC",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "按住重读 · 松开重新出分",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "eusOI",
+          "x": 183,
+          "y": 594,
+          "name": "话筒头",
+          "width": 24,
+          "height": 36,
+          "fill": "#0B2A17",
+          "cornerRadius": 12
+        },
+        {
+          "type": "frame",
+          "id": "AL4SX",
+          "x": 192,
+          "y": 630,
+          "name": "话筒立杆",
+          "width": 6,
+          "height": 12,
+          "fill": "#0B2A17",
+          "cornerRadius": 3
+        },
+        {
+          "type": "frame",
+          "id": "d2X02s",
+          "x": 170,
+          "y": 642,
+          "name": "话筒底座",
+          "width": 50,
+          "height": 5,
+          "fill": "#0B2A17",
+          "cornerRadius": 2
+        },
+        {
+          "type": "text",
+          "id": "CFKms",
+          "x": 140,
+          "y": 386,
+          "name": "失分说明",
+          "fill": "#8FA0C2",
+          "content": "少 1 个词分",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "RxgGc",
+          "x": 264,
+          "y": 366,
+          "name": "原音按钮",
+          "width": 44,
+          "height": 44,
+          "fill": "#1A2342",
+          "cornerRadius": 22,
+          "stroke": "#5ED0E0",
+          "strokeWidth": 1,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "wvfLw",
+              "name": "原音字母",
+              "fill": "#5ED0E0",
+              "content": "▶",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "v1E7O",
+          "x": 264,
+          "y": 414,
+          "name": "A标签",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 44,
+          "content": "原音",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 9,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "YctLN",
+          "x": 316,
+          "y": 414,
+          "name": "B标签",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 44,
+          "content": "我的",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 9,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "ZE4ik",
+      "x": 2890,
+      "y": 0,
+      "name": "跟读 · 录音进行中",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": {
+        "type": "gradient",
+        "gradientType": "linear",
+        "enabled": true,
+        "rotation": 180,
+        "size": {
+          "height": 1
+        },
+        "colors": [
+          {
+            "color": "#1B1440",
+            "position": 0
+          },
+          {
+            "color": "#0C0A1F",
+            "position": 1
+          }
+        ]
+      },
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "ih575",
+          "x": 24,
+          "y": 14,
+          "name": "录-状态栏左",
+          "fill": "#8FA0C2",
+          "content": "9:41",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "grvlY",
+          "x": 0,
+          "y": 14,
+          "name": "录-状态栏右",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 342,
+          "content": "5G   ▮",
+          "textAlign": "right",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "pIGCY",
+          "x": 22,
+          "y": 48,
+          "name": "录-返回",
+          "fill": "#DCE6FF",
+          "content": "‹",
+          "fontFamily": "Inter",
+          "fontSize": 22,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "SgIeR",
+          "x": 0,
+          "y": 52,
+          "name": "录-标题",
+          "fill": "#F2F5FF",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "跟读打分",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 19,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "text",
+          "id": "i28pE",
+          "x": 0,
+          "y": 56,
+          "name": "录-进度文字",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 366,
+          "content": "第 3 句 / 共 8 句",
+          "textAlign": "right",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "NyU8w",
+          "x": 24,
+          "y": 96,
+          "name": "录-进度底",
+          "width": 342,
+          "height": 3,
+          "fill": "#2A3355",
+          "cornerRadius": 2
+        },
+        {
+          "type": "frame",
+          "id": "Ofoyq",
+          "x": 24,
+          "y": 96,
+          "name": "录-进度值",
+          "width": 128,
+          "height": 3,
+          "fill": "#45D07A",
+          "cornerRadius": 2
+        },
+        {
+          "type": "frame",
+          "id": "lCdGK",
+          "x": 24,
+          "y": 112,
+          "name": "录-参考句卡",
+          "width": 342,
+          "height": 240,
+          "fill": "#1A2342",
+          "cornerRadius": 20,
+          "stroke": "#2F4C74",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 22,
+          "padding": [
+            18,
+            20
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "CxiOW",
+              "name": "录-标签行",
+              "width": "fill_container",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Bhg19",
+                  "name": "录-标签点",
+                  "width": 5,
+                  "height": 5,
+                  "fill": "#5ED0E0",
+                  "cornerRadius": 3
+                },
+                {
+                  "type": "text",
+                  "id": "hLepz",
+                  "name": "录-标签文字",
+                  "fill": "#8FA0C2",
+                  "content": "参考句",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "a5Ql6m",
+              "name": "录-词行1",
+              "width": "fill_container",
+              "gap": 18,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "iB9s7",
+                  "name": "录-词 The",
+                  "fill": "#00000000",
+                  "stroke": "#00000000",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "L4dhy",
+                      "name": "录-单词",
+                      "fill": "#45D07A",
+                      "content": "The",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "E9uPoi",
+                  "name": "录-词 old",
+                  "fill": "#00000000",
+                  "stroke": "#00000000",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "BCZw7",
+                      "name": "录-单词",
+                      "fill": "#45D07A",
+                      "content": "old",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ilKvP",
+                  "name": "录-词 tree",
+                  "fill": "#00000000",
+                  "stroke": "#00000000",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "fB0dK",
+                      "name": "录-单词",
+                      "fill": "#45D07A",
+                      "content": "tree",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "oLshb",
+              "name": "录-词行2",
+              "width": "fill_container",
+              "gap": 18,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "yvlzd",
+                  "name": "录-词 stands",
+                  "fill": "#123A48",
+                  "cornerRadius": 10,
+                  "stroke": "#5ED0E0",
+                  "strokeWidth": 2,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    6,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "rwnt9",
+                      "name": "录-单词",
+                      "fill": "#FFFFFF",
+                      "content": "stands",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "b1Aqw",
+                  "name": "录-词 firm.",
+                  "fill": "#00000000",
+                  "stroke": "#00000000",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "KOxJG",
+                      "name": "录-单词",
+                      "fill": "#56638A",
+                      "content": "firm.",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "AqiJc",
+          "x": 0,
+          "y": 366,
+          "name": "录-读进度",
+          "fill": "#45D07A",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "已读 3 / 5 词",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "JEHi6",
+          "x": 105,
+          "y": 390,
+          "name": "录-计时行",
+          "width": 180,
+          "height": 26,
+          "gap": 10,
+          "justifyContent": "center",
+          "alignItems": "center"
+        },
+        {
+          "type": "frame",
+          "id": "tJZm6",
+          "x": 126,
+          "y": 398,
+          "name": "录-红点",
+          "width": 10,
+          "height": 10,
+          "fill": "#FF6B63",
+          "cornerRadius": 5
+        },
+        {
+          "type": "text",
+          "id": "k5zAyg",
+          "x": 146,
+          "y": 390,
+          "name": "录-时长",
+          "fill": "#F2F5FF",
+          "content": "00:04",
+          "fontFamily": "Inter",
+          "fontSize": 18,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "text",
+          "id": "gS8C0",
+          "x": 218,
+          "y": 396,
+          "name": "录-状态",
+          "fill": "#FF8A80",
+          "content": "录音中",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "mmjIQ",
+          "x": 24,
+          "y": 430,
+          "name": "录-实时波形",
+          "width": 342,
+          "height": 76,
+          "gap": 4,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "zZRwo",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 10,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "t4SbL",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 18,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "r5jWK",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 28,
+              "fill": "#5ED0E0",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "X2Pi7",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 40,
+              "fill": "#45D07A",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "FY2V6",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 34,
+              "fill": "#5ED0E0",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "Ttlk9",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 22,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "tuGdr",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 14,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "XzyVW",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 18,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "PoeJw",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 30,
+              "fill": "#5ED0E0",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "IYpgl",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 44,
+              "fill": "#45D07A",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "GOWW6",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 38,
+              "fill": "#45D07A",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "h1ebh",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 26,
+              "fill": "#5ED0E0",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "ECcnR",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 16,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "Z6ql0",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 12,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "RCD6Q",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 20,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "Hc3IE",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 32,
+              "fill": "#5ED0E0",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "d1NRs",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 42,
+              "fill": "#45D07A",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "K9u5hW",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 36,
+              "fill": "#5ED0E0",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "whHkX",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 24,
+              "fill": "#5ED0E0",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "VZf6a",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 16,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "IYgNM",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 10,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "dqNdE",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 14,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "Wcf19",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 24,
+              "fill": "#5ED0E0",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "kY1IH",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 36,
+              "fill": "#5ED0E0",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "U3y4w",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 30,
+              "fill": "#5ED0E0",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "fLoXk",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 18,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "jvjIL",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 12,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "ElPHG",
+              "name": "录-波柱",
+              "width": 5,
+              "height": 8,
+              "fill": "#3B4A72",
+              "cornerRadius": 3
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "UVgPp",
+          "x": 120,
+          "y": 530,
+          "name": "录-呼吸环外",
+          "width": 150,
+          "height": 150,
+          "fill": "#FF6B631A",
+          "cornerRadius": 75
+        },
+        {
+          "type": "frame",
+          "id": "R08LF",
+          "x": 135,
+          "y": 545,
+          "name": "录-呼吸环内",
+          "width": 120,
+          "height": 120,
+          "fill": "#FF6B6329",
+          "cornerRadius": 60
+        },
+        {
+          "type": "frame",
+          "id": "xLw3P",
+          "x": 147,
+          "y": 557,
+          "name": "录-麦克风",
+          "width": 96,
+          "height": 96,
+          "fill": "#FF6B63",
+          "cornerRadius": 48,
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "gZvCa",
+              "x": 36,
+              "y": 22,
+              "name": "录-话筒头",
+              "width": 24,
+              "height": 36,
+              "fill": "#3A0E14",
+              "cornerRadius": 12
+            },
+            {
+              "type": "frame",
+              "id": "LNaDv",
+              "x": 45,
+              "y": 58,
+              "name": "录-话筒立杆",
+              "width": 6,
+              "height": 12,
+              "fill": "#3A0E14",
+              "cornerRadius": 3
+            },
+            {
+              "type": "frame",
+              "id": "lWIhj",
+              "x": 23,
+              "y": 70,
+              "name": "录-话筒底座",
+              "width": 50,
+              "height": 5,
+              "fill": "#3A0E14",
+              "cornerRadius": 2
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "CNMo9",
+          "x": 0,
+          "y": 666,
+          "name": "录-麦克风提示",
+          "fill": "#C4D1EC",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "松开结束 · 自动出分",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "o5Yiw",
+          "x": 24,
+          "y": 700,
+          "name": "录-取消按钮",
+          "width": 342,
+          "height": 48,
+          "fill": "#141C36",
+          "cornerRadius": 24,
+          "stroke": "#3A4568",
+          "strokeWidth": 1,
+          "justifyContent": "center",
+          "alignItems": "center"
+        },
+        {
+          "type": "text",
+          "id": "ZR8zY",
+          "x": 24,
+          "y": 715,
+          "name": "录-取消文字",
+          "fill": "#9AA8CC",
+          "textGrowth": "fixed-width",
+          "width": 342,
+          "content": "取消本句",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "riHuk",
+          "x": 0,
+          "y": 764,
+          "name": "录-底注",
+          "fill": "#6E7FA3",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "录音中不做整页滚动，词与波形原地更新",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "dFfeA",
+      "x": 2890,
+      "y": -46,
+      "name": "动效说明",
+      "fill": "#8FA0C2",
+      "content": "动效：波形随音量实时驱动（约 60fps）· 麦克风双层呼吸环 1.2s 循环 · 当前词青色描边跟随识别推进 · 已读词转绿",
+      "fontFamily": "Inter",
+      "fontSize": 12,
+      "fontWeight": "normal"
+    },
+    {
+      "type": "frame",
+      "id": "R3DPUZ",
+      "x": 3380,
+      "y": 0,
+      "name": "跟读 · 出分中",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": {
+        "type": "gradient",
+        "gradientType": "linear",
+        "enabled": true,
+        "rotation": 180,
+        "size": {
+          "height": 1
+        },
+        "colors": [
+          {
+            "color": "#1B1440",
+            "position": 0
+          },
+          {
+            "color": "#0C0A1F",
+            "position": 1
+          }
+        ]
+      },
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "GjOrw",
+          "x": 24,
+          "y": 14,
+          "name": "状态栏左",
+          "fill": "#8FA0C2",
+          "content": "9:41",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "IFOSH",
+          "x": 0,
+          "y": 14,
+          "name": "状态栏右",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 342,
+          "content": "5G   ▮",
+          "textAlign": "right",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "io41G",
+          "x": 22,
+          "y": 48,
+          "name": "返回",
+          "fill": "#DCE6FF",
+          "content": "‹",
+          "fontFamily": "Inter",
+          "fontSize": 22,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "tUYkK",
+          "x": 0,
+          "y": 52,
+          "name": "标题",
+          "fill": "#F2F5FF",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "跟读打分",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 19,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "text",
+          "id": "DrX0Y",
+          "x": 0,
+          "y": 56,
+          "name": "进度文字",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 366,
+          "content": "第 3 句 / 共 8 句",
+          "textAlign": "right",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "AjHC3",
+          "x": 24,
+          "y": 96,
+          "name": "进度底",
+          "width": 342,
+          "height": 3,
+          "fill": "#2A3355",
+          "cornerRadius": 2
+        },
+        {
+          "type": "frame",
+          "id": "pa0O7",
+          "x": 24,
+          "y": 96,
+          "name": "进度值",
+          "width": 128,
+          "height": 3,
+          "fill": "#45D07A",
+          "cornerRadius": 2
+        },
+        {
+          "type": "frame",
+          "id": "isMs7",
+          "x": 24,
+          "y": 108,
+          "name": "参考句卡",
+          "width": 342,
+          "height": 210,
+          "fill": "#1A2342",
+          "cornerRadius": 20,
+          "stroke": "#2F4C74",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            16,
+            20
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "VLhHY",
+              "name": "参考句标签行",
+              "width": "fill_container",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "NObTM",
+                  "name": "标签圆点",
+                  "width": 5,
+                  "height": 5,
+                  "fill": "#5ED0E0",
+                  "cornerRadius": 3
+                },
+                {
+                  "type": "text",
+                  "id": "I0pdhs",
+                  "name": "参考句标签",
+                  "fill": "#8FA0C2",
+                  "content": "参考句",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RznoR",
+              "name": "词行1",
+              "width": "fill_container",
+              "gap": 18,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "VLQeZ",
+                  "name": "词 · The",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "K56jqR",
+                      "name": "单词",
+                      "fill": "#F2F5FF",
+                      "content": "The",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "SrrJV",
+                      "name": "分数",
+                      "fill": "#45D07A",
+                      "content": "88",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "x9i28E",
+                  "name": "词 · old",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZoCLn",
+                      "name": "单词",
+                      "fill": "#F2F5FF",
+                      "content": "old",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xIoLZ",
+                      "name": "分数",
+                      "fill": "#45D07A",
+                      "content": "91",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lES3l",
+                  "name": "词 · tree",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Qr7wX",
+                      "name": "单词",
+                      "fill": "#F2F5FF",
+                      "content": "tree",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "P2tkP",
+                      "name": "分数",
+                      "fill": "#E5A93F",
+                      "content": "87",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ADxOn",
+              "name": "词行2",
+              "width": "fill_container",
+              "gap": 18,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "dj2gk",
+                  "name": "词 · stands",
+                  "height": 51,
+                  "fill": "#00000000",
+                  "stroke": "#00000000",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "e07z0b",
+                      "name": "单词",
+                      "fill": "#FFFFFF",
+                      "content": "stands",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "uLlFL",
+                      "name": "分数",
+                      "fill": "#5ED0E0",
+                      "content": "…",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Fj195",
+                  "name": "词 · firm.",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "K2VnG",
+                      "name": "单词",
+                      "fill": "#F2F5FF",
+                      "content": "firm.",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "m7EAVI",
+                      "name": "分数",
+                      "fill": "#56638A",
+                      "content": "·",
+                      "fontFamily": "Inter",
+                      "fontSize": 15,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "tnHgO",
+          "x": 24,
+          "y": 334,
+          "name": "总分圆环",
+          "width": 110,
+          "height": 110,
+          "fill": "#00000000",
+          "cornerRadius": 55,
+          "stroke": "#00000000",
+          "layout": "none",
+          "children": [
+            {
+              "type": "text",
+              "id": "EDUWj",
+              "x": 0,
+              "y": 39,
+              "name": "总分数字",
+              "fill": "#5ED0E0",
+              "textGrowth": "fixed-width",
+              "width": 110,
+              "content": "48%",
+              "textAlign": "center",
+              "fontFamily": "Inter",
+              "fontSize": 19,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "PqZhg",
+              "x": 0,
+              "y": 66,
+              "name": "总分标签",
+              "fill": "#8FA0C2",
+              "textGrowth": "fixed-width",
+              "width": 110,
+              "content": "评测中",
+              "textAlign": "center",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "ellipse",
+              "id": "uOuES",
+              "x": 0,
+              "y": 0,
+              "name": "环-轨道",
+              "innerRadius": 0.86,
+              "fill": "#2A3355",
+              "width": 110,
+              "height": 110
+            },
+            {
+              "type": "ellipse",
+              "id": "rE8gB",
+              "x": 0,
+              "y": 0,
+              "name": "环-进度",
+              "innerRadius": 0.86,
+              "startAngle": 90,
+              "sweepAngle": -172,
+              "fill": "#5ED0E0",
+              "width": 110,
+              "height": 110
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "d0yrSi",
+          "x": 140,
+          "y": 362,
+          "name": "漏读提示",
+          "fill": "#5ED0E0",
+          "textGrowth": "fixed-width",
+          "width": 118,
+          "content": "正在评测 stands",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "KuB5s",
+          "x": 24,
+          "y": 462,
+          "name": "统计行",
+          "width": 300,
+          "height": 28,
+          "gap": 8,
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "SBNUR",
+              "name": "统计 · 正确 4",
+              "fill": "#1A2342",
+              "cornerRadius": 16,
+              "gap": 6,
+              "padding": [
+                6,
+                10
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "wviws",
+                  "name": "统计点",
+                  "width": 6,
+                  "height": 6,
+                  "fill": "#45D07A",
+                  "cornerRadius": 3
+                },
+                {
+                  "type": "text",
+                  "id": "yIJOY",
+                  "name": "统计文字",
+                  "fill": "#6E7FA3",
+                  "content": "正确 —",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Sq5iL",
+              "name": "统计 · 漏读 1",
+              "fill": "#1A2342",
+              "cornerRadius": 16,
+              "gap": 6,
+              "padding": [
+                6,
+                10
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "P1pRWD",
+                  "name": "统计点",
+                  "width": 6,
+                  "height": 6,
+                  "fill": "#FF6B63",
+                  "cornerRadius": 3
+                },
+                {
+                  "type": "text",
+                  "id": "ZjdTh",
+                  "name": "统计文字",
+                  "fill": "#6E7FA3",
+                  "content": "漏读 —",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "bAfnm",
+              "name": "统计 · 待加强 0",
+              "fill": "#1A2342",
+              "cornerRadius": 16,
+              "gap": 6,
+              "padding": [
+                6,
+                10
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "HDsp2",
+                  "name": "统计点",
+                  "width": 6,
+                  "height": 6,
+                  "fill": "#E5A93F",
+                  "cornerRadius": 3
+                },
+                {
+                  "type": "text",
+                  "id": "vUsID",
+                  "name": "统计文字",
+                  "fill": "#6E7FA3",
+                  "content": "待加强 —",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "K7V8V",
+          "x": 140,
+          "y": 406,
+          "name": "提示语",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 118,
+          "content": "按词计分，不拆音素",
+          "fontFamily": "Inter",
+          "fontSize": 9,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "t2lRK",
+          "x": 24,
+          "y": 704,
+          "name": "重读按钮",
+          "width": 156,
+          "height": 48,
+          "fill": "#141C36",
+          "cornerRadius": 25,
+          "stroke": "#3A4568",
+          "strokeWidth": 1,
+          "justifyContent": "center",
+          "alignItems": "center"
+        },
+        {
+          "type": "text",
+          "id": "KcEWa",
+          "x": 24,
+          "y": 719,
+          "name": "重读文字",
+          "fill": "#7E8CB0",
+          "textGrowth": "fixed-width",
+          "width": 156,
+          "content": "跳过本句",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "BX6oO",
+          "x": 210,
+          "y": 704,
+          "name": "完成按钮",
+          "width": 156,
+          "height": 48,
+          "fill": "#1B2546",
+          "cornerRadius": 25,
+          "stroke": "#2C3B60",
+          "strokeWidth": 1,
+          "justifyContent": "center",
+          "alignItems": "center"
+        },
+        {
+          "type": "text",
+          "id": "U7bG2X",
+          "x": 210,
+          "y": 719,
+          "name": "完成文字",
+          "fill": "#4E5C80",
+          "textGrowth": "fixed-width",
+          "width": 156,
+          "content": "完成并继续",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "text",
+          "id": "I9f2p",
+          "x": 0,
+          "y": 766,
+          "name": "底注",
+          "fill": "#6E7FA3",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "每句固定一屏，不滚动、不折叠",
+          "lineHeight": 1.5,
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "nJw9I",
+          "x": 24,
+          "y": 506,
+          "name": "试听标签",
+          "fill": "#8FA0C2",
+          "content": "我的录音",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "hNvxd",
+          "x": 24,
+          "y": 522,
+          "name": "录音波形",
+          "width": 300,
+          "height": 40,
+          "gap": 6,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "YTz5c",
+              "name": "波柱",
+              "width": 4,
+              "height": 8,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "HW837",
+              "name": "波柱",
+              "width": 4,
+              "height": 12,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "dLr41",
+              "name": "波柱",
+              "width": 4,
+              "height": 20,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "M8hEb1",
+              "name": "波柱",
+              "width": 4,
+              "height": 30,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "To7ac",
+              "name": "波柱",
+              "width": 4,
+              "height": 24,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "rhORY",
+              "name": "波柱",
+              "width": 4,
+              "height": 16,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "nYgbx",
+              "name": "波柱",
+              "width": 4,
+              "height": 10,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "e0qVAd",
+              "name": "波柱",
+              "width": 4,
+              "height": 14,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "dr4xG",
+              "name": "波柱",
+              "width": 4,
+              "height": 22,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "j754e",
+              "name": "波柱",
+              "width": 4,
+              "height": 34,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "AmfTv",
+              "name": "波柱",
+              "width": 4,
+              "height": 28,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "zQ0EO",
+              "name": "波柱",
+              "width": 4,
+              "height": 18,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "C50vx2",
+              "name": "波柱",
+              "width": 4,
+              "height": 12,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "Z1wYi",
+              "name": "波柱",
+              "width": 4,
+              "height": 16,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "iB6C8",
+              "name": "波柱",
+              "width": 4,
+              "height": 26,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "ZnMUa",
+              "name": "波柱",
+              "width": 4,
+              "height": 32,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "daZzv",
+              "name": "波柱",
+              "width": 4,
+              "height": 22,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "xBBkG",
+              "name": "波柱",
+              "width": 4,
+              "height": 14,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "w7h1N",
+              "name": "波柱",
+              "width": 4,
+              "height": 9,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "mwTK0",
+              "name": "波柱",
+              "width": 4,
+              "height": 12,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "O4LS6",
+              "name": "波柱",
+              "width": 4,
+              "height": 18,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "b5BB8Y",
+              "name": "波柱",
+              "width": 4,
+              "height": 26,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "j0zAm",
+              "name": "波柱",
+              "width": 4,
+              "height": 20,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "C7fia",
+              "name": "波柱",
+              "width": 4,
+              "height": 14,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "SHSFh",
+              "name": "波柱",
+              "width": 4,
+              "height": 8,
+              "fill": "#3B4A72",
+              "cornerRadius": 2
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "fJQn6",
+          "x": 316,
+          "y": 366,
+          "name": "播放录音按钮",
+          "width": 44,
+          "height": 44,
+          "fill": "#45D07A",
+          "cornerRadius": 22,
+          "stroke": "#45D07A",
+          "strokeWidth": 1,
+          "gap": 2,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "jZW4A",
+              "name": "波形柱",
+              "width": 3,
+              "height": 8,
+              "fill": "#0B2A17",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "X23osQ",
+              "name": "波形柱",
+              "width": 3,
+              "height": 14,
+              "fill": "#0B2A17",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "aIJBn",
+              "name": "波形柱",
+              "width": 3,
+              "height": 20,
+              "fill": "#0B2A17",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "k78Yt",
+              "name": "波形柱",
+              "width": 3,
+              "height": 13,
+              "fill": "#0B2A17",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "tFUtU",
+              "name": "波形柱",
+              "width": 3,
+              "height": 7,
+              "fill": "#0B2A17",
+              "cornerRadius": 2
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "yAbGR",
+          "x": 0,
+          "y": 682,
+          "name": "麦克风提示",
+          "fill": "#C4D1EC",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "出分后可重录本句",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "BC2aR",
+          "x": 140,
+          "y": 386,
+          "name": "失分说明",
+          "fill": "#8FA0C2",
+          "content": "已出 3 / 5 词",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "YH0un",
+          "x": 264,
+          "y": 366,
+          "name": "原音按钮",
+          "width": 44,
+          "height": 44,
+          "fill": "#1A2342",
+          "cornerRadius": 22,
+          "stroke": "#5ED0E0",
+          "strokeWidth": 1,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "IRtr9",
+              "name": "原音字母",
+              "fill": "#5ED0E0",
+              "content": "▶",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "E8ws3",
+          "x": 264,
+          "y": 414,
+          "name": "A标签",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 44,
+          "content": "原音",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 9,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "COOJC",
+          "x": 316,
+          "y": 414,
+          "name": "B标签",
+          "fill": "#8FA0C2",
+          "textGrowth": "fixed-width",
+          "width": 44,
+          "content": "我的",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 9,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "fofod",
+          "x": 0,
+          "y": 632,
+          "name": "加载说明",
+          "fill": "#C4D1EC",
+          "textGrowth": "fixed-width",
+          "width": 390,
+          "content": "评测中 · 通常 1 秒内出分",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "UI8tX",
+          "x": 171,
+          "y": 607,
+          "name": "加载点1",
+          "width": 8,
+          "height": 8,
+          "fill": "#5ED0E0",
+          "cornerRadius": 4
+        },
+        {
+          "type": "frame",
+          "id": "s4pGNT",
+          "x": 191,
+          "y": 607,
+          "name": "加载点2",
+          "width": 8,
+          "height": 8,
+          "fill": "#5ED0E070",
+          "cornerRadius": 4
+        },
+        {
+          "type": "frame",
+          "id": "m0sbX",
+          "x": 211,
+          "y": 607,
+          "name": "加载点3",
+          "width": 8,
+          "height": 8,
+          "fill": "#5ED0E038",
+          "cornerRadius": 4
         }
       ]
     }
-  ]
+  ],
+  "fileToken": "32075fd0-ac0f-4e16-82af-d650720252d5"
 }

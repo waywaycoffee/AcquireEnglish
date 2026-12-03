@@ -409,6 +409,35 @@ class Pcm16MonoAudio {
     return Pcm16MonoAudio(bytes: Uint8List(0), sampleRate: sampleRate);
   }
 
+  /// Drops the release tail: every hold ends with a stretch of silence that
+  /// only costs upload and evaluation time. 200 ms is kept as a safety margin.
+  Pcm16MonoAudio trimTrailingSilence() {
+    final int count = bytes.length ~/ 2;
+    final int frame = math.max(1, sampleRate ~/ 100);
+    final ByteData data = ByteData.sublistView(bytes);
+    int lastActiveEnd = 0;
+    for (int start = 0; start + frame <= count; start += frame) {
+      double squares = 0;
+      for (int i = start; i < start + frame; i++) {
+        final int sample = data.getInt16(i * 2, Endian.little);
+        squares += sample * sample;
+      }
+      if (squares / frame > 90000) lastActiveEnd = start + frame;
+    }
+    if (lastActiveEnd == 0) {
+      return Pcm16MonoAudio(bytes: Uint8List(0), sampleRate: sampleRate);
+    }
+    final int keep = math.min(count, lastActiveEnd + frame * 20);
+    if (keep >= count) return this;
+    return Pcm16MonoAudio(
+      bytes: Uint8List.sublistView(bytes, 0, keep * 2),
+      sampleRate: sampleRate,
+    );
+  }
+
+  /// Trims both ends; use before upload or evaluation.
+  Pcm16MonoAudio trimSilence() => trimLeadingSilence().trimTrailingSilence();
+
   bool get hasSpeechEnergy {
     if (bytes.length < sampleRate * 2 ~/ 5) return false;
     final int sampleCount = bytes.length ~/ 2;
