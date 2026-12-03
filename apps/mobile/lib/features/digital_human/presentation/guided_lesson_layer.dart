@@ -1780,7 +1780,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
             : listening
                 ? CoachMotion.listening
                 : CoachMotion.idle);
-    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
     final CompanionDhFace face = CompanionDhFace(
       persona: persona,
       motion: stageMotion,
