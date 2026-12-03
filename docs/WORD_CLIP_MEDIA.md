@@ -90,3 +90,65 @@ curl -sS 'http://127.0.0.1:5200/api/words/clips/search?word=apple' | jq '.clip.v
 ## 观看回流
 
 `POST /api/words/clips/view` 在首次 `is_first_fsrs` 时写入 `learn_events`（`event_type=video_context_study`，`module=words`），并返回 `learn_event`；FSRS 本体仍由客户端策略 A 写 word 卡。
+
+## 扩建例句库（有声书对齐 + OSS 样片）
+
+App **只**调 `GET /api/words/clips/search`。扩库 = 往 ECS 索引灌更多 `cleared` 行；二进制仍在 OSS，索引 JSONL / SQLite 留 ECS。
+
+### A. 有声读物（文稿强制对齐 → SRT，不必逐条 ASR）
+
+有「音频 + 对应文稿」时，用强制对齐生成 `.srt`，再转种子：
+
+```bash
+# 1) 本机 GPU（5060 Ti）对齐 → SRT（优先 WhisperX；也可用 --engine aeneas-cmd 打印 aeneas 命令）
+python tools/word_clips/align_audiobook.py \
+  --audio /path/book.mp3 \
+  --text /path/book_sentences.txt \
+  --out /path/book.srt
+
+# 2) SRT → JSONL（上传 mp3/mp4 到 OSS 后填 video-url）
+python tools/word_clips/srt_to_seeds.py \
+  --srt /path/book.srt \
+  --video-id audiobook_aesop_01 \
+  --video-title "Aesop (PD)" \
+  --video-url misc/word_clips/samples/aesop_01.mp4 \
+  --source-type audiobook_clip \
+  -o /opt/acquireenglish/services/api/media/word_clips/audiobook_seeds.jsonl
+```
+
+文稿切章 / 切句可参考开源 audiogrep 思路：`csplit` + [Pragmatic Segmenter](https://github.com/diasks2/pragmatic_segmenter) + [aeneas](https://github.com/readbeyond/aeneas)。本仓库默认对齐走 WhisperX（GPU），aeneas 作可选 CLI。
+
+### B. OSS 已有样例影片（字幕侧车 → 索引）
+
+把**已授权 / 公有领域 / 自研**样片与同名字幕放到本地镜像目录（或 ECS `media_cache`）：
+
+```text
+media/word_clips/samples/
+  foo.mp4
+  foo.srt
+```
+
+```bash
+python tools/word_clips/index_oss_samples.py \
+  --dir media/word_clips/samples \
+  --url-prefix misc/word_clips/samples \
+  --source-type sample_film \
+  -o media/word_clips/oss_sample_seeds.jsonl
+```
+
+API 启动 / 检索时会自动 upsert：
+
+- `{media_cache_dir}/word_clips/extra_seeds.jsonl`
+- `{media_cache_dir}/word_clips/audiobook_seeds.jsonl`
+- `{media_cache_dir}/word_clips/oss_sample_seeds.jsonl`
+- 以及环境变量 `WORD_CLIP_EXTRA_SEEDS`（逗号分隔的额外 JSONL 路径）
+
+### C. 可选：本机对接 [say-the-line](https://github.com/alex-colleran/say-the-line)
+
+say-the-line 适合在**有片的机器**上浏览 / 精剪（常挂 Jellyfin）。推荐用法：
+
+1. 把同一批 OSS 样片 + 字幕同步到本机目录（与 B 相同）。
+2. 用 Jellyfin（或它支持的片库）扫该目录，跑 say-the-line 做探索与裁剪。
+3. 裁好的短片上传回 OSS `misc/word_clips/`，再用 `srt_to_seeds.py` / `index_oss_samples.py` 写入 JSONL。
+
+**不要**让手机 App 直连 say-the-line；线上检索契约仍是 `/api/words/clips/*`。未授权商业影视不得进公网 `cleared` 种子。

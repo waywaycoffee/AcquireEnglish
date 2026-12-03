@@ -48,6 +48,10 @@ class Settings(BaseSettings):
     scene_vl_model: str = "qwen3-vl-plus"
     # Cached seekable study audio/video for imported links (Web real <audio>/<video>).
     media_cache_dir: str = "./media"
+    # Optional comma-separated JSONL paths for word-clip corpora
+    # (audiobook / OSS sample indexes). Also auto-loads
+    # {media_cache_dir}/word_clips/{extra,audiobook,oss_sample}_seeds.jsonl.
+    word_clip_extra_seeds: str = ""
     # Placeholder catalog (cdn.example.com). Off in production — users import real media.
     include_demo_catalog: bool = False
 

@@ -290,11 +290,41 @@ def _ensure_schema(conn: sqlite3.Connection) -> None:
     )
 
 
-def _upsert_seeds(conn: sqlite3.Connection) -> None:
-    """Insert/refresh MVP teaching rows so video_url changes apply without wiping views."""
-    for i, item in enumerate(_SEED):
-        tokens = _tokens(item["sentence_text"])
-        doc_id = f"{item['video_id']}:{i}"
+def _seed_row_values(item: dict[str, Any], doc_id: str) -> tuple[Any, ...]:
+    tokens = _tokens(str(item.get("sentence_text") or ""))
+    return (
+        doc_id,
+        str(item.get("video_id") or "").strip() or "unknown",
+        str(item.get("video_title") or item.get("video_id") or "clip").strip(),
+        str(item.get("video_url") or ""),
+        str(item.get("sentence_text") or "").strip(),
+        str(item.get("prev_text") or ""),
+        str(item.get("next_text") or ""),
+        json.dumps(tokens, ensure_ascii=False),
+        float(item.get("start_ts") or 0),
+        float(item.get("end_ts") or 0),
+        str(item.get("level") or "初中"),
+        str(item.get("cefr") or "A2"),
+        str(item.get("license_status") or "cleared"),
+        str(item.get("source_type") or "teaching_clip"),
+    )
+
+
+def _upsert_seed_items(
+    conn: sqlite3.Connection,
+    items: list[dict[str, Any]],
+    *,
+    doc_prefix: str = "",
+) -> int:
+    """Insert/refresh clip rows. Returns number of rows written."""
+    written = 0
+    for i, item in enumerate(items):
+        if not str(item.get("sentence_text") or "").strip():
+            continue
+        if not str(item.get("video_id") or "").strip():
+            continue
+        explicit = str(item.get("doc_id") or "").strip()
+        doc_id = explicit or f"{doc_prefix}{item['video_id']}:{i}"
         conn.execute(
             """
             INSERT OR REPLACE INTO clip_index(
@@ -303,23 +333,69 @@ def _upsert_seeds(conn: sqlite3.Connection) -> None:
               license_status, source_type
             ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             """,
-            (
-                doc_id,
-                item["video_id"],
-                item["video_title"],
-                item.get("video_url") or "",
-                item["sentence_text"],
-                item.get("prev_text") or "",
-                item.get("next_text") or "",
-                json.dumps(tokens, ensure_ascii=False),
-                float(item["start_ts"]),
-                float(item["end_ts"]),
-                item["level"],
-                item["cefr"],
-                item["license_status"],
-                item["source_type"],
-            ),
+            _seed_row_values(item, doc_id),
         )
+        written += 1
+    return written
+
+
+def _extra_seed_paths() -> list[Path]:
+    """Built-in + env-configured JSONL corpora (audiobook / OSS sample indexes)."""
+    root = Path(getattr(settings, "media_cache_dir", "") or "media")
+    paths: list[Path] = [
+        root / "word_clips" / "extra_seeds.jsonl",
+        root / "word_clips" / "audiobook_seeds.jsonl",
+        root / "word_clips" / "oss_sample_seeds.jsonl",
+    ]
+    raw = (getattr(settings, "word_clip_extra_seeds", None) or "").strip()
+    if raw:
+        for part in raw.split(","):
+            p = Path(part.strip())
+            if p.as_posix():
+                paths.append(p)
+    # De-dupe while preserving order.
+    seen: set[str] = set()
+    out: list[Path] = []
+    for path in paths:
+        key = str(path.resolve()) if path.exists() else str(path)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(path)
+    return out
+
+
+def _load_jsonl_seeds(path: Path) -> list[dict[str, Any]]:
+    if not path.is_file():
+        return []
+    rows: list[dict[str, Any]] = []
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        raw = line.strip()
+        if not raw or raw.startswith("#"):
+            continue
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict):
+            if "doc_id" not in obj:
+                vid = str(obj.get("video_id") or "row")
+                obj = {**obj, "doc_id": f"ext:{path.stem}:{vid}:{line_no}"}
+            rows.append(obj)
+    return rows
+
+
+def _upsert_seeds(conn: sqlite3.Connection) -> None:
+    """Insert/refresh MVP teaching rows + external JSONL corpora."""
+    _upsert_seed_items(conn, _SEED, doc_prefix="")
+    for path in _extra_seed_paths():
+        extra = _load_jsonl_seeds(path)
+        if extra:
+            _upsert_seed_items(conn, extra, doc_prefix=f"ext:{path.stem}:")
     conn.commit()
 
 

@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Index a local mirror of OSS sample films (video + sidecar .srt) → JSONL.
+
+This is the production bridge for "search dialogue in sample media already
+on OSS". Workflow:
+
+  1. Sync (or download) cleared/sample clips from OSS into a cache dir, e.g.
+       media/word_clips/samples/*.mp4
+       media/word_clips/samples/*.srt
+  2. Run this script → media/word_clips/oss_sample_seeds.jsonl
+  3. Restart API (or hit search once) so word_clip_store upserts the JSONL.
+
+Optional local explorer: point [say-the-line](https://github.com/alex-colleran/say-the-line)
+at the same cache via Jellyfin for browsing/cutting. App search still goes
+through ``/api/words/clips/search`` (never talk to say-the-line from the APK).
+
+Example:
+  python tools/word_clips/index_oss_samples.py \\
+    --dir media/word_clips/samples \\
+    --url-prefix misc/word_clips/samples \\
+    --source-type sample_film \\
+    -o media/word_clips/oss_sample_seeds.jsonl
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+# Reuse SRT → seed conversion from sibling module.
+_TOOLS = Path(__file__).resolve().parent
+if str(_TOOLS) not in sys.path:
+    sys.path.insert(0, str(_TOOLS))
+
+from srt_to_seeds import cues_to_seeds, parse_srt  # noqa: E402
+
+_VIDEO_EXT = {".mp4", ".mkv", ".webm", ".m4v", ".mov"}
+
+
+def _sidecar_srt(video: Path) -> Path | None:
+    stem = video.with_suffix("")
+    for cand in (
+        stem.with_suffix(".srt"),
+        stem.with_suffix(".vtt"),
+        Path(f"{stem}.en.srt"),
+        Path(f"{stem}.eng.srt"),
+    ):
+        if cand.is_file():
+            return cand
+    return None
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--dir",
+        type=Path,
+        required=True,
+        help="Local folder mirroring OSS samples (video + .srt pairs)",
+    )
+    p.add_argument(
+        "--url-prefix",
+        default="misc/word_clips/samples",
+        help="Relative media path prefix stored in seeds (OSS key under media/)",
+    )
+    p.add_argument("--level", default="初中")
+    p.add_argument("--cefr", default="A2")
+    p.add_argument("--license-status", default="cleared")
+    p.add_argument(
+        "--source-type",
+        default="sample_film",
+        choices=("sample_film", "licensed_clip", "audiobook_clip", "teaching_clip"),
+    )
+    p.add_argument("--min-words", type=int, default=3)
+    p.add_argument("--pad", type=float, default=0.35)
+    p.add_argument("-o", "--output", type=Path, required=True)
+    args = p.parse_args(argv)
+
+    root = args.dir
+    if not root.is_dir():
+        print(f"not a directory: {root}", file=sys.stderr)
+        return 2
+
+    videos = sorted(
+        f for f in root.rglob("*") if f.is_file() and f.suffix.lower() in _VIDEO_EXT
+    )
+    if not videos:
+        print(f"no videos under {root}", file=sys.stderr)
+        return 2
+
+    prefix = args.url_prefix.strip().strip("/")
+    all_rows: list[dict] = []
+    skipped = 0
+    for video in videos:
+        srt = _sidecar_srt(video)
+        if srt is None:
+            print(f"skip (no srt): {video.name}", file=sys.stderr)
+            skipped += 1
+            continue
+        rel = video.relative_to(root).as_posix()
+        video_url = f"{prefix}/{rel}"
+        video_id = f"oss_{video.stem}"[:80]
+        cues = parse_srt(srt.read_text(encoding="utf-8", errors="replace"))
+        rows = cues_to_seeds(
+            cues,
+            video_id=video_id,
+            video_title=video.stem.replace("_", " "),
+            video_url=video_url,
+            level=args.level,
+            cefr=args.cefr,
+            license_status=args.license_status,
+            source_type=args.source_type,
+            min_words=args.min_words,
+            pad=args.pad,
+        )
+        all_rows.extend(rows)
+        print(f"{video.name}: {len(rows)} cues")
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    import json
+
+    with args.output.open("w", encoding="utf-8") as fh:
+        for row in all_rows:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"wrote {len(all_rows)} seeds → {args.output} (skipped {skipped} videos)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
