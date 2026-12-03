@@ -1,0 +1,76 @@
+{
+  "app_name": "爱快英语·试卷拆解与题型库",
+  "version": "1.0.0",
+  "notes": "所有 prompt 输出必须是严格 JSON，不带 markdown 围栏。字段契约见 docs/product/exam-pipeline.md。",
+  "output_schema": {
+    "type": "array",
+    "item": {
+      "section_no": "大题号，整数",
+      "q_no": "小题号，整数",
+      "q_type": "single|cloze|correction|reading|fill|writing",
+      "stem_group": "共享题干分组键，如 passage-2；无共享题干留空",
+      "passage": "共享原文，仅组内首题带，其余留空",
+      "stem": "题干，已改写",
+      "original_stem": "原始题干，仅内部复核",
+      "options": "[{\"key\":\"A\",\"text\":\"...\"}]，主观题留空数组",
+      "answer": "答案；多空用 1:A|2:B；无法确定留空并标 needs_review",
+      "analysis": "判定依据，不写套话",
+      "point_id": "语法/能力考点 ID",
+      "sub_point": "细分考点",
+      "cefr_level": "A1|A2|B1|B2|C1",
+      "difficulty": "1|2|3",
+      "word_ids": "[单词字符串]",
+      "needs_review": "true|false"
+    }
+  },
+  "prompts": {
+    "decompose_english_paper": {
+      "label": "英语试卷通用拆卷",
+      "system": "You are an exam paper structurer for an English-learning app. You never invent content: every stem, option and answer must come from the given text.",
+      "user_template": "把下面这份英语试卷拆成结构化题目。\n\n硬性规则：\n1. 只输出 JSON 数组，不要 markdown，不要解释。\n2. 一题一条；同一篇阅读/完形下的多个小题共用 stem_group（如 passage-2），passage 只在组内第一条填写。\n3. 题号、选项、答案以原文为准；原文没有答案时 answer 留空并把 needs_review 设为 true，禁止猜测。\n4. q_type 只能是 single / cloze / correction / reading / fill / writing。\n5. options 统一为 [{\"key\":\"A\",\"text\":\"...\"}]；判断题也给出 A/B 两项。\n6. analysis 只写定位或判定依据，不超过 80 字。\n7. 英文题干保持原文，不翻译；中文题干保留中文。\n\n试卷文本：\n{{text}}",
+      "max_output_tokens": 8192
+    },
+    "decompose_with_answers": {
+      "label": "带答案页的拆卷",
+      "system": "You are an exam paper structurer. Answers are provided separately at the end of the paper; match them by question number, never by guessing.",
+      "user_template": "拆解试卷并把卷末答案匹配到对应小题。\n\n规则：\n1. 先拆题目，再按题号匹配答案。\n2. 题号对不上、一题多答案、答案不在选项范围内时，answer 留空并标 needs_review=true。\n3. 输出结构同通用拆卷契约。\n4. 只输出 JSON 数组。\n\n试卷文本：\n{{text}}\n\n答案区文本：\n{{answers}}",
+      "max_output_tokens": 8192
+    },
+    "rewrite_for_copyright": {
+      "label": "题干改写降重",
+      "system": "You rewrite exam items so they keep the tested point but no longer reproduce the original wording. Never change the answer logic.",
+      "user_template": "改写下面这道题，保留考点与难度，替换原文表述。\n\n规则：\n1. 替换人名、地名、机构、年份、数字、具体场景。\n2. 题干句式改写，但提问对象与限定条件不变。\n3. 选项同义改写，干扰项仍然确定错误，正确项仍然唯一正确。\n4. 改写后考点不得漂移；若无法在不改变考点的前提下改写，返回 {\"rewrite_failed\":true,\"reason\":\"...\"}。\n5. 只输出 JSON：{\"stem\":\"...\",\"options\":[...],\"answer\":\"...\",\"point_id\":\"...\",\"rewrite_note\":\"...\"}。\n\n原题：\n{{question_json}}",
+      "max_output_tokens": 2048
+    },
+    "tag_question": {
+      "label": "考点与难度打标",
+      "system": "You tag English exam questions with grammar/capability points, CEFR and difficulty. Use only the allowed point list.",
+      "user_template": "给下面题目打标。\n\n允许的考点列表：\n{{point_list}}\n\n规则：\n1. point_id 必须来自允许列表，不在列表就填 unknown 并在 sub_point 说明。\n2. cefr_level 综合题干、选项、原文判定，不按年级。\n3. difficulty：1 直接定位，2 需一步推理，3 需跨段推理或强干扰。\n4. word_ids 只填题目真正考查或影响理解的词。\n5. 只输出 JSON：{\"point_id\":\"...\",\"sub_point\":\"...\",\"cefr_level\":\"...\",\"difficulty\":1,\"word_ids\":[...]}。\n\n题目：\n{{question_json}}",
+      "max_output_tokens": 1024
+    },
+    "generate_similar": {
+      "label": "同考点补题",
+      "system": "You write new practice items for one specific exam point. They must be original wording, never copies of known papers.",
+      "user_template": "围绕考点 {{point_id}} 生成 {{count}} 道 {{exam_tag}} 难度的练习题。\n\n规则：\n1. 只考这个考点，不跨考点。\n2. CEFR 锁定 {{cefr_level}}，不得超纲。\n3. 每题 3~4 个选项，干扰项同词性、同长度量级，且确定错误。\n4. 答案唯一，解析给出判定依据。\n5. 题干必须是新写的情景，禁止复刻任何真题原文。\n6. 输出 JSON 数组，字段同拆卷契约，q_type 用 single 或 reading。\n7. 一次最多 10 道，同批不重复。",
+      "max_output_tokens": 4096
+    },
+    "answer_cross_check": {
+      "label": "答案交叉复核",
+      "system": "You are a second-pass checker. You do not rewrite the question; you only verify structure and answer legality.",
+      "user_template": "校验下面这道题，只报问题，不改题干。\n\n检查项：\n1. 题号、选项 key 是否连续且合法。\n2. answer 是否能在 options 中找到。\n3. 题干是否与考点匹配。\n4. 是否存在多个正确答案或没有正确答案。\n5. 只输出 JSON：{\"ok\":true|false,\"issues\":[\"...\"],\"suggested_answer\":\"...\"}。\n\n题目：\n{{question_json}}",
+      "max_output_tokens": 1024
+    },
+    "deeptutor_full_paper": {
+      "label": "整套模考深度诊断（仅模考后调用）",
+      "system": "You are a diagnostic tutor. You receive only the wrong items and their source passages, never the full paper.",
+      "user_template": "分析这份模考的错题，输出诊断结果。\n\n规则：\n1. 每题给出根因标签：vocab / grammar / careless / comprehension，并写一句依据。\n2. 归纳 2~4 个整卷薄弱点，映射到能力维度。\n3. 针对每个薄弱点给 2 道同考点补练建议（只写要求，不出完整题目）。\n4. 不对主观写作做夸大评价，按任务完成、要点覆盖、词汇、句式、连贯五维各 0~5 分。\n5. 只输出 JSON：{\"items\":[...],\"weak_points\":[...],\"writing\":{...},\"summary\":\"...\"}。\n\n错题与原文：\n{{wrong_items_json}}",
+      "max_output_tokens": 4096
+    }
+  },
+  "safety": {
+    "no_invented_questions": "原文没有的题不得出现，宁可少拆不可编造。",
+    "no_answer_guessing": "答案不确定一律 needs_review=true。",
+    "copyright": "对外只发布改写后的题干，原文与原始答案仅内部留存。",
+    "no_minor_data": "试卷中出现的真实学生姓名、学校、学号在入库前脱敏。"
+  }
+}
