@@ -8,6 +8,7 @@ import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../player/presentation/widgets/subtitle_word_highlight_style.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../data/tapbook_progress_store.dart';
 import '../domain/tap_picture_book.dart';
 
 enum _TapAudioKind { idle, englishPage, chinesePage, word }
@@ -67,6 +68,9 @@ class _TapPictureBookReaderScreenState
     unawaited(_positionSub?.cancel());
     unawaited(_playingSub?.cancel());
     unawaited(_completedSub?.cancel());
+    unawaited(
+      TapbookProgressStore.save(bookId: widget.bookId, pageIndex: _pageIndex),
+    );
     unawaited(_player.dispose());
     _pageController.dispose();
     super.dispose();
@@ -134,6 +138,7 @@ class _TapPictureBookReaderScreenState
         _book = book;
         _loading = false;
       });
+      unawaited(_restoreProgress(book));
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         _prefetchOpenAssets(book);
@@ -145,6 +150,21 @@ class _TapPictureBookReaderScreenState
         _error = '$error';
       });
     }
+  }
+
+  Future<void> _restoreProgress(TapPictureBookMedia book) async {
+    if (book.pages.isEmpty) return;
+    final int saved = await TapbookProgressStore.pageFor(widget.bookId);
+    if (!mounted) return;
+    final int page = saved.clamp(0, book.pages.length - 1);
+    setState(() => _pageIndex = page);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_pageController.hasClients) return;
+      _pageController.jumpToPage(page);
+    });
+    unawaited(
+      TapbookProgressStore.save(bookId: widget.bookId, pageIndex: page),
+    );
   }
 
   /// Easy-win open speed: precache first page image (+ next) and warm EN audio.
@@ -181,7 +201,7 @@ class _TapPictureBookReaderScreenState
       _karaokeIndex = -1;
       _activeHotspotWord = word;
     });
-    await _player.open(Media(url), play: true);
+    await _player.open(Media(url));
   }
 
   Future<void> _playSentenceKaraoke(TapPicturePage page) async {
@@ -220,10 +240,11 @@ class _TapPictureBookReaderScreenState
         _audioKind = _TapAudioKind.englishPage;
         _karaokeIndex = tokenIndex;
         final int wi = TapKaraokeClock.wordIndexForTiming(page, tokenIndex);
-        _activeHotspotWord =
-            wi >= 0 && wi < page.words.length ? page.words[wi] : null;
+        _activeHotspotWord = wi >= 0 && wi < page.words.length
+            ? page.words[wi]
+            : null;
       });
-      await _player.open(Media(page.englishAudioUrl), play: true);
+      await _player.open(Media(page.englishAudioUrl));
       try {
         await _player.seek(
           Duration(milliseconds: (timing.start * 1000).round()),
@@ -273,9 +294,7 @@ class _TapPictureBookReaderScreenState
     final String en = page.enText.trim().isNotEmpty
         ? page.enText.trim()
         : tokens.join(' ');
-    final String passage = zh.isEmpty
-        ? en
-        : (en.isEmpty ? zh : '$en\n$zh');
+    final String passage = zh.isEmpty ? en : (en.isEmpty ? zh : '$en\n$zh');
     return ImmersiveTutorLaunchContext.fromTapBook(
       bookId: widget.bookId,
       excerpt: excerpt.isNotEmpty ? excerpt : '绘本第 ${page.index} 页',
@@ -307,7 +326,7 @@ class _TapPictureBookReaderScreenState
         backgroundColor: AppDesignTokens.appWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         title: Text(
-          _book?.title.isNotEmpty == true ? _book!.title : '互动点读',
+          (_book?.title.isNotEmpty ?? false) ? _book!.title : '互动点读',
           style: TextStyle(color: AppDesignTokens.textPrimary),
         ),
         actions: <Widget>[
@@ -377,6 +396,9 @@ class _TapPictureBookReaderScreenState
                 _activeHotspotWord = null;
                 _audioKind = _TapAudioKind.idle;
               });
+              unawaited(
+                TapbookProgressStore.save(bookId: widget.bookId, pageIndex: i),
+              );
               final TapPicturePage page = book.pages[i];
               _prefetchPage(page);
               if (i + 1 < book.pages.length) {
@@ -495,22 +517,20 @@ class _PageCanvasState extends State<_PageCanvas> {
     _detachImageListener();
     _imageAspect = null;
     if (url.trim().isEmpty) return;
-    final ImageStream stream =
-        NetworkImage(url).resolve(ImageConfiguration.empty);
+    final ImageStream stream = NetworkImage(
+      url,
+    ).resolve(ImageConfiguration.empty);
     late final ImageStreamListener listener;
-    listener = ImageStreamListener(
-      (ImageInfo info, bool _) {
-        final double w = info.image.width.toDouble();
-        final double h = info.image.height.toDouble();
-        if (!mounted || w <= 0 || h <= 0) return;
-        final double aspect = w / h;
-        if (_imageAspect != null && (_imageAspect! - aspect).abs() < 0.001) {
-          return;
-        }
-        setState(() => _imageAspect = aspect);
-      },
-      onError: (Object _, StackTrace? __) {},
-    );
+    listener = ImageStreamListener((ImageInfo info, bool _) {
+      final double w = info.image.width.toDouble();
+      final double h = info.image.height.toDouble();
+      if (!mounted || w <= 0 || h <= 0) return;
+      final double aspect = w / h;
+      if (_imageAspect != null && (_imageAspect! - aspect).abs() < 0.001) {
+        return;
+      }
+      setState(() => _imageAspect = aspect);
+    }, onError: (Object _, StackTrace? __) {});
     _stream = stream;
     _listener = listener;
     stream.addListener(listener);
@@ -572,8 +592,9 @@ class _PageCanvasState extends State<_PageCanvas> {
                         child: CustomPaint(
                           painter: _WordHighlightPainter(
                             word: widget.activeWord!,
-                            color: AppDesignTokens.brandGreen
-                                .withValues(alpha: 0.38),
+                            color: AppDesignTokens.brandGreen.withValues(
+                              alpha: 0.38,
+                            ),
                           ),
                         ),
                       ),
@@ -587,8 +608,9 @@ class _PageCanvasState extends State<_PageCanvas> {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: AppDesignTokens.appWhite
-                                .withValues(alpha: 0.92),
+                            color: AppDesignTokens.appWhite.withValues(
+                              alpha: 0.92,
+                            ),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
                               color: AppDesignTokens.borderGray,
