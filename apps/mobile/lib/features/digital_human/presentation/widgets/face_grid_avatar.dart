@@ -285,7 +285,11 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   }
 
   /// 说话中的停顿 ≥[_pauseNeutralDelay] 才回中性；词尾 100ms 的短闭口不触发。
-  static const Duration _pauseNeutralDelay = Duration(milliseconds: 170);
+  ///
+  /// 170ms 太敏感：TTS 在逗号处常有 200–300ms 的停顿，表情会在 `demo` 与
+  /// `neutral` 之间来回切，整张脸一闪一闪。抬到 420ms，只让"真的停下来
+  /// 换气"才回中性。
+  static const Duration _pauseNeutralDelay = Duration(milliseconds: 420);
 
   void _applyMotionState({bool force = false}) {
     final FaceExpression nextExpr = faceExpressionFor(widget.motion);

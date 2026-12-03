@@ -24,6 +24,7 @@ import '../data/guided_lesson_client.dart';
 import '../data/oral_coach_pipeline_client.dart';
 import '../domain/coach_animation_timeline.dart';
 import '../domain/coach_explain_style.dart';
+import '../domain/face_grid_expression.dart';
 import '../domain/guided_lesson.dart';
 import 'coach_explain_style_provider.dart';
 import 'guided_lesson_score_celebration.dart';
@@ -139,6 +140,11 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   CoachMotion? _scoreReaction;
   Timer? _scoreReactionTimer;
 
+  /// 对错反馈直接钉在脸上的表情。评分弹窗会盖住主图，所以弹窗关掉之后
+  /// 再单独闪一次，让学员真的在主头像上看到"欣喜 / 再接再厉"。
+  FaceExpression? _reactionFace;
+  Timer? _reactionFaceTimer;
+
   @override
   void initState() {
     super.initState();
@@ -168,6 +174,41 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     });
   }
 
+  /// 在主头像上闪一次对错表情：答对给欣喜（高分先 `aha` 再落到笑），
+  /// 答错给安抚。评分弹窗期间主图被遮罩盖住，所以要等弹窗关闭后再调。
+  void _flashReaction({required bool passed, required double score}) {
+    _reactionFaceTimer?.cancel();
+    if (!mounted) {
+      return;
+    }
+    if (!passed || score < 70) {
+      setState(() => _reactionFace = FaceExpression.empathy);
+      _reactionFaceTimer = Timer(const Duration(milliseconds: 1800), () {
+        if (mounted && _reactionFace == FaceExpression.empathy) {
+          setState(() => _reactionFace = null);
+        }
+      });
+      return;
+    }
+    final bool strong = score >= 90;
+    setState(() => _reactionFace =
+        strong ? FaceExpression.aha : FaceExpression.praise);
+    _reactionFaceTimer = Timer(
+      Duration(milliseconds: strong ? 700 : 1400),
+      () {
+        if (!mounted) {
+          return;
+        }
+        setState(() => _reactionFace = FaceExpression.praise);
+        _reactionFaceTimer = Timer(const Duration(milliseconds: 1200), () {
+          if (mounted && _reactionFace == FaceExpression.praise) {
+            setState(() => _reactionFace = null);
+          }
+        });
+      },
+    );
+  }
+
   void _syncPulse({required bool active}) {
     if (active) {
       if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
@@ -184,6 +225,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     _mouthTicker?.cancel();
     _mouthStartFallback?.cancel();
     _scoreReactionTimer?.cancel();
+    _reactionFaceTimer?.cancel();
     _pulse.dispose();
     _duplexInput.dispose();
     super.dispose();
@@ -994,6 +1036,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       reactionMotion: reaction,
     );
     if (!mounted) return;
+    // 弹窗期间主头像被遮罩压暗，关掉之后再演一遍对错表情。
+    _flashReaction(passed: passed, score: score);
     await _abortSpeech();
     await _advance(score: score, passed: passed);
   }
@@ -1531,6 +1575,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         return;
       }
       _playScoreReaction(passed: false);
+      _flashReaction(passed: false, score: score);
       final List<String> weak = result.weakWords.take(3).toList(growable: false);
       final String weakHint = weak.isEmpty
           ? speakTarget
@@ -2003,6 +2048,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final CompanionDhFace face = CompanionDhFace(
       persona: persona,
       motion: stageMotion,
+      expressionOverride: _reactionFace,
       viseme: reaction != null ? CoachViseme.closed : mouth,
       cartoonEnabled: useCartoonLips,
       // 76px 圆：保留呼吸/眨眼/表情，表情用 220ms 交叉淡入而不是硬切

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/digital_human_catalog.dart';
 import '../../domain/coach_animation_timeline.dart';
+import '../../domain/face_grid_expression.dart';
 import 'cartoon_coach_sprite.dart';
 import 'coach_avatar_stage.dart';
 import 'face_grid_avatar.dart';
@@ -23,6 +24,7 @@ class CompanionDhFace extends StatelessWidget {
     this.blinkIntervalMax,
     this.frameCrossfade = true,
     this.useMidFrames = true,
+    this.expressionOverride,
     this.fallbackIconSize = 36,
     super.key,
   });
@@ -39,6 +41,9 @@ class CompanionDhFace extends StatelessWidget {
   final Duration? blinkIntervalMax;
   final bool frameCrossfade;
   final bool useMidFrames;
+
+  /// 直接指定表情（对错反馈用），优先于 [motion] 推出的状态表情。
+  final FaceExpression? expressionOverride;
   final double fallbackIconSize;
 
   /// True when this face drives its own breathe/sway/nod (no outer pulse scale).
@@ -76,6 +81,7 @@ class CompanionDhFace extends StatelessWidget {
               blinkIntervalMax ?? const Duration(milliseconds: 6500),
           frameCrossfade: frameCrossfade,
           useMidFrames: useMidFrames,
+          expressionOverride: expressionOverride,
         ),
       );
     }
