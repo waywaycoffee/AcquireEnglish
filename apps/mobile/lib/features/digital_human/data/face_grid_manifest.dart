@@ -76,8 +76,21 @@ class FaceGridManifest {
 
   bool hasBlink(FaceExpression expression) => blinkExpressions.contains(expression);
 
-  String? midFrame(FaceExpression expression, int mouthLevel) =>
-      midFrames['${expression.slug}|$mouthLevel'];
+  /// Full asset path for the optical-flow mid frame, or null when missing.
+  ///
+  /// Manifest rows store bare filenames (`face_praise_mouth0_mid.webp`);
+  /// callers must load via [Image.asset], so this always prefixes
+  /// `assets/img/digital_human/<char>/` unless the value is already rooted.
+  String? midFrame(FaceExpression expression, int mouthLevel) {
+    final String? file = midFrames['${expression.slug}|$mouthLevel'];
+    if (file == null || file.isEmpty) {
+      return null;
+    }
+    if (file.startsWith('assets/')) {
+      return file;
+    }
+    return '$assetRoot/$char/$file';
+  }
 
   static const String assetRoot = 'assets/img/digital_human';
 

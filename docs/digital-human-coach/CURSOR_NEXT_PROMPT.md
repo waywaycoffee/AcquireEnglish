@@ -34,16 +34,16 @@ neutral, praise, correct, think, expect, demo, aha, empathy
 
 ## 要做的事
 
-### 1. 把 `FaceGridAvatar` 接进舞台（当前 0 引用）
+### 1. 把 `FaceGridAvatar` 接进舞台（✅ 已完成）
 
-`lib/features/digital_human/presentation/widgets/coach_avatar_stage.dart` 现在仍走 `CartoonCoachSprite` 的 3×3 图集格。目标：舞台在有网格资产的角色上改用 `FaceGridAvatar`，没有的角色保持原图集渲染。
+`coach_avatar_stage.dart` 已对 16 个网格角色走 `FaceGridAvatar`，无网格资产的角色仍走 `CartoonCoachSprite`。`FaceGridAvatar` 自带呼吸/摆动/点头时，舞台不再叠一层 `Transform.scale`，避免双呼吸。
 
-要求：
+若再改舞台，请保持：
 
-- 保留现有对外接口与调用方（欢迎页、伴读、口语页都引用 `CoachAvatarStage`），不破坏编译。
-- 降级策略：网格资产缺失 → `FaceGridAvatar` 内部 errorBuilder 已回落到 `fallbackAsset`，传入 `{id}-live.webp`；再缺 → 现有 `ColoredBox`。
-- `CoachMotion` / `CoachViseme` 直接透传，不要新造一套状态机；表情映射已写在 `faceExpressionFor` / `faceMouthLevel`。
-- 呼吸微动保留：静息（`motion == idle`）可继续用 `AnimatedScale`，别把现有动画节奏改掉。
+- 对外接口与调用方（欢迎页、伴读、口语页）不破坏编译。
+- 降级：网格缺帧 → `fallbackAsset`（`{id}-live.webp`）→ `ColoredBox`。
+- `CoachMotion` / `CoachViseme` 直接透传；`midFrame()` 必须返回完整 asset 路径（manifest 里是裸文件名）。
+- `manifest` 读不到 `mid0/1/2` 时回落两帧淡入，不要硬依赖过渡帧。
 
 ### 2. 验证
 

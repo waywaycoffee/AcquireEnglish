@@ -144,9 +144,11 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   void didUpdateWidget(FaceGridAvatar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.char != widget.char) {
+      _midTimer?.cancel();
       setState(() {
         _manifest = null;
         _blinking = false;
+        _midPath = null;
         _expression = FaceExpression.neutral;
         _mouthLevel = 0;
         _precached = false;
@@ -224,6 +226,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       return;
     }
     _precached = true;
+    final FaceGridManifest manifest = _manifest!;
     for (final FaceExpression expr in FaceExpression.values) {
       for (int level = 0; level <= expr.maxMouthLevel; level++) {
         _precache(faceGridAssetPath(
@@ -231,8 +234,12 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
           expression: expr,
           mouthLevel: level,
         ));
+        final String? mid = manifest.midFrame(expr, level);
+        if (mid != null) {
+          _precache(mid);
+        }
       }
-      if (_manifest!.hasBlink(expr)) {
+      if (manifest.hasBlink(expr)) {
         _precache(faceBlinkAssetPath(char: widget.char, expression: expr));
       }
     }

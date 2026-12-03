@@ -136,7 +136,9 @@ class CoachAvatarStage extends StatelessWidget {
                       : thinking
                           ? CoachMotion.thinking
                           : CoachMotion.idle;
-      final bool breath = !reduceMotion && (speaking || listening);
+      // FaceGridAvatar already does breathe/sway/nod; atlas path keeps stage pulse.
+      final bool atlasBreath =
+          gridChar == null && !reduceMotion && (speaking || listening);
       final bool pulseLips = speaking && mouth == null && !reduceMotion;
       final String? fallback = (sprite != null && sprite.isNotEmpty)
           ? sprite
@@ -159,6 +161,7 @@ class CoachAvatarStage extends StatelessWidget {
                     viseme: lips,
                     fallbackAsset: fallback,
                     blinkEnabled: !reduceMotion,
+                    motionEnabled: !reduceMotion,
                   )
                 : CartoonCoachSprite(
                     asset: sprite!,
@@ -181,23 +184,24 @@ class CoachAvatarStage extends StatelessWidget {
 
           final CoachViseme staticMouth =
               mouth ?? (speaking ? CoachViseme.open : CoachViseme.closed);
-          final Widget avatar = (breath || pulseLips)
+          final Widget avatar = (atlasBreath || pulseLips)
               ? AnimatedBuilder(
                   animation: pulse,
                   builder: (BuildContext context, Widget? child) {
                     final double t = pulse.value;
+                    final CoachViseme lips = pulseLips
+                        ? coachApproxSpeakingMouth(t)
+                        : staticMouth;
+                    final Widget face = faceForMouth(lips);
+                    if (!atlasBreath) {
+                      return face;
+                    }
                     final double scale = speaking
                         ? 1.0 + math.sin(t * math.pi * 2) * 0.012
                         : listening
                             ? 1.0 + math.sin(t * math.pi * 2) * 0.006
                             : 1.0;
-                    final CoachViseme lips = pulseLips
-                        ? coachApproxSpeakingMouth(t)
-                        : staticMouth;
-                    return Transform.scale(
-                      scale: scale,
-                      child: faceForMouth(lips),
-                    );
+                    return Transform.scale(scale: scale, child: face);
                   },
                 )
               : faceForMouth(staticMouth);
