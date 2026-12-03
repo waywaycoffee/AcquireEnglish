@@ -19,10 +19,12 @@ import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../digital_human/presentation/widgets/companion_dh_face.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
+import '../../membership/presentation/pro_member_badge.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/word_lookup_popup.dart';
+import '../../sync/presentation/user_assets_provider.dart';
 import '../../words/domain/scene_memory_rules.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/tutor_focus_material.dart';
@@ -111,10 +113,57 @@ class _AiTutorPhotoChatScreenState
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message),
+        content: Text(
+          message,
+          style: const TextStyle(color: CompanionCourseTokens.text),
+        ),
         backgroundColor: CompanionCourseTokens.cardSolid,
+        behavior: SnackBarBehavior.floating,
       ),
     );
+  }
+
+  bool get _quotaUnlimited {
+    final String? membership =
+        ref.read(userAssetsProvider).asData?.value?.activeMembership;
+    return isProMembership(membership);
+  }
+
+  Future<bool> _ensurePhotoQuota() async {
+    if (_quotaUnlimited) return true;
+    if (_freeUsed < _freeQuota) return true;
+    if (!mounted) return false;
+    final bool? goMembership = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        backgroundColor: CompanionCourseTokens.cardSolid,
+        title: const Text(
+          '今日免费识词已用完',
+          style: TextStyle(color: CompanionCourseTokens.text),
+        ),
+        content: Text(
+          '免费额度 $_freeQuota 次/天已用尽。开通会员后可继续拍照认物。',
+          style: const TextStyle(color: CompanionCourseTokens.muted),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('知道了'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text(
+              '去开通',
+              style: TextStyle(color: CompanionCourseTokens.cyan),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (goMembership == true && mounted) {
+      unawaited(context.push('/membership'));
+    }
+    return false;
   }
 
   bool _isInWordbook(String word) {
@@ -272,44 +321,42 @@ class _AiTutorPhotoChatScreenState
 
   Future<void> _pick(ImageSource source) async {
     if (_busy) return;
-    if (_freeUsed >= _freeQuota) {
-      _toast('今日免费识词次数已用完，明天再来或开通会员后继续。');
-      return;
-    }
-    setState(() {
-      _busy = true;
-      _progress = 0.08;
-      _status = '打开相机/相册…';
-    });
+    if (!await _ensurePhotoQuota()) return;
+    // Keep the lobby tappable until the system picker actually opens; only
+    // mark busy after a shot is chosen (or recognition starts).
+    XFile? shot;
     try {
-      final XFile? shot = await ImagePicker().pickImage(
+      shot = await ImagePicker().pickImage(
         source: source,
         maxWidth: 1600,
         imageQuality: 88,
+        preferredCameraDevice: CameraDevice.rear,
       );
-      if (shot == null) {
-        if (mounted) {
-          setState(() {
-            _busy = false;
-            _progress = null;
-            _status = '';
-          });
-        }
-        return;
-      }
-      if (!mounted) return;
-      setState(() {
-        _imagePath = shot.path;
-        _labels = const <SceneWordLabel>[];
-        _saved.clear();
-        _photoSessionId = DateTime.now().millisecondsSinceEpoch.toRadixString(
-          36,
+    } catch (error) {
+      if (mounted) {
+        _toast(
+          source == ImageSource.camera
+              ? '无法打开相机，请在系统设置中允许相机权限后重试'
+              : '无法打开相册，请检查相册权限后重试',
         );
-        _wordLessons.clear();
-        _progress = 0.28;
-        _status = '正在上传并识别画面…';
-      });
-
+      }
+      return;
+    }
+    if (shot == null) return;
+    if (!mounted) return;
+    final String shotPath = shot.path;
+    setState(() {
+      _busy = true;
+      _imagePath = shotPath;
+      _labels = const <SceneWordLabel>[];
+      _saved.clear();
+      _photoSessionId =
+          DateTime.now().millisecondsSinceEpoch.toRadixString(36);
+      _wordLessons.clear();
+      _progress = 0.28;
+      _status = '正在上传并识别画面…';
+    });
+    try {
       final LearningSettingsState settings = ref.read(learningSettingsProvider);
       final SceneWordRecognizer recognizer = ref.read(
         sceneWordRecognizerProvider,
@@ -320,7 +367,7 @@ class _AiTutorPhotoChatScreenState
       final bool loggedIn = ref.read(authSessionProvider).isLoggedIn;
       final Future<List<SceneWordLabel>> local = recognizer
           .recognize(
-            shot.path,
+            shotPath,
             settings: settings,
             limit: loggedIn ? 3 : 8,
             offlineOnly: loggedIn,
@@ -339,7 +386,7 @@ class _AiTutorPhotoChatScreenState
       if (loggedIn) {
         try {
           refined = await recognizer.refineWithCloud(
-            shot.path,
+            shotPath,
             settings: settings,
           );
         } catch (_) {}
@@ -356,7 +403,9 @@ class _AiTutorPhotoChatScreenState
       status = labels.isEmpty
           ? '没有识别到可学的词，换个角度再拍一次'
           : '已识别 ${labels.length} 个词 · 点词看详卡，点★收藏开课';
-      final int nextUsed = labels.isNotEmpty
+      final bool countTowardQuota =
+          labels.isNotEmpty && !_quotaUnlimited;
+      final int nextUsed = countTowardQuota
           ? (_freeUsed + 1).clamp(0, _freeQuota)
           : _freeUsed;
       setState(() {
@@ -366,7 +415,7 @@ class _AiTutorPhotoChatScreenState
         _busy = false;
         _progress = labels.isEmpty ? null : 1.0;
       });
-      if (labels.isNotEmpty) {
+      if (countTowardQuota) {
         unawaited(_persistTodayQuota(nextUsed));
       }
       if (labels.isNotEmpty) {
@@ -384,7 +433,7 @@ class _AiTutorPhotoChatScreenState
           _progress = null;
           _status = '';
         });
-        _toast('无法打开相机/相册，请检查权限后重试');
+        _toast('识别失败，请检查网络后重试');
       }
     }
   }
@@ -459,6 +508,12 @@ class _AiTutorPhotoChatScreenState
     final LearningSettingsState settings = ref.watch(learningSettingsProvider);
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     final CoachExplainStyle style = ref.watch(coachExplainStyleProvider);
+    final String? membership = ref.watch(
+      userAssetsProvider.select(
+        (async) => (async.asData?.value?.activeMembership ?? '').trim(),
+      ),
+    );
+    final bool quotaUnlimited = isProMembership(membership);
     final String personaName = tutorPersonaDisplayName(
       persona.id,
       persona.displayName,
@@ -503,7 +558,9 @@ class _AiTutorPhotoChatScreenState
               const CompanionTopLogoBadge(),
               const Spacer(),
               Text(
-                '今日 $_freeUsed/$_freeQuota',
+                quotaUnlimited
+                    ? '会员不限次'
+                    : '今日 $_freeUsed/$_freeQuota',
                 style: const TextStyle(
                   color: CompanionCourseTokens.muted,
                   fontSize: 11,
@@ -792,68 +849,73 @@ class _PhotoStage extends StatelessWidget {
                   if (imagePath != null)
                     Image.file(File(imagePath!), fit: BoxFit.cover)
                   else
-                    InkWell(
-                      onTap: busy ? null : onCamera,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          Container(
-                            width: 72,
-                            height: 72,
-                            decoration: BoxDecoration(
-                              color: CompanionCourseTokens.cardSolid,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: CompanionCourseTokens.cyan,
-                                width: 1.5,
+                    Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: busy ? null : onCamera,
+                        child: SizedBox.expand(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              Container(
+                                width: 72,
+                                height: 72,
+                                decoration: BoxDecoration(
+                                  color: CompanionCourseTokens.cardSolid,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: CompanionCourseTokens.cyan,
+                                    width: 1.5,
+                                  ),
+                                ),
+                                child: const Icon(
+                                  Icons.photo_camera_outlined,
+                                  size: 32,
+                                  color: CompanionCourseTokens.text,
+                                ),
                               ),
-                            ),
-                            child: const Icon(
-                              Icons.photo_camera_outlined,
-                              size: 32,
-                              color: CompanionCourseTokens.text,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          const Text(
-                            '点击拍照认物',
-                            style: TextStyle(
-                              color: CompanionCourseTokens.text,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          const Text(
-                            '拍桌面 / 文具 / 路牌开始识词',
-                            style: TextStyle(
-                              color: CompanionCourseTokens.muted,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          OutlinedButton(
-                            onPressed: busy ? null : onGallery,
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: CompanionCourseTokens.cyan,
-                              side: const BorderSide(
-                                color: CompanionCourseTokens.cyan,
-                                width: 1.2,
+                              const SizedBox(height: 12),
+                              const Text(
+                                '点击拍照认物',
+                                style: TextStyle(
+                                  color: CompanionCourseTokens.text,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(18),
+                              const SizedBox(height: 6),
+                              const Text(
+                                '拍桌面 / 文具 / 路牌开始识词',
+                                style: TextStyle(
+                                  color: CompanionCourseTokens.muted,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
-                            ),
-                            child: const Text(
-                              '从相册导入',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w800,
-                                fontSize: 13,
+                              const SizedBox(height: 14),
+                              OutlinedButton(
+                                onPressed: busy ? null : onGallery,
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: CompanionCourseTokens.cyan,
+                                  side: const BorderSide(
+                                    color: CompanionCourseTokens.cyan,
+                                    width: 1.2,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(18),
+                                  ),
+                                ),
+                                child: const Text(
+                                  '从相册导入',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 13,
+                                  ),
+                                ),
                               ),
-                            ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   if (placed.isNotEmpty)
