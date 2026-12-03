@@ -26,50 +26,80 @@ learningActivityProvider =
       LearningActivityNotifier.new,
     );
 
-final Provider<LearningDashboardStats> learningDashboardProvider =
+/// Home「今日学习日志」— activity-only so catalog progress ticks do not rebuild
+/// the scrollable stats card mid-swipe.
+final Provider<LearningDashboardStats> homeLearningActivityStatsProvider =
     Provider<LearningDashboardStats>((Ref ref) {
-      final List<LibraryCourseData> courses = ref.watch(libraryCatalogProvider);
       final LearningActivityState activity = ref.watch(
         learningActivityProvider,
       );
-      final LibraryCourseData currentCourse = courses.isEmpty
-          ? emptyLibraryCourse
-          : courses.first;
-
-      final LearningDailyRecord today = activity.today;
-      final LearningDailyRecord yesterday = activity.yesterday;
-      return LearningDashboardStats(
-        streakDays: activity.streakDays,
-        totalStudyDays: activity.totalStudyDays,
-        totalStudyMinutes: activity.totalStudyMinutes,
-        todayStudyMinutes: activity.todayStudyMinutes,
-        todaySentenceCount: today.learnedSentenceKeys.length,
-        todayShadowingCount: today.shadowingCount,
-        todaySavedPhrases: today.savedPhraseCount,
-        todayVideoCount: today.watchedVideoKeys.length,
-        todayArticleCount: today.readArticleKeys.length,
-        todayShadowSentenceCount: today.shadowedSentenceKeys.length,
-        todayFavoriteCount: today.favoriteSaveCount,
-        deltaVideoCount:
-            today.watchedVideoKeys.length - yesterday.watchedVideoKeys.length,
-        deltaArticleCount:
-            today.readArticleKeys.length - yesterday.readArticleKeys.length,
-        deltaShadowingCount: today.shadowingCount - yesterday.shadowingCount,
-        deltaShadowSentenceCount: today.shadowedSentenceKeys.length -
-            yesterday.shadowedSentenceKeys.length,
-        deltaFavoriteCount:
-            today.favoriteSaveCount - yesterday.favoriteSaveCount,
-        todayProgressPercent: _buildTodayProgressPercent(today),
-        checkedIn: today.checkedIn,
-        currentCourseTitle: currentCourse.title,
-        currentCourseProgress: currentCourse.progressPercent,
-        weeklyTrend: activity.buildTrend(days: 7, bucketDays: 1),
-        monthlyTrend: activity.buildTrend(days: 30, bucketDays: 7),
-        quarterlyTrend: activity.buildTrend(days: 90, bucketDays: 30),
-        weekSummary: activity.periodSummary(days: 7),
-        monthSummary: activity.periodSummary(days: 30),
+      return _statsFromActivity(
+        activity: activity,
+        currentCourseTitle: '',
+        currentCourseProgress: 0,
       );
     });
+
+final Provider<LearningDashboardStats> learningDashboardProvider =
+    Provider<LearningDashboardStats>((Ref ref) {
+      // Title/progress only — ignore episode progress maps that change often.
+      final ({String title, int progress}) courseBits = ref.watch(
+        libraryCatalogProvider.select((List<LibraryCourseData> courses) {
+          if (courses.isEmpty) {
+            return (title: emptyLibraryCourse.title, progress: 0);
+          }
+          final LibraryCourseData c = courses.first;
+          return (title: c.title, progress: c.progressPercent);
+        }),
+      );
+      final LearningActivityState activity = ref.watch(
+        learningActivityProvider,
+      );
+      return _statsFromActivity(
+        activity: activity,
+        currentCourseTitle: courseBits.title,
+        currentCourseProgress: courseBits.progress,
+      );
+    });
+
+LearningDashboardStats _statsFromActivity({
+  required LearningActivityState activity,
+  required String currentCourseTitle,
+  required int currentCourseProgress,
+}) {
+  final LearningDailyRecord today = activity.today;
+  final LearningDailyRecord yesterday = activity.yesterday;
+  return LearningDashboardStats(
+    streakDays: activity.streakDays,
+    totalStudyDays: activity.totalStudyDays,
+    totalStudyMinutes: activity.totalStudyMinutes,
+    todayStudyMinutes: activity.todayStudyMinutes,
+    todaySentenceCount: today.learnedSentenceKeys.length,
+    todayShadowingCount: today.shadowingCount,
+    todaySavedPhrases: today.savedPhraseCount,
+    todayVideoCount: today.watchedVideoKeys.length,
+    todayArticleCount: today.readArticleKeys.length,
+    todayShadowSentenceCount: today.shadowedSentenceKeys.length,
+    todayFavoriteCount: today.favoriteSaveCount,
+    deltaVideoCount:
+        today.watchedVideoKeys.length - yesterday.watchedVideoKeys.length,
+    deltaArticleCount:
+        today.readArticleKeys.length - yesterday.readArticleKeys.length,
+    deltaShadowingCount: today.shadowingCount - yesterday.shadowingCount,
+    deltaShadowSentenceCount: today.shadowedSentenceKeys.length -
+        yesterday.shadowedSentenceKeys.length,
+    deltaFavoriteCount: today.favoriteSaveCount - yesterday.favoriteSaveCount,
+    todayProgressPercent: _buildTodayProgressPercent(today),
+    checkedIn: today.checkedIn,
+    currentCourseTitle: currentCourseTitle,
+    currentCourseProgress: currentCourseProgress,
+    weeklyTrend: activity.buildTrend(days: 7, bucketDays: 1),
+    monthlyTrend: activity.buildTrend(days: 30, bucketDays: 7),
+    quarterlyTrend: activity.buildTrend(days: 90, bucketDays: 30),
+    weekSummary: activity.periodSummary(days: 7),
+    monthSummary: activity.periodSummary(days: 30),
+  );
+}
 
 int _buildTodayProgressPercent(LearningDailyRecord record) {
   final int studyScore = min(

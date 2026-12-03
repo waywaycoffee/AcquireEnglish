@@ -317,9 +317,25 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     // settle mid-scroll and rebuild the entire 学习 ListView.
     final bool watchStudy = _homeTab == HomeInpageTab.study;
     final bool watchRecommend = _homeTab == HomeInpageTab.recommend;
-    final ReadingLibraryState readingLibrary = (watchStudy || watchRecommend)
-        ? ref.watch(readingLibraryProvider)
-        : ref.read(readingLibraryProvider);
+    // Fingerprint only — full library maps must not rebuild ListView mid-scroll.
+    final String readingFingerprint = (watchStudy || watchRecommend)
+        ? ref.watch(
+            readingLibraryProvider.select((ReadingLibraryState s) {
+              final ReadingDoc? cont = s.continueDoc;
+              final StringBuffer buf = StringBuffer(cont?.id ?? '');
+              for (final ReadingDoc d in s.builtin.take(3)) {
+                buf
+                  ..write('|')
+                  ..write(d.id)
+                  ..write(':')
+                  ..write(d.wordCount);
+              }
+              return buf.toString();
+            }),
+          )
+        : '';
+    final ReadingLibraryState readingLibrary =
+        ref.read(readingLibraryProvider);
     final ({
       int words,
       int phrases,
@@ -528,6 +544,8 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                     Expanded(
                       child: ListView(
                         controller: _scrollController,
+                        cacheExtent: 480,
+                        addAutomaticKeepAlives: false,
                         padding: const EdgeInsets.fromLTRB(16, 10, 16, 96),
                         children: switch (_homeTab) {
                           HomeInpageTab.study => <Widget>[
@@ -598,55 +616,61 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               ),
                               const SizedBox(height: 12),
                               section(
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Row(
-                                      children: <Widget>[
-                                        text('今日阅读', 14, bold: true),
-                                        const Spacer(),
-                                        InkWell(
-                                          onTap: () => context.push(
-                                            '/reading?selectForStudy=1',
+                                KeyedSubtree(
+                                  key: ValueKey<String>(
+                                    'home-reading-$readingFingerprint',
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Row(
+                                        children: <Widget>[
+                                          text('今日阅读', 14, bold: true),
+                                          const Spacer(),
+                                          InkWell(
+                                            onTap: () => context.push(
+                                              '/reading?selectForStudy=1',
+                                            ),
+                                            child: text(
+                                              '换一本',
+                                              12,
+                                              color: accent,
+                                              bold: true,
+                                            ),
                                           ),
-                                          child: text(
-                                            '换一本',
-                                            12,
-                                            color: accent,
-                                            bold: true,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 8),
-                                    _HomeReadingCoversRow(
-                                      docs: () {
-                                        final List<ReadingDoc> covers =
-                                            <ReadingDoc>[];
-                                        if (readingLibrary.continueDoc !=
-                                            null) {
-                                          covers.add(
-                                            readingLibrary.continueDoc!,
-                                          );
-                                        }
-                                        for (final ReadingDoc d
-                                            in readingLibrary.builtin) {
-                                          if (covers.any(
-                                            (ReadingDoc x) => x.id == d.id,
-                                          )) {
-                                            continue;
+                                        ],
+                                      ),
+                                      const SizedBox(height: 8),
+                                      _HomeReadingCoversRow(
+                                        docs: () {
+                                          final List<ReadingDoc> covers =
+                                              <ReadingDoc>[];
+                                          if (readingLibrary.continueDoc !=
+                                              null) {
+                                            covers.add(
+                                              readingLibrary.continueDoc!,
+                                            );
                                           }
-                                          covers.add(d);
-                                          if (covers.length >= 3) break;
-                                        }
-                                        return covers;
-                                      }(),
-                                      accent: accent,
-                                      muted: muted,
-                                      ink: ink,
-                                      surface: surface,
-                                    ),
-                                  ],
+                                          for (final ReadingDoc d
+                                              in readingLibrary.builtin) {
+                                            if (covers.any(
+                                              (ReadingDoc x) => x.id == d.id,
+                                            )) {
+                                              continue;
+                                            }
+                                            covers.add(d);
+                                            if (covers.length >= 3) break;
+                                          }
+                                          return covers;
+                                        }(),
+                                        accent: accent,
+                                        muted: muted,
+                                        ink: ink,
+                                        surface: surface,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 20),

@@ -11,7 +11,8 @@ class LearningActivityStatsCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final LearningDashboardStats stats = ref.watch(learningDashboardProvider);
+    final LearningDashboardStats stats =
+        ref.watch(homeLearningActivityStatsProvider);
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(

@@ -42,17 +42,6 @@ class CoverImage extends StatelessWidget {
       );
     }
 
-    // Bilibili CDN + ResizeImage has dropped Referer headers on some Android
-    // stacks. Never wrap those NetworkImages.
-    if (remote && bilibili) {
-      return Image(
-        image: provider,
-        fit: fit,
-        errorBuilder: errorBuilder,
-        gaplessPlayback: true,
-      );
-    }
-
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final double logicalSize = cacheExtent ??
@@ -66,6 +55,20 @@ class CoverImage extends StatelessWidget {
         // Bucket sizes to reuse cached thumbnails while resizing the window.
         // Bound the longest edge and preserve the source aspect ratio.
         final int decodeSize = ((pixelSize / 64).ceil() * 64).clamp(64, 2048);
+        // Bilibili CDN + ResizeImage has dropped Referer on some Android
+        // stacks — use Image.network so headers + cacheWidth both apply.
+        if (remote && bilibili) {
+          return Image.network(
+            normalized,
+            headers: _remoteHeadersFor(normalized),
+            fit: fit,
+            errorBuilder: errorBuilder,
+            gaplessPlayback: true,
+            filterQuality: FilterQuality.low,
+            cacheWidth: decodeSize,
+            cacheHeight: decodeSize,
+          );
+        }
         return Image(
           image: ResizeImage(
             provider,
@@ -76,6 +79,7 @@ class CoverImage extends StatelessWidget {
           fit: fit,
           errorBuilder: errorBuilder,
           gaplessPlayback: true,
+          filterQuality: FilterQuality.low,
         );
       },
     );

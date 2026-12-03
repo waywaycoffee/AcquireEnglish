@@ -886,7 +886,11 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
         ),
       )
       ..watch(readingActiveSliceProvider)
-      ..watch(wordBookProvider)
+      ..watch(
+        wordBookProvider.select(
+          (List<WordEntry> words) => _photoOcrStatsFingerprint(words),
+        ),
+      )
       ..watch(readingLibraryProvider.select((ReadingLibraryState s) => s.ready));
     final DateTime today = DateTime.now();
     final TodayJourneyStore store = TodayJourneyStore(account, today);
@@ -903,9 +907,9 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
         ref.watch(readingActiveSliceProvider);
     final ReadingDoc? readingDoc = readingSlice?.doc ??
         _resolveReadingDoc(todayReadings) ??
-        ref.watch(readingLibraryProvider).continueDoc;
+        ref.read(readingLibraryProvider).continueDoc;
     final ({int shotsToday, int collectedWords}) photoStats =
-        _photoOcrStats(ref.watch(wordBookProvider), today);
+        _photoOcrStats(ref.read(wordBookProvider), today);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1133,6 +1137,27 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
       if (byTitle != null) return byTitle;
     }
     return null;
+  }
+
+  /// Stable select key so unrelated favorite edits do not rebuild this card.
+  static String _photoOcrStatsFingerprint(List<WordEntry> favorites) {
+    final String day = reviewDayKey(DateTime.now());
+    final StringBuffer buf = StringBuffer(day);
+    for (final WordEntry entry in favorites) {
+      if (!entry.favorite) continue;
+      if (!entry.occurrences.any(isPhotoOcrOccurrence)) continue;
+      final int? ms = entry.collectedAtMs;
+      if (ms == null) continue;
+      final DateTime collectedAt =
+          DateTime.fromMillisecondsSinceEpoch(ms).toLocal();
+      if (reviewDayKey(collectedAt) != day) continue;
+      buf
+        ..write('|')
+        ..write(entry.entryId)
+        ..write(':')
+        ..write(ms);
+    }
+    return buf.toString();
   }
 
   ({int shotsToday, int collectedWords}) _photoOcrStats(
@@ -1480,28 +1505,24 @@ class _TodayLearningHubGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Tiles already use AspectRatio — avoid IntrinsicHeight (2× layout cost
+    // on every parent rebuild during home scroll).
     return Column(
       children: <Widget>[
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Expanded(child: videoTile),
-              const SizedBox(width: 12),
-              Expanded(child: readingTile),
-            ],
-          ),
+        Row(
+          children: <Widget>[
+            Expanded(child: videoTile),
+            const SizedBox(width: 12),
+            Expanded(child: readingTile),
+          ],
         ),
         const SizedBox(height: 12),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Expanded(child: photoTile),
-              const SizedBox(width: 12),
-              Expanded(child: vocabTile),
-            ],
-          ),
+        Row(
+          children: <Widget>[
+            Expanded(child: photoTile),
+            const SizedBox(width: 12),
+            Expanded(child: vocabTile),
+          ],
         ),
       ],
     );

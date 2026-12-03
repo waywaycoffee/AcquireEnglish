@@ -7,8 +7,6 @@ import 'package:go_router/go_router.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../daily_path/data/today_journey_store.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
-import '../../digital_human/domain/coach_animation_timeline.dart';
-import '../../digital_human/presentation/widgets/cartoon_coach_sprite.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../data/companion_teach_queue_store.dart';
@@ -72,23 +70,32 @@ class CompanionDigitalHumanBall extends ConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    final DigitalHumanPersona persona =
-        ref.watch(learningSettingsProvider).selectedDigitalHuman;
+    final DigitalHumanPersona persona = digitalHumanById(
+      ref.watch(
+        learningSettingsProvider.select(
+          (LearningSettingsState s) => s.digitalHumanId,
+        ),
+      ),
+    );
     final double bottomInset = MediaQuery.paddingOf(context).bottom;
     final Size size = MediaQuery.sizeOf(context);
 
-    final String account = ref.watch(studyAccountProvider);
-    final CompanionTeachQueueStore teachQueue =
-        CompanionTeachQueueStore.forAccount(account);
-    final TodayStudyPlan plan =
-        TodayJourneyStore(account, DateTime.now()).studyPlan;
-    final bool jingjiangReady =
-        ball.mode.isJingjiang && teachQueue.shouldPromptBatch(plan);
-    final int pendingCount = ball.mode.isJingjiang
-        ? (ball.pendingTeachQueue.isNotEmpty
-            ? ball.pendingTeachQueue.length
-            : teachQueue.length)
-        : 0;
+    final bool jingjiangReady;
+    final int pendingCount;
+    if (ball.mode.isJingjiang) {
+      final String account = ref.watch(studyAccountProvider);
+      final CompanionTeachQueueStore teachQueue =
+          CompanionTeachQueueStore.forAccount(account);
+      final TodayStudyPlan plan =
+          TodayJourneyStore(account, DateTime.now()).studyPlan;
+      jingjiangReady = teachQueue.shouldPromptBatch(plan);
+      pendingCount = ball.pendingTeachQueue.isNotEmpty
+          ? ball.pendingTeachQueue.length
+          : teachQueue.length;
+    } else {
+      jingjiangReady = false;
+      pendingCount = 0;
+    }
 
     return Positioned(
       right: ball.offset.dx.clamp(8.0, size.width - 72),
@@ -319,29 +326,28 @@ class _CompanionOrb extends StatelessWidget {
             children: <Widget>[
               ColoredBox(
                 color: AppDesignTokens.brandGreenDark,
-                child: persona.hasMotionAtlas
-                    ? CartoonCoachSprite(
-                        asset: persona.motionAtlasPath!,
-                        motion: CoachMotion.idle,
-                        mouth: CoachViseme.closed,
-                        phase: 0,
-                      )
-                    : Image.asset(
-                        persona.assetPath,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Center(
-                          child: Text(
-                            persona.displayName.isNotEmpty
-                                ? persona.displayName[0]
-                                : '?',
-                            style: TextStyle(
-                              color: AppDesignTokens.onAccent,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 22,
-                            ),
-                          ),
-                        ),
+                // Still portrait only — decoding the 900² motion atlas for a
+                // 64px orb competed with home ListView raster during scroll.
+                child: Image.asset(
+                  persona.assetPath,
+                  fit: BoxFit.cover,
+                  filterQuality: FilterQuality.low,
+                  gaplessPlayback: true,
+                  cacheWidth: 192,
+                  cacheHeight: 192,
+                  errorBuilder: (_, __, ___) => Center(
+                    child: Text(
+                      persona.displayName.isNotEmpty
+                          ? persona.displayName[0]
+                          : '?',
+                      style: TextStyle(
+                        color: AppDesignTokens.onAccent,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 22,
                       ),
+                    ),
+                  ),
+                ),
               ),
               if (badge.isNotEmpty)
                 Align(
