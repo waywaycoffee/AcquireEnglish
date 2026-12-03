@@ -558,9 +558,26 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
             ),
           );
 
-    final Widget tinted = ColoredBox(
-      color: _manifest?.background ?? const Color(0xFFEDE9E4),
-      child: face,
+    final Color bg = _manifest?.background ?? const Color(0xFFEDE9E4);
+    // 底部固定一层往影棚底色渐隐的遮罩：部分角色的源图人像下方留了一条
+    // 没抠净的灰底（#ACACAC 一带），圆形舞台下缘会露边；用 9% 的渐隐盖住，
+    // 顺带统一 16 个角色的肩线收口。遮罩不参与形变，避免呼吸时接缝移动。
+    final Widget tinted = Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        ColoredBox(color: bg, child: face),
+        IgnorePointer(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: const Alignment(0, 0.82),
+                end: Alignment.bottomCenter,
+                colors: <Color>[bg.withValues(alpha: 0), bg],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
 
     if (!widget.motionEnabled) {
