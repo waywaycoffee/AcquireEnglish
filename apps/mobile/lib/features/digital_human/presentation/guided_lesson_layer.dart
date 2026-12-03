@@ -184,7 +184,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     _mouthClockStart = DateTime.now();
     _mouthTicker?.cancel();
     setState(() => _coachMouth = CoachViseme.open);
-    _mouthTicker = Timer.periodic(const Duration(milliseconds: 160), (_) {
+    // 80ms 一拍：音节内部的短闭口（约 100ms）至少要跨过一拍才看得见。
+    _mouthTicker = Timer.periodic(const Duration(milliseconds: 80), (_) {
       if (!mounted || _mouthTimeline == null || _mouthClockStart == null) {
         return;
       }
@@ -192,12 +193,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         DateTime.now().difference(_mouthClockStart!),
         playing: true,
       );
-      // Keep an open shape while the ticker runs — never freeze closed mid-TTS.
-      final CoachViseme lips = next == CoachViseme.closed
-          ? CoachViseme.open
-          : next;
-      if (lips != _coachMouth) {
-        setState(() => _coachMouth = lips);
+      // 词尾的短闭口是断句的自然 cue，照原样给出去；端上再做 100ms 最短停留。
+      if (next != _coachMouth) {
+        setState(() => _coachMouth = next);
       }
     });
   }

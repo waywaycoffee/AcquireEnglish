@@ -28,7 +28,8 @@ neutral, praise, correct, think, expect, demo, aha, empathy
 |---|---|
 | `lib/features/digital_human/data/face_grid_manifest.dart` | 读角色 manifest，缓存 `bg` 与哪些表情有 `blink`；读不到按无眨眼处理 |
 | `lib/features/digital_human/domain/face_grid_expression.dart` | `FaceExpression`、`faceGridAssetPath()`、`faceBlinkAssetPath()`、`faceIdleAssetPath()`、`faceExpressionFor(motion)`、`faceMouthLevel(viseme)` |
-| `lib/features/digital_human/presentation/widgets/face_grid_avatar.dart` | `FaceGridAvatar`（StatefulWidget）：按 (表情,口型档) 切静帧，100ms 淡入；内置随机眨眼（3.5–6.5s 间隔、闭眼 120ms、40ms 淡入）；缺帧回落 `fallbackAsset` |
+| `lib/features/digital_human/presentation/widgets/face_grid_avatar.dart` | `FaceGridAvatar`（StatefulWidget）：按 (表情,口型档) 切静帧；口型 60ms / 表情 220ms 淡入，档位最短停留 100ms；内置随机眨眼（3.5–6.5s、闭眼 120ms、14% 连眨）与三层微动作（呼吸 4.6s / 轻摆 9.4s / 点头）；`cacheWidth: 480` + 预加载当前角色全部帧；缺帧回落 `fallbackAsset`。新参数 `motionEnabled`（默认 true） |
+| `lib/features/digital_human/domain/coach_animation_timeline.dart` | `CoachAnimationTimeline.estimate()` 改为**音节包络**：词内换档、词尾 ~70–110ms 短闭口、标点后更长停顿、中文 2 字一词；两处 `_mouthTicker` 已从 160ms 降到 80ms 并允许 `closed` 透传 |
 
 ## 要做的事
 

@@ -7,14 +7,15 @@ import '../../data/face_grid_manifest.dart';
 import '../../domain/coach_animation_timeline.dart';
 import '../../domain/face_grid_expression.dart';
 
-/// 网格法数字人：按 `(表情, 口型档)` 切换整脸静帧，切换做 100ms 交叉淡入，
-/// 并在这之上叠加一层随机眨眼（闭眼帧 120ms）。
+/// 网格法数字人：按 `(表情, 口型档)` 切换整脸静帧，并叠加三层动态：
 ///
-/// 与 `CartoonCoachSprite` 的区别：不再从 3×3 图集裁格，而是直接加载
-/// 720×720 单帧资产（`face_<expr>_mouth<0-2>.webp`），因此能表达 8 表情 × 3 档。
+/// 1. **口型层**：60ms 交叉淡入，最短停留 100ms，避免档位抖动；
+/// 2. **表情层**：220ms 缓出淡入（比口型慢得多），让"情绪生成"有过程而不是硬切；
+/// 3. **微动作层**：呼吸缩放、头部轻摆、表情切换/倾听时的小点头、随机眨眼
+///    （14% 概率连眨两次）。整张帧只做平移动画，底色与帧内底色同色，不会露边。
 ///
-/// 眨眼走静帧而不是 GIF：GIF 会锁死节奏（3–5 秒一次、每角色一份），
-/// 静帧可以由端上随机调度，且和当前表情、当前口型自动对齐。
+/// 眨眼走静帧而不是 GIF：GIF 会锁死节奏，静帧可以由端上随机调度，
+/// 且与当前表情、当前口型自动对齐。
 ///
 /// 资产缺失时回落到 [fallbackAsset]（通常是 `{id}-live.webp` 图集或头像）。
 class FaceGridAvatar extends StatefulWidget {
@@ -26,6 +27,7 @@ class FaceGridAvatar extends StatefulWidget {
     this.fallbackAsset,
     this.fit = BoxFit.cover,
     this.filterQuality = FilterQuality.medium,
+    this.motionEnabled = true,
     this.blinkEnabled = true,
     this.blinkDuration = const Duration(milliseconds: 120),
     this.blinkIntervalMin = const Duration(milliseconds: 3500),
@@ -44,7 +46,10 @@ class FaceGridAvatar extends StatefulWidget {
   final BoxFit fit;
   final FilterQuality filterQuality;
 
-  /// 关掉后完全不起定时器（录屏、截图、测试用）。
+  /// 关掉后不做呼吸/摆动/点头（截图、测试、弱性能机）。
+  final bool motionEnabled;
+
+  /// 关掉后完全不起眨眼定时器（录屏、截图、测试用）。
   final bool blinkEnabled;
 
   /// 闭眼帧停留时长。低于 80ms 人眼看不见，高于 200ms 像在打瞌睡。
@@ -61,21 +66,69 @@ class FaceGridAvatar extends StatefulWidget {
 }
 
 class _FaceGridAvatarState extends State<FaceGridAvatar>
-    with WidgetsBindingObserver {
+    with TickerProviderStateMixin, WidgetsBindingObserver {
+  /// 表情切换淡入：情绪需要"形成"，太短会像翻页。
+  static const Duration _expressionFade = Duration(milliseconds: 220);
+
+  /// 口型切换淡入：短以压掉双嘴叠加的鬼影。
+  static const Duration _mouthFade = Duration(milliseconds: 60);
+
+  /// 眨眼淡入：60ms 在 60fps 下约 3.6 帧，像一次真实的眼睑开合。
+  static const Duration _blinkFade = Duration(milliseconds: 60);
+
+  /// 档位最短停留，低于它有概率连续两帧互相覆盖，读成抖动。
+  static const Duration _mouthMinHold = Duration(milliseconds: 100);
+
   Random _random = Random();
   Timer? _nextBlinkTimer;
   Timer? _closeTimer;
+  Timer? _nodTimer;
+  Timer? _pendingMouthTimer;
 
   bool _blinking = false;
   FaceGridManifest? _manifest;
+  FaceExpression _expression = FaceExpression.neutral;
+  int _mouthLevel = 0;
+  bool _precached = false;
+
+  DateTime _lastMouthChange = DateTime.fromMillisecondsSinceEpoch(0);
+  int? _pendingMouthLevel;
+  Duration _switchDuration = _mouthFade;
+
+  late final AnimationController _breathe;
+  late final AnimationController _sway;
+  late final AnimationController _nod;
 
   @override
   void initState() {
     super.initState();
     _random = widget.random ?? Random();
+    _breathe = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 4600),
+    );
+    _sway = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 9400),
+    );
+    _nod = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 420),
+    );
+    if (widget.motionEnabled) {
+      _breathe.repeat(reverse: true);
+      _sway.repeat();
+    }
     WidgetsBinding.instance.addObserver(this);
     _loadManifest();
     _scheduleNextBlink();
+    _scheduleNod();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _precacheFrames();
   }
 
   @override
@@ -85,8 +138,20 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       setState(() {
         _manifest = null;
         _blinking = false;
+        _expression = FaceExpression.neutral;
+        _mouthLevel = 0;
+        _precached = false;
       });
       _loadManifest();
+    }
+    if (oldWidget.motionEnabled != widget.motionEnabled) {
+      if (widget.motionEnabled) {
+        _breathe.repeat(reverse: true);
+        _sway.repeat();
+      } else {
+        _breathe.stop();
+        _sway.stop();
+      }
     }
     if (oldWidget.blinkEnabled != widget.blinkEnabled) {
       _cancelBlinkTimers();
@@ -94,15 +159,27 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
         _scheduleNextBlink();
       }
     }
+    if (oldWidget.motion != widget.motion || oldWidget.viseme != widget.viseme) {
+      _applyMotionState();
+    }
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // 退到后台就别空转定时器；回前台重新排一次。
+    // 退到后台就别空转定时器与动画；回前台重新排一次。
     if (state == AppLifecycleState.resumed) {
+      if (widget.motionEnabled) {
+        _breathe.repeat(reverse: true);
+        _sway.repeat();
+      }
       _scheduleNextBlink();
+      _scheduleNod();
     } else {
       _cancelBlinkTimers();
+      _cancelNod();
+      _breathe.stop();
+      _sway.stop();
+      _nod.stop();
     }
   }
 
@@ -110,6 +187,11 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _cancelBlinkTimers(notify: false);
+    _cancelNod();
+    _pendingMouthTimer?.cancel();
+    _breathe.dispose();
+    _sway.dispose();
+    _nod.dispose();
     super.dispose();
   }
 
@@ -118,7 +200,140 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     if (!mounted || manifest.char != widget.char) {
       return;
     }
-    setState(() => _manifest = manifest);
+    setState(() {
+      _manifest = manifest;
+      _precached = false;
+    });
+    _precacheFrames();
+    _applyMotionState(force: true);
+  }
+
+  /// 高分辨率帧首解要 10–30ms，第一次出现会白闪一帧；进舞台时先备好当前角色。
+  void _precacheFrames() {
+    if (_precached || _manifest == null) {
+      return;
+    }
+    _precached = true;
+    for (final FaceExpression expr in FaceExpression.values) {
+      for (int level = 0; level <= expr.maxMouthLevel; level++) {
+        _precache(faceGridAssetPath(
+          char: widget.char,
+          expression: expr,
+          mouthLevel: level,
+        ));
+      }
+      if (_manifest!.hasBlink(expr)) {
+        _precache(faceBlinkAssetPath(char: widget.char, expression: expr));
+      }
+    }
+  }
+
+  void _precache(String path) {
+    // 与 build 里的 cacheWidth 保持一致，命中同一份缓存（720 → 480，内存降约 55%）。
+    final ImageProvider provider = ResizeImage(AssetImage(path), width: 480);
+    precacheImage(provider, context, onError: (_, __) {});
+  }
+
+  void _applyMotionState({bool force = false}) {
+    final FaceExpression nextExpr = faceExpressionFor(widget.motion);
+    final int nextLevel = faceMouthLevel(widget.viseme).clamp(
+      0,
+      nextExpr.maxMouthLevel,
+    );
+
+    if (force || nextExpr != _expression) {
+      _pendingMouthLevel = null;
+      _pendingMouthTimer?.cancel();
+      _lastMouthChange = DateTime.now();
+      _switchDuration = _expressionFade;
+      if (!mounted) {
+        _expression = nextExpr;
+        _mouthLevel = nextLevel;
+        return;
+      }
+      setState(() {
+        _expression = nextExpr;
+        // 表情一变，档位按新表情的上限收一次。
+        _mouthLevel = nextLevel;
+      });
+      if (widget.motionEnabled) {
+        _nodFrom(0);
+      }
+      return;
+    }
+
+    if (nextLevel == _mouthLevel) {
+      _pendingMouthLevel = null;
+      _pendingMouthTimer?.cancel();
+      return;
+    }
+    // 相邻档位在 100ms 内来回跳是抖动，不是说话；压到最短停留之后再生效。
+    final Duration since = DateTime.now().difference(_lastMouthChange);
+    if (force || since >= _mouthMinHold) {
+      _commitMouth(nextLevel);
+    } else {
+      _pendingMouthLevel = nextLevel;
+      _pendingMouthTimer?.cancel();
+      _pendingMouthTimer = Timer(_mouthMinHold - since, () {
+        final int? pending = _pendingMouthLevel;
+        if (!mounted || pending == null) {
+          return;
+        }
+        final int now = faceMouthLevel(widget.viseme).clamp(
+          0,
+          faceExpressionFor(widget.motion).maxMouthLevel,
+        );
+        _commitMouth(now);
+      });
+    }
+  }
+
+  void _commitMouth(int level) {
+    if (level == _mouthLevel) {
+      return;
+    }
+    _pendingMouthLevel = null;
+    _pendingMouthTimer?.cancel();
+    _pendingMouthTimer = null;
+    _mouthLevel = level;
+    _lastMouthChange = DateTime.now();
+    setState(() => _switchDuration = _mouthFade);
+  }
+
+  void _nodFrom(double value) {
+    if (!mounted) {
+      return;
+    }
+    _nod.value = value;
+    _nod.forward(from: 0).whenComplete(() {
+      if (mounted) {
+        _nod.value = 0;
+      }
+    });
+  }
+
+  /// 倾听时的小点头：不急、不点头如捣蒜，4–7 秒一次。
+  void _scheduleNod() {
+    _nodTimer?.cancel();
+    if (!widget.motionEnabled || !mounted) {
+      return;
+    }
+    final int delay =
+        4000 + (widget.random ?? _random).nextInt(3000);
+    _nodTimer = Timer(Duration(milliseconds: delay), () {
+      if (!mounted) {
+        return;
+      }
+      if (widget.motion == CoachMotion.listening) {
+        _nodFrom(0);
+      }
+      _scheduleNod();
+    });
+  }
+
+  void _cancelNod() {
+    _nodTimer?.cancel();
+    _nodTimer = null;
   }
 
   /// 先等一个随机间隔再眨眼，避免刚出现就眨。
@@ -135,9 +350,8 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   }
 
   void _startBlink() {
-    final FaceExpression expression = faceExpressionFor(widget.motion);
     final FaceGridManifest? manifest = _manifest;
-    if (!mounted || manifest == null || !manifest.hasBlink(expression)) {
+    if (!mounted || manifest == null || !manifest.hasBlink(_expression)) {
       // 该表情没有闭眼帧：这一拍跳过。整角色都没有闭眼帧就不再排定时器。
       if (manifest != null && manifest.blinkExpressions.isEmpty) {
         return;
@@ -145,13 +359,27 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       _scheduleNextBlink();
       return;
     }
-    setState(() => _blinking = true);
+    setState(() {
+      _blinking = true;
+      _switchDuration = _blinkFade;
+    });
     _closeTimer = Timer(widget.blinkDuration, () {
       if (!mounted) {
         return;
       }
-      setState(() => _blinking = false);
-      _scheduleNextBlink();
+      setState(() {
+        _blinking = false;
+        _switchDuration = _blinkFade;
+      });
+      // 14% 概率连眨两次（真人紧张/被打断时常见，单眨机械感更强）。
+      if (_random.nextDouble() < 0.14) {
+        _nextBlinkTimer = Timer(
+          const Duration(milliseconds: 220),
+          _startBlink,
+        );
+      } else {
+        _scheduleNextBlink();
+      }
     });
   }
 
@@ -168,8 +396,8 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
 
   @override
   Widget build(BuildContext context) {
-    final FaceExpression expression = faceExpressionFor(widget.motion);
-    final int mouthLevel = faceMouthLevel(widget.viseme);
+    final FaceExpression expression = _expression;
+    final int mouthLevel = _mouthLevel.clamp(0, expression.maxMouthLevel);
 
     final String facePath = faceGridAssetPath(
       char: widget.char,
@@ -185,27 +413,54 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
         _blinking && (_manifest?.hasBlink(expression) ?? false);
     final String path = showingBlink ? blinkPath : facePath;
 
-    return ColoredBox(
-      color: _manifest?.background ?? const Color(0xFFEDE9E4),
-      child: AnimatedSwitcher(
-        // 眨眼要快到像一次眼睑开合，不能用表情切换的 100ms。
-        duration: Duration(milliseconds: showingBlink ? 40 : 100),
-        switchInCurve: Curves.easeOut,
-        switchOutCurve: Curves.easeIn,
-        layoutBuilder: (Widget? current, List<Widget> previous) => Stack(
-          fit: StackFit.expand,
-          children: <Widget>[...previous, if (current != null) current],
-        ),
-        child: _assetImage(
-          path: path,
-          key: path,
-          onMissing: () => _assetImage(
-            path: facePath,
-            key: 'fallback-face-$facePath',
-            onMissing: _fallbackImage,
-          ),
+    final Widget face = AnimatedSwitcher(
+      duration: _switchDuration,
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeInCubic,
+      layoutBuilder: (Widget? current, List<Widget> previous) => Stack(
+        fit: StackFit.expand,
+        children: <Widget>[...previous, if (current != null) current],
+      ),
+      child: _assetImage(
+        path: path,
+        key: path,
+        onMissing: () => _assetImage(
+          path: facePath,
+          key: 'fallback-face-$facePath',
+          onMissing: _fallbackImage,
         ),
       ),
+    );
+
+    final Widget tinted = ColoredBox(
+      color: _manifest?.background ?? const Color(0xFFEDE9E4),
+      child: face,
+    );
+
+    if (!widget.motionEnabled) {
+      return tinted;
+    }
+
+    return AnimatedBuilder(
+      animation: Listenable.merge(<Listenable>[_breathe, _sway, _nod]),
+      builder: (BuildContext context, Widget? child) {
+        final double breath = Curves.easeInOut.transform(_breathe.value);
+        final double sway = sin(_sway.value * 2 * pi);
+        // 点头：0→1 的一次正弦包络，前倾 2.2°，落回原位。
+        final double nodEnvelope = sin(_nod.value * pi);
+        return Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, 0.0015)
+            ..translate(sway * 1.6, nodEnvelope * 3.2)
+            ..rotateZ(sway * 0.011)
+            ..rotateX(nodEnvelope * 0.038)
+            // 基线略放大，摆动时四周不露底（底色与帧内底色一致，露了也同色）。
+            ..scale(1.012 + 0.006 * breath),
+          child: child,
+        );
+      },
+      child: tinted,
     );
   }
 
@@ -220,6 +475,8 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       fit: widget.fit,
       gaplessPlayback: true,
       filterQuality: widget.filterQuality,
+      // 展示尺寸一般 < 480，按 480 解码省内存（720 → 480 内存降约 55%）。
+      cacheWidth: 480,
       errorBuilder: (BuildContext context, Object error, StackTrace? stack) =>
           onMissing(),
     );

@@ -1,3 +1,4 @@
+import 'dart:math';
 /// Fixed character states; speech timing comes from the audio playback clock.
 enum CoachMotion {
   idle,
@@ -100,39 +101,107 @@ class CoachAnimationTimeline {
     }
   }
 
-  /// While TTS plays, walk open → wide → rounded like a short GIF.
+  /// Syllable envelope: 词内按音节起落，**词尾回到闭口**。
   ///
-  /// Never schedules [CoachViseme.closed] mid-utterance — a closed hold while
-  /// audio is audible looks like a mute still. Closed returns only via
-  /// [mouthAt] when [playing] is false.
+  /// 旧实现是 open → wide → rounded 匀速轮转、整句从不停顿，听感上像节拍器，
+  /// 这是"数字人在机械念稿"的主要来源。真实说话有三个特征必须复现：
+  ///
+  /// 1. 单音节不是恒定的张口幅度，长音节内部会有 1↔2 档的小幅波动；
+  /// 2. 词与词之间有一个很短（约 70–120ms）的闭口，这是断句的自然 cue；
+  /// 3. 标点后的停顿更长、中文按整句读（逐字闭口会读成咀嚼）。
+  ///
+  /// 时长仍只按字数估（没有真实音频时钟时无法更准），音节切分来自文本：
+  /// 拉丁词按元音组计音节，汉字连续段整体计音节。抖动按文本哈希固定，
+  /// 便于测试复现同一串 cue。
   factory CoachAnimationTimeline.estimate(String text, Duration duration) {
     final int totalMs = duration.inMilliseconds.clamp(400, 20000);
-    final int beatMs = text.trim().length > 80 ? 160 : 200;
-    const List<CoachViseme> openShapes = <CoachViseme>[
-      CoachViseme.open,
-      CoachViseme.wide,
-      CoachViseme.rounded,
-    ];
-    final List<CoachMouthCue> cues = <CoachMouthCue>[];
-    int startMs = 0;
-    int openIdx = 0;
-    while (startMs < totalMs) {
-      final int endMs = (startMs + beatMs).clamp(0, totalMs);
-      if (endMs > startMs) {
-        cues.add(
-          CoachMouthCue(
-            startMs: startMs,
-            endMs: endMs,
-            shape: openShapes[openIdx % openShapes.length],
+    final List<_SpeechWord> words = _segmentSpeech(text.trim());
+    if (words.isEmpty) {
+      return CoachAnimationTimeline(<CoachMouthCue>[
+        CoachMouthCue(startMs: 0, endMs: totalMs, shape: CoachViseme.open),
+      ]);
+    }
+
+    final Random jitter = Random(text.trim().hashCode);
+    // 先把音节与停顿折算成"时长单位"，再统一缩放到目标总时长。
+    final List<_CueSpec> specs = <_CueSpec>[];
+    for (int w = 0; w < words.length; w++) {
+      final _SpeechWord word = words[w];
+      for (int s = 0; s < word.syllables; s++) {
+        final CoachViseme shape;
+        if (s == 0 && word.syllables >= 3) {
+          shape = CoachViseme.wide;
+        } else if (s == word.syllables - 1 && word.syllables >= 3) {
+          shape = CoachViseme.rounded;
+        } else {
+          shape = CoachViseme.open;
+        }
+        specs.add(
+          _CueSpec(
+            units:
+                word.unitPerSyllable * (1 + (jitter.nextDouble() - .5) * .16),
+            shape: shape,
           ),
         );
       }
-      startMs = endMs;
-      openIdx++;
+      if (w < words.length - 1) {
+        // 标点后停顿更长更实；普通词边界只留一个短闭口。
+        final double gapUnits = word.pauseAfter ? .42 : .16;
+        specs.add(
+          _CueSpec(
+            units: gapUnits * (1 + jitter.nextDouble() * .25),
+            shape: CoachViseme.closed,
+          ),
+        );
+      }
+    }
+    final double totalUnits = specs.fold<double>(
+      0,
+      (double sum, _CueSpec spec) => sum + spec.units,
+    );
+    final double msPerUnit = totalMs / (totalUnits <= 0 ? 1 : totalUnits);
+
+    final List<CoachMouthCue> cues = <CoachMouthCue>[];
+    int cursor = 0;
+    for (final _CueSpec spec in specs) {
+      if (cursor >= totalMs) {
+        break;
+      }
+      final int minMs = spec.shape == CoachViseme.closed ? 70 : 55;
+      final int span = (spec.units * msPerUnit).round().clamp(minMs, totalMs);
+      int remaining = span;
+      int start = cursor;
+      int chunkIndex = 0;
+      // 超过 300ms 的片段会变成"定格张嘴"，拆成 1↔2 档交替的小幅波动。
+      while (remaining > 0 && start < totalMs) {
+        final int chunk = remaining > 300 ? 260 : remaining;
+        final int end = (start + chunk).clamp(start + 1, totalMs);
+        CoachViseme shape = spec.shape;
+        if (spec.shape != CoachViseme.closed && chunkIndex > 0) {
+          shape = chunkIndex.isEven ? CoachViseme.wide : CoachViseme.open;
+        }
+        cues.add(CoachMouthCue(startMs: start, endMs: end, shape: shape));
+        remaining -= end - start;
+        start = end;
+        chunkIndex++;
+        if (end >= totalMs) {
+          break;
+        }
+      }
+      cursor = start;
     }
     if (cues.isEmpty) {
       cues.add(
         CoachMouthCue(startMs: 0, endMs: totalMs, shape: CoachViseme.open),
+      );
+    } else if (cues.last.endMs < totalMs) {
+      // 句尾收在闭口，避免最后半拍定格在张嘴被截断。
+      cues.add(
+        CoachMouthCue(
+          startMs: cues.last.endMs,
+          endMs: totalMs,
+          shape: CoachViseme.closed,
+        ),
       );
     }
     return CoachAnimationTimeline(cues);
@@ -162,4 +231,100 @@ CoachViseme coachApproxSpeakingMouth(double phase) {
   final double t = phase.isNaN ? 0.0 : phase.clamp(0.0, 1.0);
   final int idx = (t * shapes.length).floor().clamp(0, shapes.length - 1);
   return shapes[idx];
+}
+
+/// 说话文本切分出的一个"词"，只用来分配口型时长。
+///
+/// 拉丁词按元音组数音节；汉字连续段整体成词（逐字切会读出咀嚼感）；
+/// 数字按两位一节。[pauseAfter] 表示这个词后面跟着标点。
+class _SpeechWord {
+  _SpeechWord({required this.syllables, required this.unitPerSyllable});
+
+  final int syllables;
+  final double unitPerSyllable;
+  bool pauseAfter = false;
+
+  double get units => syllables * unitPerSyllable;
+}
+
+/// 一个待排布的口型片段（音节或停顿），单位是"音长单位"。
+class _CueSpec {
+  const _CueSpec({required this.units, required this.shape});
+
+  final double units;
+  final CoachViseme shape;
+}
+
+final RegExp _latinChar = RegExp('[A-Za-z]');
+final RegExp _digitChar = RegExp(r'\d');
+final RegExp _cjkChar = RegExp(r'[\u4e00-\u9fff]');
+final RegExp _latinVowelGroup = RegExp('[aeiouy]+');
+final RegExp _latinTrailingVowel = RegExp(r'[aeiouy]e$');
+const String _pauseChars = '.!?;:,。！？；：，、…—\n';
+
+/// 扫描文本：拉丁词、数字串、汉字连续段、以及标点。
+///
+/// 标点不占音长，只给前一个词打上 `pauseAfter`，由排布阶段折成更长的闭口。
+List<_SpeechWord> _segmentSpeech(String text) {
+  final List<_SpeechWord> words = <_SpeechWord>[];
+  int i = 0;
+  while (i < text.length) {
+    final String ch = text[i];
+    if (_latinChar.hasMatch(ch) || ch == "'") {
+      int j = i;
+      while (j < text.length &&
+          (_latinChar.hasMatch(text[j]) || text[j] == "'")) {
+        j++;
+      }
+      words.add(
+        _SpeechWord(
+          syllables: _latinSyllables(text.substring(i, j)),
+          unitPerSyllable: 1,
+        ),
+      );
+      i = j;
+      continue;
+    }
+    if (_digitChar.hasMatch(ch)) {
+      int j = i;
+      while (j < text.length && _digitChar.hasMatch(text[j])) {
+        j++;
+      }
+      words.add(
+        _SpeechWord(syllables: (j - i + 1) ~/ 2, unitPerSyllable: 1),
+      );
+      i = j;
+      continue;
+    }
+    if (_cjkChar.hasMatch(ch)) {
+      int j = i;
+      while (j < text.length && _cjkChar.hasMatch(text[j])) {
+        j++;
+      }
+      // 汉字按两个字一"词"切：逐字闭口会读成咀嚼，整句不断口又像连读的机器音。
+      int start = i;
+      while (start < j) {
+        final int size = j - start >= 2 ? 2 : 1;
+        words.add(_SpeechWord(syllables: size, unitPerSyllable: 1.25));
+        start += size;
+      }
+      i = j;
+      continue;
+    }
+    if (_pauseChars.contains(ch) && words.isNotEmpty) {
+      words.last.pauseAfter = true;
+    }
+    i++;
+  }
+  return words;
+}
+
+int _latinSyllables(String word) {
+  final String lower = word.toLowerCase();
+  int count = _latinVowelGroup.allMatches(lower).length;
+  if (count > 1 && lower.length > 3 && !_latinTrailingVowel.hasMatch(lower)) {
+    // 末尾哑音 e（如 "time"、"make"）不单独成音节。
+    count -= 1;
+  }
+  return count < 1 ? 1 : count;
 }

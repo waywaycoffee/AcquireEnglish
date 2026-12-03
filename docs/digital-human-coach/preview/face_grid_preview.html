@@ -11,8 +11,9 @@
   h1 { font-size:18px; margin:0 0 4px; }
   .sub { color:#777; font-size:12px; margin-bottom:18px; }
   .wrap { display:flex; gap:24px; flex-wrap:wrap; }
+  .stageBox { width:320px; height:320px; flex:none; }
   .stage { position:relative; width:320px; height:320px; border-radius:16px; overflow:hidden;
-           background:var(--bg); box-shadow:0 2px 12px rgba(0,0,0,.08); flex:none; }
+           background:var(--bg); box-shadow:0 2px 12px rgba(0,0,0,.08); transform-origin:50% 62%; }
   .stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
                opacity:0; transition-property:opacity; transition-timing-function:ease; }
   .stage img.on { opacity:1; }
@@ -23,7 +24,9 @@
            margin:0 6px 6px 0; cursor:pointer; font-size:13px; }
   button:hover { background:#f2ede6; }
   button.active { background:var(--ink); color:#fff; border-color:var(--ink); }
-  input[type=range] { width:220px; vertical-align:middle; }
+  input[type=range] { width:200px; vertical-align:middle; }
+  textarea { width:100%; height:56px; border:1px solid var(--line); border-radius:8px;
+             padding:8px; font:13px/1.5 inherit; resize:vertical; }
   .readout { font-variant-numeric:tabular-nums; color:#555; font-size:12px; }
   .note { font-size:12px; color:#777; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); }
   .fps { font-weight:600; }
@@ -31,12 +34,14 @@
 </head>
 <body>
 <h1>网格数字人 · 动态表情时序预览</h1>
-<div class="sub">用的是仓库里的真实资产（720×720 webp），切换逻辑与 <code>FaceGridAvatar</code> 一致：整帧替换 + 交叉淡入。</div>
+<div class="sub">加载仓库里的真实资产（720×720 webp）。切换逻辑与 <code>FaceGridAvatar</code> 一致：整帧替换 + 交叉淡入，叠加呼吸、轻摆、点头与音节口型。</div>
 
 <div class="wrap">
-  <div class="stage" id="stage">
-    <img id="imgA" class="on" alt="">
-    <img id="imgB" alt="">
+  <div class="stageBox">
+    <div class="stage" id="stage">
+      <img id="imgA" class="on" alt="">
+      <img id="imgB" alt="">
+    </div>
   </div>
 
   <div class="panel">
@@ -51,19 +56,22 @@
     </div>
 
     <div class="row">
-      <label>口型档</label>
+      <label>口型档（手动）</label>
       <div id="mouths"></div>
     </div>
 
     <div class="row">
-      <label>连续说话：每 <b id="ivLab">120</b> ms 换一档（模拟包络）</label>
-      <button id="talk">开始 / 停止</button>
-      <input type="range" id="interval" min="60" max="300" step="10" value="120">
+      <label>按文本模拟朗读（音节包络：词内换档、词尾短闭口）</label>
+      <textarea id="script">Good morning, everyone. 今天我们练习三个句子的重音。</textarea>
+      <button id="talk">开始朗读</button>
+      <button id="motion">微动作：开</button>
+      <input type="range" id="speed" min="60" max="200" step="10" value="100">
+      <span class="readout">语速 <b id="speedLab">100</b>%</span>
     </div>
 
     <div class="row">
-      <label>交叉淡入时长：<b id="fadeLab">100</b> ms（40–150）</label>
-      <input type="range" id="fade" min="40" max="150" step="10" value="100">
+      <label>交叉淡入时长：口型 <b>60</b>ms / 表情 <b>220</b>ms（固定在代码里，这里仅显示）</label>
+      <span class="readout">当前路径 <b id="path">–</b> · 浏览器帧率 <b class="fps" id="fps">–</b> fps</span>
     </div>
 
     <div class="row">
@@ -73,14 +81,10 @@
       <span class="readout">下次 <b id="blinkIn">–</b> s</span>
     </div>
 
-    <div class="row">
-      <span class="readout">浏览器实测帧率 <b class="fps" id="fps">–</b> fps · 当前路径 <b id="path">–</b></span>
-    </div>
-
     <div class="note">
-      真机上 Flutter 用 <code>AnimatedSwitcher</code>，本质与这里的两层 opacity 过渡一样。
-      拖动「淡入时长」和「换档间隔」就能直观看出：间隔小于淡入时长时，画面一直在半透明叠加里，会显得糊；
-      间隔远大于淡入时时，会一格一格地跳。这也是网格法最需要调的两个参数。
+      真机上口型淡入 60ms、表情 220ms、档位最短停留 100ms；这里按同一套时序跑。
+      注意两点：说话节奏不再是从头到尾匀速换档，而是按词分段、词尾短闭口；
+      面部整体会做约 ±1° 的轻摆和 0.6% 的呼吸缩放——这两层是"看起来活着"的主要来源。
     </div>
   </div>
 </div>
@@ -94,24 +98,25 @@ const MAXLV = { correct:1, empathy:1 };
 let charId = 'james';
 let expr = 'neutral';
 let mouth = 0;
-let fadeMs = 100;
-let talking = false;
-let talkingTimer = null;
-let interval = 120;
+let motionOn = true;
 let blinkAuto = true;
-let nextBlinkAt = 0;
 let blinking = false;
+let nextBlinkAt = 0;
 let front = 'A';
+let speaking = false;
+let speakQueue = [];
+let speakTimer = null;
+let speakStart = 0;
+let speed = 1;
 
 const imgA = document.getElementById('imgA');
 const imgB = document.getElementById('imgB');
 const stage = document.getElementById('stage');
 
-function assetPath(exprName, mouthLv, blink) {
+function assetPath(e, lv, blink) {
   const dir = `${ROOT}/${charId}`;
-  if (blink) return `${dir}/blink_${exprName}.webp`;
-  const cap = Math.min(mouthLv, MAXLV[exprName] ?? 2);
-  return `${dir}/face_${exprName}_mouth${cap}.webp`;
+  if (blink) return `${dir}/blink_${e}.webp`;
+  return `${dir}/face_${e}_mouth${Math.min(lv, MAXLV[e] ?? 2)}.webp`;
 }
 
 function show(path, ms) {
@@ -125,19 +130,140 @@ function show(path, ms) {
   document.getElementById('path').textContent = path.split('/').pop();
 }
 
-function render(ms) {
-  const path = assetPath(expr, mouth, blinking);
+let lastSwitch = 0;
+let pending = null;
+function commit(path, ms, force) {
+  const now = performance.now();
+  if (!force && Math.abs(now - lastSwitch) < 100) {
+    pending = { path, ms };
+    return;
+  }
+  pending = null;
+  lastSwitch = now;
+  show(path, ms);
+}
+setInterval(() => {
+  if (pending) { const p = pending; pending = null; lastSwitch = performance.now(); show(p.path, p.ms); }
+}, 30);
+
+function apply(ms, force) {
+  if (blinking) return;
+  const path = assetPath(expr, mouth, false);
   const cur = front === 'A' ? imgA : imgB;
-  if (cur.src.endsWith(path.split('/').pop())) return;
-  show(path, ms ?? fadeMs);
+  if (!force && cur.src.endsWith(path.split('/').pop())) return;
+  commit(path, ms, force);
+}
+
+// 音节包络（与 Dart 端 coach_animation_timeline.dart 同规则）
+function segments(text) {
+  const out = []; // {syllables, unit, pause}
+  let i = 0;
+  const isLatin = c => /[A-Za-z']/.test(c);
+  const isDigit = c => /\d/.test(c);
+  const isCjk = c => /[\u4e00-\u9fff]/.test(c);
+  const pauses = '.!?;:,。！？；：，、…—\n';
+  while (i < text.length) {
+    const c = text[i];
+    if (isLatin(c)) {
+      let j = i; while (j < text.length && isLatin(text[j])) j++;
+      const w = text.slice(i, j).toLowerCase();
+      let n = (w.match(/[aeiouy]+/g) || []).length;
+      if (n > 1 && w.length > 3 && !/[aeiouy]e$/.test(w)) n -= 1;
+      out.push({ syllables: Math.max(1, n), unit: 1, pause: false });
+      i = j; continue;
+    }
+    if (isDigit(c)) {
+      let j = i; while (j < text.length && isDigit(text[j])) j++;
+      out.push({ syllables: Math.ceil((j - i) / 2), unit: 1, pause: false });
+      i = j; continue;
+    }
+    if (isCjk(c)) {
+      let j = i; while (j < text.length && isCjk(text[j])) j++;
+      let s = i;
+      while (s < j) {
+        const size = j - s >= 2 ? 2 : 1;
+        out.push({ syllables: size, unit: 1.25, pause: false });
+        s += size;
+      }
+      i = j; continue;
+    }
+    if (pauses.includes(c) && out.length) out[out.length - 1].pause = true;
+    i++;
+  }
+  return out;
+}
+
+function buildCues(text, totalMs) {
+  const words = segments(text);
+  const specs = [];
+  words.forEach((w, wi) => {
+    for (let s = 0; s < w.syllables; s++) {
+      const shape = (s === 0 && w.syllables >= 3) ? 'wide'
+        : (s === w.syllables - 1 && w.syllables >= 3) ? 'rounded' : 'open';
+      specs.push({ units: w.unit * (1 + (Math.random() - .5) * .16), shape });
+    }
+    if (wi < words.length - 1) {
+      specs.push({ units: (w.pause ? .42 : .16) * (1 + Math.random() * .25), shape: 'closed' });
+    }
+  });
+  const total = specs.reduce((a, s) => a + s.units, 0) || 1;
+  const per = totalMs / total;
+  const cues = [];
+  let cursor = 0;
+  for (const spec of specs) {
+    if (cursor >= totalMs) break;
+    let span = Math.max(spec.shape === 'closed' ? 70 : 55, Math.round(spec.units * per));
+    let idx = 0;
+    let remaining = span;
+    while (remaining > 0 && cursor < totalMs) {
+      const chunk = remaining > 300 ? 260 : remaining;
+      let shape = spec.shape;
+      if (spec.shape !== 'closed' && idx > 0) shape = idx % 2 === 1 ? 'wide' : 'open';
+      cues.push({ at: cursor, shape });
+      cursor += chunk; remaining -= chunk; idx++;
+    }
+  if (cues.length && cursor < totalMs) cues.push({ at: cursor, shape: 'closed' });
+  return { cues, totalMs };
+}
+
+function levelOf(shape) {
+  return shape === 'closed' ? 0 : shape === 'open' ? 1 : shape === 'wide' ? 2 : 1;
+}
+
+function startTalk() {
+  speaking = true;
+  const btn = document.getElementById('talk');
+  btn.textContent = '停止朗读'; btn.classList.add('active');
+  const text = document.getElementById('script').value.trim() || 'Good morning.';
+  const chars = text.length;
+  // 与真机一致：约 55ms/字，夹在 0.8–12s。
+  const totalMs = Math.min(12000, Math.max(800, chars * 55)) / speed;
+  const { cues } = buildCues(text, totalMs);
+  speakStart = performance.now();
+  expr = 'neutral';
+  paint();
+  const tick = () => {
+    if (!speaking) return;
+    const t = (performance.now() - speakStart);
+    let shape = 'open';
+    for (const c of cues) { if (t >= c.at) shape = c.shape; else break; }
+    const lv = levelOf(shape);
+    if (lv !== mouth) { mouth = lv; paint(); apply(60); }
+    if (t > cues[cues.length - 1].at + 120) { stopTalk(); return; }
+    speakTimer = setTimeout(tick, 60);
+  };
+  tick();
+}
+function stopTalk() {
+  speaking = false; clearTimeout(speakTimer); speakTimer = null;
+  const btn = document.getElementById('talk');
+  btn.textContent = '开始朗读'; btn.classList.remove('active');
+  mouth = 0; paint(); apply(60, true);
 }
 
 // 控件
 const sel = document.getElementById('char');
-CHARS.forEach(c => {
-  const o = document.createElement('option');
-  o.value = c; o.textContent = c; sel.appendChild(o);
-});
+CHARS.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o); });
 sel.value = charId;
 sel.onchange = () => { charId = sel.value; expr = 'neutral'; mouth = 0; resetFront(); };
 
@@ -150,10 +276,7 @@ const exprBox = document.getElementById('exprs');
 EXPRS.forEach(e => {
   const b = document.createElement('button');
   b.textContent = e; b.dataset.e = e;
-  b.onclick = () => {
-    expr = e; mouth = Math.min(mouth, MAXLV[e] ?? 2);
-    paint(); render();
-  };
+  b.onclick = () => { expr = e; mouth = Math.min(mouth, MAXLV[e] ?? 2); paint(); apply(220, true); };
   exprBox.appendChild(b);
 });
 
@@ -161,7 +284,7 @@ const mouthBox = document.getElementById('mouths');
 [0,1,2].forEach(m => {
   const b = document.createElement('button');
   b.textContent = m; b.dataset.m = m;
-  b.onclick = () => { mouth = m; paint(); render(); };
+  b.onclick = () => { mouth = m; paint(); apply(60, true); };
   mouthBox.appendChild(b);
 });
 
@@ -170,34 +293,20 @@ function paint() {
   [...mouthBox.children].forEach(b => b.classList.toggle('active', +b.dataset.m === mouth));
 }
 
-document.getElementById('fade').oninput = e => {
-  fadeMs = +e.target.value;
-  document.getElementById('fadeLab').textContent = fadeMs;
+document.getElementById('talk').onclick = () => speaking ? stopTalk() : startTalk();
+document.getElementById('speed').oninput = e => {
+  speed = +e.target.value / 100;
+  document.getElementById('speedLab').textContent = e.target.value;
+  if (speaking) { stopTalk(); startTalk(); }
 };
 
-document.getElementById('interval').oninput = e => {
-  interval = +e.target.value;
-  document.getElementById('ivLab').textContent = interval;
-  if (talking) { stopTalk(); startTalk(); }
+const motionBtn = document.getElementById('motion');
+motionBtn.onclick = () => {
+  motionOn = !motionOn;
+  motionBtn.textContent = '微动作：' + (motionOn ? '开' : '关');
+  if (!motionOn) stage.style.transform = 'none';
+  else stage.style.transform = 'scale(1.012)';
 };
-
-const talkBtn = document.getElementById('talk');
-function startTalk() {
-  talking = true; talkBtn.classList.add('active'); talkBtn.textContent = '停止';
-  const seq = [1,2,1,0,1,2,0,1,2,1,0,1];
-  let i = 0;
-  const tick = () => {
-    mouth = seq[i % seq.length]; i++;
-    paint(); render();
-    talkingTimer = setTimeout(tick, interval + (Math.random()*40 - 20));
-  };
-  tick();
-}
-function stopTalk() {
-  talking = false; talkBtn.classList.remove('active'); talkBtn.textContent = '开始 / 停止';
-  clearTimeout(talkingTimer); talkingTimer = null;
-}
-talkBtn.onclick = () => talking ? stopTalk() : startTalk();
 
 const blinkBtn = document.getElementById('blinkOnce');
 blinkBtn.onclick = () => doBlink();
@@ -210,29 +319,44 @@ autoBtn.onclick = () => {
 
 function doBlink() {
   if (blinking) return;
-  blinking = true; render(40);
-  setTimeout(() => { blinking = false; render(40); }, 120);
+  blinking = true;
+  const cur = front === 'A' ? imgA : imgB;
+  const nxt = front === 'A' ? imgB : imgA;
+  nxt.style.transitionDuration = '60ms';
+  nxt.src = assetPath(expr, mouth, true);
+  nxt.classList.add('on'); cur.classList.remove('on');
+  front = front === 'A' ? 'B' : 'A';
+  setTimeout(() => {
+    blinking = false;
+    const c2 = front === 'A' ? imgA : imgB;
+    const n2 = front === 'A' ? imgB : imgA;
+    n2.style.transitionDuration = '60ms';
+    n2.src = assetPath(expr, mouth, false);
+    n2.classList.add('on'); c2.classList.remove('on');
+    front = front === 'A' ? 'B' : 'A';
+  }, 120);
 }
 
-function scheduleBlink() {
-  const ms = 3500 + Math.random() * 3000;
-  nextBlinkAt = performance.now() + ms;
-}
+function scheduleBlink() { nextBlinkAt = performance.now() + 3500 + Math.random() * 3000; }
 scheduleBlink();
 
-// 帧率计
-let frames = 0, last = performance.now();
+let frames = 0, last = performance.now(), t0 = performance.now();
 function loop(now) {
   frames++;
   if (now - last >= 1000) {
     document.getElementById('fps').textContent = frames;
     frames = 0; last = now;
   }
-  if (blinkAuto && !blinking && now >= nextBlinkAt) {
-    doBlink(); scheduleBlink();
+  if (motionOn) {
+    // 呼吸 4.6s、轻摆 9.4s（与 Dart 端同周期）
+    const breath = (1 - Math.cos(((now - t0) / 4600) * 2 * Math.PI)) / 2;
+    const sway = Math.sin(((now - t0) / 9400) * 2 * Math.PI);
+    stage.style.transform =
+      `translate(${(sway * 1.6).toFixed(2)}px, 0px) rotate(${(sway * 0.63).toFixed(2)}deg) scale(${(1.012 + 0.006 * breath).toFixed(4)})`;
   }
-  const left = Math.max(0, (nextBlinkAt - now) / 1000);
-  document.getElementById('blinkIn').textContent = blinkAuto ? left.toFixed(1) : '–';
+  if (blinkAuto && !blinking && now >= nextBlinkAt) { doBlink(); scheduleBlink(); }
+  document.getElementById('blinkIn').textContent =
+    blinkAuto ? Math.max(0, (nextBlinkAt - now) / 1000).toFixed(1) : '–';
   requestAnimationFrame(loop);
 }
 
