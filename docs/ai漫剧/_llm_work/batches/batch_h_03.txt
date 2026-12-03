@@ -1,0 +1,6 @@
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/038_逆袭_重来的答案.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/039_逆袭_最后一页第七天.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/040_逆袭_补课的名字.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/041_校园_校牌那天.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/042_重生_十年前考试前一晚.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/044_穿越_无人认领的灯.json

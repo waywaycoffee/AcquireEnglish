@@ -1,0 +1,6 @@
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/227_重生_那年未晚.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/228_修仙_剑冢长明.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/229_穿越_借来之后.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/230_都市_雨夜有光.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/231_末世_断电不熄.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/232_重生_那年的人.json

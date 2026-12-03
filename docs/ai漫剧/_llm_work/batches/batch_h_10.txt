@@ -1,0 +1,6 @@
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/087_重生_重来选择.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/088_修仙_剑冢初开.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/089_重生_考试前一晚选择.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/091_悬疑_十三号记录.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/092_悬疑_第七考场那天.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/093_悬疑_第二遍铃三分钟.json

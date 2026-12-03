@@ -1,0 +1,6 @@
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/389_修仙_药园初开.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/390_穿越_异乡无声.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/391_都市_旧巷之后.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/392_末世_幸存第七日.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/393_重生_回到的人.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/394_修仙_药园之下.json
