@@ -21,6 +21,7 @@ import '../../words/presentation/word_clip_launch.dart';
 import '../data/coach_english_voices.dart';
 import '../data/digital_human_catalog.dart';
 import '../data/guided_lesson_client.dart';
+import '../data/oral_coach_pipeline_client.dart';
 import '../domain/coach_animation_timeline.dart';
 import '../domain/coach_explain_style.dart';
 import '../domain/guided_lesson.dart';
@@ -126,6 +127,13 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   bool _mouthRebased = false;
   bool _mouthAwaitingAudio = false;
   int _speakGen = 0;
+
+  /// B/C: text → CosyVoice/GPU MP3 URL (memory). Survives the lesson session.
+  final Map<String, String> _speechUrlCache = <String, String>{};
+  final Set<String> _speechWarmInflight = <String>{};
+
+  /// D: skip GPU pipeline briefly after a miss so ECS cache stays primary.
+  DateTime? _gpuTtsCooldownUntil;
 
   /// One-shot celebrate / encourage after follow-read scoring.
   CoachMotion? _scoreReaction;
@@ -476,6 +484,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
             : _coachFeedbackLine(score, passed: passed);
         _pullbackHint = '';
       });
+      _prefetchAround(next);
       unawaited(_speakNarration());
     } catch (_) {
       // Offline / error: still advance locally so the outline can finish.
@@ -489,6 +498,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
           _index = next;
           _state = DhGuideState.explaining;
         });
+        _prefetchAround(next);
         unawaited(_speakNarration());
       }
     }
@@ -590,30 +600,171 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     return bilingualVoiceIdForPersona(persona);
   }
 
-  /// Warm ECS + memory cache for upcoming lines in the selected persona voice.
-  /// Does not block UI — first speak still waits briefly on that line only.
-  void _warmPersonaSpeechCache(DhScript script) {
-    final AliyunSpeechService aliyun = ref.read(aliyunSpeechServiceProvider);
-    if (!aliyun.isAvailable) return;
-    final String voice = _personaCloudVoice;
+  DigitalHumanPersona get _selectedPersona =>
+      ref.read(learningSettingsProvider).selectedDigitalHuman;
+
+  List<String> _speechLinesForSegment(DhSegment seg) {
     final List<String> lines = <String>[];
-    for (final DhSegment seg in script.segments) {
-      final String narration = seg.narration.trim();
-      if (narration.length >= 4) lines.add(narration);
-      final DhQuestion? q = seg.question;
-      final bool skipDemo = seg.isExpressTurn ||
-          (q?.isChoice ?? false) ||
-          (q?.isTranslate ?? false) ||
-          (q?.isExpress ?? false);
-      final String demo = seg.demoText.trim();
-      if (!skipDemo && demo.length >= 4 && demo != narration) {
-        lines.add(demo);
+    final String narration = seg.narration.trim();
+    if (narration.length >= 4) lines.add(narration);
+    final DhQuestion? q = seg.question;
+    final bool skipDemo = seg.isExpressTurn ||
+        (q?.isChoice ?? false) ||
+        (q?.isTranslate ?? false) ||
+        (q?.isExpress ?? false);
+    final String demo = seg.demoText.trim();
+    if (!skipDemo && demo.length >= 4 && demo != narration) {
+      lines.add(demo);
+    }
+    return lines;
+  }
+
+  void _rememberSpeechUrl(String text, String url) {
+    final String key = text.trim();
+    final String value = url.trim();
+    if (key.isEmpty || value.isEmpty) return;
+    _speechUrlCache[key] = value;
+  }
+
+  /// D — optional GPU / oral-coach pipeline CosyVoice (short budget).
+  Future<String?> _tryGpuPersonaSpeech(String text) async {
+    final DateTime? cool = _gpuTtsCooldownUntil;
+    if (cool != null && DateTime.now().isBefore(cool)) {
+      return null;
+    }
+    final LearningSettingsState settings = ref.read(learningSettingsProvider);
+    final String pipeline = settings.oralCoachPipelineUrl.trim();
+    if (pipeline.isEmpty) return null;
+    try {
+      final ({String url, String provider})? hit =
+          await OralCoachPipelineClient().synthesizeSpeechWithProvider(
+        rawBaseUrl: pipeline,
+        text: text,
+        digitalHumanId: _selectedPersona.id,
+        ttsVoice: _personaCloudVoice,
+        language: _ttsLanguageFor(text).startsWith('zh') ? 'zh' : 'en',
+        latencyBudget: const Duration(milliseconds: 1400),
+      );
+      final String? url = hit?.url.trim();
+      if (url == null || url.isEmpty) {
+        _gpuTtsCooldownUntil =
+            DateTime.now().add(const Duration(seconds: 45));
+        return null;
+      }
+      _rememberSpeechUrl(text, url);
+      return url;
+    } catch (_) {
+      _gpuTtsCooldownUntil = DateTime.now().add(const Duration(seconds: 45));
+      return null;
+    }
+  }
+
+  /// B — ECS/OSS reading-speech cache for the persona voice.
+  Future<String?> _tryEcsPersonaSpeech(String text) async {
+    final AliyunSpeechService aliyun = ref.read(aliyunSpeechServiceProvider);
+    if (!aliyun.isAvailable) return null;
+    try {
+      final String? url = await aliyun
+          .resolveAudioUrl(text, voice: _personaCloudVoice)
+          .timeout(const Duration(milliseconds: 1800));
+      if (url == null || url.trim().isEmpty) return null;
+      _rememberSpeechUrl(text, url);
+      return url.trim();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Resolve playable URL: memory → race(GPU D, ECS B) → null (device TTS).
+  Future<String?> _resolvePersonaSpeechUrl(String text) async {
+    final String spoken = text.trim();
+    if (spoken.isEmpty) return null;
+    final String? cached = _speechUrlCache[spoken];
+    if (cached != null && cached.isNotEmpty) return cached;
+
+    final Completer<String> winner = Completer<String>();
+    void offer(String? url) {
+      final String value = (url ?? '').trim();
+      if (value.isEmpty || winner.isCompleted) return;
+      winner.complete(value);
+    }
+
+    final Future<String?> gpu = _tryGpuPersonaSpeech(spoken);
+    final Future<String?> ecs = _tryEcsPersonaSpeech(spoken);
+    unawaited(gpu.then(offer));
+    unawaited(ecs.then(offer));
+
+    try {
+      return await winner.future.timeout(const Duration(milliseconds: 2000));
+    } on TimeoutException {
+      final List<String?> both = await Future.wait<String?>(<Future<String?>>[
+        gpu,
+        ecs,
+      ]);
+      for (final String? u in both) {
+        if (u != null && u.isNotEmpty) return u;
+      }
+      return null;
+    }
+  }
+
+  /// Warm one line into memory without blocking the UI.
+  void _warmSpeechLine(String text) {
+    final String spoken = text.trim();
+    if (spoken.length < 4) return;
+    if (_speechUrlCache.containsKey(spoken)) return;
+    if (_speechWarmInflight.contains(spoken)) return;
+    _speechWarmInflight.add(spoken);
+    unawaited(() async {
+      try {
+        await _resolvePersonaSpeechUrl(spoken);
+      } finally {
+        _speechWarmInflight.remove(spoken);
+      }
+    }());
+  }
+
+  /// C — while on [index], prefetch this + next segment lines.
+  void _prefetchAround(int index) {
+    final DhScript? script = _script;
+    if (script == null) return;
+    for (int i = index; i <= index + 1 && i < script.segments.length; i++) {
+      for (final String line in _speechLinesForSegment(script.segments[i])) {
+        // Prefer existing OSS pregen URL when the script already has it.
+        final String baked = script.segments[i].demoAudioUrl.trim();
+        if (baked.isNotEmpty &&
+            line == script.segments[i].demoText.trim()) {
+          _rememberSpeechUrl(line, baked);
+          continue;
+        }
+        if (baked.isNotEmpty &&
+            line == script.segments[i].narration.trim() &&
+            (script.segments[i].kind == 'explain' ||
+                script.segments[i].kind == 'summary')) {
+          _rememberSpeechUrl(line, baked);
+          continue;
+        }
+        _warmSpeechLine(line);
       }
     }
-    // Cap warm queue so lesson start does not stampede CosyVoice.
-    for (final String line in lines.take(10)) {
-      unawaited(aliyun.resolveAudioUrl(line, voice: voice));
+  }
+
+  /// B — warm whole lesson (capped) after boot; C handles the hot path.
+  void _warmPersonaSpeechCache(DhScript script) {
+    final List<String> lines = <String>[];
+    for (final DhSegment seg in script.segments) {
+      final String baked = seg.demoAudioUrl.trim();
+      for (final String line in _speechLinesForSegment(seg)) {
+        if (baked.isNotEmpty) {
+          _rememberSpeechUrl(line, baked);
+        }
+        lines.add(line);
+      }
     }
+    for (final String line in lines.take(12)) {
+      _warmSpeechLine(line);
+    }
+    _prefetchAround(0);
   }
 
   Future<void> _speakUtterance(String text, {String? recordedUrl}) async {
@@ -622,32 +773,26 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final int gen = ++_speakGen;
     if (mounted) setState(() => _speaking = true);
     _beginDigitalMouth(spoken);
+    // C: start fetching the next beat while this one resolves/plays.
+    _prefetchAround(_index);
     try {
-      // Real persona voice path:
-      // 1) segment demo_audio_url (OSS pregen) → instant
-      // 2) ECS/memory CosyVoice cache for this persona voice → usually <1s when warm
-      // 3) short live synth budget → else device TTS (never stall 10s)
+      // B/C/D stack for real persona voice:
+      // 1) segment demo_audio_url (OSS lesson pregen) → instant
+      // 2) memory cache from warm/prefetch
+      // 3) race GPU pipeline (D) vs ECS CosyVoice cache (B)
+      // 4) device TTS fallback — never stall ~10s
       String? playUrl = (recordedUrl == null || recordedUrl.trim().isEmpty)
           ? null
           : recordedUrl.trim();
-      if (playUrl == null) {
-        final AliyunSpeechService aliyun = ref.read(aliyunSpeechServiceProvider);
-        if (aliyun.isAvailable) {
-          try {
-            playUrl = await aliyun
-                .resolveAudioUrl(spoken, voice: _personaCloudVoice)
-                .timeout(const Duration(milliseconds: 1800));
-          } catch (_) {
-            playUrl = null;
-          }
-        }
+      if (playUrl != null) {
+        _rememberSpeechUrl(spoken, playUrl);
+      } else {
+        playUrl = await _resolvePersonaSpeechUrl(spoken);
       }
       await ref.read(wordPronunciationServiceProvider).speak(
             spoken,
             language: _ttsLanguageFor(spoken),
             recordedUrl: playUrl,
-            // Cloud already resolved above with persona voice; skip generic
-            // Settings-voice CosyVoice second try.
             preferCloud: false,
             onAudioDuration: _rebaseDigitalMouthToDuration,
             onAudioPosition: _onAudioPosition,
@@ -658,6 +803,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         _endDigitalMouth();
         if (mounted) setState(() => _speaking = false);
       }
+      _prefetchAround(_index + 1);
     }
   }
 
