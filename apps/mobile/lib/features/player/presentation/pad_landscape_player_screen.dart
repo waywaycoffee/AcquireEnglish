@@ -360,6 +360,7 @@ class PadLandscapePlayerScreenState
     final Player? live = _videoPlayer;
     if (live != null) {
       unawaited(live.pause());
+      unawaited(live.stop());
     }
     _playhead.dispose();
     SubtitleCompletionScheduler.instance.setPlayerActive(false);
@@ -1366,6 +1367,9 @@ class PadLandscapePlayerScreenState
     // Large demuxer cache only for progressive HTTP — local 2h MKV + 48MB OOMs.
     final bool wantsLargeBuffer =
         isBilibili || isNetdiskPlayUrl(_videoAsset);
+    // Kill any still-disposing previous study player before opening another.
+    await StudyPlaybackCoordinator.stopAll();
+    if (!mounted) return;
     final Player player = createStudyVideoPlayer(
       largeNetworkBuffer: wantsLargeBuffer,
     );
@@ -2553,10 +2557,17 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
     _videoIsPlaying = false;
     _videoDisposal = () async {
       try {
+        await player.pause();
+      } catch (_) {}
+      try {
+        await player.stop();
+      } catch (_) {}
+      try {
         await player.dispose();
       } catch (_) {
         // Ignore cleanup failures, disposal is best effort.
       }
+      StudyPlaybackCoordinator.markDisposed(player);
     }();
     await _videoDisposal;
   }

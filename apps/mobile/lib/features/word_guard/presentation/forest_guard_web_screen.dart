@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../../router/rail_branch_stack.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 
 /// Full Forest Guard (弹珠 + 塔防 + 养成) hosted as local Three.js prototype.
@@ -20,6 +21,8 @@ class _ForestGuardWebScreenState extends State<ForestGuardWebScreen>
   late final WebViewController _controller;
   String? _error;
   bool _ready = false;
+  bool _branchActive = true;
+  bool _disposedSession = false;
   HttpServer? _assetServer;
 
   @override
@@ -124,16 +127,43 @@ class _ForestGuardWebScreenState extends State<ForestGuardWebScreen>
       case AppLifecycleState.hidden:
         unawaited(_runGuardJs('pause()'));
       case AppLifecycleState.resumed:
-        unawaited(_runGuardJs('resume()'));
+        if (_branchActive && !_disposedSession) {
+          unawaited(_runGuardJs('resume()'));
+        }
       case AppLifecycleState.detached:
-        unawaited(_runGuardJs('dispose()'));
+        unawaited(_tearDownSession());
     }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final bool active = RailBranchActive.of(context);
+    if (_branchActive && !active) {
+      // Rail branch stays mounted; stop the WebGL loop so it cannot run
+      // while the learner is on another channel.
+      unawaited(_runGuardJs('pause()'));
+      unawaited(_runGuardJs('dispose()'));
+      _disposedSession = true;
+    } else if (!_branchActive && active && _disposedSession) {
+      _disposedSession = false;
+      unawaited(_bootstrap());
+    }
+    _branchActive = active;
+  }
+
+  Future<void> _tearDownSession() async {
+    await _runGuardJs('pause()');
+    await _runGuardJs('dispose()');
+    try {
+      await _controller.loadRequest(Uri.parse('about:blank'));
+    } catch (_) {}
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    unawaited(_runGuardJs('dispose()'));
+    unawaited(_tearDownSession());
     unawaited(_assetServer?.close(force: true));
     super.dispose();
   }

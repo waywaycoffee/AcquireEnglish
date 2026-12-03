@@ -43,6 +43,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('sidebar'), findsOneWidget);
     expect(prefs.getBool(kSidebarCollapsedPrefsKey), isFalse);
+
+    // Collapse again via the same elevated edge handle (not only long-press).
+    await tester.tap(find.byKey(CollapsibleSidebarLayout.handleKey));
+    await tester.pumpAndSettle();
+    expect(find.text('sidebar'), findsNothing);
+    expect(prefs.getBool(kSidebarCollapsedPrefsKey), isTrue);
+
+    // Missed taps near the chip must not matter; center of handle still works.
+    await tester.tap(find.byKey(CollapsibleSidebarLayout.handleKey));
+    await tester.pumpAndSettle();
+    expect(find.text('sidebar'), findsOneWidget);
   });
 
   testWidgets('restores collapsed preference on launch', (

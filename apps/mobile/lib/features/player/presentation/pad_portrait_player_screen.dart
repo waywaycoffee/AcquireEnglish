@@ -607,6 +607,7 @@ class PadPortraitPlayerScreenState
     final Player? live = _videoPlayer;
     if (live != null) {
       unawaited(live.pause());
+      unawaited(live.stop());
     }
     try {
       unawaited(ref.read(earGrindProvider.notifier).stopAndClose());
@@ -1830,6 +1831,9 @@ class PadPortraitPlayerScreenState
         (netdiskCourseLookup != null && isNetdiskCourse(netdiskCourseLookup));
     // Large demuxer cache only for progressive HTTP — local 2h MKV + 48MB OOMs.
     final bool wantsLargeBuffer = isBilibili || isNetdiskPlayUrl(_videoAsset);
+    // Kill any still-disposing previous study player before opening another.
+    await StudyPlaybackCoordinator.stopAll();
+    if (!mounted) return;
     final Player player = createStudyVideoPlayer(
       largeNetworkBuffer: wantsLargeBuffer,
     );
@@ -3190,6 +3194,7 @@ class PadPortraitPlayerScreenState
       } catch (_) {
         // Ignore cleanup failures, disposal is best effort.
       }
+      StudyPlaybackCoordinator.markDisposed(player);
     }();
     await _videoDisposal;
   }
