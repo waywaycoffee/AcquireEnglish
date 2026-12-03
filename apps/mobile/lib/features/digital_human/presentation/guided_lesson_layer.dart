@@ -967,58 +967,158 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
               ? 'I can see it in the photo.'
               : 'I can see it in the photo.');
     }
-    // Surface the rewrite on the local board for this turn.
-    final DhScript? script = _script;
-    if (script != null && _index >= 0 && _index < script.segments.length) {
-      final List<DhSegment> segs = List<DhSegment>.from(script.segments);
-      final DhSegment cur = segs[_index];
-      segs[_index] = DhSegment(
-        nodeId: cur.nodeId,
-        kind: cur.kind,
-        title: cur.title,
-        narration: cur.narration,
-        board: <String>[
-          chinese ? '你说：${uttered.trim()}' : 'You said: ${uttered.trim()}',
-          chinese ? '地道说法：$idiomatic' : 'Idiomatic: $idiomatic',
-          ...cur.board.take(4),
-        ],
-        demoText: idiomatic,
-        demoAudioUrl: cur.demoAudioUrl,
-        videoUrl: cur.videoUrl,
-        microphoneEnabled: cur.microphoneEnabled,
-        question: cur.question,
-        nextAction: cur.nextAction,
-      );
-      setState(() {
-        _script = DhScript(
-          scriptId: script.scriptId,
-          title: script.title,
-          materialType: script.materialType,
-          materialId: script.materialId,
-          version: script.version,
-          segments: List<DhSegment>.unmodifiable(segs),
-        );
-        _scoreReaction = CoachMotion.encouraging;
-        _lastScoreLabel = chinese ? '地道说法已给出' : 'Idiomatic line ready';
-      });
-    }
+    // Rewrite board + convert this node into a shadow turn so CTA becomes
+    // "跟读地道说法" (not another free-expression sheet).
+    _promoteExpressToShadow(
+      uttered: uttered.trim(),
+      idiomatic: idiomatic,
+      chinese: chinese,
+    );
     final String speakBody = coachReply
         .replaceAll(RegExp(r'^\s*EN:\s*.+$', multiLine: true), '')
         .trim();
+    final String invite = chinese
+        ? '可以这样说：$idiomatic。来，跟着老师把这句读准，读对再继续。'
+        : 'You can say: $idiomatic. Now shadow it until it sounds right.';
     final String toSpeak = speakBody.isEmpty
-        ? (chinese
-            ? '可以这样说：$idiomatic'
-            : 'You can say: $idiomatic')
+        ? invite
         : (speakBody.contains(idiomatic)
-            ? speakBody
-            : '$speakBody ${chinese ? '地道说法是' : 'Say'}：$idiomatic');
+            ? '$speakBody ${chinese ? '来，跟着老师把这句读准。' : 'Now shadow this line.'}'
+            : '$speakBody ${chinese ? '地道说法是' : 'Say'}：$idiomatic。'
+                '${chinese ? '来，跟着老师把这句读准。' : ' Now shadow it.'}');
     try {
       await _speakUtterance(toSpeak);
     } catch (_) {}
     if (!mounted) {
       return;
     }
-    await _presentPracticeScore(score: 88, passed: true);
+    await _shadowUntilPassed(
+      target: idiomatic,
+      passScore: 80,
+      episodeSuffix: 'express-shadow',
+    );
+  }
+
+  /// After free-expression rewrite, turn the current node into a shadow drill.
+  void _promoteExpressToShadow({
+    required String uttered,
+    required String idiomatic,
+    required bool chinese,
+  }) {
+    final DhScript? script = _script;
+    if (script == null || _index < 0 || _index >= script.segments.length) {
+      return;
+    }
+    final List<DhSegment> segs = List<DhSegment>.from(script.segments);
+    final DhSegment cur = segs[_index];
+    segs[_index] = DhSegment(
+      nodeId: cur.nodeId,
+      kind: 'shadow',
+      title: chinese ? '跟读地道说法' : 'Shadow the line',
+      narration: chinese
+          ? '请跟读这句地道英文，读准再继续：$idiomatic'
+          : 'Shadow this idiomatic line until it sounds right: $idiomatic',
+      board: <String>[
+        if (uttered.isNotEmpty)
+          chinese ? '你说：$uttered' : 'You said: $uttered',
+        chinese ? '地道说法：$idiomatic' : 'Idiomatic: $idiomatic',
+        chinese ? '跟读直到读对' : 'Shadow until you pass',
+        ...cur.board.take(3),
+      ],
+      demoText: idiomatic,
+      demoAudioUrl: cur.demoAudioUrl,
+      videoUrl: cur.videoUrl,
+      microphoneEnabled: true,
+      question: DhQuestion(
+        prompt: chinese ? '请跟读地道说法' : 'Shadow the idiomatic line',
+        reference: idiomatic,
+        scoreMode: 'pronunciation',
+        passScore: 80,
+      ),
+      nextAction: cur.nextAction,
+    );
+    setState(() {
+      _script = DhScript(
+        scriptId: script.scriptId,
+        title: script.title,
+        materialType: script.materialType,
+        materialId: script.materialId,
+        version: script.version,
+        segments: List<DhSegment>.unmodifiable(segs),
+      );
+      _scoreReaction = CoachMotion.listening;
+      _lastScoreLabel = chinese ? '请跟读地道说法' : 'Shadow the idiomatic line';
+      _state = DhGuideState.asking;
+    });
+  }
+
+  /// Repeat pronunciation assessment on [target] until the learner passes.
+  Future<void> _shadowUntilPassed({
+    required String target,
+    int passScore = 80,
+    String episodeSuffix = 'shadow',
+  }) async {
+    final String speakTarget = _englishSpeakTarget(target);
+    final PronunciationAssessmentTarget assessmentTarget =
+        PronunciationAssessmentTarget.wordOnly(speakTarget);
+    if (speakTarget.isEmpty || assessmentTarget.validationError != null) {
+      await _presentPracticeScore(score: 85, passed: true);
+      return;
+    }
+    final DhSegment? seg = _current;
+    final String nodeId = seg?.nodeId ?? 'express';
+    while (mounted) {
+      setState(() {
+        _state = DhGuideState.asking;
+        _scoreReaction = CoachMotion.listening;
+        _lastScoreLabel = _englishOnlyTeacher
+            ? 'Shadow: $speakTarget'
+            : '跟读：$speakTarget';
+      });
+      try {
+        await _speakUtterance(speakTarget);
+      } catch (_) {}
+      if (!mounted) {
+        return;
+      }
+      final PronunciationAssessmentResult? result =
+          await showPronunciationAssessmentDialog(
+        context,
+        target: assessmentTarget,
+        episodeId: 'dh:${_script?.scriptId ?? ''}:$nodeId:$episodeSuffix',
+        autoCloseOnScore: true,
+      );
+      if (!mounted) {
+        return;
+      }
+      if (result == null) {
+        // Dismissed without a score — stay on this shadow node for another try.
+        setState(() {
+          _state = DhGuideState.explaining;
+          _lastScoreLabel = _englishOnlyTeacher
+              ? 'Tap to shadow again until you pass'
+              : '点下方按钮继续跟读，读对再继续';
+        });
+        return;
+      }
+      final double score = result.suggestedScore ?? result.accuracy ?? 0;
+      if (score >= passScore) {
+        await _presentPracticeScore(score: score, passed: true);
+        return;
+      }
+      _playScoreReaction(passed: false);
+      final String retryLine = _englishOnlyTeacher
+          ? 'Almost — listen again, then shadow the same line.'
+          : '还差一点。再听老师读一遍，然后跟读同一句，读对再继续。';
+      setState(() {
+        _lastScoreLabel = retryLine;
+        _scoreReaction = CoachMotion.encouraging;
+      });
+      try {
+        await _speakUtterance(retryLine);
+      } catch (_) {}
+      // Loop: demo + assess again until pass.
+    }
   }
 
   Future<void> _onPractice() async {
