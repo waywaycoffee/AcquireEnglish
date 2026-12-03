@@ -158,14 +158,18 @@ class PhonemeDemoCardState extends State<PhonemeDemoCard>
   }
 }
 
-/// 把 `/iː/`、`i`、`θ`、`th`、`ð`、`dh` 这些写法归一到资产 key。
+/// 把 `/iː/`、`i`、`θ`、`th`、`ð`、`dh`、`/ʃ/`、`sh` 这些写法归一到资产 key。
 ///
-/// 试点只产了 i / u / th / dh / w / r 六个；不在表内返回 `i`（占位不动画）。
+/// 16 个角色各产了 12 个音：i / u / th / dh / w / r / l / sh / ch / f / v / ae。
+/// 不在表内返回 `i`（占位不动画）。
 String phonemeAssetKey(String phoneme) {
   final String p = phoneme
       .replaceAll('/', '')
       .replaceAll('ː', '')
       .replaceAll(':', '')
+      .replaceAll('tʃ', 'ch') // 必须先于 ʃ，否则 tʃ 会被拆成 tsh
+      .replaceAll('ʃ', 'sh')
+      .replaceAll('æ', 'ae')
       .trim()
       .toLowerCase();
   switch (p) {
@@ -185,10 +189,83 @@ String phonemeAssetKey(String phoneme) {
       return 'w';
     case 'r':
       return 'r';
+    case 'l':
+      return 'l';
+    case 'sh':
+      return 'sh';
+    case 'ch':
+    case 'tch':
+    case 'tsh':
+      return 'ch';
+    case 'f':
+      return 'f';
+    case 'v':
+      return 'v';
+    case 'ae':
+    case 'ash':
+      return 'ae';
     default:
       return 'i';
   }
 }
 
-/// 试点音素清单，供 UI 列出一排示范卡。
-const List<String> kPilotPhonemes = <String>['/iː/', '/uː/', '/θ/', '/ð/', '/w/', '/r/'];
+/// 发音部位提示。音素卡的静态唇形帧只能表达唇与齿，舌位和送气要靠文字补齐。
+///
+/// `/l/` 从正面几乎看不到舌尖，帧与中性帧差别很小，必须配上这里的提示才有效；
+/// 不返回空字符串时 UI 建议在卡片下方显示。
+String phonemeHint(String phoneme) {
+  switch (phonemeAssetKey(phoneme)) {
+    case 'i':
+      return '嘴角平拉、唇形扁平，舌前部抬高';
+    case 'u':
+      return '双唇收圆并向前突出';
+    case 'th':
+      return '舌尖轻放在上下门牙之间，不咬紧';
+    case 'dh':
+      return '舌尖轻触上门牙，声带振动';
+    case 'w':
+      return '双唇收圆前突，快速滑向后面的元音';
+    case 'r':
+      return '双唇略圆前突，舌尖上卷不碰上腭';
+    case 'l':
+      return '舌尖顶住上门牙背面的牙龈';
+    case 'sh':
+      return '双唇略圆前突，气流从舌面中部缝隙挤出';
+    case 'ch':
+      return '先像 /t/ 顶住，再松成 /ʃ/ 送出';
+    case 'f':
+      return '下唇贴上门牙，气流从细缝挤出，不振动';
+    case 'v':
+      return '下唇轻触上门牙，声带振动';
+    case 'ae':
+      return '下巴放低、嘴张大，嘴角略向两侧拉开';
+    default:
+      return '';
+  }
+}
+
+/// 示范音素清单：第一批 6 个难音 + 第二批 6 个音，供 UI 列出一排示范卡。
+const List<String> kPilotPhonemes = <String>[
+  '/iː/',
+  '/uː/',
+  '/θ/',
+  '/ð/',
+  '/w/',
+  '/r/',
+  '/l/',
+  '/ʃ/',
+  '/tʃ/',
+  '/f/',
+  '/v/',
+  '/æ/',
+];
+
+/// 第二批新增的 6 个音，单独列出便于分批上线。
+const List<String> kPilotPhonemesBatch2 = <String>[
+  '/l/',
+  '/ʃ/',
+  '/tʃ/',
+  '/f/',
+  '/v/',
+  '/æ/',
+];
