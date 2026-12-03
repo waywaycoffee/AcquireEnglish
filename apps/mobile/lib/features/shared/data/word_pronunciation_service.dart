@@ -112,6 +112,9 @@ class WordPronunciationService {
     bool allowSynthesisFallback = true,
     double? rate,
     bool forceCloud = false,
+    /// When false, skip Aliyun CosyVoice and go straight to on-device TTS
+    /// (interactive guided lessons — cloud cold synth was 3–10s per line).
+    bool preferCloud = true,
     void Function(Duration duration)? onAudioDuration,
     void Function(Duration position)? onAudioPosition,
     void Function(String text, int start, int end, String word)? onTtsProgress,
@@ -145,15 +148,16 @@ class WordPronunciationService {
       return;
     }
 
-    final bool tryCloud =
-        cloudAudioResolver != null && (preferAliyunCloud || forceCloud);
+    final bool tryCloud = preferCloud &&
+        cloudAudioResolver != null &&
+        (preferAliyunCloud || forceCloud);
     if (tryCloud) {
       // Interactive lessons cannot wait on CosyVoice cold starts (API receive
       // timeout is up to 90s). Bail to on-device TTS after a short budget.
       String? cloudUrl;
       try {
         cloudUrl = await cloudAudioResolver!(normalizedText).timeout(
-          const Duration(seconds: 3),
+          const Duration(milliseconds: 1200),
         );
       } on TimeoutException {
         cloudUrl = null;

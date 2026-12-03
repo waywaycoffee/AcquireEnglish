@@ -25,7 +25,9 @@ FaceExpression faceExpressionFor(CoachMotion motion) {
     case CoachMotion.thinking:
       return FaceExpression.think;
     case CoachMotion.speaking:
-      return FaceExpression.neutral;
+      // Teaching talk uses the demo face so learners see an active expression,
+      // not a frozen neutral still with only mouth ticks.
+      return FaceExpression.demo;
     case CoachMotion.encouraging:
       return FaceExpression.empathy;
     case CoachMotion.celebrating:

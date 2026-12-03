@@ -451,24 +451,39 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     final String? midPath = showingBlink ? null : _midPath;
     final String path = showingBlink ? blinkPath : (midPath ?? facePath);
 
-    final Widget face = AnimatedSwitcher(
-      duration: _switchDuration,
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeInCubic,
-      layoutBuilder: (Widget? current, List<Widget> previous) => Stack(
-        fit: StackFit.expand,
-        children: <Widget>[...previous, if (current != null) current],
-      ),
-      child: _assetImage(
-        path: path,
-        key: path,
-        onMissing: () => _assetImage(
-          path: facePath,
-          key: 'fallback-face-$facePath',
-          onMissing: _fallbackImage,
-        ),
-      ),
-    );
+    // Compact stages (motionEnabled=false): never crossfade. AnimatedSwitcher
+    // stacks previous frames for 60–220ms; on a 76px circle that reads as
+    // constant whole-face flicker, especially with 80ms mouth ticks.
+    // Also keep a stable Image key so gaplessPlayback can hold the prior frame
+    // while the next mouth webp decodes (ValueKey(path) would remount + flash).
+    final Widget face = widget.motionEnabled
+        ? AnimatedSwitcher(
+            duration: _switchDuration,
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            layoutBuilder: (Widget? current, List<Widget> previous) => Stack(
+              fit: StackFit.expand,
+              children: <Widget>[...previous, if (current != null) current],
+            ),
+            child: _assetImage(
+              path: path,
+              key: path,
+              onMissing: () => _assetImage(
+                path: facePath,
+                key: 'fallback-face-$facePath',
+                onMissing: _fallbackImage,
+              ),
+            ),
+          )
+        : _assetImage(
+            path: path,
+            key: 'face-grid-stable-${widget.char}',
+            onMissing: () => _assetImage(
+              path: facePath,
+              key: 'fallback-face-stable-${widget.char}',
+              onMissing: _fallbackImage,
+            ),
+          );
 
     final Widget tinted = ColoredBox(
       color: _manifest?.background ?? const Color(0xFFEDE9E4),

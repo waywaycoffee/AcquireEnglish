@@ -584,12 +584,15 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     if (mounted) setState(() => _speaking = true);
     _beginDigitalMouth(spoken);
     try {
+      // Guided lesson is turn-based: prefer on-device TTS for <300ms start.
+      // Pre-baked demo_audio_url (OSS) still plays when provided.
       await ref.read(wordPronunciationServiceProvider).speak(
             spoken,
             language: _ttsLanguageFor(spoken),
             recordedUrl: (recordedUrl == null || recordedUrl.trim().isEmpty)
                 ? null
                 : recordedUrl.trim(),
+            preferCloud: false,
             onAudioDuration: _rebaseDigitalMouthToDuration,
             onAudioPosition: _onAudioPosition,
             onTtsProgress: _onTtsWordProgress,
@@ -1783,9 +1786,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       motion: stageMotion,
       viseme: reaction != null ? CoachViseme.closed : mouth,
       cartoonEnabled: useCartoonLips,
-      // Compact 76px stage: skip breathe/sway/mid — they read as face flicker.
+      // Compact 76px stage: no breathe/sway/mid/blink — those read as flicker.
       motionEnabled: false,
-      blinkEnabled: !reduceMotion,
+      blinkEnabled: false,
     );
     final Widget stage = CompanionCircularStage(
       diameter: 76,
