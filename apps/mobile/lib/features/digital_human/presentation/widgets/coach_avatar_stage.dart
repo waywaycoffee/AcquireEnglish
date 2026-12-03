@@ -160,8 +160,14 @@ class CoachAvatarStage extends StatelessWidget {
                     motion: motion,
                     viseme: lips,
                     fallbackAsset: fallback,
-                    blinkEnabled: !reduceMotion,
-                    motionEnabled: !reduceMotion,
+                    // 系统"移除动画"时只降幅，不整块关掉：全关会读成一张静态照片。
+                    motionScale: reduceMotion ? 0.35 : 1,
+                    blinkIntervalMin: reduceMotion
+                        ? const Duration(milliseconds: 6000)
+                        : const Duration(milliseconds: 3500),
+                    blinkIntervalMax: reduceMotion
+                        ? const Duration(milliseconds: 9000)
+                        : const Duration(milliseconds: 6500),
                   )
                 : CartoonCoachSprite(
                     asset: sprite!,

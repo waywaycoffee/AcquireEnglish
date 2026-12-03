@@ -28,8 +28,10 @@ class FaceGridAvatar extends StatefulWidget {
     this.fit = BoxFit.cover,
     this.filterQuality = FilterQuality.medium,
     this.motionEnabled = true,
+    this.motionScale = 1,
     this.blinkEnabled = true,
     this.frameCrossfade = true,
+    this.neutralOnSpeakingPauses = true,
     this.blinkDuration = const Duration(milliseconds: 120),
     this.blinkIntervalMin = const Duration(milliseconds: 3500),
     this.blinkIntervalMax = const Duration(milliseconds: 6500),
@@ -50,11 +52,22 @@ class FaceGridAvatar extends StatefulWidget {
   /// 关掉后不做呼吸/摆动/点头（截图、测试、弱性能机）。
   final bool motionEnabled;
 
+  /// 微动作幅度倍数（0 = 静止，1 = 正常）。系统"移除动画"时用 0.35 降幅，
+  /// 而不是整块关掉 —— 全关会让脸看起来像一张静态照片。
+  final double motionScale;
+
   /// 关掉后完全不起眨眼定时器（录屏、截图、测试用）。
   final bool blinkEnabled;
 
   /// 口型/表情交叉淡入。小圆头像关掉可避免叠帧闪烁，但仍保留表情硬切。
   final bool frameCrossfade;
+
+  /// 说话中途的呼吸停顿时回中性表情。
+  ///
+  /// 长段讲解如果一直挂 `demo`，整段只有一张脸；标点后的停顿（≥170ms）
+  /// 切回 `neutral` 再回到 `demo`，读起来像真人换气。词尾 100ms 的短闭口
+  /// 不会触发，避免每两个词脸就跳一次。
+  final bool neutralOnSpeakingPauses;
 
   /// 闭眼帧停留时长。低于 80ms 人眼看不见，高于 200ms 像在打瞌睡。
   final Duration blinkDuration;
@@ -95,8 +108,11 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   Timer? _nodTimer;
   Timer? _pendingMouthTimer;
   Timer? _midTimer;
+  Timer? _pauseNeutralTimer;
 
   bool _blinking = false;
+  /// 说话中的长停顿里，暂时回中性表情（换气）。
+  bool _neutralBreath = false;
   FaceGridManifest? _manifest;
   /// 正在显示的过渡帧；非空时优先于正常表情帧。
   String? _midPath;
@@ -205,6 +221,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     _cancelNod();
     _pendingMouthTimer?.cancel();
     _midTimer?.cancel();
+    _pauseNeutralTimer?.cancel();
     _breathe.dispose();
     _sway.dispose();
     _nod.dispose();
@@ -255,12 +272,16 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     precacheImage(provider, context, onError: (_, __) {});
   }
 
+  /// 说话中的停顿 ≥[_pauseNeutralDelay] 才回中性；词尾 100ms 的短闭口不触发。
+  static const Duration _pauseNeutralDelay = Duration(milliseconds: 170);
+
   void _applyMotionState({bool force = false}) {
     final FaceExpression nextExpr = faceExpressionFor(widget.motion);
     final int nextLevel = faceMouthLevel(widget.viseme).clamp(
       0,
       nextExpr.maxMouthLevel,
     );
+    _syncPauseBreath(nextLevel);
 
     if (force || nextExpr != _expression) {
       _pendingMouthLevel = null;
@@ -337,7 +358,43 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     _pendingMouthTimer = null;
     _mouthLevel = level;
     _lastMouthChange = DateTime.now();
+    _syncPauseBreath(level);
     setState(() => _switchDuration = _mouthFade);
+  }
+
+  /// 讲解中的长停顿：闭口持续一段时间后把表情切回 neutral，像真人换气。
+  ///
+  /// 只在 `speaking` 时生效；一开口（非 0 档）立刻回到原表情，所以不会拖慢
+  /// 情绪反应。`frameCrossfade` 关闭时同样生效，靠 60ms 口型淡入完成过渡。
+  void _syncPauseBreath(int level) {
+    final bool shouldArm = widget.neutralOnSpeakingPauses &&
+        widget.motion == CoachMotion.speaking &&
+        level == 0;
+    if (!shouldArm) {
+      _pauseNeutralTimer?.cancel();
+      _pauseNeutralTimer = null;
+      if (_neutralBreath) {
+        if (mounted) {
+          setState(() => _neutralBreath = false);
+        } else {
+          _neutralBreath = false;
+        }
+      }
+      return;
+    }
+    if (_neutralBreath || _pauseNeutralTimer != null) {
+      return;
+    }
+    _pauseNeutralTimer = Timer(_pauseNeutralDelay, () {
+      _pauseNeutralTimer = null;
+      if (!mounted || _mouthLevel != 0) {
+        return;
+      }
+      setState(() {
+        _neutralBreath = true;
+        _switchDuration = _mouthFade;
+      });
+    });
   }
 
   void _nodFrom(double value) {
@@ -436,7 +493,10 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
 
   @override
   Widget build(BuildContext context) {
-    final FaceExpression expression = _expression;
+    // 说话中的长停顿临时回中性（换气）；其余时刻仍用当前状态表情。
+    final FaceExpression expression = _neutralBreath
+        ? FaceExpression.neutral
+        : _expression;
     final int mouthLevel = _mouthLevel.clamp(0, expression.maxMouthLevel);
 
     final String facePath = faceGridAssetPath(
@@ -503,19 +563,21 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     return AnimatedBuilder(
       animation: Listenable.merge(<Listenable>[_breathe, _sway, _nod]),
       builder: (BuildContext context, Widget? child) {
+        final double ms = widget.motionScale.clamp(0.0, 1.2);
         final double breath = Curves.easeInOut.transform(_breathe.value);
         final double sway = sin(_sway.value * 2 * pi);
-        // 点头：0→1 的一次正弦包络，前倾 2.2°，落回原位。
+        // 点头：0→1 的一次正弦包络，前倾 3.2°，落回原位。
         final double nodEnvelope = sin(_nod.value * pi);
         return Transform(
           alignment: Alignment.center,
           transform: Matrix4.identity()
             ..setEntry(3, 2, 0.0015)
-            ..translate(sway * 1.6, nodEnvelope * 3.2)
-            ..rotateZ(sway * 0.011)
-            ..rotateX(nodEnvelope * 0.038)
+            // 幅度按 motionScale 缩放：系统"移除动画"时用 0.35，保留"活着"的手感。
+            ..translate(sway * 3.2 * ms, nodEnvelope * 5.0 * ms)
+            ..rotateZ(sway * 0.019 * ms)
+            ..rotateX(nodEnvelope * 0.055 * ms)
             // 基线略放大，摆动时四周不露底（底色与帧内底色一致，露了也同色）。
-            ..scale(1.012 + 0.006 * breath),
+            ..scale(1 + (0.018 + 0.012 * breath) * ms),
           child: child,
         );
       },

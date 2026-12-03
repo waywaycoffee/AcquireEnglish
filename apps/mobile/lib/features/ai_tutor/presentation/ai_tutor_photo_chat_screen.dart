@@ -527,8 +527,14 @@ class _AiTutorPhotoChatScreenState
       motion: _busy ? CoachMotion.thinking : CoachMotion.idle,
       viseme: CoachViseme.closed,
       cartoonEnabled: useCartoon,
-      motionEnabled: !reduceMotion,
-      blinkEnabled: !reduceMotion,
+      // 弱动画机型只降幅，不整块关掉（关掉会读成静态照片）。
+      motionScale: reduceMotion ? 0.35 : 1,
+      blinkIntervalMin: reduceMotion
+          ? const Duration(milliseconds: 6000)
+          : const Duration(milliseconds: 3500),
+      blinkIntervalMax: reduceMotion
+          ? const Duration(milliseconds: 9000)
+          : const Duration(milliseconds: 6500),
     );
 
     return PadScaffold(

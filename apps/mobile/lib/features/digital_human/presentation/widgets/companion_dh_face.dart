@@ -17,7 +17,10 @@ class CompanionDhFace extends StatelessWidget {
     required this.viseme,
     this.cartoonEnabled = true,
     this.motionEnabled = true,
+    this.motionScale = 1,
     this.blinkEnabled = true,
+    this.blinkIntervalMin,
+    this.blinkIntervalMax,
     this.frameCrossfade = true,
     this.fallbackIconSize = 36,
     super.key,
@@ -28,7 +31,11 @@ class CompanionDhFace extends StatelessWidget {
   final CoachViseme viseme;
   final bool cartoonEnabled;
   final bool motionEnabled;
+  /// 微动作幅度倍数（系统"移除动画"时用 0.35 降幅而不是关掉）。
+  final double motionScale;
   final bool blinkEnabled;
+  final Duration? blinkIntervalMin;
+  final Duration? blinkIntervalMax;
   final bool frameCrossfade;
   final double fallbackIconSize;
 
@@ -59,7 +66,12 @@ class CompanionDhFace extends StatelessWidget {
           viseme: viseme,
           fallbackAsset: persona.motionAtlasPath ?? persona.assetPath,
           motionEnabled: motionEnabled,
+          motionScale: motionScale,
           blinkEnabled: blinkEnabled,
+          blinkIntervalMin:
+              blinkIntervalMin ?? const Duration(milliseconds: 3500),
+          blinkIntervalMax:
+              blinkIntervalMax ?? const Duration(milliseconds: 6500),
           frameCrossfade: frameCrossfade,
         ),
       );
