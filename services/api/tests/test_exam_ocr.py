@@ -48,6 +48,15 @@ def test_ocr_pdf_joins_pages_in_order(monkeypatch):
     assert result['truncated'] is False
 
 
+def test_ocr_pdf_restores_option_punctuation(monkeypatch):
+    async def fake_page(image: bytes) -> str:
+        return 'A apple   B banana'
+
+    monkeypatch.setattr(exam_ocr, 'ocr_page_image', fake_page)
+    result = asyncio.run(exam_ocr.ocr_pdf(_pdf_bytes(), dpi=96))
+    assert result['text'] == 'A. apple   B banana'
+
+
 def test_ocr_pdf_raises_on_page_failure(monkeypatch):
     async def fake_page(image: bytes) -> str:
         raise RuntimeError('OCR HTTP 401')

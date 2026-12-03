@@ -182,7 +182,7 @@ exam/{exam_type}/{year}/bank/{卷名}-{hash8}.jsonl
 
 - 先走 PDF 文字层；文字层为空或过短（阈值：总字符 < max(200, 页数×60)）才触发 OCR，文字版 PDF 不产生 OCR 费用。
 - 实现：`pymupdf` 按页渲染 PNG（默认 150 DPI）→ DashScope 兼容接口逐页转写（并发 3）→ 按页序拼接。任一页失败整份停止，不拼接残缺文本。
-- 模型：`EXAM_OCR_MODEL`，默认 `qwen-vl-ocr-latest`；若模型不可用自动回退 `qwen3-vl-plus`（也可用 `settings.scene_vl_model` 改）。
+- 模型：`EXAM_OCR_MODEL`，默认 `qwen3-vl-plus`（已在 ECS 实测可用；`qwen-vl-ocr-latest` 在当前账号不存在）。模型不可用时自动回退同一默认模型。
 - 上限：`EXAM_OCR_MAX_PAGES` 默认 30 页、最大 60；`EXAM_OCR_DPI` 默认 150。超页会在 `issues` 报“OCR 页数达到上限”。
 - 开关：`import` 参数 `allow_ocr`（默认 true）。OCR 失败或未配 `DASHSCOPE_API_KEY` 时状态保持 `needs_ocr`，并在 `issues` 写明原因。
 - 结果字段：`ocr_used=true`、`ocr_pages`、`ocr_engine`；清洗与拆卷沿用同一套 `exam_text` / `exam_decompose`，OCR 文本不再二次改写。

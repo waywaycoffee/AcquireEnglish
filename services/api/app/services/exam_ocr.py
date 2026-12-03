@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import os
+import re
 from typing import Any
 
 import httpx
@@ -16,10 +17,12 @@ import httpx
 from app.config import settings
 
 _COMPATIBLE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
-_FALLBACK_MODEL = "qwen3-vl-plus"
+_DEFAULT_MODEL = "qwen3-vl-plus"
+_FALLBACK_MODEL = _DEFAULT_MODEL
 MAX_PAGES_DEFAULT = 30
 DPI_DEFAULT = 150
 _PAGE_CONCURRENCY = 3
+_OPTION_RE = re.compile(r'(?m)^([A-D])\s+')
 
 _SYSTEM = (
     "You transcribe scanned English exam pages into plain text. "
@@ -35,7 +38,7 @@ def _api_key() -> str:
 
 
 def _model() -> str:
-    return (os.getenv('EXAM_OCR_MODEL', 'qwen-vl-ocr-latest').strip() or 'qwen-vl-ocr-latest')
+    return (os.getenv('EXAM_OCR_MODEL', _DEFAULT_MODEL).strip() or _DEFAULT_MODEL)
 
 
 def _dpi() -> int:
@@ -144,8 +147,11 @@ async def ocr_pdf(
         raise RuntimeError(f'OCR 第 {texts.index(errors[0]) + 1} 页失败：{errors[0]}')
 
     limit = max_pages or _max_pages()
+    joined = '\n\n'.join(str(item) for item in texts).strip()
+    # 视觉模型常把 “A. apple” 输出成 “A apple”，补回选项点号，避免拆卷丢选项。
+    joined = _OPTION_RE.sub(r'\1. ', joined)
     return {
-        'text': '\n\n'.join(str(item) for item in texts).strip(),
+        'text': joined,
         'pages': len(pages),
         'ocr_pages': len(pages),
         'truncated': len(pages) >= limit,
