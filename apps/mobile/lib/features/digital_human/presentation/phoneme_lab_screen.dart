@@ -83,7 +83,7 @@ class _PhonemeLabScreenState extends ConsumerState<PhonemeLabScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '12 个音的唇形帧。点卡片可重播，口型留在最后一个音。',
+                      '12 个音的唇形帧，点卡片可重播。主头像与陪练流程不受影响。',
                       style: TextStyle(color: muted, fontSize: 13, height: 1.35),
                     ),
                   ],
@@ -228,7 +228,15 @@ class _PhonemeGrid extends StatelessWidget {
               size: 96,
               borderRadius: 14,
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 2),
+            Text(
+              phonemeKeyword(p),
+              style: TextStyle(
+                fontSize: 11,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 2),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2),
               child: Text(

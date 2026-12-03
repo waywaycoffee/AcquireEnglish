@@ -244,6 +244,38 @@ String phonemeHint(String phoneme) {
   }
 }
 
+/// 例词（纯 ASCII）。部分设备字体缺 IPA 字形，卡片同时显示例词便于识别。
+String phonemeKeyword(String phoneme) {
+  switch (phonemeAssetKey(phoneme)) {
+    case 'i':
+      return 'see';
+    case 'u':
+      return 'food';
+    case 'th':
+      return 'think';
+    case 'dh':
+      return 'this';
+    case 'w':
+      return 'we';
+    case 'r':
+      return 'red';
+    case 'l':
+      return 'look';
+    case 'sh':
+      return 'she';
+    case 'ch':
+      return 'chair';
+    case 'f':
+      return 'fish';
+    case 'v':
+      return 'very';
+    case 'ae':
+      return 'cat';
+    default:
+      return '';
+  }
+}
+
 /// 第一批 6 个难音：展唇、圆唇、舌尖抵齿。
 const List<String> kPilotPhonemesBatch1 = <String>[
   '/iː/',
