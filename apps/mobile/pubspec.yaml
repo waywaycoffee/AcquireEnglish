@@ -179,6 +179,21 @@ flutter:
     - assets/img/digital_human/luna/
     - assets/img/digital_human/mia/
     - assets/img/digital_human/mia/phoneme/
+    - assets/img/digital_human/emma/phoneme/
+    - assets/img/digital_human/adrian/phoneme/
+    - assets/img/digital_human/alexander/phoneme/
+    - assets/img/digital_human/arun/phoneme/
+    - assets/img/digital_human/finley/phoneme/
+    - assets/img/digital_human/ivy/phoneme/
+    - assets/img/digital_human/james/phoneme/
+    - assets/img/digital_human/leo/phoneme/
+    - assets/img/digital_human/luna/phoneme/
+    - assets/img/digital_human/miles/phoneme/
+    - assets/img/digital_human/nora/phoneme/
+    - assets/img/digital_human/olivia/phoneme/
+    - assets/img/digital_human/ruby/phoneme/
+    - assets/img/digital_human/ryan/phoneme/
+    - assets/img/digital_human/sophie/phoneme/
     - assets/img/digital_human/miles/
     - assets/img/digital_human/nora/
     - assets/img/digital_human/olivia/
