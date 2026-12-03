@@ -91,6 +91,18 @@ class OralHubScreen extends ConsumerWidget {
             subtitle: '匹配同伴，互相对话练表达',
             onTap: () => context.push('/peer-oral'),
           ),
+          const SizedBox(height: 12),
+          _OralEntryCard(
+            card: card,
+            border: border,
+            accent: accent,
+            ink: ink,
+            muted: muted,
+            icon: Icons.record_voice_over_outlined,
+            title: '音素示范',
+            subtitle: '12 个音的真实唇形帧 · 逐角色对照',
+            onTap: () => context.push('/phoneme-lab'),
+          ),
         ],
       ),
     );

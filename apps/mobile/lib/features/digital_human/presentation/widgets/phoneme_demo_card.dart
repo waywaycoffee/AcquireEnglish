@@ -244,20 +244,14 @@ String phonemeHint(String phoneme) {
   }
 }
 
-/// 示范音素清单：第一批 6 个难音 + 第二批 6 个音，供 UI 列出一排示范卡。
-const List<String> kPilotPhonemes = <String>[
+/// 第一批 6 个难音：展唇、圆唇、舌尖抵齿。
+const List<String> kPilotPhonemesBatch1 = <String>[
   '/iː/',
   '/uː/',
   '/θ/',
   '/ð/',
   '/w/',
   '/r/',
-  '/l/',
-  '/ʃ/',
-  '/tʃ/',
-  '/f/',
-  '/v/',
-  '/æ/',
 ];
 
 /// 第二批新增的 6 个音，单独列出便于分批上线。
@@ -268,4 +262,10 @@ const List<String> kPilotPhonemesBatch2 = <String>[
   '/f/',
   '/v/',
   '/æ/',
+];
+
+/// 全部示范音素：第一批 + 第二批，供 UI 列出一排示范卡。
+const List<String> kPilotPhonemes = <String>[
+  ...kPilotPhonemesBatch1,
+  ...kPilotPhonemesBatch2,
 ];

@@ -105,6 +105,7 @@ import '../features/ai_tutor/presentation/ai_tutor_photo_chat_screen.dart';
 import '../features/learn_loop/presentation/learning_goal_screen.dart';
 import '../features/digital_human/presentation/digital_human_coach_screen.dart';
 import '../features/digital_human/presentation/oral_hub_screen.dart';
+import '../features/digital_human/presentation/phoneme_lab_screen.dart';
 import '../features/digital_human/presentation/peer_oral_practice_screen.dart';
 import '../features/words/presentation/server_syllabus_catalog_screen.dart';
 import '../features/words/presentation/syllabus_books_screen.dart';
@@ -908,6 +909,12 @@ GoRouter goRouter(Ref ref) {
           ),
         );
       },
+    ).fade(),
+    // 音素示范区：12 个音的真实唇形帧，按角色查看。
+    GoRoute(
+      path: '/phoneme-lab',
+      builder: (BuildContext context, GoRouterState state) =>
+          const PhonemeLabScreen(),
     ).fade(),
     // Deep-link coach surface (rail 口语 hub lives at /oral).
     GoRoute(
