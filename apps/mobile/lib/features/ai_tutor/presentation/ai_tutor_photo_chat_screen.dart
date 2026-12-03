@@ -219,13 +219,21 @@ class _AiTutorPhotoChatScreenState
     return style.speaksChinese
         ? '拍照识物词精讲，保留词：$joined。请覆盖全部保留词（不要只讲其中一个），'
               '结合眼前场景讲词根/用法与语法现象，并各给一句可跟读例句。'
-              '课程须含跟读、四选一、中译英。讲解风格：中教·中英夹杂。'
+              '课程须含：1) 一次「用自己的话说」自由表达（type=quiz_express，mic_state=on，'
+              'score_mode=express）：旁白明确提示学员可试着说英语、说得不地道没关系、'
+              '不会的部分可用中文代替，老师会纠正并给出地道英文；'
+              '2) 跟读；3) 四选一；4) 中译英。讲解风格：中教·中英夹杂。'
         : 'Photo vocabulary lesson. Retained words: $joined. '
               'Cover EVERY retained word (do not teach only one). '
               'Explain roots/usage/grammar from the scene and give one '
-              'shadowable English example per word. Include shadowing, '
-              'multiple-choice, and CN→EN translate. Teacher style: pure '
-              'foreign teacher — English-only narration, board, and prompts.';
+              'shadowable English example per word. Must include: '
+              '1) one free-expression turn (type=quiz_express, mic_state=on, '
+              'score_mode=express) whose narration explicitly invites the '
+              'learner to try English in their own words, says awkward English '
+              'is fine, Chinese is OK for gaps, and the teacher will rewrite '
+              'idiomatically; 2) shadowing; 3) multiple-choice; 4) CN→EN '
+              'translate. Teacher style: pure foreign teacher — English-only '
+              'narration, board, and prompts.';
   }
 
   LearnLoopClient _lessonClient() => LearnLoopClient(

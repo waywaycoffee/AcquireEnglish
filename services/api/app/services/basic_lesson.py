@@ -107,10 +107,10 @@ _PROMPT_ZH = """你是爱快英语「每天一节课」伴学的课件编排器�
 
 # 硬性约束
 1. 只输出 JSON，不要 Markdown 围栏或闲聊。
-2. scene_list 含 5–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_choice / quiz_translate / summary。
-3. lecture：讲解（mic_state 必须 off）；quiz_spoken：跟读（mic_state 必须 on）；quiz_choice：四选一（mic_state off）；quiz_translate：中译英（mic_state off）。
-4. 必须至少包含：1 个语法讲解 lecture（board 写清语法点）、1 个 quiz_spoken、1 个 quiz_choice（四选一）、1 个 quiz_translate（中译英）。
-5. 场景依次完成引入 → 语法点 → 跟读 → 四选一 → 中译英 → 小结。title 只能是短钩子（中文 ≤12 字）。旁白用简洁中文（可夹英文词/例句）。
+2. scene_list 含 5–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_express / quiz_choice / quiz_translate / summary。
+3. lecture：讲解（mic_state 必须 off）；quiz_spoken：跟读（mic_state 必须 on）；quiz_express：自由表达（mic_state 必须 on）；quiz_choice：四选一（mic_state off）；quiz_translate：中译英（mic_state off）。
+4. 必须至少包含：1 个语法讲解 lecture（board 写清语法点）、1 个 quiz_spoken、1 个 quiz_choice（四选一）、1 个 quiz_translate（中译英）。若素材是拍照识物/photo，还必须含 1 个 quiz_express。
+5. 场景依次完成引入 → 语法点 →（拍照识物时插入「用自己的话说」）→ 跟读 → 四选一 → 中译英 → 小结。title 只能是短钩子（中文 ≤12 字）。旁白用简洁中文（可夹英文词/例句）。quiz_express 旁白必须明确：可试着说英语、说得不地道没关系、不会的部分可用中文、老师会纠正并给地道英文；question.score_mode=express。
 6. 整课 title 精简（≤16 字）。target_words 里每个词都要出现，禁止只围着第一个词讲。
 7. quiz_spoken 的 reference 必须是学员要说的英文；quiz_choice 必须给 choices（4 个选项）与 correct_index（0–3），question.score_mode=choice；quiz_translate 的 prompt 为中文提示，reference 为标准英文译文，score_mode=translate。
 8. 额外提供 vocab（生词+中文 gloss）与 notes（含至少一条语法笔记）。
@@ -195,10 +195,10 @@ _PROMPT_EN = """You are AcquireEnglish's classroom lesson planner for a pure for
 
 # Hard rules
 1. Output JSON only. No markdown fences or chatter.
-2. scene_list has 5–8 scenes; types only lecture / quiz_spoken / quiz_choice / quiz_translate / summary.
-3. lecture: explain (mic_state off); quiz_spoken: shadowing (mic_state on); quiz_choice: multiple choice (mic_state off); quiz_translate: Chinese to English writing (mic_state off).
-4. Must include: at least 1 grammar lecture (board states the grammar point), 1 quiz_spoken, 1 quiz_choice (4 options + correct_index), 1 quiz_translate.
-5. Flow: introduce -> grammar -> shadow -> multiple choice -> translate -> summary. Titles are short hooks (<=6 English words).
+2. scene_list has 5–8 scenes; types only lecture / quiz_spoken / quiz_express / quiz_choice / quiz_translate / summary.
+3. lecture: explain (mic_state off); quiz_spoken: shadowing (mic_state on); quiz_express: free expression (mic_state on); quiz_choice: multiple choice (mic_state off); quiz_translate: Chinese to English writing (mic_state off).
+4. Must include: at least 1 grammar lecture (board states the grammar point), 1 quiz_spoken, 1 quiz_choice (4 options + correct_index), 1 quiz_translate. For photo vocabulary lessons, also include 1 quiz_express.
+5. Flow: introduce -> grammar -> (photo: free expression) -> shadow -> multiple choice -> translate -> summary. Titles are short hooks (<=6 English words). quiz_express narration must invite trying English, say awkward is fine, Chinese OK for gaps, teacher will rewrite idiomatically; question.score_mode=express.
 6. Lesson title short (<=8 words). Narration/title/goal/board/question.prompt English-only except vocab[].gloss; quiz_translate prompt may include Chinese source text.
 7. Cover EVERY target_words item. quiz_spoken reference must be exact English to say. quiz_choice needs choices[4] + correct_index + score_mode=choice. quiz_translate prompt is Chinese, reference is English, score_mode=translate.
 8. Also provide vocab and notes (include at least one grammar tip).
@@ -481,12 +481,19 @@ def adapt_scenes_to_dh_script(
         stype = str(raw.get("type") or raw.get("kind") or "lecture").strip().lower()
         mic = str(raw.get("mic_state") or "").strip().lower()
         if mic not in {"on", "off"}:
-            mic = "on" if stype in {"quiz_spoken", "shadow"} else "off"
+            mic = (
+                "on"
+                if stype in {"quiz_spoken", "shadow", "quiz_express", "express", "free_speak"}
+                else "off"
+            )
 
         if stype in {"lecture", "explain", "summary"}:
             kind = "summary" if stype == "summary" else "explain"
             if mic == "on":
                 kind = "shadow"
+        elif stype in {"quiz_express", "express", "free_speak"}:
+            kind = "express"
+            mic = "on"
         elif stype in {"quiz_spoken", "shadow"}:
             kind = "shadow"
         elif stype in {"quiz_choice", "quiz", "quiz_translate", "translate"}:
@@ -547,6 +554,8 @@ def adapt_scenes_to_dh_script(
                     score_mode = "choice"
                 elif stype_l in {"quiz_translate", "translate"}:
                     score_mode = "translate"
+                elif kind == "express" or stype_l in {"quiz_express", "express", "free_speak"}:
+                    score_mode = "express"
                 else:
                     score_mode = "pronunciation" if kind == "shadow" else "text"
             if not quiz_type:
@@ -566,6 +575,41 @@ def adapt_scenes_to_dh_script(
                     question["choices"] = choices
                 if correct_i is not None:
                     question["correct_index"] = correct_i
+        elif kind == "express":
+            express_prompt = (
+                "Describe the photo in your own words (English + Chinese OK)"
+                if en
+                else "用自己的话描述眼前照片（英语为主，中文可夹）"
+            )
+            question = {
+                "prompt": (
+                    str(q_raw.get("prompt") or "").strip()[:400]
+                    if isinstance(q_raw, dict)
+                    else ""
+                )
+                or express_prompt,
+                "reference": "",
+                "score_mode": "express",
+                "pass_score": 0,
+                "quiz_type": "express",
+            }
+            if not board:
+                board = (
+                    ["Try English · Chinese OK if stuck", "I will rewrite it idiomatically"]
+                    if en
+                    else ["试试说英语 · 不会的用中文", "我会帮你改成地道表达"]
+                )
+            if not narration or len(narration) < 20:
+                narration = (
+                    "Look at the photo. Try English in your own words — awkward is fine. "
+                    "Use Chinese for any part you do not know; I will rewrite it idiomatically."
+                    if en
+                    else (
+                        "看着眼前这些东西，用自己的话跟我说一说。"
+                        "可以试着说英语，说得不地道没关系，我会帮你改成地道说法；"
+                        "不会的部分用中文代替也完全可以。"
+                    )
+                )
         elif kind in {"shadow", "quiz"} and (demo_text or narration or choices):
             score_mode = (
                 "choice"
@@ -780,6 +824,26 @@ def _fallback_scenes(
             },
             {
                 "id": "s2",
+                "type": "quiz_express",
+                "mic_state": "on",
+                "title": "Say it your way",
+                "narration": (
+                    f"Look at {joined}. Tell me about it in your own words. "
+                    "Try English first — awkward is fine. Use Chinese for gaps; "
+                    "I will rewrite it into natural English."
+                ),
+                "board": ["Try English · Chinese OK if stuck", "I will rewrite it"],
+                "demo_text": "",
+                "question": {
+                    "prompt": "Describe the photo in your own words",
+                    "reference": "",
+                    "score_mode": "express",
+                    "pass_score": 0,
+                    "quiz_type": "express",
+                },
+            },
+            {
+                "id": "s3",
                 "type": "quiz_spoken",
                 "mic_state": "on",
                 "title": "Shadow the line",
@@ -794,7 +858,7 @@ def _fallback_scenes(
                 },
             },
             {
-                "id": "s3",
+                "id": "s4",
                 "type": "quiz_choice",
                 "mic_state": "off",
                 "title": "Choose one",
@@ -814,7 +878,7 @@ def _fallback_scenes(
                 },
             },
             {
-                "id": "s4",
+                "id": "s5",
                 "type": "quiz_translate",
                 "mic_state": "off",
                 "title": "Translate",
@@ -830,7 +894,7 @@ def _fallback_scenes(
                 },
             },
             {
-                "id": "s5",
+                "id": "s6",
                 "type": "lecture",
                 "mic_state": "off",
                 "title": "Wrap-up",
@@ -856,6 +920,26 @@ def _fallback_scenes(
         },
         {
             "id": "s2",
+            "type": "quiz_express",
+            "mic_state": "on",
+            "title": "用自己的话说",
+            "narration": (
+                f"看着眼前这些东西（{joined}），用自己的话跟我说一说。"
+                "可以试着说英语，说得不地道没关系，我会帮你改成地道说法；"
+                "不会的部分用中文代替也完全可以。"
+            ),
+            "board": ["试试说英语 · 不会的用中文", "我会帮你改成地道表达"],
+            "demo_text": "",
+            "question": {
+                "prompt": "用自己的话描述眼前照片（英语为主，中文可夹）",
+                "reference": "",
+                "score_mode": "express",
+                "pass_score": 0,
+                "quiz_type": "express",
+            },
+        },
+        {
+            "id": "s3",
             "type": "quiz_spoken",
             "mic_state": "on",
             "title": "跟读例句",
@@ -870,7 +954,7 @@ def _fallback_scenes(
             },
         },
         {
-            "id": "s3",
+            "id": "s4",
             "type": "quiz_choice",
             "mic_state": "off",
             "title": "四选一",
@@ -890,7 +974,7 @@ def _fallback_scenes(
             },
         },
         {
-            "id": "s4",
+            "id": "s5",
             "type": "quiz_translate",
             "mic_state": "off",
             "title": "中译英",
@@ -906,11 +990,11 @@ def _fallback_scenes(
             },
         },
         {
-            "id": "s5",
+            "id": "s6",
             "type": "lecture",
             "mic_state": "off",
             "title": "小结",
-            "narration": f"今天围绕「{joined}」练完了语法、跟读、四选一和中译英。",
+            "narration": f"今天围绕「{joined}」练完了自由表达、语法、跟读、四选一和中译英。",
             "board": [focus],
             "demo_text": "",
         },

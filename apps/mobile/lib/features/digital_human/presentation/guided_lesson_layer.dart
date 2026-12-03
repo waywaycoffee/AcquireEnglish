@@ -25,6 +25,7 @@ import '../domain/guided_lesson.dart';
 import 'coach_explain_style_provider.dart';
 import 'guided_lesson_score_celebration.dart';
 import 'widgets/companion_dh_face.dart';
+import 'widgets/photo_express_sheet.dart';
 
 /// Full-screen invoke layer for material-anchored digital-human lessons (PRD).
 ///
@@ -354,8 +355,20 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         scriptId: generatedId ?? widget.scriptId,
       );
       if (!mounted) return;
+      DhScript script = result.script;
+      if (wantsPhotoFreeExpress(
+        materialType: widget.materialType,
+        materialId: widget.materialId,
+        extraContext: widget.extraContext,
+      )) {
+        script = ensurePhotoFreeExpressSegment(
+          script,
+          words: widget.words,
+          chineseTeacher: !_englishOnlyTeacher,
+        );
+      }
       setState(() {
-        _script = result.script;
+        _script = script;
         _session = result.session;
         _index = 0;
         _degraded = result.degraded;
@@ -624,6 +637,11 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   }
 
   String _interactionCue(DhSegment seg) {
+    if (seg.isExpressTurn) {
+      return _englishOnlyTeacher
+          ? 'Try English in your own words — awkward is fine; Chinese OK if stuck'
+          : '试着用英语说说眼前的东西；说得不地道没关系，不会的用中文也行';
+    }
     if (_englishOnlyTeacher) {
       if (seg.kind == 'shadow') {
         return 'Say this sentence after the teacher';
@@ -867,6 +885,142 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     await _presentPracticeScore(score: score, passed: passed);
   }
 
+  Future<void> _onExpressPractice(DhSegment seg) async {
+    final bool chinese = !_englishOnlyTeacher;
+    final String? uttered = await showPhotoExpressSheet(
+      context,
+      loop: _loop(),
+      focusWords: widget.words,
+      chineseTeacher: chinese,
+    );
+    if (!mounted) {
+      return;
+    }
+    if (uttered == null || uttered.trim().isEmpty) {
+      if (_state == DhGuideState.asking) {
+        setState(() => _state = DhGuideState.explaining);
+      }
+      return;
+    }
+    final String focus = widget.words
+        .map((String w) => w.trim())
+        .where((String w) => w.isNotEmpty)
+        .take(8)
+        .join(', ');
+    setState(() {
+      _scoreReaction = CoachMotion.thinking;
+      _lastScoreLabel = chinese ? '老师正在帮你改成地道说法…' : 'Polishing your line…';
+    });
+    String coachReply = '';
+    String idiomatic = '';
+    try {
+      final Map<String, dynamic> res = await _loop().askTutor(
+        message: chinese
+            ? '【拍照识物·自由表达纠错】\n'
+                '焦点词：$focus\n'
+                '学员说：${uttered.trim()}\n'
+                '规则：学员可以中英夹杂；不会的词用中文很正常。'
+                '请先肯定敢开口，只挑最关键的一处语法/用词问题轻纠，'
+                '再给出一句地道英文表达。回复末尾必须单独一行：EN: <idiomatic english>\n'
+                '不要列一堆语法点，不要嘲讽。'
+            : '[Photo vocab · free expression rewrite]\n'
+                'Focus words: $focus\n'
+                'Learner said: ${uttered.trim()}\n'
+                'Rules: English + Chinese mix is OK. Affirm the attempt, '
+                'fix only the most important issue, then give one idiomatic '
+                'English line. End with a single line: EN: <idiomatic english>',
+        materialId: widget.materialId,
+        materialType: widget.materialType.isEmpty ? 'photo' : widget.materialType,
+        companionMode: 'daily_lesson',
+        withTts: false,
+        tutorVoiceStyle: chinese ? 'cn_teacher' : 'en_teacher',
+      );
+      coachReply = '${res['reply'] ?? res['text'] ?? res['answer'] ?? ''}'.trim();
+      if (coachReply.isEmpty) {
+        coachReply = '${res['message'] ?? ''}'.trim();
+      }
+      idiomatic = extractIdiomaticEnLine(coachReply) ?? '';
+      if (idiomatic.isEmpty) {
+        // Some tutors put the rewrite in example / board fields.
+        idiomatic = '${res['example'] ?? res['demo_text'] ?? ''}'.trim();
+      }
+    } catch (_) {
+      coachReply = '';
+    }
+    if (!mounted) {
+      return;
+    }
+    if (coachReply.isEmpty) {
+      coachReply = chinese
+          ? '你敢开口就很好。可以这样说：I can see it in the photo.'
+          : 'Nice try. You can say: I can see it in the photo.';
+      idiomatic = idiomatic.isEmpty
+          ? 'I can see it in the photo.'
+          : idiomatic;
+      if (!coachReply.contains('EN:')) {
+        coachReply = '$coachReply\nEN: $idiomatic';
+      }
+    }
+    if (idiomatic.isEmpty) {
+      idiomatic = extractIdiomaticEnLine(coachReply) ??
+          (chinese
+              ? 'I can see it in the photo.'
+              : 'I can see it in the photo.');
+    }
+    // Surface the rewrite on the local board for this turn.
+    final DhScript? script = _script;
+    if (script != null && _index >= 0 && _index < script.segments.length) {
+      final List<DhSegment> segs = List<DhSegment>.from(script.segments);
+      final DhSegment cur = segs[_index];
+      segs[_index] = DhSegment(
+        nodeId: cur.nodeId,
+        kind: cur.kind,
+        title: cur.title,
+        narration: cur.narration,
+        board: <String>[
+          chinese ? '你说：${uttered.trim()}' : 'You said: ${uttered.trim()}',
+          chinese ? '地道说法：$idiomatic' : 'Idiomatic: $idiomatic',
+          ...cur.board.take(4),
+        ],
+        demoText: idiomatic,
+        demoAudioUrl: cur.demoAudioUrl,
+        videoUrl: cur.videoUrl,
+        microphoneEnabled: cur.microphoneEnabled,
+        question: cur.question,
+        nextAction: cur.nextAction,
+      );
+      setState(() {
+        _script = DhScript(
+          scriptId: script.scriptId,
+          title: script.title,
+          materialType: script.materialType,
+          materialId: script.materialId,
+          version: script.version,
+          segments: List<DhSegment>.unmodifiable(segs),
+        );
+        _scoreReaction = CoachMotion.encouraging;
+        _lastScoreLabel = chinese ? '地道说法已给出' : 'Idiomatic line ready';
+      });
+    }
+    final String speakBody = coachReply
+        .replaceAll(RegExp(r'^\s*EN:\s*.+$', multiLine: true), '')
+        .trim();
+    final String toSpeak = speakBody.isEmpty
+        ? (chinese
+            ? '可以这样说：$idiomatic'
+            : 'You can say: $idiomatic')
+        : (speakBody.contains(idiomatic)
+            ? speakBody
+            : '$speakBody ${chinese ? '地道说法是' : 'Say'}：$idiomatic');
+    try {
+      await _speakUtterance(toSpeak);
+    } catch (_) {}
+    if (!mounted) {
+      return;
+    }
+    await _presentPracticeScore(score: 88, passed: true);
+  }
+
   Future<void> _onPractice() async {
     final DhSegment? seg = _current;
     if (seg == null ||
@@ -878,6 +1032,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final DhQuestion? q = seg.question;
     setState(() => _state = DhGuideState.asking);
 
+    if (seg.isExpressTurn || (q?.isExpress ?? false)) {
+      await _onExpressPractice(seg);
+      return;
+    }
     if (q != null && q.isChoice) {
       await _onChoiceQuiz(seg, q);
       return;
@@ -1316,17 +1474,22 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final DhQuestion? practiceQ = seg.question;
     final bool choiceTurn = practiceQ?.isChoice ?? false;
     final bool translateTurn = practiceQ?.isTranslate ?? false;
+    final bool expressTurn = seg.isExpressTurn;
     final String practiceLabel = _englishOnlyTeacher
-        ? (choiceTurn
-            ? 'Choose one'
-            : translateTurn
-                ? 'Translate'
-                : (seg.kind == 'shadow' ? 'Say it aloud' : 'Answer aloud'))
-        : (choiceTurn
-            ? '四选一作答'
-            : translateTurn
-                ? '中译英作答'
-                : (seg.kind == 'shadow' ? '开口跟老师说' : '开口回应老师'));
+        ? (expressTurn
+            ? 'Say it your way'
+            : choiceTurn
+                ? 'Choose one'
+                : translateTurn
+                    ? 'Translate'
+                    : (seg.kind == 'shadow' ? 'Say it aloud' : 'Answer aloud'))
+        : (expressTurn
+            ? '用自己的话说'
+            : choiceTurn
+                ? '四选一作答'
+                : translateTurn
+                    ? '中译英作答'
+                    : (seg.kind == 'shadow' ? '开口跟老师说' : '开口回应老师'));
     final IconData practiceIcon = choiceTurn
         ? Icons.checklist_rounded
         : translateTurn

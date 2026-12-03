@@ -45,6 +45,8 @@ class DhQuestion {
         resolvedMode = 'choice';
       } else if (quizType.contains('translate') || quizType == 'cn_en') {
         resolvedMode = 'translate';
+      } else if (quizType == 'express' || quizType == 'free_speak') {
+        resolvedMode = 'express';
       } else {
         resolvedMode = 'pronunciation';
       }
@@ -78,6 +80,13 @@ class DhQuestion {
       scoreMode == 'translate' ||
       quizType.contains('translate') ||
       quizType == 'cn_en';
+
+  /// Free expression: learner speaks in own words (EN + optional ZH), then
+  /// teacher rewrites into an idiomatic line (拍照识物伴读).
+  bool get isExpress =>
+      scoreMode == 'express' ||
+      quizType == 'express' ||
+      quizType == 'free_speak';
 }
 
 class DhNextAction {
@@ -165,13 +174,19 @@ class DhSegment {
 
   bool get needsResponse {
     // Choice / translate quizzes keep mic_state off but still need a learner turn.
-    if (kind == 'shadow' || kind == 'quiz') return true;
+    if (kind == 'shadow' || kind == 'quiz' || kind == 'express') return true;
     if (question != null &&
-        (question!.isChoice || question!.isTranslate || question!.reference.isNotEmpty)) {
+        (question!.isChoice ||
+            question!.isTranslate ||
+            question!.isExpress ||
+            question!.reference.isNotEmpty)) {
       return true;
     }
     return microphoneEnabled ?? false;
   }
+
+  bool get isExpressTurn =>
+      kind == 'express' || (question?.isExpress ?? false);
 }
 
 class DhScript {
@@ -313,4 +328,118 @@ DuplexAction classifyDuplexLocal(String text) {
     return DuplexAction.pullback;
   }
   return DuplexAction.answer;
+}
+
+/// True when this guided lesson should include a free-expression rewrite turn.
+bool wantsPhotoFreeExpress({
+  required String materialType,
+  required String materialId,
+  required String extraContext,
+}) {
+  final String blob =
+      '$materialType $materialId $extraContext'.toLowerCase();
+  return blob.contains('photo') ||
+      blob.contains('拍照') ||
+      blob.contains('识物') ||
+      blob.contains('识词');
+}
+
+/// Build the standard 拍照识物「用自己的话说」segment.
+DhSegment buildPhotoFreeExpressSegment({
+  required List<String> words,
+  required bool chineseTeacher,
+}) {
+  final String focus = words
+      .map((String w) => w.trim())
+      .where((String w) => w.isNotEmpty)
+      .take(6)
+      .join(', ');
+  final String focusHint = focus.isEmpty ? '眼前照片' : focus;
+  if (chineseTeacher) {
+    return DhSegment(
+      nodeId: 'photo_express',
+      kind: 'express',
+      title: '用自己的话说',
+      narration:
+          '看着眼前这些东西（$focusHint），用自己的话跟我说一说。'
+          '可以试着说英语，说得不地道没关系，我会帮你改成地道说法；'
+          '不会的部分用中文代替也完全可以。',
+      board: const <String>[
+        '试试说英语 · 不会的用中文',
+        '我会帮你改成地道表达',
+      ],
+      microphoneEnabled: true,
+      question: const DhQuestion(
+        prompt: '用自己的话描述眼前照片（英语为主，中文可夹）',
+        reference: '',
+        scoreMode: 'express',
+        passScore: 0,
+        quizType: 'express',
+      ),
+    );
+  }
+  return DhSegment(
+    nodeId: 'photo_express',
+    kind: 'express',
+    title: 'Say it your way',
+    narration:
+        'Look at what we found ($focusHint). Tell me about it in your own words. '
+        'Try English first — awkward is fine, I will polish it. '
+        'If you get stuck, use Chinese for that part.',
+    board: const <String>[
+      'Try English · Chinese OK if stuck',
+      'I will rewrite it idiomatically',
+    ],
+    microphoneEnabled: true,
+    question: const DhQuestion(
+      prompt: 'Describe the photo in your own words (English + Chinese OK)',
+      reference: '',
+      scoreMode: 'express',
+      passScore: 0,
+      quizType: 'express',
+    ),
+  );
+}
+
+/// Inject a free-expression turn before summary when missing (photo lessons).
+DhScript ensurePhotoFreeExpressSegment(
+  DhScript script, {
+  required List<String> words,
+  required bool chineseTeacher,
+}) {
+  if (script.segments.any((DhSegment s) => s.isExpressTurn)) {
+    return script;
+  }
+  final DhSegment express = buildPhotoFreeExpressSegment(
+    words: words,
+    chineseTeacher: chineseTeacher,
+  );
+  final List<DhSegment> next = List<DhSegment>.from(script.segments);
+  int insertAt = next.length;
+  for (int i = next.length - 1; i >= 0; i--) {
+    if (next[i].kind == 'summary') {
+      insertAt = i;
+      break;
+    }
+  }
+  next.insert(insertAt, express);
+  return DhScript(
+    scriptId: script.scriptId,
+    title: script.title,
+    materialType: script.materialType,
+    materialId: script.materialId,
+    version: script.version,
+    segments: List<DhSegment>.unmodifiable(next),
+  );
+}
+
+/// Pull `EN: …` idiomatic line from a tutor rewrite reply.
+String? extractIdiomaticEnLine(String reply) {
+  final RegExpMatch? m =
+      RegExp(r'^\s*EN:\s*(.+)$', multiLine: true).firstMatch(reply);
+  final String? line = m?.group(1)?.trim();
+  if (line == null || line.isEmpty) {
+    return null;
+  }
+  return line.replaceAll(RegExp(r'^["“]|["”]$'), '').trim();
 }
