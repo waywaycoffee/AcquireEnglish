@@ -1,0 +1,12 @@
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/072_重生_错过的的人.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/073_商战_合约真相.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/074_都市_楼下的雨.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/075_重生_错过的之前.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/076_商战_样品之外.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/077_重生_再见机会.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/078_重生_第二次时刻.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/079_逆袭_重来之上.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/080_重生_第二次的人.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/081_重生_那一天机会.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/082_逆袭_最后一页之外.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/083_商战_交货的人.json

@@ -1,0 +1,12 @@
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/058_职场_第一课的规则.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/060_校园_同桌之后.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/061_重生_重来机会.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/063_重生_重来时刻.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/064_重生_旧路选择.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/065_重生_回到机会.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/066_修仙_石阶之下.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/067_都市_过街第七年.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/068_重生_十年前的雨.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/069_职场_试用期三分钟.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/070_重生_旧路考试前一晚.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/071_修仙_守药园那一夜.json
