@@ -24,6 +24,7 @@ class FaceGridAvatar extends StatefulWidget {
     required this.char,
     required this.motion,
     required this.viseme,
+    this.expressionOverride,
     this.fallbackAsset,
     this.fit = BoxFit.cover,
     this.filterQuality = FilterQuality.medium,
@@ -42,6 +43,12 @@ class FaceGridAvatar extends StatefulWidget {
   final String char;
   final CoachMotion motion;
   final CoachViseme viseme;
+
+  /// 直接指定表情，优先于 [motion] 推出的状态表情。
+  ///
+  /// 状态机需要表达 `correct` / `aha` 这类"对错反馈"，它们不由 motion 派生；
+  /// 说话中的停顿换气仍然优先（避免讲课时一直挂着反馈表情）。
+  final FaceExpression? expressionOverride;
 
   /// 网格资产缺失时的回退图（图集或单张头像）。
   final String? fallbackAsset;
@@ -496,7 +503,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     // 说话中的长停顿临时回中性（换气）；其余时刻仍用当前状态表情。
     final FaceExpression expression = _neutralBreath
         ? FaceExpression.neutral
-        : _expression;
+        : (widget.expressionOverride ?? _expression);
     final int mouthLevel = _mouthLevel.clamp(0, expression.maxMouthLevel);
 
     final String facePath = faceGridAssetPath(

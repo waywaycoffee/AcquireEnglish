@@ -48,6 +48,7 @@ import '../data/oral_coach_pipeline_client.dart';
 import '../data/scene_word_recognizer.dart';
 import '../domain/coach_animation_timeline.dart';
 import '../domain/coach_explain_style.dart';
+import '../domain/face_grid_expression.dart';
 import '../domain/learning_scenario.dart';
 import '../domain/oral_expression_diagnosis.dart';
 import '../domain/scene_word_label.dart';
@@ -271,6 +272,83 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   bool _duplexThinking = false;
   bool _coachEncouraging = false;
   Timer? _coachGestureTimer;
+
+  /// 对错反馈状态机：由评分/纠错/复述推出的一次性表情。
+  FaceExpression? _coachReaction;
+  Timer? _coachReactionTimer;
+  int _cleanTurnStreak = 0;
+  bool _lastTurnHadCorrections = false;
+
+  /// 上一轮建议的地道英文；学习者下一轮真的用上了 → aha。
+  String _lastSuggestedEn = '';
+
+  void _flashCoachReaction(FaceExpression expr, Duration hold) {
+    if (!mounted) return;
+    _coachReactionTimer?.cancel();
+    setState(() => _coachReaction = expr);
+    _coachReactionTimer = Timer(hold, () {
+      if (!mounted) return;
+      setState(() => _coachReaction = null);
+    });
+  }
+
+  /// 一轮对话结束后决定表情。判据（先用尽量保守的规则）：
+  ///
+  /// - 用上了上一轮建议的地道表达 → `aha`（顿悟），优先级最高；
+  /// - 无纠错：发音 ≥85 或连对 3 轮 → `praise`（强）；上一轮有错这轮修好了 →
+  ///   `correct`（纠正后对）；其余 → `praise`（答对）；
+  /// - 有纠错 → `empathy`（温和纠正，不是"骂人"，所以停留最短）。
+  void _applyTurnReaction({
+    required List<String> corrections,
+    required double? pronunciation,
+    required String learnerText,
+  }) {
+    if (!mounted) return;
+    final String suggested = _lastSuggestedEn;
+    _lastSuggestedEn = '';
+    if (suggested.isNotEmpty && _usesSuggestedPhrase(learnerText, suggested)) {
+      _cleanTurnStreak += 1;
+      _lastTurnHadCorrections = false;
+      _flashCoachReaction(FaceExpression.aha, const Duration(milliseconds: 800));
+      return;
+    }
+    final bool clean = corrections.isEmpty;
+    if (clean) {
+      _cleanTurnStreak += 1;
+      final bool strong = (pronunciation ?? 0) >= 85 || _cleanTurnStreak >= 3;
+      if (strong) {
+        _flashCoachReaction(
+            FaceExpression.praise, const Duration(milliseconds: 1200));
+      } else if (_lastTurnHadCorrections) {
+        _flashCoachReaction(
+            FaceExpression.correct, const Duration(milliseconds: 600));
+      } else {
+        _flashCoachReaction(
+            FaceExpression.praise, const Duration(milliseconds: 700));
+      }
+    } else {
+      _cleanTurnStreak = 0;
+      _flashCoachReaction(
+          FaceExpression.empathy, const Duration(milliseconds: 900));
+    }
+    _lastTurnHadCorrections = !clean;
+  }
+
+  /// 学习者这句话里是否真的出现了建议表达（忽略大小写与标点）。
+  bool _usesSuggestedPhrase(String learnerText, String suggested) {
+    String norm(String v) => v
+        .toLowerCase()
+        .replaceAll(RegExp('[^a-z0-9 ]+'), ' ')
+        .replaceAll(RegExp(' +'), ' ')
+        .trim();
+    final String a = norm(learnerText);
+    final String b = norm(suggested);
+    if (a.isEmpty || b.isEmpty) return false;
+    // 少于 3 个词的表达太容易碰巧命中，不认。
+    if (b.split(' ').length < 3) return false;
+    return a.contains(b);
+  }
+
   Timer? _duplexMeterTimer;
   DateTime? _duplexMeterStartedAt;
   int _duplexSecondsAccrued = 0;
@@ -562,6 +640,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   void dispose() {
     _mouthTicker?.cancel();
     _coachGestureTimer?.cancel();
+    _coachReactionTimer?.cancel();
     _duplexMeterTimer?.cancel();
     _idlePromptTimer?.cancel();
     _liveSceneTimer?.cancel();
@@ -2702,7 +2781,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _scrollChatToEnd();
     if (!mounted || !identical(_session, session)) return;
     widget.onConfirmedLearnerTurn?.call(confirmed);
-    _encourageLearner();
     _difficulty = turn.difficulty;
     final OralExpressionDiagnosis? diagnosis =
         turn.diagnosis ??
@@ -2713,6 +2791,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       if (!mounted) return;
       setState(() {
         _pendingResay = diagnosis;
+        _lastSuggestedEn =
+            diagnosis.idiomaticEn.isNotEmpty ? diagnosis.idiomaticEn : '';
         _pendingDiagnosisSaved = false;
         if (_isGuidedTutorLesson) {
           _tutorCorrections.add(
@@ -2775,6 +2855,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         .take(3)
         .toList(growable: false);
 
+    _applyTurnReaction(
+      corrections: corrections,
+      pronunciation: turn.pronunciationOverall,
+      learnerText: confirmed,
+    );
+
     if (!mounted) return;
     setState(() {
       if (speakText.isNotEmpty) {
@@ -2829,7 +2915,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _status = '已收到跟读，继续对话…';
       _bubbles.add(_ChatBubble(role: 'user', text: confirmed));
       _pendingResay = null;
+      _lastSuggestedEn = '';
     });
+    // 按建议复述成功 = "纠正后对"，这是最典型的一次正反馈。
+    _cleanTurnStreak += 1;
+    _lastTurnHadCorrections = false;
+    _flashCoachReaction(FaceExpression.correct, const Duration(milliseconds: 600));
     _scrollChatToEnd();
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     final String prompt =
@@ -4159,6 +4250,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           // Show atlas as soon as the oral stage opens (not only after start).
           spriteAsset: useCartoonLips ? persona.motionAtlasPath : null,
           encouraging: _coachEncouraging,
+          expressionOverride: _coachReaction,
           thinking: avatarThinking,
           displayName: persona.displayName,
           liveVideo: liveVideo,

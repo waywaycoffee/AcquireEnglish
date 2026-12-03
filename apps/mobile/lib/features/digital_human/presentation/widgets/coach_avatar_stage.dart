@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import '../../domain/coach_animation_timeline.dart';
+import '../../domain/face_grid_expression.dart';
 import 'cartoon_coach_sprite.dart';
 import 'face_grid_avatar.dart';
 
@@ -65,6 +66,7 @@ class CoachAvatarStage extends StatelessWidget {
     this.displayName,
     this.liveVideo,
     this.mouth,
+    this.expressionOverride,
     super.key,
   });
 
@@ -90,6 +92,9 @@ class CoachAvatarStage extends StatelessWidget {
   /// Digital-human (cartoon atlas) mouth shape. When null and [speaking],
   /// a pulse-based open/wide/rounded cycle is used (never a closed hold).
   final CoachViseme? mouth;
+
+  /// 状态机给出的表情（correct / aha / praise / empathy），优先于 motion 的派生表情。
+  final FaceExpression? expressionOverride;
 
   @override
   Widget build(BuildContext context) {
@@ -159,6 +164,7 @@ class CoachAvatarStage extends StatelessWidget {
                     char: gridChar,
                     motion: motion,
                     viseme: lips,
+                    expressionOverride: expressionOverride,
                     fallbackAsset: fallback,
                     // 系统"移除动画"时只降幅，不整块关掉：全关会读成一张静态照片。
                     motionScale: reduceMotion ? 0.35 : 1,
