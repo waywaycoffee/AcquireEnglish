@@ -28,6 +28,8 @@ ROW = re.compile(r"^\| ([a-z][a-z' -]*) \| ([^|]*) \| 第(\d+)章 \| (\d+) \|$",
 
 
 def main():
+    skip_pending = "--skip-pending" in sys.argv
+    pending = 0
     idx = json.load(open(os.path.join(HERE, "books_index.json"), encoding="utf-8"))
     by_id = {}
     for p in glob.glob(os.path.join(SYL, "*.json")):
@@ -48,6 +50,9 @@ def main():
     for nov in idx["novels"]:
         path = os.path.join(HERE, "books", nov["file"])
         if not os.path.exists(path):
+            if skip_pending:
+                pending += 1
+                continue
             errs.append((nov["file"], "文件缺失"))
             continue
         text = open(path, encoding="utf-8").read()
@@ -103,15 +108,17 @@ def main():
             if not (ok_first or ok_short):
                 errs.append((nov["file"], "标注格式异常: 【%s】" % inner[:24]))
 
-    print("books:", len(idx["novels"]))
-    print("body chars:", total_ch, "avg:", total_ch // max(1, len(idx["novels"])))
+    print("books:", len(idx["novels"]) - pending)
+    if pending:
+        print("pending(尚未产出):", pending)
+    print("body chars:", total_ch, "avg:", total_ch // max(1, len(idx["novels"]) - pending))
     print("errors:", len(errs))
     for e in errs[:40]:
         print("  ", e)
     if len(errs) > 40:
         print("   ... 其余 %d 条省略" % (len(errs) - 40))
     if not errs:
-        print("ALL PASS")
+        print("ALL PASS" if not pending else "ALL PASS（已产出部分；%d 部待生成）" % pending)
 
 
 if __name__ == "__main__":
