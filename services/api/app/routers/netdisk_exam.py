@@ -30,6 +30,9 @@ class ExamScanIn(BaseModel):
     provider: Provider
     folder_path: str = Field(min_length=1, max_length=1024, description="网盘内相对目录，如 试卷/KET/2024")
     max_depth: int = Field(default=4, ge=1, le=8)
+    audio_format: Literal["any", "mp3"] = Field(
+        default="any", description="any=mp3/m4a/wav/aac；mp3=只认 .mp3"
+    )
 
 
 class ExamImportIn(ExamScanIn):
@@ -38,6 +41,10 @@ class ExamImportIn(ExamScanIn):
     decompose: bool = True
     limit: int = Field(default=5, ge=1, le=20)
     offset: int = Field(default=0, ge=0)
+
+
+def _audio_exts(payload: ExamScanIn) -> tuple[str, ...]:
+    return ('.mp3',) if payload.audio_format == 'mp3' else ('.mp3', '.m4a', '.wav', '.aac')
 
 
 def _require_openlist() -> None:
@@ -76,7 +83,10 @@ async def scan_exam_folder(
     mount = await _mount_for(db, user.id, payload.provider)
     root = _join(mount, payload.folder_path)
     try:
-        groups = await scan_folder(OpenListClient(), root, max_depth=payload.max_depth)
+        groups = await scan_folder(
+            OpenListClient(), root, max_depth=payload.max_depth,
+            audio_exts=_audio_exts(payload),
+        )
     except OpenListError as exc:
         raise HTTPException(400, str(exc))
     return {
@@ -101,7 +111,9 @@ async def import_exam_folder(
     root = _join(mount, payload.folder_path)
     client = OpenListClient()
     try:
-        groups = await scan_folder(client, root, max_depth=payload.max_depth)
+        groups = await scan_folder(
+            client, root, max_depth=payload.max_depth, audio_exts=_audio_exts(payload),
+        )
     except OpenListError as exc:
         raise HTTPException(400, str(exc))
 

@@ -87,21 +87,25 @@ def asset_key(path: str) -> str:
     return digest
 
 
-def pair_assets(files: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
-    """把同一目录、同一卷名的 PDF 与配套音频配成组。"""
+def pair_assets(
+    files: Iterable[dict[str, Any]],
+    *,
+    audio_exts: tuple[str, ...] = AUDIO_EXTS,
+) -> list[dict[str, Any]]:
+    """把同一目录、同一卷名的 PDF 与配套音频配成组；其他类型一律忽略。"""
     by_dir: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for row in files:
         name = str(row.get('name') or '')
         if not name:
             continue
         suffix = PurePosixPath(name).suffix.lower()
-        if suffix not in PDF_EXTS + AUDIO_EXTS + IMAGE_EXTS:
+        if suffix not in PDF_EXTS + audio_exts + IMAGE_EXTS:
             continue
         folder = str(row.get('path') or '').rsplit('/', 1)[0]
         bucket = by_dir.setdefault(folder, {'pdf': [], 'audio': [], 'image': []})
         if suffix in PDF_EXTS:
             bucket['pdf'].append(row)
-        elif suffix in AUDIO_EXTS:
+        elif suffix in audio_exts:
             bucket['audio'].append(row)
         else:
             bucket['image'].append(row)
@@ -139,6 +143,7 @@ async def scan_folder(
     *,
     max_depth: int = 4,
     max_entries: int = 800,
+    audio_exts: tuple[str, ...] = AUDIO_EXTS,
 ) -> list[dict[str, Any]]:
     folders: list[tuple[str, int]] = [(root.rstrip('/') or '/', 0)]
     files: list[dict[str, Any]] = []
@@ -159,7 +164,7 @@ async def scan_folder(
                     folders.append((child, depth + 1))
                 continue
             files.append({'name': name, 'path': child})
-    return pair_assets(files)
+    return pair_assets(files, audio_exts=audio_exts)
 
 
 def extract_pdf_text(data: bytes) -> dict[str, Any]:

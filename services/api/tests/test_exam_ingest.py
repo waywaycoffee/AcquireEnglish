@@ -126,3 +126,27 @@ def test_import_papers_records_download_error(monkeypatch, tmp_path):
     result = asyncio.run(exam_ingest.import_papers(BrokenClient(), groups, decompose=False, limit=1))
     assert result['items'][0]['status'] == 'error'
     assert '文件不存在' in result['items'][0]['issues'][0]
+
+
+def test_pair_assets_ignores_video_and_other_types():
+    files = [
+        {'name': 'KET_R1.pdf', 'path': '/root/KET_R1.pdf'},
+        {'name': 'KET_R1_听力.mp3', 'path': '/root/KET_R1_听力.mp3'},
+        {'name': 'lesson01.mp4', 'path': '/root/lesson01.mp4'},
+        {'name': 'notes.docx', 'path': '/root/notes.docx'},
+    ]
+    groups = exam_ingest.pair_assets(files)
+    assert len(groups) == 1
+    assert groups[0]['audio_paths'] == ['/root/KET_R1_听力.mp3']
+
+
+def test_pair_assets_strict_mp3_excludes_m4a():
+    files = [
+        {'name': 'KET_R2.pdf', 'path': '/root/KET_R2.pdf'},
+        {'name': 'KET_R2_audio.m4a', 'path': '/root/KET_R2_audio.m4a'},
+    ]
+    any_audio = exam_ingest.pair_assets(files)
+    assert any_audio[0]['audio_paths']
+
+    strict = exam_ingest.pair_assets(files, audio_exts=('.mp3',))
+    assert strict[0]['audio_paths'] == []

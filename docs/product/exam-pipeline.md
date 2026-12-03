@@ -149,7 +149,7 @@ PDF/图片
 接口（需登录，且已绑定网盘）：
 
 - `POST /api/netdisk/exam/scan`：只列目录，返回配对结果、数量、是否带音频，不下载。
-- `POST /api/netdisk/exam/import`：下载 PDF/MP3 → 提取文本 → 清洗 → 原件与音频传 OSS → 可选拆卷 → 写 JSONL。参数 `provider`、`folder_path`、`exam_type`、`year`、`decompose`、`limit`（≤20）、`offset`。
+- `POST /api/netdisk/exam/import`：下载 PDF/MP3 → 提取文本 → 清洗 → 原件与音频传 OSS → 可选拆卷 → 写 JSONL。参数 `provider`、`folder_path`、`exam_type`、`year`、`decompose`、`limit`（≤20）、`offset`、`audio_format`。
 
 单份处理结果三态：
 
@@ -170,3 +170,10 @@ exam/{exam_type}/{year}/bank/{卷名}-{hash8}.jsonl
 边界：单文件 ≤300MB；每批 ≤20 份；`folder_path` 禁止 `..`；OSS 未配置时仍下载并提取文本，只在 `issues` 里提示，不假装上传成功。扫描件不伪造文本，直接标 `needs_ocr`。
 
 配套模块：`services/api/app/services/exam_ingest.py`、`app/routers/netdisk_exam.py`、`shared/exam_decompose.py`；OpenList 新增 `download_bytes`。
+
+### 只处理 PDF 与音频
+
+- 扫描只认 `.pdf` 和音频；**MP4、文档、压缩包、图片等一律不下载、不上传**，连预签名都不生成。
+- 音频默认接受 `.mp3/.m4a/.wav/.aac`；传 `audio_format=mp3` 时只认 `.mp3`。
+- 只处理 `folder_path` 之下的文件，不会把整个网盘同步到 OSS；目录递归有上限（800 条、`max_depth` 默认 4），建议把 `folder_path` 指到试卷目录本身，而不是网盘根目录。
+- 上传只在 `import` 时发生，`scan` 只列元数据，零流量。
