@@ -12,6 +12,7 @@
 """
 import argparse
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -26,6 +27,7 @@ ROOT = os.path.dirname(HERE)                      # docs/ai漫剧
 DRAFTS = os.path.join(HERE, "_llm_work", "agent_drafts")
 TASKS = os.path.join(HERE, "_llm_work", "agent_tasks")
 BATCHES = os.path.join(HERE, "_llm_work", "batches")
+SIGS = os.path.join(HERE, "_llm_work", "draft_signatures.json")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "_llm_work"))
 
@@ -82,6 +84,38 @@ def strip_fence(t: str) -> str:
 
 def word_ok(txt: str, w: str) -> bool:
     return bool(re.search(r"(?<![A-Za-z])" + re.escape(w) + r"(?![A-Za-z])", txt, re.I))
+
+
+def load_sigs() -> dict:
+    try:
+        return json.load(open(SIGS, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def save_sig(stem: str, ch_no: int, txt: str) -> None:
+    sigs = load_sigs()
+    sigs.setdefault(stem, {})[str(ch_no)] = hashlib.sha1(txt.encode("utf-8")).hexdigest()
+    with open(SIGS, "w", encoding="utf-8") as f:
+        json.dump(sigs, f, ensure_ascii=False, indent=1)
+
+
+def chapter_reusable(path: str, ch: dict, stem: str) -> bool:
+    """断点续跑判定：必须同时满足 ①有本 runner 写出的签名 ②硬指标过关 ③文学性过关。
+    旧模板稿没有签名，一律视为 stale 并重写。"""
+    txt = open(path, encoding="utf-8").read()
+    sig = load_sigs().get(stem, {}).get(str(ch["no"]))
+    if not sig or sig != hashlib.sha1(txt.encode("utf-8")).hexdigest():
+        return False
+    if han_count(txt) < MIN_HAN:
+        return False
+    if not all(word_ok(txt, w["word"]) for w in ch["words"]):
+        return False
+    try:
+        import check_literary as cl
+        return cl.check(txt).get("verdict") == "PASS"
+    except Exception:
+        return True  # 验收器不可用时退回硬指标判定
 
 
 def build_chapter_prompt(task: dict, ch: dict) -> str:
@@ -144,7 +178,22 @@ def assemble_book(stem: str) -> bool:
         f_nested(stem)
         f_marks(stem)
         r = assemble(stem)
+    if r.get("ok"):
+        mark_done(stem)
     return bool(r.get("ok"))
+
+
+def mark_done(stem: str) -> None:
+    """组装成功后登记进度（progress_check.py 依赖此清单，clone 后仍可靠）。"""
+    pf = os.path.join(HERE, "_llm_work", "handover_progress.json")
+    try:
+        data = json.load(open(pf, encoding="utf-8"))
+    except Exception:
+        data = {"note": "融入式重写已完成的书", "done": []}
+    if stem not in data["done"]:
+        data["done"].append(stem)
+        with open(pf, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
 
 
 def main():
@@ -170,13 +219,13 @@ def main():
         done_all, ok_all = True, True
         for ch in task["per_chapter"]:
             out = os.path.join(DRAFTS, f"{stem}.ch{ch['no']:02d}.md")
-            if os.path.exists(out) and han_count(open(out, encoding="utf-8").read()) >= MIN_HAN \
-                    and all(word_ok(open(out, encoding="utf-8").read(), w["word"]) for w in ch["words"]):
-                continue  # 断点续跑
+            if os.path.exists(out) and chapter_reusable(out, ch, stem):
+                continue  # 断点续跑（有签名+达标的新稿才可复用，旧模板稿一律重写）
             print(f"  写 ch{ch['no']:02d}（{len(ch['words'])} 词）...", flush=True)
             txt = write_chapter(task, ch, args)
             with open(out, "w", encoding="utf-8") as f:
                 f.write(txt)
+            save_sig(stem, ch["no"], txt)
             print(f"    落盘 {han_count(txt)} 汉字", flush=True)
         # 整部文学性自检
         try:
