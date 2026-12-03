@@ -49,14 +49,14 @@ int faceMouthLevel(CoachViseme viseme) {
   }
 }
 
-/// 资产路径。档位按 [FaceExpression.maxMouthLevel] 封顶。
+/// 资产路径。档位按当前表情的 `maxMouthLevel` 封顶。
 String faceGridAssetPath({
   required String char,
   required FaceExpression expression,
   required int mouthLevel,
   String root = 'assets/img/digital_human',
 }) {
-  final int capped = mouthLevel.clamp(0, expression.maxMouthLevel).toInt();
+  final int capped = mouthLevel.clamp(0, expression.maxMouthLevel);
   return '$root/$char/face_${expression.slug}_mouth$capped.webp';
 }
 

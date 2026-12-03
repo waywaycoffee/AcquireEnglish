@@ -18,6 +18,37 @@ class FaceGridManifest {
     this.blinkExpressions = const <FaceExpression>{},
   });
 
+  factory FaceGridManifest._fromJson(String char, Map<String, dynamic> json) {
+    Color? background;
+    final List<dynamic>? bg = json['bg'] as List<dynamic>?;
+    if (bg != null && bg.length >= 3) {
+      background = Color.fromARGB(
+        255,
+        (bg[0] as num).toInt(),
+        (bg[1] as num).toInt(),
+        (bg[2] as num).toInt(),
+      );
+    }
+
+    final Map<String, dynamic> expressions =
+        (json['expressions'] as Map<String, dynamic>?) ??
+            const <String, dynamic>{};
+    final Set<FaceExpression> blink = <FaceExpression>{};
+    for (final FaceExpression expression in FaceExpression.values) {
+      final Map<String, dynamic>? row =
+          expressions[expression.slug] as Map<String, dynamic>?;
+      if (row != null && row['blink'] is String) {
+        blink.add(expression);
+      }
+    }
+
+    return FaceGridManifest(
+      char: char,
+      background: background,
+      blinkExpressions: blink,
+    );
+  }
+
   final String char;
 
   /// 全角色统一影棚底 `#EDE9E4`，来自 `matte_assets.py` 写回的 `bg` 字段。
@@ -48,37 +79,6 @@ class FaceGridManifest {
     } on Object {
       return FaceGridManifest(char: char);
     }
-  }
-
-  factory FaceGridManifest._fromJson(String char, Map<String, dynamic> json) {
-    Color? background;
-    final List<dynamic>? bg = json['bg'] as List<dynamic>?;
-    if (bg != null && bg.length >= 3) {
-      background = Color.fromARGB(
-        255,
-        (bg[0] as num).toInt(),
-        (bg[1] as num).toInt(),
-        (bg[2] as num).toInt(),
-      );
-    }
-
-    final Map<String, dynamic> expressions =
-        (json['expressions'] as Map<String, dynamic>?) ??
-            const <String, dynamic>{};
-    final Set<FaceExpression> blink = <FaceExpression>{};
-    for (final FaceExpression expression in FaceExpression.values) {
-      final Map<String, dynamic>? row =
-          expressions[expression.slug] as Map<String, dynamic>?;
-      if (row != null && row['blink'] is String) {
-        blink.add(expression);
-      }
-    }
-
-    return FaceGridManifest(
-      char: char,
-      background: background,
-      blinkExpressions: blink,
-    );
   }
 
   /// 仅测试用：清缓存，避免不同用例之间串数据。
