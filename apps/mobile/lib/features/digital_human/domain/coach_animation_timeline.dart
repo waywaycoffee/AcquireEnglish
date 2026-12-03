@@ -34,10 +34,15 @@ class CoachMouthCue {
     required this.startMs,
     required this.endMs,
     required this.shape,
+    this.charStart = -1,
   });
   final int startMs;
   final int endMs;
   final CoachViseme shape;
+
+  /// 该拍在原文里的字符起点，用于把 TTS 的词边界回调对齐到时间轴。
+  /// 停顿类 cue 没有对应文字，记为 -1。
+  final int charStart;
 }
 
 /// Intent → single atlas cell (or mouth cell while speaking).
@@ -141,6 +146,7 @@ class CoachAnimationTimeline {
             units:
                 word.unitPerSyllable * (1 + (jitter.nextDouble() - .5) * .16),
             shape: shape,
+            charStart: word.charStart + _syllableCharOffset(word, s),
           ),
         );
       }
@@ -180,7 +186,14 @@ class CoachAnimationTimeline {
         if (spec.shape != CoachViseme.closed && chunkIndex > 0) {
           shape = chunkIndex.isEven ? CoachViseme.wide : CoachViseme.open;
         }
-        cues.add(CoachMouthCue(startMs: start, endMs: end, shape: shape));
+        cues.add(
+          CoachMouthCue(
+            startMs: start,
+            endMs: end,
+            shape: shape,
+            charStart: spec.charStart,
+          ),
+        );
         remaining -= end - start;
         start = end;
         chunkIndex++;
@@ -208,9 +221,43 @@ class CoachAnimationTimeline {
   }
 
   final List<CoachMouthCue> cues;
+
+  /// 端上墙钟与真实说话进度之间的偏差：真实时间 ≈ 墙钟 + skew。
+  int _skewMs = 0;
+  int get skewMs => _skewMs;
+
+  /// 原文某个字符位置应该对应哪一拍。
+  ///
+  /// 本地 TTS 的进度回调只给"读到了第几个字"，不给音频时间；用它查出这一拍
+  /// 在估计时间轴上的起点，就能把整条轴钉回真实语速。
+  int? msForTextOffset(int offset) {
+    int? best;
+    for (final CoachMouthCue cue in cues) {
+      if (cue.charStart < 0 || cue.charStart > offset) {
+        continue;
+      }
+      best = cue.startMs;
+    }
+    return best;
+  }
+
+  /// 用一次真实进度纠正时间轴。
+  ///
+  /// [actualMs] 为真实位置（本地 TTS 用词边界换算，远端音频用播放位置），
+  /// [elapsedMs] 为端上从开播到现在的墙钟。单次纠正限制在 ±1.2s，
+  /// 防止个别回调乱序把整条轴拉飞。
+  bool resync({required int actualMs, required int elapsedMs}) {
+    final int correction = (actualMs - elapsedMs).clamp(-1200, 1200);
+    if (correction.abs() < 40) {
+      return false; // 抖动小于一拍，不值得跳
+    }
+    _skewMs = correction;
+    return true;
+  }
+
   CoachViseme mouthAt(Duration audioPosition, {required bool playing}) {
     if (!playing || audioPosition.isNegative) return CoachViseme.closed;
-    final int ms = audioPosition.inMilliseconds;
+    final int ms = max(0, audioPosition.inMilliseconds + _skewMs);
     for (final CoachMouthCue cue in cues) {
       if (ms < cue.startMs) break;
       if (ms < cue.endMs) return cue.shape;
@@ -238,10 +285,17 @@ CoachViseme coachApproxSpeakingMouth(double phase) {
 /// 拉丁词按元音组数音节；汉字连续段整体成词（逐字切会读出咀嚼感）；
 /// 数字按两位一节。[pauseAfter] 表示这个词后面跟着标点。
 class _SpeechWord {
-  _SpeechWord({required this.syllables, required this.unitPerSyllable});
+  _SpeechWord({
+    required this.syllables,
+    required this.unitPerSyllable,
+    this.charStart = 0,
+    this.charLength = 0,
+  });
 
   final int syllables;
   final double unitPerSyllable;
+  final int charStart;
+  final int charLength;
   bool pauseAfter = false;
 
   double get units => syllables * unitPerSyllable;
@@ -249,10 +303,11 @@ class _SpeechWord {
 
 /// 一个待排布的口型片段（音节或停顿），单位是"音长单位"。
 class _CueSpec {
-  const _CueSpec({required this.units, required this.shape});
+  const _CueSpec({required this.units, required this.shape, this.charStart = -1});
 
   final double units;
   final CoachViseme shape;
+  final int charStart;
 }
 
 final RegExp _latinChar = RegExp('[A-Za-z]');
@@ -280,6 +335,8 @@ List<_SpeechWord> _segmentSpeech(String text) {
         _SpeechWord(
           syllables: _latinSyllables(text.substring(i, j)),
           unitPerSyllable: 1,
+          charStart: i,
+          charLength: j - i,
         ),
       );
       i = j;
@@ -291,7 +348,12 @@ List<_SpeechWord> _segmentSpeech(String text) {
         j++;
       }
       words.add(
-        _SpeechWord(syllables: (j - i + 1) ~/ 2, unitPerSyllable: 1),
+        _SpeechWord(
+          syllables: (j - i + 1) ~/ 2,
+          unitPerSyllable: 1,
+          charStart: i,
+          charLength: j - i,
+        ),
       );
       i = j;
       continue;
@@ -305,7 +367,14 @@ List<_SpeechWord> _segmentSpeech(String text) {
       int start = i;
       while (start < j) {
         final int size = j - start >= 2 ? 2 : 1;
-        words.add(_SpeechWord(syllables: size, unitPerSyllable: 1.25));
+        words.add(
+          _SpeechWord(
+            syllables: size,
+            unitPerSyllable: 1.25,
+            charStart: start,
+            charLength: size,
+          ),
+        );
         start += size;
       }
       i = j;
@@ -317,6 +386,14 @@ List<_SpeechWord> _segmentSpeech(String text) {
     i++;
   }
   return words;
+}
+
+int _syllableCharOffset(_SpeechWord word, int index) {
+  if (word.syllables <= 1 || word.charLength <= 0) {
+    return 0;
+  }
+  final int per = word.charLength ~/ word.syllables;
+  return (index * per).clamp(0, word.charLength - 1);
 }
 
 int _latinSyllables(String word) {

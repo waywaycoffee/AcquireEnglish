@@ -119,6 +119,17 @@ function assetPath(e, lv, blink) {
   return `${dir}/face_${e}_mouth${Math.min(lv, MAXLV[e] ?? 2)}.webp`;
 }
 
+// 表情过渡帧（光流中割，480px）；neutral 没有，镜头里也没有这张就回落到两帧淡入。
+function midPath(e, lv) {
+  if (e === 'neutral') return null;
+  return `${ROOT}/${charId}/face_${e}_mouth${Math.min(lv, MAXLV[e] ?? 2)}_mid.webp`;
+}
+
+let midPending = null;
+imgB.onerror = imgA.onerror = () => {
+  if (midPending) { const t = midPending; midPending = null; commit(t.path, t.ms, true); }
+};
+
 function show(path, ms) {
   const cur = front === 'A' ? imgA : imgB;
   const nxt = front === 'A' ? imgB : imgA;
@@ -276,7 +287,21 @@ const exprBox = document.getElementById('exprs');
 EXPRS.forEach(e => {
   const b = document.createElement('button');
   b.textContent = e; b.dataset.e = e;
-  b.onclick = () => { expr = e; mouth = Math.min(mouth, MAXLV[e] ?? 2); paint(); apply(220, true); };
+  b.onclick = () => {
+    expr = e;
+    mouth = Math.min(mouth, MAXLV[e] ?? 2);
+    paint();
+    const mid = midPath(expr, mouth);
+    if (mid) {
+      midPending = { path: assetPath(expr, mouth, false), ms: 150 };
+      show(mid, 70);
+      setTimeout(() => {
+        if (midPending) { const t = midPending; midPending = null; show(t.path, t.ms); }
+      }, 70);
+    } else {
+      apply(220, true);
+    }
+  };
   exprBox.appendChild(b);
 });
 

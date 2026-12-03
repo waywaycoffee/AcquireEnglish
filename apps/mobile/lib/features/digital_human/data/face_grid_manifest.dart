@@ -16,6 +16,7 @@ class FaceGridManifest {
     required this.char,
     this.background,
     this.blinkExpressions = const <FaceExpression>{},
+    this.midFrames = const <String, String>{},
   });
 
   factory FaceGridManifest._fromJson(String char, Map<String, dynamic> json) {
@@ -34,11 +35,21 @@ class FaceGridManifest {
         (json['expressions'] as Map<String, dynamic>?) ??
             const <String, dynamic>{};
     final Set<FaceExpression> blink = <FaceExpression>{};
+    final Map<String, String> mids = <String, String>{};
     for (final FaceExpression expression in FaceExpression.values) {
       final Map<String, dynamic>? row =
           expressions[expression.slug] as Map<String, dynamic>?;
-      if (row != null && row['blink'] is String) {
+      if (row == null) {
+        continue;
+      }
+      if (row['blink'] is String) {
         blink.add(expression);
+      }
+      for (int level = 0; level <= expression.maxMouthLevel; level++) {
+        final Object? mid = row['mid$level'];
+        if (mid is String) {
+          mids['${expression.slug}|$level'] = mid;
+        }
       }
     }
 
@@ -46,6 +57,7 @@ class FaceGridManifest {
       char: char,
       background: background,
       blinkExpressions: blink,
+      midFrames: mids,
     );
   }
 
@@ -56,7 +68,16 @@ class FaceGridManifest {
 
   final Set<FaceExpression> blinkExpressions;
 
+  /// 表情过渡帧（光流中割）：key 为 `'<expr>|<mouthLevel>'`。
+  ///
+  /// 由 `tools/digital_human_coach/scripts/build_transition_frames.py` 生成，
+  /// 480px，每角色 19 张（7 个非 neutral 表情 × 各自的档位数）。
+  final Map<String, String> midFrames;
+
   bool hasBlink(FaceExpression expression) => blinkExpressions.contains(expression);
+
+  String? midFrame(FaceExpression expression, int mouthLevel) =>
+      midFrames['${expression.slug}|$mouthLevel'];
 
   static const String assetRoot = 'assets/img/digital_human';
 

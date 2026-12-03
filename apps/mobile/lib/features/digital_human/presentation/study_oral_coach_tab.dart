@@ -335,6 +335,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   CoachViseme _coachMouth = CoachViseme.closed;
   CoachAnimationTimeline? _mouthTimeline;
   DateTime? _mouthClockStart;
+
+  /// 当前这次朗读的原文。拿到真实音频时长后可据此重建时间轴。
+  String? _mouthSpeechText;
+
+  /// 远端音频是否已按真实时长重排过（每条语音只重排一次）。
+  bool _mouthRebased = false;
   Timer? _mouthTicker;
 
   /// Default English. Flip only when the learner asks for Chinese.
@@ -397,6 +403,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       duration: const Duration(milliseconds: 1400),
     );
     _microphone = ref.read(pronunciationMicrophoneFactoryProvider)();
+    // 本机 TTS 在 Android 26+ / iOS 会按词回调字符区间；用它把估计时间轴钉回真实语速。
+    _cartoonTts.setProgressHandler(_onTtsWordProgress);
     _talkTopics = _localHeuristicTalkTopics();
     _activeScenario = _resolveScenario(
       widget.initialScenarioId,
@@ -592,6 +600,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         estimated ??
         Duration(milliseconds: (speak.length * 55).clamp(800, 12000));
     _mouthTimeline = CoachAnimationTimeline.estimate(speak, dur);
+    _mouthSpeechText = speak;
+    _mouthRebased = false;
     _mouthClockStart = DateTime.now();
     _mouthTicker?.cancel();
     setState(() => _coachMouth = CoachViseme.open);
@@ -611,11 +621,45 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     });
   }
 
+  /// 本机 TTS 的词边界回调：把"读到第几个字"换算成时间轴上的位置。
+  void _onTtsWordProgress(String text, int start, int end, String word) {
+    final CoachAnimationTimeline? tl = _mouthTimeline;
+    final DateTime? clock = _mouthClockStart;
+    if (tl == null || clock == null) {
+      return;
+    }
+    final int? ms = tl.msForTextOffset(start);
+    if (ms == null) {
+      return;
+    }
+    final int elapsed = DateTime.now().difference(clock).inMilliseconds;
+    if (elapsed < 150) {
+      return;
+    }
+    tl.resync(actualMs: ms, elapsedMs: elapsed);
+  }
+
+  /// 远端 TTS 拿到真实音频时长后重排一次时间轴。
+  ///
+  /// 按 55ms/字估出来的总时长和真实音频经常差 20–40%，轴一长就会整体跑偏；
+  /// 有真实时长时直接用它做总长，再配合播放位置纠偏，误差就只剩词内相位。
+  void _rebaseDigitalMouthToDuration(Duration audioDuration) {
+    final String? text = _mouthSpeechText;
+    if (text == null || audioDuration <= Duration.zero || _mouthRebased) {
+      return;
+    }
+    _mouthRebased = true;
+    _mouthTimeline = CoachAnimationTimeline.estimate(text, audioDuration);
+    _mouthClockStart = DateTime.now();
+  }
+
   void _endDigitalMouth() {
     _mouthTicker?.cancel();
     _mouthTicker = null;
     _mouthTimeline = null;
     _mouthClockStart = null;
+    _mouthSpeechText = null;
+    _mouthRebased = false;
     if (!mounted) {
       _coachMouth = CoachViseme.closed;
       return;
@@ -1416,6 +1460,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final Player player = Player();
     _speechPlayer = player;
     bool started = false;
+    // 兜底清理：catch/finally 分支不保证走到 await posSub.cancel()。
+    final List<StreamSubscription<Duration>> posSubs =
+        <StreamSubscription<Duration>>[];
     final Duration endGrace = pronunciationEndGraceFor(sourceText);
     try {
       // Fail fast on dead coach cache URLs (historically 404 → ~45s silence).
@@ -1448,8 +1495,28 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         await playingSub.cancel();
         return false;
       }
+      // 真实音频已经出声：用真实时长重排一次口型轴，再按播放位置持续纠偏。
+      // 这是"音素级对齐"的可用替代——只有整体相位，但对 3 档口型已经够用。
+      _rebaseDigitalMouthToDuration(player.state.duration);
+      final StreamSubscription<Duration> posSub = player.stream.position.listen((
+        Duration pos,
+      ) {
+        final CoachAnimationTimeline? tl = _mouthTimeline;
+        final DateTime? clock = _mouthClockStart;
+        if (tl == null || clock == null || pos <= Duration.zero) {
+          return;
+        }
+        final int elapsed = DateTime.now().difference(clock).inMilliseconds;
+        if (elapsed < 200) {
+          return;
+        }
+        tl.resync(actualMs: pos.inMilliseconds, elapsedMs: elapsed);
+      });
+      posSubs.add(posSub);
       final bool ok = await completed;
       await playingSub.cancel();
+      await posSub.cancel();
+      posSubs.remove(posSub);
       // Hold past EOS so CosyVoice / Edge tails are not cut when we dispose.
       if (gen == _speakGen) {
         await Future<void>.delayed(endGrace);
@@ -1465,6 +1532,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       // fallback voice after a decoder/network completion error.
       return started && gen == _speakGen;
     } finally {
+      for (final StreamSubscription<Duration> sub in posSubs) {
+        await sub.cancel();
+      }
+      posSubs.clear();
       if (identical(_speechPlayer, player)) {
         _speechPlayer = null;
       }

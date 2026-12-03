@@ -70,6 +70,12 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   /// 表情切换淡入：情绪需要"形成"，太短会像翻页。
   static const Duration _expressionFade = Duration(milliseconds: 220);
 
+  /// 过渡帧（光流中割）停留：先快切到半路形变态，再走长淡入收尾。
+  static const Duration _midHold = Duration(milliseconds: 70);
+
+  /// 过渡帧之后的收尾淡入，比纯两帧淡入短，因为中间态已经把位移走完了。
+  static const Duration _expressionTail = Duration(milliseconds: 150);
+
   /// 口型切换淡入：短以压掉双嘴叠加的鬼影。
   static const Duration _mouthFade = Duration(milliseconds: 60);
 
@@ -84,9 +90,12 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   Timer? _closeTimer;
   Timer? _nodTimer;
   Timer? _pendingMouthTimer;
+  Timer? _midTimer;
 
   bool _blinking = false;
   FaceGridManifest? _manifest;
+  /// 正在显示的过渡帧；非空时优先于正常表情帧。
+  String? _midPath;
   FaceExpression _expression = FaceExpression.neutral;
   int _mouthLevel = 0;
   bool _precached = false;
@@ -189,6 +198,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     _cancelBlinkTimers(notify: false);
     _cancelNod();
     _pendingMouthTimer?.cancel();
+    _midTimer?.cancel();
     _breathe.dispose();
     _sway.dispose();
     _nod.dispose();
@@ -245,17 +255,35 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       _pendingMouthLevel = null;
       _pendingMouthTimer?.cancel();
       _lastMouthChange = DateTime.now();
-      _switchDuration = _expressionFade;
       if (!mounted) {
         _expression = nextExpr;
         _mouthLevel = nextLevel;
+        _switchDuration = _expressionFade;
         return;
       }
+      // 正片首次就位（force）不需要"从上一个表情过渡过来"。
+      final String? mid = force
+          ? null
+          : _manifest?.midFrame(nextExpr, nextLevel);
+      _midTimer?.cancel();
       setState(() {
         _expression = nextExpr;
         // 表情一变，档位按新表情的上限收一次。
         _mouthLevel = nextLevel;
+        _midPath = mid;
+        _switchDuration = mid == null ? _expressionFade : _midHold;
       });
+      if (mid != null) {
+        _midTimer = Timer(_midHold, () {
+          if (!mounted || _midPath == null) {
+            return;
+          }
+          setState(() {
+            _midPath = null;
+            _switchDuration = _expressionTail;
+          });
+        });
+      }
       if (widget.motionEnabled) {
         _nodFrom(0);
       }
@@ -411,7 +439,9 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
 
     final bool showingBlink =
         _blinking && (_manifest?.hasBlink(expression) ?? false);
-    final String path = showingBlink ? blinkPath : facePath;
+    // 眨眼 120ms 内不插过渡帧，否则会读到三张脸。
+    final String? midPath = showingBlink ? null : _midPath;
+    final String path = showingBlink ? blinkPath : (midPath ?? facePath);
 
     final Widget face = AnimatedSwitcher(
       duration: _switchDuration,

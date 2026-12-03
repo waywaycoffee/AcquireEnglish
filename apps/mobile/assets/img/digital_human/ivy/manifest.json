@@ -7,56 +7,76 @@
       "mouth1": "face_neutral_mouth1.webp",
       "mouth2": "face_neutral_mouth2.webp",
       "idle_gif": "idle_neutral.gif",
-      "blink": "blink_neutral.webp"
+      "blink": "blink_neutral.webp",
+      "mid0": null
     },
     "praise": {
       "mouth0": "face_praise_mouth0.webp",
       "mouth1": "face_praise_mouth1.webp",
       "mouth2": "face_praise_mouth2.webp",
       "idle_gif": null,
-      "blink": "blink_praise.webp"
+      "blink": "blink_praise.webp",
+      "mid0": "face_praise_mouth0_mid.webp",
+      "mid1": "face_praise_mouth1_mid.webp",
+      "mid2": "face_praise_mouth2_mid.webp"
     },
     "correct": {
       "mouth0": "face_correct_mouth0.webp",
       "mouth1": "face_correct_mouth1.webp",
       "mouth2": "face_correct_mouth2.webp",
       "idle_gif": null,
-      "blink": "blink_correct.webp"
+      "blink": "blink_correct.webp",
+      "mid0": "face_correct_mouth0_mid.webp",
+      "mid1": "face_correct_mouth1_mid.webp"
     },
     "think": {
       "mouth0": "face_think_mouth0.webp",
       "mouth1": "face_think_mouth1.webp",
       "mouth2": "face_think_mouth2.webp",
       "idle_gif": null,
-      "blink": "blink_think.webp"
+      "blink": "blink_think.webp",
+      "mid0": "face_think_mouth0_mid.webp",
+      "mid1": "face_think_mouth1_mid.webp",
+      "mid2": "face_think_mouth2_mid.webp"
     },
     "expect": {
       "mouth0": "face_expect_mouth0.webp",
       "mouth1": "face_expect_mouth1.webp",
       "mouth2": "face_expect_mouth2.webp",
       "idle_gif": null,
-      "blink": "blink_expect.webp"
+      "blink": "blink_expect.webp",
+      "mid0": "face_expect_mouth0_mid.webp",
+      "mid1": "face_expect_mouth1_mid.webp",
+      "mid2": "face_expect_mouth2_mid.webp"
     },
     "demo": {
       "mouth0": "face_demo_mouth0.webp",
       "mouth1": "face_demo_mouth1.webp",
       "mouth2": "face_demo_mouth2.webp",
       "idle_gif": null,
-      "blink": "blink_demo.webp"
+      "blink": "blink_demo.webp",
+      "mid0": "face_demo_mouth0_mid.webp",
+      "mid1": "face_demo_mouth1_mid.webp",
+      "mid2": "face_demo_mouth2_mid.webp"
     },
     "aha": {
       "mouth0": "face_aha_mouth0.webp",
       "mouth1": "face_aha_mouth1.webp",
       "mouth2": "face_aha_mouth2.webp",
       "idle_gif": null,
-      "blink": "blink_aha.webp"
+      "blink": "blink_aha.webp",
+      "mid0": "face_aha_mouth0_mid.webp",
+      "mid1": "face_aha_mouth1_mid.webp",
+      "mid2": "face_aha_mouth2_mid.webp"
     },
     "empathy": {
       "mouth0": "face_empathy_mouth0.webp",
       "mouth1": "face_empathy_mouth1.webp",
       "mouth2": "face_empathy_mouth2.webp",
       "idle_gif": null,
-      "blink": "blink_empathy.webp"
+      "blink": "blink_empathy.webp",
+      "mid0": "face_empathy_mouth0_mid.webp",
+      "mid1": "face_empathy_mouth1_mid.webp"
     }
   },
   "mouth_levels": [

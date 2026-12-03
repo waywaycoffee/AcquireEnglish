@@ -11,7 +11,8 @@
 16 个真人数字人角色的网格资产已经全部落库并通过校验，**不要重新生成、不要覆盖**：
 
 - 路径 `apps/mobile/assets/img/digital_human/<char>/`，16 个角色：emma / adrian / alexander / arun / finley / ivy / james / leo / luna / mia / miles / nora / olivia / ruby / ryan / sophie
-- 每角色 34 个文件：24 张 `face_<expr>_mouth<0|1|2>.webp`（720×720）+ 8 张 `blink_<expr>.webp` + `idle_neutral.gif` + `manifest.json`
+- 每角色 53 个文件：24 张 `face_<expr>_mouth<0|1|2>.webp`（720×720）+ 8 张 `blink_<expr>.webp` + 19 张 `face_<expr>_mouth<L>_mid.webp`（480px 光流过渡帧）+ `idle_neutral.gif` + `manifest.json`
+- `manifest.json` 里每个非 neutral 表情多出 `mid0/mid1/mid2` 三个字段，指向上面的过渡帧；端上读不到就回落到两帧淡入
 - `manifest.json` 字段：`expressions[expr].mouth0/1/2`、`blink`、`idle_gif`（仅 neutral 非空）、`bg: [237,233,228]`
 - 全部 512 帧底色统一为 `#EDE9E4`，切 mouth0/1/2 不会闪色
 - `pubspec.yaml` 已登记 16 行子目录（Flutter 不递归打包，别删）
